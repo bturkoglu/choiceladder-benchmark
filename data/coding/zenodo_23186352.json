@@ -1,0 +1,22 @@
+{
+ "key": "zenodo_23186352",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "Banking77",
+  "CLINC150"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

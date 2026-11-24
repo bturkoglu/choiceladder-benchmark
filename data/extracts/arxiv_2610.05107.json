@@ -1,0 +1,164 @@
+{
+ "key": "arxiv_2610.05107",
+ "title": "SearchJev: A Calibrated System-1 Model for Search Agents",
+ "authors": [
+  "Congfeng Cao",
+  "Lipeng Zuo",
+  "Konstantinos Papakostas",
+  "Qiwei Xu",
+  "Songwei Xu",
+  "Qianru Meng",
+  "Lun Zhou",
+  "Zhaochun Ren",
+  "Yougang Lyu",
+  "Xiaohui Yan"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "SearchJev-0.8B (own model)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "SearchJev-4B (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevBench leaderboard open System-1 peers (e.g. JevK5 v0.3, metask-jev-4b, Open-Jev 9B, kev 4B/8B); self-reported numbers only",
+   "access": "open_weights",
+   "params": "4B-35B",
+   "base_model": "Qwen3.5-4B/9B, Qwen3-4B/8B, Gemma-4-12B, Ministral-3, Qwen3.6-35B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "ranking"
+ ],
+ "domain": "agents/tool gating (search agents: routing, query rewriting, relevance, evidence sufficiency, navigation, claim verification); Chinese and English",
+ "tasks_benchmarks": [
+  "SearchDecision-Bench (own; ID and OOD splits)",
+  "BrowseComp-Plus (100 questions, end-to-end)",
+  "FRAMES",
+  "RAGTruth",
+  "CANDY",
+  "Search Arena",
+  "AgentRewardBench",
+  "QReCC",
+  "When2Call",
+  "BANKING77",
+  "CLINC150",
+  "MASSIVE",
+  "typed-decisions",
+  "PAWS",
+  "MS MARCO",
+  "SQuAD 2.0",
+  "Open-Jev OOD",
+  "MNLI",
+  "BoolQ",
+  "JevBench",
+  "kev transfer-v4",
+  "SemIf",
+  "bev-decision"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 100 BrowseComp-Plus questions, the dual-system agent with SearchJev-4B reached 54% answer accuracy vs 45% for the Qwen3.5-27B System-2-only agent and 46% with Jev 1.13, with 3.7-4.7x faster median active search; at decision level SearchJev is 5.2-5.3x faster than same-size Qwen3.5 autoregressive JSON decoding.",
+  "page": "7",
+  "quote": "quality. S EARCH J EV-4B achieves 54% accuracy,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Direct option-logit scoring makes SearchJev 5.2-5.3x faster per decision than same-size Qwen3.5 autoregressive JSON decoding.",
+   "page": "7",
+   "quote": "Both variants are 5.2-5.3× faster than"
+  },
+  {
+   "claim": "SearchJev lowers average expected calibration error by 41-74% relative to same-size autoregressive Qwen3.5 models.",
+   "page": "1",
+   "quote": "average expected calibration error by 41-74%."
+  },
+  {
+   "claim": "On in-distribution tests the closed Jev 1.13 still has the lowest mean ECE, especially on navigation and verification.",
+   "page": "7",
+   "quote": "Jev retains the lowest mean ECE"
+  },
+  {
+   "claim": "Replacing SearchJev's sufficiency decision with the same-size autoregressive model drops end-to-end accuracy by 30 points at 0.8B (46% to 16%).",
+   "page": "7",
+   "quote": "Sufficiency by Qwen3.5-0.8B AR (JSON)      16.0 −30.0"
+  },
+  {
+   "claim": "On held-out datasets decision accuracy transfers better than calibration; Jev 1.13 remains better calibrated on three of four OOD families.",
+   "page": "8",
+   "quote": "routing ECE, but Jev remains better calibrated"
+  },
+  {
+   "claim": "On the hard tier of JevBench, SearchJev-4B scores below its own untrained zero-shot backbone.",
+   "page": "18",
+   "quote": "62.2, below its own zero-shot backbone (65.8)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "End-to-end evaluation uses only 100 BrowseComp-Plus questions with one run per question.",
+   "page": "9",
+   "quote": "BrowseComp-Plus questions with one run per ques"
+  },
+  {
+   "text": "About a third of training rows are LLM-labelled, so training-data biases may affect generalization.",
+   "page": "9",
+   "quote": "LLMs participate in labelling about a third"
+  }
+ ],
+ "failure_modes_found": [
+  "low accuracy on next-action selection from agent demonstrations (at most 39% for all models)",
+  "calibration does not transfer to out-of-distribution data (e.g. OOD rewriting ECE about 27-28 for soft-label models)",
+  "weak hallucination detection on RAGTruth (F1 26.5 vs 71.2-81.0 for peers)",
+  "below zero-shot backbone on JevBench hard items after fine-tuning",
+  "autoregressive baselines prematurely judge evidence sufficient and over-retain documents, exhausting the context budget"
+ ],
+ "notes_for_review": "Huawei team builds an open, LoRA-tuned Qwen3.5 decision model that reads legal-option label logits in one forward pass, trained with soft labels and a cross-entropy plus Brier loss, and releases a six-family search-decision benchmark. Decision-level evidence is broad (many datasets, ID/OOD splits, Jev 1.13 measured on the same items via API), but the end-to-end agent result rests on 100 questions, one run, no CIs, and the authors themselves attribute up to 9-point verification differences to run-to-run variation, so the 45% vs 54% gap is not clearly beyond noise. Oddly, Table 8 reports zero System-2 short-decision calls for SearchJev agents despite a confidence gate at delta=0.8, so the delegation mechanism appears unexercised in the reported runs. Peer comparisons in Table 9 use self-reported numbers on differing test samples for several datasets."
+}

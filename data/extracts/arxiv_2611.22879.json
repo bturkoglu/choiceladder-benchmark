@@ -1,0 +1,112 @@
+{
+ "key": "arxiv_2611.22879",
+ "title": "SlideJev: Order-Stable and Tissue-Grounded Jev Decisions for Whole-Slide Pathology",
+ "authors": [
+  "Lei Wu",
+  "Jiashuai Liu",
+  "Di Zhang",
+  "Chunze Yang",
+  "Jiusong Ge",
+  "Junbo Lu",
+  "Yongqi Liang",
+  "Wenjie Zhao",
+  "Ni Zhang",
+  "Chen Li",
+  "Zeyu Gao",
+  "Qidong Liu"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "SlideJev (Jev-style support-minus-reject readout on frozen SlideChat, own)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "SlideChat (frozen Qwen decoder, CONCH patch features)"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical (whole-slide pathology VQA)",
+ "tasks_benchmarks": [
+  "SlideBench-VQA (TCGA subset)",
+  "BCNB",
+  "BRACS-3"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On four-order mean overall accuracy SlideJev scores 69.53% on SlideBench-VQA (TCGA), 58.86% on BCNB and 59.93% on BRACS-3, above the best baselines on that metric (SlideChat 66.85%, GPT-6.1-sol 58.51%, PRISM2 57.08%), with 100% answer consistency across four option orders.",
+  "page": "7",
+  "quote": "Jev maintains 100% consistency across all three benchmarks,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Each candidate answer is verified in its own prompt, with an identical format and no option-position labels, so reordering options cannot change the input.",
+   "page": "3",
+   "quote": "All prompts share the same format and omit the"
+  },
+  {
+   "claim": "Each candidate is scored by the difference between support and rejection log-likelihoods from the original language-model head, then scores are softmax-normalized across candidates.",
+   "page": "3",
+   "quote": "si = log P(Support) − log P(Reject)"
+  },
+  {
+   "claim": "Only the added visual modules are trained; the pretrained SlideChat backbone is frozen.",
+   "page": "5",
+   "quote": "pretrained SlideChat backbone kept fixed."
+  },
+  {
+   "claim": "SlideJev gives the same answer under all four option orders on all three benchmarks, while baselines change answers when options are reordered.",
+   "page": "6",
+   "quote": "SlideJev maintains perfect consistency across all"
+  },
+  {
+   "claim": "Replacing parallel inputs with joint prompting and option-letter generation lowers the three-dataset mean accuracy from 62.77% to 55.24% and consistency from 100% to 33.26%.",
+   "page": "7",
+   "quote": "w/o parallel inputs 55.24 −5.15 33.26 +2.37 +14.44"
+  },
+  {
+   "claim": "Keeping parallel inputs but replacing the Jev score with generated numeric support keeps consistency near 100% but lowers mean accuracy to 46.88% (vs 62.77% full model, which gains +9.00 pp over mismatched and +14.65 pp over image-free inputs).",
+   "page": "7",
+   "quote": "Generative readout 46.88 0.00 99.88 +1.47 +12.82"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "option-order sensitivity in generative VLM baselines (e.g. SlideChat drops 7.22 pp on TCGA overall)",
+  "weak visual dependence: small accuracy loss with mismatched or no image",
+  "SlideJev itself weak on BCNB histologic grade (43.78% vs 58.82% for GPT-6.1-sol)"
+ ],
+ "notes_for_review": "New element is a Jev-style readout (support-minus-reject log-likelihood over K separate, label-free prompts) combined with trained gated visual injection on a frozen pathology VLM; order invariance is guaranteed by construction, so 100% consistency is expected rather than an empirical surprise. The headline metric is the four-order mean, which favours an order-invariant method: under the original order SlideChat scores 74.07% on TCGA overall (66.85 + 7.22), above SlideJev's 69.53%, and on BCNB the margin over GPT-6.1-sol is 0.35 pp. No seeds, confidence intervals, calibration, latency or cost are reported, although the method needs K forward passes (two suffixes each) per question. The decision-model gain cannot be separated cleanly from the extra training of visual modules, although the generative-readout ablation (46.88% vs 62.77%) points to the readout mattering."
+}

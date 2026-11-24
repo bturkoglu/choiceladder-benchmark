@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2610.22407",
+ "title": "Towards Adaptive and Real-Survey-Aligned Simulated Urban Mobility Behaviour of Generative Agents",
+ "authors": [
+  "Yves Bru",
+  "Kamaldeep Singh Oberoi",
+  "Benoit Gaudou"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-1.13 TypeSafe (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "prompting_only",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "transport mode choice in agent-based urban mobility simulation",
+ "tasks_benchmarks": [
+  "Toulouse 2023 household travel survey (EMD, CEREMA): modal split of 3,299 trips by 1,000 synthetic personas, scored with a composite JSD/EMD divergence over strata",
+  "Trip-level agreement on 9,621 reported survey trips (accuracy as probability mass on reported mode, cross-entropy, per-mode recall)",
+  "Unforeseen-event scenario (engine noise) with a paired exposed/control agent, using Gemini 3.1/3.5 only"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With a tuned prompt, Jev scores 3.65 on the modal-split composite, inside the 3.43–4.38 range of the survey-fitted reference models. On trip-level accuracy it gets 64.1%, against 72.0% for LightGBM and 66.7% for the all-car baseline.",
+  "page": "9",
+  "quote": "On the evaluation population, Jev (tuned prompt) scores 3.65, inside the range of the four reference models. No paired composite interval separates it from any of them."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The authors say the Jev classifier gives strong results without generating output text.",
+   "page": "1",
+   "quote": "The recently released Jev-1.13 TypeSafe classifier gives surprisingly great results, showing that generating output text is not necessary."
+  },
+  {
+   "claim": "Prompt tuning moved Jev's composite from 13.75 to 3.65, the largest gain of the four text-based models.",
+   "page": "8",
+   "quote": "Jev (tuned prompt) gains 10.10 points (13.75 to 3.65)."
+  },
+  {
+   "claim": "Under the minimal prompt, Jev trails Gemini 3.5 by almost seven composite points.",
+   "page": "9",
+   "quote": "Under the minimal prompt, however, it scores 13.75, almost seven points behind Gemini 3.5 under the same prompt."
+  },
+  {
+   "claim": "Trip by trip, Jev (tuned) is less accurate than the all-car baseline, even though its modal split is within the reference range.",
+   "page": "10",
+   "quote": "On individual accuracy, Jev trails the all-car baseline by 2.6 points (95 % interval 1.1 to 4.1), while its composite reaches the range of the reference models (Section 4.4)."
+  },
+  {
+   "claim": "Jev over-predicts walking at the expense of public transport.",
+   "page": "10",
+   "quote": "It over-predicts walking at the expense of public transport."
+  },
+  {
+   "claim": "For one measured route-decision workload, Jev cost about 50 times less than tuned Gemini 3.5.",
+   "page": "13",
+   "quote": "one measured workload of route decisions costs about $1 with Jev and about $50 with Gemini 3.5 (tuned prompt), at the API rates recorded in 2026."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The tuned prompt is not independent of the survey, because each wording was kept only if it brought the shares closer to the survey on the training population.",
+   "page": "9",
+   "quote": "The prompt is not independent of the survey, since each wording was kept for bringing the shares closer to it on the training population."
+  },
+  {
+   "text": "On the training population, Jev lies above the reference range. The person-resampling intervals do not cover this variation, so gaps under one point are not ranked.",
+   "page": "9",
+   "quote": "On the training population, on which its prompt was tuned, Jev lies 0.76 points above their range"
+  },
+  {
+   "text": "The findings are limited to the Toulouse area and the survey conditions. The event test was run once, on one agent.",
+   "page": "12",
+   "quote": "The event is played once, on one agent, and no survey records how residents reacted to it."
+  }
+ ],
+ "failure_modes_found": [
+  "a modal split that matches the survey hides poor trip-level accuracy (Jev tuned is below the all-car baseline)",
+  "over-prediction of walking at the expense of public transport",
+  "poor probability quality: Jev's cross-entropy (0.464 tuned, 0.551 minimal) is the worst of the decision-makers with reported values",
+  "strong dependence on the prompt: the minimal-prompt Jev is far behind Gemini 3.5",
+  "no model fits the 15–19 age stratum"
+ ],
+ "notes_for_review": "This is an application benchmark in which Jev, a closed typed classifier, is one of 15 decision-makers for mode choice, next to three LLMs and four survey-fitted models (MNL, LightGBM, KLR, RF). The evidence is reasonably careful: a held-out evaluation population, three seeds, paired intervals that resample persons, and released code. But only one city's survey is used, and Jev's in-range composite depends on a prompt tuned toward survey aggregates. The abstract's 'surprisingly great results' line is stronger than the trip-level data supports, since Jev (tuned) is below all four reference models and the all-car baseline on individual accuracy. The event experiment used Gemini only, not Jev, and the cost figure comes from a single workload."
+}

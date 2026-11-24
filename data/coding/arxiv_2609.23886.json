@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2609.23886",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "domain_shift_transfer",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

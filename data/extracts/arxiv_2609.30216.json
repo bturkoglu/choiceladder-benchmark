@@ -1,0 +1,106 @@
+{
+ "key": "arxiv_2609.30216",
+ "title": "Jev in the Wild: A Data-Driven Analysis of the Jev Model’s Functionality, Applications and Ecosystem",
+ "authors": [
+  "Guoming Ling",
+  "Muen Xue",
+  "Zijian Ye"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Mining study of 2,170 public GitHub repositories using Jev (collected up to 2026-09-22); no task benchmark"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In the first week after Jev's release, 1,865 new GitHub repositories used it and gained 43,750 stars; 305 existing repositories also integrated it, giving 2,170 projects in total.",
+  "page": "1",
+  "quote": "1,865 new GitHub repositories and gaining 43,750 stars."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Attribute judgment is the most common decision purpose, found in 77% of projects.",
+   "page": "3",
+   "quote": "mon, appearing in 77% of projects, followed by"
+  },
+  {
+   "claim": "Most projects use at least two of the three interfaces (Choice, Noul, Score), and 36.8% use all three.",
+   "page": "3",
+   "quote": "Most projects use at least two interfaces, and 36.8%"
+  },
+  {
+   "claim": "GitHub stars are concentrated in Routing & Automation, which receives 41.4% of all stars.",
+   "page": "3",
+   "quote": "ceives 41.4% of all stars, with Model & Tool Rout-"
+  },
+  {
+   "claim": "Public attention, measured by stars, does not track the number of projects per category.",
+   "page": "4",
+   "quote": "Thus, public attention does not"
+  },
+  {
+   "claim": "Attribute judgment is the leading purpose in six of the eight application categories.",
+   "page": "4",
+   "quote": "attribute judgment remains the leading purpose in"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The analysis is a snapshot taken on 2026-09-22, and usage patterns may change as the ecosystem evolves.",
+   "page": "5",
+   "quote": "First, our analysis provides a snapshot of the Jev"
+  },
+  {
+   "text": "Only public GitHub repositories are covered; private and commercial uses are out of scope.",
+   "page": "5",
+   "quote": "includes only public GitHub repositories. Private"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a repository-mining study of how developers use Jev. It does not evaluate decision quality, accuracy, latency or cost. Project inclusion and all labels (domain, purpose, interface) were produced by a GPT-6 Luna Max agent and checked by a second agent, with no reported human validation or agreement statistic, so the percentages depend on unverified LLM annotation. Stars are used as a demand proxy, and the dataset is described but no release link is given. It is useful only as context on adoption patterns, not as evidence about performance."
+}

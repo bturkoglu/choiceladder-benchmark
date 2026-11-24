@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.08325",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "other"
+ ],
+ "benchmarks": [
+  "MS MARCO"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

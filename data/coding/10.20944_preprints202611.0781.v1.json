@@ -1,0 +1,37 @@
+{
+ "key": "10.20944_preprints202611.0781.v1",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "multilingual_drop",
+  "miscalibration_overconfidence",
+  "prompt_injection_hijack",
+  "domain_shift_transfer",
+  "ordinal_or_score_collapse",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "AG News",
+  "DAIR Emotion",
+  "Banking77",
+  "CLINC150",
+  "MASSIVE",
+  "XNLI",
+  "SST-5",
+  "ToxicChat",
+  "deepset prompt-injection",
+  "RVL-CDIP-N",
+  "MMMU-Pro"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

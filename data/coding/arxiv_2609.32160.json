@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2609.32160",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "option_order_or_wording",
+  "input_length_or_context",
+  "prompt_injection_hijack",
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "JudgeBench",
+  "RM-Bench",
+  "RewardBench",
+  "ContractNLI",
+  "tau2-bench",
+  "BFCL",
+  "ScienceQA",
+  "RadEvalExpert",
+  "CallScreenBench",
+  "JevBench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

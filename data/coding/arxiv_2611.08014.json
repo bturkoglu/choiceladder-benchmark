@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.08014",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "SciFact"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

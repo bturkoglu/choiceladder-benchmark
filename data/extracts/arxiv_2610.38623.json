@@ -1,0 +1,118 @@
+{
+ "key": "arxiv_2610.38623",
+ "title": "Cross-Primitive Consistency in Jev",
+ "authors": [
+  "Xu Liu",
+  "Guikun Chen",
+  "Kanzhi Wu",
+  "Wenguan Wang"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JevK5-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "general (hallucination detection, safety moderation, abstention/answerability, news topic classification)",
+ "tasks_benchmarks": [
+  "PRIMACONS (new four-axis benchmark)",
+  "HaluEval",
+  "PKU-SafeRLHF",
+  "AbstentionBench",
+  "AG News"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "All three JevK5 sizes give inconsistent decisions when the same input is asked through different query formats. The gap between positive and reversed binary queries predicts decision errors with ROC-AUC 0.91. On the held-out Axis IV, a residual calibrator on JevK5-2B cuts TV(pr,pn) from 0.439 to 0.182 and raises raw-label accuracy from 84.90% to 87.42%.",
+  "page": "7",
+  "quote": "to 0.182 (-58.57%) while raw-label accuracy rises from"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The gap between positive and reversed binary queries predicts decision errors with ROC-AUC 0.91.",
+   "page": "4",
+   "quote": "predicting decision error from the residual (AUC = 0.91)."
+  },
+  {
+   "claim": "Choice and Noul agree fairly well at the coarse safety level, but their disagreement grows sharply at the 6-class and 12-class levels (JevK5-4B).",
+   "page": "5",
+   "quote": "spikes to DM = 0.5329 and DF = 0.6323. This reveals that while primitives might agree on top-level abstractions,"
+  },
+  {
+   "claim": "Abstention decisions flip depending on whether they are asked through Choice or Noul; for JevK5-4B the hard-label conflict rate is 26.69%.",
+   "page": "5",
+   "quote": "hard-label conflict rate reaches K = 26.69%, accompanied by an accuracy gap of 0.1083."
+  },
+  {
+   "claim": "Adding neutral description text to the choice labels changes the Choice probability distribution.",
+   "page": "6",
+   "quote": "adding descriptive text shifts the Choice distribution"
+  },
+  {
+   "claim": "The residual calibrator adds little inference time.",
+   "page": "7",
+   "quote": "C PRC introduces only a +0.75% additional"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "polarity sensitivity (positive vs reversed binary query not complementary)",
+  "inconsistency between binary and multiple-choice primitives",
+  "probability-mass inflation at finer label granularity (hierarchy incoherence)",
+  "abstention decision depends on elicitation format",
+  "sensitivity to neutral label descriptions",
+  "binary-to-multiclass projection mismatch"
+ ],
+ "notes_for_review": "This is a consistency audit of one model family, JevK5 at 2B, 4B and 9B, built from four public datasets. It also proposes a small residual calibrator that is trained with gold labels on top of the frozen backbone. The paper does not compare against generative LLMs, encoders or other decision models; the calibrator is compared only with the raw Jev model. Most accuracy gains come from supervised training on the same task (e.g. 77.67% to 98.48% in-domain on Axis II), so they say little about out-of-the-box use. The numbers have some problems: the abstract reports '+2.97%' for 84.90 to 87.42, which is a relative gain (page 2 reports the absolute gain as +2.52 points). Some metrics also get worse with the calibrator, e.g. the Axis III gap GA for JevK5-2B (0.1884 to 0.2260) and out-of-domain TV(pr,pd) for JevK5-2B and JevK5-9B. There is only one held-out domain, with no seeds, confidence intervals or statistical tests, and no limitations section."
+}

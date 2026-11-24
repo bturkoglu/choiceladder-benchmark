@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2610.20634",
+ "title": "Jev-as-a-Judge for RAG Claim Verification: Confidence-Gated Cascading Between a Non-Generative Verifier and a Frontier LLM",
+ "authors": [
+  "Alden Do Rosario",
+  "Kirollos Atef"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe, jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "RAG grounded claim verification / factuality checking",
+ "tasks_benchmarks": [
+  "LLM-AggreFact dev split (495 claims, 45 from each of 11 component datasets: AggreFact-CNN, AggreFact-XSum, ClaimVerify, ExpertQA, FactCheck-GPT, LFQA, RAGTruth, Reveal, TofuEval-MediaS, TofuEval-MeetB, Wice)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 495 paired LLM-AggreFact claims, Jev scored 73.27 macro-balanced accuracy and GPT-6 Astra 73.83, a difference of -0.56 points (95% CI [-5.6, 4.5], McNemar p = 0.49). Jev cost 187 times less ($0.048 vs $8.93 per 1k claims).",
+  "page": "1",
+  "quote": "the two systems are statistically indistinguishable on the metric this task is conventionally scored by, a paired difference of −0.56 points, Jev minus Astra, at a 187-fold cost difference."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The two systems tie on accuracy, but they disagree on 15.2% of claims, and Jev passes clearly more of the claims annotators marked unsupported (23.2% vs 14.1%). This gap survives Holm correction.",
+   "page": "1",
+   "quote": "the systems disagree on 15.2% of claims, and the cheaper one admits 23.2% of the claims annotators marked unsupported against the frontier model’s 14.1%."
+  },
+  {
+   "claim": "A Jev-first cascade costs about 3 times less than Astra alone. A random-escalation control with the same budget does as well, so the saving comes from the share of claims escalated, not from the confidence signal.",
+   "page": "1",
+   "quote": "a matched random-escalation control at in-sample thresholds, spending the same budget by coin flip, does as well, so what buys the saving is the escalation share and not the probability that picks what to escalate."
+  },
+  {
+   "claim": "Jev's native probability ranks claims well (AUROC 0.868) but separates its own errors from its correct answers only moderately (selective AUROC 0.722).",
+   "page": "11",
+   "quote": "Scored against whether Jev itself was right, the confidence c = max(p, 1 − p) reaches a selective AUROC of 0.722"
+  },
+  {
+   "claim": "Choosing the threshold in sample adds 1.72 points of optimism compared with out-of-fold cross-fitting.",
+   "page": "15",
+   "quote": "Choosing the escalation threshold on the same 495 claims the cascade is scored on returns 75.82 macro-balanced accuracy, against 74.10 when the threshold is chosen out of fold."
+  },
+  {
+   "claim": "The frontier model gives no token log-probabilities, so it cannot act as a probability-based router. Only a cheap-first cascade is possible.",
+   "page": "11",
+   "quote": "Astra reports no probability, at either reasoning budget: asked for token logprobs the provider returns a 400 for this model class"
+  },
+  {
+   "claim": "When Jev is used alone and abstains below its confidence gate, it trades coverage for a tighter guard. At the tightest gate it answers 35.2% of claims with 2.1% false verification.",
+   "page": "12",
+   "quote": "At the tightest gate it answers 35.2% of claims with verified precision 97.1% and false verification 2.1%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No equivalence test was run. The tie means no difference was detected, not that the systems are equivalent.",
+   "page": "8",
+   "quote": "We therefore claim no equivalence: no margin was fixed in advance and no two-one-sided-tests procedure was run"
+  },
+  {
+   "text": "Each configuration was run once. Two passes of Jev differ by more than the headline gap.",
+   "page": "18",
+   "quote": "Each arm ran once; the frontier repeat covers only rows reporting no internal reasoning, and an earlier Jev pass flipped 7 verdicts, 0.8 points lower."
+  },
+  {
+   "text": "Contamination cannot be excluded, and the frontier side is a single model family run under an instruction that forbids reasoning.",
+   "page": "18",
+   "quote": "Contamination cannot be ruled out, and the frontier side is one model family at two efforts under one instruction forbidding reasoning, with no provider-default run."
+  }
+ ],
+ "failure_modes_found": [
+  "higher false-verification rate (more permissive guard) at matched accuracy",
+  "miscalibration: under-confident in the lower half of the scale, over-confident near the top; 10 confidently wrong claims at the probability boundary",
+  "weak discrimination of own errors (selective AUROC 0.722) limits routing",
+  "run-to-run variation of the decision model (7 flipped verdicts, 0.8 points) exceeds the headline gap",
+  "winner changes with the metric (macro BAcc vs raw accuracy vs macro F1)",
+  "a prompt-parity edit to the baseline reversed the sign of the headline comparison",
+  "per-dataset advantage swings in both directions (e.g. ExpertQA +14.4, AggreFact-CNN -20.1)"
+ ],
+ "notes_for_review": "This is a careful paired evaluation of one closed-API non-generative decision model (Jev 1.13.0) against GPT-6 Astra on 495 LLM-AggreFact dev claims. Accuracy is tied at a 187-fold modelled cost difference, but the decision model lets through significantly more unsupported claims. The statistics are unusually honest: bootstrap CIs, exact McNemar with Holm correction, cross-fitted thresholds and a random-escalation control. The sample is small, each arm ran once, no latency was measured, and the authors run a commercial claim-verification product (they are customers of both vendors, not affiliated with either). The data are on a public dev split, contamination is possible, the paper is an arXiv preprint, and the cost advantage partly reflects vendor pricing policy rather than architecture."
+}

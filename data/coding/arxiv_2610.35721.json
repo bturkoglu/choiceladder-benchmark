@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.35721",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "TrialGPT",
+  "MIMIC-III-Ext-Synthetic-Clinical-Trial-Questions",
+  "MIMIC-IV-Ext-Apixaban-Trial-Criteria-Questions"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

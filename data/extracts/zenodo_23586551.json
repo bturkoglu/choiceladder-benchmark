@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_23586551",
+ "title": "HUKM: pre-registration of a zero-shot evaluation of decision models on Arabic classification tasks",
+ "authors": [],
+ "date": "2026-10-23",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "every vendor and Arabic decision model of the same generation (not named in the abstract)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "43 Arabic classification tasks with licensed public data",
+  "dialect-against-MSA comparison"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a pre-registration that fixes hypotheses, tests and analysis code before any evaluation item is scored.",
+  "page": "abstract",
+  "quote": "It fixes the hypotheses, tests, exclusions, templates (hashed), evaluation subsets, pinned systems and analysis code before any evaluation item is scored."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study plans a zero-shot comparison of typed decision models (Jev 1.13.0 and 1.14.0 and same-generation vendor and Arabic decision models) against Arabic-centric LLMs and two open LLM families on 43 Arabic classification tasks.",
+   "page": "abstract",
+   "quote": "a zero-shot comparison of typed decision models (Jev 1.13.0 and 1.14.0 and every vendor and Arabic decision model of their generation), Arabic-centric LLMs and two open LLM families on 43 Arabic classification tasks with licensed public data"
+  },
+  {
+   "claim": "The design includes a comparison of dialectal Arabic against Modern Standard Arabic.",
+   "page": "abstract",
+   "quote": "with a dialect-against-MSA comparison"
+  },
+  {
+   "claim": "Hypotheses, tests, exclusions, hashed templates, evaluation subsets, pinned systems and analysis code are fixed before scoring.",
+   "page": "abstract",
+   "quote": "It fixes the hypotheses, tests, exclusions, templates (hashed), evaluation subsets, pinned systems and analysis code before any evaluation item is scored."
+  },
+  {
+   "claim": "The archive releases code, frozen templates, the pre-registration and experiment records, but no dataset text.",
+   "page": "abstract",
+   "quote": "The archive holds the code, the frozen templates, the pre-registration (research/prereg/) and every experiment record; no dataset text."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a pre-registration only; it contains no results, so it can be cited for evaluation design (pre-registered, pinned systems, hashed templates, dialect vs MSA split) but not for any performance claim. Its strength is procedural transparency with a fixed commit hash. Authors, model access type, readout method, metrics and vendor affiliation are not stated in the abstract. Check later whether a results paper follows."
+}

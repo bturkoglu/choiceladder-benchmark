@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2610.19596",
+ "title": "JevCoder: When Does Decision Delegation Pay Off in Code Repair?",
+ "authors": [
+  "Jiahao Zhang",
+  "Yifan Zhang",
+  "Yu Huang"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0 endpoint, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (Convai Innovations, multilingual checkpoint; offline replay only)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "ranking"
+ ],
+ "domain": "agents/tool gating (software engineering: repository-level code repair agents)",
+ "tasks_benchmarks": [
+  "SWE-bench Verified (200-task sample)",
+  "SWE-Bench Pro Verified (200-task sample)",
+  "SWE-bench Verified + SWE-Bench Pro v2 submitted-patch outcomes (1,192 records, 343 tasks)",
+  "file relevance ranking",
+  "code-snippet selection recall",
+  "repair-state judgments (code located, issue reproduced, stalled repair, post-edit check)",
+  "repeated-command recognition",
+  "successful-check signal",
+  "command blocking replay"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Compared with unguided repair, JevCoder cut mean repair-model token use by 21.6% to 50.6% across three repair models, with higher observed repair rates. For example, Qwen3.8-27B went from 45.00% to 46.75% repaired and from 1.495M to 0.739M tokens per task.",
+  "page": "8",
+  "quote": "JevCoder 46.75 (+1.75) 0.739 † 0.739 (−50.6%) 641.3 (−33.6%)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On binary file relevance, Jev's top-ranked file was in the reference patch for 75.9% of tasks, against 29.0% for Qwen3.5-2B read through its log-probabilities.",
+   "page": "5",
+   "quote": "File relevance (Binary) Top-1 hit (%) ↑ 75.9 29.0 +46.9 Qwen3.5-2B"
+  },
+  {
+   "claim": "On repair-state judgments Jev ranked states slightly better than same-model log-prob judging. Its clearest result was on stalled-repair detection (pooled AUROC 0.968 vs 0.931).",
+   "page": "5",
+   "quote": "Stalled repair AUROC ↑ 0.968 0.931 +0.037 DeepSeek/Qwen"
+  },
+  {
+   "claim": "Jev was worse than DeepSeek at predicting whether a patch would pass the official tests (binary AUROC 0.595 vs 0.684).",
+   "page": "5",
+   "quote": "Patch outcome (Binary) AUROC ↑ 0.595 0.684 −0.090 DeepSeek"
+  },
+  {
+   "claim": "Same-model judging also cut tokens. Once its own judging tokens were added, however, it used more in total than JevCoder (Qwen: 0.964M vs 0.739M per task).",
+   "page": "8",
+   "quote": "Same-model judging 45.25 (+0.25) 0.673 0.291 0.964 (−35.5%) 818.4 (−15.2%)"
+  },
+  {
+   "claim": "Not every intervention helped. Command blocking with Qwen lowered the repair rate by 2.78 points and was not adopted.",
+   "page": "6",
+   "quote": "Command blocking Qwen 72 −2.78 −0.195 —"
+  },
+  {
+   "claim": "In offline replay, the open decision model Laya ranked a reference file first on only 7 of 162 tasks, against 123 for Jev.",
+   "page": "15",
+   "quote": "to the reference patch in seven tasks, compared"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "There is one Jev version, three repair models, 400 tasks and one agent framework.",
+   "page": "9",
+   "quote": "We evaluate JevCoder with one version of Jev and"
+  },
+  {
+   "text": "Each task and condition was run once, so run-to-run variance is not estimated.",
+   "page": "9",
+   "quote": "one run, so we do not estimate run-to-run variance."
+  },
+  {
+   "text": "File relevance and repair-state labels are proxies set by program rules, not by semantic correctness.",
+   "page": "9",
+   "quote": "rules rather than semantic correctness"
+  }
+ ],
+ "failure_modes_found": [
+  "weak discrimination when the answer must be inferred (patch-outcome prediction)",
+  "better file ranking did not translate into better repair (Score-based file recommendations failed the repair-loss criterion)",
+  "command blocking cannot suggest an alternative and reduced the repair rate",
+  "open decision model Laya near random on code location (AUROC 0.491) under an 8k input limit",
+  "same-model logprob readout needs an upper-bound score when YES is missing from the top-20 tokens"
+ ],
+ "notes_for_review": "This is a careful application study. A closed decision-model API (Jev) gives probability-only judgments, and program rules use them in a coding-agent workflow. The comparisons are against unguided repair and against the same repair model read through its answer-token log-probabilities. Token and runtime savings have paired bootstrap CIs that exclude zero, but repair-rate gains are small (+1.0 to +2.75 pp) and their CIs include zero. Each condition was run once. Thresholds and components were chosen on replays of the same 400 evaluation tasks, which weakens the held-out claim for the full workflow. No author affiliation with TypeSafe is stated, the judge is a commercial black box, and Jev was clearly weaker on patch-outcome prediction."
+}

@@ -1,0 +1,185 @@
+{
+ "key": "arxiv_2611.18629",
+ "title": "Decision 1.0: Towards Open Decision Foundation Models",
+ "authors": [
+  "Xunzhuo Liu",
+  "Haichen Zhang",
+  "Andy Luo",
+  "Huamin Chen",
+  "Xue Liu",
+  "Bowei He"
+ ],
+ "date": "2026-09-22",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Kai-0.6B (own)",
+   "access": "open_weights",
+   "params": "0.57B",
+   "base_model": "Vela Encoder (mmBERT/ModernBERT)"
+  },
+  {
+   "name": "Lex-0.6B (own, workflow specialist)",
+   "access": "open_weights",
+   "params": "0.57B",
+   "base_model": "earlier Kai checkpoint"
+  },
+  {
+   "name": "Eos-0.8B (own)",
+   "access": "open_weights",
+   "params": "0.75B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Sol-2B (own)",
+   "access": "open_weights",
+   "params": "1.88B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "Nox-4B (own)",
+   "access": "open_weights",
+   "params": "4.21B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Lux-9B (own)",
+   "access": "open_weights",
+   "params": "7.94B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Jev 1.13.0 (baseline)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya English / Laya Multilingual (baseline)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider 2B (baseline)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B / Kev-4B / Kev-9B (baseline)",
+   "access": "open_weights",
+   "params": "0.8B / 4B / 9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (agents/workflow control, routing; workflow specialist covers customer service, invoices, security incidents, agent traces)",
+ "tasks_benchmarks": [
+  "Common decision benchmark: 3,766 decisions over 54 task slices in five panels (Decisions, Composition, Reading, Inference, Transfer), English and Chinese",
+  "Reading: BoolQ, Belebele (English/Chinese)",
+  "Inference: Cosmos QA, SQuAD 2.0 answerability, SNLI, QASC",
+  "Transfer: Kev evaluation suite (1,046 answerable examples)",
+  "typed-decisions workflow test (2,000 judgments, 400 state groups)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Lux-9B scores 84.17% on Decisions and 91.25% on Inference, the best of 15 systems on those panels, but ranks second overall (77.22%) behind Jev 1.13.0 (81.05%).",
+  "page": "8",
+  "quote": "Lux leads Decisions and Inference among the 15 systems in Table 2, at 84.17% and 91.25%, and ranks second by the published Overall score."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Fine-tuning Qwen3.5-9B into Lux raises Decisions and Inference accuracy by about 10 to 12 points over the untuned model read through answer-letter logits.",
+   "page": "8",
+   "quote": "Relative to its untuned Qwen3.5-9B reference, these are gains of 10.26 and 11.67 percentage points."
+  },
+  {
+   "claim": "The closed Jev service still leads overall and on composition, reading and transfer, by a wide margin on composition.",
+   "page": "8",
+   "quote": "Jev leads Overall, Composition, Reading, and Transfer; Lux remains 13.62 points behind it on Composition and 9.56 on Transfer."
+  },
+  {
+   "claim": "Adaptation can reduce existing abilities: Nox loses reading accuracy compared with its base model.",
+   "page": "8",
+   "quote": "Nox’s reading accuracy falls 8.91 points below its untuned reference."
+  },
+  {
+   "claim": "The workflow specialist Lex is slightly ahead of the Laya specialist, but the gap is not statistically significant.",
+   "page": "8",
+   "quote": "Lex reaches 78.15% accuracy versus 76.60% for the official Laya specialist."
+  },
+  {
+   "claim": "Lux is calibrated worse than Jev, and its ECE is higher than Kev-9B's.",
+   "page": "8",
+   "quote": "Lux is close to Kev-9B in Brier score and negative log likelihood, but has higher calibration error."
+  },
+  {
+   "claim": "The authors do not claim a latency advantage from skipping text generation.",
+   "page": "5",
+   "quote": "eliminating output-token generation alone does not establish a latency advantage over a one-token generative classifier."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The benchmark was seen repeatedly during development, so it is not a fresh blind test.",
+   "page": "8",
+   "quote": "Because much of the benchmark was observed repeatedly during development, these results characterize the released systems rather than establish performance on a fresh blind test."
+  },
+  {
+   "text": "There is no candidate-order invariance, and abstention is available only when the application supplies it as an option.",
+   "page": "9",
+   "quote": "Neither architecture enforces candidate-order invariance, and a closed candidate set cannot express an abstention outcome that the application has not supplied."
+  },
+  {
+   "text": "The Overall weights were chosen post hoc.",
+   "page": "12",
+   "quote": "The weights were chosen after observing results and provide a descriptive ranking."
+  }
+ ],
+ "failure_modes_found": [
+  "weak composition (interacting constraints, state updates)",
+  "weak transfer to an external suite",
+  "miscalibration on transfer despite temperature scaling",
+  "no candidate-order invariance (not tested)",
+  "capability trade-off after adaptation (reading drop for Nox)",
+  "abstention possible only if the application supplies it"
+ ],
+ "notes_for_review": "This is an open-weight family of six decision models (two encoders, four Qwen3.5 decoders with a candidate-scoring head) behind a Choice/Noul/Score interface, and the first open counterpart to Jev that has a common benchmark. The evidence is a single-run, system-level comparison. The benchmark was reused during development, the Overall weights were picked after seeing results, and the only significance test (Lex vs Laya) is not significant. All authors belong to the project whose models are evaluated, latency and cost are not measured, and untuned Qwen is read through letter logits rather than generated text."
+}

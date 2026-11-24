@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2611.05702",
+ "title": "TACT: A Pragmatic Approach to Qualitative Analysis with an AI Council",
+ "authors": [
+  "Rudrajit Choudhuri",
+  "Christian Bird",
+  "Carmen Badea",
+  "Anita Sarma"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "qualitative analysis / thematic coding in software engineering research",
+ "tasks_benchmarks": [
+  "Thematic coding of 256 Stack Overflow threads about GitHub Copilot against Zhang et al. (2023) manual labels (5 qualitative RQs; 192 evaluation threads, 183/182 reference labels)",
+  "Held-out human coding of 50 threads (human-council Cohen's kappa)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Final coding reached F1 0.71 (TACT-Lite) and 0.72 (TACT-Full, which adds Jev screening/flagging plus adversaries) against independent manual labels, versus F1 0.65 for a single GPT-5.6 baseline; the decision model's calls cost $0.24 for 256 threads.",
+  "page": "8",
+  "quote": "113 for the single-model baseline (recall 0.62, precision 0.68,"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev is used as a yes/no decision model returning a 0-1 probability that each code applies to each unit, both to pre-screen codes shown to coders and to flag low-scoring consensus assignments.",
+   "page": "5",
+   "quote": "a model trained to return calibrated probabilities, to answer a"
+  },
+  {
+   "claim": "Screening by the decision model kept 99% of the codes that reached consensus when coders saw every code.",
+   "page": "7",
+   "quote": "TACT -Lite, where the AI coders saw every code, 99% were"
+  },
+  {
+   "claim": "The decision model's screening requests (one per thread, scoring all 72 codes) cost $0.24 in total.",
+   "page": "8",
+   "quote": "scoring all 72 final codes, cost $0.24."
+  },
+  {
+   "claim": "TACT-Lite's candidate codebook matched 151 of 183 reference labels (F1 0.75); TACT-Full's matched 154 (F1 0.77).",
+   "page": "8",
+   "quote": "183 reference labels (recall 0.82, precision 0.68, F1 0.75), and"
+  },
+  {
+   "claim": "Both TACT variants beat the single-model baseline's F1 in most paired bootstrap resamples (97% and 99%).",
+   "page": "8",
+   "quote": "TACT -Lite and TACT -Full exceeded the baseline’s F1 in 97%"
+  },
+  {
+   "claim": "On 50 held-out threads, the council's coding agreed with the authors' coding at Cohen's kappa 0.79 (Lite) and 0.85 (Full).",
+   "page": "8",
+   "quote": "the council’s coding agreed with ours at a Cohen’s κ of 0.79"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The validation dataset is public, so models may have seen it in training.",
+   "page": "10",
+   "quote": "Because our validation used a public dataset, the models"
+  },
+  {
+   "text": "The authors who coded the held-out sample also designed TACT.",
+   "page": "10",
+   "quote": "the held-out sample had designed TACT. Our mitigations were"
+  },
+  {
+   "text": "Single English-language forum; no claim of generality across corpora, languages or models.",
+   "page": "10",
+   "quote": "forum, so we do not claim that our results hold universally"
+  }
+ ],
+ "failure_modes_found": [
+  "screening dropped about 1% of codes that reached consensus without screening",
+  "shared model error not detectable by inter-coder agreement",
+  "anchoring of human reviewers by model output",
+  "possible training-data contamination",
+  "precision lowered by council codes finer-grained than reference categories"
+ ],
+ "notes_for_review": "The decision model (Jev 1.13) is one component of a multi-LLM thematic-coding pipeline: it pre-screens candidate codes per unit (threshold 0.10) and flags consensus assignments scored below 0.25 for human review. Its contribution is not isolated: TACT-Full adds both Jev and adversarial critique, so the small Full-vs-Lite gains (final F1 0.72 vs 0.71, median alpha 0.87 vs 0.77) cannot be attributed to the decision model, and no calibration or flag-precision metrics for Jev are reported. The only direct decision-model evidence is 99% screening recall and $0.24 cost; the vendor's claim of calibrated probabilities is cited from TypeSafe documentation, not tested."
+}

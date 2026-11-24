@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_24159726",
+ "title": "Cevra-ToolChoice-4B: A System Card for Probabilistic Tool Selection",
+ "authors": [
+  "Evgenii Evstafev"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Cevra-ToolChoice-4B (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Qwen3.5-4B base (pinned, decision-token scoring)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev (jev-latest via LLM7; docs list Jev 1.14.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "ToolBench-derived tool-choice set (Adorg/ToolBench mirror), 406-example held-out test split in 31 source groups, including a no-tool option"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 406 held-out examples, the fine-tuned model agreed with dataset labels on 98.03% of examples, against 78.57% for the base Qwen3.5-4B and 98.28% for Jev.",
+  "page": "1",
+  "quote": "The merged model agrees with dataset choices on 398/406 examples (98.03%), compared with 78.57% for the pinned base and 98.28% for Jev."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The model is a rank-16 LoRA adapter on Qwen3.5-4B trained with the Tinker decision-model soft-label objective.",
+   "page": "2",
+   "quote": "We fine-tuned a rank-16 LoRA adapter [5] using the Tinker Decision Model soft-label objective [3]."
+  },
+  {
+   "claim": "Mean distribution Brier scores against the soft targets were 0.02017 for Cevra, 0.29733 for the base model and 0.03755 for Jev.",
+   "page": "1",
+   "quote": "Their mean distribution Brier scores against the supplied soft targets are 0.02017, 0.29733 and 0.03755 respectively."
+  },
+  {
+   "claim": "Jev was the recorded label verifier for most test examples, so agreement with Jev is not an independent comparison.",
+   "page": "1",
+   "quote": "These labels are not independent human ground truth: Jev was recorded as verifier for 384/406 test examples."
+  },
+  {
+   "claim": "The Jev-minus-Cevra agreement difference was +0.25 points, and the group bootstrap interval [-4.03, +4.99] does not separate the two.",
+   "page": "2",
+   "quote": "The Jev-versus-Cevra paired difference in agreement on all 406 examples was +0.25 percentage points."
+  },
+  {
+   "claim": "The results measure agreement with dataset targets, not calibration or real tool-use performance.",
+   "page": "1",
+   "quote": "The results measure agreement with dataset targets and do not establish calibrated probabilities or real-world tool-use performance."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The test set is dominated by two-option cases (345/406), so results should not be extended to large or adversarial tool sets.",
+   "page": "1",
+   "quote": "the evaluation should not be generalized uncritically to large or adversarial tool collections."
+  },
+  {
+   "text": "The test split was exposed during development, so it is not a blind prospective evaluation.",
+   "page": "3",
+   "quote": "making this a held-out development-era test rather than a prospective blind evaluation."
+  },
+  {
+   "text": "Output probabilities can be confidently wrong; calibration and thresholds need separate assessment.",
+   "page": "3",
+   "quote": "Output probabilities may be confidently wrong."
+  }
+ ],
+ "failure_modes_found": [
+  "label circularity: the comparison model (Jev) helped build and verify the targets",
+  "soft targets are synthetic, so Brier does not measure real calibration",
+  "candidate order is part of the prompt and was not tested for sensitivity",
+  "tied maximum probabilities in the base model change denominators (406 vs 403)",
+  "base model fails badly on no-tool targets (11/64)"
+ ],
+ "notes_for_review": "A single-author system card for a 4B LoRA decision model that scores candidate tools, including a no-tool option, with one-pass label-token softmax. The gain over the base model is large (98.03% vs 78.57%), and most of it comes from no-tool cases, but the model only ties Jev. Jev also verified 384/406 labels, so that comparison is circular. The evidence is careful and openly hedged: group bootstrap over 31 groups, an exposed test set, mostly binary choices, no latency or cost data, and no order-sensitivity test."
+}

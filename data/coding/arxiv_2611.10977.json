@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.10977",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "judge_evaluator",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "BFCL",
+  "API-Bank"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

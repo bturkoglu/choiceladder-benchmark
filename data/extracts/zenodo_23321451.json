@@ -1,0 +1,145 @@
+{
+ "key": "zenodo_23321451",
+ "title": "SPLICE: When a Weaker LLM Ranker Helps a Strong Sequential Recommender",
+ "authors": [
+  "Bo-Chian Chen"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Clef-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev (hosted, System One API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Amazon Beauty (sequential recommendation, full ranking)",
+  "Amazon Toys",
+  "Amazon Sports",
+  "MovieLens-1M"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Clef-27B alone ranks worse than the frozen LLMDiRec retriever, but a seven-weight fusion of the two raises NDCG@10 by 12.1% on Beauty (0.0656) and 13.1% on Toys (0.0763) on all test users.",
+  "page": "1",
+  "quote": "Clef-27B alone ranks worse than the retriever, yet fusing the two (Splice) improves NDCG@10 by 12–13%, above the published FENRec and BSARec results on the same data"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Removing the decision-model score from the fusion removes almost all of the gain, so the gain comes from the decision model and not from popularity re-weighting.",
+   "page": "6",
+   "quote": "is due to the decision model, not to re-weighting popularity."
+  },
+  {
+   "claim": "On the same 1,000 users and GPU, single-pass Clef-27B scoring takes 0.51 s median per user, against 4.95 s for Qwen3-32B generating a ranking, and it is more accurate.",
+   "page": "8",
+   "quote": "answers in 0.51 s per user against 4.95 s"
+  },
+  {
+   "claim": "Qwen3-32B read out in a single pass through its candidate-label probabilities ranks as poorly as its generated ranking, and the fusion cannot use it. This points to post-training rather than the read-out as the source of the useful signal.",
+   "page": "8",
+   "quote": "as weak as the generated one (NDCG@10 0.0311 alone)"
+  },
+  {
+   "claim": "The closed hosted Jev model gives a larger fused gain (+15.5%) than Clef-27B. Smaller open decision models, LM likelihood, embedding similarity and a fine-tuned pointer head show no significant gain.",
+   "page": "9",
+   "quote": "model is stronger still (+15.5%), which indicates headroom for open"
+  },
+  {
+   "claim": "Fusion weights fitted on one dataset transfer to other datasets and to a second retriever, losing at most 0.7 percentage points of gain.",
+   "page": "6",
+   "quote": "applied unchanged to another dataset or to the other retriever lose"
+  },
+  {
+   "claim": "The decision model has an option-position bias: the probability it assigns depends on prompt position, and the pattern is partly tied to how the option labels are tokenised.",
+   "page": "7",
+   "quote": "probability 1/50 on average. Figure 3 shows that it does not: the"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Sports and ML-1M were run with only one retriever seed.",
+   "page": "9",
+   "quote": "ML-1M were run with one retriever seed only."
+  },
+  {
+   "text": "Domains with uninformative item text are out of scope, and on MovieLens-1M the gain is small and tail items lose.",
+   "page": "9",
+   "quote": "items lose, and domains with uninformative item text (e.g., Yelp"
+  },
+  {
+   "text": "Only the 27B open decision model gives a significant gain, and it needs about 57 GB of GPU memory and about 0.51 s per user.",
+   "page": "9",
+   "quote": "cant gain; it needs about 57 GB of GPU memory in bf16 and 0.51 s"
+  }
+ ],
+ "failure_modes_found": [
+  "option-position bias linked to label tokenisation",
+  "ranking sensitive to option order (Spearman 0.77 between two shuffles; same top-1 for 52% of users)",
+  "decision model alone worse than the ID retriever on every dataset",
+  "tail-item loss on MovieLens-1M",
+  "gain capped by retriever recall@50"
+ ],
+ "notes_for_review": "This paper uses an open decision model (Clef-27B) frozen, as one fused feature on top of a frozen sequential recommender. It evaluates by full ranking with no target injection, so retrieval misses count as misses. Evidence is fairly strong: four datasets, two retrievers, three retriever seeds, paired t-tests and bootstrap CIs, feature ablations, and a same-readout comparison with Qwen3-32B. Weaknesses: there is a single author, it is not peer reviewed, published baselines (FENRec, BSARec) were not rerun, some ablations use 1,000 users, and the K sensitivity check was run only with hosted Jev. The fused gain over the retriever is the headline result; as a stand-alone ranker the decision model loses to the retriever everywhere."
+}

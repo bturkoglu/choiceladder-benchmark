@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.13843",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "multilingual_drop",
+  "miscalibration_overconfidence"
+ ],
+ "benchmarks": [
+  "PolyRoute"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

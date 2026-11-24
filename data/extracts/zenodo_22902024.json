@@ -1,0 +1,139 @@
+{
+ "key": "zenodo_22902024",
+ "title": "当判定层的自报字段说谎：三个判定层的接入路径在相同条目上的代价、延迟与失效边界",
+ "authors": [],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya 0.3.4 (Convai Innovations; english / multilingual / typed-decisions checkpoints, via third-party laya-mcp 0.1.0 wrapper)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev 1.13 (typesafe/jev-1.13, via DSH plugin / OpenRouter route and direct HTTP route)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (judgement layer for long-horizon agents; claim-evidence verification)",
+ "tasks_benchmarks": [
+  "P19 constructed binary verification/calibration battery (1100 items, 5 difficulty levels x 220)",
+  "Authority-location battery (DECOY + filler + CORRECTION, n=48, forced-choice and prose arms)",
+  "Banking77 77-class intent classification (n=40 test utterances; P7 n=30)",
+  "CHAIN-AUDIT multi-hop chain verification (96 designed, 68 after truth repair)",
+  "Silent-truncation character sweep per checkpoint",
+  "Cross-lingual true/false probe (n=2/12/2)",
+  "Jev mock-provider 14-item calibration battery",
+  "P24 accumulating ledger run (3 sessions x 20 steps)",
+  "Cost/latency/state-window measurements"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3-4 LLM samples in two complementarity regimes; single elsewhere",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On a constructed 1100-item verification battery, the Laya judge scored 0.9909 when the answer was stated explicitly but only 0.3091 on no_support items (n=220 each), while the LLM scored 1.0000.",
+  "page": "2",
+  "quote": "任务上近乎完美（0.9909，n=220），在「必须注意到某物缺席或某处不匹配」的任务上塌缩"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Per-call cost of all three judgement layers is around 1e-5 USD, so cost is not the constraint; the most expensive LLM setting costs about 1.2 cents per 120-checkpoint run.",
+   "page": "4",
+   "quote": "三者都在 10⁻⁵ 美元量级，最贵的组合跑完一次运行的判断层约 1.2 美分。"
+  },
+  {
+   "claim": "The real separating axes are latency (p50 about 37 ms local Laya vs 671 ms LLM vs about 1.1 s remote Jev) and state window; the local judge saves time, not money.",
+   "page": "27",
+   "quote": "→ 这就是「本地小判定器」的真实卖点：不是省钱，是省时间。"
+  },
+  {
+   "claim": "The wrapper's truncation flag fires at 3,193 characters for all three Laya checkpoints even though their true clamps differ by a factor of two, so the flag is wrong in both directions.",
+   "page": "35",
+   "quote": "最锐利的一条：三个 checkpoint 的标志都在同一点 3,193 字符触发，而它们的真实钳位差 2 倍"
+  },
+  {
+   "claim": "Laya's probabilities on 1100 items have real discrimination (AUC 0.7136) but are poorly calibrated (Brier 0.2571 vs 0.2400 for a constant predictor, ECE 0.2259).",
+   "page": "2",
+   "quote": "0.745]）——分辨力真实存在，失效在校准而非信息。正确的表述是校准差：其 Brier"
+  },
+  {
+   "claim": "Option-order position bias was misread as capability: Laya accuracy was 0.125 with rendered order and 0.625 with shuffled order.",
+   "page": "21",
+   "quote": "→位置偏好被读成能力，且双向欺骗（权威值排首位时看起来 1.00，否则 0.125）。"
+  },
+  {
+   "claim": "In the 77-class intent regime, none of four LLM samples showed complementarity from the decision model; Delta_catch was negative every time.",
+   "page": "53",
+   "quote": "→ 裁定：在 4 次独立抽样中，没有一次显示互补；记录轮是最有利的一次，仍然是负的。"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All conclusions come from single-step judgements; autonomous long-horizon runs were not executed.",
+   "page": "3",
+   "quote": "所有结论来自单步判断的实测"
+  },
+  {
+   "text": "The calibration corpus is templated, so absolute accuracies are not capability estimates.",
+   "page": "49",
+   "quote": "语料模板化（5 模板 × 常量池）：绝对准确率不是能力估计"
+  },
+  {
+   "text": "The LLM hits the ceiling on verification items, so the corpus cannot discriminate the LLM.",
+   "page": "49",
+   "quote": "LLM 触顶（1.0000/1100）→ 本语料对 LLM 无区分度"
+  }
+ ],
+ "failure_modes_found": [
+  "silent truncation with fits: true and no warning (wrapper-level)",
+  "truncation flag wrong in both directions across checkpoints",
+  "probability field is P(chosen option), not P(true), flipping false answers (in both Jev wrapper and LLM)",
+  "conflicted/undecided verdicts unreachable; conflicting evidence reported as insufficient",
+  "absence read as support (no_support P(true)=0.5643)",
+  "explicit contradiction misjudged (explicit_contra 0.2727)",
+  "miscalibration (Brier worse than constant predictor)",
+  "option-order / position sensitivity",
+  "descriptive option keys leak taxonomy",
+  "no discrimination on non-English text (small n)",
+  "mock provider produces plausible-looking result tables",
+  "self-reported latency differs from wall clock",
+  "failures correlated with LLM failures (no complementarity)"
+ ],
+ "notes_for_review": "A measurement paper comparing a local non-autoregressive judge (Laya), a remote typed-decision API (Jev) and DeepSeek-V4.1-Flash as judgement layers; the decision models are far less accurate than the LLM, much faster locally, and cost is negligible for all three. The main contribution is evidence that self-reported fields (truncated, fits, probability, verdict vocabulary) are untrustworthy, and the authors attribute most of them to wrapper/access layers rather than engines. Evidence is mixed in strength: core P19 numbers (n=1100) have artifacts, but many figures are flagged by the authors as unverifiable, several retractions and restorations are documented, LLM arms are often single samples, and the paper's 'pre-declared' Holm rule and +0.10 gate are internal, not formally preregistered. The text is an assembled working draft with repeated paragraphs, no author names or date, and was truncated at page 59 in the supplied source; code/data release is not stated in the text read."
+}

@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.19811",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "reranker_retrieval",
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "WildGuardMix",
+  "Aegis",
+  "ATBench",
+  "SciDocs",
+  "StackOverflow (MTEB)"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

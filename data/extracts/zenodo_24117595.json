@@ -1,0 +1,84 @@
+{
+ "key": "zenodo_24117595",
+ "title": "laya_finetuned_B: fine-tuned Laya checkpoint used in \"Adaptive decision support under frozen rules: guarantees, failure modes, and component admission\"",
+ "authors": [],
+ "date": "2026-11-10",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Laya (convaiinnovations/laya, revision 55cf4c4), fine-tuned checkpoint laya_finetuned_B",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Laya (convaiinnovations/laya)"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "MacGyver-benchmark solvability",
+  "MacGyver-benchmark solution grading",
+  "PIQA"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No performance result is reported; the record releases a fine-tuned Laya checkpoint and states that six of seven model files match previously audited hashes.",
+  "page": "abstract",
+  "quote": "Six of the seven model files match the hashes recorded in the project's identity audit of 2026-11-04; questions.json was hashed at packaging."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The checkpoint is Laya fine-tuned on the training splits of MacGyver solvability, MacGyver solution grading, and PIQA.",
+   "page": "abstract",
+   "quote": "fine-tuned on the training splits of MacGyver-benchmark solvability and solution grading (Apache License 2.0) and PIQA (Academic Free License v3.0)."
+  },
+  {
+   "claim": "The checkpoint was used in Experiment G3 and in an earlier admission trial of a companion manuscript.",
+   "page": "abstract",
+   "quote": "It was used in Experiment G3 and in the earlier admission trial of the manuscript \"Adaptive decision support under frozen rules: guarantees, failure modes, and component admission\"."
+  },
+  {
+   "claim": "File identity was checked against an earlier audit; one file (questions.json) was only hashed at packaging time.",
+   "page": "abstract",
+   "quote": "Six of the seven model files match the hashes recorded in the project's identity audit of 2026-11-04; questions.json was hashed at packaging."
+  },
+  {
+   "claim": "The README documents training rows, files, and limits; LICENSE and NOTICE give terms and a modification notice.",
+   "page": "abstract",
+   "quote": "README.md gives the training rows, the files, and the limits; LICENSE and NOTICE give the terms and the modification notice."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an artifact deposit (a fine-tuned open-weights Laya checkpoint), not a study; it reports no results, metrics, or baselines. Its value is provenance: base revision, training data, licences, and hash checks are stated. One of seven files was not covered by the earlier identity audit. Evidence about decision-model performance must come from the companion manuscript, not this record."
+}

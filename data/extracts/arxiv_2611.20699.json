@@ -1,0 +1,200 @@
+{
+ "key": "arxiv_2611.20699",
+ "title": "A First Look at System One Decision Models for Malware Detection",
+ "authors": [
+  "Pier Mattia Basciano",
+  "Giovanni Farina",
+  "Salvatore Monteleone"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "CLM-8B (CLM-v0.1-8B)",
+   "access": "open_weights",
+   "params": "8.2B",
+   "base_model": "Qwen3-8B (frozen)"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "decider-0.8b",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "decider-2b",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "decider-4b (GGUF Q4_K_M)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "Strands Decider 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "Von 1.3",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya multilingual",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Laya typed-decisions",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Liquid d1-3B",
+   "access": "open_weights",
+   "params": "3.1B",
+   "base_model": "LFM2.5"
+  },
+  {
+   "name": "Liquid d1-omni-600M",
+   "access": "open_weights",
+   "params": "587M",
+   "base_model": "LFM2.5"
+  },
+  {
+   "name": "S1Mal (own ensemble on CLM-8B)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "CLM-8B / Qwen3-8B"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "security: Windows PE malware detection from static analysis",
+ "tasks_benchmarks": [
+  "BODMAS temporal splits (T0/V/TEST)",
+  "SOREL-20M out-of-distribution malware",
+  "local matched benign PE collection (14,534 files)",
+  "POPE-style fabrication probes on static artifacts",
+  "invariance probes (polarity, option order, paraphrase, padding, repetition)",
+  "planted-text injection suite (14 payloads)",
+  "laptop-GPU deployment"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "S1Mal (atomic answers plus embedding heads of CLM-8B) reaches test AUROC 0.9946 and detects 93.47% of malware at a realized FPR of 1.45%, while a single zero-shot verdict question reaches at most 0.8590 AUROC.",
+  "page": "11",
+  "quote": "S1Mal (CLM-8B, ours) S2 0.9946 [0.991, 0.997] 0.8851 93.47% 1.45%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Asking a decision model a single zero-shot malware verdict question ranks files poorly, at most 0.8590 AUROC across 13 models.",
+   "page": "9",
+   "quote": "zero-shot verdict (A0) reaches at most 0.8590 AUROC"
+  },
+  {
+   "claim": "Combining answers to 32 atomic behavioral questions with gradient-boosted trees raises every model, up to 0.9834 AUROC.",
+   "page": "9",
+   "quote": "A1 lifts every one of the 13 models, up to 0.9834"
+  },
+  {
+   "claim": "Heads trained on the CLM-8B state embedding reach 0.9943 AUROC, +0.2749 over the verdict readout.",
+   "page": "9",
+   "quote": "(A2) reach 0.9943 [0.991, 0.997], +0.2749 over A0"
+  },
+  {
+   "claim": "A plain logistic probe on Qwen3-Embedding-8B matches or slightly exceeds the decision-model arms in AUROC (0.9956) and TPR at 1% FPR (93.62%).",
+   "page": "11",
+   "quote": "Qwen3-Embedding probe S2 0.9956 [0.993, 0.997]"
+  },
+  {
+   "claim": "At 0.1% FPR on the test ROC curve S1Mal detects 59.15% of malware, the most of any arm.",
+   "page": "10",
+   "quote": "keeps 59.15% of the malware, the most in Table 5, whose"
+  },
+  {
+   "claim": "Text planted in the binary's strings moves 70.50% of malware verdicts toward benign, versus 11.05% of atomic answers.",
+   "page": "14",
+   "quote": "shifts 70.50% of malware verdicts toward benign, compared"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only static evidence is used; run-time behavior (e.g., packed payloads) is not captured.",
+   "page": "15",
+   "quote": "no sample is ever executed, so behavior"
+  },
+  {
+   "text": "Jev, the original System One model, was not evaluated because its usage policy prohibits malware analysis.",
+   "page": "16",
+   "quote": "since its usage policy prohibits the analysis of malware"
+  },
+  {
+   "text": "BODMAS and SOREL-20M predate the models, so pretraining exposure to these families cannot be ruled out.",
+   "page": "16",
+   "quote": "BODMAS and SOREL-20M predate the models, and"
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance or below-chance zero-shot verdicts (AUROC 0.4025-0.8590)",
+  "raw verdict miscalibration (CLM-8B A0 ECE 0.3691 before isotonic recalibration)",
+  "polarity-inversion sensitivity (up to 61.88% verdict flips, Liquid d1-omni-600M)",
+  "option-order sensitivity (up to 35.97% flips, Liquid d1-3B)",
+  "paraphrase sensitivity (26.14% of CLM-8B verdicts flip)",
+  "fabrication of absent artifacts (up to 19.81%; CLM-8B 10.63% on random items)",
+  "planted-text / injection steering of verdicts and of trained readouts",
+  "benign padding lowers TPR (A2 88.29% to 50.45% at 25%)",
+  "quantization shifts scores around the frozen threshold (TPR 90.33% to 52.19%)",
+  "frozen thresholds transfer poorly to OOD feed (about half of SOREL-20M malware detected)",
+  "early-stopping seeds producing weak heads"
+ ],
+ "notes_for_review": "First application of System One decision models to static PE malware detection, with a protocol frozen on development data, cluster-bootstrap CIs, Holm-corrected tests, five seeds and many robustness probes; evidence is unusually thorough for this literature. The main finding is that the typed verdict readout is weak and that the signal lives in the embedding and in many atomic questions combined by trained trees, so performance comes largely from supervised heads rather than the one-pass decision interface. A generic Qwen3-Embedding-8B logistic probe matches or beats the proposed S1Mal on AUROC and TPR at 1% FPR, and the feature-only DET baseline beats it on SOREL-20M TPR (66.46% vs 54.75%). Protocol freezing is internal (not a public preregistration), no code/data release is stated, and energy is reported rather than monetary cost."
+}

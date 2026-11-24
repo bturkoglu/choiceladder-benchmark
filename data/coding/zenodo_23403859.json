@@ -1,0 +1,43 @@
+{
+ "key": "zenodo_23403859",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "LocalLLaMA typed-decisions",
+  "DecisionBench",
+  "this-that",
+  "JudgeBench",
+  "fast-decisions",
+  "MASSIVE",
+  "Decision Index",
+  "FinancialPhraseBank",
+  "RAGTruth",
+  "TabFact",
+  "ContractNLI",
+  "Belebele",
+  "WinoGrande",
+  "BBH",
+  "TruthfulQA",
+  "BFCL",
+  "CLINC150",
+  "BANKING77",
+  "API-Bank",
+  "HellaSwag",
+  "Mind2Web",
+  "A-OKVQA",
+  "ScienceQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

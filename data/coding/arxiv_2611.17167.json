@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.17167",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "judge_evaluator",
+  "reward_signal",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "ALFWorld",
+  "WebShop"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

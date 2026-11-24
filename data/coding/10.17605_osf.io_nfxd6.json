@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_nfxd6",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [
+  "FadeBench"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

@@ -1,0 +1,65 @@
+{
+ "key": "10.13140_rg.2.2.26941.01760",
+ "title": "Az Evolving Hypergame Intelligence és a Kompozíciós Többfőkönyves Módszertan Szinergiája a Gemini Decisions API Támogatásával az Etikus Hackelésben",
+ "authors": [],
+ "date": "2026-11-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Gemini Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "security (ethical hacking)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is stated; only the title is available, which says the work combines Evolving Hypergame Intelligence with a compositional multi-ledger methodology, supported by the Gemini Decisions API, for ethical hacking.",
+  "page": "abstract",
+  "quote": "Az Evolving Hypergame Intelligence és a Kompozíciós Többfőkönyves Módszertan Szinergiája a Gemini Decisions API Támogatásával az Etikus Hackelésben"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work presents a combination of Evolving Hypergame Intelligence and a compositional multi-ledger methodology, supported by the Gemini Decisions API, applied to ethical hacking.",
+   "page": "abstract",
+   "quote": "Az Evolving Hypergame Intelligence és a Kompozíciós Többfőkönyves Módszertan Szinergiája a Gemini Decisions API Támogatásával az Etikus Hackelésben"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only the Hungarian title is available; no abstract, authors, methods or results were provided, so only one key claim could be extracted instead of the required 3 to 6. The title names the Gemini Decisions API as supporting an ethical-hacking methodology, but how the decision model is used, and whether it is evaluated at all, is not stated. The DOI prefix 10.13140 indicates a ResearchGate deposit, so it is treated as not peer reviewed. Weak evidence; it should be included only as a mention of Gemini Decisions in a security setting, or excluded if full text cannot be obtained."
+}

@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2609.33671",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "SafetyBench-ZH"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

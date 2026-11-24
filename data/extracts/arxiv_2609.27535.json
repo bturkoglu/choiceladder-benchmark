@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2609.27535",
+ "title": "KITE: Scaling Jev Population Experiments with Sparse Flagship Calibration",
+ "authors": [
+  "Hengyu Li"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe 'System One' model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary"
+ ],
+ "domain": "social-science behavioral simulation (survey/experiment response prediction, misinformation interventions)",
+ "tasks_benchmarks": [
+  "SocSci210 (TESS experiments; 37 held-out studies with intervention comparisons)",
+  "Arechar et al. 2023 COVID misinformation study, 16 countries (sharing and accuracy judgments)",
+  "Epstein et al. 2021 accuracy-prompt toolkit (9,070 participants, 5 waves)",
+  "B2 within-subject memory-tier studies (6 studies)",
+  "S1 scale/latency run (20,000 states, tabulated execution up to 10^6 agents)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding sparse flagship (GPT-6 Astra) anchors to the Jev kernel cut Epstein intervention-effect MAE from 0.0305 to 0.0180 (-41%) and raised SocSci210 captured decision gain from 0.268 to 0.386.",
+  "page": "1",
+  "quote": "On Epstein experiments with 9,070 participants, anchors covering 1.7% of states reduced effect error by 41% (absolute MAE reduction 0.0125)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Asking Jev for absolute per-option probabilities gave much lower calibration error on development studies than relative-choice formulations.",
+   "page": "3",
+   "quote": "Absolute option judgments were selected on development studies: p3 expected calibration error was 0.027, compared with approximately 0.23–0.25 for relative-choice formulations."
+  },
+  {
+   "claim": "Jev passed the content-fidelity gates in all 15 new countries of the Arechar study.",
+   "page": "6",
+   "quote": "In both non-US parts, sharing ranking, accuracy ranking, and truth discernment pass in all 15 countries, exceeding the required 12."
+  },
+  {
+   "claim": "Jev failed the intervention-sensitivity gates that the flagship generative model passed.",
+   "page": "6",
+   "quote": "Intervention sensitivity is a separate capability (Table 1). The kernel fails both gates. Astra passes both, with a prompt advantage over Jev of 0.077 [0.055, 0.099]"
+  },
+  {
+   "claim": "Adding more simulated respondents does not fix the kernel's systematic errors.",
+   "page": "6",
+   "quote": "More simulated respondents reduce persona-sampling noise but do not remedy the kernel’s systematic errors."
+  },
+  {
+   "claim": "The flagship models cost roughly 8 to 455 times more per prediction than Jev; Jev median latency was 213 ms.",
+   "page": "11",
+   "quote": "The implied cost ratios are approximately 8 times Jev for Luna (A3), 455 times for Astra (A3b, using the A3-era Jev price), and 312 times for Astra on Arechar (C3b)."
+  },
+  {
+   "claim": "A shared human–model discrepancy term gave near-nominal retrospective coverage of human effects, unlike sampling-only intervals.",
+   "page": "9",
+   "quote": "Retrospective test coverage is 0.67/0.93/0.96; human-sampling-only coverage is 0.14/0.29/0.36."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two held-out human-referenced datasets test the hybrid, and they differ in structure and prior exposure.",
+   "page": "12",
+   "quote": "Only two held-out human-referenced datasets test the hybrid: Epstein and SocSci210; their effect structures and prior exposure differ."
+  },
+  {
+   "text": "Possible recall of familiar experiments from training data is unresolved.",
+   "page": "12",
+   "quote": "A3c is inconclusive about recall; familiar experimental designs may be recognized from training data."
+  },
+  {
+   "text": "Proprietary models limit replication of outputs.",
+   "page": "12",
+   "quote": "Proprietary models and access limits constrain replication: reproducible code does not imply reproducible outputs."
+  }
+ ],
+ "failure_modes_found": [
+  "kernel insensitive to interventions (fails intervention gates)",
+  "underestimated effect magnitudes (magnitude ratio 0.68) and compressed cross-country variation",
+  "systematic errors not reduced by more simulated respondents",
+  "wrong intervention choice (selected the human worst arm in Epstein wave 3)",
+  "hybrid imports flagship errors and overreaction (magnitude ratio 1.75, worse raw MAE on SocSci210)",
+  "unstable magnitude calibration across study selections",
+  "relative-choice prompt formulations badly miscalibrated",
+  "demographic persona information carries little individual signal (r = 0.013)",
+  "possible training-data recall of known experiments"
+ ],
+ "notes_for_review": "Uses the closed Jev decision API as a cheap per-state kernel for population simulation and corrects intervention effects with sparse GPT-6 Astra anchors; Jev alone is the cheap, weaker arm (fails intervention gates, lower captured gain than Astra, though gain CIs overlap). Evidence is careful: frozen criteria committed before held-out runs, bootstrap CIs, errata disclosed, and the preregistered Epstein primary (policy value) and headline-heterogeneity endpoints were not met — the 41% MAE result is a secondary endpoint. Single author, not peer reviewed, no vendor affiliation; cost figures for flagship calls are estimated from total Codex tokens with an assumed 70/30 input/output split."
+}

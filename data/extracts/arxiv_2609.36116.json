@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2609.36116",
+ "title": "Dyad: Extending Large Language Models with Native Typed Decision-Making",
+ "authors": [
+  "Yundaichuan Zhan",
+  "Weishi Wang",
+  "Wenbiao Liu",
+  "Daniel Dahlmeier",
+  "Chengwei Qin",
+  "Juncheng Li",
+  "Fredrik D. Johansson",
+  "Zhongqi Yue"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Dyad (own; pretrained LLM + environment-conditioned action encoder)",
+   "access": "own",
+   "params": "LLM 4B/9B/27B (joint); 3B-9B (frozen-LLM); action encoder size unknown",
+   "base_model": "Qwen3.5-4B, Qwen3.5-9B, Qwen3.5-27B; frozen-LLM runs also Llama-3.2-3B-Instruct and Gemma-4-E2B-it"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "DIVE (RL training)",
+  "CodeGym (RL training)",
+  "ALFWorld",
+  "WebShop",
+  "tau2-bench",
+  "SWE-bench Verified (100-task subset)",
+  "MMLU-Pro",
+  "HMMT February 2026",
+  "LiveCodeBench v6",
+  "JevBench public subset (231 items)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the JevBench public subset, Qwen3.5-4B + Dyad with reasoning reaches 86.18% overall accuracy against 85.01% for Jev 1.13; in agentic RL it gives a 3.80% average absolute gain on ALFWorld with Qwen3.5-9B over the RL baselines.",
+  "page": "7",
+  "quote": "On JevBench, Dyad with reasoning reaches 86.18% overall accuracy, slightly exceeding Jev’s 85.01%, with the largest advantage on the hard subset"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "When trained on DIVE or CodeGym and tested on other environments without further training, Dyad beats the matching RL baseline in 41 of 48 comparisons.",
+   "page": "6",
+   "quote": "Dyad outperforms the corresponding RL baseline in 41 of 48 model–algorithm–environment comparisons (Table 3)"
+  },
+  {
+   "claim": "Training only the action encoder, with the LLM frozen, improves agent performance on unseen environments.",
+   "page": "1",
+   "quote": "With the LLM frozen, training the action encoder alone achieves consistent gains across four unseen environments, enabling modular adaptation without modifying any LLM parameters."
+  },
+  {
+   "claim": "Without reasoning, Dyad's latency on JevBench is 0.31 s against 0.67 s for Jev's API, but its accuracy is 83.52% against Jev's 85.01%.",
+   "page": "7",
+   "quote": "reducing latency to 0.31 s, compared with 0.67 s reported for Jev"
+  },
+  {
+   "claim": "After CodeGym training, Dyad keeps or improves general knowledge, math and coding scores better than the RL baselines do.",
+   "page": "6",
+   "quote": "Notably, both Dyad variants exceed the original models on every CodeGym capability evaluation, while the RL baselines still regress on general knowledge or coding in some settings."
+  },
+  {
+   "claim": "Because each action is encoded independently, reordering the candidate actions only reorders their probabilities.",
+   "page": "4",
+   "quote": "action encoding makes the decision policy permutation-equivariant: reordering the available actions simply reorders their probabilities."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The test split for the alignment data is not an independent holdout, because the evaluation pool was used for model selection.",
+   "page": "15",
+   "quote": "Because this evaluation pool had been used for model selection before subdivision, the test split provides a diagnostic rather than a historically independent evaluation."
+  },
+  {
+   "text": "The latency comparison with Jev is not on matched hardware. Jev's timings come from published API measurements and include network overhead.",
+   "page": "18",
+   "quote": "They provide an API latency reference; the different deployments do not establish a matched-hardware speed comparison."
+  },
+  {
+   "text": "Permutation equivariance does not cover reordering the action descriptions inside the encoder or LLM input.",
+   "page": "14",
+   "quote": "Reordering the action descriptions within the encoder or LLM input can change their representations and is not covered by this property."
+  }
+ ],
+ "failure_modes_found": [
+  "losses to the RL baseline in 7 of 48 cross-environment comparisons (e.g. SWE with GRPO at 4B: -1.39 and -2.96)",
+  "frozen-LLM adaptation slightly below the base model in some cases (Llama-3.2-3B on tau2-bench -0.28, Gemma-4-E2B on SWE -0.51)",
+  "general-capability loss after task-specific RL is reduced but not removed (several 4B scores stay below the original model)",
+  "order sensitivity of action descriptions in the input is not tested",
+  "without reasoning, Dyad is less accurate than Jev on JevBench (83.52 vs 85.01)"
+ ],
+ "notes_for_review": "New architecture: a separate action encoder embeds each candidate action, and the LLM's hidden state scores it by dot product. Training uses a small synthetic alignment set generated by GPT-5.5, followed by GRPO/GiGPO agentic RL. The evidence is broad (4 environments, 3 model scales, 3 seeds), but there are no confidence intervals and most margins are 1-4 points. SWE-bench is a 100-task subset, and the code is only promised. The Jev comparison is narrow: one 4B model on 231 public JevBench items. Latency is not hardware-matched, and the accuracy edge needs reasoning, which raises latency to 1.35 s against 0.67 s. The 3.80% ALFWorld gain in the abstract is the in-domain average from Table 2 (5.89 and 1.70), not the cross-environment average."
+}

@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2609.33689",
+ "title": "Type-Safe Decision Frameworks for Agentic 5G Control: A Theory-Driven Testbed Characterization of Where They Can Be Applied",
+ "authors": [
+  "Michail-Alexandros Kourtis",
+  "George Xilouris"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya 0.3.5 (base and fine-tuned)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "AnyJev-8B (L0 zero-label; L2 trained heads)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "AnyJev-1.7B L2",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "5G/O-RAN network control (agents/tool gating)",
+ "tasks_benchmarks": [
+  "frozen v2 corpus: handover target selection (k = 4 to 64), SLA breach, urgency, anomaly severity (3,645 test items, simulator-rule labels)",
+  "eight runtime-declared counterfactual question templates (2,400 test items)",
+  "four rewordings of the v2 questions",
+  "leave-one-family-out label-efficiency curves",
+  "Open5GS/UERANSIM core-policy loop (NWDAF -> PCF -> SMF -> UPF)",
+  "co-location and escalation timing on an NVIDIA L4 with Qwen3-8B-AWQ under vLLM",
+  "trace-driven act/escalate/abstain gate replay"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Fine-tuned Laya returned its training answer for 98–99.5% of changed questions and its calibrated gate acted wrongly on up to 80% of them, whereas Jev and AnyJev L0 acted wrongly on at most 0.143 and 0.137, but Jev was 11–29 times slower and AnyJev relies on an 8B LLM.",
+  "page": "1",
+  "quote": "returned its training answer for 98–99.5% of changed questions,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On counterfactual templates that keep the state and options but change the question, fine-tuned Laya mostly returned the answer it gives to the original question, so it does not read the question.",
+   "page": "7",
+   "quote": "known-question answer for 0.982–0.995 of item-seed pairs;"
+  },
+  {
+   "claim": "The hosted Jev read the new questions, answering the counterfactual templates at 0.99 accuracy with zero training labels.",
+   "page": "9",
+   "quote": "it answered the counterfactual templates at 0.99"
+  },
+  {
+   "claim": "Certified action needs a minimum number of labels per decision type (19 at alpha = 0.05) even for zero-shot frameworks.",
+   "page": "4",
+   "quote": "zero-shot is not zero-label for certified action."
+  },
+  {
+   "claim": "Free-text escalation to a co-located Qwen3-8B is infeasible within 1 s because the token budget (41) is below the shortest answer (47 tokens).",
+   "page": "7",
+   "quote": "22.1 ms/token after a 94 ms first token, so a 1 s class leaves a"
+  },
+  {
+   "claim": "A decoding System-2 on the same GPU pushes the 20 Hz System-1 above its period, so decisions become late even at rare escalations.",
+   "page": "7",
+   "quote": "takes 67 ms at p99, above the 50 ms period, so that at one"
+  },
+  {
+   "claim": "Energy per k = 4 decision differs by more than an order of magnitude between the plain encoder, Laya and AnyJev-8B L0.",
+   "page": "8",
+   "quote": "costs 0.55 J with the encoder, 1.10 J with Laya and 19.6 J with"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The pre-registered label-efficiency claim for Laya over a plain encoder held in only 2 of 4 families.",
+   "page": "10",
+   "quote": "efficiency claim held in only 2 of 4 families, as summarized"
+  },
+  {
+   "text": "All labels are generated from simulator rules.",
+   "page": "10",
+   "quote": "Labels come from simulator rules."
+  },
+  {
+   "text": "There is no real RAN; RAN-side timing is only scoped by a real-time factor and the near-RT loop is not closed.",
+   "page": "10",
+   "quote": "is no real RAN, and RAN timing is scoped by a real-time"
+  }
+ ],
+ "failure_modes_found": [
+  "question-blindness of a fine-tuned typed encoder (returns trained answer to changed questions)",
+  "calibrated gate keeps acting confidently on mismatched question types (up to ~0.80 act-and-wrong)",
+  "invariance/rewording tests pass through insensitivity rather than robustness",
+  "low certified ACT coverage of zero-shot models under strict risk budgets",
+  "shift sensitivity of zero-label confidence (AnyJev L0 SLA joint risk 0.199 under shift)",
+  "plain encoder collapses when the rule is written into the question (0.948 to 0.263)",
+  "AnyJev L2 trained heads drop 24–45 pts under rewording (layout-bound)",
+  "option truncation at k >= 16 (Laya at chance) and letter limit k <= 26 (AnyJev)",
+  "network-bound latency of hosted model and data leaving the operator domain",
+  "GPU co-location with a decoding LLM causes System-1 deadline misses"
+ ],
+ "notes_for_review": "An independent (non-vendor) characterization of three typed decision frameworks (Jev hosted, Laya open encoder, AnyJev logit retrofit of Qwen3-8B) on a 5G testbed, with pre-registered endpoints, 5 seeds, paired bootstrap CIs and per-type conformal risk control; readout differs by arm (API black box, decision head, cyclic-order option-letter logits), and construction includes both zero-shot use and fine-tuning of Laya. The central finding is that output type safety does not imply that the model reads the question: fine-tuned Laya was question-blind while Jev and AnyJev L0 read counterfactual questions, but at much higher latency or energy. The result is a trade-off rather than a ranking; a plain ModernBERT-base encoder matched or beat Laya on known types (0.92 vs 0.90) at half the energy. Evidence is limited by simulator-rule labels, no real RAN, a single 8B System-2, weak shift splits, and a hosted Jev version that may change; the authors report two pre-registered endpoints that passed only because of question-blindness."
+}

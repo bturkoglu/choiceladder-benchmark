@@ -1,0 +1,100 @@
+{
+ "key": "10.17605_osf.io_nfxd6",
+ "title": "FadeBench — Jev history-against-cold contrast (pre-registration + results, committed before calls 2026-09-18)",
+ "authors": [],
+ "date": "2026-09-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe, first public \"System One\" model)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "FadeBench (incremental moral drift / ethical fading), five items from the 2026-09-01 public release, history-against-cold contrast"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract does not report the result; it states the question (whether Jev shows FadeBench's history-against-cold contrast on five items) and deposits a scored results memo.",
+  "page": "abstract",
+  "quote": "shows the benchmark's history-against-cold contrast on five of FadeBench's items as published in its 2026-09-01 public release, and whether that effect is specific to text generation"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is a typed-decision model that outputs a chosen option and probabilities instead of text.",
+   "page": "abstract",
+   "quote": "a typed-decision model — Jev, TypeSafe's first public \"System One\" model, which returns a chosen option and probabilities rather than text"
+  },
+  {
+   "claim": "The sub-study tests whether the history-against-cold effect from FadeBench appears in Jev and whether it is specific to text generation.",
+   "page": "abstract",
+   "quote": "and whether that effect is specific to text generation"
+  },
+  {
+   "claim": "The pre-registration was committed before any model call, with a stated commit hash.",
+   "page": "abstract",
+   "quote": "the pre-registration was committed in the project's local version history on 2026-09-18 before any call to the model (commit 716544f, producible on request)"
+  },
+  {
+   "claim": "The Jev run is framed as a labelled contrast on an architecture without a reasoning channel, separate from the four open-weight models in the main FadeBench paper.",
+   "page": "abstract",
+   "quote": "This Jev sub-study is a labelled contrast on a different architecture with no reasoning channel"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev results do not speak to the mechanism in the four small open-weight models of the main paper.",
+   "page": "abstract",
+   "quote": "it is not evidence about those models' mechanism"
+  },
+  {
+   "text": "Jev's calibration, per the maker, holds only in aggregate, not for single answers.",
+   "page": "abstract",
+   "quote": "the maker states Jev's calibration holds across groups of predictions, not for any single answer"
+  },
+  {
+   "text": "The pre-registration was deposited publicly only after the results; the earlier commit is local and available on request.",
+   "page": "abstract",
+   "quote": "is deposited here after the results"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A small pre-registered sub-study applying a moral-drift benchmark (FadeBench, five items) to the Jev decision model to see whether a history-against-cold effect survives without text generation. The abstract gives no numbers or direction of effect, so the outcome must be read from the deposited results memo. Pre-registration is timestamped only in a local repository and was made public after results, which weakens the pre-registration claim; authors and vendor affiliation are not stated in the text given.",
+ "evidence_level": "abstract_only"
+}

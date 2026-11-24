@@ -1,0 +1,22 @@
+{
+ "key": "zenodo_23094627",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "judge_evaluator",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "multilingual_drop",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

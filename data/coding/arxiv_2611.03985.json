@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2611.03985",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": "other"
+}

@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.16321",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "AG News",
+  "WildJailbreak",
+  "ToolACE",
+  "ToxicChat",
+  "BeaverTails",
+  "MASSIVE",
+  "BoolQ"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

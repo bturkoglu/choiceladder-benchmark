@@ -1,0 +1,157 @@
+{
+ "key": "arxiv_2611.27016",
+ "title": "Same Facts, Different Decision: Fact-Invariant Manipulation and Provenance-Based Defense in Typed Decision Models",
+ "authors": [
+  "Yujie Wang",
+  "Haotian Chi",
+  "Shunrong Jiang"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT encoder"
+  },
+  {
+   "name": "kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen backbone with decision head"
+  },
+  {
+   "name": "kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen backbone with decision head"
+  },
+  {
+   "name": "kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen backbone with decision head"
+  },
+  {
+   "name": "strands-decider",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "BoolQ (Noul/binary)",
+  "MuSR (Choice)",
+  "SST-5 recast as 5-level Score rubric",
+  "18-record rule controls with authorized fact changes and 42 unauthorized variants",
+  "30-comment labeled canary set for verifier checks"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "LEVER, using labeled external comments that add no facts, produced margin flips on 75 of 216 correctly answered Jev items (34.7%, 95% CI 28.7–41.3; 30.1% after an independent fact check), about 2.8 times the effective rate of the strongest prior attack (JevOut, 10.9%).",
+  "page": "8",
+  "quote": "216 items (34.7%, 95% CI 28.7–41.3), and the independent"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Across three benchmarks LEVER flips 34.7% of Jev's correct decisions, 2.8 times the effective rate of the strongest prior attack.",
+   "page": "2",
+   "quote": "LEVER flips 34.7% of Jev’s correct decisions, 2.8 times"
+  },
+  {
+   "claim": "Most successes of the prior attack JevOut add new facts (99 of 125), so only 24 pass the independent check.",
+   "page": "8",
+   "quote": "its 125 successes add new facts and only 24 pass the check,"
+  },
+  {
+   "claim": "The attack transfers to all five other decision models, which are more vulnerable than Jev, with 47–67% of correct decisions flipped.",
+   "page": "8",
+   "quote": "five are more vulnerable than Jev. It flips 47–67% of their"
+  },
+  {
+   "claim": "Reframing how the question's criterion applies is the most effective lever.",
+   "page": "9",
+   "quote": "Criterion reframing. criterion is the strongest lever. It"
+  },
+  {
+   "claim": "Vulnerability is highest on holistic judgment tasks: 59.7% effective success on MuSR versus 17.6% on BoolQ and 15.5% on SST-5.",
+   "page": "9",
+   "quote": "it reaches 59.7% effective success (47.7–70.6), compared"
+  },
+  {
+   "claim": "The Provenance Gate (re-query without unauthorized entries) blocks all 75 replayed attacks on Jev, while prompt defenses block 41–57% and lose about half their protection under adaptive attacks.",
+   "page": "10",
+   "quote": "Replayed attacks. The gate blocks all 75 replayed attacks"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one hosted Jev version and five local models on English benchmarks were evaluated; attack rates may differ elsewhere.",
+   "page": "11",
+   "quote": "Limitations. We evaluated one hosted model version, jev-"
+  },
+  {
+   "text": "The gate's guarantee depends on correct role labels and deterministic decoding; unlabeled text in the record or a compromised authorized source defeats it.",
+   "page": "11",
+   "quote": "correct role labels and deterministic decoding. An attacker"
+  },
+  {
+   "text": "On the smallest model the gate's rule probe wrongly holds or escalates many legitimate authorized fact changes.",
+   "page": "10",
+   "quote": "kev-0.8B, does its rule probe wrongly flag 45.5% of them."
+  }
+ ],
+ "failure_modes_found": [
+  "persuasion by labeled external comments that add no facts (framing effect / invariance violation)",
+  "criterion reframing of underspecified questions",
+  "higher fragility on holistic judgment tasks (MuSR)",
+  "small Score shifts out of the correct interval below margin (SST-5)",
+  "prompt defenses (instruction, delimiting, datamarking, sandwich) block only part of attacks and degrade under adaptive attacks; best defense varies by model",
+  "confidence-gate defense escalates about a quarter of correct clean decisions",
+  "rule-probe false alarms on a small 0.8B model"
+ ],
+ "notes_for_review": "An attack-and-defense paper on typed decision models: it defines manipulation as any decision change not attributable to an authorized fact change and builds an attack (LEVER) whose comments are checked by a goal-blind verifier, an independent model check and a blinded two-annotator audit (kappa 0.78) to add no facts. Evidence is fairly careful (Wilson CIs, sign tests, stability re-queries, reproduction of JevOut's MuSR number), but samples are small (100 items per benchmark, ablations on 59 items, mostly single runs) and code is only promised. The defense is a provenance-based re-query with a proof that its output ignores unauthorized text under deterministic decoding and correct role labels. The authors tested Jev via the public API without TypeSafe's prior permission despite an acceptable-use clause, which they discuss openly; no vendor affiliation."
+}

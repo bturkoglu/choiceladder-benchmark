@@ -1,0 +1,119 @@
+{
+ "key": "zenodo_23344516",
+ "title": "Decision vs Generative Language Models for Medicare Prior-Authorization Documentation Review",
+ "authors": [
+  "AKOS AI"
+ ],
+ "date": "2026-09-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "clinical (Medicare prior-authorization documentation review)",
+ "tasks_benchmarks": [
+  "39 synthetic Medicare outpatient prior-authorization requests (18 facet joint interventions, 11 blepharoplasties, 10 vein ablations; 29 designed affirmed, 10 non-affirmed)",
+  "documentation step P7: 256 checklist items judged by both engines (status of 4 options + evidence sentence selection)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev and Gemini 2.5 Pro both matched the designed documentation outcome on 39 of 39 requests and agreed on 93% (239/256) of item verdicts, with Jev's median latency about 10 times lower (8 s vs 81 s).",
+  "page": "1",
+  "quote": "The engines reach the same documentation headline on 39 of 39 requests and agree on 93% of 256 checklist items. Overall, the decision model’s median latency is about 10 times lower."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Gemini failed to produce a verbatim quotation on 8 items, all on one requirement; Jev, which selects its evidence sentence, failed on none.",
+   "page": "3",
+   "quote": "The generative model failed to produce a verbatim quotation on 8 items, all on one requirement; the decision model, which selects rather than writes its evidence, failed on 0"
+  },
+  {
+   "claim": "Jev used about 2.4 times Gemini's input tokens because each evidence question lists every sentence of the document.",
+   "page": "2",
+   "quote": "Because each item’s evidence question enumerates the document, Jev sends about 2.4× Gemini’s input tokens for a comparable number of calls."
+  },
+  {
+   "claim": "On thin blepharoplasty packets Gemini accepted vague phrases as evidence where Jev did not; these packets were built to be incomplete.",
+   "page": "2",
+   "quote": "Gemini accepted “complains of heavy lids” and “lids appear full” as evidence and Jev did not (the packets were designed to be incomplete)"
+  },
+  {
+   "claim": "Low Jev status probabilities were rare and fell disproportionately on contested items, but the counts were too small to support a calibration claim.",
+   "page": "3",
+   "quote": "Low probabilities are rare and the items carrying them are disproportionately the contested ones (Table 3); the counts are too small for a calibration claim."
+  },
+  {
+   "claim": "Jev's slowest run took 139 s; every other Jev run finished in under 20 s.",
+   "page": "3",
+   "quote": "Jev’s slowest run (139 s) needed no retry and every other Jev run ﬁnished under 20 s."
+  },
+  {
+   "claim": "A selection-only model cannot produce text outside the supplied sentences, which the authors say makes its output easier to review.",
+   "page": "3",
+   "quote": "a model that can only choose among supplied sentences also cannot volunteer text outside them, which simpliﬁes review of what it produces."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All data are synthetic; no real patient, provider or payer records were used.",
+   "page": "1",
+   "quote": "All data in this paper is synthetic; no patient, provider or payer information was used or is described."
+  },
+  {
+   "text": "The confidence-versus-contested counts are too small to support a calibration claim.",
+   "page": "3",
+   "quote": "the counts are too small for a calibration claim."
+  },
+  {
+   "text": "Requirements that need computation or cross-sentence reasoning are not well suited to either engine as used and should go to code or a deliberately used generative model.",
+   "page": "3",
+   "quote": "requirements that involve computation or cross-sentence reasoning are better placed in code, or in a generative model used deliberately for that purpose."
+  }
+ ],
+ "failure_modes_found": [
+  "generative model quotations not verbatim (8 unjudged items on one requirement)",
+  "generative model too permissive on thin or incomplete packets (accepted vague evidence)",
+  "decision model marked an item satisfied (p=0.61) by citing a generic attestation sentence on a packet built as contradictory (B08)",
+  "decision model uses ~2.4x more input tokens because each evidence question enumerates every sentence",
+  "occasional decision-model latency outlier (139 s)"
+ ],
+ "notes_for_review": "This is a company technical report and blog post (AKOS AI, September 2026; the day is not given, so 01 is a placeholder; no named authors). It compares Jev, a closed-API decision model, with Gemini 2.5 Pro inside the same router/evaluator pipeline on 39 synthetic, author-designed prior-authorization requests. Both engines tie on the request-level headline (39/39). At item level, Jev matched the designed label on 16 of the 17 disagreements, while Gemini matched on 1. Jev is about 10x faster at the median but uses about 2.4x more tokens, so it is not clearly cheaper. The evidence is weak: one small synthetic set, no statistics, no repeated runs, no released data, no peer review, and no disclosed relationship with TypeSafe."
+}

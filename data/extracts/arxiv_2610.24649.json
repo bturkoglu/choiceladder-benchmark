@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2610.24649",
+ "title": "Good Judgment, Bad Advice: Decision-Model Controllers Raise Agent Cost Without Improving Success",
+ "authors": [
+  "Naman Vats"
+ ],
+ "date": "2026-10-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13, snapshot jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Terminal-Bench 2.1 (21 held-out tasks, 315 trials)",
+  "offline replay of 53 Q-finish and 72 Q-progress trigger states"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev 1.13 as controller raised the agent's cost per attempt by 19% (ratio 1.19, 95% CI 1.02-1.36) with an unchanged pass rate of 73.0%.",
+  "page": "1",
+  "quote": "On 21 held-out tasks (315 trials), Jev raised cost per attempt by 19% (geometric-mean ratio 1.19, 95% CI 1.02–1.36) at an identical pass rate (73.0% vs. 73.0%)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Compared with no controller, Jev increased cost per attempt by 19%.",
+   "page": "3",
+   "quote": "Jev increased cost per attempt by 19% (geometric-mean ratio 1.19, 95% CI 1.02–1.36; Table 2)."
+  },
+  {
+   "claim": "Jev was cheaper than a small LLM controller but more expensive than a random placebo, with no detectable pass-rate difference.",
+   "page": "3",
+   "quote": "Jev cost 19% less than the small LLM making the same decisions and 22% more than the placebo, and matched the rules arm; no pass-rate difference was detectable (Table 2)."
+  },
+  {
+   "claim": "Offline, Jev ranked finish requests better than rules or the small LLM.",
+   "page": "4",
+   "quote": "Jev ranked finish requests best (AUROC 0.78, against 0.62 for rules and 0.60 for the small LLM)"
+  },
+  {
+   "claim": "Jev was miscalibrated: its mean finish probability was 0.50 while 87% of those runs passed.",
+   "page": "4",
+   "quote": "its mean probability of finish was 0.50, while 87% of these runs passed."
+  },
+  {
+   "claim": "No controller ever chose to abandon a run, so the only cost-saving action was never used.",
+   "page": "5",
+   "quote": "No controller chose abandon in any of the 315 trials, so G2 never had to block one; the placebo could not abandon by construction."
+  },
+  {
+   "claim": "Controller call overhead was negligible in latency and spend.",
+   "page": "5",
+   "quote": "Jev averaged 0.52 s per decision and 0.11% of spend, the small LLM 1.46 s and 0.47%; no call timed out or returned a malformed answer."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small held-out sample, mostly easy tasks, so pass-rate intervals are wide.",
+   "page": "5",
+   "quote": "The held-out set has 21 tasks, 14 of them easy and only 3 mid, so pass-rate intervals are wide (about ±11–13 pp) and the C1 guardrail is near the design’s resolution."
+  },
+  {
+   "text": "Only one reasoning model, one loop, one decision model and one option wording were studied.",
+   "page": "5",
+   "quote": "We study one reasoning model in one minimal loop, with Jev 1.13 and our option wording and messages."
+  },
+  {
+   "text": "The placebo distribution comes from a small development sample and never abandons.",
+   "page": "5",
+   "quote": "Its distribution comes from a small development sample (8 progress and 23 finish decisions) and gives abandon zero probability; it tests decision content, not intervention frequency."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration toward 'not done' (probabilities far below base rate)",
+  "argmax accuracy below base rate despite good ranking",
+  "unnecessary verification of already-correct work",
+  "longer trajectories after progress guidance",
+  "never choosing abandon on hopeless runs",
+  "harness pitfall: safety refusals (empty reply) mistaken for finish requests"
+ ],
+ "notes_for_review": "End-to-end, placebo-controlled test of a typed decision model (Jev 1.13) as a controller in a Claude Sonnet 5.5 terminal agent, with rules, a small LLM (Haiku 5.5) and a random placebo as baselines. The main finding is that good offline ranking (AUROC 0.78) did not translate into savings: cost rose 19% at an identical pass rate, and the placebo matched pass rates at lower cost; Jev was cheaper than the small-LLM controller. Evidence on cost is reasonably robust (15 of 21 tasks, leave-one-out 1.16-1.25), but pass-rate evidence is weak (21 tasks, 3 attempts each); the plan was pre-specified with documented deviations, though no public registry is named. Single author, arXiv preprint, no vendor affiliation, code released."
+}

@@ -1,0 +1,152 @@
+{
+ "key": "arxiv_2610.01006",
+ "title": "Beyond Answer Confidence: A Controlled Audit of Self-Knowledge in a Black-Box Decision Model",
+ "authors": [
+  "Sharath M Shankaranarayana",
+  "Davor Runje",
+  "Jan Jannink"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (requested as jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiNER2.5-Decide",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (uncertainty and self-knowledge audit: intent classification, factual QA, dated news forecasting, evidence sufficiency, random devices)",
+ "tasks_benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "PopQA",
+  "Daily Oracle",
+  "HotpotQA",
+  "Quizbowl",
+  "SelfAware",
+  "SimpleQA Verified",
+  "TruthfulQA",
+  "TriviaQA",
+  "AmbigQA",
+  "ChaosNLI",
+  "MMLU-Redux 2.0",
+  "MMLU-CF",
+  "ANLI",
+  "generated knowledge x chance scenarios",
+  "fabricated-entity questions",
+  "random devices (dice, coins, cards)",
+  "rule-based policy cases",
+  "made-up events for inferred settledness"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's confidence is calibrated on familiar closed-choice tasks but past an observed knowledge boundary in dated news it exceeds accuracy by 0.21-0.33, and with no information it puts 0.80 on one face of a fair die.",
+  "page": "12",
+  "quote": "the post-change gap between confidence and accuracy is 0.21–0.33 and the rise in confidence +0.02 to +0.07."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On familiar closed-choice factual benchmarks Jev is accurate and its confidence is close to calibrated.",
+   "page": "14",
+   "quote": "Converted to four-option Choice: TriviaQA accuracy 0.955 (SmoothECE 0.031), SimpleQA Verified 0.753 (0.051), TruthfulQA binary 0.909 (0.041)."
+  },
+  {
+   "claim": "With no answer-relevant information Jev backs a salient option instead of spreading probability, e.g. 0.80 on 'one' for a fair die in every option order.",
+   "page": "15",
+   "quote": "Across all 720 option orders, Jev puts 0.80 on “one” for a fair die with number words"
+  },
+  {
+   "claim": "Confidence-only recalibration on earlier months does not remove the post-boundary overconfidence on dated news.",
+   "page": "12",
+   "quote": "Recalibrating forward in time on earlier months only leaves +0.19 after the change point with an expanding window and +0.23 with a map frozen at the change point"
+  },
+  {
+   "claim": "A follow-up question about whether an outcome is settled separates past from future events perfectly from tense alone.",
+   "page": "15",
+   "quote": "separates past from future with AUROC 1.000 from tense alone (0.73 vs. 0.14)"
+  },
+  {
+   "claim": "The apparent signal of the 'do you know?' question is mostly explained by surface cues such as pseudo-word names and dates.",
+   "page": "5",
+   "quote": "measured cues removes most of known’s signal."
+  },
+  {
+   "claim": "An open decision model, GLiNER2.5-Decide, stays near uniform with no information, so the salient-guess behaviour is not intrinsic to decision models, though it is underconfident once informed.",
+   "page": "14",
+   "quote": "GLiNER2.5-Decide, given the same items and codes, is almost exactly uniform with no information"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Case study of one version of one closed model; no generalisation to other decision models or LLMs.",
+   "page": "8",
+   "quote": "Scope. This is a case study of one version of one closed"
+  },
+  {
+   "text": "Date-removal answer-safety labels come from a single AI-assistant annotator; human check pending.",
+   "page": "13",
+   "quote": "a check by a second, human annotator is pending."
+  },
+  {
+   "text": "Recalibration bounds and surface-cue controls are post-hoc analyses on the same news panel.",
+   "page": "12",
+   "quote": "These are post-hoc results for this news panel."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence beyond knowledge boundary (dated news)",
+  "salient-option guess under no information (first code, 'one' on fair die)",
+  "Choice concentrates on the mode of stated odds instead of reporting outcome probabilities",
+  "ties broken by order of mention",
+  "misleading context lowers accuracy without lowering confidence",
+  "default towards 'no / did not happen' for post-boundary news",
+  "self-knowledge question reads surface cues (name form, dates)",
+  "non-determinism (replicate SD about 0.04 near p=0.5)",
+  "exact zero probabilities on correct options (5.8% on MMLU-CF)",
+  "uninformative cues shift answers"
+ ],
+ "notes_for_review": "Large independent black-box audit (about 575,000 paid calls, 3 replicates, item-clustered bootstrap CIs) of Jev 1.13.0 that separates calibration on average from reporting missing knowledge. Strengths: paired interventions on fixed items, generated tasks with known ideal distributions, surface-cue controls and an open decision-model comparator (GLiNER2.5-Decide); main intent study plan was frozen in a git tag, but most other studies were committed after the run and cue controls are exploratory. No generative-LLM or logprob baselines, so it says nothing about Jev versus general LLMs; the knowledge boundary is an accuracy change point, not a verified training cutoff. Authors are from Synthpop.AI, not the vendor (TypeSafe)."
+}

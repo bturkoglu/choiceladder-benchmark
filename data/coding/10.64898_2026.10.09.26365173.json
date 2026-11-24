@@ -1,0 +1,22 @@
+{
+ "key": "10.64898_2026.10.09.26365173",
+ "domain_cat": "review_screening_science",
+ "use_pattern": [
+  "reranker_retrieval",
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "version_drift_reproducibility",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "SYNERGY",
+  "CLEF 2019 TAR"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

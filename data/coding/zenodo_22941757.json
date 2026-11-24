@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_22941757",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "reranker_retrieval",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "LoCoMo"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

@@ -1,0 +1,65 @@
+{
+ "key": "arxiv_2610.28522",
+ "results": [
+  {
+   "model": "SL-27B Instant",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BFCL",
+   "subset": "bfcl_relevance (Berkeley Function Calling Leaderboard relevance), 144 items, reference track v1.3",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 81.9,
+   "page": "32",
+   "quote": "D bfcl_relevance accuracy 81.9 76.4 81.9 75.0 69.4 70.8"
+  },
+  {
+   "model": "Perplexity Decider v1.1 27B",
+   "family": "perplexity",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "bfcl_relevance (Berkeley Function Calling Leaderboard relevance), 144 items, reference track v1.3",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 76.4,
+   "page": "32",
+   "quote": "D bfcl_relevance accuracy 81.9 76.4 81.9 75.0 69.4 70.8"
+  },
+  {
+   "model": "JEV-27B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "bfcl_relevance (Berkeley Function Calling Leaderboard relevance), 144 items, reference track v1.3",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 75.0,
+   "page": "32",
+   "quote": "D bfcl_relevance accuracy 81.9 76.4 81.9 75.0 69.4 70.8"
+  },
+  {
+   "model": "Kev 27B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "bfcl_relevance (Berkeley Function Calling Leaderboard relevance), 144 items, reference track v1.3",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 69.4,
+   "page": "32",
+   "quote": "D bfcl_relevance accuracy 81.9 76.4 81.9 75.0 69.4 70.8"
+  },
+  {
+   "model": "Clef 27B",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "bfcl_relevance (Berkeley Function Calling Leaderboard relevance), 144 items, reference track v1.3",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 70.8,
+   "page": "32",
+   "quote": "D bfcl_relevance accuracy 81.9 76.4 81.9 75.0 69.4 70.8"
+  }
+ ]
+}

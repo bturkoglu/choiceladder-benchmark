@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.29217",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier",
+  "reranker_retrieval",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "MetaTool",
+  "HotpotQA",
+  "ECtHR (LexGLUE)"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

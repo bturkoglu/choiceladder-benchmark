@@ -1,0 +1,77 @@
+{
+ "key": "arxiv_2610.26325",
+ "results": [
+  {
+   "model": "Jev (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test split, 4,500 examples; candidate-restricted to fixed label groups (K = 18–19), no shift",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 97.8,
+   "page": "12",
+   "quote": "Jev               0.978   0.007 0.908    0.036 0.752     0.095 0.514    0.279 0.922    0.042"
+  },
+  {
+   "model": "Jev (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test split, 4,500 examples; candidate-restricted to fixed label groups (K = 18–19), no shift",
+   "setting": "zero_shot",
+   "metric": "other:ece_top_label_15bins",
+   "value": 0.7,
+   "page": "12",
+   "quote": "Jev               0.978   0.007 0.908    0.036 0.752     0.095 0.514    0.279 0.922    0.042"
+  },
+  {
+   "model": "Jev (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test split, 4,500 examples; candidate-restricted to fixed label groups (K = 18–19), no shift",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 97.8,
+   "page": "32",
+   "quote": "CLINC150     Jev                 0.978   0.978     0.978    0.007   0.032   0.152   0.004   0.997"
+  },
+  {
+   "model": "Jev (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test split, 4,500 examples; candidate-restricted to fixed label groups (K = 18–19), no shift",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 97.8,
+   "page": "32",
+   "quote": "CLINC150     Jev                 0.978   0.978     0.978    0.007   0.032   0.152   0.004   0.997"
+  },
+  {
+   "model": "Jev (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test split, 4,500 examples; candidate-restricted to fixed label groups (K = 18–19), no shift",
+   "setting": "zero_shot",
+   "metric": "other:mcc",
+   "value": 97.8,
+   "page": "32",
+   "quote": "CLINC150     Jev                 0.978   0.978     0.978    0.007   0.032   0.152   0.004   0.997"
+  },
+  {
+   "model": "Jev (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test split, 4,500 examples; candidate-restricted (K = 18–19); 80% most confident examples",
+   "setting": "zero_shot",
+   "metric": "other:accuracy_at_80pct_coverage",
+   "value": 99.7,
+   "page": "32",
+   "quote": "CLINC150     Jev                 0.978   0.978     0.978    0.007   0.032   0.152   0.004   0.997"
+  }
+ ]
+}

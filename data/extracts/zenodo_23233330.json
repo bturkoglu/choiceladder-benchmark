@@ -1,0 +1,122 @@
+{
+ "key": "zenodo_23233330",
+ "title": "Asking Instead of Listening: A Semantic Voice Activity Detector for Turn Decisions",
+ "authors": [
+  "Daniel García Peña"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya (laya-multilingual-int4-blk32.onnx)",
+   "access": "open_weights",
+   "params": "unknown (~206 MB int4 ONNX artifact)",
+   "base_model": "mmBERT-base"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "voice agents / spoken-dialogue turn-taking (Spanish barge-in and end-of-turn detection)",
+ "tasks_benchmarks": [
+  "Own 100-phrase labeled Spanish benchmark (50 barge-in: take-floor/backchannel/side-talk; 50 turn-end: turn-complete/mid-turn)",
+  "Question-wording x state-shape sweep (5 wordings x 3 state shapes)",
+  "Interrupt threshold sweep (0.15-0.80) with/without filler guard",
+  "CPU latency benchmark (laptop i7-10850H and 8-vCPU Cloud Run)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With a threshold of 0.30 and a filler guard, barge-in detection reaches precision 0.68, recall 0.85 and F1 0.76 on the 50-phrase barge set. Three-way accuracy is 0.62. All of these were selected on the same data they are reported on.",
+  "page": "1",
+  "quote": "the tuned configuration reaches F1 0.76 at threshold 0.30 with a filler guard"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "For barge-in, an English-worded question over Spanish state text beats the all-Spanish version by 0.40 accuracy in the best state shape.",
+   "page": "10",
+   "quote": "Second, the English-framed barge question beats its all-Spanish mirror by +0.40 accuracy in the winning shape (+0.28 raw, +0.08 turns)."
+  },
+  {
+   "claim": "Turn-end accuracy from text alone stays close to chance (0.40-0.54) across the wordings tested.",
+   "page": "10",
+   "quote": "The turn-end wordings cluster near the 0.50 balanced-chance floor (0.40–0.54): text-only completeness is a genuinely thin signal."
+  },
+  {
+   "claim": "The filler guard adds 0.03-0.05 F1 at every threshold tested.",
+   "page": "10",
+   "quote": "The guard is worth +0.03–0.05 F1 at every threshold"
+  },
+  {
+   "claim": "Because the turn-end signal is weak, the model can only veto or support a turn end, and an acoustic end-of-speech pause has to make the final decision.",
+   "page": "8",
+   "quote": "The model alone can therefore only veto unlikely turn-ends and raise the confidence of likely ones; the acoustic pause supplies the binding commitment."
+  },
+  {
+   "claim": "One question takes 101-187 ms (median) on an 8-vCPU cloud instance and 326-609 ms on a laptop CPU.",
+   "page": "1",
+   "quote": "The winning configuration runs in 101–187 ms p50 on an 8-vCPU cloud instance"
+  },
+  {
+   "claim": "Side-talk is the weakest class and is mostly confused with backchannel.",
+   "page": "11",
+   "quote": "But the class is not reliably separable from backchannel yet (recall 0.30, Table 2)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All choices were selected on the same 100-phrase set used for reporting, so the headline numbers are optimistically biased.",
+   "page": "14",
+   "quote": "The headline numbers (accuracy 0.62, F1 0.76) are therefore optimistically biased, by an amount we have not estimated (no held-out split)."
+  },
+  {
+   "text": "The benchmark was built by hand and uses clean text. Robustness to ASR errors was not tested.",
+   "page": "14",
+   "quote": "it is not mined from production traffic and may not reflect its distribution. All experiments run on clean transcript text; robustness to realistic ASR errors (substitutions, accent loss, disfluency insertion) is untested"
+  },
+  {
+   "text": "The effect of int4 quantization on probability calibration was not measured.",
+   "page": "14",
+   "quote": "We have not characterized the effect of weight-only quantization on probability calibration"
+  }
+ ],
+ "failure_modes_found": [
+  "question-language sensitivity (English vs Spanish framing changes accuracy by up to 0.40; English turn-end framing flattens probabilities to about 0.5)",
+  "state-shape sensitivity",
+  "truncated ASR text read as a complete turn (probability 0.61 up to 0.94)",
+  "bare fillers scored near 50/50, causing false interrupts",
+  "side-talk confused with backchannel (recall 0.30)",
+  "calibration not checked after quantization"
+ ],
+ "notes_for_review": "This is an application paper that uses the open Laya decision model as a non-autoregressive, CPU-only Spanish turn-taking detector. It has two separately tuned questions, one for barge-in and one for end-of-turn. The evidence is weak: one author, a hand-built 100-phrase benchmark, every choice selected in-sample, no held-out split, and no measured comparison with any other model. The comparison with existing detectors (Table 5) relies on vendor materials. The finding that question wording and question language are hyperparameters is useful for the survey's section on evaluation hygiene."
+}

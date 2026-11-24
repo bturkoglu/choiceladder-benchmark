@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2611.03360",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "FU/GU Biometry 2026 (FoundUS)"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

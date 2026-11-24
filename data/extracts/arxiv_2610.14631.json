@@ -1,0 +1,162 @@
+{
+ "key": "arxiv_2610.14631",
+ "title": "The Company a Question Keeps: Auditing Open Jev-Style Models for Retrieval",
+ "authors": [
+  "Jianbo Chen"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya-typed (Laya typed-decisions)",
+   "access": "open_weights",
+   "params": "approximately 421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "Laya-general",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Bespoke Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Von 1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "retrieval (passage relevance, selection and abstention)",
+ "tasks_benchmarks": [
+  "TREC DL2019 passage (MS MARCO)",
+  "TREC DL2020 passage (MS MARCO)",
+  "BEIR SciFact (20-claim exploratory probe)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding requested questions flips 9.1%/8.0% of Nimble-9B's binary judgments and changes 21.4%/18.9% of selection-or-abstention actions on TREC DL2019/2020, while Laya-typed, all Kev scales and Von show no observed strict request-set flips.",
+  "page": "1",
+  "quote": "in 9.1%/8.0% of Nimble’s judgments and changes 21.4%/18.9%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Masking the other fields' schema definitions removes all 70 of Nimble's request-set flips, locating the dependence in the serialized schema.",
+   "page": "1",
+   "quote": "traces all 70 request-set flips to the schema fields serialized into"
+  },
+  {
+   "claim": "All three Kev scales show zero observed request-set flips, with singleton accuracy rising from 51.0%/53.2% at 0.8B to 78.1%/85.3% at 9B.",
+   "page": "6",
+   "quote": "All three Kev scales have zero observed request-set flips. Their"
+  },
+  {
+   "claim": "In Von, fixing the position of a shared separator removes the two eligibility-induced preference flips on selected diagnostic states.",
+   "page": "1",
+   "quote": "eliminates two eligibility-induced preference flips in selected"
+  },
+  {
+   "claim": "Laya's small request-induced probability shifts occur under the BF16 CUDA default and essentially vanish in FP32.",
+   "page": "5",
+   "quote": "Dots show the mass at exactly zero: 17.5%/21.6% in BF16 and 100%/99.4% in FP32 for typed/general"
+  },
+  {
+   "claim": "Ordinary LLM controls read via constrained label probabilities still flip 9.4% to 18.8% of judgments when other questions are visible.",
+   "page": "13",
+   "quote": "Under explicit output instructions, request flips range from 9.4% to 18.8% (Table 10)."
+  },
+  {
+   "claim": "Some decision models score below a trivial all-No baseline on binary accuracy (Kev-0.8B, Von), as does the Llama control.",
+   "page": "6",
+   "quote": "0.8B, Von, and the Llama control fall well below the 66.7% all-No"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Cross-model comparisons are confounded by differences in training data, base models, prompts, precision, context budgets and calibration.",
+   "page": "8",
+   "quote": "and calibration confound architecture and decision-training effects"
+  },
+  {
+   "text": "Intervals cover only query-sampling variation, exclude training-run and model-family variation, and have no multiplicity adjustment.",
+   "page": "8",
+   "quote": "training-run and model-family variation, and use no multiplicity"
+  },
+  {
+   "text": "The analysis artifact is not yet public.",
+   "page": "8",
+   "quote": "artifact is not yet publicly available; redistribution of source data is"
+  }
+ ],
+ "failure_modes_found": [
+  "request-set dependence via serialized schema fields (Nimble)",
+  "content-free auxiliary questions change judgments (Nimble)",
+  "eligibility dependence via shared separator position (Von)",
+  "numerical precision / batch-shape probability shifts causing action swaps (Laya, BF16)",
+  "option-order (criteria reversal) sensitivity",
+  "judgment flips when a non-relevant passage is added or other passages removed",
+  "inconsistency across output types (Noul vs binary Choice vs ordinal Score)",
+  "over-acceptance / miscalibration (Von Yes rate ~90-95%, below all-No accuracy)",
+  "under-recall with frequent abstention (Nimble, Laya)"
+ ],
+ "notes_for_review": "An independent, mechanism-level audit of seven open Jev-style checkpoints on 276 constructed TREC DL states, separating request, evidence and eligibility changes and tracing each dependence to an input channel (schema text, separator position, precision). Evidence is careful (query-bootstrap CIs, zero-event upper bounds, threshold sensitivity), but the states are constructed, the sample is selected by repository visibility, many arms are explicitly exploratory, and the artifact is not released. Task accuracy of the decision models is mixed: Kev-9B roughly matches a Qwen3.5-9B logprob control, while Laya sits near the all-No baseline and Von falls well below it. No speed or cost comparison is made."
+}

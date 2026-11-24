@@ -1,0 +1,113 @@
+{
+ "key": "10.17605_osf.io_aq8nt",
+ "title": "Validation of Automated Identification of Imaging Artificial Intelligence Trials in a Trial Registry: Dictionary, Large Language Model, and Decision Model Approaches Compared Against a Human Reference Standard (working title)",
+ "authors": [],
+ "date": "2026-11-17",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decisions (gemini-decision-1, Google)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical (trial-registry classification of imaging-AI trials)",
+ "tasks_benchmarks": [
+  "Identification of imaging-AI trials in ClinicalTrials.gov (stratified samples, 400 validation + 400 holdout records, dual human adjudication reference standard)",
+  "Secondary classification: imaging modality and role of AI"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results yet: this is a registered protocol (with one amendment) whose primary outcomes will be sensitivity and PPV with 95% CIs for a dictionary, an LLM (Gemini) and two decision models (Jev, Gemini Decisions).",
+  "page": "abstract",
+  "quote": "Primary outcomes are sensitivity and positive predictive value of each system with 95% confidence intervals."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study plans to compare a rule-based dictionary, a generative LLM and a non-generative decision model against a human reference standard.",
+   "page": "abstract",
+   "quote": "In this study we will validate three automated classification systems — a rule-based dictionary search, a large language model (Gemini, Batch API), and a non-generative decision model (Jev, TypeSafe AI)"
+  },
+  {
+   "claim": "An amendment added Google's Gemini Decisions as a fourth system, making the decision-model comparison span two vendors.",
+   "page": "abstract",
+   "quote": "System 4: Gemini Decisions (Google; model gemini-decision-1; Gemini Developer API, Decisions endpoint), a non-generative decision model that returns calibrated probabilities for closed questions without generating text"
+  },
+  {
+   "claim": "The authors hypothesise that both the LLM and the decision model will beat the dictionary on PPV, sensitivity, or both.",
+   "page": "abstract",
+   "quote": "The large language model and the decision model will each exceed the dictionary in positive predictive value, sensitivity, or both."
+  },
+  {
+   "claim": "Final evaluation uses a separate held-out sample, with at most one dictionary revision allowed beforehand.",
+   "page": "abstract",
+   "quote": "with a separate held-out sample (200 + 200) reserved for final evaluation after at most one dictionary revision"
+  },
+  {
+   "claim": "The decision-model threshold is prespecified at 0.5, with sensitivity analyses at 0.3 and 0.7.",
+   "page": "abstract",
+   "quote": "Jev threshold sensitivity analyses at 0.3 and 0.7 (primary threshold 0.5, prespecified)."
+  },
+  {
+   "claim": "The authors state the decision model is used at public pricing without vendor involvement.",
+   "page": "abstract",
+   "quote": "The decision-model system is used under its public pricing; no vendor involvement in design or analysis."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The planned AACT data source became unavailable, so the frozen dataset was built from the ClinicalTrials.gov API v2 instead.",
+   "page": "abstract",
+   "quote": "all documented AACT bulk static-copy download paths returned HTTP 410/404 following a restructuring of the AACT website"
+  },
+  {
+   "text": "Decision models give only a single category for secondary classification, so that comparison is restricted to the primary category.",
+   "page": "abstract",
+   "quote": "Systems 3 and 4 answer the secondary classification with a single Choice (the primary category)."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A preregistered (OSF) diagnostic-accuracy protocol comparing a dictionary, a generative LLM and two closed decision-model APIs (Jev, Gemini Decisions) on classifying imaging-AI trials; no results are reported yet. The design is strong on hygiene: dual blinded human adjudication, disjoint holdout sample, prespecified thresholds, Wilson/bootstrap CIs, cost and time per 1,000 records, and a stated absence of vendor involvement. Calibration of the returned probabilities is not listed as an outcome despite the probabilities being retained. Amendment 1 was filed before sampling and before any system was run, which the authors document explicitly."
+}

@@ -1,0 +1,157 @@
+{
+ "key": "arxiv_2610.32955",
+ "title": "Measure Before You Train: Typed Decision Models vs. a Classical Baseline vs. a Generative LLM for Routing a Personal Multilingual Inbox",
+ "authors": [
+  "Federico Lucca"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Tev1 0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tev1 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nimble 9B (Q8, local via Ollama)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Jeva-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Bespoke Nimble v4-max",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev 1.14 (jev-1.14.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary"
+ ],
+ "domain": "personal email triage / agents/tool gating (multilingual Italian-English inbox)",
+ "tasks_benchmarks": [
+  "private personal inbox v2 corpus (231 emails): message type (6 classes), urgency (3 levels), needs-reply, action-48h, is-noise, project assignment (16 + none)",
+  "adversarially sampled v3 corpus (722 emails) with 11 pre-registered hypotheses",
+  "sender relationship (8 classes) inferred from text vs. inherited from the contact graph",
+  "labels composed into actions (draft/task/ignore) with a cost model L_S(c)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A TF-IDF + logistic regression trained on about 200 labels has the highest point accuracy on every field (type 0.77 ± 0.02 over five seeds), but on every field at least one hosted model is statistically indistinguishable from it (e.g. Gemma 4 0.74 on type, Nimble v4-max 0.71 on urgency).",
+  "page": "1",
+  "quote": "with about two hundred labels a logistic regression has the highest point accuracy on every field"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The stored production type field scores below the majority class.",
+   "page": "1",
+   "quote": "First, the stored production type scores 28% against a 57% majority class."
+  },
+  {
+   "claim": "The trained classifier leads in point accuracy, but on every field at least one hosted model is not significantly different from it (exact McNemar, Holm-corrected).",
+   "page": "1",
+   "quote": "on every field at least one hosted model is statistically indistinguishable from it"
+  },
+  {
+   "claim": "When labels are composed into actions, the classifier ignores more emails that needed action than the best generative model.",
+   "page": "1",
+   "quote": "composed into actions, the classifier ignores 18% of the emails that needed a reply or a task, against 4% for the best generative model"
+  },
+  {
+   "claim": "The sender relationship is better taken from the contact graph than inferred by a model from the message text.",
+   "page": "1",
+   "quote": "inheritance from the contact is right 98.6% of the time"
+  },
+  {
+   "claim": "All locally served decision models fail on urgency, labelling most messages medium or high.",
+   "page": "5",
+   "quote": "All local decision models fail on urgency (0.25–0.45):"
+  },
+  {
+   "claim": "Jev is more sensitive than Nimble v4-max to the question format (choice vs. noul).",
+   "page": "5",
+   "quote": "Jev is the more format-sensitive of the two."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The study uses one user and one inbox in two languages, so the results may not transfer.",
+   "page": "8",
+   "quote": "Single user, single inbox, two languages."
+  },
+  {
+   "text": "With 231 labels, differences below about eight points between systems are not significant.",
+   "page": "9",
+   "quote": "so differences below eight points between systems are not"
+  },
+  {
+   "text": "The email data are private and cannot be released; only the protocol, harness and aggregate statistics are released.",
+   "page": "9",
+   "quote": "The data cannot be released;"
+  }
+ ],
+ "failure_modes_found": [
+  "question-format sensitivity (Jev choice vs noul)",
+  "over-prediction of medium/high urgency by local decision models",
+  "over-confidence on errors in local decision models",
+  "over-use of the none option in project assignment with names only",
+  "over-prediction of rare commercial classes (offer/spam)",
+  "non-determinism of hosted Jev probabilities and hosted Gemma at temperature 0",
+  "quality loss from local Q8 quantisation or serving of Nimble (~8 points)",
+  "Ollama /v1/systemone silently fails with long option descriptions",
+  "Jeva-4B below majority class on Italian input (out of distribution)",
+  "many useless tasks created by zero-shot models"
+ ],
+ "notes_for_review": "This is a single-author, single-inbox evaluation on private email data (231 unbiased plus 722 adversarially sampled emails). It compares six typed decision models with a trained TF-IDF classifier, three generative LLMs and stored production labels. The hygiene is unusually careful: thread-grouped CV, exact McNemar with Holm correction, bootstrap CIs, pre-registered round-3 hypotheses, blind annotators (κ on needs-reply only 0.05–0.15), calibration and a cost model, with code released. Hosted results are single runs, the ground truth comes from one reviewer anchored on model proposals, and the conclusion (no significant accuracy winner; which system to choose depends on the price of a missed email) is honestly limited by the small sample."
+}

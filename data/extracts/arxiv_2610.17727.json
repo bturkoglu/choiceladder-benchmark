@@ -1,0 +1,145 @@
+{
+ "key": "arxiv_2610.17727",
+ "title": "SkillScreen: High-Recall Screening of Malicious Agent Skills with Decision Models",
+ "authors": [
+  "Jerrold Huang",
+  "Junwei Quan",
+  "Saiyue Lyu",
+  "Zihan Guo",
+  "Yingqiang Ge"
+ ],
+ "date": "2026-11-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "SkillScreen (own model, LoRA on OpenJev-2B NLI checkpoint)",
+   "access": "own",
+   "params": "2B (2.19M trainable)",
+   "base_model": "OpenJev-2B (Qwen3.5-2B adapted for NLI)"
+  },
+  {
+   "name": "Untuned OpenJev-2B (zero-shot NLI reference)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "OpenJev-0.8B (size ablation)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev 1.13 (commercial NLI API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating (security screening of malicious agent skills, SKILL.md files)",
+ "tasks_benchmarks": [
+  "MaliciousSkillBench: Malicious-Structural-Disjoint (MSD)",
+  "MaliciousSkillBench: Source-Disjoint (SD)",
+  "MaliciousSkillBench: Source-Balanced Random (SBR)",
+  "SkillTrustBench package inputs (32K variant)",
+  "paraphrase and script-move rewrite robustness test (200 malicious MSD skills)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On MSD (unseen attack families), SkillScreen needs 22.6% FPR at 99% recall, against 30.4% for a fully fine-tuned ModernBERT-large, 45.6% for Word-SVM and 86.8-100% for prompted LLM judges; at the default threshold it reaches 95.6% recall at 3.3% FPR.",
+  "page": "5",
+  "quote": "at 99% recall, SkillScreen needs 22.6% FPR,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On unseen sources (SD), SkillScreen needs 50.5% FPR at 99% recall, against 74.7% for the converged ModernBERT-large runs, 79.8% for the best prompted judge and 82.2% for Word-SVM.",
+   "page": "6",
+   "quote": "99% recall: 50.5% (46–56% across seeds), against"
+  },
+  {
+   "claim": "Task training, not the NLI checkpoint alone, makes the detector: the untuned OpenJev-2B detects only 4% of malicious skills at threshold 0.5, and the commercial NLI API detects 34%.",
+   "page": "5",
+   "quote": "detects 4% of malicious skills (AUROC 0.678) and"
+  },
+  {
+   "claim": "Prompted judges report coarse probabilities (13-60 distinct values), so they have no usable 99%-recall operating point and flag about 87-100% of benign skills there.",
+   "page": "5",
+   "quote": "abilities take only 13–60 distinct values, so the"
+  },
+  {
+   "claim": "SkillScreen runs locally, scoring 1,000 skills in about 4.5 minutes on a 10 GB MIG slice, while the judges cost USD 0.8-8.8 per 1,000 skills.",
+   "page": "5",
+   "quote": "USD 4.3–8.8 per 1,000 skills for the GPT-5.5 and"
+  },
+  {
+   "claim": "Hypothesis wording matters at high recall: an empty hypothesis adds 22.1 FPR points at 99% recall, while a paraphrased hypothesis or a plain Qwen3.5-2B base stays within noise.",
+   "page": "7",
+   "quote": "hypothesis adds 22.1 FPR points ([+2.0, +40.4]),"
+  },
+  {
+   "claim": "The main remaining problem is shift in the benign distribution: unfamiliar benign sources sharply raise false positives for every trained detector.",
+   "page": "6",
+   "quote": "The shift lies in the benign distribution."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Moving commands into a referenced script and making the prose neutral drops recall at the frozen gate from 99.8% to 87.0%. Any detector that reads only SKILL.md has this limit.",
+   "page": "9",
+   "quote": "out of SKILL.md: recall at the frozen gate falls"
+  },
+  {
+   "text": "Judges were compared using one prompt, one demonstration set and the probabilities they reported. Log-probabilities or repeated sampling might give them finer-grained scores.",
+   "page": "9",
+   "quote": "the judges report; log-probabilities or repeated sam-"
+  },
+  {
+   "text": "At 99% recall the model works as a triage stage, not an alarm: precision is low when malicious skills are rare.",
+   "page": "9",
+   "quote": "34% when 10% of a stream is malicious and 4.5%"
+  }
+ ],
+ "failure_modes_found": [
+  "false positives jump under benign source shift (56-64% of benign skills flagged at frozen gates on unseen sources)",
+  "template insensitivity: all SkillFortifyBench benign and malicious variants flagged alike, while GPT-5.5 separates them",
+  "recall drops when malicious commands are moved out of SKILL.md (script-move rewrite)",
+  "miscalibration under source shift (SD ECE 0.14-0.16 after calibration)",
+  "label noise: some benchmark labels rest on package code absent from the text",
+  "lower recall on small sources (macro recall 79% vs 95.6% micro)"
+ ],
+ "notes_for_review": "This is a clear example of a LoRA-tuned NLI decision head (OpenJev-2B, single forward pass) beating prompted frontier judges at a high-recall operating point. The main reason given is that the trained model produces finely thresholdable continuous scores, which the judges' coarse verbalized probabilities do not. The evidence is fairly strong: five seeds, paired bootstrap CIs, thresholds frozen on validation, ablations, a rewrite robustness test, and released code and predictions. However, the ModernBERT gap on MSD has a CI that includes zero, and the judges were not read through log-probabilities, which the authors admit. The judge baselines are reported verbalized probabilities rather than logprob readouts, and the comparator decision model (TypeSafe Jev 1.13) was used zero-shot, so it performs poorly."
+}

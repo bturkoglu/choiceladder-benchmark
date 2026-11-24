@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.02522",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "miscalibration_overconfidence",
+  "adversarial_attack",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "AG News",
+  "DBpedia-14",
+  "Yahoo Answers"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2609.25498",
+ "results": [
+  {
+   "model": "werr",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "frozen public suite, 231 decisions (easy, original, hard tiers)",
+   "setting": "zero_shot",
+   "metric": "other:typesafe_wire_protocol_compliance",
+   "value": 100.0,
+   "page": "9",
+   "quote": "100.00% strict TypeSafe wire protocol compliance (SUM TOL = 10−3 ) across all 231 tasks, with 0 schema violations."
+  },
+  {
+   "model": "werr (monolithic escape kernel)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full (231 decisions)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 55.4,
+   "page": "9",
+   "quote": "the monolithic escape kernel achieves 55.4% accuracy (substantially exceeding random chance of 31.8%)"
+  },
+  {
+   "model": "werr (domain-aligned routing)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "calibrated subsets",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 81.65,
+   "page": "9",
+   "quote": "while domain-aligned routing achieves 81.65% on calibrated subsets."
+  },
+  {
+   "model": "werr (Universal Monolithic Kernel)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Easy (75)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 68.0,
+   "page": "9",
+   "quote": "Universal Monolithic Kernel (werr) 68.0% 55.6% 45.2% 55.4%"
+  },
+  {
+   "model": "werr (Universal Monolithic Kernel)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Original (72)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 55.6,
+   "page": "9",
+   "quote": "Universal Monolithic Kernel (werr) 68.0% 55.6% 45.2% 55.4%"
+  },
+  {
+   "model": "werr (Universal Monolithic Kernel)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Hard (84)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 45.2,
+   "page": "9",
+   "quote": "Universal Monolithic Kernel (werr) 68.0% 55.6% 45.2% 55.4%"
+  },
+  {
+   "model": "werr (Universal Monolithic Kernel)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Total (231)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 55.4,
+   "page": "9",
+   "quote": "Universal Monolithic Kernel (werr) 68.0% 55.6% 45.2% 55.4%"
+  },
+  {
+   "model": "werr (Partitioned Domain Gates)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Easy (75)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 64.0,
+   "page": "9",
+   "quote": "Partitioned Domain Gates 64.0% 52.8% 40.5% 51.5%"
+  },
+  {
+   "model": "werr (Partitioned Domain Gates)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Original (72)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 52.8,
+   "page": "9",
+   "quote": "Partitioned Domain Gates 64.0% 52.8% 40.5% 51.5%"
+  },
+  {
+   "model": "werr (Partitioned Domain Gates)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Hard (84)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 40.5,
+   "page": "9",
+   "quote": "Partitioned Domain Gates 64.0% 52.8% 40.5% 51.5%"
+  },
+  {
+   "model": "werr (Partitioned Domain Gates)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "Total (231)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 51.5,
+   "page": "9",
+   "quote": "Partitioned Domain Gates 64.0% 52.8% 40.5% 51.5%"
+  }
+ ]
+}

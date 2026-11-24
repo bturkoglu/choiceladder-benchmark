@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.12521",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "e-SNLI",
+  "HANS",
+  "Tensor Trust"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

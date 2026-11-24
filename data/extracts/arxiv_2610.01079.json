@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2610.01079",
+ "title": "Jev-IDS: A System One Model for Network Intrusion Detection in Label-Scarce and Zero-Day Scenarios",
+ "authors": [
+  "Paulo Severo",
+  "Silvio E. Quincozes",
+  "Amanda Dias"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI System One Model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "network intrusion detection (cybersecurity)",
+ "tasks_benchmarks": [
+  "NSL-KDD (KDDTrain+ example pool, 2,000-flow KDDTest+ evaluation set)",
+  "binary attack detection (attack probability, threshold 0.5)",
+  "five-category traffic classification (normal, DoS, probe, R2L, U2R)",
+  "novel-attack recall (attack types absent from KDDTrain+)",
+  "few-shot budgets k = 0, 1, 2, 4, 8 examples per category"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 2,000 NSL-KDD test flows at k=1, Jev reached F1 0.856 versus 0.880 for Gemini 3.6 Flash, with about 7.7x lower request latency and 22x lower estimated list-price cost.",
+  "page": "7",
+  "quote": "an F1 of 0.880, compared with 0.856 for JEV."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The generative baseline (Gemini 3.6 Flash) had higher overall F1 than Jev at every example budget, mainly through higher recall.",
+   "page": "7",
+   "quote": "Gemini achieved higher overall F1 than JEV at every"
+  },
+  {
+   "claim": "At k=1 Jev had about 7.7x lower request latency and 22x lower estimated list-price cost than Gemini.",
+   "page": "9",
+   "quote": "request latency and a 22× lower estimated list-price cost"
+  },
+  {
+   "claim": "Across budgets, Jev needed about 0.31-0.34 s per successful request versus 1.99-2.65 s for Gemini.",
+   "page": "9",
+   "quote": "0.34 s per successful request, compared with 1.99–2.65 s for"
+  },
+  {
+   "claim": "On novel attacks at k=1, Jev was correct on more discordant pairs than Gemini (74 vs 44, p=0.007); differences at k=4 and k=8 were not significant.",
+   "page": "9",
+   "quote": "1, JEV was correct on 74 of the 118 discordant decisions,"
+  },
+  {
+   "claim": "The few-shot Random Forest at k=1 detected all attacks but raised about 764 false alarms per seed versus about 43 for Jev.",
+   "page": "7",
+   "quote": "to approximately 764 false alarms among the 874 normal"
+  },
+  {
+   "claim": "The authors state the main finding is a different accuracy-efficiency trade-off, not higher accuracy than a generative LLM.",
+   "page": "10",
+   "quote": "Thus, the main finding is not that a SOM consistently"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Probability calibration was not evaluated, so Jev's probabilities are not treated as calibrated.",
+   "page": "8",
+   "quote": "not evaluated, these scores are not interpreted as calibrated"
+  },
+  {
+   "text": "NSL-KDD is an old benchmark; novel-attack results are withheld attack types within the benchmark, not real zero-day detection.",
+   "page": "11",
+   "quote": "this benchmark rather than as direct evidence of zero-day"
+  },
+  {
+   "text": "Only three seeds were used and the statistics do not account for repeated evaluation of the same flows across example draws.",
+   "page": "11",
+   "quote": "ferent Example draws, while additional seeds would provide"
+  }
+ ],
+ "failure_modes_found": [
+  "lower attack recall than a generative LLM on known attack types",
+  "non-monotonic benefit from more in-context examples",
+  "novel-attack advantage concentrated in R2L; weaker than Gemini on probe traffic",
+  "probability calibration not assessed",
+  "failed calls counted as benign (fail-open) with call-error rate not reported in the tables"
+ ],
+ "notes_for_review": "First use of the Jev decision model as a per-flow intrusion classifier, compared against Gemini 3.6 Flash with structured output, few-shot and full-pool Random Forest, and Isolation Forest on one old benchmark (NSL-KDD), three seeds, with McNemar tests and released code. The body shows Jev is significantly less accurate overall than Gemini but much faster and cheaper, with a small novel-attack advantage only at k=1-2. The highlights, abstract and conclusion contradict the body: they name GPT-5.6 Luna instead of Gemini 3.6 Flash, report a 300-flow/5,400-decision pilot with F1 0.859 and 4.8x/3.8x speed/cost ratios (body: 2,000 flows, 7.7x/22x), claim two datasets (only NSL-KDD is used), and the conclusion claims Jev had the best overall results, which Table 2 does not support; use the body tables. Author affiliations b and c are not shown, so vendor affiliation cannot be checked, though no competing interests are declared."
+}

@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2611.10705",
+ "title": "AbductionBench: Benchmarking Abductive Reasoning in Large Language Models",
+ "authors": [
+  "Moein Salimi",
+  "Amir Qeysarbeigi",
+  "Babak Hosseini Mohtasham",
+  "Faraz Doagoye Tehrani",
+  "Mahdi Naieni",
+  "Hanieh Sartipi",
+  "Ali Nouri",
+  "Amin Aghakasiri",
+  "Reyhane Khayatzade Mahani",
+  "Mahdi Jafari Siavoshani",
+  "Mohammad Hossein Rohban"
+ ],
+ "date": "2026-11-07",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI System One decision model; version not stated)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (abductive reasoning across commonsense, narrative, healthcare, scientific reasoning, agents/agent-failure diagnosis)",
+ "tasks_benchmarks": [
+  "ART (alphaNLI) SCS",
+  "e-CARE SCS",
+  "CLIMATE-FEVER SCS",
+  "True Detective SCS",
+  "DiagnosisArena SCS",
+  "AgentRx SCS",
+  "AbductionBench (27 datasets; Jev run only on the six SCS tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 samples per record on static tasks (Jev included); single episode for interactive/passive tasks",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev averages 62.0% accuracy on six single-choice abductive selection tasks, above every small LLM under direct answering (48.3-59.3) but below every large LLM (64.7-74.5).",
+  "page": "6",
+  "quote": "On the six single-choice tasks it averages 62.0, above every small LLM under IO (48.3–59.3) but below every large one (64.7–74.5)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is a closed hosted decision model that returns a structured choice and probability distribution instead of generated text.",
+   "page": "6",
+   "quote": "it evaluates typed questions against an input state and returns a structured choice and probability distribution rather than generated text"
+  },
+  {
+   "claim": "Jev was only evaluated on single-choice selection because it does not generate explanations.",
+   "page": "6",
+   "quote": "because it does not generate an explanation, we do not run it on generation, interaction, or MCS."
+  },
+  {
+   "claim": "On short commonsense selection (e-CARE), Jev scores 88.0, exceeded by only two of sixteen LLM cells.",
+   "page": "7",
+   "quote": "88.0 on ecare, where only two of the sixteen LLM cells are higher"
+  },
+  {
+   "claim": "Jev falls well behind the best LLMs on long-context cases such as True Detective and DiagnosisArena.",
+   "page": "7",
+   "quote": "falls far behind when the candidates must be weighed against many clues in a long case: 36.0 vs. 73.3 on true_detective and 50.7 vs. 74.7 on diagnosisarena"
+  },
+  {
+   "claim": "The authors conclude that a fast decision system is competitive on selection over compact evidence but not on longer cases.",
+   "page": "9",
+   "quote": "a fast decision system can match or exceed LLMs on selection over compact evidence but falls behind on longer cases"
+  },
+  {
+   "claim": "For the LLMs, chain-of-thought is not uniformly helpful and longer traces go with lower accuracy.",
+   "page": "1",
+   "quote": "Chain-of-thought is not uniformly beneficial across models and tasks, and within datasets, longer traces are associated with lower accuracy."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's architecture and training corpus are not disclosed.",
+   "page": "6",
+   "quote": "Its public documentation does not specify the model architecture or training corpus."
+  },
+  {
+   "text": "LLM judge quality was not systematically evaluated.",
+   "page": "9",
+   "quote": "we did not carry out a systematic evaluation of judge quality or report complete agreement statistics"
+  },
+  {
+   "text": "Interactive and passive episodes were run only once due to token cost.",
+   "page": "9",
+   "quote": "we ran each episode only once rather than averaging over multiple runs as we did for static tasks."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model weak on long-context evidence integration (True Detective, DiagnosisArena)",
+  "LLM accuracy declines with longer CoT traces",
+  "LLMs rarely revise initial hypothesis as passive evidence arrives (anchoring)",
+  "declining relevance of questions later in interactive episodes",
+  "disconnect between reasoning trace and final answer",
+  "weak instruction following in small Qwen models (incomplete CoT runs)"
+ ],
+ "notes_for_review": "An independent academic benchmark that includes Jev as a black-box decision baseline on six single-choice abductive selection tasks (50 records each) against eight LLMs; Jev is mid-pack overall (62.0), strong on short commonsense items and weak on long narratives and clinical cases. Jev's probability output is not used, so no calibration or selective-answering analysis is done, and although it is framed as 'fast', no latency or cost is measured. Jev's results carry ± values across three samples, implying non-deterministic outputs, which the paper does not discuss. Small per-task samples, no option-order tests, and a few internal inconsistencies (duplicate appendix D.1/D.2, '48 entries' vs. 27 datasets) weaken the evidence somewhat."
+}

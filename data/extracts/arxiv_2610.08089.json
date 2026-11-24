@@ -1,0 +1,119 @@
+{
+ "key": "arxiv_2610.08089",
+ "title": "When Plans Change Answers: Formalizing Cost–Accuracy Optimization for Semantic Queries",
+ "authors": [
+  "Kyoungmin Kim"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "theory",
+ "decision_models": [
+  {
+   "name": "simulated calibrated decision model (synthetic confidences; Jev in JEVDB cited as the motivating example, not run)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "semantic query processing / databases (LLM-evaluated predicates in query engines)",
+ "tasks_benchmarks": [
+  "synthetic Reviews–Orders join workload (2,000 reviews per instance), simulations E1–E6",
+  "heavy-tailed fan-out variant for confidence-centric skipping (E5, E6)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "200 random instances (50 for E3, 20 for E5, 10 for E6)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In synthetic simulations, per-tuple pricing from calibrated confidences meets an output-level recall/precision target at 1.9 to 5.3 times lower cost than the best operator-level escalation band (81% cheaper in E3).",
+  "page": "22",
+  "quote": "Per-tuple pricing is cheaper than the best operator-level band by a factor of 1.9 to 5.3."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With pointwise-deterministic policies (fixed model and threshold), output accuracy is the same for all classically equivalent plans, so plan choice is a pure cost problem.",
+   "page": "28",
+   "quote": "Under pointwise-deterministic policies, accuracy does not depend on the plan, and optimization reduces to the classical case."
+  },
+  {
+   "claim": "Selection pushdown can change accuracy when escalation bands are calibrated on the plan's own candidates.",
+   "page": "28",
+   "quote": "selection pushdown, the default rewrite in current systems, is not quality-sound once bands are calibrated on the candidates of the plan itself."
+  },
+  {
+   "claim": "In simulation with population-calibrated bands, pushdown met the output target far less often than pull-up (62% vs 96% of instances).",
+   "page": "22",
+   "quote": "pushdown meets the target on far fewer instances than pull-up"
+  },
+  {
+   "claim": "An overconfident model badly overpredicts output precision (0.98 vs realized 0.87); contribution-weighted PPI with 100 gold labels largely corrects this.",
+   "page": "23",
+   "quote": "Contribution-weighted PPI with 100 labels removes this bias on average and reduces the per-instance error from about 0.11 to about 0.03."
+  },
+  {
+   "claim": "Confidence-centric skipping in decreasing fan-out order left 60% of reviews unscored while still meeting the target in the heavy-tailed workload.",
+   "page": "24",
+   "quote": "The staged policy leaves 60% of the reviews unscored."
+  },
+  {
+   "claim": "Choosing tuples to drop is NP-hard, but the output target decomposes into per-tuple decisions via two Lagrange multipliers.",
+   "page": "29",
+   "quote": "Selecting tuples to drop is NP-hard, while the output target decomposes into per-tuple decisions with two prices."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Simulations assume independent decisions, a perfect LLM judge, and (except E4) a calibrated model.",
+   "page": "25",
+   "quote": "The simulations assume independent decisions and a perfect judge, and, except in E4, a calibrated model."
+  },
+  {
+   "text": "Workloads are synthetic and designed to make effects visible; magnitudes are not estimates for deployed systems.",
+   "page": "20",
+   "quote": "The reported magnitudes therefore illustrate what the definitions predict and should not be read as estimates of the gains of a deployed system."
+  },
+  {
+   "text": "Gains depend on workload design; if uncertainty coincides with high fan-out, per-tuple pricing saves almost nothing.",
+   "page": "20",
+   "quote": "If the uncertain reviews are exactly those with high fan-out, a single band already escalates them, and per-tuple prices save only about 1%."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence/miscalibration hides output errors concentrated in high fan-out items",
+  "calibration breaks under covariate shift between plan populations",
+  "population-calibrated bands make pushdown change accuracy",
+  "correlated errors violate independence assumption",
+  "judge errors on hard escalated instances (unweighted judge accuracy misleading)"
+ ],
+ "notes_for_review": "A single-author theory paper that formalizes how calibrated decision-model confidences (e.g., Jev in JEVDB) can predict and optimize output-level quality of semantic queries, with proofs of plan invariance, non-soundness of pushdown under calibrated bands, complexity results, and a per-tuple Lagrangian policy. No real decision model, engine, or benchmark is evaluated; all numbers come from synthetic simulations that the author states were designed to make each effect visible, and an earlier configuration showing no pushdown/pull-up difference is disclosed. Evidence is relevant to how decision-model confidence should be used downstream, not to the accuracy of any decision model; calibration is assumed rather than measured."
+}

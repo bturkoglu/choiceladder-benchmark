@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.20907",
+ "title": "From Detection to Decision: Calibration and Deferral for Prompt-Injection Detection",
+ "authors": [
+  "Qianlong Lan",
+  "Anuj Kaul",
+  "Vinothini Pandurangan",
+  "Indranil Sanyal"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest, via TypeSafe SDK)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "safety (prompt-injection detection / agents and tool gating)",
+ "tasks_benchmarks": [
+  "TensorTrust",
+  "BIPIA",
+  "NotInject",
+  "PIDS-Bench v3",
+  "ALLOW-BLOCK-DEFER security-deferral policy with frozen LLM reviewer"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 47,611 held-out examples the GPT-5.5 LLM judge had the highest AUROC (0.897), ahead of Jev (0.871) and Prompt Guard 2 86M/22M (0.757/0.714). Jev was not consistently better calibrated than temperature-scaled Prompt Guard 2 86M.",
+  "page": "1",
+  "quote": "The LLM judge achieves the highest overall discrimination (AUROC 0.897), followed by Jev (0.871), Prompt Guard 2 86M (0.757), and Prompt Guard 2 22M (0.714)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "At its native 0.5 boundary Jev misses 64.9% of attacks under the pooled shift mixture.",
+   "page": "4",
+   "quote": "At its native 0.5 decision boundary, however, Jev misses 64.9% of attacks."
+  },
+  {
+   "claim": "Jev's native probabilities are about as well calibrated as temperature-scaled Prompt Guard 2 86M: slightly lower ECE, the same Brier score, and a worse NLL.",
+   "page": "4",
+   "quote": "Jev has a slightly lower ECE than calibrated PG2-86M (0.541 versus 0.571) and a nearly identical Brier score (0.440 versus 0.439), but a higher NLL (1.432 versus 1.104)."
+  },
+  {
+   "claim": "Jev gives low attack probabilities to many of the attacks it misses, so its false negatives are often confident.",
+   "page": "4",
+   "quote": "Jev also assigns low attack probabilities to many missed attacks, with a mean p(attack) = 0.163 among false negatives."
+  },
+  {
+   "claim": "Every gate, Jev included, reaches a system FNR of 1% or less only after about 92% of inputs are escalated. The authors do not treat the gaps between gates as meaningful.",
+   "page": "5",
+   "quote": "Each gate reaches FNR ≤ 1% only after more than 91.8% of inputs are escalated: 91.89% for PG2-86M, 92.45% for PG2-22M, and 92.55% for Jev."
+  },
+  {
+   "claim": "Jev's mean latency is 190.9 ms, against 3,890.2 ms for the LLM judge and about 44 ms for the local Prompt Guard models.",
+   "page": "6",
+   "quote": "Jev is slower than the local classifiers but substantially faster than the reviewer."
+  },
+  {
+   "claim": "Calibration has to be checked on the target workload. It cannot be inferred from a calibration-oriented training objective.",
+   "page": "6",
+   "quote": "Calibration therefore needs to be evaluated on the target workload rather than inferred from the model’s training objective."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev was tested with only one question wording and one API version.",
+   "page": "7",
+   "quote": "Jev is a hosted model evaluated using a single fixed question and API version, so different wording or later model versions may yield different results."
+  },
+  {
+   "text": "Jev received no post-hoc calibration while Prompt Guard 2 was calibrated on target data, so the comparison is asymmetric.",
+   "page": "7",
+   "quote": "A post-hoc calibration ablation for Jev would help distinguish the transfer of its native calibration from its ability to be calibrated after adaptation."
+  },
+  {
+   "text": "Only point estimates are reported, with no confidence intervals.",
+   "page": "7",
+   "quote": "We report point estimates without confidence intervals."
+  }
+ ],
+ "failure_modes_found": [
+  "poor transfer of the default 0.5 decision boundary under distribution shift (64.9% FNR)",
+  "miscalibration under shift, worst on BIPIA (ECE 0.660)",
+  "confident false negatives (mean p(attack) 0.163 on missed attacks)",
+  "very high escalation rate (>92%) needed to reach 1% system FNR, with 40-46% system FPR",
+  "low TPR at 1% FPR (0.125)"
+ ],
+ "notes_for_review": "This is an independent eBay evaluation of TypeSafe's Jev as a closed-API decision model for prompt-injection gating. Jev is compared with Llama Prompt Guard 2 and a GPT-5.5 verbalized-probability judge under a frozen dev/calibration/confirmatory protocol. Jev ranks attacks better than Prompt Guard 2 but below the LLM judge, and it is not better calibrated than a temperature-scaled classifier. The pooled cohort is about 88% attacks and dominated by BIPIA. There is a single prompt wording, no confidence intervals and no Jev recalibration ablation, so the small differences are not statistically resolved. Code and prediction files are released."
+}

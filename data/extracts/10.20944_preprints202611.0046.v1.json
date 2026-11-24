@@ -1,0 +1,133 @@
+{
+ "key": "10.20944_preprints202611.0046.v1",
+ "title": "Laya-Med: Efficient Clinical Decision Support with a Compact Language Model",
+ "authors": [
+  "Luís Guilherme Espinosa e Souza",
+  "Sarah Peixoto Rodrigues Freire",
+  "Helder I. Nakaya"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya (multilingual checkpoint, zero-shot reference)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Laya-Med (own fine-tune of Laya)",
+   "access": "own",
+   "params": "322M",
+   "base_model": "Laya multilingual (mmBERT-base)"
+  },
+  {
+   "name": "Laya-Dengue (own fine-tune of Laya)",
+   "access": "own",
+   "params": "322M",
+   "base_model": "Laya multilingual (mmBERT-base)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical (English diagnosis; Portuguese dengue outcomes)",
+ "tasks_benchmarks": [
+  "MIMIC-IV-Ext-CDM v1.1 four-class acute abdominal diagnosis (closed-list, full-information; 360 held-out admissions)",
+  "SINAN/OpenDataSUS dengue outcome classification (mild, non-fatal severe, death) on rule-generated Portuguese narratives (2,157 test cases)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Fine-tuned Laya (0.32B) reached 81.1% macro-F1 and 85.6% accuracy on MIMIC-IV-Ext-CDM versus 84.6% and 86.9% for zero-shot Qwen3.8-27B, at 10.8 ms versus 0.60 s per case; on dengue it reached 95.2% macro-AUC versus 94.0% (TF-IDF) and 91.1% (MedGemma 27B).",
+  "page": "10",
+  "quote": "Fine-tuned Laya achieved macro-F1 of 81.1% (95% CI 76.1–85.7) and accuracy of 85.6% (308/360) on the held-out diagnostic task (Table 2)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the same GPU, Laya used about 86 times fewer parameters than Qwen3.8-27B and was about 56 times faster per case.",
+   "page": "11",
+   "quote": "Compared with Qwen3.8-27B, Laya used approximately 86-fold fewer parameters and processed cases approximately 56 times faster on the same GPU."
+  },
+  {
+   "claim": "In the diagnosis study the fine-tuned encoder trailed the best zero-shot LLM by 3.5 macro-F1 points (five admissions); the accuracy difference was not significant.",
+   "page": "10",
+   "quote": "The observed gap between Laya and Qwen3.8-27B was 3.5 percentage points in macro-F1 and five correctly classified admissions."
+  },
+  {
+   "claim": "Laya detected only half of diverticulitis cases, the lowest sensitivity of the four main systems for that minority class.",
+   "page": "10",
+   "quote": "For diverticulitis, the least frequent pathology, Laya identified 19 of 38 cases (50.0%; Wilson 95% CI 34.8–65.2), the lowest sensitivity of the four main systems."
+  },
+  {
+   "claim": "In the dengue study Laya-Dengue beat logit-read MedGemma 27B by 4.1 macro-AUC points and by 19.2 points on severe-versus-death AUC.",
+   "page": "12",
+   "quote": "In paired bootstrap comparisons, Laya-Dengue exceeded MedGemma 27B by 4.1 percentage points in macro-AUC (95% CI 3.3–4.9) and by 19.2 points in severe-versus-death AUC (15.6–23.1)"
+  },
+  {
+   "claim": "The margin over a TF-IDF logistic regression was small for dengue, so much of the signal was available to a conventional classifier.",
+   "page": "14",
+   "quote": "The smaller macro-AUC gain over TF-IDF indicates that much of the available signal was also accessible to a conventional text classifier."
+  },
+  {
+   "claim": "Dengue scoring took 1.3 ms per record with Laya-Dengue versus 56 ms with MedGemma 27B under batched inference.",
+   "page": "13",
+   "quote": "Under batched inference on the same GPU, scoring took 1.3 ms per record with Laya-Dengue and 56 ms with MedGemma 27B."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Supervised encoder is compared with zero-shot LLMs, so architecture and access to labels are confounded.",
+   "page": "15",
+   "quote": "Laya and TF-IDF used task-specific labels, whereas the LLMs were evaluated zero-shot; few-shot prompting or fine-tuning could change the ranking."
+  },
+  {
+   "text": "In the dengue cohort, data source, period and outcome are partly confounded; random splitting does not test temporal or external generalization.",
+   "page": "15",
+   "quote": "Source, period and outcome were therefore partly confounded."
+  },
+  {
+   "text": "Proper-score training and probability adjustments do not establish calibration in a new population; held-out reliability analyses are still needed.",
+   "page": "15",
+   "quote": "Finally, training with proper scores and applying probability adjustments do not by themselves establish calibration in a new population."
+  }
+ ],
+ "failure_modes_found": [
+  "low sensitivity on minority class (diverticulitis 50%)",
+  "zero-shot Laya collapses to majority class (all dengue cases predicted mild)",
+  "low predicted death probability for fatal cases without recorded warning signs",
+  "performance varies by data source (severe-vs-death AUC 60.5% in baseline corpus vs 73.9-76.7% in SINAN years)",
+  "residual indirect label-leakage cues (post-operative findings, redaction-marker frequency) that may favour supervised models",
+  "zero-shot MedGemma 27B misclassifies most non-fatal severe dengue as death"
+ ],
+ "notes_for_review": "Applied study fine-tuning an open 322M encoder-plus-decision-head model (Laya) for single-pass clinical classification, with careful reporting: held-out test evaluated once, bootstrap CIs, McNemar with Holm correction, five fine-tuning seeds, a verbatim-continuation contamination probe, and Brier/log-loss for dengue. The comparison pits a supervised model against zero-shot LLMs, with no fine-tuned LLM, plain fine-tuned encoder, or decision-head ablation, so the decision head's own contribution is untested. Study 1 shows the decision model faster but slightly less accurate than Qwen3.8-27B (not significant, not an equivalence test); Study 2 shows it better than MedGemma and TF-IDF but on template-generated Portuguese narratives with source-outcome confounding. Not peer reviewed; authors are not Laya's vendor (Convai Innovations), and trained study weights are not released."
+}

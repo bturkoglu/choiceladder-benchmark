@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2609.25845",
+ "title": "Visual Jev: Accurate and Efficient Decisions from Shared Visual Context",
+ "authors": [
+  "Guanxu Yu",
+  "Yuhang Yao"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Visual Jev 4B (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-VL-4B-Instruct"
+  },
+  {
+   "name": "Visual Jev 8B (own model, scale control)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-VL 8B (only backbone size changed; exact checkpoint not named)"
+  },
+  {
+   "name": "Jev 1.14 (TypeSafe, jev-1.14.0, System One API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (GPT-6 Luna, gpt-6-luna-decisions-20261006, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "vision-language question answering (general visual decisions: relations, visual entailment, text recognition, counting)",
+ "tasks_benchmarks": [
+  "GQA",
+  "SNLI-VE",
+  "TextVQA (converted to K=8 choice)",
+  "TallyQA (converted to K=6 choice; full natural build and short count-balanced subset)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Answer-SFT (LoRA) of Qwen3-VL-4B raises four-benchmark macro accuracy from 83.4% to 88.5% and AUROC from 0.834 to 0.890, exceeding the Jev API (85.8%) and OpenAI Decisions (83.5%) in macro accuracy.",
+  "page": "7",
+  "quote": "83.4% to 88.5% and AUROC from 0.834 to 0.890."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The trained model's macro accuracy exceeds the Jev API by 2.77 points and OpenAI Decisions by 5.06 points, but the gains are on the two tasks used for SFT; Jev leads on the excluded TextVQA and TallyQA tasks and on macro ECE.",
+   "page": "7",
+   "quote": "exceeds Jev by 2.77 percentage points and OpenAI"
+  },
+  {
+   "claim": "Reordering the candidate options changes 17% of the model's accept-or-review decisions on SNLI-VE under a frozen 5% risk threshold.",
+   "page": "1",
+   "quote": "options changes 17% of the model’s accept-or-review"
+  },
+  {
+   "claim": "Thresholds fitted on calibration images and frozen can exceed the nominal risk target on test images, e.g. 5.3% realized risk at a 5% target on TallyQA after SFT.",
+   "page": "6",
+   "quote": "answer SFT’s 5% threshold yields 5.3% risk [0.046,"
+  },
+  {
+   "claim": "Shared-prefix inference cuts time per question from 20.5 ms to 5.6 ms (3.7x) at 32 questions per image on one RTX 5090.",
+   "page": "8",
+   "quote": "reuse reduces time per question from 20.5 to 5.6 ms, a 3.7×"
+  },
+  {
+   "claim": "The hosted Jev API changes its top answer across two identical requests on a small share of questions (0.8% GQA, 2.7% SNLI-VE, 10.3% short TallyQA), while OpenAI Decisions returned identical rounded probabilities.",
+   "page": "13",
+   "quote": "Jev changes its top answer on 0.8% of GQA, 2.7% of"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Frozen empirical thresholds give no finite-sample risk guarantee.",
+   "page": "15",
+   "quote": "use labeled calibration images and have no finite-sample"
+  },
+  {
+   "text": "Only three fixed option reorderings were tested, a small part of the permutation space.",
+   "page": "15",
+   "quote": "probe a limited part of the permutation space."
+  },
+  {
+   "text": "Candidate priors contribute to benchmark accuracy: with grey images GQA accuracy stays well above chance.",
+   "page": "15",
+   "quote": "With grey images, GQA accuracy is 58.5% against"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of accept-or-review decisions (17% flips on SNLI-VE after SFT+TS; 17.5% OpenAI Decisions; 11.0% Jev)",
+  "frozen calibration thresholds exceeding nominal risk targets on test data",
+  "raw overconfidence (fitted temperatures 1.2-6.5); 53% of GQA errors at confidence >= 0.9",
+  "first-position bias in the original model on counting",
+  "repeat-call answer variability in the Jev API",
+  "numerical decision drift across serving backends and prefix-cache settings",
+  "coarse two-decimal API probabilities (about 40% of GQA answers returned as 1.00)",
+  "accuracy drop on held-out counting task after SFT",
+  "answer-option priors (above-chance accuracy on grey images)"
+ ],
+ "notes_for_review": "A LoRA-tuned Qwen3-VL-4B reads option-letter logits from the LM head over a shared image prefix, and the paper is mainly useful as a careful evaluation of decision stability (option order, repeat calls, backend drift) and frozen-threshold risk rather than for the accuracy gain itself. Evidence is fairly strong for its own model (3 seeds, image-cluster bootstrap CIs, image-level dedup between TallyQA and GQA), but the API comparison is not training-matched because SFT used two of the four test task families, and Jev's image input is marked by the provider as not production quality. Odd points: the model name 'Visual Jev' reuses TypeSafe's product name without any stated affiliation, the paper is an unreviewed arXiv v2, and its LLM-usage statement says Claude Code wrote the code and ran the experiments."
+}

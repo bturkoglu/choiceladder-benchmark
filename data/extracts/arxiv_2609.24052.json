@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2609.24052",
+ "title": "Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)",
+ "authors": [
+  "Amir Rafe",
+  "Subasish Das"
+ ],
+ "date": "2026-09-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "transportation safety (police crash-narrative coding)",
+ "tasks_benchmarks": [
+  "Texas CRIS crash narratives 2017-2025: 10-question screen on 499,500 narratives, 27-question schema on 195,857 narratives",
+  "Agreement with coded CRIS fields for 9 variables on a 150,000-narrative random stratum",
+  "Human reference set: 400 narratives, 2,416 usable blinded judgments over 16 presence variables (calibration-weighted)",
+  "Review budget H(0.90) over flagged records, cross-fitted",
+  "Added injury/fatal crashes per factor when calibrated narrative variables are added to the coded fields"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against 2,416 human judgments Jev reaches pooled precision 0.902, recall 0.915 and F1 0.908. claude-fable-5-1 is higher at 0.967 (+0.059), and gpt-5.6-sol (0.885) cannot be told apart from Jev.",
+  "page": "20",
+  "quote": "pooled precision is 0.902 with an interval of [0.877, 0.926] and recall is 0.915."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Typed decision-model coding cost $0.154 per thousand narratives, which projects to $774 for the full 5.02M-narrative corpus. Cost depends on schema size, not narrative length.",
+   "page": "14",
+   "quote": "Coding cost $30.22 in total, which is a realized $0.154 per thousand narratives, so coding the whole corpus at that rate would cost $774."
+  },
+  {
+   "claim": "Jev returns probabilities on an undocumented two-decimal grid that never returns zero. This puts a floor on calibration error for variables rarer than 1%.",
+   "page": "15",
+   "quote": "The returned values take at most 100 distinct levels, running from 0.01 to 1.00 in steps of 0.01, and across 2.4 million answers on the random stratum the value zero occurred 0 times"
+  },
+  {
+   "claim": "Against human labels Jev is miscalibrated through a level shift and hedging: the slope is 1.63 and the mean probability is 4.8% against a 2.7% base rate.",
+   "page": "17",
+   "quote": "The calibration slope is 1.63, above one, so the probabilities are not extreme enough and the model hedges toward the middle of the range"
+  },
+  {
+   "claim": "Out-of-fold Platt or isotonic recalibration on the human labels cuts pooled calibration error from 0.0231 to 0.0069.",
+   "page": "2",
+   "quote": "Recalibration on the same labels reduces calibration error by a factor of 3.3."
+  },
+  {
+   "claim": "Measuring against coded fields understates fidelity to the narrative: kappa is lower than against humans for all 9 variables, by a median of 0.26.",
+   "page": "16",
+   "quote": "Cohen’s kappa against the coded field is below the calibration-weighted kappa against human judgment for all 9 of 9 variables that carry a coded counterpart, by a median of 0.26."
+  },
+  {
+   "claim": "Calibration differs by model, not by paradigm. One frontier arm with elicited confidence is well calibrated (ECE 0.0027); the other is miscalibrated like Jev.",
+   "page": "23",
+   "quote": "Calibration turns out to be a property of the individual model rather than of the paradigm, and that is the result which generalizes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Sensitivity to option order and criteria wording was not tested.",
+   "page": "5",
+   "quote": "Whether the option order or the criteria wording still moves the returned probabilities is a separate question, and this study does not test it"
+  },
+  {
+   "text": "Frontier-arm cost was not metered, so the cost comparison prices list-rate tiers rather than the benchmarked arms.",
+   "page": "24",
+   "quote": "The benchmarked arms ran outside this pipeline and their outputs carry no token counts, so no statement in this paper attaches a cost to either of them."
+  },
+  {
+   "text": "The typed-model service received text with less redaction than the human coders and the frontier vendors.",
+   "page": "9",
+   "quote": "the typed-model service received the owner-redacted text at the rates of residual identifiers reported above"
+  }
+ ],
+ "failure_modes_found": [
+  "level-shift overstatement of prevalence (mean p 4.8% vs base rate 2.7%)",
+  "under-confident slope (1.63) rather than over-confidence",
+  "discrete 0.01 output grid sets a calibration-error floor for rare variables",
+  "low precision on rare variables (unbelted 0.29, intentional 0.33, wrong way 0.42)",
+  "low recall on vehicle defect (0.54)",
+  "model-schema interaction failures that frontier LLMs do not share",
+  "accuracy-based selective risk is vacuous for rare classes"
+ ],
+ "notes_for_review": "This is an independent, non-vendor audit of a closed typed decision model (Jev) at population scale, with a carefully weighted human reference set, cluster bootstrap intervals, and cross-fitted thresholds and recalibration. It offers two clear conceptual results: the grid-resolution floor on calibration, and a review budget defined over flagged records. The strongest frontier LLM (claude-fable-5-1) is more accurate (F1 0.967 vs 0.908). Jev's advantage is cost (~52x cheaper than a mid-tier list-price scenario), but frontier costs are list-price projections, not metered. The run is single and preprint only, and option-order and wording sensitivity were not tested; the source text supplied was cut off around page 28 of 47."
+}

@@ -1,0 +1,20 @@
+{
+ "key": "10.36074_grail-of-science.30.10.2026.080",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "Civil Comments",
+  "MASSIVE"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

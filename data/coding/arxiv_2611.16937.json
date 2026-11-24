@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2611.16937",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "router_gate_in_agent",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "option_order_or_wording",
+  "miscalibration_overconfidence"
+ ],
+ "benchmarks": [
+  "DecisionRobust",
+  "R-Judge",
+  "WildGuardTest",
+  "InjecAgent",
+  "AgentDojo",
+  "tau-bench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

@@ -1,0 +1,15 @@
+{
+ "key": "arxiv_2611.09994",
+ "domain_cat": "review_screening_science",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

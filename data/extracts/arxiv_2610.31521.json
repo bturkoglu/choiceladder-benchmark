@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2610.31521",
+ "title": "Jev-DLC: Decision-Level Continual Learning from Typed Feedback",
+ "authors": [
+  "Yangyang Feng",
+  "Jianle Gan",
+  "Zhuoyan Feng",
+  "Chengwei Qin"
+ ],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JEV-SFT (own LoRA-tuned typed scorer, frozen at runtime)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Hosted Jev (jev-latest, returned jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "recommendation / personalization (continual per-user preference adaptation)",
+ "tasks_benchmarks": [
+  "TCPA-Repeat (derived from LaMP-2, 15-way movie-tag decisions)",
+  "TCPA-Open (derived from MIND news impressions)",
+  "TCPA-Dynamics (synthetic stability/shift/recurrence/noise streams)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On TCPA-Repeat, Jev-DLC reaches 44.83% user-macro accuracy, 5.39 points above the frozen scorer (39.44%) and 2.43 points above Recent-4 history replay (42.40%).",
+  "page": "7",
+  "quote": "Jev-DLC reaches 44.83% on the full stream, a 5.39-point gain over Frozen and a 2.43-point higher accuracy than Recent-4."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "After at least two earlier feedback events, Jev-DLC reaches 56.07%, 7.54 points above the best comparison at that depth.",
+   "page": "7",
+   "quote": "After at least two earlier feedback events, it reaches 56.07%, 7.54 points above the strongest reported comparison at this depth."
+  },
+  {
+   "claim": "Combining both channels beats either channel alone on the full TCPA-Repeat stream.",
+   "page": "8",
+   "quote": "Jev-DLC reaches 44.83% on Full, 1.71 points above C and 3.33 points above R."
+  },
+  {
+   "claim": "On the changing-item TCPA-Open track, PPlug beats Jev-DLC.",
+   "page": "20",
+   "quote": "Jev-DLC reaches 29.74% overall on TCPA-Open, and PPlug reaches 31.30%."
+  },
+  {
+   "claim": "History replay (Recent-4) costs about 150 ms more per event than an empty-history forward pass of the same scorer. Jev-DLC adds no scorer call.",
+   "page": "14",
+   "quote": "The K = 0 forward takes 300.54 ms per event and Recent-4 takes 449.90 ms."
+  },
+  {
+   "claim": "The hosted Jev API, used as a frozen anchor for the current event only, scores 41.22% on TCPA-Repeat and 24.05% on TCPA-Open.",
+   "page": "22",
+   "quote": "User-macro accuracy is 41.22% on TCPA-Repeat and 24.05% on TCPA-Open"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only immediate accept/revoke feedback over a finite candidate set is handled.",
+   "page": "9",
+   "quote": "The current formulation uses immediate accept and revoke feedback over a finite candidate set, so each correction maps directly to a decision relation."
+  },
+  {
+   "text": "The evidence is clearest in the repeated-action setting. It does not carry over to changing items.",
+   "page": "9",
+   "quote": "The repeated-action setting provides the clearest evidence for this state."
+  },
+  {
+   "text": "The deepest feedback stratum is small.",
+   "page": "8",
+   "quote": "The deepest stratum contains 15 users;"
+  }
+ ],
+ "failure_modes_found": [
+  "weak transfer when candidate items change (TCPA-Open: PPlug better, paired CI [-2.17, -0.92])",
+  "full-stream gains over Recent-4, AdaGrad and TAP-PER have paired 95% CIs that include zero",
+  "gain disappears at depth >= 8 on TCPA-Open (-0.59, wide CI)",
+  "fusion variants fall below Frozen on synthetic Dynamics stable/shift/noise regimes",
+  "count-state storage grows with an expanding action ontology"
+ ],
+ "notes_for_review": "This is an academic (HKUST-GZ/SYSU) method that adds a small per-user state (324 bytes) above a frozen typed decision model (a Qwen 27B model LoRA-tuned for Jev-style option-logit readout), with hosted Jev 1.13 used only as a current-event anchor. The gains over the frozen scorer are supported by paired user-bootstrap CIs. Against the strongest baselines, though, the full-stream margins are small, and several CIs cross zero. Deep-strata results rest on 15–29 users, and the CIs carry no multiplicity adjustment. Some things look odd: the channel/fusion table comes from 'collaborator-supplied aggregate results', several baselines are 'archived' rows whose representation provenance the authors say still needs reconciling, ECE and Brier are named as metrics but never reported, and no code link is given."
+}

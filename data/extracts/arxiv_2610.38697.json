@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2610.38697",
+ "title": "SatOps-Decision: Low-Latency Discriminative Decisions for Onboard Satellite Communication Operations",
+ "authors": [
+  "Lifan Mei",
+  "Yuxuan Li",
+  "Jiaxian Tu",
+  "Shenghe Xu"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "SatOps-Decision (own; domain-adapted Laya scorer)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (ModernBERT-large encoder + native decision head)"
+  },
+  {
+   "name": "Laya (frozen)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "OneJev1.6-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "satellite communication operations (agents/tool gating)",
+ "tasks_benchmarks": [
+  "SatOps-Decision benchmark (authors' own, synthetic): evidence assessment, action selection, switching permission, recovery verification; 1,024-question standard test",
+  "single-failure and compound-failure stress panels",
+  "recovery-timing panel",
+  "operator-note re-rendering (input-transfer diagnostic)",
+  "24-case clocked event diagnostic"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The adapted Laya scorer reaches 85.3±0.8% raw accuracy with a 90.3 ms median request latency. Local Qwen3.5-0.8B generation reaches 40.7% at 493.9 ms and OneJev reaches 58.6% at 388.4 ms. Cloud Jev 1.14 reaches 87.4%, with no latency measured.",
+  "page": "5",
+  "quote": "held-out questions. SatOps-Decision reaches 85.3±0.8% raw"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The adapted scorer's median complete-request latency is 90.3 ms, against 493.9 ms for Qwen generation (5.47x) and 388.4 ms for OneJev (4.30x), on an FP32/MPS desktop setup.",
+   "page": "5",
+   "quote": "request latency of 90.3 ms, compared with 493.9 ms for"
+  },
+  {
+   "claim": "Supervised domain adaptation raises raw accuracy from 42.5% for frozen Laya to 85.3% at about the same latency (frozen Laya takes 91.2 ms).",
+   "page": "5",
+   "quote": "raises mean raw standard-test accuracy from 42.5% to 85.3%"
+  },
+  {
+   "claim": "The adaptation gain over frozen Laya is 42.77 percentage points, with a paired root-bootstrap 95% interval of [40.14, 45.15].",
+   "page": "5",
+   "quote": "42.77 percentage points (paired root-bootstrap 95% interval"
+  },
+  {
+   "claim": "Original cloud Jev 1.14 answers 895 of 1,024 questions correctly (87.4%), slightly above the adapted local scorer. It is used only as an accuracy reference.",
+   "page": "5",
+   "quote": "40.7% and 58.6%. Original Jev 1.14 answers 895 questions"
+  },
+  {
+   "claim": "Head-only adaptation reaches 45.7% (468 correct) against 84.47% for full adaptation, which supports adapting the encoder and the decision head together. Removing option-order augmentation had no measurable cost (84.67%).",
+   "page": "6",
+   "quote": "versus 468 for head-only adaptation. This supports joint"
+  },
+  {
+   "claim": "Adding the deterministic contract checker after the scorer raises the checked system's mean standard accuracy to 93.3%.",
+   "page": "6",
+   "quote": "raises the checked system’s mean standard accuracy to 93.3%;"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The benchmark is fully authored and synthetic. It reuses no mission telemetry, and the authors call for validation with real telemetry, mission constraints and onboard hardware.",
+   "page": "6",
+   "quote": "telemetry, mission-specific constraints and onboard hardware."
+  },
+  {
+   "text": "On operator-note (prose) inputs, the adapted scorer transfers poorly and falls below OneJev.",
+   "page": "6",
+   "quote": "47.4%, compared with OneJev’s 56.9%. In the 24-case"
+  },
+  {
+   "text": "Input-representation transfer and recovery decisions are named as priorities for further work.",
+   "page": "6",
+   "quote": "Next steps include improving input-representation transfer"
+  }
+ ],
+ "failure_modes_found": [
+  "false authorizations: 54 of 128 gold-ineligible permission questions (42.2%) per seed",
+  "unwarranted switch actions (all 28 action errors)",
+  "poor transfer from structured inputs to prose operator notes (47.4% vs 56.9% for OneJev)",
+  "weaker recovery in the clocked event diagnostic than checked frozen Laya (4–5 vs 8 cases)"
+ ],
+ "notes_for_review": "The paper fine-tunes an open-weights encoder decision model (Laya, 421M) for four satellite-operations judgments and compares it with a local generative LLM, OneJev and cloud Jev on the authors' own synthetic benchmark. The test set is drawn from the same authored grammar as the training data, so the large in-distribution gain (42.5% to 85.3%) is not matched on prose inputs (47.4%), where it falls below OneJev. The comparison has some weaknesses: the generative baseline is only 0.8B, latency is measured on one desktop with no cost data, and cloud Jev remains slightly more accurate. The evaluation hygiene is otherwise reasonable: three seeds, a paired bootstrap CI, answer-slot rotation, disjoint roots and a protocol fixed in advance. The 'first application' claims are self-assessed, and no code or data link is given, although the paper mentions a 'released construction example' and 'public inputs'."
+}

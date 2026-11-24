@@ -1,0 +1,179 @@
+{
+ "key": "arxiv_2611.03985",
+ "title": "Thinking Fast, Trading Late: System One Decision Models vs the Market",
+ "authors": [
+  "Amir Dehkordi",
+  "Alireza Kargarzadeh",
+  "Nariman Khaledian",
+  "Navid Parvini",
+  "Sid Ghatak",
+  "Arman Khaledian"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya-Fin (Laya fine-tuned by the authors, three heads)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Laya (ModernBERT-large encoder)"
+  },
+  {
+   "name": "Laya zero-shot",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "anchor (Dec 2024 ModernBERT-large checkpoint fine-tuned with same heads)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "span-02",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "drex-v2.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "gpt-6-luna (company-identification screen only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "clef (company-identification screen only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "mercury-decide (company-identification screen only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "ordinal",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "Point-in-time S&P 500 company news, masked, Jul 2024 - Jul 2026 (NewsWitch feed); blinded test Jan-Jul 2026",
+  "Nine-level pre-open forecast of 5-day abnormal move; daily Spearman IC with close-to-close, overnight and intraday moves",
+  "Post-reaction over/under-reaction judgment and continuation (H2 regression, convergence ladder)",
+  "Firm-level out-of-sample R2 explanation ladder (Roll 1988 / Kelly et al. 2026)",
+  "Masked company identification among four activity-matched same-sector candidates (400 val-A states)",
+  "Pre-registered long-short strategies with costs, random-signal placebo and deflated Sharpe ratio"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The fine-tuned Laya-Fin model had daily ICs of 0.055 and 0.065 on two validation quarters but only 0.020 (t = 1.7) on the blinded 2026 test, and no primary hypothesis was supported.",
+  "page": "1",
+  "quote": "The fine-tuned model’s signal replicated on two validation quarters (daily information coefficients 0.055 and 0.065) but fell to 0.020 (t = 1.7) on the blinded January–July 2026 test."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Commercial decision models' pre-open readings correlate with the overnight move (IC 0.074-0.077) but not with the move after the open, so the signal is not tradable at the open.",
+   "page": "1",
+   "quote": "The commercial models’ readings line up with the overnight move to the open (information coefficient 0.074 to 0.077) but not with the move after it"
+  },
+  {
+   "claim": "No model distinguishes over- from under-reaction, and no pre-registered strategy survives trading costs and the deflated Sharpe ratio.",
+   "page": "1",
+   "quote": "No model can tell over- from under-reaction, and no pre-registered strategy survives costs and a deflated Sharpe ratio."
+  },
+  {
+   "claim": "Commercial decision models identify masked companies in 62-74% of cases against a 28% matched baseline, so masking does not anonymize firms.",
+   "page": "1",
+   "quote": "Commercial models identify masked companies in 62% to 74% of cases against a 28% baseline: masking hides names, not companies."
+  },
+  {
+   "claim": "Commercial decision models are overconfident, with expected calibration errors of 0.209 to 0.361 and negative log-loss skill.",
+   "page": "17",
+   "quote": "The commercial models are overconfident. Their stated probabilities overstate their hit rates, with errors from 0.209 to 0.361 and negative log-loss skill"
+  },
+  {
+   "claim": "Calibration is not guaranteed by the decision-model interface and must be checked empirically.",
+   "page": "17",
+   "quote": "Calibration does not come with the decision-model interface; it has to be checked."
+  },
+  {
+   "claim": "Same-day news readings explain only 0.25% (Laya-Fin) to 0.82% (d1-ultra) of a stock's own daily variance out of sample.",
+   "page": "17",
+   "quote": "Of the stock-specific part, the reading of all the day’s news explains 0.25% for Laya-Fin and 0.82% for d1-ultra, much of it already knowable before the open."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Trained models used one seed and one epoch; the anchor is uninformative, so nothing can be said about what fine-tuning adds.",
+   "page": "23",
+   "quote": "The trained instruments were trained once, with one seed and one epoch; the anchor learned the size of moves but not their direction and is uninformative, so the study says nothing about what fine-tuning adds."
+  },
+  {
+   "text": "Commercial models failed the contamination screens and were released after the sample, so contamination cannot be excluded.",
+   "page": "23",
+   "quote": "The commercial models failed the pre-registered screens and were released after the sample, so contamination cannot be ruled out."
+  },
+  {
+   "text": "The test period is short (140 sessions), limiting power to detect small ICs.",
+   "page": "23",
+   "quote": "The test period is seven months long (140 sessions with D0 events), so small ICs are hard to detect"
+  }
+ ],
+ "failure_modes_found": [
+  "validation-to-test decay of signal (all clearly positive validation ICs fell on the blinded test)",
+  "overconfidence / miscalibration of commercial decision models (ECE 0.209-0.361, negative log-loss skill)",
+  "near-base-rate, barely informative probabilities in the fine-tuned model (log-loss skill 0.001)",
+  "entity recognition of masked companies (possible training-data contamination)",
+  "post-reaction readings anchor on the price move shown in the state",
+  "API model drift signal (canary fired for span-02)",
+  "post hoc conditions with high in-sample Sharpe reversing on test"
+ ],
+ "notes_for_review": "A pre-registered, hash-frozen, once-unblinded test of decision models (one fine-tuned open-weights ModernBERT-based model, three commercial API models) on masked S&P 500 news; evidence is unusually careful (Holm/BH corrections, block bootstrap, deflated Sharpe, matched-distractor recognition test), and the results are largely null for tradable prediction. Commercial models beat clean baselines (price-only, embedding ridge, a pre-2024-cutoff generative LLM on a 2,000-event subsample) on close-to-close IC only through the overnight move, and they failed the pre-registered contamination screens, so their results are labelled model-specific. Odd points: commercial models are referred to by short labels; an AI assistant (Claude) ran the pipeline, drafted the paper, and had seen some test-period statistics before design; five authors' earlier study overlaps the test period; two authors work for the news-feed vendor whose retrospective labels serve as (look-ahead-contaminated) upper-bound baselines, not for any decision-model vendor. Cost (USD 0.028-0.063 per 1,000 decisions) and latency are reported for decision models but not for the generative LLM baseline, so no speed/cost-versus-accuracy trade-off is shown."
+}

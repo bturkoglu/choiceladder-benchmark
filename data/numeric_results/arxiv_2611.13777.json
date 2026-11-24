@@ -1,0 +1,101 @@
+{
+ "key": "arxiv_2611.13777",
+ "results": [
+  {
+   "model": "Gaussian Omni-JEV",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, N=2,509; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 99.64,
+   "page": "19",
+   "quote": "BANKING77 2,509 99.64 49.91 99.60 49.90"
+  },
+  {
+   "model": "Gaussian Omni-JEV",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, N=2,509; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "macro_f1",
+   "value": 49.91,
+   "page": "19",
+   "quote": "BANKING77 2,509 99.64 49.91 99.60 49.90"
+  },
+  {
+   "model": "Omni-JEV (categorical Choice RLCD)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, N=2,509; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 99.6,
+   "page": "19",
+   "quote": "BANKING77 2,509 99.64 49.91 99.60 49.90"
+  },
+  {
+   "model": "Omni-JEV (categorical Choice RLCD)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, N=2,509; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "macro_f1",
+   "value": 49.9,
+   "page": "19",
+   "quote": "BANKING77 2,509 99.64 49.91 99.60 49.90"
+  },
+  {
+   "model": "Gaussian Omni-JEV",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, N=3,034; en/zh; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 97.86,
+   "page": "19",
+   "quote": "MASSIVE 3,034 97.86 69.08 97.79 70.99"
+  },
+  {
+   "model": "Gaussian Omni-JEV",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, N=3,034; en/zh; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "macro_f1",
+   "value": 69.08,
+   "page": "19",
+   "quote": "MASSIVE 3,034 97.86 69.08 97.79 70.99"
+  },
+  {
+   "model": "Omni-JEV (categorical Choice RLCD)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, N=3,034; en/zh; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 97.79,
+   "page": "19",
+   "quote": "MASSIVE 3,034 97.86 69.08 97.79 70.99"
+  },
+  {
+   "model": "Omni-JEV (categorical Choice RLCD)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, N=3,034; en/zh; derived five-action interaction targets (not intent IDs)",
+   "setting": "fine_tuned_on_task",
+   "metric": "macro_f1",
+   "value": 70.99,
+   "page": "19",
+   "quote": "MASSIVE 3,034 97.86 69.08 97.79 70.99"
+  }
+ ]
+}

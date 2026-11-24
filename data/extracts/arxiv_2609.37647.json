@@ -1,0 +1,170 @@
+{
+ "key": "arxiv_2609.37647",
+ "title": "Evaluating and Benchmarking the System One Model Jev",
+ "authors": [
+  "Tobias Deußer",
+  "Rajkumar Ramamurthy",
+  "Lorenz Sparrenberg",
+  "Rafet Sifa"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (text classification, intent routing, NLI/grounding, reading comprehension and knowledge QA, commonsense, content moderation and safety, legal, rubric scoring, multilingual, agents/sequential action selection)",
+ "tasks_benchmarks": [
+  "AG News",
+  "IMDB",
+  "Rotten Tomatoes",
+  "SST-2",
+  "Emotion",
+  "Financial PhraseBank",
+  "SMS Spam",
+  "Language ID (papluca)",
+  "GoEmotions",
+  "Banking77",
+  "CLINC150",
+  "SIB-200",
+  "ANLI",
+  "AfriXNLI",
+  "PAWS",
+  "LLM-AggreFact",
+  "BoolQ",
+  "Belebele",
+  "PubMedQA",
+  "MMLU",
+  "C-Eval",
+  "BIG-bench (MC tasks)",
+  "HellaSwag",
+  "WinoGrande",
+  "ARC (Easy+Challenge)",
+  "CommonsenseQA",
+  "αNLI (ART)",
+  "ToxiGen",
+  "OpenAI Moderation",
+  "ToxicChat",
+  "deepset Prompt Injections",
+  "AGB-DE",
+  "UNFAIR-ToS (LexGLUE)",
+  "STS-B",
+  "SST-5",
+  "SummEval",
+  "HelpSteer2",
+  "ALFWorld (unseen split)",
+  "BabyAI-Text",
+  "TextWorld (90 generated games)",
+  "Blackjack (RLCard)",
+  "FrozenLake-v1 (slippery)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot on 37 public datasets (346,009 requests for under US$10), Jev reaches 95–99% accuracy on IMDB, SST-2, HellaSwag and ARC and scores above Qwen3.8-27B on 27 of 37 datasets and above Gemma-4-E4B on all 37.",
+  "page": "1",
+  "quote": "beats Qwen on 27 of 37 datasets, with none of Qwen’s leads outside the bootstrap intervals, and Gemma on all 37"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On identical requests, Jev scores above Qwen3.8-27B on 27 datasets and below on 9; 11 of Jev's leads and none of Qwen's have non-overlapping bootstrap intervals.",
+   "page": "6",
+   "quote": "Jev scores higher than Qwen3.8-27B on 27 datasets and lower on 9, with one tie; 11 of Jev’s leads have non-overlapping 95% bootstrap intervals, none of Qwen’s does."
+  },
+  {
+   "claim": "Jev's Choice probabilities are well calibrated, with a pooled ECE of 0.028 over 22 datasets.",
+   "page": "8",
+   "quote": "Choice probabilities are well calibrated. Pooled over 22 Choice datasets and 279,925 answers, the ECE is 0.028."
+  },
+  {
+   "claim": "Jev's confidence supports selective prediction: answering only the most confident half raises accuracy substantially.",
+   "page": "9",
+   "quote": "At 50% coverage, accuracy increases from 79.7% to 96.3% on Banking77, from 81.5% to 98.2% on SIB-200"
+  },
+  {
+   "claim": "The full single-step evaluation cost about US$9 with a mean client-side latency of 0.36 s per request.",
+   "page": "12",
+   "quote": "cost US$9.15 (Table 6). The mean latency per request was 0.36 s"
+  },
+  {
+   "claim": "Jev answers calculation-heavy MMLU subjects better than other MMLU subjects, unlike both open models, which the authors treat as a possible sign of training exposure.",
+   "page": "11",
+   "quote": "Jev is the only model for which the calculation-heavy MMLU subjects are easier (94.3% vs. 91.3%)."
+  },
+  {
+   "claim": "In sequential tasks Jev makes little use of the history in the request and repeats ineffective actions; Qwen completes more ALFWorld and TextWorld games.",
+   "page": "16",
+   "quote": "Placing the history in the state is therefore not sufficient for a model that answers each request in a single pass to act on it."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one untuned prompt template per dataset; other phrasings could change results.",
+   "page": "16",
+   "quote": "We evaluate one prompt template per dataset without tuning. Other phrasings could change results, in either direction"
+  },
+  {
+   "text": "Generative proprietary models answering in text are not included as baselines.",
+   "page": "16",
+   "quote": "Generative proprietary models, which would typically answer in text rather than through option probabilities, are not included"
+  },
+  {
+   "text": "Each request was run once; run-to-run variance was not measured.",
+   "page": "16",
+   "quote": "We ran each request once and did not measure run-to-run variance."
+  }
+ ],
+ "failure_modes_found": [
+  "steep accuracy drop on low-resource languages and rare scripts",
+  "overconfidence concentrated on low-accuracy / noisy-label datasets",
+  "binary (Noul) probabilities under-confident at the fixed 0.5 threshold, causing recall deficits (e.g. prompt-injection recall 50%)",
+  "multi-label Noul questions over-predict yes; tuned thresholds needed",
+  "weak rubric scoring of generated text (SummEval, HelpSteer2 helpfulness/correctness)",
+  "weak legal judgment (AGB-DE F1 0.204)",
+  "possible benchmark contamination on MMLU (memorized question-answer pairs not ruled out)",
+  "repeating actions that had no effect and revisiting dead ends in sequential tasks",
+  "overconfident action probabilities in sequential tasks; calibration does not transfer from single-step",
+  "failure to reason about stochastic consequences (FrozenLake: almost always moves down/right)"
+ ],
+ "notes_for_review": "An independent academic evaluation of a closed commercial decision model on 37 full public evaluation splits plus five sequential environments, with frozen templates, bootstrap CIs, option-rotation and question-withheld probes, and all raw responses released; the evidence base is unusually broad and reproducible. The only comparators are two open-weight LLMs read via renormalized option log-probabilities with prompts written for Jev and thinking disabled, so no generative proprietary model or fine-tuned classifier is compared, and each request was run once. The single-step advantage over Qwen3.8-27B is mostly small apart from a few datasets (e.g. WinoGrande, MMLU, where the MMLU lead is flagged as possibly contaminated), and Qwen is clearly better on ALFWorld (non-overlapping CIs), hence 'mixed'. Cost/latency are reported for Jev (US$9.15, 0.36 s/request) but the authors state open-model GPU hours are not directly comparable, so the speed/cost comparison is classed as 'other'."
+}

@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.41199",
+ "title": "Beyond CLIP: Calibrated (Few-Shot) Defect Detection with System One Decision Models",
+ "authors": [
+  "Fadel M. Megahed",
+  "Ying-Ju Chen"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe, Choice primitive)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "manufacturing visual inspection (few-shot image defect detection)",
+ "tasks_benchmarks": [
+  "metallic pan surface nonconformities",
+  "3D printing over/under-extrusion",
+  "stochastic textile surface disturbances",
+  "automotive pipe staples (sampled from AutoVI)",
+  "simulated microstructure anomalies"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With two reference images per class, Jev reached 0.750-1.000 test accuracy and Clef-Flash 0.710-0.990, against 0.570-0.975 for a CLIP baseline that used 50 references per class (10 for pans). Jev was significantly better on 2 of 5 tasks and roughly equal or slightly worse on the rest.",
+  "page": "6",
+  "quote": "Using only two reference images per class at inference, Jev achieved comparable or better classification accuracy than CLIP across the five applications."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On pipe staples, Jev and Clef-Flash reached 0.940 and 0.990 accuracy, against 0.570 for the CLIP baseline.",
+   "page": "6",
+   "quote": "For pipe staples, Jev and Clef-Flash achieved accuracies of 0.940 and 0.990, respectively, compared with 0.570 for CLIP."
+  },
+  {
+   "claim": "Clef-Flash was significantly less accurate than CLIP on textiles and microstructure.",
+   "page": "6",
+   "quote": "Clef-Flash performs significantly worse than CLIP on both applications, with accuracy differences of −0.135 and −0.067, respectively"
+  },
+  {
+   "claim": "Having an agent refine the class descriptions significantly improved accuracy in 6 of 8 model-application combinations.",
+   "page": "1",
+   "quote": "our agentic refinement of text descriptions significantly improves accuracy across 6 of 8 model-application combinations"
+  },
+  {
+   "claim": "Platt scaling lowered the Brier score in 13 of 15 model-application combinations.",
+   "page": "9",
+   "quote": "We show that Platt scaling reduced the Brier score in 13 of the 15 model-application combinations."
+  },
+  {
+   "claim": "The decision models were about 15-25 times slower per image than CLIP.",
+   "page": "8",
+   "quote": "the median inference times ranged from 175 to 290 ms for Jev and 173 to 257 ms for Clef-Flash, compared to approximately 10–13 ms for CLIP."
+  },
+  {
+   "claim": "On pans, where there was no independent calibration set, calibration cut CLIP baseline accuracy from 0.910 to 0.641 even though its AUC was 0.999.",
+   "page": "8",
+   "quote": "accuracy decreased from 0.910 using the raw 0.5 threshold to 0.641 after calibration."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Images were collected under stable conditions, so robustness to drift in a real production line is untested.",
+   "page": "9",
+   "quote": "the images were collected under relatively stable conditions."
+  },
+  {
+   "text": "Only binary classification was tested, not multi-class classification or defect localization.",
+   "page": "9",
+   "quote": "We have not examined how well the proposed approach would perform in multi-class settings"
+  },
+  {
+   "text": "The models are black boxes, and it is not understood why some descriptions work better than others.",
+   "page": "9",
+   "quote": "remain largely black boxes."
+  }
+ ],
+ "failure_modes_found": [
+  "strong sensitivity to class-description wording (generic descriptions much worse)",
+  "sensitivity/specificity trade-off hidden by accuracy (Jev extrusion sensitivity 0.600 vs CLIP 0.820)",
+  "lower accuracy than a fully referenced embedding baseline on textiles and microstructure",
+  "calibration unstable with small calibration sets",
+  "isotonic calibration lowers ECE but raises log loss in some configurations",
+  "higher latency and per-image API cost than CLIP"
+ ],
+ "notes_for_review": "This is an applied study of two vendor decision models, Jev via API and Clef-Flash as open weights, used without retraining for binary few-shot defect detection. Inputs are k=2 reference images plus class descriptions that a Claude Opus agent refined, and Platt scaling is applied to the outputs. The evaluation is careful for its size: held-out test sets (1,028 images), paired bootstrap CIs, Holm-adjusted McNemar tests, and released code plus a decision log. However, there is a single run per configuration, no test of option order or wording beyond the refinement loop, five small datasets, and test images reused from the authors' earlier CLIP study. The headline is mixed rather than a clear win: the decision models beat reference-matched CLIP everywhere but beat the full-reference CLIP baseline only on pans and pipe staples, at roughly 20x the latency."
+}

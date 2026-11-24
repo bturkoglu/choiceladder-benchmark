@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2610.32478",
+ "title": "PathJev: Decision-Native Vision–Language Modelling for Histopathology",
+ "authors": [
+  "Cristian Tommasino",
+  "Antonio M. Rinaldi"
+ ],
+ "date": "2026-10-23",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "PathJev-P (own model)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "MedGemma-1.5-4B"
+  },
+  {
+   "name": "OmniMed-Jev (released checkpoint, zero-shot baseline)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Inner-Jev read-out (letter logits, baseline)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "MedGemma-1.5-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical (histopathology)",
+ "tasks_benchmarks": [
+  "BRACS",
+  "SICAPv2",
+  "SPIDER (colorectal, thorax, breast, skin)",
+  "HepatoBench (liver, unseen organ)",
+  "HiESD (stomach, unseen organ)",
+  "HiESD whole-slide cluster labelling demonstration"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the clean test sets PathJev-P reaches balanced accuracy 0.541, against 0.492 for a matched generative fine-tune, 0.345 for CONCH and 0.213 for OmniMed-Jev; a supervised linear probe reaches 0.724.",
+  "page": "1",
+  "quote": "PathJev-P is more accurate than a generative model trained with the same backbone, data and selection rule, the zero-shot pathology model CONCH and a general medical decision model (balanced accuracy 0.541 against 0.492, 0.345 and 0.213)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "PathJev-P beats the matched generative model in accuracy, and nearly all of the gain is on the two organs absent from training.",
+   "page": "2",
+   "quote": "PathJev-P is more accurate than the generative model, the zero-shot models and the general medical decision model, and its advantage over the generative model lies almost entirely on the new organs."
+  },
+  {
+   "claim": "The calibration advantage over the generative model depends on how its probabilities are read out; with length-normalised log-likelihoods it disappears, while the accuracy advantage remains.",
+   "page": "9",
+   "quote": "The calibration advantage of PathJev-P over the generative model therefore holds for the read-out used by OmniMed-Jev and fixed in our plan, but not in general; its accuracy advantage holds for every read-out."
+  },
+  {
+   "claim": "A supervised linear probe on a pathology foundation model is better calibrated in every setting and more accurate when task labels exist.",
+   "page": "9",
+   "quote": "Where labels for a fixed question exist, a probe remains the stronger tool."
+  },
+  {
+   "claim": "Changing the candidate order barely moves aggregate accuracy, but some individual predictions flip.",
+   "page": "8",
+   "quote": "over 10 random orders, its clean balanced accuracy stays between 0.542 and 0.549, although 7.3% of individual predictions change."
+  },
+  {
+   "claim": "All models are over-confident on unseen organs, and temperature scaling fitted on training domains does not fix this for PathJev-P.",
+   "page": "9",
+   "quote": "every model is over-confident on these organs, and a temperature fitted on the training domains does not correct this for PathJev-P."
+  },
+  {
+   "claim": "Because the two trained systems differ in objective, number of targets and optimiser steps, the gain cannot be credited to the decision head alone.",
+   "page": "11",
+   "quote": "so the gain cannot be attributed to the head alone"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two unseen organs; HepatoBench cannot be grouped by patient/slide and SPIDER only by slide.",
+   "page": "11",
+   "quote": "Only two organs are unseen, HepatoBench images cannot be grouped by slide or patient, and SPIDER only by slide."
+  },
+  {
+   "text": "Single backbone, single candidate wording, single prompt ensemble; generative baseline scored only on capped test sets.",
+   "page": "11",
+   "quote": "We used one backbone in 4-bit precision, one wording per candidate and one prompt ensemble for the zero-shot models, and the generative baseline was scored only on the capped test sets."
+  },
+  {
+   "text": "Patch-level only; whole-slide pipeline not validated against pathologists.",
+   "page": "11",
+   "quote": "All states are single patches, and the whole-slide pipeline was not evaluated systematically against pathologists."
+  }
+ ],
+ "failure_modes_found": [
+  "over-confidence on unseen organs not fixed by in-domain temperature scaling",
+  "low accuracy on fine-grained classes of new organs (HiESD balanced accuracy 0.267)",
+  "7.3% of individual predictions flip under candidate-order permutation",
+  "OmniMed-Jev over-selects the 'other' candidate and flips 18.9% of predictions under permutation",
+  "calibration comparison sensitive to the generative read-out (summed vs length-normalised)",
+  "most whole-slide clusters abstain; fine-grained gastric categories not recognised"
+ ],
+ "notes_for_review": "First decision-native (Jev-style) model trained for histopathology: MedGemma-1.5-4B with LoRA and a decision head, compared with a generative model trained on the same data and backbone, under an analysis plan hashed before testing, with 3 seeds, cluster-bootstrap CIs and contamination-aware test sets. The evidence is unusually careful and self-critical. The accuracy gain is real but comes from two unseen organs, and the calibration gain is not robust to a length-normalised generative read-out (examined post hoc). A supervised linear probe beats every language-model method on calibration, which weakens the case for decision models wherever labels exist. Single-pass inference is claimed as a practical advantage, but latency was never measured; the whole-slide demonstration uses 4 slides, with metrics added after inspection."
+}

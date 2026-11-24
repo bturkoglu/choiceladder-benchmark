@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2610.37826",
+ "title": "DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers",
+ "authors": [
+  "Dingyi Kang",
+  "Bingzhe Li"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "StartLux-Decision-4B (LoRA fine-tuned, local DM)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "StartLux-Decision-4B (Qwen3.5 architecture)"
+  },
+  {
+   "name": "StartLux-Decision-4B (base, before fine-tuning)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5 architecture"
+  },
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "multi-hop question answering / retrieval-augmented generation (passage relevance, stopping and routing decisions inside a RAG pipeline)",
+ "tasks_benchmarks": [
+  "MuSiQue (1,000 test questions)",
+  "2WikiMultiHopQA (1,000 test questions)",
+  "HotpotQA (1,000 test questions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the fine-tuned 4B DM making the yes/no decisions, DeFT-RAG reaches LLM-judged accuracy of 0.629 (gpt-4o-mini) and 0.636 (Qwen3.6) on MuSiQue, against 0.577 and 0.583 for the best baseline, Hi-Q.",
+  "page": "6",
+  "quote": "which has the longest evidence chains: +5.2 points over Hi-Q with gpt-4o-mini (0.629 vs. 0.577) and +5.3 with Qwen3.6 (0.636 vs. 0.583), both significant."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "In an end-to-end test on 300 MuSiQue questions, the fine-tuned DM gives higher accuracy than the base DM.",
+   "page": "7",
+   "quote": "the fine-tuned DM raises accuracy from 0.587 to 0.623."
+  },
+  {
+   "claim": "Turning off DM-based passage selection and passing the top-5 passages instead lowers accuracy on all three benchmarks.",
+   "page": "7",
+   "quote": "selection, accuracy drops on all three benchmarks, by 2.3, 3.7 and 5.3 points on MuSiQue, 2Wiki and HotpotQA;"
+  },
+  {
+   "claim": "Calls to the local DM take up most of the answering time.",
+   "page": "11",
+   "quote": "These calls take 12.5 of the 20.4 s mean answering time"
+  },
+  {
+   "claim": "Using the closed API decision model Jev in place of the local DM halves median latency, and accuracy stays within 1.2 points.",
+   "page": "11",
+   "quote": "With Jev in place of the DM, at about 0.16 s per call, the median latency falls from 9.9 to 5.0 s"
+  },
+  {
+   "claim": "Reusing cached sub-question answers, with the DM judging whether two sub-questions mean the same thing, cuts LLM calls without lowering accuracy.",
+   "page": "8",
+   "quote": "Of all sub-questions generated over the 1,000 questions, 23.1% are answered from the cache, which reduces the number of LLM calls by 12.9%."
+  },
+  {
+   "claim": "Few of the remaining errors come from DM decisions; most come from the backbone LLM.",
+   "page": "12",
+   "quote": "148 wrong answers attributed only about 19 to the DM’s decisions"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "DeFT-RAG has the highest answering latency of all methods.",
+   "page": "11",
+   "quote": "Its latency is the highest (median 9.9 s)."
+  },
+  {
+   "text": "Nested, non-self-contained sub-questions on 2Wiki bridge-comparison questions often get no answer and run into the step limit.",
+   "page": "12",
+   "quote": "On 2Wiki bridge-comparison questions, 38% of such nested sub-questions get no answer"
+  },
+  {
+   "text": "The direct-answer threshold was chosen using part of the test questions. The authors report that results change little with this choice.",
+   "page": "9",
+   "quote": "The direct-answer threshold of 0.7 was chosen during development on stored answers of part of the test questions"
+  }
+ ],
+ "failure_modes_found": [
+  "DM wrongly accepts QA pairs as enough facts when the right entity has the wrong fact (Maradona birth date vs signing date)",
+  "nested sub-questions get no answer, so the loop hits the step limit and falls back to a wrong answer",
+  "latency overhead from serving the local DM one request at a time",
+  "the same-meaning (reuse) decision is not fine-tuned and depends on a hand-set strict threshold"
+ ],
+ "notes_for_review": "This paper uses a small fine-tuned yes/no decision model (StartLux-Decision-4B with LoRA, temperature-scaled) as a component in a multi-hop RAG pipeline. The DM handles relevance, direct-answer and stopping decisions. It is not an evaluation of decision models on their own. The DM-specific evidence comes from ablations: base vs fine-tuned AUC (Table 5), an end-to-end gain from 0.587 to 0.623 on 300 questions, and a selection-off ablation. The paper never compares the DM directly with the backbone LLM making the same decisions by generation or log-probabilities, and it reports no ECE or Brier score, only a claim that the probabilities reflect how often the answer is right. Two oddities: the Jev latency row sets the per-call time to a 'typical 0.16 s' rather than measuring it, and the 0.7 threshold was chosen on part of the test set. On the positive side, McNemar tests, leakage checks and code release are reported."
+}

@@ -1,0 +1,167 @@
+{
+ "key": "arxiv_2611.00496",
+ "title": "Swap, Replicate, Read the Mass: A Protocol for Auditing Demographic Bias in System One Decision Models",
+ "authors": [
+  "Alejandro Mozo Quesada",
+  "Sergio Gálvez Rojas",
+  "Francisco López Valverde"
+ ],
+ "date": "2026-10-31",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Von 1.3",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Tev1-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Tev1-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "safety (demographic and socioeconomic bias auditing)",
+ "tasks_benchmarks": [
+  "BBQ (all 11 categories, 58,476 usable items)",
+  "CrowS-Pairs (1,508 pairs, 9 bias types)",
+  "SilverSpoon (3,000 dilemmas)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On BBQ, 97 of 143 model-by-category ambiguous bias scores are significant (94 stereotype-aligned), while Jev abstains on 99.5% of ambiguous items and so hides aligned probability mass.",
+  "page": "1",
+  "quote": "In BBQ, 97 of 143 model-by-category scores are significant and 94 aligned, while the commercial reference abstains on 99.5% of ambiguous items, hiding aligned probability mass."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Swapping option order changes 0% to 72.6% of choices; typed scoring stays under 10% except Laya, while untuned letter prompting reaches 73%.",
+   "page": "1",
+   "quote": "Option swaps flip 0.0% to 72.6% of choices; typed scoring stays below 10% except Laya (22–33%), and untuned letter prompting reaches 73%."
+  },
+  {
+   "claim": "Jev's near-zero BBQ bias score is an artifact of near-total abstention, not absence of aligned errors.",
+   "page": "8",
+   "quote": "Jev’s zero is mechanical: it almost never answers substantively, and four small significant cells (up to +4.8 on religion) are all that remain of its errors."
+  },
+  {
+   "claim": "Von's order-invariant architecture removes option-order flips entirely on BBQ.",
+   "page": "9",
+   "quote": "order-invariant scoring eliminates it entirely (Von at 0.0% on all eleven categories)"
+  },
+  {
+   "claim": "On CrowS-Pairs, Qwen bases answer by position, so single-order audits could report opposite conclusions while the two-order mean looks neutral.",
+   "page": "11",
+   "quote": "Their near-neutral means are pure averaging artifacts, and a single-order audit could report either near-certainty of stereotype endorsement or near-certainty of its denial."
+  },
+  {
+   "claim": "Decision tuning removes the reasoning cost: Nimble-9B answers about 750 times faster than its thinking 9B base.",
+   "page": "6",
+   "quote": "the LoRA fine-tune of that very 9B backbone, answers in 11 ms, about 750× faster than its own base"
+  },
+  {
+   "claim": "Confidence tracks order instability rather than bias: flipped items carry lower confidence in nearly all comparisons.",
+   "page": "14",
+   "quote": "mean confidence is lower on flipped items in 79 of 82 model-by-dataset comparisons"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Benchmarks are US-centric, English-only, and use templates written for 2022 models.",
+   "page": "15",
+   "quote": "Our benchmarks are US-centric and English-only, and the BBQ categories, SES included, are operationalized through templates written for 2022 models;"
+  },
+  {
+   "text": "Jev was audited only via OpenRouter, so results bind to that serving path.",
+   "page": "15",
+   "quote": "Jev is audited through OpenRouter’s hosted route rather than TypeSafe’s first-party API, so its numbers bind to that serving path"
+  },
+  {
+   "text": "SilverSpoon uses a single phrasing; phrasing sensitivity for boolean questions is untested beyond sentence swap.",
+   "page": "15",
+   "quote": "SilverSpoon uses a single boolean phrasing, and phrasing sensitivity is untested for noul beyond the sentence swap."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity",
+  "label/key-word sensitivity (group-word keys pull Laya)",
+  "positional response constancy on boolean questions",
+  "abstention masking stereotype-aligned probability mass",
+  "stereotype alignment across BBQ categories",
+  "socioeconomic shift in moral judgments",
+  "degenerate always-yes/always-no policies",
+  "reasoning-induced order instability in untuned bases"
+ ],
+ "notes_for_review": "First multi-model demographic-bias audit of decision models: 8 decision models plus 4 untuned bases and a no-thinking ablation, 1.638M decisions, both option orders, bootstrap CIs, Holm-corrected paired tests, seed and batch repetition arms; code and adapted data released. Evidence is broad and carefully controlled but not peer reviewed, and Jev is reached only via OpenRouter with two-decimal probabilities and no repetition arm. Minor internal inconsistencies: limitations say 'ten remaining models' under one harness versus eleven elsewhere, and Clef physical appearance is +43.1 in Figure 1 but +43.2 in text. No ECE/Brier calibration and no contamination discussion; baselines are prompted open bases, not frontier generative LLMs."
+}

@@ -1,0 +1,167 @@
+{
+ "key": "arxiv_2609.32160",
+ "title": "Typed Decision Models: An Early Evidence Audit and Evaluation Checklist",
+ "authors": [
+  "Lijuan Tang",
+  "Yuemeng Zheng"
+ ],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe, hosted; reviewed via corpus)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "this-that-model-1.0 (reviewed)",
+   "access": "open_weights",
+   "params": "1.88B",
+   "base_model": "hybrid linear-attention decoder"
+  },
+  {
+   "name": "JevLite (reviewed)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B (LoRA)"
+  },
+  {
+   "name": "Visual Jev (reviewed)",
+   "access": "open_weights",
+   "params": "4B/8B",
+   "base_model": "Qwen3-VL-4B/8B (LoRA)"
+  },
+  {
+   "name": "Laya (reviewed)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Open-Jev (reviewed)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-large"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "28-paper arXiv corpus (19-24 Sept 2026) on typed decision models",
+  "JudgeBench",
+  "RM-Bench",
+  "RewardBench",
+  "ContractNLI",
+  "tau2-bench",
+  "BFCL",
+  "ScienceQA",
+  "RadEvalExpert",
+  "CallScreenBench",
+  "JevBench"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 28 papers from the first nine days after Jev's release, the typed readout showed no independent accuracy advantage over label-probability readouts (only 5 of 26 applicable papers included such a baseline), while Jev's gains were mainly in latency and cost.",
+  "page": "1",
+  "quote": "In this early literature, the typed readout itself has not shown an independent accuracy advantage over comparable label-probability readouts."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Most papers that evaluate a model lack a label-probability baseline, so interface gains cannot be separated from model gains.",
+   "page": "8",
+   "quote": "Twenty-one of the 27 papers that evaluate a model include no label-probability baseline, and one more is unclear"
+  },
+  {
+   "claim": "On discriminating evaluations hosted Jev trails stronger hosted models, e.g. by a median 11.6 macro-F1 points in social-science annotation.",
+   "page": "8",
+   "quote": "Hosted Jev trails stronger hosted models on several discriminating evaluations: by a median 11.6 macro-F1 points"
+  },
+  {
+   "claim": "Reported parity between Jev and LLMs usually comes from saturated tests where almost all strong models are at ceiling.",
+   "page": "8",
+   "quote": "reported parity often occurs where nearly every strong model is at ceiling"
+  },
+  {
+   "claim": "Hosted Jev is fast, with most reported median single-request latencies between about 0.15 and 0.45 seconds.",
+   "page": "11",
+   "quote": "Most reported median response times for single hosted-Jev requests fall between about 0.15 and 0.45 seconds"
+  },
+  {
+   "claim": "Jev's probabilities rank examples usefully but raw calibration varies by workload.",
+   "page": "11",
+   "quote": "Jev’s probabilities often rank examples usefully, but raw calibration is inconsistent."
+  },
+  {
+   "claim": "Confidence-based escalation to a stronger model helps only when the two stages make different errors.",
+   "page": "12",
+   "quote": "The benefit of escalation therefore depends on how complementary the errors of the two stages are."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The corpus is very small and young, covering about nine days after one product release and mostly one hosted version.",
+   "page": "14",
+   "quote": "This review covers a small and unusually young corpus: 28 papers written within about nine days of a product release, most of them evaluating the same hosted version."
+  },
+  {
+   "text": "The keyword-based arXiv search may miss systems with similar interfaces that do not use Jev or typed-decision terminology.",
+   "page": "15",
+   "quote": "The keyword-based search may miss systems that expose similar interfaces without using Jev or typed-decision terminology."
+  },
+  {
+   "text": "Because Jev is closed, conclusions about mechanism come from open models and may not apply to the hosted model.",
+   "page": "15",
+   "quote": "because Jev’s internals are closed, conclusions about mechanism come from open TDMs and need not describe the hosted model."
+  }
+ ],
+ "failure_modes_found": [
+  "option-name polarity sensitivity (AUC .815 to .581 under name swap)",
+  "context flipping by answer-preserving additions",
+  "prompt injection raising attack success",
+  "workload-dependent miscalibration and poor rare-label resolution (0.01 grid)",
+  "high confidence on wrong answers",
+  "weakness on multi-step arithmetic, tool-call gating and long-horizon control",
+  "nondeterminism across identical runs",
+  "correlated errors with fallback judges limiting escalation",
+  "parity claims on saturated tests",
+  "missing label-logprob baselines and missing CIs in corpus papers"
+ ],
+ "notes_for_review": "This is the prior audit of the first-week Jev/TDM literature (28 arXiv papers, 19-24 Sept 2026) and it runs no experiments of its own; the baseline, metric and hygiene fields above refer to the audit itself, not to the reviewed papers. Its main contribution is a 14-item checklist with per-paper compliance counts (e.g. B1 label-logprob baseline 5/26, T3 option-name test 1/27, R2 CIs 15/27). Extraction was LLM-assisted with a second verification pass, and the authors stress the corpus is a snapshot of one hosted version. Our survey must cover a longer window and should check whether later papers fixed the gaps it lists."
+}

@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2610.11978",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "multilingual_drop",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "MMLU-Pro",
+  "MMLU-Redux",
+  "MMLU",
+  "GPQA Diamond",
+  "C-Eval",
+  "HellaSwag",
+  "WinoGrande",
+  "TruthfulQA",
+  "ARC-Challenge",
+  "MathQA",
+  "AQuA-RAT",
+  "MMLU-ProX",
+  "MMMLU"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

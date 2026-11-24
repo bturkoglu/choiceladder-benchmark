@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2611.07934",
+ "title": "The Blindfolded Controller: Decision Model-Guided Training for Reinforcement Learning",
+ "authors": [
+  "Muhammad Ibrahim Khan",
+  "Aniket Dixit",
+  "Faizan Ahmed",
+  "James Brusey"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "d3-turbo (vLLM Semantic Router Team)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/control (reinforcement learning environments)",
+ "tasks_benchmarks": [
+  "LunarLander-v3",
+  "MountainCarContinuous-v0",
+  "highway-fast-v0",
+  "parking-v0",
+  "MiniGrid-MultiRoom-N4-S5-v1",
+  "MiniGrid-MultiRoom-N6-v0",
+  "ALE/Skiing-v5"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "DMGT (DM-initialised PPO) beats PPO from scratch in all 7 tasks and the DM alone in 5 of 7; e.g. Lunar Lander mean return 269.3 (DAgger) vs 185.3 (PPO) and 209.0 (DM alone), while the DM alone stays best on both MultiRoom tasks.",
+  "page": "1",
+  "quote": "We demonstrate through experiments on seven tasks that our approach outperforms RL in all seven and DM in five."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "At least one DMGT variant beats PPO from scratch in every task, but the DM alone keeps the highest return in both MultiRoom environments.",
+   "page": "8",
+   "quote": "In every task, at least one DMGT method consistently outperforms PPO from scratch, and only in the two MultiRoom environments does the DM alone keep the highest return."
+  },
+  {
+   "claim": "In Lunar Lander, DMGT reaches an average return of 200 after 83k (DAgger) or 216k (BC) steps, which PPO from scratch does not reach in 1M steps.",
+   "page": "9",
+   "quote": "In Lunar Lander, the average return of DMGT (DAgger) reaches 200 after 83k steps and that of DMGT (BC) after 216k, a level that PPO from scratch does not reach in 1M steps."
+  },
+  {
+   "claim": "The DM cannot act on the raw numeric observations that PPO receives; it needs a natural-language description.",
+   "page": "9",
+   "quote": "Given only the raw observations that PPO receives in place of the description, the DM does not reach the goal in any of the test episodes of MultiRoom N4-S5"
+  },
+  {
+   "claim": "Accurate descriptions of each action are essential; with action names only, the DM fails in Mountain Car.",
+   "page": "10",
+   "quote": "An accurate description of each action is essential. In Mountain Car, with only the names of the actions, the DM pushes right on every step and never reaches the flag"
+  },
+  {
+   "claim": "Surface features of the query, including option order, key names and decimals, made no measurable difference.",
+   "page": "10",
+   "quote": "The surface of the query, such as key names, the order of options and fields and the number of decimals, makes no measurable difference"
+  },
+  {
+   "claim": "Because the DM is deterministic, identical queries lead to repeated actions and the DM gets stuck in loops.",
+   "page": "10",
+   "quote": "in many of the loops in which the DM got stuck in MultiRoom N4-S5, the query did not change from one step to the next."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "A DM cannot learn from reward; its behaviour is fixed by the model and the description.",
+   "page": "2",
+   "quote": "However a DM does not learn from rewards, therefore it cannot improve from experience, its behaviour is fixed by the model and the description."
+  },
+  {
+   "text": "Only PPO is evaluated as the RL algorithm.",
+   "page": "6",
+   "quote": "DMGT does not rely on PPO in particular, the student can initialise the policy of any RL algorithm that uses a policy network, although we evaluate only PPO."
+  },
+  {
+   "text": "Small query changes can alter episode outcomes, so queries must be tested on several episodes.",
+   "page": "10",
+   "quote": "Because any change can send an episode down a different path, a query has to be tested on several episodes, and a shortened one on more episodes than it was found on."
+  }
+ ],
+ "failure_modes_found": [
+  "deterministic loops on repeated identical queries (306 of 731 loops in MultiRoom N4-S5)",
+  "fails on raw observations or images instead of text descriptions",
+  "fails without action descriptions (always pushes right in Mountain Car)",
+  "sensitivity to small query changes (52 of 69 changes altered Lunar Lander outcomes on 5 episodes)",
+  "API answer failures requiring retries",
+  "high variance of DMGT (DAgger) in Parking (-26.2 +/- 40.7)"
+ ],
+ "notes_for_review": "Uses one decision model (d3-turbo, hosted free API) zero-shot as an action labeller for behaviour cloning/DAgger before standard PPO; the DM is a component, not the final policy, and the only baselines are PPO from scratch and the DM alone, with no generative-LLM teacher compared despite the related-work claim that DMs are faster and cheaper than such teachers. Five PPO training seeds with standard errors, fixed held-out test seeds, but the DM alone plays each test episode once and query ablations use only 3 to 20 episodes, so many guideline claims rest on very few episodes. Odd detail: the paper says a DM output cannot fail to parse, yet the call counts include retries after failed answers. Code is described but no repository link is given; arXiv preprint, not peer reviewed."
+}

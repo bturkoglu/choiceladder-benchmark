@@ -1,0 +1,159 @@
+{
+ "key": "zenodo_24420816",
+ "title": "Looped ternary encoders for typed decisions: a recipe from laptop to browser",
+ "authors": [
+  "Maxime Golfier"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "skycmd s3-pico",
+   "access": "own",
+   "params": "445,345",
+   "base_model": "none (trained from scratch)"
+  },
+  {
+   "name": "skycmd s6-nano",
+   "access": "own",
+   "params": "1,486,225",
+   "base_model": "none (trained from scratch)"
+  },
+  {
+   "name": "skycmd s6-micro (v2)",
+   "access": "own",
+   "params": "5,587,201",
+   "base_model": "none (trained from scratch)"
+  },
+  {
+   "name": "skycmd s6-route-nano / s6-route (fused with potion-base-2M embedding)",
+   "access": "own",
+   "params": "5,587,201 (model part)",
+   "base_model": "s6-micro pretraining stack"
+  },
+  {
+   "name": "skycmd s6-secrets-verify-pico",
+   "access": "own",
+   "params": "445,345",
+   "base_model": "none (s3-pico graph, own pretraining)"
+  },
+  {
+   "name": "skycmd s6-ear2-nano (end-of-turn)",
+   "access": "own",
+   "params": "1,306,178",
+   "base_model": "none (student of Smart Turn v3.2)"
+  }
+ ],
+ "readout": "looped",
+ "construction": "from_scratch",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general; games/control, agents/tool gating, speech end-of-turn detection, security (credential verification)",
+ "tasks_benchmarks": [
+  "Flappy Drone, Rescue Run, Obstacle Dodge and a Doom-like game (own oracles)",
+  "typed_decisions_bench",
+  "Smart Turn v3.2 test clips (31,527)",
+  "eot-bench",
+  "tool routing on 945 fresh requests / unseen tools (incl. When2Call data)",
+  "CredData (221 test repositories)",
+  "GIFT-Eval (forecaster)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A 251,104-byte ternary looped encoder (s3-pico) trained on one laptop went from 145.3 Flappy pipes with 14 crashes to 200 of 200 with none after three DAgger rounds, and keeps 200 of 200 at 1.44 of 4 passes with play-chosen exit thresholds.",
+  "page": "1",
+  "quote": "three DAgger rounds take s3-pico from 145.3 Flappy pipes with 14 crashes in 30 episodes to 200 of 200 with none"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Training ternary weights in (QAT) recovers the 6 to 11 points of validation accuracy lost by rounding a float model.",
+   "page": "6",
+   "quote": "ternarizing without QAT cost 6 to 11 points of validation accuracy (pico 0.470 to 0.406, nano 0.542 to 0.432), and 30% of the budget in QAT recovered it (pico 0.482, nano 0.556)"
+  },
+  {
+   "claim": "Exit thresholds fitted on held-out questions made s2-nano crash in every Flappy episode when the model actually played.",
+   "page": "9",
+   "quote": "Played at those thresholds, over 5 arena seeds of 30 episodes, s2-nano crashed in every Flappy episode (15.86 ± 2.30 pipes of 200)"
+  },
+  {
+   "claim": "Isolating options in the attention mask makes the output invariant to option order, measured to within 3e-6.",
+   "page": "4",
+   "quote": "on the s2 models, permuting the options moved no probability by more than 3e-6 on the CPU"
+  },
+  {
+   "claim": "On these small matrices float kernels are faster than packed ternary kernels, so 2-bit weights serve only as a storage format.",
+   "page": "15",
+   "quote": "the float panels take 3.99 µs per product natively and the packed add and subtract kernels 12.23 µs, so the 2 bits are a storage format."
+  },
+  {
+   "claim": "The fused tool router beats BM25 but stays below all-MiniLM-L6-v2 and collapses when tool names are masked.",
+   "page": "13",
+   "quote": "s6-route, a second look read on 945 fresh requests, reads 0.8868 against 0.8169 for BM25 and 0.9048 for all-MiniLM-L6-v2, and passed, but falls to 0.2497 when the tool names are masked"
+  },
+  {
+   "claim": "The end-of-turn student passes its accuracy gate at 2.39 ms in WebAssembly but trails its teacher on real agent speech.",
+   "page": "12",
+   "quote": "s6-ear2-nano reads 0.8993, in 2.39 ms per decision in WebAssembly, and passed; on eot-bench, real speech addressed to agents, its AUC is 0.7299 against its teacher’s 0.7838"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Every recipe was trained once on one seed; intervals are over test items, not training runs.",
+   "page": "16",
+   "quote": "Every file of Table 1 was trained once, on one seed. The intervals of the result sections are over test items, not over training runs, so nothing here says how much a recipe moves when trained again."
+  },
+  {
+   "text": "Shortcut learning: the router learned to pick the option whose description the teacher had rewritten.",
+   "page": "16",
+   "quote": "In the router’s training data, the right tool of every renamed slate was the only option whose description the teacher had rewritten, and the model learned to pick that description"
+  },
+  {
+   "text": "The games compute useful features in code, so they test decisions, not perception.",
+   "page": "18",
+   "quote": "The games compute the useful features in code, so they test the decision, not perception."
+  }
+ ],
+ "failure_modes_found": [
+  "early-exit thresholds fitted offline fail under closed-loop distribution shift (crashes)",
+  "conformal per-decision guarantee does not transfer to episodes (non-exchangeable decisions)",
+  "router depends on tool names (accuracy 0.2497 with names masked)",
+  "shortcut learning from teacher-rewritten option descriptions",
+  "s6-nano answers bench questions close to its most common training answer",
+  "end-of-turn detector low recall on real speech (needs fallback timer)",
+  "DAgger first-round collapse",
+  "browser/native probability gap when exits are not pinned",
+  "secrets verifier and forecaster failed their pre-registered gates"
+ ],
+ "notes_for_review": "A single-author, non-peer-reviewed methods report describing tiny from-scratch decision models (0.15–3.7 MB, ternary weights, looped shared blocks with early exits) trained on one laptop and run in the browser. Evidence is careful and self-critical (pre-registered gates, explicit 'not measured' table) but rests on one training run per recipe, toy games with engineered features, and few ablations. No comparison to generative LLMs or other decision models (Jev, Laya); baselines are BM25, static/sentence embeddings, rule scanners and teacher models, against which results are mixed. Notable for showing that offline-calibrated early exits can fail badly in closed-loop use."
+}

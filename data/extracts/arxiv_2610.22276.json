@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2610.22276",
+ "title": "MJev-Spatial: System One Spatial Intelligence via Native Attention Matching",
+ "authors": [
+  "Luozheng Qin",
+  "Yuhan Zhu",
+  "Changhai Zhou",
+  "Qian Qiao",
+  "Jun Gao",
+  "Yuhua Zhou",
+  "Harry Zhang",
+  "Xiangyu Zeng",
+  "Yuxuan Liu",
+  "Yuxin Lu",
+  "Kaijie Chen",
+  "Andrew Chen",
+  "Pony Ma"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "MJev-Spatial (own model)",
+   "access": "own",
+   "params": "4B (4,111,374,336 trainable language parameters; frozen vision encoder)",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "KEV pointer (ablation readout)",
+   "access": "own",
+   "params": "4B backbone + 1,311,232 added parameters",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Linear position classifier (ablation readout)",
+   "access": "own",
+   "params": "4B backbone + small linear head",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "spatial reasoning for vision-language models / embodied and robotics perception (option choice, numerical estimation, image pointing)",
+ "tasks_benchmarks": [
+  "SAT",
+  "CV-Bench",
+  "RoboSpatial VQA",
+  "BLINK",
+  "MMSI-Bench",
+  "RefSpatial-Bench",
+  "Where2Place",
+  "RoboSpatial pointing",
+  "Point-Bench",
+  "ERQA",
+  "EmbSpatial",
+  "VSI-Bench",
+  "VST-300 (internal length dev set)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Built on Qwen3.5-4B, MJev-Spatial has the highest mean score (65.64%) of eight models across 12 spatial benchmarks. It ranks first on 7 of them, beats its autoregressive base model on all 12, and has the lowest mean latency (160.6 ms; 2.5x faster than the fastest baseline and 5.6x faster than the base model).",
+  "page": "1",
+  "quote": "MJev-Spatial achieves the highest overall score (65.64%) among eight tested models, ranks first on seven of twelve benchmarks"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On one B200 GPU at batch size one, mean query latency is 160.6 ms. This is 2.5x faster than the fastest autoregressive baseline and 5.6x faster than the Qwen3.5-4B base model.",
+   "page": "9",
+   "quote": "On an NVIDIA B200 GPU, MJev-Spatial also achieves the lowest mean query latency, 160.6 ms, yielding a 2.5× speedup over the fastest autoregressive baseline and a 5.6× speedup over its base model"
+  },
+  {
+   "claim": "Reusing the pretrained Q/K projections as the scorer is not uniformly better than a linear classifier or a KEV pointer. The authors chose it because it adds no parameters and costs less to train.",
+   "page": "9",
+   "quote": "The results show no consistent winner across tasks"
+  },
+  {
+   "claim": "Pointing depends on re-encoding image crops. Removing crops at inference collapses RefSpatial accuracy, and retraining without crops recovers most but not all of it.",
+   "page": "10",
+   "quote": "Removing crops from the trained model reduces RefSpatial accuracy from 51.00% to 9.00%; training a model without crops recovers 46.50%"
+  },
+  {
+   "claim": "A coarser numerical codebook (216 leaf cells instead of 960) slightly lowers length-prediction error even though its quantization error is higher.",
+   "page": "10",
+   "quote": "Although the coarser codebook has higher quantization error, it reduces VST-300 dev MAE from 0.3277 to 0.3202 m"
+  },
+  {
+   "claim": "Expanding a probability tree over regions doubles Point-Bench counting success compared with repeated continue/stop decisions, with no extra training.",
+   "page": "11",
+   "quote": "Replacing repeated continue/stop decisions with a spatial probability tree raises Point-Bench counting success from 19.39% to 38.78%"
+  },
+  {
+   "claim": "In the 72K pilot, the decision model is far worse than the autoregressive base model at multi-point counting, and this accounts for most of the Point-Bench macro gap.",
+   "page": "24",
+   "quote": "Native mean’s counting success is 38.78 versus AR’s 66.84."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Decontamination checks only remove near-identical images. They do not ensure that training and test images come from different scenes or videos.",
+   "page": "19",
+   "quote": "These checks target nearly identical images; they do not establish physical-scene or video-neighbor independence."
+  },
+  {
+   "text": "The model is weak at estimating and separating multiple targets, because it was trained mostly on single points.",
+   "page": "24",
+   "quote": "The shortfall is concentrated in estimating and separating multiple targets, rather than a uniform loss of single-point localization."
+  },
+  {
+   "text": "The training-speed study is short and does not evaluate quality.",
+   "page": "11",
+   "quote": "These short runs measure throughput, not convergence or full-run duration; they include no downstream quality evaluation."
+  }
+ ],
+ "failure_modes_found": [
+  "weak multi-point counting compared with the autoregressive base model",
+  "weak MMSI-Bench performance in the pilot (27.70 vs 34.20 for the autoregressive model)",
+  "an error at an early coarse-to-fine stage excludes the correct region or bin",
+  "trained weights collapse when the inference input distribution changes (no-crop mismatch)",
+  "candidate representations depend on causal option order",
+  "readout choice gives task-dependent tradeoffs (pointing better with a linear head)",
+  "BLINK counting drops sharply while the macro score stays flat"
+ ],
+ "notes_for_review": "This is a multimodal decision model in the Jev family. Choice, numerical and pointing answers are all cast as one-pass classification over candidate sets, and candidates are scored with the backbone's final-layer Q/K projections, so no head is added. The main comparison is against seven open autoregressive VLMs, with no closed API models and no log-prob readout baseline. Results come from single runs with no confidence intervals, and latency was measured with the authors' own harness. The ablations are unusually thorough and openly report task-dependent tradeoffs and pilot-scale weaknesses in counting and MMSI. Several authors are affiliated with mindlab.ltd and the model is their own. It is an arXiv preprint with code released."
+}

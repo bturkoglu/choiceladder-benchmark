@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2610.42128",
+ "title": "DecisionRank: On-Policy Distillation for Decision-Model Rerankers",
+ "authors": [
+  "Yanran Wu",
+  "Dian Yu",
+  "Chongyang Bai",
+  "Jieyi Zhang",
+  "Rui Liu",
+  "Tianyi Chen",
+  "Shike Mei",
+  "Hang Cui",
+  "Frank Shyu",
+  "Sandeep Pandey",
+  "Luke Simon",
+  "Chunwei Liu",
+  "Xi Liu"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "DecisionRank-1.7B",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B"
+  },
+  {
+   "name": "DecisionRank-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  },
+  {
+   "name": "DecisionRank-8B",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Jev 1.14.0 (Score and Choice interfaces)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "ranking"
+ ],
+ "domain": "information retrieval / document reranking (general web, out-of-domain BEIR, reasoning-intensive and medical retrieval)",
+ "tasks_benchmarks": [
+  "TREC DL19-DL23 (MS MARCO v1/v2)",
+  "BEIR (TREC-COVID, NFCorpus, DBPedia, SciFact, Signal-1M, TREC-News, Robust04)",
+  "BRIGHT (12 tasks)",
+  "R2MED (8 datasets)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "DecisionRank-8B averages 50.68 nDCG@10 across four benchmarks versus 49.77 for listwise DirectRank-8B and 48.80 for Jev-score, while running 24.5x faster than DirectRank on TREC DL and 16.7x faster on BRIGHT.",
+  "page": "1",
+  "quote": "Even at 1.7B parameters, DecisionRank surpasses its 27B generative teacher on TREC DL19–23. At 8B, it outperforms its generative listwise counterpart while running 24.5× faster on TREC DL and 16.7× faster on BRIGHT."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On general retrieval the 8B student beats the strongest baseline, listwise DirectRank-8B, by 1.42 points on TREC DL and 2.20 points on BEIR.",
+   "page": "7",
+   "quote": "Our 8B student improves over the strongest baseline, listwise DirectRank, by 1.42 points on TREC DL and 2.20 points on BEIR."
+  },
+  {
+   "claim": "On medical reasoning retrieval (R2MED) the 8B student scores below listwise DirectRank.",
+   "page": "7",
+   "quote": "On R2MED, it achieves 43.55, compared with 44.50 for listwise DirectRank."
+  },
+  {
+   "claim": "Even the 1.7B student is more accurate and faster than the Jev API in both pointwise and listwise modes on TREC DL.",
+   "page": "7",
+   "quote": "Even our 1.7B student achieves higher nDCG@10 and lower latency than Jev in both its pointwise and listwise modes on TREC DL."
+  },
+  {
+   "claim": "Among five added training objectives, only item-space on-policy distillation improves over RankNet on all four benchmarks.",
+   "page": "9",
+   "quote": "As shown in Table 2, our method is the only method that consistently improves RankNet across all four benchmarks."
+  },
+  {
+   "claim": "The distilled 8B students have lower pairwise calibration error than their generative teachers on TREC DL and BRIGHT, without a calibration objective.",
+   "page": "8",
+   "quote": "As shown in Figure 4, both DecisionRank students achieve lower ECE than their teachers on TREC DL and BRIGHT"
+  },
+  {
+   "claim": "Distillation from three different teacher families improves all three student sizes over zero-shot on all four benchmarks.",
+   "page": "11",
+   "quote": "Each of the three teachers improves all three student sizes over their zero-shot counterparts on all four benchmarks."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "matching only the teacher's first-token distribution (Offline KL) degrades general retrieval and R2MED",
+  "autoregressive SFT/OPD objectives mismatch first-token-score inference and hurt general retrieval",
+  "LLMs produce incomplete or invalid rankings when asked to rank 100 candidates in one response",
+  "distilled students stay below the 27B teacher on reasoning-intensive retrieval (R2MED 43.55 vs 46.66; BRIGHT 36.86 vs 37.42)",
+  "generative teachers' first-token probabilities are poorly calibrated (pairwise ECE up to 21.8 x100)"
+ ],
+ "notes_for_review": "New training recipe that distills an autoregressive listwise teacher into a single-forward-pass first-token-logit reranker via item-space on-policy distillation plus RankNet; it is one of few papers that benchmarks an open decision model directly against the Jev API, including latency and calibration. Evidence is fairly strong for a preprint: public benchmarks, objective ablations, three-seed stability with paired p-values, but main comparison tables are single runs and no code release is mentioned. The 'beats its 27B teacher' headline holds on TREC DL and BEIR only; the teacher stays ahead on R2MED and BRIGHT, and DirectRank-8B and Jev-score stay ahead on R2MED. Jev comparisons use truncated passages for Choice mode and server-reported latency versus local B200 timing, so the speed comparison with Jev is not like-for-like; the authors do not include a limitations section."
+}

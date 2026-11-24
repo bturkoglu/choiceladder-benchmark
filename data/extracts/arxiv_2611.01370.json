@@ -1,0 +1,193 @@
+{
+ "key": "arxiv_2611.01370",
+ "title": "XDecideBench: Benchmarking Typed Decision Models and Confidence Thresholds Across 122 Languages",
+ "authors": [
+  "Marek Šuppa",
+  "Jaroslav Kopčan"
+ ],
+ "date": "2026-11-08",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "pplx-decider-v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Laya-multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Solar Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "multilingual (intent routing, reading comprehension, NLI, knowledge exams, content moderation, emotion intensity)",
+ "tasks_benchmarks": [
+  "Core12 (MASSIVE, XNLI, Belebele, MMLU-ProX, SIB-200; 12 languages)",
+  "Wide-Belebele (106 languages)",
+  "MASSIVE-52",
+  "Multilingual NLI (XNLI, AfriXNLI, AmericasNLI)",
+  "RTP-LX",
+  "INCLUDE",
+  "InjongoIntent",
+  "Multilingual HateCheck + Aya red-teaming",
+  "BRIGHTER",
+  "pre-registered held-out cohort (4,860 cases)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "pplx-decider leads Core12 (Brier skill .712), but rankings agree with Core12 only at Kendall tau .33-.64 on other suites, and the best English model on each suite is significantly beaten in 56 of 232 suite-language cells.",
+  "page": "5",
+  "quote": "Table 3: Rankings change across suites. Suites differ in reference and population, so scores should not be compared"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Under the local readout, each open head (Clef, Clef-flash, pplx-decider) beats its own Qwen backbone in all twelve Core12 languages, by 7.6 to 18.2 accuracy points.",
+   "page": "19",
+   "quote": "Figure 6: Each head beats its backbone in all Core12"
+  },
+  {
+   "claim": "On the pre-registered held-out cohort, the heads' accuracy gain over the backbone is 4.8 points larger in low-web-share languages, confirming H1.",
+   "page": "8",
+   "quote": "is 4.8 points larger in the low-web-share group,"
+  },
+  {
+   "claim": "The share of backbone errors removed is about the same in low- and high-web-share languages (equivalence within ±.08 holds at Holm's second step only).",
+   "page": "8",
+   "quote": "with its 90% interval [−.073, .006] inside the ±.08"
+  },
+  {
+   "claim": "The best model in English is often beaten in other languages; Decision-1, best on English Belebele, loses significantly in 37 of 105 languages and scores .336 vs .814 for Jev in Burmese.",
+   "page": "6",
+   "quote": "Figure 3: The best model in English is often beaten"
+  },
+  {
+   "claim": "Confidence thresholds fitted on English for 5% risk let through 7.8-12.4% errors on German and French XNLI, more in low-web-share languages, and conformal coverage drops to .65-.76.",
+   "page": "22",
+   "quote": "Table 13: English-fitted policies miss their targets on XNLI outside English."
+  },
+  {
+   "claim": "Heads have lower raw ECE than their backbones in all languages, and keep part of this advantage after English temperature scaling.",
+   "page": "7",
+   "quote": "their backbones in all languages, by .06 to .19."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Head training data are undisclosed, so the source of head-over-backbone gains cannot be attributed to decision training.",
+   "page": "9",
+   "quote": "are undisclosed, so we cannot say which part of"
+  },
+  {
+   "text": "All sources are public and some are well-known evaluation sets, so contamination of vendor training data is possible.",
+   "page": "9",
+   "quote": "evaluation sets, so they may appear on the web or"
+  },
+  {
+   "text": "Headline API scores come from a single pass against dated snapshots that vendors may retire.",
+   "page": "9",
+   "quote": "scores come from one pass over the cases, against"
+  }
+ ],
+ "failure_modes_found": [
+  "ranking instability across suites and languages",
+  "accuracy and calibration loss in low-web-share languages (e.g. Decision-1 in Burmese)",
+  "English-fitted thresholds and conformal sets miss targets in other languages",
+  "several models below base-rate predictor on ordinal score suites (RTP-LX, BRIGHTER)",
+  "below-chance NLI skill (GPT-6 Luna)",
+  "interface caps (Solar 26-option limit, Laya and GLiNER length limits) scored as failures",
+  "exact-zero probabilities from two-decimal APIs",
+  "sensitivity to native-language instructions and reliance on option IDs",
+  "non-deterministic API outputs (Decision-1)"
+ ],
+ "notes_for_review": "First multilingual benchmark that scores eleven typed decision models on identical items in 122 languages, with matched head-backbone pairs and a pre-registered held-out test; the protocol (cluster bootstrap, Holm correction, TOST, chronology of registrations) is unusually careful. Main message is negative for practitioners: English or single-suite leaderboards do not transfer, and English-fitted confidence thresholds admit more errors elsewhere. Code, manifests and registration are promised but not yet released, hosted results are single-pass, and two of three pre-registered pairs share a backbone while pplx-decider's base is vendor-stated. Date taken from v2 (8 Nov 2026); arXiv preprint, not peer reviewed."
+}

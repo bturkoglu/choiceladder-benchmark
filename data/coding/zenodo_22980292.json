@@ -1,0 +1,19 @@
+{
+ "key": "zenodo_22980292",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

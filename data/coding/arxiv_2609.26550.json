@@ -1,0 +1,33 @@
+{
+ "key": "arxiv_2609.26550",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "RewardBench",
+  "JudgeBench",
+  "HaluEval",
+  "RM-Bench",
+  "RewardBench 2",
+  "PPE",
+  "MMLU-Pro",
+  "MATH",
+  "GPQA",
+  "MBPP-Plus",
+  "IFEval",
+  "GSM8K"
+ ],
+ "access_main": "both",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

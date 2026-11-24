@@ -1,0 +1,118 @@
+{
+ "key": "zenodo_22904594",
+ "title": "Plan Once, Ground Locally: Plan-and-Execute Web Agents Match ReAct Accuracy at One-Sixth of the Token Cost",
+ "authors": [
+  "Divyansh Shukla"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya (ModernBERT-large System-1 decision model, zero-shot, ported to Apple MLX)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (web browser agents: element grounding, wait/readiness judgement, post-action verification)",
+ "tasks_benchmarks": [
+  "New 200-task web benchmark on seven public sites (books.toscrape.com, quotes.toscrape.com, scrapethissite.com, the-internet.herokuapp.com, saucedemo.com, Playwright TodoMVC demo, Wikipedia), regex-graded"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Plan-and-execute with Laya reached 88.8% success vs. 92.0% for budget-matched ReAct (difference -3.2 points, 95% CI -7.7 to +1.2, not significant) while using 83.6% fewer input tokens, 67.3% fewer LLM calls and 80.4% less money.",
+  "page": "1",
+  "quote": "planning once is not signiﬁcantly diﬀerent on success (88.8% vs. 92.0%; paired diﬀerence −3.2 points, 95% CI −7.7 to +1.2) while using 83.6% fewer input tokens"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Planning once cuts LLM calls from 6.22 to 2.03 per task and input tokens from 24,697 to 4,060 relative to the budget-matched ReAct baseline.",
+   "page": "4",
+   "quote": "Planning once needs 2.03 LLM calls per task against 6.22 for the budget-matched baseline (67.3% fewer), 4,060 vs. 24,697 input tokens (83.6% fewer)"
+  },
+  {
+   "claim": "The plan agent's +8.2-point accuracy advantage over unmatched ReAct disappears once the baseline gets the same reading window and turn budget.",
+   "page": "5",
+   "quote": "That advantage does not survive a fair budget."
+  },
+  {
+   "claim": "Replacing the Laya decision model with word-overlap matching does not significantly lower success (86.5% vs. 88.8%, 95% CI of the difference -0.2 to +5.0).",
+   "page": "5",
+   "quote": "Pooled over three repeats the ablation reaches 86.5% against 88.8%; the paired diﬀerence is +2.3 points with a 95% interval of −0.2 to +5.0 (p = 0.07)"
+  },
+  {
+   "claim": "Laya's one clear advantage is on saucedemo, where several buttons share identical text and context is needed to pick the right one.",
+   "page": "5",
+   "quote": "The one clear win is saucedemo (Figure 3): 60/60 runs with Laya against 49/60 without."
+  },
+  {
+   "claim": "Laya's post-action verification role never fired in any of the 403 interactive steps.",
+   "page": "5",
+   "quote": "Post-action veriﬁcation never triggered at all"
+  },
+  {
+   "claim": "With a second, cheaper LLM the plan agent was more accurate (66.0% vs. 47.5%) but lost its money saving because the model looped while writing plans in 7.5% of runs.",
+   "page": "6",
+   "quote": "Our ﬁrst model never did this in 1,200 runs; the second did it in 7.5% of them."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Main study uses a single LLM with three repeats; the second model was run once on two configurations, and cost results do not transfer between models.",
+   "page": "8",
+   "quote": "Two models, one of them only once. The main study uses a single LLM with three repeats"
+  },
+  {
+   "text": "The agents were developed against an earlier suite on overlapping demo sites, so prompt and heuristic choices may favour them; the sites are not the open web.",
+   "page": "8",
+   "quote": "prompt and heuristic choices may still favour these sites, which are demo and reference sites rather than the open web."
+  },
+  {
+   "text": "The same author built both the plan agent and the baselines, which are not tuned state-of-the-art agents.",
+   "page": "8",
+   "quote": "Both agents share an author."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model declines all candidates for unlabeled controls (TodoMVC checkboxes), forcing replans",
+  "premature readiness judgement while a loading message was still shown (P = 0.68)",
+  "verification component never triggers (unused capability)",
+  "runaway repetitive plan generation hitting the generation cap with a cheaper LLM",
+  "budget-mismatched baselines inflating apparent accuracy gains"
+ ],
+ "notes_for_review": "Laya is used zero-shot as an on-device executor inside a plan-and-execute web agent; the efficiency gain comes from the plan structure, and the ablation shows the decision model itself cannot be distinguished from word-overlap matching except on pages with identical button text. Evidence is reasonably careful (2,400 paired runs, three repeats, bootstrap CIs, McNemar, budget-matched baseline, full traces released), but it is a single-author, non-peer-reviewed Zenodo preprint on demo sites with one main LLM. Laya's calibration is assumed and its probability thresholds are hand-set, not evaluated; latency of about 31 ms per decision is reported."
+}

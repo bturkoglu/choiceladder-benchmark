@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2610.11978",
+ "title": "Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks",
+ "authors": [
+  "Xing Li",
+  "Qingcheng Chang",
+  "Jinzhong Ning",
+  "Changfeng Xu",
+  "Shenlong Zhang",
+  "Yijia Zhang",
+  "Ling Luo",
+  "Hongfei Lin"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI; version not stated, documentation cited for Jev 1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (knowledge, commonsense, math reasoning, multilingual multiple-choice QA)",
+ "tasks_benchmarks": [
+  "MMLU-Pro",
+  "MMLU-Redux",
+  "MMLU",
+  "GPQA Diamond",
+  "C-Eval",
+  "HellaSwag",
+  "WinoGrande",
+  "TruthfulQA",
+  "ARC-Challenge",
+  "MathQA",
+  "AQuA-RAT",
+  "MMLU-ProX",
+  "MMMLU"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev is near or above the frontier-LLM median on knowledge and commonsense benchmarks (best of all models on MMLU-Redux 95.0 and ARC-Challenge 97.6) but scores 75.0 on MathQA, 17.7 points below the frontier median of 92.7 and last among all 20 models.",
+  "page": "8",
+  "quote": "MathQA        75.0      92.7   85.8–94.4 −17.7    7/7"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev has the best score among all evaluated models on MMLU-Redux (95.0 vs frontier median 93.2).",
+   "page": "8",
+   "quote": "MMLU-Redux 95.0         93.2   90.0–94.3 +1.8     1/7"
+  },
+  {
+   "claim": "Outside the two math benchmarks, Jev is ahead of the representative-tier LLMs in 68 of 76 comparisons.",
+   "page": "4",
+   "quote": "LLMs in 68 of 76 such comparisons"
+  },
+  {
+   "claim": "Jev is ahead of the small (<10B) LLMs in all 62 non-math comparisons.",
+   "page": "4",
+   "quote": "Against the small LLMs, it is ahead in all 62"
+  },
+  {
+   "claim": "The gap to the frontier grows with reasoning demand: about 1.2 points on MMLU but 5.8 points on MMLU-Pro, where Jev ranks last among frontier-tier models.",
+   "page": "8",
+   "quote": "MMLU-Pro      82.3      88.1   84.5–93.8 −5.8     7/7"
+  },
+  {
+   "claim": "Jev transfers to translated multilingual questions but trails on native Chinese exam questions (C-Eval) by about eight points.",
+   "page": "5",
+   "quote": "C-Eval shows a different result: Jev is about eight"
+  },
+  {
+   "claim": "Jev scores in this study agree closely with an independent evaluation (Deußer et al.) except on HellaSwag, where they are 6.2 points lower.",
+   "page": "5",
+   "quote": "Our scores for Jev agree closely with those of an"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Most representative/small-tier scores (104 of 169 pairs) are published scores with differing prompts, few-shot settings and reasoning modes, so they serve only as rough comparison.",
+   "page": "4",
+   "quote": "use them only for rough comparison."
+  },
+  {
+   "text": "The HellaSwag gap may be caused by the request template, since Jev is sensitive to how options are presented.",
+   "page": "6",
+   "quote": "may therefore partly reflect our template."
+  },
+  {
+   "text": "Not all tiers were evaluated under one protocol; the authors leave this to future work.",
+   "page": "6",
+   "quote": "we will evaluate all tiers under one protocol."
+  }
+ ],
+ "failure_modes_found": [
+  "weak on multi-step arithmetic / math word problems (MathQA, AQuA-RAT)",
+  "larger gap on reasoning-heavy items (MMLU-Pro, GPQA Diamond)",
+  "lower on culture-specific native-language knowledge (C-Eval) than on translated questions",
+  "sensitivity to option presentation / request template (HellaSwag discrepancy)"
+ ],
+ "notes_for_review": "Broadest comparison of Jev so far (13 public MC benchmarks, 19 LLMs in three tiers); the result is a clear capability profile: competitive on knowledge recall, clearly weaker where multi-step calculation is needed. Evidence is moderate: Jev and frontier models are single runs, Wilson CIs are given only for a few cells, and 104 of 169 lower-tier scores are borrowed from sources using different protocols (CoT, few-shot, thinking mode, log-likelihood/MC2), so tier comparisons are not like-for-like. No calibration, latency or cost is measured, so the speed/cost case for a decision model is not tested here; the Jev version is not stated. Odd detail: the Gemini 3.8 Flash GPQA Diamond score is sourced from an OpenAI 'GPT-6 Astra' report, and three frontier GPQA scores are vendor-reported."
+}

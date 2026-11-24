@@ -1,0 +1,88 @@
+{
+ "key": "zenodo_23336906",
+ "title": "Reproducibility package: Ask every way, decide once: making AI decisions invariant to how a question is worded",
+ "authors": [],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "unnamed hosted typed-decision model(s)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "unnamed open typed-decision model(s)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "seeded multi-dataset battery (datasets not named)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result is stated; the record describes a reproducibility package for a study on making AI decisions invariant to question wording.",
+  "page": "abstract",
+  "quote": "Ask every way, decide once: making AI decisions invariant to how a question is worded"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package accompanies a submission under double-blind review at TMLR.",
+   "page": "abstract",
+   "quote": "Anonymous reproducibility package for a submission under double-blind review at Transactions on Machine Learning Research."
+  },
+  {
+   "claim": "The code covers wording poolings, leave-one-form-out analysis, a weighting ablation, and calibration and thresholded-policy analysis.",
+   "page": "abstract",
+   "quote": "Code (runners, analysis, poolings, leave-one-form-out, controlled weighting ablation, calibration and thresholded-policy analysis)"
+  },
+  {
+   "claim": "Hashed logs of both hosted and open typed-decision models are included, together with a seeded builder for the multi-dataset battery.",
+   "page": "abstract",
+   "quote": "hashed logs of the hosted and open typed-decision models, the seeded builder of the multi-dataset battery with source hashes"
+  },
+  {
+   "claim": "A snapshot preregistration and scripts that regenerate every figure and table row are included.",
+   "page": "abstract",
+   "quote": "the snapshot preregistration, and the LaTeX source with scripts that regenerate every figure and table row from the result files"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a repository description, not a results paper, so no findings or numbers can be extracted. It indicates a study of wording sensitivity in typed-decision models (hosted and open), with pooling over question forms, leave-one-form-out tests, calibration analysis and a preregistration. The underlying TMLR submission should be located and extracted separately; models, datasets and results are not named here.",
+ "evidence_level": "abstract_only"
+}

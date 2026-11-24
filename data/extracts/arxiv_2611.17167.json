@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.17167",
+ "title": "Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents",
+ "authors": [
+  "Haochen Liu",
+  "Qianhao Zhu",
+  "Zixuan Wang",
+  "Dingming Li",
+  "Tongbo Chen",
+  "Peng Qiu",
+  "Yingqi Qu",
+  "Weiming Lu",
+  "Jun Xiao",
+  "Yongliang Shen"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (JEV)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider v1.2 (pplx-decider-v1.2)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "GPT Decisions (gpt-6-luna-decisions)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (long-horizon text agents; step-level credit assignment for RL)",
+ "tasks_benchmarks": [
+  "ALFWorld",
+  "WebShop"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 evaluation seeds for trained policies; actors single run per task",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using JEV as a frozen step-level teacher (Hindsight + Progress) added to GRPO raises a Qwen2.5-1.5B policy from 72.8% to 82.9% success on ALFWorld and from 56.8% to 71.4% on WebShop, although JEV itself completes only 42.9% of the ALFWorld tasks as an actor.",
+  "page": "9",
+  "quote": "Hindsight + Progress achieves the highest success on both environments, raising success over GRPO from 72.8% to 82.9% on ALFWorld and from 56.8% to 71.4% on WebShop."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "As actors, decision models fail much more often when one subgoal must precede another; JEV drops from 70.8% to 14.7%.",
+   "page": "2",
+   "quote": "JEV, for example, completes 70.8% of tasks with two independent subgoals but only 14.7% of tasks with ordered ones."
+  },
+  {
+   "claim": "Removing the easier subgoal from the goal moves most probability to the required step, so the models know the step but are distracted.",
+   "page": "2",
+   "quote": "for JEV, the probability on the required state change rises from 14.6% to 77.6%."
+  },
+  {
+   "claim": "A generic dependency hint in the prompt barely changes actor success.",
+   "page": "6",
+   "quote": "The hint alone changes success by −2.8% to +5.2% across the six actors."
+  },
+  {
+   "claim": "As a hindsight judge, asking whether an action helped separates milestone from no-op actions far better than asking whether the task will succeed.",
+   "page": "7",
+   "quote": "Within the same trajectory, Progress also scores milestone actions 0.36 higher than no-op actions, whereas Value scores them only 0.05 higher (Figure 5c)."
+  },
+  {
+   "claim": "Dedicated decision models judge with lower miss rates and lower cost than their prompted base LLMs.",
+   "page": "24",
+   "quote": "In both paired comparisons, the decision model yields lower miss rates at lower scoring cost than its prompted counterpart"
+  },
+  {
+   "claim": "JEV acts poorly on the same tasks it teaches well.",
+   "page": "1",
+   "quote": "On the same ALFWorld evaluation tasks, JEV completes 42.9% of the tasks when it chooses the actions itself."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two text-based environments with short episodes.",
+   "page": "12",
+   "quote": "All experiments use two text-based environments with episodes of at most 30 actions."
+  },
+  {
+   "text": "Judging is post-hoc; online use only has the prefix.",
+   "page": "12",
+   "quote": "Our judges score actions after an episode ends. When a judge is used online, for example to filter or rerank actions, only the prefix is available."
+  },
+  {
+   "text": "Closed models prevent learning what training makes a good judge.",
+   "page": "12",
+   "quote": "JEV and GPT Decisions are closed models with undisclosed adaptation procedures, so we cannot tell which training choices make a decision model a good judge."
+  }
+ ],
+ "failure_modes_found": [
+  "easier-subgoal distraction / skipping prerequisite subgoals in ordered tasks",
+  "generic prompt hints do not fix ordering errors; ordering example helps some models and hurts Decider v1.2 (89.7% to 85.3%)",
+  "outcome-style (Value) question gives near-uniform scores within a trajectory",
+  "prefix-only judging rewards premature placement (mirrors actor error)",
+  "high no-op miss rates for all judges (about 51% to 81%)"
+ ],
+ "notes_for_review": "New angle: the same decision model is compared as actor, judge and RL teacher, showing that acting ability does not predict usefulness as a hindsight step-level scorer, at 22 to 30 USD of JEV queries per training run. The GRPO baseline numbers are copied from the GiGPO paper rather than rerun, policies come from one training run each with only 3 evaluation seeds and no significance tests, and only JEV is used as teacher, so the teacher comparison against general LLMs rests on judge-level proxies. Actor results are single runs on small per-type task counts, and as actors the decision models are mixed against general LLMs (Decider v1.2 best, JEV below Qwen prompted). Minor inconsistency: Section 3.2.2 reuses '167 trajectories from Section 3.2' while 3.2.1 reports 462."
+}

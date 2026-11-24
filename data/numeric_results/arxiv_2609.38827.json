@@ -1,0 +1,53 @@
+{
+ "key": "arxiv_2609.38827",
+ "results": [
+  {
+   "model": "JEV 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "main-panel 5,000 items",
+   "setting": "zero_shot",
+   "metric": "other:absolute_support_deviation_DR_pp_lower_better_rounded",
+   "value": 16,
+   "page": "22",
+   "quote": "SST-5 (5) 16 5 10 10 15 11 8 5 2"
+  },
+  {
+   "model": "KEV 0.8B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "main-panel 5,000 items",
+   "setting": "zero_shot",
+   "metric": "other:absolute_support_deviation_DR_pp_lower_better_rounded",
+   "value": 5,
+   "page": "22",
+   "quote": "SST-5 (5) 16 5 10 10 15 11 8 5 2"
+  },
+  {
+   "model": "KEV 4B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "main-panel 5,000 items",
+   "setting": "zero_shot",
+   "metric": "other:absolute_support_deviation_DR_pp_lower_better_rounded",
+   "value": 10,
+   "page": "22",
+   "quote": "SST-5 (5) 16 5 10 10 15 11 8 5 2"
+  },
+  {
+   "model": "KEV 9B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "main-panel 5,000 items",
+   "setting": "zero_shot",
+   "metric": "other:absolute_support_deviation_DR_pp_lower_better_rounded",
+   "value": 10,
+   "page": "22",
+   "quote": "SST-5 (5) 16 5 10 10 15 11 8 5 2"
+  }
+ ]
+}

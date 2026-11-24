@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2611.04101",
+ "title": "Structured Clinical Memory as Context for Probabilistic Decision Models: A Synthetic Evaluation with Jev",
+ "authors": [
+  "Jash Sayani",
+  "Gaurang Karwande",
+  "Achinth Bharadwaj"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI, early-access API; revision not recorded)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "Own synthetic clinical benchmark v1.1: 30 cases, 12 domains, 120 typed questions (56 multiple-choice, 36 binary, 28 five-level ordinal) covering triage priority, next action, risk scoring, condition presence, contraindication checks; paired arms with vs without structured clinical memory"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding oracle structured memory raised Jev accuracy from 90.0% to 93.3% (108 vs 112 of 120), with 5 vs 1 discordant flips (exact McNemar p = 0.219); choice log loss fell 0.258 to 0.175 and binary Brier 0.054 to 0.022.",
+  "page": "1",
+  "quote": "(exact McNemar p = 0.219). Choice log loss decreased from 0.258"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Arm A (vignette only) answered 108 of 120 questions correctly.",
+   "page": "2",
+   "quote": "Arm A answered 108 of 120 questions correctly (90.0%)."
+  },
+  {
+   "claim": "The paired McNemar test rests on only six discordant pairs and has low power.",
+   "page": "2",
+   "quote": "With only six discordant pairs, the test has low power."
+  },
+  {
+   "claim": "Memory improved probability quality on multiple-choice questions (log loss 0.258 to 0.175).",
+   "page": "2",
+   "quote": "Choice log loss decreased from 0.258 to 0.175, indicating"
+  },
+  {
+   "claim": "Memory increased mean input length by 310 tokens per call while measured latency stayed about 0.5 s.",
+   "page": "3",
+   "quote": "Mean input length increased from 553.9 to 863.9 tokens per"
+  },
+  {
+   "claim": "Confidence bins outside 0.9-1.0 were sparse and non-monotonic, so calibration is not established.",
+   "page": "3",
+   "quote": "accuracy. Other bins were sparse and non-monotonic, so the"
+  },
+  {
+   "claim": "Because the memory is oracle-quality, the result is an upper bound, not an estimate of deployed performance.",
+   "page": "3",
+   "quote": "The result should therefore be read as a ceiling for this"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Gold labels were written by a single author and not adjudicated by clinicians.",
+   "page": "3",
+   "quote": "2) Single-author gold labels. Labels and rationales were"
+  },
+  {
+   "text": "Memory is oracle (synthetically authored), so extraction errors are not measured.",
+   "page": "3",
+   "quote": "3) Oracle memory. The study does not measure extraction"
+  },
+  {
+   "text": "Only one model and one run were evaluated.",
+   "page": "3",
+   "quote": "6) One model and one run. Results may vary across"
+  }
+ ],
+ "failure_modes_found": [
+  "one question flipped from correct to incorrect when memory was added",
+  "sparse, non-monotonic confidence bins (no formal calibration)",
+  "some outputs lacked a confidence field and were excluded from confidence analysis",
+  "model revision not recorded (reproducibility)"
+ ],
+ "notes_for_review": "This is a small pilot that uses Jev as a fixed black-box decision model and varies only the context (vignette vs vignette plus structured memory); it does not compare Jev against any other model, so it says nothing about decision models versus generative LLMs. The evidence is weak by the authors' own account: 120 questions clustered in 30 synthetic cases, single-author labels, oracle memory, one run, and a non-significant paired test (p = 0.219). It is useful mainly as an example of typed probabilistic outputs (choice, binary, ordinal) being scored with log loss and Brier score. Authors are from abbycare.ai, not the model vendor, though they used early-access API."
+}

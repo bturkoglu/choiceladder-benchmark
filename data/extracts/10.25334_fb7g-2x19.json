@@ -1,0 +1,83 @@
+{
+ "key": "10.25334_fb7g-2x19",
+ "title": "Jev AI — Make the small, important decisions faster",
+ "authors": [],
+ "date": "2026-11-09",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev AI (TypeSafe AI System One model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "general; agents/tool gating; safety",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the record describes a model and developer platform that returns typed decisions with probabilities.",
+  "page": "abstract",
+  "quote": "Jev AI is a TypeSafe AI System One model and developer platform for turning shared state into typed decisions with probabilities."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev AI is presented as a model plus developer platform that turns shared state into typed decisions with probabilities.",
+   "page": "abstract",
+   "quote": "Jev AI is a TypeSafe AI System One model and developer platform for turning shared state into typed decisions with probabilities."
+  },
+  {
+   "claim": "The system is said to support classification, routing, scoring, safety checks and agent workflows.",
+   "page": "abstract",
+   "quote": "It supports classification, routing, scoring, safety checks, and agent workflows"
+  },
+  {
+   "claim": "Access is through an online playground, an SDK or a REST API.",
+   "page": "abstract",
+   "quote": "through an online playground, SDK, or REST API"
+  },
+  {
+   "claim": "Three question types are offered: Choice, Score and Noul.",
+   "page": "abstract",
+   "quote": "with Choice, Score, and Noul question types."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a product description, not a study: it names a decision-model API and its question types but reports no tasks, baselines, metrics or numbers. The speed claim in the title is not supported by any reported measurement. Authors are not given, and the source line says 'openalex/arxiv abstract' while the DOI prefix 10.25334 suggests a repository/DataCite record, so the provenance should be checked. Usable only as evidence that the Jev product exists and what it claims to offer."
+}

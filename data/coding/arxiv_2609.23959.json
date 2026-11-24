@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2609.23959",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

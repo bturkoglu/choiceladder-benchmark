@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2610.25985",
+ "title": "NIOCIS: Typed-Decision Next-Hop Routing with Node-Conditioned Option Spaces for Tool-Use Agents",
+ "authors": [
+  "Jin Han",
+  "Mingfeng Xin",
+  "Feng Liang",
+  "Jingtao Yu"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya 0.3.21 (zero-shot typed choice)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "own fine-tuned typed encoder (NIOCIS router)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya 0.3.21 (ModernBERT-large)"
+  },
+  {
+   "name": "own hidden-state probe on frozen Laya encoder",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya 0.3.21 (ModernBERT-large)"
+  },
+  {
+   "name": "own feature-MLP typed readout",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "none (MLP over observable features)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (next-hop routing in a production security-operations agent fleet; public process-mining logs and tool-use trajectories as replication)",
+ "tasks_benchmarks": [
+  "production SOC agent logs (1,615 episodes, 3,875 held-out decisions)",
+  "BPIC'12",
+  "BPIC'17",
+  "helpdesk",
+  "receipt",
+  "roadtraffic",
+  "statechart (census only)",
+  "ToolBench",
+  "API-Bank"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The fine-tuned typed encoder agrees with the logged next hop on 32.2% of 3,875 held-out decisions (34.9% within declared options) at 10 ms, versus 2.2 s per LLM hop; a LoRA-tuned 4B LLM reaches 31.9% (p = 0.68) at 244 ms.",
+  "page": "1",
+  "quote": "the typed encoder matches the logged next hop on 32.2% of the 3,875 held-out decisions (34.9% within the declared options) in 10 ms of encoder time"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Once the 4B LLM is fine-tuned, its accuracy matches the typed encoder. The typed encoder's advantage is cost, not accuracy.",
+   "page": "15",
+   "quote": "Tuning is the difference: jpt-4b, LoRA-tuned for one epoch on the training fold, reaches 31.9% against the typed encoder’s 32.2% on the same held-out decisions"
+  },
+  {
+   "claim": "Escalating low-confidence decisions to an LLM lowered agreement at every threshold tested. The hybrids scored below the typed readout alone.",
+   "page": "15",
+   "quote": "The hybrid result is a negative one for confidence-gated cascade calibration on this stream."
+  },
+  {
+   "claim": "Only a small high-confidence band is reliable: accuracy is above 90% for the most confident 15% of decisions and then drops quickly.",
+   "page": "21",
+   "quote": "Accepted accuracy holds above 90% up to 15% coverage, 91.9% at 15%, 82.2% at 20%, 37.7% at 80%."
+  },
+  {
+   "claim": "A cross-trace leave-one-out test caps achievable agreement given the released state at about 25.6–44.9%. The limit is the state information, not model capacity.",
+   "page": "20",
+   "quote": "With everything the release exposes, repeated states still disagree more often than they agree."
+  },
+  {
+   "claim": "The gain comes from restricting candidates per node, not from graph traversal. A node-conditioned option space built without traversal matches the induced graph.",
+   "page": "24",
+   "quote": "The induced graph’s measured value here is therefore as a construction that yields node-conditioned option sets, not as a traversal whose specificity this data can resolve."
+  },
+  {
+   "claim": "The zero-shot 4B LLM shows a position bias: it picks the first-listed candidate far more often than chance, even though option order was shuffled.",
+   "page": "20",
+   "quote": "candidate printed first 22% of the time against a 5% uniform rate."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Replay scores policies only against the fleet's logged choices, so a policy that is better than the reference cannot show it.",
+   "page": "24",
+   "quote": "so a policy that would improve on the reference cannot demonstrate that improvement here"
+  },
+  {
+   "text": "Tool results and chat bodies are stripped from the export, so the router state is structural only.",
+   "page": "24",
+   "quote": "Tool result bodies and chat bodies are absent from the export"
+  },
+  {
+   "text": "The LLM stand-in is zero-shot and gets no tool results, so its 9.6% is a floor, not the deployed component's capability.",
+   "page": "15",
+   "quote": "so 9.6% is a transfer-floor number for a stripped stand-in, not the deployed component’s own capability ceiling"
+  }
+ ],
+ "failure_modes_found": [
+  "first-position option bias in zero-shot LLM",
+  "zero-shot typed head over-confident; temperature fit unbounded so ECE is grid-dependent",
+  "confidence-gated cascade loses agreement versus readout alone",
+  "7.9% of targets outside declared option space",
+  "edge-ID probe miscalibration (ECE 0.458)",
+  "name-tail collisions make distinct options render identically",
+  "low absolute agreement ceiling from impoverished state"
+ ],
+ "notes_for_review": "An unusually self-critical application of typed decision models (Laya/ModernBERT encoder) to next-hop routing on production SOC agent logs, with trace-clustered bootstrap CIs, 5 seeds and exact paired tests. The main result is cost parity, not an accuracy gain: the fine-tuned encoder ties a LoRA-tuned 4B LLM and a feature MLP at about 32%, at 10 ms versus 244 ms to 2.2 s. Several negative results (cascade loses agreement, self-training ends below full supervision, graph traversal adds nothing) make it a useful counterweight to vendor claims. The production data is not public; only a pseudonymized derived corpus and code are released, and the LLM opponent comparison is asymmetric (zero-shot, stripped state)."
+}

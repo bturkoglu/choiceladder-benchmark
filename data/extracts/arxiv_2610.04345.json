@@ -1,0 +1,114 @@
+{
+ "key": "arxiv_2610.04345",
+ "title": "System One Models for Wireless Decision-Making: Applications and Performance Evaluation",
+ "authors": [
+  "Masoud Rahimi",
+  "S. M. Matin Alemohammad",
+  "Hamid Behroozi",
+  "Mahdi Nouri"
+ ],
+ "date": "2026-10-03",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "wireless networks / telecom control (antenna selection, RAN slicing, edge-service orchestration)",
+ "tasks_benchmarks": [
+  "receive-antenna selection (2 of 8 Rx antennas, 30 Rayleigh channel-SNR instances, 28 actions)",
+  "intent-conditioned RAN slicing (100 PRBs across eMBB/URLLC/mMTC, 30 instances, 21 actions)",
+  "intent-driven edge-service orchestration (results redrawn from Li et al., arXiv:2609.23136)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In RAN slicing Jev had mean utility regret 0.131 vs 0.134 (Qwen) and 0.145 (GPT-Sol) at 1.46 s median latency vs about 5.1-5.3 s, but in antenna selection it lost 20.19% capacity vs 0.00% for GPT-Sol while being 8.5x faster.",
+  "page": "7",
+  "quote": "Jev achieves a mean utility regret of 0.131, which is comparable to Qwen (0.134) and GPT-Sol (0.145), while maintaining substantially lower inference latency."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "In receive-antenna selection Jev answered faster than both LLMs (1.52 s vs 12.86 s and 3.62 s client-observed).",
+   "page": "6",
+   "quote": "Jev has a client-observed latency of 1.52 s, compared with 12.86 s for GPT-Sol and 3.62 s for Qwen"
+  },
+  {
+   "claim": "In the same task Jev's decisions were worse than both LLMs and than a simple norm-based heuristic.",
+   "page": "6",
+   "quote": "its mean relative capacity loss is 20.19%, versus 0.00% for GPT-Sol and 17.33% for Qwen; the simple norm-based baseline also achieves a lower loss of 9.46%."
+  },
+  {
+   "claim": "In intent-conditioned RAN slicing Jev's median latency was about 3.5x lower than the LLMs.",
+   "page": "7",
+   "quote": "Jev reaches a median client-observed latency of only 1.46 s, compared with 5.13 s for Qwen and 5.29 s for GPT-Sol."
+  },
+  {
+   "claim": "In the externally reported edge-orchestration study, faster Jev decisions did not always give better end-to-end service completion.",
+   "page": "7",
+   "quote": "Faster interpretation therefore does not uniformly translate into higher end-to-end completion."
+  },
+  {
+   "claim": "The authors treat the cited Deel production results for Jev as unverified customer-reported evidence.",
+   "page": "2",
+   "quote": "these figures should be interpreted as customer-reported evidence rather than an independently reproducible benchmark."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The antenna-selection weakness comes from a single task and is not claimed to generalize to the model class.",
+   "page": "7",
+   "quote": "the present results cover only one task and should not be interpreted as a general limitation of the model class."
+  },
+  {
+   "text": "Latency of API models and locally timed classical methods is not hardware-matched.",
+   "page": "6",
+   "quote": "these measurements provide implementation-level references rather than hardware-matched inference comparisons."
+  },
+  {
+   "text": "The edge-orchestration scenario is taken from another paper, not run by the authors.",
+   "page": "7",
+   "quote": "these externally reported results remain separate from our simulations."
+  }
+ ],
+ "failure_modes_found": [
+  "weak numerical reasoning on channel-dependent optimization (worse than a norm-based heuristic)",
+  "latency gain does not translate into end-to-end service completion in one setting"
+ ],
+ "notes_for_review": "Independent academic (Sharif) evaluation of Jev as a black-box API on two small simulated wireless tasks (30 instances each), plus figures redrawn from Li et al. Evidence is thin: no repeated runs, no confidence intervals, no calibration or abstention measured despite the paper's emphasis on calibrated confidence, and latency is client-observed over the network (1.46-1.52 s, well above the vendor's 70-500 ms claim). Results are split: Jev is much worse than GPT-Sol on the numerical task but comparable to LLMs on the intent-conditioned one, always at lower latency."
+}

@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2610.22526",
+ "title": "Literal Lock-In: How Test Language Shifts Literal Attraction in Typed Decision Models on Bengali Idioms",
+ "authors": [
+  "Adib Sakhawat",
+  "Syed Rifat Raiyan"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya-ml (convaiinnovations/laya, multilingual checkpoint; English-only checkpoint used as control)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT"
+  },
+  {
+   "name": "Lod-lille (mrn-dk/lod-lille-0.6B)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "Jev-1.13 (typesafe/jev-1.13 via OpenRouter decisions endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "multilingual (Bengali idiom meaning choice)",
+ "tasks_benchmarks": [
+  "Bangla Bagdhara idiom meaning-choice, k=4 (8,876 usable items)",
+  "Distractor ladder: D-RAND, D-SURF, D-SEM, D-LIT, D-HARD",
+  "Model x language capture matrix on 3,265 paired Bengali/English items",
+  "O4 semantics-free option control",
+  "Option-order test over all 24 permutations",
+  "Idiom-form perturbations (E3), surface variants (E2), option-text ablations (E6)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 3,265 paired items, the literal attraction rate of Laya-ml, Lod-lille and Jev-1.13 is 0.731, 0.918 and 0.304 in Bengali versus 0.379, 0.241 and 0.047 in English.",
+  "page": "1",
+  "quote": "from 0.731, 0.918 and 0.304 in Bengali to 0.379, 0.241"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Adding the idiom's own expert literal gloss as a distractor pushes both open decision models far below chance, and the stronger open model falls further.",
+   "page": "5",
+   "quote": "Surface- and tag-matched distractors cost a few points; the idiom’s own literal gloss (D-LIT) collapses both models far below chance, and the stronger model harder."
+  },
+  {
+   "claim": "Under the literal distractor, the open models are most wrong where they report the most confidence, while Jev-1.13 in English stays calibrated.",
+   "page": "18",
+   "quote": "Under D-LIT the two open models’ curves bend downward: the model is most wrong where it reports being most sure. Jev-1.13, in English, stays on the diagonal."
+  },
+  {
+   "claim": "Confidence-gated selective prediction on the literal-bearing condition is worse than not gating and worse than random gating.",
+   "page": "17",
+   "quote": "Gating on confidence is therefore worse than not"
+  },
+  {
+   "claim": "On a semantics-free option list where accuracy is at chance, Jev-1.13 still reports high confidence.",
+   "page": "6",
+   "quote": "0.815 mean confidence at 0.254 accuracy"
+  },
+  {
+   "claim": "Moving from Bengali to the paired English entry raises accuracy by 23 to 38 points for every model, localizing the failure to the Bengali side.",
+   "page": "26",
+   "quote": "Every model gains between 23 and 38 points when the paired English entry is presented instead of the Bengali idiom."
+  },
+  {
+   "claim": "Scrambling or reversing the idiom barely changes answers, suggesting the models read the expression as a set of words rather than a unit.",
+   "page": "28",
+   "quote": "Scrambling and reversing the expression does not meaningfully hurt either model, which is what a model reading the expression as a set of words would show."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All models are evaluated zero-shot; part of the effect may be out-of-distribution task transfer rather than literal capture, and no fine-tuned arm was run.",
+   "page": "9",
+   "quote": "All three models are evaluated zero-shot, and this"
+  },
+  {
+   "text": "The Bengali and English cells are paired entries, not translations; the English state is the annotator's nearest English idiom, and the cells are asymmetric in construction.",
+   "page": "9",
+   "quote": "than identical items: the Bengali state is the idiom,"
+  },
+  {
+   "text": "Jev-1.13 is a mutable commercial endpoint, so its results are a dated snapshot; the study covers one corpus, one language, two small open models and one API.",
+   "page": "10",
+   "quote": "Jev-1.13 is a commercial endpoint and may change"
+  }
+ ],
+ "failure_modes_found": [
+  "literal-reading capture by an expert literal-gloss distractor",
+  "strong dependence of capture on test language (Bengali vs English)",
+  "miscalibration under distractor and language shift (Brier above uniform on open arms)",
+  "confidence inversion making confidence gating worse than random (open arms)",
+  "overconfidence on semantics-free option lists",
+  "option-order/label sensitivity (83.7% answer change for marker scorer) and slot-B preference",
+  "order-independence claim of Lod-lille not holding under reorder+relabel",
+  "instability under meaning-preserving idiom rewrites",
+  "bag-of-words reading of options and idiom; exploitation of Latin-script and verbatim-overlap cues"
+ ],
+ "notes_for_review": "A behavioural audit of three decision models (two small open scorers, one closed API) using counterfactual literal-gloss distractors from an existing expert Bengali idiom corpus; no non-decision-model baselines such as generative LLMs are compared. Evidence is careful for a single-run study: paired McNemar tests, bootstrap CIs, ECE/ACE/Brier/AURC/AUGRC, explicit cue and asymmetry checks, and code/data release, but Lod-lille ran mostly on an 888-item subset and Laya-ml was run without its shipped temperature calibration. The source text supplied stops partway through Appendix O (page 28), so Appendix R (call count, cost) and later appendices were not read. First author also authored the corpus; neither author is affiliated with the model vendors."
+}

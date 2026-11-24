@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2610.02586",
+ "title": "Labels Override Definitions in Jev-Style Typed Decision Models",
+ "authors": [
+  "Seyedarmin Azizi",
+  "Erfan Baghaei Potraghloo",
+  "Massoud Pedram"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "laya-typed-decisions (LAYA-TD)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "laya (LAYA-EN)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "laya-multilingual (LAYA-ML)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "VON",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "ModernBERT"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general classification and agents/tool gating (synthetic support-ticket routing), with legal clause detection (UNFAIR-ToS)",
+ "tasks_benchmarks": [
+  "PolicyBench (new, synthetic routing)",
+  "PolicyBench-XF (controlled variant)",
+  "SST-2",
+  "RTE",
+  "CB",
+  "BoolQ",
+  "WiC",
+  "UNFAIR-ToS (three clause types)",
+  "SST-5"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "For LAYA-TD, deleting all definitions leaves accuracy unchanged (0.8559 vs 0.8487) although definitions alone give 0.7971, and renaming options to A/B raises PolicyBench accuracy by +0.1511.",
+  "page": "1",
+  "quote": "Deleting every definition leaves accuracy unchanged (LAYA - TD: 0.8559 against 0.8487), although those definitions support 0.7971 on their own, and renaming the options to A and B raises accuracy by +0.1511 [+0.1377, +0.1646]."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Removing the option label from the rendered input makes all three LAYA checkpoints exactly invariant to label changes, with no weight change.",
+   "page": "12",
+   "quote": "Table 5 gives the result, and removing the label makes all three LAYA checkpoints exactly invariant:"
+  },
+  {
+   "claim": "Adding the label to VON's input creates the effect: on classification tasks its accuracy collapses when a label contradicts its definition.",
+   "page": "12",
+   "quote": "falling from 0.8511 under aligned labels to 0.2281 when a label contradicts its definition."
+  },
+  {
+   "claim": "An ordinary language-model log-probability readout with no decision head shows a label effect of comparable size, which argues against attributing it to the decision head.",
+   "page": "9",
+   "quote": "Qwen2.5-7B label-log-probability readout gains +0.1203 [+0.1019, +0.1395] from replacing meaningful labels with A and B"
+  },
+  {
+   "claim": "Typed decision models do not read negation in yes/no questions; the decision simply flips with the inverted gold label.",
+   "page": "13",
+   "quote": "Prefixing a yes/no question with “Is it false that” changes the decision on 0.9825 [0.977, 0.988] of items for LAYA - TD."
+  },
+  {
+   "claim": "Under label/definition conflict, the model's confidence score ranks its own errors in the wrong direction, so confidence gating fails.",
+   "page": "13",
+   "quote": "When a label and its definition disagree, and accuracy falls to 0.1357, the same score reaches AUROC 0.2433."
+  },
+  {
+   "claim": "Compared with a small LLM log-probability baseline, the typed models are comparable on label dependence and worse on polarity.",
+   "page": "13",
+   "quote": "we do not find the typed interface to be better than this baseline on either property we measured: the two are comparable on label dependence and the typed models are worse on polarity."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev, the hosted model, was not measured; claims cover open-weight implementations and LM readouts only.",
+   "page": "15",
+   "quote": "We did not measure Jev, the hosted commercial model, so our claims cover open-weight"
+  },
+  {
+   "text": "PolicyBench is synthetic and templated, trading naturalness for exact ground truth.",
+   "page": "15",
+   "quote": "PolicyBench is synthetic and templated, which buys exact ground truth, exact class balance and immunity to contamination at the cost of naturalness"
+  },
+  {
+   "text": "Definitions are the authors' own wording; other phrasing would change absolute numbers.",
+   "page": "16",
+   "quote": "The definitions are our own wording, although the control cells establish that they are legible rather than decorative, but different phrasing would move the absolute numbers."
+  }
+ ],
+ "failure_modes_found": [
+  "option-label bias (label overrides definition)",
+  "accuracy collapse below chance under label/definition conflict",
+  "insensitivity to negated question polarity in all typed models including the label-invariant one",
+  "confidence AUROC inverted under corrupted rendering, so confidence-threshold escalation routes the wrong items",
+  "state-blindness (same decision regardless of input) under meaningful labels",
+  "null-state prior correction destroys accuracy of a definition-only model (VON to 0.5000)",
+  "letter-exchange (option assignment) sensitivity in LM readouts",
+  "uncontrolled benchmark artifact: preference for the more specific definition"
+ ],
+ "notes_for_review": "Strong mechanistic evidence: the label-in-prompt rendering is patched in both directions on two independently trained open-weight systems, with paired bootstrap CIs, and the result contradicts the earlier attribution of the effect to the constrained decision head (Sun et al. 2026). Jev itself is not tested, latency and cost are not measured, and results come from single deterministic runs with item-level bootstrap only. The generative Qwen2.5-7B readout outperforms all typed models on PolicyBench-XF, while VON is comparable to LLM log-prob readouts on classification, so the comparison with baselines is mixed. The paper gives practical mitigations: a two-call label-swap test, A/B relabeling, null-state correction, and a two-rendering disagreement flag."
+}

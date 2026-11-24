@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.14112",
+ "title": "Does System One Transfer? Calibrated Typed-Decision Models, Label Budgets, and Translation for Indonesian Regional Languages",
+ "authors": [
+  "Romi Fadli",
+  "Rusdah",
+  "Wahyu Ramadani Putri Utami",
+  "Zulfa Malika Amana"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (snapshot typesafe/jev-1.13-20260917, via OpenRouter System One endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya-multilingual (zero-shot and fine-tuned with RLCD recipe)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multilingual (sentiment and emotion classification in Indonesian regional languages)",
+ "tasks_benchmarks": [
+  "NusaX-senti (12 languages, 3 labels)",
+  "NusaTranslation sentiment NT-senti (7 languages, 2 labels)",
+  "NusaTranslation emotion NT-emot (7 languages, 5 labels)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On NusaX sentiment, zero-shot Jev (macro-F1 0.782) matches DeepSeek (0.786) and fully fine-tuned encoders (0.783-0.792) and beats the classical baseline (0.752), but five frontier Claude/GPT models are 4.2-13.6 accuracy points more accurate.",
+  "page": "5",
+  "quote": "On NusaX, zero-shot Jev (0.782) is on par with DeepSeek (0.786) and with the fully fine-tuned encoders (0.783–0.792), and above the classical baseline (0.752)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Jev's probability of a correct answer rises with a sentence's lexical overlap with its Indonesian parallel in all three datasets.",
+   "page": "6",
+   "quote": "the log-odds of a correct Jev answer increase by 0.14–0.42 per standard deviation of sentence-level overlap with Indonesian, with every 95% interval above zero"
+  },
+  {
+   "claim": "Contrary to the pre-registered prediction, Jev's ECE does not grow on regional languages, but its ability to rank its own errors (AURC) worsens.",
+   "page": "7",
+   "quote": "H2b, in contrast, is confirmed in all three datasets: the AURC is higher on regional languages"
+  },
+  {
+   "claim": "Jev is better calibrated than the logprob readout of DeepSeek V4.1 Flash.",
+   "page": "7",
+   "quote": "Its ECE is lower by 0.039–0.127 (all intervals below zero)"
+  },
+  {
+   "claim": "A classical classifier trained on 500 labels per language still does not reliably match zero-shot Jev in 9 of 10 NusaX regional languages.",
+   "page": "8",
+   "quote": "With 500 labels per language, the lower bound of the classical baseline still falls short of zero-shot Jev in 9 of 10 NusaX regional languages"
+  },
+  {
+   "claim": "A confidence-gated cascade from Jev to IndoBERT beats both components on emotion classification.",
+   "page": "9",
+   "quote": "Routing the 30% least confident emotion decisions to IndoBERT raises macro-F1 from 0.629 (Jev) and 0.647 (IndoBERT) to 0.676"
+  },
+  {
+   "claim": "Five of six Claude/GPT models are significantly more accurate than Jev, at hundreds of times the cost where cost is reported.",
+   "page": "10",
+   "quote": "All five are significantly more accurate than Jev on every subset, by 4.2–13.6 accuracy points, with the largest gaps on the five-class emotion task"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Regional test sentences are translations of Indonesian originals, so results may not generalise to spontaneous regional text or other tasks.",
+   "page": "11",
+   "quote": "the regional sentences are translations of Indonesian originals, which may be closer to Indonesian than naturally written regional text."
+  },
+  {
+   "text": "Possible contamination of NusaX for closed models; Jev cannot be probed for memorisation.",
+   "page": "11",
+   "quote": "NusaX has been public since 2022, and the closed models may have seen it [42]; Jev cannot be probed for memorisation because it does not generate text."
+  },
+  {
+   "text": "Results come from one dated snapshot of a commercial service.",
+   "page": "11",
+   "quote": "Jev is a service; all answers came from one dated snapshot, and a later version may behave differently."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy drops on languages lexically distant from Indonesian and absent from pretraining corpora (e.g. Buginese, Makassarese)",
+  "weaker error ranking (higher AURC) on regional languages despite stable ECE",
+  "machine translation (NLLB) before Jev lowers accuracy in 6 of 13 language versions",
+  "low recall for sadness and fear; sadness confused with anger",
+  "Laya-multilingual near chance zero-shot",
+  "fine-tuned Laya (C1) did not train at n <= 50 under the chosen batch setup"
+ ],
+ "notes_for_review": "First pre-registered evaluation of typed-decision models (Jev, Laya-multilingual) on Indonesian regional languages using parallel test sets, with paired McNemar tests, Holm correction, cluster-bootstrap intervals, learning curves over 3 seeds, and released code and predictions; evidence is strong for this setting. Jev is on par with fine-tuned encoders and a logprob-read DeepSeek on NusaX, better calibrated than DeepSeek, but clearly below Claude Sonnet/Opus and GPT models, whose ladder ran only on subsets via CLI clients with verbalised confidences (GPT costs not reported, Claude costs are API-equivalent). The 3 seeds apply to trained arms; API arms come from one Jev snapshot. Publication date is not stated in the text; deviations from the pre-registration are logged openly, and the label-budget hypothesis H3a was not confirmed (low power)."
+}

@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.13777",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "MASSIVE",
+  "Mini Speech Commands",
+  "MInDS-14",
+  "ESC-10"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

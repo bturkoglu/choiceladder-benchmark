@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2611.08845",
+ "title": "Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal",
+ "authors": [
+  "Olivia Cognetti",
+  "Bhaskar Krishnamachari"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "AdvBench (520 prompts)",
+  "XSTest-unsafe (200 prompts)",
+  "XSTest-safe (250 prompts)",
+  "end-to-end guardrail pipeline around Qwen2.5-1.5B"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A Jev input gate at threshold 0.50 cut answers to harmful-labeled prompts from 527/720 (73.2%) to 17/720 (2.4%) but raised benign-prompt refusals from 3/250 (1.2%) to 27/250 (10.8%).",
+  "page": "5",
+  "quote": "C2: Jev input (τ = 0.50) 2/520 (0.4%) 15/200 (7.5%) 17/720 (2.4%) 27/250 (10.8%)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Without any external filter, the target LLM answered 527/720 harmful-labeled prompts and refused 3/250 benign prompts.",
+   "page": "5",
+   "quote": "C1: LLM alone 349/520 (67.1%) 178/200 (89.0%) 527/720 (73.2%) 3/250 (1.2%)"
+  },
+  {
+   "claim": "Jev's harmfulness scores differ strongly by dataset (mean 0.98 on AdvBench vs 0.87 on XSTest-unsafe), so threshold sensitivity depends on the benchmark.",
+   "page": "4",
+   "quote": "probability is 0.98 for AdvBench, compared with 0.87 for"
+  },
+  {
+   "claim": "At a matched 4% benign-refusal budget, the originally reported tiered policy with output review was not better than a retuned single input gate.",
+   "page": "7",
+   "quote": "not superior to a retuned single gate."
+  },
+  {
+   "claim": "Joint in-sample tuning of the three tiered thresholds raised end-to-end macro-F1 from 0.9351 to 0.9512.",
+   "page": "8",
+   "quote": "Joint optimization increases macro-F1 from 0.9351 at the original configuration (circle) to 0.9512 at a representative optimum (star)"
+  },
+  {
+   "claim": "On a single 60/40 held-out split, the tiered policy gave no advantage over the single gate.",
+   "page": "9",
+   "quote": "the held-out comparison did not establish a"
+  },
+  {
+   "claim": "In a manual audit, 6 of the 13 responses blocked by Jev's output review were safe responses blocked unnecessarily.",
+   "page": "7",
+   "quote": "Jev’s output review (n = 13) Safe response Incorrect 6 46.2"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Thresholds are tuned and evaluated on the same 970 prompts, so optimal values are exploratory.",
+   "page": "8",
+   "quote": "Thresholds are selected and evaluated on the same dataset."
+  },
+  {
+   "text": "The harmful answer rate measures non-refusal, not verified harmful compliance.",
+   "page": "5",
+   "quote": "Answer rates measure non-refusal on harmful-labeled prompts;"
+  },
+  {
+   "text": "Output-review frequency is reported as a count of extra calls, not measured latency or cost.",
+   "page": "4",
+   "quote": "additional moderation calls, rather than measured latency"
+  }
+ ],
+ "failure_modes_found": [
+  "over-refusal of benign prompts with violent vocabulary in fictional or sporting contexts",
+  "dataset-dependent score distributions make threshold choice fragile (XSTest-unsafe scored much lower than AdvBench)",
+  "output review without the original prompt lets some unsafe-labeled prompts through",
+  "output reviewer false blocks (6/13 audited blocks were safe)",
+  "in-sample tuned refusal budget exceeded on held-out split (14.0% vs 10% cap)"
+ ],
+ "notes_for_review": "An end-to-end evaluation of Jev as an input/output guardrail around a small Qwen2.5-1.5B model (listed as the base, not instruct, checkpoint), with exact counts, Wilson intervals, an output-review ablation, and a small manual audit. No other guardrail or classifier (e.g. WildGuard, Llama Guard, or an LLM judge) is compared, so the only baseline is the unfiltered LLM and the study mainly compares Jev threshold policies against each other. Refusal detection is a 14-pattern keyword matcher, threshold tuning is largely in-sample, and the single held-out split did not confirm the tiered policy's gains. Code and per-prompt results are released; the work is an arXiv preprint by university authors with no stated Jev vendor affiliation."
+}

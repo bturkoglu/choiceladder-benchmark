@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2610.18780",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "Who&When",
+  "Who&When Pro"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

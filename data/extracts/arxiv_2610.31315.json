@@ -1,0 +1,213 @@
+{
+ "key": "arxiv_2610.31315",
+ "title": "The Value of System 1 Models in Medicine",
+ "authors": [
+  "Xiufeng Yang",
+  "Konstantinos Vrettos",
+  "Zeineb Ben Chaaben",
+  "Fabian Drexel",
+  "Jannik Lübberstedt",
+  "Johannes Moll",
+  "Anirudh Narayanan",
+  "Frederike Stumpf",
+  "Cosmin I. Bercea",
+  "Jiawen Wang",
+  "Evangelia E. Vassalou",
+  "Krischan Braitsch",
+  "Aymen Meddeb",
+  "Sebastian Ziegelmayer",
+  "Markus Graf",
+  "Marcus R. Makowski",
+  "Lisa Adams",
+  "Nassir Navab",
+  "Michail E. Klontzas",
+  "Keno Bressem"
+ ],
+ "date": "2026-10-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9.5B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "GPT-6 Luna Decisions (OpenAI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "86 public clinical tasks (78 primary + 8 language versions), 14 domains, 20 languages, 179,111 cases",
+  "MedQA (USMLE, Mainland, Taiwan)",
+  "MedMCQA",
+  "HEAD-QA",
+  "MMLU medical / Global-MMLU (Arabic, Hindi, Japanese, Swahili, Yoruba, German)",
+  "MMLU-Pro health",
+  "MedXpertQA (text and multimodal)",
+  "Medbullets",
+  "AfriMed-QA",
+  "MedExpQA",
+  "KorMedMCQA",
+  "CMExam",
+  "FrenchMedMCQA",
+  "MedConceptsQA (ATC, ICD-9)",
+  "OpenI / IU X-ray reports",
+  "CT-RATE-JPN",
+  "PARROT",
+  "NTCIR-17 RR-TNM",
+  "TCGA pathology reports",
+  "NLI4CT",
+  "PubMedQA",
+  "DDI-2013",
+  "HoC",
+  "PUBHEALTH",
+  "MEDIQA-RQE 2019",
+  "HealthBench meta-evaluation",
+  "KTAS triage",
+  "DiagnosisArena",
+  "ClinGen ACMG variant class",
+  "TREC Clinical Trials 2021/22",
+  "Reddit C-SSRS",
+  "FDA AccessGUDID MRI safety",
+  "NIH ChestX-ray14",
+  "ROCOv2",
+  "CBIS-DDSM",
+  "WAW-TACE",
+  "MedMNIST (Organ, Pneumonia, Retina, OCT, Blood, Fracture3D)",
+  "VerSe",
+  "MR-ART",
+  "LDCTIQAC 2023",
+  "RANZCR CLiP",
+  "RSNA bone age / lumbar / ICH / PE / C-spine / trauma",
+  "HAM10000",
+  "ISIC 2019",
+  "SIIM-ISIC 2020",
+  "IDRiD",
+  "CRC-VAL-HE-7K",
+  "PTB-XL",
+  "VQA-RAD",
+  "SLAKE",
+  "PMC-VQA",
+  "CQ500",
+  "CT-RATE",
+  "PANORAMA",
+  "PI-CAI"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot, the best of four decision models per task reached mean AUROC 0.94 on medical knowledge, 0.93 on text understanding and 0.83 on clinical judgement from text, falling to 0.84 on 2D image findings and 0.69 on volumetric findings.",
+  "page": "1",
+  "quote": "Across 179,111 cases, the mean AUROC of the best model per task was 0.94 for medical knowledge, 0.93 for text understanding, 0.83 for clinical judgement from text"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Imaging tasks scored lower than text tasks by 0.09 AUROC.",
+   "page": "1",
+   "quote": "Imaging tasks scored 0.09 (95% CI, 0.06 to 0.11) lower than text tasks (P < 0.001)."
+  },
+  {
+   "claim": "The best decision model matched or beat the best published result on half of text tasks but only a minority of imaging tasks.",
+   "page": "1",
+   "quote": "The best model matched or exceeded the best published result on 13 of 26 text tasks and on 8 of 35 imaging tasks."
+  },
+  {
+   "claim": "Triage nurses were clearly more accurate than the best model on emergency triage acuity.",
+   "page": "1",
+   "quote": "Triage nurses outperformed the best model (accuracy, 0.85 vs. 0.56)."
+  },
+  {
+   "claim": "Accuracy on the same exam questions dropped sharply in low-resource languages.",
+   "page": "1",
+   "quote": "Accuracy on identical questions fell by up to 39 percentage points from English to Yoruba."
+  },
+  {
+   "claim": "Generative models of the same family were much slower but somewhat more accurate.",
+   "page": "1",
+   "quote": "Generative models of the same family were 11 to 76 times slower, with 3 to 5 percentage points higher balanced accuracy."
+  },
+  {
+   "claim": "Against the backbone read out over the same options, the decision models' advantage was not significant, and some advantages vanished after correcting the backbone's option prior.",
+   "page": "14",
+   "quote": "Five of the 16 significant advantages of a System 1 model disappeared or reversed after the backbone readout was corrected for its option prior."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Models were used zero-shot with a one-sentence input description; task-specific prompts and fine-tuning were not tested.",
+   "page": "7",
+   "quote": "specific prompts and fine-tuning were not tested."
+  },
+  {
+   "text": "Public benchmark datasets may be in the models' training data, which can inflate text-task results.",
+   "page": "8",
+   "quote": "datasets can be part of the training data, which raises"
+  },
+  {
+   "text": "The interface accepts at most four images and no volumes, so CT/MRI had to be sent as single slices.",
+   "page": "7",
+   "quote": "the current interface of System 1 models accepts at most"
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance performance on volumetric CT/MRI findings (e.g. pulmonary embolism AUROC 0.54, rib fracture type below 0.5)",
+  "weak integration of multiple findings (triage, ACMG variant class, clinical judgement tier)",
+  "large accuracy drop in low-resource languages (Yoruba, Swahili)",
+  "overconfidence on imaging tasks (GPT-6 Luna Decisions ~80% correct among most confident answers)",
+  "worse calibration on imaging (ECE 0.11-0.17) than text (0.05-0.07)",
+  "refusals by GPT-6 Luna Decisions on 1.3% of case-question pairs",
+  "image downsampling losing small findings"
+ ],
+ "notes_for_review": "A broad, independent (no vendor authors) zero-shot evaluation of four decision-head models on 86 public clinical tasks with bootstrap CIs, random-effects pooling, two contrasts specified before analysis, energy measurement and released code and outputs. The main message is a capability gradient: strong and well calibrated on text extraction and exam knowledge, weak on clinical judgement and medical images, especially volumes. The generative comparison used only 100 cases per task (50 for Qwen3.8-27B) on 32 tasks, and the Clef gap to its backbone has a CI touching zero (0.0 to 6.5 pp); a separate option-readout comparison of the backbone (S6.2) found no significant difference, and several apparent decision-model advantages disappeared after correcting the backbone's option prior. Single run, no option-order or wording perturbation test, and not peer reviewed."
+}

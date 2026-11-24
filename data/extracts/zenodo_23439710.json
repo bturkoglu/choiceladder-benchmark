@@ -1,0 +1,124 @@
+{
+ "key": "zenodo_23439710",
+ "title": "语言评判模型作为 MuJoCo 中 PPO 的奖励来源：Kev-4B 与同等规模的自回归评判模型 (DC-Jev-RL 项目，第一部分)",
+ "authors": [],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "reinforcement learning reward / robot control (MuJoCo)",
+ "tasks_benchmarks": [
+  "MuJoCo v5 Hopper",
+  "MuJoCo v5 Walker2d",
+  "MuJoCo v5 HalfCheetah",
+  "MuJoCo v5 Swimmer",
+  "MuJoCo v5 Reacher",
+  "offline judge-agreement study (Spearman vs. env reward, AUROC for falls)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 (3 for ar_sampled)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Across five MuJoCo tasks, PPO trained on the gated Kev-4B reward reached a normalized-score IQM of 1.00 [0.81, 1.09] and the distilled Kev-4B reward 0.98, close to the engineered reward (1.05), while the same-size AR judge's reward reached only 0.35.",
+  "page": "7",
+  "quote": "kev_gated 为 1.00 [0.81, 1.09]，kev_distill 为 0.98 [0.82, 1.10]，env 为 1.05"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On every task, Kev-4B's progress score correlates with the environment reward more strongly than the AR judge's expected progress does.",
+   "page": "6",
+   "quote": "Kev-4B 比 AR 评判更紧密地跟随奖励。"
+  },
+  {
+   "claim": "Rewards from the AR judge reached only about one third of the engineered reward's normalized score (expected readout 0.35, sampled 0.31).",
+   "page": "8",
+   "quote": "读出为 0.35 [0.28, 0.46]，采样读出为 0.31 [0.19, 0.45]。"
+  },
+  {
+   "claim": "The AR judge's reward taught Hopper and Walker2d to stand still (49% and 40% of steps still).",
+   "page": "9",
+   "quote": "AR 评判的奖励让单腿跳跃机器人和双足行走机器人学会了站着。"
+  },
+  {
+   "claim": "The AR judge ranks windows almost as well as Kev-4B, but it scores almost every upright window near the top of its range, so the gap between standing and running is small; correlation did not predict which reward PPO could use.",
+   "page": "10",
+   "quote": "AR 评判几乎把每个直立窗口都打在其分数范围的顶端。"
+  },
+  {
+   "claim": "A reward network distilled from Kev-4B labels on 10% of windows matched the full Kev-4B reward (IQM 0.98 vs 1.00).",
+   "page": "9",
+   "quote": "蒸馏只用十分之一的评判调用就保住了 Kev-4B 的奖励。"
+  },
+  {
+   "claim": "On Reacher only the engineered reward learned the task; every judge reward finished below a random policy.",
+   "page": "8",
+   "quote": "在 Reacher 上，只有工程化奖励学会了任务"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Judges read hand-designed summaries built from privileged simulator state with target speeds given, which favours the judges; nothing is shown about judging from pixels or raw observations.",
+   "page": "12",
+   "quote": "这对评判模型有利，本实验对于从像素或原始观测进行评判没有任何结论。"
+  },
+  {
+   "text": "The AR judge used one prompt format and one readout, with no calibration and no reasoning before answering; prompts were not tuned for either judge.",
+   "page": "12",
+   "quote": "AR 评判只用了一种提示格式"
+  },
+  {
+   "text": "Only two judges from the same family and size are compared, so the results do not show that decision models are generally better rewards than generative judges.",
+   "page": "12",
+   "quote": "本文比较的是同一家族、同一规模的两个评判模型"
+  }
+ ],
+ "failure_modes_found": [
+  "reward hacking: AR-judge reward makes Hopper/Walker2d stand still (survival bonus beats forward motion)",
+  "AR judge scores compressed at top of scale (slow upright windows paid 0.87 of fast ones)",
+  "all judge rewards fail on Reacher: arm flails, control-effort cost ignored, below random policy",
+  "AR judge puts only 0.75-0.96 of probability mass on the five progress options",
+  "sampling one answer from the AR judge loses most of the signal (corr 0.02-0.26)",
+  "window-level feedback loses credit assignment on short episodes (Reacher)",
+  "about 17x wall-clock slowdown per run from a shared judge server"
+ ],
+ "notes_for_review": "This is a controlled reward-source comparison: 165 PPO runs, 7 reward conditions, rliable-style IQM with stratified bootstrap CIs, and an env_window control that separates window-level feedback from the effect of the judge. Kev-4B (pointer head, calibrated temperature) beats a same-family AR log-prob judge as a reward mainly because it leaves a larger gap between useful and safe-but-useless behaviour, not because it ranks windows better. That is a useful point: offline correlation did not predict RL usefulness. Caveats: the AR baseline is uncalibrated and was only prompted one way; the summaries use privileged state; no authors are listed and the date is only given as October 2026 (day set to 01); the work is an unreviewed Zenodo preprint, and HalfCheetah's advantage comes largely from one flipped env run."
+}

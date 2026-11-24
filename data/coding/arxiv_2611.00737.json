@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.00737",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "TREC",
+  "SST-2",
+  "SST-5",
+  "AG News",
+  "MNLI"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

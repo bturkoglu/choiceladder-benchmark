@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2609.28940",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "BenchMarkBurpAT"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

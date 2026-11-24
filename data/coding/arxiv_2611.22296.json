@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.22296",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "GSM8K",
+  "MATH-500",
+  "MBPP",
+  "MT-Bench",
+  "HumanEval"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

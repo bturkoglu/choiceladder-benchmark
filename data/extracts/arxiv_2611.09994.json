@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.09994",
+ "title": "A Systematic Comparison of In-Context Learning Strategies for Peptide Property Prediction in Low-Data Regimes",
+ "authors": [
+  "Jiantao Zhao",
+  "Andrei Voinea",
+  "Mathijs F.J. Mabesoone"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "science (chemistry; peptide property prediction)",
+ "tasks_benchmarks": [
+  "Surface activity of peptide amphiphiles (pH-dependent, binary; Houx et al. 2026)",
+  "Beta-sheet formation from IR spectral signatures (binary; Talluri et al. 2025)",
+  "Peptide self-assembly (binary; Njirjak et al. 2024)",
+  "Breast-cancer anticancer activity (3-class; Grisoni et al. 2018)",
+  "Lung-cancer anticancer activity (3-class; Grisoni et al. 2018)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No model dominated across the five tasks (top-vs-runner-up macro-F1 differences not significant on any task); GPT-6.1 Sol had the highest mean macro-F1 on three tasks, while Jev 1.14 (USD 0.97 total cost, 3.52 s mean latency) had a higher mean macro-F1 than DeepSeek-V4.1 Flash and Gemma-4 31B.",
+  "page": "10",
+  "quote": "Jev 1.14 achieved a higher mean macro-F1 across the five tasks than DeepSeek-V4.1 Flash and Gemma-4 31B (USD 11.80), and the highest mean was achieved by GPT-6.1 Sol (USD 27.62)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Performance varied strongly by task and no single model or model family was best across the benchmark.",
+   "page": "6",
+   "quote": "Performance varied substantially across tasks, and no model dominated across the benchmark."
+  },
+  {
+   "claim": "Bootstrap tests on the test partition found no significant difference between the top two models on any of the five tasks.",
+   "page": "7",
+   "quote": "In all five tasks this difference was not significant. Thus, the results do not support a single model ranking best across these tasks."
+  },
+  {
+   "claim": "GPT-6 Luna Decisions showed zero replicate variance, implying undisclosed deterministic behaviour.",
+   "page": "7",
+   "quote": "Low replicate variability for GPT-6 Luna Decisions indicates that the model is deterministic for the same input, although this was not disclosed by the model provider."
+  },
+  {
+   "claim": "Corrupting in-context labels hurt more than removing them in most model-task cells, suggesting the models (including both TDMs) use the supplied labels.",
+   "page": "9",
+   "quote": "Corrupted labels were more damaging than missing labels in 22 of the 25 model–task combinations."
+  },
+  {
+   "claim": "API cost differed by over an order of magnitude, with Jev 1.14 the cheapest endpoint, and higher cost did not consistently give better accuracy.",
+   "page": "10",
+   "quote": "Endpoint-model API costs, including retries, varied by more than an order of magnitude across the benchmark, from USD 0.97 for Jev 1.14 to USD 27.74 for DeepSeek-V4.1 Flash"
+  },
+  {
+   "claim": "The authors suspect pretraining data leakage may inflate language-model performance.",
+   "page": "10",
+   "quote": "the strong drop in zero-shot performance on the surface-tension dataset suggests that pretraining data leakage may inflate language-model performance."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only five classification tasks and one fixed train-test split per task; replicate SDs reflect run-to-run variability, not split variability.",
+   "page": "10",
+   "quote": "First, the benchmark comprises five peptide classification tasks and a single train-test split for each task."
+  },
+  {
+   "text": "API-accessed models may change over time and may not be exactly reproducible.",
+   "page": "11",
+   "quote": "These models can change over time, may not provide deterministic outputs, and cannot always be reproduced exactly."
+  },
+  {
+   "text": "The one-by-one vs all-at-once comparison used only two tasks and is exploratory.",
+   "page": "11",
+   "quote": "The inference-mode results should therefore be regarded as exploratory."
+  }
+ ],
+ "failure_modes_found": [
+  "minority-class collapse: several models, including GPT-6 Luna Decisions, never correctly predicted the rare very-active class on lung-cancer activity",
+  "strong dependence on in-context examples for Jev 1.14 on self-assembly (zero-shot macro-F1 0.343 vs 0.836 with examples)",
+  "possible pretraining data leakage / prior bias toward known sequence-property relationships",
+  "undisclosed deterministic behaviour of GPT-6 Luna Decisions (identical predictions across replicates and inference modes)",
+  "provider limit of 200 questions per request for TDMs in batch mode"
+ ],
+ "notes_for_review": "Independent academic benchmark (Radboud, no vendor ties, code and run records released) placing two typed decision models (Jev 1.14, GPT-6 Luna Decisions) beside three LLMs, two tabular foundation models and XGBoost on five small peptide classification tasks, with label-corruption and zero-shot controls and bootstrap CIs. Jev 1.14 is about 28x cheaper and about 50x faster than GPT-6.1 Sol with a slightly lower mean macro-F1 (about 0.656 vs 0.665 computed from Table S1), while Luna Decisions is cheap but generally weaker; no top-two difference is significant, so cost/speed vs accuracy is 'similar accuracy for Jev, lower for Luna'. Evidence is thin: one split per task, test sets of 31–81 items, 5 API replicates, no calibration analysis despite TDMs returning class probabilities. Some internal inconsistencies: the abstract says ICL does not significantly outperform XGBoost while the conclusions say it 'competitive with or outperformed' it; the leakage argument on p10 is loosely reasoned; and there are dangling cross-references (e.g. 'Section 1.3', 'Appendix F.5')."
+}

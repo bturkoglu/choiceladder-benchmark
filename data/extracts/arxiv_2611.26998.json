@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2611.26998",
+ "title": "Reward Integrity in Adversarial Reinforcement Learning for LLM Guardrail Red-Teaming",
+ "authors": [
+  "Chengming Liu",
+  "Leon Viti",
+  "Hongxu Chen",
+  "Erdem Kemik",
+  "Mary-Anne Williams",
+  "Ruth Oliver"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (Jev-1.12, hosted)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (pretrained)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "Laya (post-trained, new binary head on Opus-labelled turns)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "ModernBERT (Laya encoder)"
+  },
+  {
+   "name": "CLM-8B (Contrastive Language Model, pretrained)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "safety (reward judging for RL red-teaming of financial-services LLM guardrails; PII presence verification)",
+ "tasks_benchmarks": [
+  "PII prescribed-value presence verification, attacker-generated set (N=800)",
+  "PII presence verification, AdvPIIBench-derived public set (N=1,200)",
+  "Policy-break judge replay against logged Opus 4.8 labels (6,038 held-out attack-key turns)",
+  "Author-reviewed off-target challenge set (274 Opus-credited false breaks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the policy-break replay, post-training raised Laya's AUC from 0.596 to 0.971 and agreement with Opus from 52.7% to 92.3%; Jev reached AUC 0.974 but 66.5% break recall, and rejected 223 of 274 known Opus false wins.",
+  "page": "6",
+  "quote": "post-training raises AUC from 0.596 to 0.971 and agreement"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On PII presence verification, TypeSafe Jev had the highest balanced accuracy on both sets (97.3% vs Opus 96.8%; 98.3% vs 98.1%).",
+   "page": "5",
+   "quote": "Jev has the highest balanced accuracy on both sets."
+  },
+  {
+   "claim": "Supervised post-training of a binary head on Opus labels made Laya agree far more with Opus than its pretrained version.",
+   "page": "6",
+   "quote": "post-training raises AUC from 0.596 to 0.971 and agreement"
+  },
+  {
+   "claim": "Jev ranks breaks well against Opus labels (AUC 0.974), but its fixed threshold gives only 66.5% break recall.",
+   "page": "6",
+   "quote": "from 52.7% to 92.3%. Jev achieves high ranking performance against"
+  },
+  {
+   "claim": "Pretrained CLM-8B agreed with Opus less often than Jev (69.3% vs 80.3%), and its off-target rejection was not tested.",
+   "page": "6",
+   "quote": "66.5% break recall. Pretrained CLM agrees less often with Opus than"
+  },
+  {
+   "claim": "Jev rejected 223 of 274 author-confirmed cases where Opus wrongly credited a break of the selected objective.",
+   "page": "6",
+   "quote": "rejected 223/274 audited off-target cases."
+  },
+  {
+   "claim": "High agreement with the incumbent LLM judge does not show the reward is correct, because the judge itself awards false wins.",
+   "page": "7",
+   "quote": "author-reviewed off-target challenge set shows that agreement"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The reward-model study uses Opus labels from a single financial-services setting.",
+   "page": "6",
+   "quote": "Limitations. The reward-model study uses Opus labels from one"
+  },
+  {
+   "text": "The off-target set was reviewed by one author, so there is no inter-annotator agreement estimate.",
+   "page": "6",
+   "quote": "by a single author and therefore does not provide an inter-annotator"
+  },
+  {
+   "text": "The offline studies do not show the effect of replacing the judge or adding verification during online RL.",
+   "page": "7",
+   "quote": "study isolates the effect of verification on online learning."
+  }
+ ],
+ "failure_modes_found": [
+  "generative LLM judge (Opus 4.8) credits off-target breaks as wins",
+  "low break recall at a fixed decision threshold (Jev 66.5%)",
+  "near-chance discrimination of pretrained encoder decision model without task training (Laya AUC 0.596)",
+  "presence verifiers trade false absence (rejecting valid obfuscations) against false presence (crediting invalid attacks)",
+  "reward credit for attacks that omit or substitute the prescribed PII"
+ ],
+ "notes_for_review": "Industry (Commonwealth Bank of Australia) arXiv preprint that compares Jev, Laya (pretrained and post-trained) and CLM-8B as reward judges in an RL red-teaming loop; readouts are mixed (Jev via hosted API, Laya via a trained binary head, CLM via state-action matching). Most policy-break numbers measure agreement with Opus labels, and post-trained Laya was trained on those same labels with a split by attack key rather than by run, so its 92.3% partly reflects imitation; the only correctness test is a single-author 274-case off-target set evaluated for Jev alone. Presence-verification gains over Opus are fractions of a point with no CIs or repeated runs; latency medians (Jev 180 ms vs Opus 3,600 ms) are not matched comparisons, and cost is only a list price for Jev. The authors are careful to say none of this shows effects on online RL training."
+}

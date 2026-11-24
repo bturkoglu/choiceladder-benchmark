@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2611.15671",
+ "results": [
+  {
+   "model": "Clef-flash (9B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "full held-out split, 1,172 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.5,
+   "page": "18",
+   "quote": "ARC-Challenge 98.5% +0.00 [-0.26, +0.26] +0.17 [-0.17, +0.51]"
+  },
+  {
+   "model": "Clef-flash (9B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "full held-out split, 3,080 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 95.4,
+   "page": "18",
+   "quote": "BANKING77 95.4% +0.00 [-0.10, +0.10] -0.10 [-0.23, +0.03]"
+  },
+  {
+   "model": "Clef-flash (9B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BoolQ",
+   "subset": "full held-out split, 3,270 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.1,
+   "page": "18",
+   "quote": "BoolQ 91.1% +0.03 [-0.12, +0.18] -0.18 [-0.52, +0.15]"
+  },
+  {
+   "model": "Clef-flash (9B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "full held-out split with out-of-scope class, 5,000 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.0,
+   "page": "18",
+   "quote": "CLINC150 98.0% +0.02 [-0.04, +0.10] -0.14 [-0.26, -0.04]"
+  },
+  {
+   "model": "Clef-flash (9B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "full held-out split, 5,000 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.5,
+   "page": "18",
+   "quote": "MMLU 91.5% +0.12 [-0.06, +0.32] -0.20 [-0.46, +0.06]"
+  },
+  {
+   "model": "Clef-flash (9B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "full held-out split, 2,210 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 58.1,
+   "page": "18",
+   "quote": "SST-5 58.1% +0.32 [+0.00, +0.63] -0.14 [-0.68, +0.41]"
+  },
+  {
+   "model": "Clef (27B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "full held-out split, 1,172 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.0,
+   "page": "19",
+   "quote": "ARC-Challenge 98.0% +0.00 [-0.26, +0.26] -0.17 [-0.43, +0.00]"
+  },
+  {
+   "model": "Clef (27B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "full held-out split, 3,080 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 94.3,
+   "page": "19",
+   "quote": "BANKING77 94.3% -0.16 [-0.39, +0.03] -0.16 [-0.39, +0.06]"
+  },
+  {
+   "model": "Clef (27B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BoolQ",
+   "subset": "full held-out split, 3,270 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.2,
+   "page": "19",
+   "quote": "BoolQ 91.2% +0.00 [-0.18, +0.18] +0.06 [-0.21, +0.31]"
+  },
+  {
+   "model": "Clef (27B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "full held-out split with out-of-scope class, 5,000 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 97.3,
+   "page": "19",
+   "quote": "CLINC150 97.3% -0.06 [-0.22, +0.10] -0.06 [-0.24, +0.10]"
+  },
+  {
+   "model": "Clef (27B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "full held-out split, 5,000 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 89.7,
+   "page": "19",
+   "quote": "MMLU 89.7% +0.04 [-0.18, +0.26] -0.14 [-0.46, +0.16]"
+  },
+  {
+   "model": "Clef (27B), BF16 ref (transformers)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "full held-out split, 2,210 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 57.7,
+   "page": "19",
+   "quote": "SST-5 57.7% -0.05 [-0.45, +0.41] +0.41 [-0.18, +1.04]"
+  }
+ ]
+}

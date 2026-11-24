@@ -1,0 +1,142 @@
+{
+ "key": "arxiv_2610.19536",
+ "title": "Typed Decision Models on Tabular Data",
+ "authors": [
+  "Baowen Zhang",
+  "Hangting Ye",
+  "Hongyuan Zha"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (tabular data: row classification, table fact verification, tabular anomaly detection)",
+ "tasks_benchmarks": [
+  "TabLLM/FeatLLM row classification (10 datasets, 3,481 rows)",
+  "TabFact (2,000 claims)",
+  "ReTabAD anomaly detection (20 sources, 5,059 samples)",
+  "21 types of information-preserving rewrite (question formulation, table format, row/column order)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the original requests, decision models match or beat the LLMs on two of three tasks (Jev 89.7 accuracy on TabFact, Kev-27B 81.2 AUROC on anomaly detection, while GPT-6 Luna leads row classification at 62.5 Macro-F1) and cost less per decision. However, for every model, at least a third of row-classification decisions change under some rewrite of the table.",
+  "page": "1",
+  "quote": "For every model, at least a third of the row decisions change under some rewrite of the table or the question."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Decision models are as accurate as LLMs overall and better on two of the three tasks.",
+   "page": "3",
+   "quote": "Decision models perform as well as LLMs and better on two of three tasks."
+  },
+  {
+   "claim": "Per decision, the closed LLM costs 1.6 to 8 times as much as Jev.",
+   "page": "4",
+   "quote": "Per decision, GPT-6 Luna costs 1.6 to 8 times as much as Jev."
+  },
+  {
+   "claim": "Jev, Clef and Kev-27B change few classifications when the options are renamed or reordered.",
+   "page": "4",
+   "quote": "Renaming or reordering the options changes 2–8% of the classifications of Jev, Clef and Kev-27B, at most 5.5 percentage points above their re-send rates"
+  },
+  {
+   "claim": "GPT-6 Luna Decisions is sensitive to option order, so robustness does not come from the decision interface itself.",
+   "page": "5",
+   "quote": "GPT-6 Luna Decisions is not robust to the order of the options."
+  },
+  {
+   "claim": "Changing the table format flips 12–21% of row classifications for every model, whether it is a decision model or an LLM.",
+   "page": "5",
+   "quote": "Writing each row as a list, as sentences, as a JSON object or as a Markdown table instead of an array of values changes 12–21% of the row classifications of every model."
+  },
+  {
+   "claim": "A decision model's probability identifies fragile decisions: among its most confident quarter of items, few flip under any table rewrite.",
+   "page": "6",
+   "quote": "Of the 25% of items with its highest confidence, 0.1–5% change under some rewrite of the table, against about a third of all items"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Each model is tested in one version, and the closed services may change; the Decisions API is in public beta.",
+   "page": "9",
+   "quote": "may change across versions, and the Decisions API is still in public beta."
+  },
+  {
+   "text": "Only subsets of each benchmark are used, and rewrites such as column renaming or unit conversion are not covered.",
+   "page": "9",
+   "quote": "use subsets of each benchmark, since every request is sent under every rewrite to seven models."
+  },
+  {
+   "text": "Decision models have shorter context windows, which limits the number of in-context labelled rows they can read; above about 64 rows, trained models and TabPFN do better.",
+   "page": "8",
+   "quote": "have shorter context windows than LLMs, which limits how many labelled rows they can read."
+  }
+ ],
+ "failure_modes_found": [
+  "table format sensitivity",
+  "row/column order sensitivity",
+  "in-context example presentation sensitivity",
+  "option-order sensitivity (GPT-6 Luna Decisions)",
+  "stable but wrong confident errors not detectable by instability signals",
+  "invalid outputs from LLMs under yes/no and renamed options"
+ ],
+ "notes_for_review": "This is the first systematic comparison of four decision models with three LLMs on tabular tasks, under 21 information-preserving rewrites. It includes re-send baselines and cluster-bootstrap intervals. The evidence is fairly strong for a single-version, single-run study. Clef's option-order robustness partly comes from its release code sorting the options. The paper does not say that code was released. GPT-6 Luna runs at temperature 1, which inflates its flip counts. Jev's original TabFact decisions carry no probabilities, and Clef is run through the authors' own reimplementation of its release code."
+}

@@ -1,0 +1,126 @@
+{
+ "key": "zenodo_22816187",
+ "title": "Modular Decision Models: Typed Interfaces, Orchestration, and Reproducible Evaluation — Evidence from CPU Baselines, Partial Local Model Studies, and a Hosted Capability Pilot",
+ "authors": [
+  "Daniel Ari Friedman"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe; jev-latest alias in historical receipts, pinned Jev revision in capability phase)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (software decision interfaces; intent classification as test tasks)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150/OOS",
+  "Wine quality (binned ordinal)",
+  "seeded synthetic binary/categorical/ordinal/Bayes controls",
+  "graphical Bayes inference tasks",
+  "historical batching, pipeline-latency and self-agreement benchmarks"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The hosted Jev phase completed 12 capability probes costing USD 0.000556920 in total, but no Jev quality result on held-out labels was produced.",
+  "page": "2",
+  "quote": "The selected native Jev phase completes 12 capability probes with USD 0.000556920 in reported charges, including complete intent vocabularies."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Batching 20 questions into one Jev call was 18.55x faster than sequential calls, and sequential calls used 4.22x the tokens.",
+   "page": "13",
+   "quote": "at the widest configured batch width the sequential strategy consumes 4.22 times the tokens of the batched call."
+  },
+  {
+   "claim": "The batching receipts did not keep paired answers, so it is not shown that batching leaves decisions unchanged.",
+   "page": "12",
+   "quote": "They do not retain paired answers, so they do not establish that batching left the decisions unchanged."
+  },
+  {
+   "claim": "Jev confidence versus modal self-agreement (not ground truth) gave ECE 0.0730 and Brier 0.0252 over 6 states x 5 repeats.",
+   "page": "15",
+   "quote": "The expected calibration error of 0.0730 and the Brier score of 0.0252 describe reported choice confidence against modal"
+  },
+  {
+   "claim": "Median end-to-end latency of a Jev score pipeline was 0.133 s (p95 0.242 s) over 6 runs.",
+   "page": "14",
+   "quote": "composite_score 0.133 0.242"
+  },
+  {
+   "claim": "CPU comparators only: TF-IDF logistic regression reached 87.69% on BANKING77 and 79.84% on CLINC150/OOS; these are not Jev results.",
+   "page": "16",
+   "quote": "On the canonical final-train test views, fixed TF-IDF logistic regression achieves 87.69% accuracy on BANKING77 and 79.84% on CLINC150/OOS."
+  },
+  {
+   "claim": "The earlier hosted pilot stopped after one failed request, leaving almost all planned cells unattempted.",
+   "page": "16",
+   "quote": "The earlier frozen hosted pilot has 18065 planned cells and made 1 actual HTTP attempt. It retains 1 failed, 19 unsupported and 18045 unattempted cells."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Self-agreement proxy does not establish calibration against ground truth.",
+   "page": "15",
+   "quote": "They do not establish probability calibration against independent ground truth, confidence ordering or internal coherence"
+  },
+  {
+   "text": "The hosted Jev study has no quality results yet; most cells are future work.",
+   "page": "19",
+   "quote": "The selected cut retains 25065 future cells and no primary quality or warm-repeat result."
+  },
+  {
+   "text": "No cross-provider ranking can be drawn from the combined evidence.",
+   "page": "28",
+   "quote": "No common all-provider quality, latency or cost-per-correct-decision ranking follows from combining them."
+  }
+ ],
+ "failure_modes_found": [
+  "hosted capability probe returned not-found with unknown billing, halting the pilot",
+  "partial local execution due to resource interruptions",
+  "batching answer equivalence untested",
+  "OOS rejection reliability not established by aggregate CLINC accuracy",
+  "earlier sorted chat prompts did not test option-position sensitivity"
+ ],
+ "notes_for_review": "A software framework and evaluation protocol for decision-model APIs (Jev-centred), by an author not affiliated with the vendor. The only Jev measurements are small historical batching/latency runs, a self-agreement proxy calibration (6 states x 5 repeats), and 12 capability probes; no Jev accuracy on labelled data and no comparison with LLMs or the CPU classifiers is reported. The CPU accuracy figures belong to TF-IDF/gradient-boosting comparators only. Date field left unclear: the only date given (2026-10-09) is explicitly a pinned build timestamp, not a publication date; n_runs '5' refers to the calibration repeats (latency used 6 runs)."
+}

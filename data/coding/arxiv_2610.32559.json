@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2610.32559",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "UAV-VLA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

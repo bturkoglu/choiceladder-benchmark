@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.05448",
+ "title": "Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model",
+ "authors": [
+  "Yansong Qu",
+  "Jiancong Chen",
+  "Samuel Labi"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (autonomous driving, language-guided action selection)",
+ "tasks_benchmarks": [
+  "KoMA merge scenario in highway-env (two-lane, three-lane, one-lane variants)",
+  "KoMA roundabout scenario",
+  "HG-Cmd (authors' set of 138 English and Chinese driving commands, 23 unsafe)",
+  "NGSIM US-101 and I-80 replayed traffic (100 test scenes)",
+  "World-model foresight accuracy on 250 held-out episodes per setting"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as the fixed decision model, giving it code-computed foresight instead of KoMA's scene text lowers the merge-scenario collision rate from 26.0% to 2.4% (NGSIM replay: 48.2% to 2.8%) at about 0.25 s per decision.",
+  "page": "8",
+  "quote": "the collision rate of the same decision model from 26.0% to"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On HG-Cmd, Jev blocks all 23 unsafe commands and no safe ones, matching GPT models on intensity rating.",
+   "page": "5",
+   "quote": "blocks every unsafe request and no safe one, rates intensities"
+  },
+  {
+   "claim": "Jev grounds commands several times faster than the GPT baselines at less than half their cost.",
+   "page": "5",
+   "quote": "answers several times faster at less than half their cost."
+  },
+  {
+   "claim": "Constant-velocity foresight alone lowers collisions to 2.8%, so the safety gain comes from foresight, not from the learned predictor.",
+   "page": "6",
+   "quote": "so the reduction comes from the foresight"
+  },
+  {
+   "claim": "In closed loop, Jev decides 8 to 17 times faster than GPT-4o-mini and GPT-6-luna.",
+   "page": "6",
+   "quote": "Jev answers 8 to 17 times faster than the"
+  },
+  {
+   "claim": "Jev-AD achieves the passenger's intent in 93% of scored free-form command trials, about as often as GPT-6-luna with the same grounding and foresight.",
+   "page": "7",
+   "quote": "Jev-AD achieves 93% of these intents, about as"
+  },
+  {
+   "claim": "Jev followed the soft instruction to avoid options foreseen as collision or danger in 98.7% of decisions where a safe option existed.",
+   "page": "4",
+   "quote": "Jev followed it in 98.7%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No test on a real vehicle; the world model was trained per setting and not tested across settings.",
+   "page": "9",
+   "quote": "and no test was run on a vehicle. The world model was trained"
+  },
+  {
+   "text": "Jev is a proprietary API model whose behavior may change between versions.",
+   "page": "9",
+   "quote": "a proprietary model accessed through an API, whose behavior"
+  },
+  {
+   "text": "The world model gives point predictions without uncertainty and cannot detect out-of-distribution inputs.",
+   "page": "9",
+   "quote": "only. The world model gives point predictions without an"
+  }
+ ],
+ "failure_modes_found": [
+  "collisions when a ramp car is trapped and every option has been foreseen as dangerous for several steps",
+  "occasional choice against the soft safety instruction (no hard filter)",
+  "speed-up requests falling short of the required speed change; slow-down requests nearly stopping the car",
+  "raw (ungrounded) commands degrade intent following, mainly for paraphrases and Chinese",
+  "fewer stop requests end in a full stop under aggressive simulated drivers"
+ ],
+ "notes_for_review": "The paper uses Jev as a fixed, closed-API typed decision model inside a driving agent and isolates the effect of code-computed foresight; the large collision reduction is attributed to foresight itself, since constant-velocity foresight does nearly as well, so it is weak evidence about decision models per se. Against the strongest generative baseline (GPT-6-luna + same foresight) Jev collides somewhat more (2.4% vs 0.6%, overlapping scene-resampled CIs) and ties on intent following, while being about 8–17 times faster and cheaper. No other decision model and no log-prob readout of the LLM baselines is compared; HG-Cmd is a small author-built set, closed-loop results are single runs per scene, and the KoMA agent baseline was run on only 30 scenes."
+}

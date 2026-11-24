@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2610.28957",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "QASPER"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

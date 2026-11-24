@@ -1,0 +1,166 @@
+{
+ "key": "arxiv_2610.06744",
+ "title": "ufakzeka-karar: An Open Turkish Typed-Decision Model with Order-Invariant Option Scoring",
+ "authors": [
+  "Sait Furkan Teke"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "ufakzeka-karar (own model)",
+   "access": "own",
+   "params": "182M (182,494,466)",
+   "base_model": "ufakzeka-1-base"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "decider-2b",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya / Laya multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large / mmBERT-base"
+  },
+  {
+   "name": "open-jev (DeBERTa-v3-large)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "multilingual (Turkish): customer support, content moderation, agents/tool gating (prompt-injection guardrails), legal routing, fact-check triage",
+ "tasks_benchmarks": [
+  "HakemBench v1.0 (open set, 4,275 questions, 7 tracks)",
+  "MASSIVE 1.1 tr-TR",
+  "MiDe22",
+  "OffensEval-TR 2020 subtask A",
+  "MMLU-Pro-TR",
+  "XCOPA Turkish",
+  "X-FACT Turkish"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the HakemBench v1.0 open set the released model ranks 7th of 16 with a composite of 0.660 (95% interval 0.642 to 0.677), behind Gemini 3.8 Flash (0.888), GPT-5.6 Sol, GLM 5.3, Jev 1.13 and Kev 4B/9B.",
+  "page": "1",
+  "quote": "On the open set of HakemBench v1.0 (4,275 questions, 7 tracks) the released model ranks 7th of 16 rows with a composite of 0.660 (95% interval 0.642 to 0.677)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "A sequential head trained with shuffled options was about as accurate as the order-invariant head but changed 2.3 to 2.8% of answers when only option order changed.",
+   "page": "1",
+   "quote": "A sequential head trained with shuffled options was about as accurate but changed 2.3 to 2.8 percent of its answers when only the option order changed"
+  },
+  {
+   "claim": "Training with REINFORCE cost 10.2 macro-F1 points relative to cross-entropy.",
+   "page": "1",
+   "quote": "REINFORCE lost 10.2 points (0.102) of macro F1 to cross-entropy."
+  },
+  {
+   "claim": "Temperature scaling worsened calibration on held-out support questions for the run that never trained on them.",
+   "page": "4",
+   "quote": "Temperature scaling makes calibration worse on a set of held-out support questions: for Run 1, which never trained on them, its own temperature raises smooth ECE from 0.027 to 0.045 (Table 1)."
+  },
+  {
+   "claim": "The model answers a typed question in a median of 102.5 ms on one CPU thread.",
+   "page": "1",
+   "quote": "an open model that answers a typed question in a median of 102.5 ms on one CPU thread"
+  },
+  {
+   "claim": "On the 84 human-checked support questions the model is below a surface-cue baseline that does not read meaning.",
+   "page": "6",
+   "quote": "the model’s accuracy is 0.476 [0.369, 0.583], below the baseline’s 0.619 [0.512, 0.714]"
+  },
+  {
+   "claim": "The abstention ('not sure') signal does not catch guardrail errors.",
+   "page": "5",
+   "quote": "The signal cannot be relied on to catch guardrail errors."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All reported numbers of the released model come after reading earlier runs' test results; three tracks are flagged as shaped by the test.",
+   "page": "8",
+   "quote": "Every number of the released model comes after readings of earlier runs’ test results, and its guardrail, moderation and support numbers are flagged."
+  },
+  {
+   "text": "Most training labels are LLM- or rule-generated and prompt-injection/relevance labels were not human-checked.",
+   "page": "8",
+   "quote": "Most training labels come from LLMs or rules, and no prompt-injection or relevance label was checked by a person."
+  },
+  {
+   "text": "Bootstrap intervals resample items, but items written in one generation request are correlated, so intervals are likely too narrow.",
+   "page": "8",
+   "quote": "items a model wrote in one generation request are correlated, so they are likely too narrow."
+  }
+ ],
+ "failure_modes_found": [
+  "register shortcut in guardrail training data (Run 2 caught only 106 of 217 attacks)",
+  "over-blocking: released model passes only 128 of 201 harmless look-alikes",
+  "temperature scaling overcorrects on held-out questions (miscalibration under shift)",
+  "highest calibration error on guardrail track (smooth ECE 0.158)",
+  "abstention signal misses guardrail errors",
+  "below surface-cue baseline on customer-support questions",
+  "below chance on MMLU-Pro-TR (weak world knowledge)",
+  "moderation scores possibly inflated by style likeness between model-written training and test items",
+  "test-set feedback loop: training data and final run shaped by reading test results",
+  "int8 quantization loses more than 0.5 macro-F1 points due to near-tie answers"
+ ],
+ "notes_for_review": "A 182M-parameter Turkish decision model that scores each option in isolation at shared positions, giving bit-exact option-order invariance; it is applied Set-LLM, with ablations against a shuffled-option sequential head and REINFORCE (3 seeds, paired bootstrap, Holm correction). The author also built HakemBench and evaluates his own model on it, and openly reports that Runs 2 and 3 were shaped by reading full-test-set results, so its 7th-of-16 rank (0.660) is not blind; on the four unflagged tracks it is 0.678, 6th. Protocols were 'fixed in writing' before runs but not publicly preregistered, so preregistered is coded no. Unusually candid negative results (calibration hurt by temperature scaling on held-out questions, loss to a surface-cue baseline on support, below-chance MMLU-Pro-TR)."
+}

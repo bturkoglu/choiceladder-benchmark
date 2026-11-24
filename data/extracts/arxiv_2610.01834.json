@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.01834",
+ "title": "Code Owns the Simulation, Jev Owns the Evaluation",
+ "authors": [
+  "Yaodong Yang",
+  "Hongyao Tang",
+  "Yi Ma",
+  "Xingyu Fan",
+  "Weixun Wang",
+  "Jinpeng Li",
+  "Tianpei Yang"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe System One)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/action selection (one-shot matrix games, household text games, robot control); cognitive reflection tests",
+ "tasks_benchmarks": [
+  "Cognitive Reflection Test (150 questions of Hagendorff et al. 2023, with control versions)",
+  "Generated 3x3 one-shot matrix games (210 games, depth 0-3, aligned/misleading)",
+  "ALFWorld (134 unseen and 140 seen games; single-step replay and closed-loop)",
+  "DeepMind Control Suite Stacker (native task, 20 episodes; 5 new instructions, 40 episodes)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In closed-loop ALFWorld (134 unseen games), Jev alone solves 42 games; with a code lookahead showing the next observation it solves 79, and with newly possible commands added it solves 116 (87%).",
+  "page": "8",
+  "quote": "Jev alone solves 42 of 134 unseen games. Showing what the game would print next raises this to 79, and adding the newly possible commands raises it to 116 (87%)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On CRT questions presented as four options, Jev picks the correct answer 99% of the time and the intuitive wrong answer 1% of the time.",
+   "page": "4",
+   "quote": "Jev picks the correct answer on 99% of questions and the intuitive answer on 1% (Table 1)."
+  },
+  {
+   "claim": "In misleading one-shot matrix games, where the highest-average-payoff action is not the equilibrium, Jev drops to chance and mostly picks that lure action.",
+   "page": "5",
+   "quote": "In misleading games it falls to chance (28–37%) and picks the lure in 53–71% of games."
+  },
+  {
+   "claim": "Jev's choice in a single call does not use its own separately correct prediction of the opponent's action.",
+   "page": "6",
+   "quote": "Jev chooses correctly in 32% of the decisions where its prediction was right and in 35% of those where it was wrong."
+  },
+  {
+   "claim": "At misleading ALFWorld steps that require anticipating a later subgoal, Jev's accuracy drops and most errors go to commands naming objects in the task.",
+   "page": "7",
+   "quote": "At misleading S-known steps it drops to 36%, and it picks the lure 56% of the time, five times the rate of uniform choice."
+  },
+  {
+   "claim": "Choosing raw torques, Jev never picks up a box in Stacker.",
+   "page": "8",
+   "quote": "In 20 episodes, Jev never picks up a box and solves none."
+  },
+  {
+   "claim": "Choosing among code-simulated skills, Jev generalizes to new Stacker instructions better than a hand-written controller.",
+   "page": "8",
+   "quote": "Jev solves 22 of the 40 episodes, against 3 for the hand-written controller and none for random choice."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one model and one API version were studied; other non-reasoning models and reasoning-enabled settings were not tested.",
+   "page": "10",
+   "quote": "We study one model and one API version. We have not tested other models that answer without reasoning text, nor how the boundary moves when reasoning is allowed."
+  },
+  {
+   "text": "The ALFWorld lookahead and Stacker simulation rely on an exact copy of the environment, which real agents may lack.",
+   "page": "10",
+   "quote": "The ALFWorld lookahead and the Stacker simulation use an exact copy of the environment, which a real agent may not have."
+  },
+  {
+   "text": "Part of the analysis of which predictions Jev can make is post hoc.",
+   "page": "10",
+   "quote": "Our analysis of which predictions Jev can make from the input is partly post hoc."
+  }
+ ],
+ "failure_modes_found": [
+  "follows surface shortcut (lure) when the right option depends on predicting information not in the input",
+  "cannot both simulate and evaluate in one call despite knowing the prediction separately",
+  "plays as quantal level-1 player (treats rational opponent as random)",
+  "option-order sensitivity of probabilities",
+  "run-to-run nondeterminism (probabilities change by 0.04 on average, chosen option changes in 12% of repeated requests)",
+  "task-wording sensitivity: follows mention order of actions even when 'after' says otherwise",
+  "misses relational facts such as dominated actions (19%)",
+  "reasoning instruction does not help",
+  "fails at low-level continuous control (raw torques)"
+ ],
+ "notes_for_review": "A diagnostic study of one closed-API decision model (Jev) that separates decisions needing only evaluation from those needing simulation, labelled from the environment with surface-shortcut rules fixed in advance (ALFWorld rule defined on unseen split, tested on seen split). Evidence is fairly careful for a preprint: option-order averaging, bootstrap CIs, McNemar tests and a depth regression, but single model/version, mostly single runs (closed-loop ALFWorld repeated twice), code and raw runs promised but not yet released. Comparisons are mainly Jev alone vs Jev with code-supplied predictions, plus word-overlap rule, random and a hand-written controller; the GPT/human CRT numbers are published open-ended results shown for reference only, and the lookahead results use an exact game copy so are not comparable to agents without a simulator. Total API cost was about $4 (~94M input tokens); experiments were largely implemented and run by Claude Code under author direction."
+}

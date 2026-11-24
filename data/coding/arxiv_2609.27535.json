@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2609.27535",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "SocSci210"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

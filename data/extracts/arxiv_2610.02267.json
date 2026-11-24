@@ -1,0 +1,142 @@
+{
+ "key": "arxiv_2610.02267",
+ "title": "Fast Models, Slow Evidence: A Paired and Self-Audited Evaluation of System-1 Decision Models for LLM Agent Harnesses",
+ "authors": [
+  "Jiawei Li"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya 0.3.21",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "RouterBench (model routing)",
+  "BFCL (tool selection, tool-call guard, irrelevance)",
+  "BEIR: SciFact, NFCorpus, FiQA, SciDocs, CQADupStack-android (RAG relevance)",
+  "deepset/prompt-injections",
+  "jackhhao/jailbreak-classification",
+  "AgentDojo injection goals",
+  "BANKING77",
+  "MASSIVE",
+  "HaluEval-QA (groundedness)",
+  "BeaverTails",
+  "HarmBench",
+  "Do-Not-Answer",
+  "Stanford Alpaca (benign safety items)",
+  "ai4privacy/pii-masking-300k (PII egress)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Jev is more accurate than Laya on 9 of 11 agent decision points (+10.8 to +46.0 pp), reaching 76.7% vs. 63.1% on the 2,100-case suite; the two tie on model routing (both at chance) and RAG relevance.",
+  "page": "3",
+  "quote": "Overall, J EV reaches 76.7% vs. 63.1%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Neither System-1 model beats chance on zero-shot model routing; Jev answers 'cheap' for almost all requests.",
+   "page": "3",
+   "quote": "tie at chance: J EV answers “cheap” for 99.5% of"
+  },
+  {
+   "claim": "On RAG relevance gating (n=1,920) the two systems are a well-powered tie at about 61%.",
+   "page": "3",
+   "quote": "vance (D, n=1,920) is a well-powered tie: 61.0%"
+  },
+  {
+   "claim": "Reversing only the option order changes about 30% of Laya's decisions, versus 1.8% for Jev.",
+   "page": "4",
+   "quote": "30.3% of L AYA’s decisions"
+  },
+  {
+   "claim": "With nearest-neighbour distractor tools Laya falls to 31.3% at K=50, while Jev drops to 84.5%, mostly due to label ambiguity.",
+   "page": "3",
+   "quote": "31.3% at K=50. J EV drops to 84.5%, but the drop"
+  },
+  {
+   "claim": "Once the pre-screen's own token cost is counted, a Jev pre-screen before an LLM safety reviewer cuts cost by only 4.3%, not the 23.9% first reported.",
+   "page": "4",
+   "quote": "falls by only 4.3% (Fig. 5)."
+  },
+  {
+   "claim": "Laya detects only about half of injection payloads embedded in documents.",
+   "page": "5",
+   "quote": "L AYA detects only 47.5–50.8%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two systems at single versions, zero-shot, on public English-dominant data with synthetic class mixes.",
+   "page": "7",
+   "quote": "We evaluate two systems at single versions, zero"
+  },
+  {
+   "text": "Laya's fine-tuning path, its main selling point, is not evaluated.",
+   "page": "7",
+   "quote": "L AYA’s fine-tuning path, its main selling point for"
+  },
+  {
+   "text": "Sources are public and Jev's training data is not, so near-perfect scores on popular sets may reflect exposure.",
+   "page": "7",
+   "quote": "scores on popular sets (B, E) may partly reflect"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (Laya)",
+  "wording sensitivity of about ±5 pp for both systems",
+  "chance-level zero-shot model routing (both)",
+  "collapse with many or similar candidate options due to per-option token truncation (Laya)",
+  "overconfidence: 26% of Laya answers with confidence >=0.9 are wrong; Laya confidence field on a different scale",
+  "misses injections embedded in documents (Laya)",
+  "inverted ranking on PII egress (Laya AUROC 0.41) and high PII false-positive rate (Jev 63-66%)",
+  "lets through 81.5% of harmful requests at threshold 0.5 (Laya)",
+  "in-sample thresholds exceed 5% FNR target when held out",
+  "evaluation accounting errors (omitted pre-screen cost, gate accuracy reported as end-to-end quality, channel confound)"
+ ],
+ "notes_for_review": "Independent-looking paired evaluation of one open-weight (Laya) and one hosted (Jev) System-1 decision model on 11 agent-harness decision points built from 18 public datasets, with byte-identical inputs, exact McNemar tests, Wilson CIs, order/wording tests and cross-day/cross-hardware reproducibility checks. A distinctive contribution is a self-audit showing that errors in deployment accounting (cost, end-to-end quality, threshold selection, channel confound) changed the first version's recommendations. The DeepSeek-V4.1-Flash LLM reference is not a paired competitor and some label audits rely on LLM judges; author affiliation is not stated, single author, not peer reviewed, and no fine-tuning of either model was tested."
+}

@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.12292",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "GuardBench",
+  "deepset/prompt-injections",
+  "jackhhao/jailbreak-classification",
+  "ToxicChat"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

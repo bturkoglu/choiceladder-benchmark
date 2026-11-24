@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2610.38915",
+ "title": "Lev-3B: A Data Recipe for Compact Probabilistic Log Decision Models",
+ "authors": [
+  "Leo Betthauser",
+  "Yingqi Liu",
+  "Uday Shah",
+  "Jishang Wei",
+  "Sainyam Galhotra",
+  "Liang Gou",
+  "Vedant Dharnidharka",
+  "Hao Yang"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Lev-3B (own model)",
+   "access": "own",
+   "params": "3B",
+   "base_model": "Granite-4.1-3B-Base"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "system and security log analysis (log anomaly detection, MITRE ATT&CK technique classification)",
+ "tasks_benchmarks": [
+  "Loghub BGL, Spirit, Thunderbird anomaly detection (represented)",
+  "Loghub HDFS block-session anomaly detection (excluded source)",
+  "Splunk attack-data ATT&CK 130 parent-technique classification (represented and 18 withheld sourcetypes)",
+  "LogICL multi-source cross-system protocol (BGL, Liberty, Thunderbird, HDFS)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the excluded HDFS source Lev-3B reaches 43.3 anomaly F1 against at most 25.9 for all other systems, and about four times Jev's AUPRC.",
+  "page": "2",
+  "quote": "On the excluded HDFS source it has the best F1 of all systems (43.3 vs. at most 25.9) and roughly four times Jev’s AUPRC."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On log sources seen in training, the adapted 3B model far exceeds prompted frontier models on anomaly F1.",
+   "page": "2",
+   "quote": "Lev-3B reaches 88–99 anomaly F1 on the represented HPC sources, where prompted frontier models stay at or below 28 on Spirit and 10 on Thunderbird even with five demonstrations."
+  },
+  {
+   "claim": "Adding general log data recovers most of the anomaly loss caused by adding ATT&CK data and improves both excluded sources.",
+   "page": "2",
+   "quote": "Adding general log data recovers most of that loss (88.3) and improves both excluded sources: HDFS F1 rises from 25.3 to 43.3, AUPRC from 0.25 to 0.41, and withheld ATT&CK accuracy from 34.3 to 42.1."
+  },
+  {
+   "claim": "On ATT&CK classification Lev-3B beats the three hosted decision models but trails prompted GPT-5.6.",
+   "page": "11",
+   "quote": "On ATT&CK, Lev-3B beats all three decision models (Jev, Microsoft Decision-1 and OpenAI Decisions) but not the frontier models."
+  },
+  {
+   "claim": "Running the natural-language decision stage first matters for transfer: without it, HDFS results fall below the untrained base model.",
+   "page": "14",
+   "quote": "On HDFS, the log-data-only variant has lower AUPRC and F1 than even the untrained base model, whereas Lev-3B more than doubles both"
+  },
+  {
+   "claim": "On HDFS, Lev-3B's confident errors are mostly missed anomalies, while the hosted decision models' confident errors are mostly false alarms.",
+   "page": "19",
+   "quote": "On HDFS, Lev-3B is confident on almost every session and its confident errors are mostly missed anomalies, whereas those of the three hosted decision models are mostly false alarms."
+  },
+  {
+   "claim": "Prompted frontier models cost several times to two orders of magnitude more per request than self-hosted Lev-3B.",
+   "page": "20",
+   "quote": "GPT-5.6 Luna costs roughly 3–8× as much as Lev-3B, depending on pricing and task, and Sol roughly 60–180× as much, which is about two orders of magnitude."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Every variant is a single training run, so there is no variance estimate, and the withheld split is small.",
+   "page": "21",
+   "quote": "Every variant is a single training run, so differences between variants carry no variance estimate, and small differences on the 178-record withheld split correspond to a few records."
+  },
+  {
+   "text": "Removing HDFS from training does not show that HDFS was absent from the backbone's pretraining.",
+   "page": "21",
+   "quote": "Its exclusion from our training pipeline also cannot establish its exclusion from the backbone’s pretraining data."
+  },
+  {
+   "text": "The synthetic data come from the same model family as the GPT-5.6 baselines, so prior knowledge may leak into Lev-3B.",
+   "page": "21",
+   "quote": "The generators include models from the same family as the GPT-5.6 baselines, so synthetic data may transfer some of that family’s prior knowledge of log formats and ATT&CK techniques to Lev-3B."
+  }
+ ],
+ "failure_modes_found": [
+  "confident missed anomalies on an unseen logging system (2,105 confident misses vs 84 false alarms on HDFS) that temperature scaling does not fix",
+  "miscalibration under source shift",
+  "negative transfer: adding ATT&CK supervision lowers anomaly performance",
+  "accuracy depends on the number of real training examples per technique; synthetic examples do not substitute",
+  "decision thresholds do not transfer across logging systems",
+  "hosted Jev: confident false alarms and near-uninformative anomaly probabilities; ATT&CK NLL worse than uniform",
+  "OpenAI Decisions assigns zero probability to the true technique on 18 of 178 records (low ECE together with poor NLL)"
+ ],
+ "notes_for_review": "This is a log-domain recipe for an open 3B pointer-readout decision model built on the Kev implementation. Training runs in two stages: natural-language decisions first, then a mix of anomaly, ATT&CK and general log data. The authors compare against three hosted decision models and GPT-5.6 on identical inputs and report calibration, confident errors and cost. The in-domain anomaly comparison is lopsided, because Lev-3B was trained on those sources while the baselines were only prompted, so the HDFS and withheld-sourcetype results are the fairer tests. All variants are single runs with no CIs, several hosted-baseline numbers come from a 10% sample, the prior-detector numbers are copied from the LogICL paper, and the authors are from Cisco, the developer of Lev-3B. Also: the n column of Table 12 is empty, and the withheld split is easier than the represented one for most systems."
+}

@@ -1,0 +1,147 @@
+{
+ "key": "arxiv_2610.22588",
+ "title": "SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and Decision Models",
+ "authors": [
+  "Yuchao Wu",
+  "XingCheng Liang",
+  "Guanxian Li"
+ ],
+ "date": "2026-11-10",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (jev-1.14, TypeSafe AI, via Noul)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-ultra (Liquid AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "elephant-1 (Base Labs)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "KnowLine-35B-A3B (PelaAI)",
+   "access": "open_weights",
+   "params": "35B total (MoE, A3B)",
+   "base_model": "Qwen3.5-35B-A3B"
+  },
+  {
+   "name": "KnowLine-4B (PelaAI)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "multi-hop retrieval / retrieval-augmented generation (passage evidence scoring inside the retrieval loop)",
+ "tasks_benchmarks": [
+  "MuSiQue (1,000-question subset)",
+  "2WikiMultiHopQA (1,000-question subset)",
+  "HotpotQA (1,000-question subset)",
+  "EnterpriseRAG-Bench (470 labeled questions, full corpus and nine nested corpus tiers)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as the scorer, SAG2 reaches R@10 of 86.62% on MuSiQue (3.25 points above SAG), 97.43% on 2WikiMultiHopQA and 99.00% on HotpotQA, at a decision-model cost of $4.33 versus $14.85 for SAG on MuSiQue.",
+  "page": "6",
+  "quote": "MuSiQue its 86.62% lies 3.25 points above SAG;"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Scoring the BM25 candidate pool with the decision model alone adds 13.43 R@10 points over BM25 on MuSiQue.",
+   "page": "7",
+   "quote": "the candidate pool alone adds 13.43 R@10 points,"
+  },
+  {
+   "claim": "Spending the same number of judgments on a larger BM25 pool without term expansion leaves R@10 16.80 points below SAG2, so the gain comes from expansion rather than more judgments.",
+   "page": "7",
+   "quote": "matched BM25 budget) leaves R@10 16.80 points"
+  },
+  {
+   "claim": "A generative LLM of the same architecture used as scorer (self-reported probability or ranked output) stays 22.28 and 9.90 R@10 points below the fine-tuned decision model KnowLine-35B-A3B.",
+   "page": "8",
+   "quote": "22.28 and 9.90 points below KnowLine-35B-A3B,"
+  },
+  {
+   "claim": "On AE@10 every LLM decision model scores above every reranker tested.",
+   "page": "21",
+   "quote": "every decision model is above every"
+  },
+  {
+   "claim": "SAG2 indexes MuSiQue in seconds with no model call, while structure-augmented baselines take hours of LLM extraction.",
+   "page": "8",
+   "quote": "SAG2 indexes MuSiQue in seconds without"
+  },
+  {
+   "claim": "On EnterpriseRAG-Bench, the R@5 lead over BM25 grows from 7.28 to 14.76 points as the corpus grows 447.5-fold, at nearly constant decision-model cost per question.",
+   "page": "9",
+   "quote": "over BM25 widens from 7.28 to 14.76 points"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Model cost moves to query time; on a stable corpus SAG2's cumulative cost exceeds HippoRAG 2 after about 1,976 questions and SAG after about 10,216.",
+   "page": "10",
+   "quote": "MuSiQue exceeds that of HippoRAG 2 after about"
+  },
+  {
+   "text": "Retrieval quality depends on the decision model; the default Jev is a hosted service with unreleased weights, and open-weight alternatives need more hardware and engineering to serve.",
+   "page": "10",
+   "quote": "Retrieval quality depends on the decision model"
+  },
+  {
+   "text": "On four-hop chains the decision model misses last-hop passages that connect to the question only through the context, and the term-activation budget bounds reach.",
+   "page": "10",
+   "quote": "misses a last link that connects to the question only"
+  }
+ ],
+ "failure_modes_found": [
+  "decision model fails to credit last-hop passages linked to the question only through context (four-hop chains)",
+  "term-activation budget of 20 terms misses bridge terms (88.1% of never-retrieved last-hop passages contain no activated term)",
+  "topical-relevance instruction lets entity-matching but non-evidential passages become seeds and pulls expansion toward background",
+  "generative LLM scoring by self-reported probability performs far worse than a fine-tuned decision model",
+  "query-time cost accumulates on stable corpora"
+ ],
+ "notes_for_review": "The paper uses a decision model (Jev by default) as a per-passage evidence scorer inside an iterative BM25 term-expansion loop, and includes a clean within-procedure swap of 13 scorers (5 decision models, 4 rerankers, 2 embedding scorers, a same-architecture generative LLM under two output protocols), which is direct evidence for decision models over prompted LLM scoring in this task. Ablations use paired tests over 1,000 questions but are single runs with no seeds, and the dense and structure-augmented baseline numbers are copied from the authors' own earlier SAG paper (Wu et al., 2026) rather than rerun. SAG2 is slightly below SAG at R@1 on MuSiQue and 2WikiMultiHopQA; the gains are at R@5/R@10. Authors are at Zleap AI (maker of SAG), not at any decision-model vendor; the paper is an unreviewed preprint."
+}

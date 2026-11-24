@@ -1,0 +1,202 @@
+{
+ "families": [
+  {
+   "family": "Jev (TypeSafe)",
+   "access": "closed API",
+   "studies": 391,
+   "independent": 260,
+   "first": "2026-09-01",
+   "first_cite": "c_zen23066521"
+  },
+  {
+   "family": "Laya",
+   "access": "open weights",
+   "studies": 134,
+   "independent": 79,
+   "first": "2026",
+   "first_cite": "c_zen23187205"
+  },
+  {
+   "family": "Perplexity Decider",
+   "access": "closed API / open",
+   "studies": 82,
+   "independent": 54,
+   "first": "2026-09-01",
+   "first_cite": "c_zen23066521"
+  },
+  {
+   "family": "Kev",
+   "access": "open weights",
+   "studies": 82,
+   "independent": 42,
+   "first": "2026-09-22",
+   "first_cite": "c_ax261118629"
+  },
+  {
+   "family": "Clef",
+   "access": "open weights",
+   "studies": 68,
+   "independent": 52,
+   "first": "2026-10",
+   "first_cite": "c_ax261025474"
+  },
+  {
+   "family": "OpenAI Decisions",
+   "access": "closed API",
+   "studies": 41,
+   "independent": 31,
+   "first": "2026-10-12",
+   "first_cite": "c_1021203rs3rs11311906v1"
+  },
+  {
+   "family": "Cloudflare decision models",
+   "access": "open weights",
+   "studies": 36,
+   "independent": 29,
+   "first": "2026-10",
+   "first_cite": "c_ax261025474"
+  },
+  {
+   "family": "OpenJev",
+   "access": "open weights",
+   "studies": 29,
+   "independent": 16,
+   "first": "2026-09-23",
+   "first_cite": "c_ax260924574"
+  },
+  {
+   "family": "Liquid AI",
+   "access": "closed API",
+   "studies": 28,
+   "independent": 21,
+   "first": "2026-10",
+   "first_cite": "c_ax261038448"
+  },
+  {
+   "family": "Microsoft-Decision-1",
+   "access": "closed API",
+   "studies": 24,
+   "independent": 18,
+   "first": "2026-10",
+   "first_cite": "c_ax261038448"
+  },
+  {
+   "family": "Gemini Decision 1",
+   "access": "closed API",
+   "studies": 9,
+   "independent": 8,
+   "first": "2026-11-15",
+   "first_cite": "c_zen24242576"
+  },
+  {
+   "family": "Elephant-1 / Mammoth-1",
+   "access": "closed API",
+   "studies": 5,
+   "independent": 4,
+   "first": "2026-10-27",
+   "first_cite": "c_ax261036915"
+  }
+ ],
+ "new_models": [
+  {
+   "model": "Laya (English checkpoint)",
+   "date": "2026-11-09",
+   "params": "421M",
+   "base": "ModernBERT-large",
+   "readout": "decision_head",
+   "construction": "rl",
+   "cite": "c_1020944preprints2026110781v1",
+   "title": "From Laya to Vega: Open Non-Autoregressive Decision Models with Calibr"
+  },
+  {
+   "model": "GLiDE V1.2 (own model)",
+   "date": "2026-11-19",
+   "params": "27B",
+   "base": "Qwen3.8-27B",
+   "readout": "decision_head",
+   "construction": "distillation",
+   "cite": "c_ax261126509",
+   "title": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teac"
+  },
+  {
+   "model": "Drex Max",
+   "date": "2026-11-09",
+   "params": "27B",
+   "base": "Qwen3.8-27B",
+   "readout": "decision_head",
+   "construction": "finetune_or_lora",
+   "cite": "c_ax261107854",
+   "title": "Towards Foundation Decision Models: Drex"
+  },
+  {
+   "model": "Zuse-27B",
+   "date": "2026-11-04",
+   "params": "27B",
+   "base": "Qwen3.8-27B",
+   "readout": "decision_head",
+   "construction": "finetune_or_lora",
+   "cite": "c_ax261106238",
+   "title": "Zuse: A Decision Model for European Languages"
+  },
+  {
+   "model": "LEV-1.4B (own)",
+   "date": "2026-10-14",
+   "params": "1.4B",
+   "base": "Ouro-1.4B",
+   "readout": "looped",
+   "construction": "finetune_or_lora",
+   "cite": "c_ax261020951",
+   "title": "LEV: Thinking Fast and Deep with Looped Decision Models"
+  },
+  {
+   "model": "RubriX-8B (own model)",
+   "date": "2026-10-26",
+   "params": "8B",
+   "base": "Qwen3-8B",
+   "readout": "non_autoregressive",
+   "construction": "finetune_or_lora",
+   "cite": "c_ax261034875",
+   "title": "RubriX: A Fast, Fine-Tunable Non-Autoregressive Rubric Judge"
+  },
+  {
+   "model": "Cogent-Nano (own model)",
+   "date": "2026-11-01",
+   "params": "12.5M non-embedding",
+   "base": "cross-encoder/ettin-reranker-32m-v1",
+   "readout": "decision_head",
+   "construction": "finetune_or_lora",
+   "cite": "c_1017613vq50q4kz38",
+   "title": "Cogent: CPU-First Typed Decision Models with Option Independence by Co"
+  },
+  {
+   "model": "Jeva-4B (own model)",
+   "date": "2026-10-18",
+   "params": "4B backbone + 13.37M head/projections",
+   "base": "Qwen3.5-4B",
+   "readout": "decision_head",
+   "construction": "finetune_or_lora",
+   "cite": "c_ax261018773",
+   "title": "Jeva: System One Models from First Principles"
+  },
+  {
+   "model": "Dyad (own; pretrained LLM + environment-conditioned action encoder)",
+   "date": "2026-09-28",
+   "params": "LLM 4B/9B/27B (joint); 3B-9B (frozen-LLM); action encoder size unknown",
+   "base": "Qwen3.5-4B, Qwen3.5-9B, Qwen3.5-27B; frozen-LLM runs also Llama-3.2-3B-Instruct and Gemma-4-E2B-it",
+   "readout": "decision_head",
+   "construction": "rl",
+   "cite": "c_ax260936116",
+   "title": "Dyad: Extending Large Language Models with Native Typed Decision-Makin"
+  },
+  {
+   "model": "Clover-Decision (Clover decision model variant)",
+   "date": "2026-11-18",
+   "params": "35B total, 3B active (MoE)",
+   "base": "Clover-35B-A3B-Preview (adapted from Qwen3.6-35B-A3B)",
+   "readout": "non_autoregressive",
+   "construction": "unclear",
+   "cite": "c_ax261124636",
+   "title": "Clover-35B-A3B-Preview Technical Report"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2609.23886",
+ "title": "this-that-model-1.0: A typed decision model that decides in 30 ms, for a millionth of a cent",
+ "authors": [
+  "Zehua Cheng",
+  "Wei Dai",
+  "Jiahao Sun"
+ ],
+ "date": "2026-09-20",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "this-that-model-1.0",
+   "access": "open_weights",
+   "params": "1.88B",
+   "base_model": "decider-2b"
+  },
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NanoJev-0.6B",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating; simulated spatial/gridworld decisions (local geometry, stochastic actuator, maze navigation)",
+ "tasks_benchmarks": [
+  "NanoJev recorded hosted-service cohort (68 questions over 17 states, local geometry)",
+  "stochastic-actuator family with computed answer distribution (qL2)",
+  "context-size ladder 32x32 to 200x200 (whole state vs windowed state)",
+  "this-that-spatial-bench (7,305 questions, 15 families; 2,250-question equal-family subset for hosted systems)",
+  "internal 42-family suite (not released)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 68 third-party recorded decision questions the 1.88B model scores 0.941 accuracy with Brier 0.042, against 0.765 and 0.133 for the hosted Jev service.",
+  "page": "1",
+  "quote": "it scores 0.941 with a Brier score of 0.042, against 0.765 and 0.133 for Jev, the hosted service, on the same items."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The model answers in one forward pass in about 31 ms on a laptop GPU and generates no output tokens.",
+   "page": "1",
+   "quote": "It decides in 30.9 ms on one laptop GPU, and generates zero output tokens doing it."
+  },
+  {
+   "claim": "On the stochastic-actuator family the model is near the accuracy ceiling, while hosted endpoints either expose no probabilities or are worse than a constant predictor.",
+   "page": "14",
+   "quote": "Calibration is real and is rare: against a computed answer distribution we reach 0.750 where the ceiling is 0.746, while most hosted endpoints expose no probability at all"
+  },
+  {
+   "claim": "On this decision family, systems that generated more tokens before answering were less accurate.",
+   "page": "14",
+   "quote": "generated tokens do not buy accuracy on decisions of this kind — on the stochastic-actuator family the systems that generate the most are the least accurate"
+  },
+  {
+   "claim": "The model fails on multi-step arithmetic, which a single forward pass cannot carry through.",
+   "page": "1",
+   "quote": "on multi-step arithmetic, which a single forward pass cannot carry intermediate results through, it scores 0.560 against their 0.98 to 1.00."
+  },
+  {
+   "claim": "Asked the same shortest-path distance as a band and as a parity, the model is at chance on parity, so it recognises band labels rather than computing the quantity.",
+   "page": "13",
+   "quote": "Where the band is right, the parity is right 0.513 of the time. A coin is 0.500."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev comparison rests on a small cohort, and the 18-point gap depends on 12 questions.",
+   "page": "13",
+   "quote": "68 questions is a small cohort, its wording is theirs rather than ours, and the accuracy gap of 18 percentage points rests on 12 questions."
+  },
+  {
+   "text": "On the released benchmark the model was trained on all 15 question shapes while the hosted systems were zero-shot.",
+   "page": "12",
+   "quote": "so its row is an in-distribution number placed beside zero-shot ones, which is a real product fact and a weak scientific one."
+  },
+  {
+   "text": "Targeted retraining did not transfer to families it was not written for.",
+   "page": "1",
+   "quote": "targeted second training round improved the five task families it was written for and transferred to none of the other 13."
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance accuracy on search/shortest-path families (first move, reachable within, distance band; mean 0.574)",
+  "multi-step arithmetic failure in a single forward pass",
+  "sensitivity to input format before retraining (JSON rendering at chance)",
+  "no transfer of targeted training to other families",
+  "label recognition without computing the underlying quantity (band vs parity)",
+  "hosted generative LLMs: unanswered/truncated replies on long states, scored as wrong"
+ ],
+ "notes_for_review": "This is a vendor paper (FLock.io) that releases a 1.88B typed decision model. It reads a softmax over the declared option labels at answer slots, answers several questions in one pass, and is trained with a Brier/log proper-scoring objective. It wins on a small third-party cohort (68 items) and on a computed-distribution calibration test, but scores below gpt-5.6 and claude-opus-5 on its own released benchmark (0.844 vs 0.897/0.892), where it alone was trained in-distribution. Some numbers do not match: the text gives 0.750 accuracy against a 0.746 ceiling while Table 2 gives 0.745, and Figure 5 shows 8 ms while the paper elsewhere says 30.9 ms. The model's cost is electricity, not a price, which the authors acknowledge. Each system was run once, with no confidence intervals, and Jev's benchmark run was done by a third party."
+}

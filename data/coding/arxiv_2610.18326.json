@@ -1,0 +1,37 @@
+{
+ "key": "arxiv_2610.18326",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "AEGIS",
+  "SafeMT",
+  "Nemotron-3.5",
+  "VLGuard",
+  "PrimeVul",
+  "DiverseVul",
+  "CTI-RCM",
+  "PhreshPhish",
+  "CyberBench",
+  "CyberGym",
+  "OPP-115",
+  "PolicyIE",
+  "PrivacyQA",
+  "PrivaCI-Bench",
+  "OmniCompliance-100K",
+  "Unfair-ToS",
+  "AgentDojo"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

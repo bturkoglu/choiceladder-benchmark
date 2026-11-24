@@ -1,0 +1,18 @@
+{
+ "key": "zenodo_23187205",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "judge_evaluator",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

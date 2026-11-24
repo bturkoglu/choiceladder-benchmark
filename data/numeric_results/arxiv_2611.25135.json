@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2611.25135",
+ "results": [
+  {
+   "model": "FxAI-DM",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU-Pro",
+   "subset": "PPE, 1,024 policy answers per domain",
+   "setting": "other",
+   "metric": "other:ECE_raw",
+   "value": 0.096,
+   "page": "16",
+   "quote": "MMLU-Pro 0.48 0.096 0.074 0.94 (224) 0.094 0.115 –"
+  },
+  {
+   "model": "FxAI-DM",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU-Pro",
+   "subset": "PPE, 1,024 policy answers per domain",
+   "setting": "other",
+   "metric": "other:ECE_after_Platt_fit_on_MATH_only",
+   "value": 0.074,
+   "page": "16",
+   "quote": "MMLU-Pro 0.48 0.096 0.074 0.94 (224) 0.094 0.115 –"
+  },
+  {
+   "model": "FxAI-DM",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU-Pro",
+   "subset": "PPE, 1,024 policy answers per domain; answers scored above 0.9 (n=224)",
+   "setting": "other",
+   "metric": "other:accuracy_among_answers_scored_above_0.9",
+   "value": 94.0,
+   "page": "16",
+   "quote": "MMLU-Pro 0.48 0.096 0.074 0.94 (224) 0.094 0.115 –"
+  }
+ ]
+}

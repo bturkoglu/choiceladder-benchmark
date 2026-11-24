@@ -1,0 +1,173 @@
+{
+ "key": "arxiv_2609.26550",
+ "title": "JEV-as-a-Judge: Accept When Confident, Escalate When Unsure",
+ "authors": [
+  "Yubo Li",
+  "Yidi Miao",
+  "Ramayya Krishnan",
+  "Rema Padman"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe JEV 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya English (Convai Innovations)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Eikos-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "simple-jev",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Torchcast Decision 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "deck31b",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "CLM-v0.1-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "LLM evaluation (LLM-as-a-judge: preference, factuality, final-answer adjudication)",
+ "tasks_benchmarks": [
+  "RewardBench",
+  "JudgeBench (GPT-4o split; Claude-3.5-Sonnet split in prospective test)",
+  "HaluEval QA, summaries, general responses",
+  "RM-Bench",
+  "RewardBench 2 four-way selection",
+  "PPE correctness (MMLU-Pro, MATH, GPQA, MBPP-Plus, IFEval)",
+  "final-answer adjudication set (150 replies)",
+  "GSM8K trajectory and synthetic evidence controls"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "JEV alone is about 1.7 points behind GPT-6 pooled (eighth of fifteen LLM judges) at roughly 1/277 of the fee and 0.15 s median latency; a frozen confidence cascade JEV→GPT-6 (τ = 0.9) gains 0.93 points over GPT-6 at 41.4% of its fee on 1,610 held-out pairs, and a pre-specified live test on 570 new pairs matched GPT-6 accuracy at 75.5% of its fee.",
+  "page": "24",
+  "quote": "on all 1,610 held-out pairs it gains 0.93 points at 41.4% (Section 8)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On JudgeBench, human adjudication confirms JEV's deficit to GPT-6 is real judge error, not label noise.",
+   "page": "29",
+   "quote": "The human-adjudicated difference is −16.0 points ([−20.0, −12.3]) against −14.6 on labels;"
+  },
+  {
+   "claim": "JEV's order-reversal flips almost all occur below the 0.9 confidence gate.",
+   "page": "13",
+   "quote": "only 3 of the 1,293 pairs at q ≥ 0.9 flip, all below"
+  },
+  {
+   "claim": "The frozen JEV→GPT-6 policy at τ = 0.9 was evaluated on held-out preference pairs split by benchmark.",
+   "page": "17",
+   "quote": "The frozen JEV→GPT-6 policy (τ = 0.9) on the held-out preference pairs, split by benchmark."
+  },
+  {
+   "claim": "Several open-weight decision models now match JEV's pooled accuracy within sampling error.",
+   "page": "23",
+   "quote": "JEV is no longer alone at its level of accuracy: six open models, four of them from the leaderboard’s top fifteen, are within sampling error of JEV’s 88.3%, the best reaching 89.0%,"
+  },
+  {
+   "claim": "Decision tuning improved accuracy over reading the same base model's label probabilities zero-shot.",
+   "page": "24",
+   "quote": "Decision tuning matters more than the base model: every tuned model built on Qwen3.8-27B (nine models, 85.2–89.0%) is more accurate than the same base read zero-shot through its label probabilities (reflex, 83.5%)."
+  },
+  {
+   "claim": "Public leaderboard rank of decision models barely predicts accuracy on these judging tasks.",
+   "page": "24",
+   "quote": "Leaderboard standing predicts little on these tasks: across the seventeen open models with a Full score its rank correlation with pooled accuracy is 0.12,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "JEV is a proprietary black box; training data are unknown so benchmark contamination cannot be excluded.",
+   "page": "19",
+   "quote": "we cannot rule out that benchmark items were seen"
+  },
+  {
+   "text": "The cascade analysis was not rerun with the open decision models; their order stability and calibration under escalation are untested.",
+   "page": "24",
+   "quote": "We did not rerun the escalation analysis with these models, and their order stability, their behavior on the follow-up and prospective workloads, and their calibration under escalation remain untested."
+  },
+  {
+   "text": "The second adjudication pass was an LLM rater rather than a second human, which may share failure modes with the judges.",
+   "page": "29",
+   "quote": "An LLM rater may share failure modes with the LLM judges under study, so its agreement with the human annotator is not evidence of independence from those judges."
+  }
+ ],
+ "failure_modes_found": [
+  "large accuracy gap on tasks where the verdict must be derived (math, code, logic puzzles, expert knowledge)",
+  "misled by more elaborately written wrong answers (style-adversarial RM-Bench pairs), with weaker confidence ranking there (AUROC 0.76)",
+  "near-chance yet confident on reference-free prose (AUROC 0.498)",
+  "position effects on JudgeBench and RM-Bench depending on which slot holds the preferred answer",
+  "inconsistent probabilities across equivalent output types (Choice vs Noul vs Score)",
+  "temperature scaling and thresholds transfer poorly across workloads",
+  "shared errors with the fallback judge cannot be repaired by a serial cascade"
+ ],
+ "notes_for_review": "Large, careful evaluation of a hosted decision-only judge (JEV) against 14 generative LLM judges and 2 reward models, with source-clustered bootstrap CIs, blinded human adjudication of disputed items, order/paraphrase tests, and a pre-specified live prospective test; the evidence is strong for the narrow claim that JEV's confidence supports a cost-saving cascade, not that JEV alone matches frontier judges. Pre-specification is an internal frozen protocol released with an amendment log, not an external registry, and only three analyses were pre-specified; the rest (threshold sweeps, slices, alternative first stages) are retrospective. Authors are academic (CMU) with OpenAI API credits; JEV is a black box, and Appendix A shows several open-weight decision models now reach JEV-level accuracy, though they were tested only stand-alone. Comparisons are not compute-matched and fees are estimates rather than invoices."
+}

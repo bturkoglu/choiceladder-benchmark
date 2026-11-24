@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2609.33843",
+ "title": "Laya as a Typed Probabilistic Assessor: An Independent Reproduction and a Preregistered Study of Calibration and Selective Escalation",
+ "authors": [
+  "Gowthamkumar Nandakishore"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya Typed-Decisions (released checkpoint)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large (convaiinnovations/laya base)"
+  },
+  {
+   "name": "Laya Track B replication (author-retrained with card's RLCD recipe)",
+   "access": "own",
+   "params": "unclear",
+   "base_model": "convaiinnovations/laya base (ModernBERT-large)"
+  },
+  {
+   "name": "ModernBERT-base specialist (author-trained, RLCD recipe)",
+   "access": "own",
+   "params": "149M",
+   "base_model": "ModernBERT-base"
+  },
+  {
+   "name": "laya base (zero-shot)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "laya-multilingual (zero-shot)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating and workflow automation (agent-trace observability, customer service, invoice processing/finance, security incidents)",
+ "tasks_benchmarks": [
+  "Typed Decisions benchmark (LocalLLaMA/typed-decisions; 4 workflows, 400 test cases, 2,000 decisions)",
+  "self-authored out-of-distribution claim-verification probe (24 documents, 120 claims; exploratory)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The released 421M checkpoint reproduces its card accuracy (0.767 vs. 0.766) but is uniformly under-confident (signed gap -0.214), and one disjointly fitted temperature cuts held-out ECE from 0.204 to 0.037.",
+  "page": "1",
+  "quote": "A single disjointly fitted temperature (T =0.469, sharpening) removes most of the miscalibration (held-out ECE 0.204 → 0.037) and outperforms the shipped per-option-count table."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "As shipped, the checkpoint is uniformly under-confident, not over-confident as the card implies.",
+   "page": "1",
+   "quote": "The signed confidence–accuracy gap is −0.214, every occupied reliability bin’s accuracy exceeds its confidence"
+  },
+  {
+   "claim": "The preregistered NLL-based selection rule picked an overfit isotonic calibrator on both tracks, so H2 is not supported.",
+   "page": "1",
+   "quote": "The frozen selection rule instead chose isotonic regression, which overfit and failed its held-out NLL contrast on both tracks, so hypothesis H2 is not supported."
+  },
+  {
+   "claim": "Confidence gating beats random escalation, but the calib-chosen threshold does not hold its 10% error target out of sample.",
+   "page": "15",
+   "quote": "So the signal is real but the frozen threshold’s error guarantee is not; a deployment would need to re-validate τ on fresh data rather than trust a 200-case fit."
+  },
+  {
+   "claim": "The accepted set still contains confidently wrong security decisions.",
+   "page": "15",
+   "quote": "A cascade whose accepted set contains confidence-1.0 security misclassifications is not made safe by an 86% average."
+  },
+  {
+   "claim": "The checkpoint does not transfer zero-shot to an out-of-distribution claim-verification probe.",
+   "page": "20",
+   "quote": "The checkpoint does not transfer. Accuracy is 0.617 [0.533, 0.683] (balanced accuracy the same), against 0.858 (measured) on the benchmark’s own in-distribution noul decisions, a drop of roughly 0.24."
+  },
+  {
+   "claim": "Fitting temperatures on trained-on items (the card's protocol) inflates held-out ECE about 3.7-fold.",
+   "page": "19",
+   "quote": "Held-out test ECE15 degrades from 0.0236 (clean fit) to 0.0873 (contaminated fit), a 3.7× inflation at identical accuracy."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one released checkpoint at one revision; no model-family sweep or seed variation.",
+   "page": "22",
+   "quote": "One released artifact at one pinned revision, as shipped; no model-family sweep, no seed variation."
+  },
+  {
+   "text": "Gold labels come from a synthetic ~4B-class teacher, so all scores measure teacher agreement, not correctness.",
+   "page": "22",
+   "quote": "Gold is the mean of three samples from one ∼4B-class teacher; every metric is agreement with that teacher rather than correctness"
+  },
+  {
+   "text": "JEV was never run; all JEV numbers are third-party and support no head-to-head ranking.",
+   "page": "22",
+   "quote": "All JEV figures are third-party on different pipelines and samples; nothing here supports a head-to-head ranking in either direction."
+  }
+ ],
+ "failure_modes_found": [
+  "uniform under-confidence from a backwards (softening) shipped temperature configuration",
+  "calibrator selection by fitting-split NLL overfits (isotonic) at n=200-240",
+  "same-split calibrator+threshold fitting makes the error target fail out of sample",
+  "high-confidence (1.0) errors on security severity decisions",
+  "no zero-shot out-of-distribution transfer; entity swaps and one-step inference at chance",
+  "option-order sensitivity (6.75% flips on permutation)",
+  "about 0.08 of accuracy rides on skewed label priors",
+  "contaminated calibration protocol inflates held-out ECE",
+  "soft accuracy does not reproduce the card (0.509 vs 0.471)",
+  "scores exceed teacher self-agreement ceiling, indicating teacher-quirk learning"
+ ]
+}

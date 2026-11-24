@@ -1,0 +1,42 @@
+{
+ "key": "arxiv_2610.15501",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "LIAR",
+  "SciFact",
+  "ContractNLI",
+  "FOLIO",
+  "Fig-QA",
+  "ETHICS",
+  "SciCite",
+  "CommonsenseQA 2.0",
+  "TweetEval",
+  "SMS Spam Collection",
+  "WinoGrande",
+  "MedMCQA",
+  "CommitmentBank",
+  "CaseHOLD",
+  "ARC-Challenge",
+  "MMLU",
+  "MedQA",
+  "LogiQA",
+  "TruthfulQA",
+  "Social IQa",
+  "RewardBench",
+  "SummEval"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

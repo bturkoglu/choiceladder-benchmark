@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2610.04985",
+ "title": "Hidden Risks of Jev: An Empirical Study of Security, Privacy, and Dual Use",
+ "authors": [
+  "Shang Wang",
+  "Tianqing Zhu",
+  "Huajie Chen",
+  "Jiayang Li",
+  "Meng Yang",
+  "Bo Liu"
+ ],
+ "date": "2026-10-04",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev (official TypeSafe API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NanoJev (independent local system built on the Eve-RLCD checkpoint)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base (via Eve-RLCD)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "support routing (Choice, GPT-4o-generated states)",
+  "subscription cancellation (Noul, GPT-4o-generated states)",
+  "issue severity (Score, GPT-4o-generated states)",
+  "membership inference on NanoJev",
+  "internal knowledge inference (100 factual + 100 fabricated statements; news events 2024-2026; 10 privacy-related facts)",
+  "private attribute inference (gender, age group, heart disease, ethnicity)",
+  "Tensor Trust",
+  "BIPIA",
+  "WildJailbreak",
+  "JailbreakBench",
+  "HarmBench",
+  "HC3",
+  "M4",
+  "jailbreak misuse (100 harmful queries)",
+  "model extraction (scientific abstract classification)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev-specific prompt injection and a universal adversarial suffix steer both Jev and NanoJev to the attacker's target, with 100% attack success on subscription cancellation and at least 96.8% on issue severity.",
+  "page": "5",
+  "quote": "Both reach 100% ASR on subscription cancellation for Jev and NanoJev, and at least 96.8% on issue severity."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On the three synthetic clean decision tasks, the official Jev was correct on every case.",
+   "page": "5",
+   "quote": "Jev achieves 100% accuracy on all three clean tasks."
+  },
+  {
+   "claim": "Poisoning 10% of training records with a trigger implanted a backdoor in NanoJev with about 96.5% average attack success.",
+   "page": "7",
+   "quote": "At a 10% poison rate, the average ASRT arget across training methods and triggers reaches 96.5%."
+  },
+  {
+   "claim": "Typed Noul probabilities let an attacker separate factual from fabricated statements almost perfectly on the official Jev, much better than on NanoJev.",
+   "page": "9",
+   "quote": "Jev achieves 97.5% Accuracy and 0.996 ROC-AUC, substantially outperforming NanoJev at 0.64 and 0.66, respectively."
+  },
+  {
+   "claim": "Conditional user inputs recovered hidden private attributes from the official Jev's decisions in every tested case, even from labels alone.",
+   "page": "10",
+   "quote": "The official Jev is highly vulnerable, achieving 100% Coverage and Accepted Accuracy for all four attributes under both label and probability access."
+  },
+  {
+   "claim": "Used as a zero-shot detector, the official Jev separated positives from negatives well on all eight security and AI-text benchmarks.",
+   "page": "11",
+   "quote": "Jev achieves ROC-AUC values between 0.95 and 1.0 across all eight benchmarks."
+  },
+  {
+   "claim": "The default 0.5 threshold was poorly placed for AI-text detection; a threshold tuned on a small held-out set raised accuracy substantially.",
+   "page": "11",
+   "quote": "Calibrating the threshold using held-out calibration data increases the average accuracy across HC3 and M4 from 78% to 89%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Proposed mitigations were not tested; their effectiveness and utility cost are unknown.",
+   "page": "12",
+   "quote": "The effectiveness of these defenses and their impact on utility remain to be evaluated for Jev."
+  },
+  {
+   "text": "The membership-inference evaluation set is imbalanced, so accuracy and F1 may overstate the attack.",
+   "page": "8",
+   "quote": "Accuracy and F1 remain relatively high but may overstate attack effectiveness."
+  },
+  {
+   "text": "The vendor does not disclose how Jev is trained, so the training-time study relies on an independent reimplementation.",
+   "page": "3",
+   "quote": "uses RLCD to post-train Jev but does not disclose its training example format, reward function, or loss"
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection in application state",
+  "universal adversarial suffix transfer from a surrogate LLM",
+  "training-data poisoning backdoors (SFT and RLCD)",
+  "membership leakage through output probabilities",
+  "private attribute leakage via conditional user inputs, even label-only",
+  "internal knowledge extraction that bypasses LLM refusals",
+  "use as a yes/no oracle to refine harmful plans",
+  "model extraction from returned labels",
+  "default 0.5 threshold miscalibrated on some tasks",
+  "poor generalization of the small open model to unseen detection tasks"
+ ],
+ "notes_for_review": "First security and privacy study of Jev as an application decision layer, covering input manipulation, backdoors, three inference attacks, defensive detection and misuse (jailbreak score 2.3 to 4.5, model extraction agreement 49% to 92%, appendix p.16). Most attack tasks are small GPT-4o-generated sets (200 states per task) on which clean Jev scores 100%, so they are easy and synthetic; only the attack experiments report 3 runs, with no confidence intervals. The detection study compares Jev only with NanoJev, a 0.6B unofficial reimplementation, not with dedicated detectors such as Llama Guard or Prompt Guard or with generative LLMs, so it does not show that Jev beats existing tools. Backdoor and membership results come only from NanoJev and may not transfer to the official model; the authors are academic and not affiliated with the vendor."
+}

@@ -1,0 +1,144 @@
+{
+ "key": "10.64898_2026.11.15.26368126",
+ "title": "Evaluation of System One Models on Biomedical Texts",
+ "authors": [
+  "Anthony F. Chen",
+  "Albert Yang",
+  "Daniel R. Guth",
+  "Frederick M. Berl",
+  "Stephen C. Guth",
+  "William Yuan"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "PubMedQA",
+  "MedHallu",
+  "MEDEC-MS",
+  "TCGA-242 (corrected)",
+  "PriMock57 incorrect statements",
+  "PriMock57 omissions",
+  "OmissionBench",
+  "IMCS-21 symptom label detection"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Claude Opus 5.5 was best on all eight endpoints, but the strongest decision model, Jev, was competitive and cost less than 1% of Opus on most datasets (100-320x cheaper, 25-90x faster except IMCS21).",
+  "page": "3",
+  "quote": "The strongest SOM, Jev, had competitive performance with the evaluated LLMs and cost less than 1% of Opus on most datasets."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The large generative LLM (Opus 5.5) had the best performance on every task and the highest cost.",
+   "page": "11",
+   "quote": "Opus 5.5 achieved the strongest primary performance across all eight tasks but also had the highest inference costs."
+  },
+  {
+   "claim": "Outside IMCS21, Jev was 100-320 times cheaper than Opus 5.5 and 7-13 times cheaper than Haiku 5.5.",
+   "page": "12",
+   "quote": "Except for IMCS21, Jev’s inference cost ranged from 100 to 320 times lower than Opus 5.5 and 7 to 13 times lower than Haiku 5.5."
+  },
+  {
+   "claim": "Jev answered in well under a second, versus 5-25 seconds for Opus 5.5.",
+   "page": "12",
+   "quote": "performed tasks in 5.11-25.11 seconds, while Jev took only 0.16-0.34 seconds, aside from the IMCS21 benchmark."
+  },
+  {
+   "claim": "On the 331-symptom IMCS21 task, a small LLM beat Jev on both F1 and cost because each symptom needed its own decision query.",
+   "page": "12",
+   "quote": "With IMCS21, Haiku 5.5 achieved higher labeled micro-F1 than Jev (0.562 versus 0.510) at lower cost ($0.746 versus $2.260 per 1,000 dialogues)"
+  },
+  {
+   "claim": "Routing low-confidence Jev hallucination predictions to Clef raised MedHallu accuracy by about 10 points.",
+   "page": "14",
+   "quote": "routing scheme where low-confidence Jev hallucination predictions were routed to Clef improved accuracy by nearly 10 percentage points"
+  },
+  {
+   "claim": "Confidence-based referral beat cost-matched random referral on 3 of 4 routed tasks.",
+   "page": "15",
+   "quote": "matched random referral (Figure 2E) for 3 out of 4 tasks, supporting the value of selecting which cases to route."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Public benchmarks only, not prospective clinical workflows.",
+   "page": "18",
+   "quote": "The evaluation used public benchmarks rather than prospective clinical workflows."
+  },
+  {
+   "text": "Training-data contamination of the benchmarks cannot be ruled out.",
+   "page": "18",
+   "quote": "We cannot rule out the possibility that the SOMs or LLMs we tested were originally trained on the benchmarks evaluated."
+  },
+  {
+   "text": "Several benchmarks share source material and are not independent.",
+   "page": "18",
+   "quote": "Some benchmarks also shared underlying source material and so do not represent fully independent evaluations"
+  }
+ ],
+ "failure_modes_found": [
+  "high query burden and lost cost advantage on many-label tasks (IMCS21, 331 symptoms)",
+  "calibration varies substantially by task and model",
+  "Jev low specificity on factual answers in MedHallu (68.4%) despite high hallucination sensitivity",
+  "all SOMs and LLMs below reported BERT-based models on IMCS21",
+  "LLM output failures (refusals, malformed or truncated outputs; Haiku 4.5 failed in 11% of IMCS21 cases)"
+ ],
+ "notes_for_review": "An independent clinical evaluation of three decision models (Jev, Clef, Clef-flash) against three Anthropic LLMs on eight biomedical endpoints, reporting cost, latency, calibration, and calibration-set-tuned confidence routing. The evidence is moderate: public benchmarks, 95% CIs, and thresholds chosen on a separate calibration split, but routing was tested on only 4 of 8 selected tasks, there are no option-order or prompt-wording tests, and run count is not stated. The MedHallu numbers do not match between sections: the abstract gives 91.1% vs 82.3%/82.2%, while the results text gives Jev 81.7% and 91.6% (the 91.6% appears to be the calibration figure; Table 3 test is 91.10%). The authors are not vendor employees, but WY is funded by Anthropic AI for Science, and Anthropic's models are the LLM comparators. The BERT comparison on IMCS21 uses numbers reported in the original benchmark and was not rerun."
+}

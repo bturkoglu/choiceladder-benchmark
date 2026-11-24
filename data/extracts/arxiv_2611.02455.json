@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.02455",
+ "title": "RLiD: Reinforcement Learning in the Decision Plane for Language Agents and LLMs",
+ "authors": [
+  "Ziyi Chen",
+  "Yan Zhang",
+  "Jianhui Wei",
+  "Jianing Yin",
+  "Daoan Zhang"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own LDM (RLiD), Qwen2.5-Instruct backbones",
+   "access": "own",
+   "params": "0.5B, 1.5B, 3B, 7B",
+   "base_model": "Qwen2.5-Instruct"
+  },
+  {
+   "name": "own LDM (RLiD), Qwen3.5 backbones",
+   "access": "own",
+   "params": "2B, 4B, 9B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "own LDM (RLiD), visual Sokoban",
+   "access": "own",
+   "params": "3B",
+   "base_model": "Qwen2.5-VL-3B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "rl",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (language-agent action selection over admissible-action menus); also multiple-choice science QA",
+ "tasks_benchmarks": [
+  "ARC-Challenge",
+  "Countdown (plain and afterstate menus)",
+  "Sokoban (text, 6x6; OOD 8x8)",
+  "visual Sokoban (verl-agent)",
+  "FrozenLake",
+  "ALFWorld",
+  "GSM8K and ARC-C (general-ability check after distillation)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "1 to 8 training seeds depending on setting (8 per arm in frozen Countdown protocol; several single runs)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On ALFWorld the full RLiD route (LDM RL, distillation, SFT into a generative Qwen2.5-1.5B) reaches 99.3% unseen success in 12.70 GPU-h versus 86.6% in 17.34 GPU-h for token-level GiGPO of the same LLM.",
+  "page": "23",
+  "quote": "The route reaches 99.3% unseen (seen 99.3, selection 98.0) after 12.70 GPU-h; token RL reaches 86.6% (selection 88.7) after 17.34 GPU-h and 150 iterations"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On a second sealed Countdown split, the LDM's lead over token RL and its tie with the rationale-plus-label hybrid survive menu permutation.",
+   "page": "22",
+   "quote": "The ordering, and the absence of a detected difference from the hybrid, hold on independent problems and under label reassignment."
+  },
+  {
+   "claim": "In a decision-level case study the hybrid's rationale does not produce better choices than the single-pass LDM, only slower rollouts.",
+   "page": "23",
+   "quote": "The rationale therefore does not buy better decisions here; it buys time."
+  },
+  {
+   "claim": "The LDM's entropy and chosen-action probability separate failed from solved episodes, giving an uncertainty signal without extra compute.",
+   "page": "23",
+   "quote": "so the decision plane exposes its uncertainty at no extra cost."
+  },
+  {
+   "claim": "Token-plane RL suffers unparseable outputs and spends credit on form, failure modes absent from the decision plane.",
+   "page": "12",
+   "quote": "Two failure modes are specific to the token plane: unparseable outputs (86% of early Sokoban decisions with a short rationale) and credit spent on form (Section 5)."
+  },
+  {
+   "claim": "Used as a verifier to rerank four sampled commands, the LDM raises a SmolLM2-1.7B student's ALFWorld unseen success from 96.3% to 100%.",
+   "page": "24",
+   "quote": "For SmolLM2-1.7B this lifts unseen success from 96.3% to 100% and selection success from 96.1% to 99.6% (Table 28)."
+  },
+  {
+   "claim": "A pre-registered test found no detectable learning benefit from removing realisation noise, so benchmark gains are not attributed to the paper's theoretical mechanism.",
+   "page": "21",
+   "quote": "The criterion is not met: in this setting, reducing realisation noise does not produce a detectable learning benefit, and the paper’s benchmark gains should not be attributed to it."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Sokoban test seeds often reproduce training boards, so results measure the training distribution rather than unseen-board generalisation.",
+   "page": "14",
+   "quote": "results measure the shared distribution, not unseen-board generalisation (as for FrozenLake, Appendix L)."
+  },
+  {
+   "text": "Benchmark gaps cannot be attributed to realisation-noise removal alone; the measured learning effect is small.",
+   "page": "20",
+   "quote": "We therefore do not attribute the larger benchmark gaps to realisation noise alone."
+  },
+  {
+   "text": "Comparisons with published agents (GiGPO, DARS, SPEAR, RAGEN) are contextual, not matched protocols.",
+   "page": "15",
+   "quote": "The published comparisons are contextual, not matched protocols."
+  }
+ ],
+ "failure_modes_found": [
+  "label/letter bias amplified by RL into collapse onto one label (both planes)",
+  "over-regularisation to near-uniform decisions under a changed regulariser variant",
+  "greedy evaluation loops in a stochastic policy",
+  "exploration loops without compiled memory on ALFWorld",
+  "token plane: unparseable outputs and credit spent on formatting tokens",
+  "train/test board overlap inflating Sokoban/FrozenLake results",
+  "decision model underperforms token RL when the backbone's rationale zero-shot accuracy is stronger (ARC, Qwen3.5-2B)"
+ ],
+ "notes_for_review": "Proposes training single-pass decision models (label logits over a compiled action menu) with decision-level RL, plus a Rao–Blackwell identity and distillation back into generative LLMs. Evidence is unusually careful for the area: a frozen, pre-specified Countdown protocol with 8 seeds and paired tests, menu-permutation checks, board-overlap audits, and a pre-registered mechanism test that came out negative. Gains are mixed: the LDM ties the rationale+label hybrid on Countdown, trails token GRPO on ARC with Qwen3.5-2B, and the large Countdown lead mostly comes from the label regulariser rather than the plane itself; many published comparisons are context only and some results are single runs or reconstructed recipes. The 'large decision model' concept is a self-citation (Chen et al., 2026a) by the same authors, and a frontier model (gpt-6-astra) wrote the Countdown menu."
+}

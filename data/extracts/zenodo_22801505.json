@@ -1,0 +1,131 @@
+{
+ "key": "zenodo_22801505",
+ "title": "Calibration Does Not Compose, Types Destroy Vagueness: The Hidden-Markov and Fuzzy Primitives Missing from System-One Decision Models",
+ "authors": [
+  "Anh Khoa Doan Ngoc"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "theory",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI), discussed as the announced instance of the class; not run",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "BSF-S1 (own reference architecture; tiny logistic heads plus two-regime forward filter)",
+   "access": "own",
+   "params": "unknown (tiny logistic heads on quadratic features)",
+   "base_model": "none (trained from scratch with NumPy/SciPy)"
+  }
+ ],
+ "readout": "other",
+ "construction": "from_scratch",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "general (machine-to-machine decision pipelines; synthetic regime-switching streams)",
+ "tasks_benchmarks": [
+  "E1: synthetic two-regime stream, regime-shift stress (ECE stationary / inside rare regime / shifted, NLL, accuracy)",
+  "E2: trajectory calibration error (TCE) on the same stream, w = 50",
+  "E3: three logistic gates on 5-D Gaussian evidence, flip mass / action-mass sensitivity and cascade",
+  "E4: composition algebra (minimum vs product t-norm idempotence)",
+  "E5: type-2 separation on sharp vs diffuse borderline populations (CRPS)",
+  "E6: sweep of regime persistence lambda from 0 to 0.98"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On a synthetic two-regime stream a memoryless calibrated head has window error-count variance 1.83 times the binomial baseline (theory predicts 1.86) and fails trajectory calibration on 5/5 seeds, while the exact filter passes 5/5 and BSF-S1 reaches the exact-filter floor on rare-regime ECE (about 0.06 vs 0.156-0.193 for memoryless heads).",
+  "page": "16",
+  "quote": "The realised variance of its window error count is 1.83 times the binomial baseline that hop-level calibration implies; equation (3.5) evaluated at the head’s measured regime error rates predicts 1.86."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Any permutation-invariant audit statistic, ECE included, cannot detect error clustering caused by a latent Markov regime.",
+   "page": "6",
+   "quote": "Hop-level audits therefore have exactly zero power against (ii)–(iii)."
+  },
+  {
+   "claim": "Online Platt recalibration fixes the shifted marginal but not calibration inside a rare-regime sojourn.",
+   "page": "15",
+   "quote": "online recalibration from realised outcomes repairs the shifted-marginal row (0.114 → 0.027) and leaves the within-sojourn row untouched (0.160)"
+  },
+  {
+   "claim": "An ablation that removes the transition matrix returns BSF-S1 to the memoryless results, so its gain comes from the transition matrix.",
+   "page": "16",
+   "quote": "so the whole improvement is due to the transition matrix and none to the per-regime heads."
+  },
+  {
+   "claim": "The closed-form overdispersion formula matches simulation within 1% across regime persistence levels.",
+   "page": "18",
+   "quote": "Equation (3.5) predicts the memoryless head’s overdispersion to within 1% at every λ, and the time-shuffled stream stays at 1."
+  },
+  {
+   "claim": "At matched base rate the roughly 0.7x lower flip mass of the fuzzy pipeline comes from collapsing once, not from the t-norm itself.",
+   "page": "17",
+   "quote": "This part of the effect is therefore a single-collapse effect, not a t-norm effect, and the paper claims no more for it."
+  },
+  {
+   "claim": "When hops threshold the same score, the probability that all three hops flip scales linearly in the perturbation size rather than cubically.",
+   "page": "17",
+   "quote": "the log–log slope of P (all flip) against ε is 1.00 with coincident crossing points, 3.05 with spread crossing points"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev is closed and was not tested; all claims concern the class as publicly described.",
+   "page": "19",
+   "quote": "All statements are about the class of memoryless typed calibrated heads as publicly described; nothing here is an empirical refutation of Jev."
+  },
+  {
+   "text": "No stronger probabilistic competitor for E5 and no experiments on real decision streams.",
+   "page": "19",
+   "quote": "Not yet run: a probabilistic classifier head as a stronger competitor to the type-2 head in E5, and experiments on a real decision stream."
+  },
+  {
+   "text": "Learning the filter parameters remains approximate and inherits network failure modes.",
+   "page": "20",
+   "quote": "We make no claim of escaping the approximation regime."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration of memoryless heads under latent regime shift",
+  "overdispersed, clustered errors invisible to ECE",
+  "threshold cliffs and cascading flips in multi-hop harnesses",
+  "common-mode flips when a harness re-thresholds an already thresholded score",
+  "confident-by-repetition when the same predicate is multiplied twice (product composition)",
+  "vagueness conflated with epistemic uncertainty in a single probability",
+  "learned filter mis-estimates transition rates (BSF-S1 passes TCE on only 2/5 or 3/5 seeds)"
+ ],
+ "notes_for_review": "A theory-first critique of the 'system-one' decision-model class (Jev as the named example) with two lemmas, an architecture (BSF-S1) and two outside-runnable audit metrics (TCE, AMS). All evidence is from tiny synthetic CPU experiments with up to five seeds; no real decision model or real data stream is evaluated, so it says nothing empirical about Jev. The paper is candid about weak spots (unfair comparison disowned, single-collapse rather than t-norm effect, learned filter often failing TCE, E6 partly an identity check). Single author, non-peer-reviewed preprint; the acknowledgments state Claude models drafted prose and experiment code."
+}

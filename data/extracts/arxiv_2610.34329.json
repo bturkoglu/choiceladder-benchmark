@@ -1,0 +1,152 @@
+{
+ "key": "arxiv_2610.34329",
+ "title": "SHIFT-Jev: Certified Abstention and Gain-Gated Continual Adaptation for LLM-Based Decision Models under Distribution Shift",
+ "authors": [
+  "Muhammad Atif Saeed",
+  "Azka Atiq",
+  "Adarsh Kumar",
+  "Akhtar Jamil",
+  "Uzair Iqbal",
+  "Roland Aydin"
+ ],
+ "date": "2026-10-25",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "LLM-as-Jev on Qwen3-0.6B (frozen B1 and LoRA fine-tuned B2/B3)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "LLM-as-Jev on Qwen3-4B-Instruct-2507 (frozen and LoRA fine-tuned)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B-Instruct-2507"
+  },
+  {
+   "name": "LLM-as-Jev on Phi-4-mini-instruct (frozen only)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Phi-4-mini-instruct"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (intent routing, topic classification, QA, sentiment) under distribution shift",
+ "tasks_benchmarks": [
+  "AG News",
+  "SST-2",
+  "BoolQ",
+  "ARC-Challenge",
+  "SciQ",
+  "Emotion",
+  "Banking77",
+  "Twitter financial news topics",
+  "MMLU",
+  "MMLU-Pro",
+  "WinoGrande",
+  "CLINC150 (out-of-scope)",
+  "AG News class-prior resampling (rho=10, 100)",
+  "candidate-set perturbations (rotation, paraphrase, near-duplicate distractor, gold removed)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Fine-tuning with KL anchors plus temperature scaling lowers shift-averaged ECE from 0.289 to 0.087 on Qwen3-0.6B. In continual adaptation, SHIFT-Jev reaches 70.48% average accuracy on Qwen3-0.6B, above all baselines, but on Qwen3-4B it ends 0.42-1.36 points below them.",
+  "page": "1",
+  "quote": "fine-tuning with KL anchors and temperature scaling lowers calibration error under shift from 0.289 to 0.087."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Under the same pooled LTT certification, the max-probability score violates the 10% risk target far more often than a learned uncertainty score on Qwen3-0.6B (15 vs 5 of 27 tests).",
+   "page": "11",
+   "quote": "the MSP score violates α = 0.10 in 15 of 27 tests on Qwen3-0.6B (five in every seed) at a mean realized risk of 16.0%"
+  },
+  {
+   "claim": "Class-prior shift is invisible to confidence- and embedding-based detectors; only a chi-square test on predicted labels detects it.",
+   "page": "14",
+   "quote": "Only the predicted-label χ2 test detects it, in 95% (Qwen3-0.6B) and 99% (Qwen3-4B) of full-severity streams and 80% and 86% at 50% severity, after about 36 items."
+  },
+  {
+   "claim": "Routing inputs to regime-specific thresholds by embedding drift adds little.",
+   "page": "11",
+   "quote": "Drift-based routing has little effect (Table 8)."
+  },
+  {
+   "claim": "Adding a near-duplicate distractor option, which leaves the task unchanged, cuts the small model's accuracy by 14 points.",
+   "page": "8",
+   "quote": "with an added near-duplicate distractor, Qwen3-0.6B reaches 59.3% against 73.3% on ID data, while Qwen3-4B reaches 89.7% against 91.1%."
+  },
+  {
+   "claim": "Most of the continual-adaptation gain on Qwen3-0.6B comes from replay and severity-scaled anchoring, not from the gate.",
+   "page": "16",
+   "quote": "The ablations show that most of this gain comes from the training recipe rather than from the gate"
+  },
+  {
+   "claim": "Calibration error after fine-tuning stays higher under domain shift than in distribution.",
+   "page": "9",
+   "quote": "Even after fine-tuning, ECE remains higher under domain shift (0.08–0.17) than on ID data (0.02–0.04)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Calibration halves are too small to certify a 5% risk, so at alpha=0.05 the model abstained on everything in most runs.",
+   "page": "21",
+   "quote": "A 400-item test half is too small to certify a 5% risk unless the answered inputs are almost error-free"
+  },
+  {
+   "text": "Only three seeds, and the seeds share evaluation items, so seed-level tests have little power.",
+   "page": "21",
+   "quote": "The statistical evidence is limited by three seeds per backbone and by evaluation items that are shared across seeds."
+  },
+  {
+   "text": "Class-prior and candidate-set shifts are synthetic, and JevBench was not used.",
+   "page": "21",
+   "quote": "Class-prior and candidate-set shifts are synthetic, although parameterized by severity, and JevBench [14] was not available in our environment."
+  }
+ ],
+ "failure_modes_found": [
+  "confident errors under domain shift to large option sets (Banking77, Twitter-Fin)",
+  "sensitivity to near-duplicate distractor options",
+  "class-prior shift undetected by confidence/embedding detectors",
+  "vacuous certification (abstain on everything) at strict risk levels",
+  "energy score inverted for trie scores",
+  "unstable abstention when the correct option is removed (14-72% across seeds)",
+  "gain gate too conservative on stronger backbone",
+  "fragile per-regime recertification on 160 items",
+  "extra risk signals hurt on a different model family (Phi-4-mini)"
+ ],
+ "notes_for_review": "This is the first study found that tests open-weight Jev-style decision models (via the LLM-as-Jev trie readout) under domain, label-prior, emerging-class and candidate-set shift. It adds certified abstention, stream detection and gated continual updates. The evaluation is careful and honest about negative results, with 3 seeds, item-level sign tests, explicitly vacuous results and post-hoc findings flagged. However, no closed Jev or generative LLM baseline is compared, the models are small (≤4B), the runs are not preregistered, and the code is not yet released. The continual-learning advantage holds only for the 0.6B model."
+}

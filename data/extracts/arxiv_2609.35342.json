@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2609.35342",
+ "title": "Jev thinks “I don’t know”, but doesn’t say it: Introducing Sys1Cal-v1 Dataset for Probability Calibration",
+ "authors": [
+  "Riccardo Porcedda"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (Noul, Choice, Score primitives)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf (open-source Choice-style baseline)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (probability calibration of decision outputs)",
+ "tasks_benchmarks": [
+  "Sys1Cal-v1 (365 rendered True/False items from 92 synthetic probability problems: explicit probability, frequency counts, compound, conditional, Bayes' rule, sequential Bayesian updates)",
+  "representation sensitivity across equivalent renderings"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "10",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Sys1Cal-v1, mean soft accuracy (OVL) was 0.918 for Jev-Noul, 0.886 for Jev-Score, 0.764 for Jev-Choice and 0.629 for SemIf-Choice.",
+  "page": "3",
+  "quote": "Jev-Choice             0.236             0.764"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Sys1Cal-v1 is a synthetic benchmark where the exact probability of each proposition is known, with 365 rendered items from 92 problems.",
+   "page": "2",
+   "quote": "In total, the first version of Sys1Cal-v1 contains 365"
+  },
+  {
+   "claim": "Jev's Choice primitive is systematically shifted toward high True probabilities, while Noul and Score expectations stay closer to the ground truth.",
+   "page": "3",
+   "quote": "the dashed identity line, while Choice is systematically"
+  },
+  {
+   "claim": "SemIf is weaker than Jev, but Jev's Choice answers are also worse calibrated than its Noul and Score answers.",
+   "page": "4",
+   "quote": "erage OVL of 0.629, also Jev’s Choice answers show"
+  },
+  {
+   "claim": "Adding a latent uncertainty component fitted from Score expectations improves prediction of Choice probabilities, with a 95% CI excluding zero.",
+   "page": "5",
+   "quote": "the mean reduction in absolute error is 0.110, with a"
+  },
+  {
+   "claim": "Inverting the fitted map as a post-hoc calibration layer raises median binary Choice OVL from 0.771 to 0.903.",
+   "page": "8",
+   "quote": "OVL improves from 0.771 for raw Choice to 0.903 after"
+  },
+  {
+   "claim": "Choice outputs change more across equivalent renderings of the same problem than Noul or Score; SemIf Choice is least stable.",
+   "page": "10",
+   "quote": "Jev Choice has more than twice Noul’s mean pairwise variation, while SemIf Choice is the least stable model in this comparison."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Synthetic, templated items give limited ecological coverage of natural language and domain decisions.",
+   "page": "7",
+   "quote": "time, the benchmark has limited ecological coverage."
+  },
+  {
+   "text": "Score analysis relies on a one-dimensional expectation that may not capture the full ordinal distribution.",
+   "page": "7",
+   "quote": "but it may not exhaust the information contained in"
+  },
+  {
+   "text": "The third-truth-value model is observational, not a causal claim about Jev's internal implementation.",
+   "page": "8",
+   "quote": "an observational account of the relation between Score"
+  }
+ ],
+ "failure_modes_found": [
+  "Choice miscalibration (overconfident True when P(A) >= 0.5)",
+  "inconsistent probability semantics across primitives of the same model",
+  "representation/wording sensitivity across equivalent renderings",
+  "SemIf general miscalibration"
+ ],
+ "notes_for_review": "First independent test of whether every returned option probability of Jev has the right numerical meaning, using synthetic items with known P(A) and 10 repeats per item; single author not affiliated with TypeSafe, code on GitHub, not peer reviewed. The 'third truth value' account is a post-hoc curve fit (alpha, beta, lambda fitted on the same data, R2 = 0.834) and the author says it is not causal. The abstract's 'median soft accuracy from 0.771 to 0.978' compares raw binary OVL with the T/U/F interval OVL, which the paper itself says is more permissive and not interchangeable (calibrated binary median is 0.903); the conclusion also gives 0.971 instead of 0.978. Only one other decision model (SemIf) is compared; no generative LLM, logprob, or classifier baselines, and no latency or cost data."
+}

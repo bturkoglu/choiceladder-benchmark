@@ -1,0 +1,15 @@
+{
+ "key": "arxiv_2611.09264",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

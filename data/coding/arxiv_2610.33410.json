@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.33410",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "UCR Archive 2018",
+  "UEA Archive 2018",
+  "EasyTPP",
+  "ETT"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

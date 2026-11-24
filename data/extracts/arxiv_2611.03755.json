@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.03755",
+ "title": "Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remediation",
+ "authors": [
+  "Ajitabh Kumar"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "own LoRA decision adapters on Qwen3.5 (0.8B/2B/4B/9B)",
+   "access": "own",
+   "params": "0.8B-9B",
+   "base_model": "Qwen3.5-0.8B/2B/4B/9B"
+  },
+  {
+   "name": "own LoRA decision adapter on Qwen3.8-27B",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "own LoRA decision adapters on K2-Horizon (0.9B/3.7B/7B/32B)",
+   "access": "own",
+   "params": "0.9B-32B",
+   "base_model": "K2-Horizon 0.9B/3.7B/7B/32B"
+  },
+  {
+   "name": "own mixed-corpus adapters (Q-2B mix, K2-3.7B mix)",
+   "access": "own",
+   "params": "2B and 3.7B",
+   "base_model": "Qwen3.5-2B; K2-Horizon-3.7B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "kev public decision suites (decision-v7 train/calibration/development)",
+  "kev transfer-v4 foreign panel (out-of-distribution decision suite)",
+  "new programmatic-gold finance policy corpus (2,651 rows; regime choice, risk score, eligibility noul)",
+  "new reality-labeled outcome corpus (19,640 forward-return questions on 40 US large caps, walk-forward splits; sealed 2026 test of 1,360 not evaluated)",
+  "controlled pre-trade policy gate simulation (band dispatch)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (three-seed replication at Qwen-2B only)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On reality-labeled forward-return questions, all nine trained rungs (0.8B-32B, two families) reach only 0.370-0.383 accuracy, at the horizon-conditioned prior baseline of 0.379, while giving well-calibrated flat probabilities (best ECE 0.026 at 2B).",
+  "page": "4",
+  "quote": "All nine rungs, both families, land at 0.370–0.383 (prior"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Narrow finance fine-tuning costs general decision accuracy on the public benchmark: 9-23pp for policy-only training and 15-45pp for outcome-only training, shrinking with scale.",
+   "page": "1",
+   "quote": "A specialization-gap trend: policy-only SFT costs 9–23pp"
+  },
+  {
+   "claim": "Trained adapters reach near-ceiling accuracy (0.992-1.000) on held-out policy rule structures, versus at most 0.812 for zero-shot base models with the same readout.",
+   "page": "4",
+   "quote": "Trained adapters hit 0.992–1.000 on held-out structures"
+  },
+  {
+   "claim": "Classical controls find no conditional directional signal: logistic regression reaches 0.514 accuracy versus 0.519 for always-up, and a gradient-boosted control is no better.",
+   "page": "4",
+   "quote": "dev accuracy 0.514 vs. always-up"
+  },
+  {
+   "claim": "Outcome calibration is U-shaped in scale, lowest at 2B (ECE 0.026) and worse at 9-32B (0.043-0.044), attributed to larger models tracking train-period marginals more sharply under prior drift.",
+   "page": "4",
+   "quote": "The calibration sweet spot is mid-scale under drift."
+  },
+  {
+   "claim": "Concatenating all three corpora into one adapter closes the specialization gap, matching the generalist on the public benchmark while keeping the policy ceiling, at a modest calibration cost on outcome questions.",
+   "page": "5",
+   "quote": "composition artifact, not a capacity limit; plain concatenation"
+  },
+  {
+   "claim": "In a simulated pre-trade gate on policy questions, all three adapters dispatch with no wrong approvals or rejections at the chosen bands, though small counts leave a 10.5% one-sided error bound.",
+   "page": "6",
+   "quote": "zero incorrect approvals and zero incorrect"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Most ladder cells are single training runs; only Qwen-2B has a three-seed replication, and differences under about 2pp remain unresolved.",
+   "page": "6",
+   "quote": "Ladder cells are single training runs"
+  },
+  {
+   "text": "The outcome corpus covers one universe of 40 US large caps, one feature vocabulary and one period; overlapping windows mean binomial intervals understate uncertainty.",
+   "page": "6",
+   "quote": "The outcome corpus is one universe (40 US"
+  },
+  {
+   "text": "The noul question type is forced-choice with no abstention channel.",
+   "page": "6",
+   "quote": "forced-choice, with no abstention channel"
+  }
+ ],
+ "failure_modes_found": [
+  "specialization collapse: loss of general decision competence after narrow fine-tuning",
+  "calibration degradation under walk-forward prior drift at larger scales",
+  "zero-shot base models badly miscalibrated on forward-direction questions (ECE 0.14-0.36)",
+  "second training epoch erodes out-of-domain calibration at 8 of 9 rungs",
+  "no predictive edge over prior baseline on market-direction questions at any scale"
+ ],
+ "notes_for_review": "A controlled single-author study training one frozen LoRA recipe across nine rungs (0.8B-32B) of two open families on a public decision benchmark plus two new finance corpora; the main contributions are the specialization-gap trend, the mixed-corpus fix, and a calibration-not-accuracy reading of the outcome task. Evidence is careful (prior/logistic/GBM controls, cluster-robust tests, pre-registered recipe probe, walk-forward splits) but most cells are single runs, the outcome results are a null result on accuracy, and the policy corpus is programmatic and trivially learnable by design. No comparison to generative LLMs or to other published decision models (Jev, clef, imajev), no latency/cost measurements, and artifacts are only available on request; the workshop header (ICAIF '26 Workshop) is the only sign of peer review."
+}

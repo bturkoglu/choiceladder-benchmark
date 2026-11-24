@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2610.22401",
+ "title": "Audio System One Model: Typed Probabilistic Perception of Emotion in Speech",
+ "authors": [
+  "Jaime Bellver-Soler",
+  "Iván Martín-Fernández",
+  "Anmol Guragain",
+  "Luis Fernando D’Haro"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "ASOM (Audio System One Model), own model",
+   "access": "own",
+   "params": "2.2B total (6.2M trained reader; 2.6B with transcript encoder)",
+   "base_model": "frozen Whisper-large-v3 (audio) + frozen Qwen2.5-1.5B (criterion text); optional RoBERTa-large for transcript"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary"
+ ],
+ "domain": "speech emotion recognition / affective computing (audio), multilingual",
+ "tasks_benchmarks": [
+  "MSP-Podcast 2.0 Dev-select (3,113-clip and 1,000-clip subsets)",
+  "21 unseen emotion corpora in 13 languages (17 from EmoBox)",
+  "EmoNet-Voice Bench",
+  "EARS",
+  "speaker gender on 10 corpora",
+  "arousal/valence/dominance 1-7 scales",
+  "training: MSP-Podcast 2.0 Train, CREMA-D, Emozionalmente"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 3,113 MSP-Podcast clips ASOM reaches macro-F1 0.383 (log loss 1.507), 0.072 above the best zero-shot audio LLM and 0.026 above a LoRA-fine-tuned Omni-3B, and answers 20 questions in 13.1 ms, 17-41 times faster than the audio LLMs.",
+  "page": "3",
+  "quote": "Fig. 1 adds the cost. ASOM answers twenty questions in 13.1 ms,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "ASOM beats every audio-only classifier on MSP-Podcast; only DeepSER, which uses transcript text streams, scores higher.",
+   "page": "3",
+   "quote": "is above every audio-only classifier; only DeepSER, which adds two"
+  },
+  {
+   "claim": "Audio LLMs need 230-545 ms for twenty questions even with a shared audio prefix, 17-41 times ASOM's latency.",
+   "page": "3",
+   "quote": "take 230–545 ms, 17–41 times ASOM."
+  },
+  {
+   "claim": "Every zero-shot audio LLM has a log loss worse than the constant class prior, while ASOM is well below it.",
+   "page": "3",
+   "quote": "every zero-shot ALM has a log loss above the class prior (2.097 or"
+  },
+  {
+   "claim": "On 21 unseen corpora ASOM reaches mean macro-F1 0.433 against 0.313 for the best zero-shot audio LLM.",
+   "page": "4",
+   "quote": "reaches a mean macro-F1 of 0.433, against 0.313 for the best zero-"
+  },
+  {
+   "claim": "On the 17 unseen corpora where the transcript carries no emotion, ASOM is almost 50% above the best audio LLM.",
+   "page": "4",
+   "quote": "and ASOM is almost 50% above the best ALM (0.419 vs. 0.281)."
+  },
+  {
+   "claim": "Replacing text criteria with a learned per-class table keeps in-domain accuracy but lowers transfer to unseen corpora.",
+   "page": "4",
+   "quote": "F1 (0.379 vs. 0.382) and LL8 (1.502 vs. 1.506) but lowers the unseen"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only closed tests on affect; many things an ALM can be asked were not tested.",
+   "page": "4",
+   "quote": "The limits are as clear. These are closed tests on affect, and an"
+  },
+  {
+   "text": "The model only covers what its training data covers: three corpora with listener votes, all about affect.",
+   "page": "4",
+   "quote": "only what its data covers, three corpora with listener votes, all about"
+  },
+  {
+   "text": "Labels outside training are ranked well but seldom chosen because the learned bias favours trained labels.",
+   "page": "4",
+   "quote": "ASOM ranks these labels sensibly (AUC 0.721) but seldom chooses"
+  }
+ ],
+ "failure_modes_found": [
+  "learned prior bias toward trained labels (unseen labels seldom chosen, F1 0.018 on EmoNet-Voice/EARS)",
+  "weaker than Omni-7B on gender (0.873 vs 0.927)",
+  "trails audio LLMs where the transcript carries the emotion",
+  "baseline ALMs: miscalibration (log loss above class prior) and reliance on lexical content rather than acoustics"
+ ],
+ "notes_for_review": "This is an audio version of the System One/Jev idea. Frozen Whisper and Qwen2.5 encoders feed a 6.2M-parameter reader that scores text criteria against the audio in one pass, trained on listener vote distributions with a cross-fitted distillation target. The evidence is fairly careful: speaker-clustered bootstrap CIs, three seeds, wording and paraphrase tests, a transcript-only control and contamination notes for emotion2vec/EmoBox. Calibration is measured only by log loss against the votes (no ECE or Brier), and the main benchmark is a development partition that was also used for model selection. ASOM does not beat the strongest classifier (DeepSER 0.400 vs 0.383, intervals overlap). It is a preprint submitted to ICASSP, and code will only be released upon acceptance."
+}

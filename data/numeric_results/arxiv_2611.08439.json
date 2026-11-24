@@ -1,0 +1,113 @@
+{
+ "key": "arxiv_2611.08439",
+ "results": [
+  {
+   "model": "Ru-Jev v1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, 1,000 source validation questions, English-derived jargon vocabulary (candidate-set size not stated in sentence)",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 60.8,
+   "page": "5",
+   "quote": "The intermediate release v1.2, trained with phrase-form labels, left jargon accuracy where it was (0.608 against 0.633 for v1.1)"
+  },
+  {
+   "model": "Ru-Jev v1.1",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, 1,000 source validation questions, jargon vocabulary, five candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 63.3,
+   "page": "14",
+   "quote": "the two further v1.1 runs on jargon with five candidates score 0.658 and 0.622 against 0.633 for the release"
+  },
+  {
+   "model": "Ru-Jev v1.1 (further run)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, 1,000 source validation questions, jargon vocabulary, five candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 65.8,
+   "page": "14",
+   "quote": "the two further v1.1 runs on jargon with five candidates score 0.658 and 0.622 against 0.633 for the release"
+  },
+  {
+   "model": "Ru-Jev v1.1 (further run)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, 1,000 source validation questions, jargon vocabulary, five candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 62.2,
+   "page": "14",
+   "quote": "the two further v1.1 runs on jargon with five candidates score 0.658 and 0.622 against 0.633 for the release"
+  },
+  {
+   "model": "Ru-Jev v1.1",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, jargon vocabulary, strict slice, five candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 55.0,
+   "page": "14",
+   "quote": "on the strict slice, where the largest gain is reported, they score 0.648 and 0.563 against 0.550"
+  },
+  {
+   "model": "Ru-Jev v1.1 (further run)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, jargon vocabulary, strict slice, five candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 64.8,
+   "page": "14",
+   "quote": "on the strict slice, where the largest gain is reported, they score 0.648 and 0.563 against 0.550"
+  },
+  {
+   "model": "Ru-Jev v1.1 (further run)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, jargon vocabulary, strict slice, five candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 56.3,
+   "page": "14",
+   "quote": "on the strict slice, where the largest gain is reported, they score 0.648 and 0.563 against 0.550"
+  },
+  {
+   "model": "Ru-Jev",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, card bench, jargon vocabulary, eighteen candidates",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 64.0,
+   "page": "11",
+   "quote": "On the card bench Laya scores well below Ru-Jev (with eighteen candidates, 0.150 against 0.640 on jargon)."
+  },
+  {
+   "model": "Laya",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MASSIVE",
+   "subset": "scenario task, card bench, jargon vocabulary, eighteen candidates",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 15.0,
+   "page": "11",
+   "quote": "On the card bench Laya scores well below Ru-Jev (with eighteen candidates, 0.150 against 0.640 on jargon)."
+  }
+ ]
+}

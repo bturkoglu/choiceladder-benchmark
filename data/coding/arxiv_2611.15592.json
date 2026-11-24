@@ -1,0 +1,37 @@
+{
+ "key": "arxiv_2611.15592",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "BoolQ",
+  "SST-5",
+  "Emotion",
+  "SNLI",
+  "MNLI",
+  "MASSIVE",
+  "Banking77",
+  "CLINC150",
+  "TyDi QA",
+  "Cosmos QA",
+  "SQuAD 2.0",
+  "HelpSteer2",
+  "OASST1",
+  "typed-decisions",
+  "AG News",
+  "DBpedia-14",
+  "QASC",
+  "Belebele"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

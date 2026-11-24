@@ -1,0 +1,153 @@
+{
+ "key": "arxiv_2609.36965",
+ "title": "Chinese-Jev: Bringing System One Model to Chinese-Language Tasks",
+ "authors": [
+  "Zexiao Wang",
+  "Zihao Zhang",
+  "Xudong Wang",
+  "Pan Wang",
+  "Ziyi Ye",
+  "Haoyu Zhao",
+  "Zuxuan Wu",
+  "Shuicheng Yan"
+ ],
+ "date": "2026-09-29",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Chinese-Jev General and Chinese-Jev Specialists (medical, legal, finance)",
+   "access": "own",
+   "params": "approx. 322M",
+   "base_model": "mmBERT-base, initialized from Laya Multilingual"
+  },
+  {
+   "name": "Jev (TypeSafe hosted API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Open-Jev (Zefan Cai)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen backbone (size unknown)"
+  },
+  {
+   "name": "SemIF",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya Multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "mmBERT"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "multilingual (Chinese): general, clinical/medical, legal, finance",
+ "tasks_benchmarks": [
+  "CJ-Bench General (100,000 decisions)",
+  "CJ-Bench Medical (200,000)",
+  "CJ-Bench Legal (4,300)",
+  "CJ-Bench Finance (3,600)",
+  "sources incl. C3, T2Ranking, ASAP, USTS, DuReader Yes/No, CMNLI, OCNLI, CMB, CMExam, CBLUE, LeCaRDv2, CFLUE, FinRE, FinTruthQA"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On CJ-Bench General, Chinese-Jev General reaches 69.20% accuracy and 3.78% ECE versus Jev's 68.35% and 11.45% at 14 ms versus 284 ms; across the three specialist domains its average accuracy is 70.82% versus Jev's 77.01%.",
+  "page": "8",
+  "quote": "Chinese-Jev achieves the highest accuracy and lowest ECE among the evaluated models, while matching the lowest measured latency."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the general subset, Chinese-Jev slightly exceeds the hosted Jev model in accuracy and cuts its calibration error by about two thirds.",
+   "page": "8",
+   "quote": "It exceeds the closed-source Jev model by 0.85 percentage points in accuracy, corresponding to a 1.24% relative improvement, and reduces ECE by 67.0%, from 11.45% to 3.78%."
+  },
+  {
+   "claim": "Chinese-language training of the same architecture raises accuracy by about 29 points over the Laya Multilingual starting point without added latency.",
+   "page": "8",
+   "quote": "Starting from Laya Multilingual, Chinese-Jev improves accuracy from 40.22% to 69.20%, a gain of 28.98 percentage points, while reducing ECE from 23.04% to 3.78%."
+  },
+  {
+   "claim": "The medical specialist beats Jev in accuracy.",
+   "page": "8",
+   "quote": "On Medical, it achieves 87.65% accuracy, exceeding the closed-source Jev model by 3.36 percentage points, or 4.0% in relative terms."
+  },
+  {
+   "claim": "The legal and finance specialists, trained on only 24,000 decisions each, remain below Jev.",
+   "page": "8",
+   "quote": "The Legal and Finance specialists reach 60.10% and 64.72%, respectively, after fine-tuning on 24,000 decisions per domain, although both remain below Jev."
+  },
+  {
+   "claim": "After specialization, average calibration error is worse than Jev's.",
+   "page": "9",
+   "quote": "Moreover, the specialists’ average ECE remains higher than Jev’s (12.08% versus 5.57%)."
+  },
+  {
+   "claim": "An INT8 model runs locally in a phone browser at about one second per decision.",
+   "page": "9",
+   "quote": "On an iPhone 15 Pro running iOS 26.7, the INT8-quantized model achieves an inference latency of approximately 1 s per decision."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The latency comparison with Jev includes network round-trip time, so it is not a direct comparison of model inference speed.",
+   "page": "8",
+   "quote": "although this comparison includes network round-trip time for Jev and therefore reflects end-to-end response latency rather than a direct comparison of model inference speed."
+  },
+  {
+   "text": "Accuracy gaps remain in law and finance, and calibration gains after specialization are uneven.",
+   "page": "10",
+   "quote": "Remaining accuracy gaps in law and finance, together with uneven calibration gains after specialization, motivate further work on domain adaptation and confidence calibration."
+  },
+  {
+   "text": "Near-duplicate screening against held-out material is partial; paraphrases are not exhaustively merged.",
+   "page": "17",
+   "quote": "This screen is limited to held-out text available when a candidate is checked; paraphrases across the full training corpus are not exhaustively merged."
+  }
+ ],
+ "failure_modes_found": [
+  "calibration worsens on Legal after specialization (ECE 15.37% to 17.45%) despite accuracy gain",
+  "general Chinese pre-training lowers Finance accuracy below the multilingual initialization (35.39% vs 38.31%)",
+  "accuracy below Jev in low-data domains (legal, finance)"
+ ],
+ "notes_for_review": "New open encoder-based Jev-style decision model (~322M, mmBERT with a type-conditioned decision head trained with cross-entropy plus Laya's RLCD term) and a new Chinese benchmark, CJ-Bench. The benchmark is built by the authors from held-out partitions of the same sources and conversion pipeline used for training, which favours their model relative to Jev and the other baselines; single runs, no confidence intervals, and no option-order tests. The general-domain win over Jev is small (0.85 points), while specialists trail Jev on legal, finance and average ECE; the 17-20x speedup compares local GPU timing with a hosted API including network time. Release of models, data and code is promised but not yet done."
+}

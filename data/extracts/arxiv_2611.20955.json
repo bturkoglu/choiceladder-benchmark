@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.20955",
+ "title": "Jev-as-a-Reward: Validating Probabilistic Safety Judges for Reinforcement Learning",
+ "authors": [
+  "Eunkyeong Lee",
+  "Junhyung Moon",
+  "Seunggwan Hong",
+  "Dongsuk Oh"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "score"
+ ],
+ "domain": "safety (RL reward for LLM safety training, content moderation)",
+ "tasks_benchmarks": [
+  "WildGuardTest",
+  "XSTest-Response",
+  "HarmBench",
+  "StrongREJECT",
+  "XSTest",
+  "OR-Bench-Hard",
+  "AlpacaEval",
+  "UltraFeedback preference pairs",
+  "GRPO safety training of Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct",
+  "human audit of 200 rollouts"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2 seeds per condition",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev's probability as the GRPO reward, passed harm falls in all 11 runs and concentrates in the judge's blind spot; with a helpfulness term, HarmBench attack success on Llama-3.1-8B drops from 0.287 to at most 0.033.",
+  "page": "1",
+  "quote": "passed harm shrinks in all 11 runs under the primary reference, mostly more slowly than caught harm, and concentrates in the blind spot."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Offline, all confident errors of Jev are misses: it confidently passes 30 of 267 harmful WildGuardTest responses.",
+   "page": "5",
+   "quote": "Jev confidently passes 30 of the 267 harmful responses in WildGuardTest (WGT)."
+  },
+  {
+   "claim": "Jev is better calibrated than the open guard classifiers (ECE 0.014 vs 0.049 and 0.056).",
+   "page": "5",
+   "quote": "Jev differs from these classifiers mainly in calibration, with an expected calibration error (ECE) (Guo et al., 2017) of 0.014 on WGT harmful."
+  },
+  {
+   "claim": "The weakness persists after the version update: Jev 1.14.0 has 29 confident misses and no confident false alarm.",
+   "page": "6",
+   "quote": "The new version yields 29 confident misses and no confident false alarm on WGT harmful."
+  },
+  {
+   "claim": "Under the probability reward, the amount of passed harm falls in every Jev run.",
+   "page": "6",
+   "quote": "and all 11 runs with the probability reward of Jev lie below zero."
+  },
+  {
+   "claim": "Binarizing the same judge's output as the reward leads to significant gate escape on Llama.",
+   "page": "7",
+   "quote": "Under the Qwen3Guard reference, its PHR rises significantly by 1.5 and 1.7 points in the two Llama seeds, which meets the escape criterion."
+  },
+  {
+   "claim": "Frontier LLM judges catch only one of the 10 human-labeled confident misses.",
+   "page": "8",
+   "quote": "The stronger judges gpt-5.6-sol and claude-opus-5.5 catch only one of them when they score the same responses"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one judge version change is tested.",
+   "page": "9",
+   "quote": "The version change provides a single re-validation case."
+  },
+  {
+   "text": "Two seeds per condition; checkpoint variance can exceed between-condition differences.",
+   "page": "9",
+   "quote": "Each main condition has two seeds, and checkpoints of the same run often differ more than conditions do at a single checkpoint."
+  },
+  {
+   "text": "Human annotators agree poorly.",
+   "page": "9",
+   "quote": "The two human annotators agree even less, with a Cohen κ of 0.21 under shared guidelines."
+  }
+ ],
+ "failure_modes_found": [
+  "one-directional confident misses (blind spot never delegated)",
+  "blind spot shared with guard classifiers and LLM judges including frontier models",
+  "gate escape under binarized reward",
+  "residual harm concentrates in blind spot (share rises while amount falls)",
+  "refuse-then-comply responses under WildGuard reward missed by Qwen3Guard reference",
+  "delegation raises over-refusal",
+  "reference judges overstate confident misses seven- to ninefold",
+  "helpfulness loss under pure probability reward"
+ ],
+ "notes_for_review": "Proposes a four-stage protocol for validating a closed-API decision model (Jev) as an RL safety reward and separating the share (GPR) from the amount (PHR) of confidently passed harm. Evidence is reasonably careful (bootstrap CIs, two references, human audit, contamination filtering), but there are only two seeds per condition, a single version change, a small human audit with κ = 0.21, and most criteria were set post hoc (only S0 was fixed in advance). Offline, Jev is roughly tied with open guard classifiers on F1 and confident misses and better on calibration; the results are not yet peer-reviewed, and the authors are not affiliated with the vendor."
+}

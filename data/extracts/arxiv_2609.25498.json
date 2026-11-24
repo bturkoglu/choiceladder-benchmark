@@ -1,0 +1,106 @@
+{
+ "key": "arxiv_2609.25498",
+ "title": "Universal Fractal Natural Language Decision Map: Real-Time Edge Triage Across Heterogeneous Domains",
+ "authors": [
+  "Volkan Dağlı",
+  "Zerrin Dağlı",
+  "Dağhan Dağlı"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "werr (Universal Fractal Decision Map v2.0, served via answerr)",
+   "access": "own",
+   "params": "0 stored weights (24-byte coordinate seed per domain)",
+   "base_model": "none (Mandelbrot escape-time dynamics, no neural network)"
+  }
+ ],
+ "readout": "other",
+ "construction": "from_scratch",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating; edge operational triage (API security, e-commerce fraud, financial risk, IoT safety, game AI)",
+ "tasks_benchmarks": [
+  "JevBench v1.4 public suite (231 decisions: easy 75, original 72, hard 84)",
+  "own multi-domain routing set (N = 326, 5 domains)",
+  "own 100-question English OOD battery",
+  "own 100-question Turkish operational battery",
+  "own adversarial prompt-injection battery (10 exploit categories)",
+  "own live telemetry (1,150+ decisions, 3,200+ questions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the 231-item JevBench public suite the engine reaches 55.4% uncalibrated accuracy against a 31.8% random baseline, and 81.65% on calibrated subsets.",
+  "page": "9",
+  "quote": "the monolithic escape kernel achieves 55.4% accuracy (substantially exceeding random chance of 31.8%), while domain-aligned routing achieves 81.65% on calibrated subsets."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On JevBench the uncalibrated engine scores 55.4% versus 31.8% random chance, and 81.65% on calibrated subsets.",
+   "page": "9",
+   "quote": "the monolithic escape kernel achieves 55.4% accuracy (substantially exceeding random chance of 31.8%), while domain-aligned routing achieves 81.65% on calibrated subsets."
+  },
+  {
+   "claim": "On the authors' own 326-decision set, per-domain seeds raise macro accuracy from 62.1% (single seed) to 93.1% at 3.31 ms median latency.",
+   "page": "8",
+   "quote": "Macro Average (Unweighted)        5 domains       62.1%           93.1%        +31.0%     3.31 ms"
+  },
+  {
+   "claim": "On JevBench, the single domainless kernel (55.4%) beats partitioned domain gates (51.5%) overall.",
+   "page": "9",
+   "quote": "Universal Monolithic Kernel (werr)  68.0%       55.6%       45.2%        55.4%"
+  },
+  {
+   "claim": "The engine stores no weight tensors and runs on a single CPU core in a few milliseconds.",
+   "page": "4",
+   "quote": "3.31 ms (Pure Local CPU Single Core)"
+  },
+  {
+   "claim": "Domain seeds were tuned to perfect in-sample F1 in every domain.",
+   "page": "5",
+   "quote": "IoT Life Safety       −0.74500000   +0.11200000    85.0       1.000"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "low uncalibrated accuracy on JevBench (55.4%, 45.2% on hard tier)",
+  "domain seeds fitted to in-sample F1 = 1.000 (overfitting risk; 93.1% result is on own data)",
+  "internal inconsistency: partitioned routing 51.5% on JevBench (Table 4) vs 81.65% 'calibrated subsets'",
+  "adversarial robustness claimed from only 10 exploit categories (CI up to 30.8%)",
+  "inconsistent latency figures (1.99, 3.31, 7.08 ms)",
+  "fractal layer adds little over linear baseline in single-seed form (60.4% vs 62.1%)"
+ ],
+ "notes_for_review": "A non-neural 'decision engine' that maps keyword-matched inputs to Mandelbrot escape-time statistics with hand-tuned per-domain seeds; it targets the Jev typed-decision interface (noul/choice/score) and reports JevBench scores. No LLM or other decision model was run on the same items, so the comparison to Jev/OpenJev is descriptive only (Table 1); the only quantitative baselines are random, a linear classifier and a single-seed variant. The 81.65% JevBench figure is on unspecified 'calibrated subsets' and conflicts with the 51.5% partitioned-routing result in Table 4; the headline 93.1% is on the authors' own data with seeds fitted to in-sample F1 of 1.000. Authors are commercially affiliated with the evaluated platform (answerr.me), the work is a non-peer-reviewed preprint, and much of the framing (energy estimates, Landauer, Z/9Z ideal) is unsupported by measurement; useful mainly as an example of weak evidence in the decision-model space."
+}

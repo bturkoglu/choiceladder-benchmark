@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2610.25768",
+ "title": "Truncated Reasoning Under a Budget: Evaluating System-1 Models as Decision-Makers",
+ "authors": [
+  "Zhongyin Wang",
+  "Zhaoqian Xue",
+  "Junting Mu",
+  "Haozheng Liu",
+  "Ye Yuan",
+  "Haolun Wu",
+  "Lingyao Li"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (requested as jev-latest; responses reported jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna via Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "science and medical multiple-choice QA; reasoning efficiency (reading truncated LLM reasoning traces, early stopping)",
+ "tasks_benchmarks": [
+  "GPQA-Diamond",
+  "SuperGPQA (500-question difficulty-balanced subset)",
+  "MedQA",
+  "MedXpertQA-Text",
+  "MMLU-Pro"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At a 1,500-token reasoning budget, Jev reading the last ~1k tokens of the truncated trace reaches 75.8% mean accuracy versus 71.7% for forcing the reasoner to answer, 72.9% for Luna decision and 72.5% for Luna generative.",
+  "page": "5",
+  "quote": "At 1.5k, the respective accuracies are 75.8% and 71.7%, compared with 72.9% for Luna decision and 72.5% for Luna generative."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jev has the highest mean accuracy of the four answerers at every budget from 0.5k to 16k tokens.",
+   "page": "5",
+   "quote": "Jev has the highest mean accuracy among the four answerers at every tested budget from 0.5k to 16k tokens (Table 2)."
+  },
+  {
+   "claim": "The Jev advantage over forced answering on cut questions persists when both see the same final 1k-token window.",
+   "page": "6",
+   "quote": "The mean Jev–forced gap is 8.43pp with full prefixes (exploratory 95% CI [7.05, 9.85]) and 7.96pp with matched 1k windows ([6.52, 9.44] in Table 4)."
+  },
+  {
+   "claim": "At 1.5k, the Jev policy costs about a third of the full run, slightly less than forced answering.",
+   "page": "6",
+   "quote": "Its cost ratio is 34.5% of full, versus 38.3% for forced answering, when ratios are averaged by pair."
+  },
+  {
+   "claim": "Adaptive stopping with fold-selected rules saves more than a tuned static cap at a small extra accuracy loss.",
+   "page": "7",
+   "quote": "Selecting the family within the training folds (auto) saves 71.3% overall: 8.0 points more than the tuned cap, at an additional 0.45pp accuracy loss."
+  },
+  {
+   "claim": "On GPQA-Diamond the adaptive policy loses clearly more accuracy than the tuned cap on held-out folds.",
+   "page": "7",
+   "quote": "loses 2.59pp versus 0.83pp for the tuned cap, while saving 59.6% versus 38.6% of full-run cost."
+  },
+  {
+   "claim": "A standalone low-effort Luna is cheaper than every reasoner+Jev policy and at least as accurate in most comparisons, so savings against full runs do not show superiority over native effort control.",
+   "page": "7",
+   "quote": "Luna costs less than all seven reasoner–Jev policies at B = 1.5k and is at least as accurate in 18 of 28 comparisons (Appendix G)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only multiple-choice tasks, one Jev system and one control model through two interfaces.",
+   "page": "9",
+   "quote": "First, we study multiple-choice tasks, one Jev system and one general-purpose control model through two interfaces."
+  },
+  {
+   "text": "Costs and savings come from offline replay, not online cancellation.",
+   "page": "9",
+   "quote": "The reported policies are evaluated by offline replay, not by interrupting the saved run online."
+  },
+  {
+   "text": "Hosted model versions and prices may change; reproducibility is tied to the evaluated snapshot.",
+   "page": "9",
+   "quote": "Hosted models and prices can change: Jev requests used the jev-latest alias, although the audited budget responses all reported jev-1.13.0."
+  }
+ ],
+ "failure_modes_found": [
+  "reading the trace sometimes turns a correct question-only answer into a wrong one (hurt 3.7–5.2% for Jev)",
+  "short cuts do not preserve accuracy on the hardest benchmark (GPQA-Diamond)",
+  "training-fold accuracy-loss constraint not met on held-out folds for adaptive stopping",
+  "advantage over forced answering depends on forced-answer protocol (2.9pp strict vs 7.2pp think-close)",
+  "Luna Decisions API refusals (0.58% of acquisition calls)"
+ ],
+ "notes_for_review": "Independent academic evaluation of Jev as a reader of truncated reasoning traces across 7 reasoners x 5 public MC benchmarks, with paired bootstrap, Holm correction (17/35 pairs significant) and an input-window control; the comparison is careful and the authors flag many caveats. Main gains are against forced answering and Luna readers; against a standalone low-effort Luna the reasoner+Jev pipeline is not cheaper and often not more accurate. All costs/latencies are offline replay estimates from single temperature-1.0 samples, the 1.5k display point is post-hoc, and only four MMLU-Pro cells had pre-specified criteria (one of six criteria failed). No code/data release is stated and contamination is only acknowledged, not tested."
+}

@@ -1,0 +1,127 @@
+{
+ "key": "zenodo_22941757",
+ "title": "Typed Decisions in Agent Memory: Where They Help, Where They Don’t, and What It Costs",
+ "authors": [
+  "Rishabh Sharma"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (convaiinnovations/laya base checkpoint, zero-shot, exploratory)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "agents/agent memory (write decisions, store updates, retrieval reranking)",
+ "tasks_benchmarks": [
+  "LoCoMo dev slice conv-26 sessions 1–4 (35 questions)",
+  "LoCoMo stress slice conv-26 sessions 1–10 (80 questions)",
+  "LoCoMo held-out conv-30, conv-41, conv-42, conv-43 (610 scored questions + 190 adversarial)",
+  "Update set 1 (30 items) and update set 2 (20 questions), AI-assistant drafted",
+  "50 author-labeled contradiction pairs (relation, temporal status, close rule)",
+  "29 escalation labels (claude-sonnet-4-6) for calibration"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 610 held-out LoCoMo questions engram (Jev decisions and Jev reranking) scored 73.3% at k=3 against 64.6% for token-matched mem0 (+8.7 points, 95% CI +5.2 to +12.1), turning Jev reranking off dropped it to 59.8%, and at k=20 the systems were indistinguishable (79.0% vs 78.2%).",
+  "page": "9",
+  "quote": "engram leads token-matched mem0 at k=3, turning reranking off costs more than that lead, and at k=20 the two systems are indistinguishable."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Replacing an LLM decision layer (claude-sonnet-4-6 with mem0's update prompt) by Jev typed decisions gave the same dev accuracy (31/35 each) at 70.0x lower decision cost and 27.6x lower median decision latency.",
+   "page": "8",
+   "quote": "The two decision layers answer the same number of questions, while the Jev layer has 70.0× lower decision cost and 27.6× lower median decision latency"
+  },
+  {
+   "claim": "The held-out advantage over token-matched mem0 comes from Jev's reranking; without it engram falls below mem0 at the same budget (-4.8 points).",
+   "page": "9",
+   "quote": "engram leads token-matched mem0 at k=3, turning reranking off costs more than that lead"
+  },
+  {
+   "claim": "No arm closed a no-close trap item, and closing stale facts did not change update-question accuracy, which was near ceiling for all arms.",
+   "page": "10",
+   "quote": "No arm closed a no-close trap item (0/8 for every engram arm, 0/7 for mem0), and closing stale facts lowers the stale counts without moving update-question accuracy at default k"
+  },
+  {
+   "claim": "Jev's relation accuracy is about 80% on both calibration label sets, and on the escalation labels its errors are made with high confidence (NLL 3.18).",
+   "page": "12",
+   "quote": "Jev’s relation accuracy is about 80% on both label sets; on the escalation labels its errors are confident, which raises its NLL."
+  },
+  {
+   "claim": "On 50 contradiction pairs Jev picked an accepted relation for 90.0% with no false close, while the zero-shot Laya base checkpoint reached at most 48.0%.",
+   "page": "17",
+   "quote": "Jev chooses an accepted relation for 90.0% of the pairs with no false close; the Laya base checkpoint chooses one for at most 48.0% and never closes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Scope is limited to LoCoMo-derived evaluations with one baseline (mem0 OSS 2.1.0) and this extraction/answer setup.",
+   "page": "12",
+   "quote": "We make no claim beyond these LoCoMo-derived"
+  },
+  {
+   "text": "Jev is a closed, versioned hosted API with non-public weights; results can be replayed from cache but not recomputed if withdrawn.",
+   "page": "12",
+   "quote": "A closed, versioned API. Every decision comes"
+  },
+  {
+   "text": "Update sets were drafted and labeled with an AI assistant at the author's direction, so they test failure modes the builders anticipated.",
+   "page": "7",
+   "quote": "is a source of bias: the sets test failure modes the"
+  }
+ ],
+ "failure_modes_found": [
+  "confident errors / miscalibration on hard (escalated) relation decisions (NLL 3.18, mean confidence 0.92)",
+  "lower accuracy on subtle contradiction pairs (73.3% vs 100% easy)",
+  "reranked context scores lowest on adversarial (abstention) questions",
+  "replace-on-update policy makes many closes matching no labeled pair (8 of 11)",
+  "weak-evidence belief updates closing true facts (seen with Laya; removed by belief v3)",
+  "zero-shot Laya base checkpoint near-random and disagrees with Jev on relation decisions (5.9% same answer)",
+  "run-to-run latency variation of the hosted API"
+ ],
+ "notes_for_review": "A single-author preprint that ablates a hosted typed decision model (Jev) inside an agent-memory system against an LLM decider using the same extraction, with paired McNemar tests, CIs and a frozen held-out split; the cost/latency gain is clear but the accuracy comparison against the LLM decider rests on 35 dev questions. The held-out gain over mem0 is attributed to Jev reranking, not to the store-update decisions, and the paper reports its own negative result that closing stale facts did not change answers. Caveats: the same Claude model answers and judges, update sets were AI-drafted, only one ingestion per system, and Laya was tested only as a zero-shot base checkpoint against its documentation's advice."
+}

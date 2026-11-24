@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2610.18610",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "BigToM",
+  "OpenToM",
+  "ToMBench",
+  "SimpleToM",
+  "FANToM",
+  "ToMATO",
+  "CogToM",
+  "Hi-ToM",
+  "ToMi"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

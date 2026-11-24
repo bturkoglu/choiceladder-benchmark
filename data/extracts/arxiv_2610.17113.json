@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2610.17113",
+ "title": "Calibrated Typed Decisions for Entity, Relation, and Event Extraction",
+ "authors": [
+  "Yang Wang",
+  "Hanlin Xiao",
+  "Yanan Ma",
+  "Chenghao Xiao",
+  "Chenghua Lin"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "CalOn (own model)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "information extraction (entity, relation, event extraction) across general, scientific, biomedical, personal-information, review, news and social-media text",
+ "tasks_benchmarks": [
+  "CrossNER (AI, Literature, Music, Politics, Science)",
+  "MIT Movie",
+  "MIT Restaurant",
+  "SciER",
+  "SciER (OOD)",
+  "GENTLE",
+  "BioRED",
+  "MeasEval",
+  "ai4privacy",
+  "spy legal",
+  "spy medical",
+  "CrossRE (6 domains)",
+  "ASTE 14lap/14res/15res/16res",
+  "GAP",
+  "LitBank",
+  "MAVEN-ERE",
+  "Re-TACRED",
+  "CASIE",
+  "MLEE",
+  "M2E2",
+  "MAILEX",
+  "SENTiVENT",
+  "SPEED++ mpox",
+  "SPEED++ zika"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A 0.6B encoder with a joint softmax over queried types plus a null class beats the evaluated IE baselines on most of 40 benchmarks, with average NER F1 of 61.5 versus 55.1 for the best baseline (GLiFormer), and leads every reported relation extraction benchmark.",
+  "page": "1",
+  "quote": "Across 40 benchmarks, C AL O N outperforms"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "CalOn leads every reported relation extraction benchmark, both with gold entities and end-to-end.",
+   "page": "15",
+   "quote": "Relations. C AL O N leads every reported RE"
+  },
+  {
+   "claim": "Replacing the joint softmax decision with independent sigmoid scores lowers average NER F1 from 61.5 to 53.4.",
+   "page": "7",
+   "quote": "sigmoid scores reduce average NER F1 from 61.5"
+  },
+  {
+   "claim": "The sampled-decision reward term adds little: with type descriptions its main benefit is on relation extraction (49.8 vs 47.7 without it), with almost no change for NER (61.5 vs 61.1).",
+   "page": "8",
+   "quote": "descriptions, the decision reward mainly benefits"
+  },
+  {
+   "claim": "Null-class prior correction plus refitting lowers average ECE from 0.25 to 0.10 for relations, 0.33 to 0.23 for entities and 0.51 to 0.39 for event arguments, with little change in F1.",
+   "page": "8",
+   "quote": "average expected calibration error falls from 0.25"
+  },
+  {
+   "claim": "Under the same PyTorch setting, CalOn processes 120 sentences per second, 5 to 25 times the throughput of the baselines, though its peak GPU memory (8.0 GB) is higher than GLiNER2 and GLiFormer.",
+   "page": "8",
+   "quote": "second, 5 to 25 times the throughput of the baselines"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Training and evaluation are English-only; transfer to other languages is untested.",
+   "page": "9",
+   "quote": "Our training data and evaluation are limited to"
+  },
+  {
+   "text": "All results come from a single training seed.",
+   "page": "9",
+   "quote": "results from a single seed because repeating training"
+  },
+  {
+   "text": "The speed advantage holds only under the PyTorch setup; with vLLM GoLLIE is faster than CalOn.",
+   "page": "18",
+   "quote": "comparison does not establish a speed advantage"
+  }
+ ],
+ "failure_modes_found": [
+  "event-argument calibration remains poor (ECE at least 0.30 on six of seven event datasets)",
+  "calibration fitted on training-source validation data may not hold under domain shift",
+  "very low F1 on converted MAVEN-ERE (2.0) and LitBank (16.8)",
+  "ECE worsens on CrossRE News after correction",
+  "higher peak GPU memory than similar-size encoders",
+  "speed advantage depends on serving framework"
+ ],
+ "notes_for_review": "The paper builds a small discriminative decision head (joint softmax over queried types plus a null class, thresholded on total non-null probability) on a bidirectional Qwen3-0.6B, adds a GRPO-style reward on noise-perturbed decisions citing RLCD (TypeSafe AI, 2026), and corrects the null-class prior for calibration. Baselines are IE-specific models (GLiNER2, GLiFormer, GLiREL, GNER, InstructUIE, GoLLIE), not frontier LLMs or label-logprob readouts, so it says nothing direct about decision models versus general LLMs. Evidence is a single seed with no confidence intervals or significance tests, and the reward term's own effect is small in the ablation; most of the gain appears to come from the joint null-class decision and the 3.1M-instance LLM-annotated training mix. Contamination is handled with care (5-gram filtering, baseline training overlap marked), and the authors state that the speed result depends on the framework."
+}

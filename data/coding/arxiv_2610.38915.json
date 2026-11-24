@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.38915",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "Loghub BGL",
+  "Loghub Spirit",
+  "Loghub Thunderbird",
+  "Loghub HDFS",
+  "Loghub Liberty",
+  "Splunk attack_data"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

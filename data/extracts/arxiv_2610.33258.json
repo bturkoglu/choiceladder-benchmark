@@ -1,0 +1,111 @@
+{
+ "key": "arxiv_2610.33258",
+ "title": "Two Uncertainties Are Not One: Disagreement versus Decision-Risk in Cheap Structured Content Moderation",
+ "authors": [],
+ "date": "2026-10-23",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "unnamed frozen \"System One\" model (audited)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "multi_question"
+ ],
+ "domain": "content moderation",
+ "tasks_benchmarks": [
+  "142,658 human-labeled comments (dataset not named in abstract)",
+  "shared probe set (n=56) against 14 frontier reasoning models"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The cheap decision model reaches zero-shot AUROC 0.83, not statistically separable from 13 of 14 frontier reasoning models on a 56-item probe set, at 1-3 orders of magnitude lower cost.",
+  "page": "abstract",
+  "quote": "its zero-shot classification AUROC (0.83) is not statistically separable (paired bootstrap, n=56; a failure to reject parity, not proof of equivalence) from 13 of the 14 frontier systems"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The decision model costs far less than frontier LLMs and is no worse calibrated than several of them.",
+   "page": "abstract",
+   "quote": "costing 1-3 orders of magnitude less, and it is no worse calibrated than several of them"
+  },
+  {
+   "claim": "A single confidence score mixes up human disagreement and decision risk, which are different things.",
+   "page": "abstract",
+   "quote": "\"confidence\" conflates two uncertainties that come apart: human disagreement (where annotators split on satire and coded language) and decision risk (where the automatic action is costly-wrong)"
+  },
+  {
+   "claim": "Under asymmetric moderation loss the two uncertainties call for opposite escalation signals, so one confidence number cannot serve both.",
+   "page": "abstract",
+   "quote": "Under an asymmetric moderation loss these call for opposite escalation signals, so no single confidence number serves both."
+  },
+  {
+   "claim": "Asking several parallel sub-questions and measuring their spread recovers a human-disagreement signal that native confidence misses.",
+   "page": "abstract",
+   "quote": "decomposing the judgment into parallel sub-questions and reading their spread recovers a human-disagreement signal that the model's native confidence misses"
+  },
+  {
+   "claim": "The decomposition remedy does not help a specialist toxicity model or the strongest LLMs.",
+   "page": "abstract",
+   "quote": "a specialist toxicity model and the strongest LLMs do not need it, and the effect is distribution-sensitive"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Statistical parity is a failure to reject, not proof of equivalence; the probe set is small (n=56).",
+   "page": "abstract",
+   "quote": "a failure to reject parity, not proof of equivalence"
+  },
+  {
+   "text": "The decomposition remedy only helps weak, disagreement-blind models and only when sub-questions match the sources of disagreement.",
+   "page": "abstract",
+   "quote": "it helps the weakest, disagreement-blind models and only when the decomposition aligns with the sources of disagreement"
+  },
+  {
+   "text": "The decomposition effect depends on the data distribution.",
+   "page": "abstract",
+   "quote": "the effect is distribution-sensitive"
+  }
+ ],
+ "failure_modes_found": [
+  "native confidence blind to human disagreement (satire, coded language)",
+  "single confidence score conflates annotator disagreement with decision risk"
+ ],
+ "notes_for_review": "An independent audit of an unnamed cheap \"System One\" decision model for content moderation, compared with 14 frontier reasoning models and a specialist toxicity model. The parity claim rests on a 56-item probe set and is explicitly framed as failure to reject, not equivalence; one frontier model is apparently separable, so the outcome is coded as mixed. The conceptual contribution (disagreement vs decision-risk as distinct uncertainties) is the more novel part. Code and cached runs are promised, not yet released; the full dataset of 142,658 comments is not named in the abstract."
+}

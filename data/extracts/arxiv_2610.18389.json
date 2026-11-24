@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2610.18389",
+ "title": "PRISM: Calibrating Black-Box Judges with Counterfactual Probes",
+ "authors": [
+  "Kakei Yamamoto",
+  "So Kuroki"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "LLM-as-judge / NLG evaluation (summarization, story, dialogue, helpfulness, correctness judging)",
+ "tasks_benchmarks": [
+  "SummEval",
+  "HANNA",
+  "Topical-Chat (USR annotations)",
+  "HelpSteer2",
+  "MT-Bench human judgments",
+  "JudgeBench"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as judge, PRISM raises mean within-document Spearman with experts from 0.654 (Vanilla) to 0.705 on SummEval (α-PRISM 0.712) and from 0.459 to 0.599 on HANNA; the gains over Vanilla are significant in all four Jev/Sol settings.",
+  "page": "8",
+  "quote": "Across all four settings in table 2, PRISM and α-PRISM significantly improve on Vanilla, based on paired 95% bootstrap intervals"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On the four extra benchmarks with Jev, the uncalibrated decision-model score already beats both SAJA rubric variants.",
+   "page": "9",
+   "quote": "Table 3 shows that Vanilla already exceeds both SAJA variants on all four tasks, including the granular rubric."
+  },
+  {
+   "claim": "On those extra benchmarks PRISM adds only small gains over Vanilla, and their paired intervals include zero.",
+   "page": "9",
+   "quote": "With regularization chosen on development data, PRISM yields small further improvements in all four point estimates. The paired 95% gain intervals include zero (table 15)."
+  },
+  {
+   "claim": "Style probes do about as well as rubric-derived quality probes, and combining the two banks adds little.",
+   "page": "10",
+   "quote": "Table 4b shows similar agreement for the two banks and little benefit from combining them."
+  },
+  {
+   "claim": "Jev's probe responses move well above repeat noise.",
+   "page": "6",
+   "quote": "The pooled ratio is 2.51 ([2.40, 2.63]), and mean across-run response correlation is 0.76 (fig. 6)."
+  },
+  {
+   "claim": "In batched scoring, Jev's probe responses depend strongly on the order in which candidates are presented.",
+   "page": "6",
+   "quote": "In Jev’s diagnostic, probe-response correlation falls from 0.68 between repeats of one order to 0.32 across orders."
+  },
+  {
+   "claim": "Emphasis instructions on two attributes at once do not combine additively.",
+   "page": "24",
+   "quote": "Thus, the observed joint instructions are not additive."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Probe calls add inference cost, and query budgets are not matched across methods.",
+   "page": "11",
+   "quote": "Additional probe calls incur inference cost, motivating comparisons under matched budgets and adaptive probe selection."
+  },
+  {
+   "text": "Benchmark contamination cannot be ruled out.",
+   "page": "11",
+   "quote": "Benchmark contamination cannot be ruled out; evaluation on newly collected data would strengthen the evidence for generalization."
+  },
+  {
+   "text": "SummEval was used during method development, so the results are not a clean test of generalization.",
+   "page": "18",
+   "quote": "Although each fitted predictor is evaluated on excluded documents, SummEval was also used during method and probe development."
+  }
+ ],
+ "failure_modes_found": [
+  "presentation-order sensitivity in batched/joint scoring (Jev reversed-order Kendall 0.57 vs 0.93 between repeats)",
+  "non-monotone responses to wording strength for some attributes (extractiveness, repetition sign flip)",
+  "non-additive joint emphasis instructions",
+  "pairwise judgments underperform pointwise scoring even with both orders averaged",
+  "parse/format failures needing imputation for chat judges (Gemma G-Eval 33.3% imputed)",
+  "correction directions differ or flip sign across judges and folds"
+ ],
+ "notes_for_review": "A rubric-free calibration method that reads how a judge's overall score shifts under 'weight X more/less' instructions, then fits a ridge correction on human labels. Jev 1.13 is the main decision-model judge, read as expected ratings from typed probabilities through the TypeSafe API. Sol, Sonnet and Gemma serve as generative-LLM judges. Jev+PRISM ties Sol+PRISM on SummEval and beats every Sol method on HANNA, but SAJA granular with Jev is still best on SummEval (0.745), and the gains on the four extra benchmarks are not significant. Query budgets are not matched, there is no code release, the paper is an arXiv preprint, and SummEval was reused during development, so the evidence is moderate."
+}

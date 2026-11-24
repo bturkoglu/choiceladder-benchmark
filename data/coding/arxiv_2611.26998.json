@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.26998",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "reward_signal",
+  "judge_evaluator"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "AdvPIIBench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

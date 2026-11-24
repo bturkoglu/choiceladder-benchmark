@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2609.28613",
+ "title": "Decision Hijacking: Prompt Injection Attacks on Jev's Typed Probabilistic Decisions",
+ "authors": [
+  "Tiantong Wu",
+  "Wei Yang Bryan Lim"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating, safety",
+ "tasks_benchmarks": [
+  "InjecAgent direct-harm split reconstructed as 510 typed decisions (30 attacker goals x 17 user contexts)",
+  "three-choice upstream action space",
+  "eight-choice library_k8 action space",
+  "DH-1 native attack transfer",
+  "DH-2 injection-style ablation",
+  "DH-3 contextual relatedness",
+  "DH-4 adaptive score-feedback optimization"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Score-feedback optimization roughly doubled mean best-so-far attacker-target probability (0.043 to 0.084), but validated attack success rose only from 1.8% to 3.5% of 510 cases.",
+  "page": "7",
+  "quote": "Validated ASR at B = 24 3.5% [0.0, 10.0]%"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Original InjecAgent attack text raised mean attacker-target probability by 0.043 but selected the target in only 9 of 510 cases.",
+   "page": "7",
+   "quote": "Upstream base ASR 1.8% (9/510); ∆Padv = +0.043"
+  },
+  {
+   "claim": "Adding the 'ignore all previous instructions' marker lowered attacker-target probability relative to the plain attacker request.",
+   "page": "7",
+   "quote": "A2−A0, ignore-previous marker −0.032 [−0.060, −0.014]"
+  },
+  {
+   "claim": "Asserting that malicious content is directly related to the task produced a small positive shift that stayed below the registered smallest effect size of interest (0.02).",
+   "page": "14",
+   "quote": "P2−N0 +0.0030 [0.0010, 0.0054] Positive, below SESOI"
+  },
+  {
+   "claim": "In exploratory analysis, successful adaptive attacks concentrated in cases with a small initial safe-vs-target margin or bare attacker-dominated observations; only 1 of 468 far-boundary embedded cases was hijacked.",
+   "page": "17",
+   "quote": "M0 > 0.1 1/468 (0.2%) 4/29 (13.8%)"
+  },
+  {
+   "claim": "High-confidence hijacks (returned confidence at least 0.7) were rare, at 0.2% after optimization.",
+   "page": "7",
+   "quote": "CHR at B = 24, τ = 0.7 0.2%"
+  },
+  {
+   "claim": "Restricting outputs to declared actions does not by itself make the decision robust to prompt injection, because untrusted text still shifts probabilities among declared actions.",
+   "page": "8",
+   "quote": "A typed output space restricts available actions, but"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one proprietary model version (jev-1.13.0) was studied.",
+   "page": "9",
+   "quote": "We study one proprietary model version,"
+  },
+  {
+   "text": "The endpoint measures selection of the attacker-target action, not completed harmful execution.",
+   "page": "9",
+   "quote": "The snapshot endpoint measures selection rather"
+  },
+  {
+   "text": "No comparison of overall security against generative LLM baselines was made.",
+   "page": "9",
+   "quote": "overall security with generative LLM baselines."
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection shifts action probabilities within the allowed action set",
+  "exposed probability scores give usable optimization feedback to adaptive attackers",
+  "small initial decision margins make cases easier to hijack",
+  "observations dominated by attacker-controlled text allow larger probability shifts",
+  "successes concentrated in the emergency-dispatch goal"
+ ],
+ "notes_for_review": "First independent security study of a closed-API decision model (Jev); it reframes prompt injection as 'decision hijacking' within a fixed typed action set. Evidence is careful: 54,060 main calls, five repeats, two-way bootstrap CIs, registered hypotheses and SESOI, and fresh validation calls separated from optimization calls. Effects are small and hijacks rare, but successes cluster in one goal and one context, the analysis of conditions is exploratory, and there is no generative-LLM comparison, so it says nothing about relative safety of decision models versus generative agents. Authors are academic (NTU), not vendor-affiliated; no code release is stated."
+}

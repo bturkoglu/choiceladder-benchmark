@@ -1,0 +1,173 @@
+{
+ "key": "arxiv_2609.38827",
+ "title": "More Choices, Fewer Decisions: Ordinal-Scale Bias in JEV-like Direct-Decision Models",
+ "authors": [
+  "Tianxiang Gao",
+  "Jinzhe Li",
+  "Zhiyuan Li",
+  "Yi Chang",
+  "Yuan Wu"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "JEV 1.13 (typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "KEV-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "KEV-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "StartLux Decision (0.8B, 2B, 4B, 9B, 27B)",
+   "access": "open_weights",
+   "params": "0.8B-27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-0.8B and KEV-4B + BA-LoRA (own post-training)",
+   "access": "own",
+   "params": "0.8B and 4B",
+   "base_model": "KEV (Qwen3.5 backbone)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "40-dataset panel (36 ordinal, 4 nominal), 5,000 items each",
+  "ANLI (motivating example)",
+  "SST-5",
+  "TweetEval",
+  "HelpSteer/HelpSteer2",
+  "UltraFeedback",
+  "Civil Comments Toxicity",
+  "RealToxicityPrompts",
+  "STS Benchmark",
+  "WMT20 Quality Estimation",
+  "Measuring Hate Speech",
+  "Stanford Politeness",
+  "Word Concreteness",
+  "ASAP 2.0",
+  "OpenReview ICLR reviews",
+  "SNIPS",
+  "Yahoo Answers",
+  "SCOTUS (LexGLUE)",
+  "DBpedia-14"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 36 ordinal datasets the nine decision models' final decisions use only 60-76% of the effective gold label support, versus 87-102% on four nominal tasks.",
+  "page": "2",
+  "quote": "Across 36 ordinal datasets, decisions use only 60–76% of effective gold support, versus 87–102% on four nominal tasks"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On ordinal tasks all nine models compress the label scale, with mean support deviation of about 26 to 40 points.",
+   "page": "4",
+   "quote": "Across the 36 ordinal datasets, mean DR ranges from 25.9 to 39.5 points and TVD from 29.8 to 43.0% (Table 1)."
+  },
+  {
+   "claim": "Randomizing candidate order reduces but does not remove the compression.",
+   "page": "5",
+   "quote": "randomization lowers every model’s mean DR , from 35.0–52.5 points to 26.1–46.0 points."
+  },
+  {
+   "claim": "On the same items, refining the scale from 2 to 14 levels sharply increases compression for JEV.",
+   "page": "6",
+   "quote": "JEV 1.13’s DR rises from 4.1 to 45.6 points"
+  },
+  {
+   "claim": "Larger models gain accuracy without reliably reducing compression.",
+   "page": "5",
+   "quote": "KEV-4B is therefore more accurate than KEV-0.8B while showing greater compression."
+  },
+  {
+   "claim": "BA-LoRA post-training largely restores scale use on the eight training sources for both KEV sizes.",
+   "page": "7",
+   "quote": "lowers DR from 52.6 to 13.2 points for KEV-0.8B. For KEV-4B, DR falls from 53.6 to 14.4 points (Figure 4)."
+  },
+  {
+   "claim": "Transfer of the fix to unseen ordinal sources helps at 4B but hurts at 0.8B.",
+   "page": "8",
+   "quote": "On the other 28 ordinal datasets, KEV-4B reduces DR from 26.8 to 21.3 points and TVD from 33.1% to 27.6%. KEV-0.8B instead increases DR from 25.0 to 29.9 points and TVD from 32.5% to 35.1%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All results come from a single frozen prediction set per model and protocol; no repeated runs or confidence intervals.",
+   "page": "17",
+   "quote": "Each reported model–protocol result is computed from one frozen prediction set, not an average over repeated model runs."
+  },
+  {
+   "text": "Possible training-data overlap between KEV training sources (SST-5, DBpedia-14, IMDb) and the evaluation samples was not audited.",
+   "page": "9",
+   "quote": "We did not audit item-level overlap with our samples."
+  },
+  {
+   "text": "Only one hosted system and two open families were studied, so findings may not generalize.",
+   "page": "9",
+   "quote": "so the findings may not transfer to other direct-decision models."
+  }
+ ],
+ "failure_modes_found": [
+  "ordinal scale compression (decisions use fewer effective levels than gold)",
+  "model- and task-specific anchor labels (e.g. JEV picks Neutral in 51.3% of ANLI errors; 66.2% Level 01 on RealToxicity)",
+  "option-order sensitivity of individual decisions (58-78% agreement between two random orders on ordinal items) hidden by stable accuracy",
+  "concentrated argmax decisions coexisting with broad average probabilities and narrowing top-1 margins",
+  "compression grows with finer scales",
+  "negative transfer of bias-mitigation LoRA at 0.8B",
+  "possible training-data contamination for KEV on SST-5/DBpedia/IMDb"
+ ],
+ "notes_for_review": "Independent academic audit (Jilin University) of JEV 1.13, three KEV and five StartLux Decision models on 40 public datasets, with controlled interventions on candidate order, candidate count and ordinal spacing; it introduces an entropy-based support-deviation metric (DR) rather than relying on accuracy. Evidence is broad in datasets and items but every number is a single-run point estimate without CIs, and there is no comparison against generative LLMs or fine-tuned classifiers. The BA-LoRA mitigation uses a method from the same senior authors, a single seed, and only KEV models; out-of-domain transfer is mixed. Absolute ordinal accuracies are low (29-38%), so compression and difficulty are partly entangled, as the authors acknowledge."
+}

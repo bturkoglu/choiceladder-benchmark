@@ -1,0 +1,138 @@
+{
+ "key": "arxiv_2611.08439",
+ "title": "Label-Wording Augmentation in a Typed-Decision Encoder: Gains on Unfamiliar Words, Not on Abbreviations or Codes",
+ "authors": [
+  "Vladimir Beskorovainyi"
+ ],
+ "date": "2026-11-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Ru-Jev v1.1",
+   "access": "own",
+   "params": "307M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Ru-Jev v1.3",
+   "access": "own",
+   "params": "307M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Laya (laya-multilingual)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multilingual (Russian) intent/scenario routing and text classification",
+ "tasks_benchmarks": [
+  "MASSIVE scenario (Russian) with 10 label vocabularies at k=5 and k=18",
+  "RussianSuperGLUE (russe, danetqa, terra, parus, rcb, rwsd)",
+  "RuCoLA",
+  "ruMTEB news headline topics",
+  "CEDR emotions",
+  "ru-SciBench GRNTI rubrics"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On held-out English-derived jargon labels (strict slice) the augmented release v1.3 beats v1.1 by +0.235 accuracy with five candidates and +0.142 with eighteen, with no usable gain on abbreviations or opaque codes.",
+  "page": "7",
+  "quote": "The largest gains are on English-derived jargon: +0.235 with five candidates and +0.142 with eighteen on the strict slice"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Label-wording augmentation does not help on abbreviations or opaque codes.",
+   "page": "9",
+   "quote": "It gives no usable gain on abbreviations or opaque codes, where the label string carries little of its meaning."
+  },
+  {
+   "claim": "On two unseen datasets neither Ru-Jev release nor Laya is more accurate on both; v1.3 drops 8.4 points on headlines.",
+   "page": "9",
+   "quote": "No model is more accurate on both datasets (Table 3). v1.3 is 8.4 points below v1.1 on headlines"
+  },
+  {
+   "claim": "Higher accuracy on unfamiliar wording does not make thresholding on confidence safer; temperature must be refit.",
+   "page": "8",
+   "quote": "The augmented release is therefore not, by itself, safer to threshold on unfamiliar wording; a deployment should refit the temperature on its own labels."
+  },
+  {
+   "claim": "In-distribution accuracy on six RussianSuperGLUE tasks is identical between releases.",
+   "page": "11",
+   "quote": "the releases answer exactly 8,120 of 10,157 decisions correctly and disagree on 1,680, 840 in each direction"
+  },
+  {
+   "claim": "Checkpoint rankings disagree across unseen datasets, so one unseen set should not choose the checkpoint.",
+   "page": "10",
+   "quote": "each of the three sets picks a different best checkpoint, so no single unseen set should choose the checkpoint for another."
+  },
+  {
+   "claim": "The pointwise cross-encoder is slower than the one-pass model Laya, increasingly so with more options.",
+   "page": "12",
+   "quote": "Ru-Jev is 1.2 times slower than Laya with two options and 2.4 times slower with eighteen."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Releases differ in more than augmentation, so out-of-distribution changes cannot be attributed to augmentation alone.",
+   "page": "14",
+   "quote": "The out-of-distribution changes in particular cannot be attributed to the augmentation alone."
+  },
+  {
+   "text": "Only two or three training runs per recipe; seed noise is bounded, not estimated.",
+   "page": "14",
+   "quote": "two or three runs per recipe give a range, not a distribution."
+  },
+  {
+   "text": "Wording probes cover a single Russian routing task.",
+   "page": "14",
+   "quote": "Wording probes cover one routing task in Russian."
+  }
+ ],
+ "failure_modes_found": [
+  "label-wording sensitivity (abbreviations, opaque codes near chance)",
+  "label-prior lean toward one option (qa scenario, politics headlines)",
+  "more confident errors with large candidate sets",
+  "temperature calibration does not transfer to new labels or domains",
+  "Laya overconfident on headlines",
+  "training on unlabelled RuCoLA test rows mislabelled as unacceptable (below majority class)",
+  "validation leakage from shared random stream across splits",
+  "checkpoint rankings unstable across unseen datasets"
+ ],
+ "notes_for_review": "Unusually careful self-audit of the author's own 307M cross-encoder decision model: paired exact McNemar tests, Holm correction, label-level bootstrap, overlap audit, out-of-fold per-option biases, and a second seed per recipe with reading rules recorded before training (explicitly not called pre-registration). Evidence is a two-release comparison rather than a controlled ablation, probes cover one Russian routing task, and seed noise is large on the strict slices. Model training code and two probe vocabularies were produced by Claude Code / Claude, so the 'independent' probe is only procedurally independent. Ru-Jev borrows the Jev name but is not affiliated with TypeSafe AI; the only external decision model compared is Laya, and no generative LLM baseline is included."
+}

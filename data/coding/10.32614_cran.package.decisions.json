@@ -1,0 +1,15 @@
+{
+ "key": "10.32614_cran.package.decisions",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

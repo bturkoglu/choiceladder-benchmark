@@ -1,0 +1,87 @@
+{
+ "key": "zenodo_23549803",
+ "title": "Decisions in One Forward Pass: Typed Answers from Local Language Models, and Making Their Yes/No Probabilities Mean Something",
+ "authors": [],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "local language models (unnamed)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "unclear"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Platt scaling fitted on 25 labels roughly halves the calibration error of yes/no probabilities read from next-token logits.",
+  "page": "abstract",
+  "quote": "Platt scaling with 25 labels roughly halves calibration error."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Typed decisions are read from next-token probabilities over single-token answer codes in one batched forward pass.",
+   "page": "abstract",
+   "quote": "Reads typed decisions from next-token probabilities over single-token answer codes in one batched forward pass"
+  },
+  {
+   "claim": "The work studies how to calibrate these decision probabilities.",
+   "page": "abstract",
+   "quote": "and studies how to calibrate them."
+  },
+  {
+   "claim": "Platt scaling with 25 labels roughly halves calibration error.",
+   "page": "abstract",
+   "quote": "Platt scaling with 25 labels roughly halves calibration error."
+  },
+  {
+   "claim": "The release includes the library, data builders, results and the paper.",
+   "page": "abstract",
+   "quote": "Includes the library, data builders, results and the paper."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "miscalibration of raw yes/no probabilities"
+ ],
+ "notes_for_review": "Describes a one-pass label-logit readout for typed decisions from local models plus a post-hoc calibration study. The only reported number is that Platt scaling on 25 labels roughly halves calibration error; models, tasks, baselines and absolute error values are not given in the abstract. Code and data are released, but the work is not peer reviewed and the evidence here is abstract-only.",
+ "evidence_level": "abstract_only"
+}

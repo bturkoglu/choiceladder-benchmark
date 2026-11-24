@@ -1,0 +1,147 @@
+{
+ "key": "arxiv_2610.17175",
+ "title": "FunDM: Cheap & Label-Free Decision Models from Frozen Language Models",
+ "authors": [
+  "Ujjawal K. Panchal"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "FunDM (layer-24 head)",
+   "access": "own",
+   "params": "5.25B total (1.05M trainable head)",
+   "base_model": "Qwen3-8B (frozen, first 24 of 36 layers)"
+  },
+  {
+   "name": "FunDM+1T (layer-24 head with one bidirectional transformer layer)",
+   "access": "own",
+   "params": "5.26B total (5.38M trainable head)",
+   "base_model": "Qwen3-8B (frozen, first 24 of 36 layers)"
+  },
+  {
+   "name": "FunDM-CE / FunDM-CE+1T (supervised CE variants)",
+   "access": "own",
+   "params": "7.57B total (1.05M / 5.38M head)",
+   "base_model": "Qwen3-8B (all 36 layers)"
+  },
+  {
+   "name": "CLM-v0.1-8B (Contrastive Language Model), released and fine-tuned",
+   "access": "open_weights",
+   "params": "7.59B total (18.9M head)",
+   "base_model": "Qwen3-8B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ranking"
+ ],
+ "domain": "general (multiple-choice QA) and agents (coding-agent run selection / best-of-N)",
+ "tasks_benchmarks": [
+  "MMLU-Pro",
+  "MMLU",
+  "OpenBookQA",
+  "CommonsenseQA",
+  "PIQA",
+  "HellaSwag",
+  "WinoGrande",
+  "BoolQ",
+  "CoderForge-Preview (SWE-rebench subset, 100 held-out tasks)",
+  "DeepSWE (CLM released embeddings, 38 tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (main MCQ table, seed 0); 3 (CLM fine-tuning and target ablation); 5 (agent selection)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using 24 of Qwen3-8B's 36 layers, FunDM+1T reaches 75.0% mean accuracy over eight MCQ benchmarks versus 75.7% for the full model, with 1.56-1.57x vLLM throughput on MMLU-Pro.",
+  "page": "1",
+  "quote": "Using 24 of Qwen3-8B’s 36 layers and skipping the LM head, its +1T variant reaches 75.0% mean accuracy over eight benchmarks, versus 75.7% for the full model."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Both FunDM heads beat released, fine-tuned and from-scratch CLM-shaped heads on all eight MCQ benchmarks.",
+   "page": "5",
+   "quote": "Both FunDM variants outperform released, fine-tuned, and from-scratch CLM-shaped heads on every benchmark (Table 1)."
+  },
+  {
+   "claim": "The 24-layer heads raise throughput about 1.56-1.57x and cut latency and peak memory relative to the full model on MMLU-Pro.",
+   "page": "6",
+   "quote": "The 24-layer heads achieve 1.56–1.57× throughput, reduce latency from 93.7 to 57.6–58.3 ms, and reduce peak memory from 20.5 to 13.8 GiB (about 33%)."
+  },
+  {
+   "claim": "Similar accuracy hides different answers: the heads agree with the teacher on about 88% of items on average and about 75% on MMLU-Pro.",
+   "page": "5",
+   "quote": "Similar accuracy does not imply identical answers: mean teacher agreement is about 88%, and MMLU-Pro agreement is about 75%."
+  },
+  {
+   "claim": "In coding-agent run selection, distilled heads match the full-model judge, but the paired intervals include zero so neither superiority nor equivalence is shown.",
+   "page": "7",
+   "quote": "Both heads select passing runs at rates comparable to the judge, without establishing superiority or statistical equivalence."
+  },
+  {
+   "claim": "Training on full teacher probabilities beats training on teacher top-choice labels or correct-answer labels in a matched ablation.",
+   "page": "7",
+   "quote": "Full teacher probabilities give the highest observed mean accuracy: 0.747/0.751 for the two heads, versus 0.735/0.740 for teacher top-choice labels and 0.713/0.734 for correct-option labels."
+  },
+  {
+   "claim": "Under CE training, reading the question with the options improves MMLU-Pro accuracy by roughly 16-17 points over option-only encoding.",
+   "page": "8",
+   "quote": "Joint reading improves mean MMLU-Pro accuracy over option-only by 15.7, 17.3, and 16.4 percentage points for FunDM-CE, FunDM-CE+1T, and CLM-shaped MLPs."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one backbone (Qwen3-8B) was tested.",
+   "page": "10",
+   "quote": "We have tested only Qwen3-8B, but the provided recipe can be adapted to other open-weights language models."
+  },
+  {
+   "text": "Agent-selection teacher probabilities are near 0/1 and bootstrap intervals are wide.",
+   "page": "10",
+   "quote": "For agent selection, teacher probabilities are often close to zero or one, and task-bootstrap confidence intervals are wide."
+  },
+  {
+   "text": "Option-order robustness was checked only for the teacher, not for the student heads.",
+   "page": "14",
+   "quote": "This check does not test whether student predictions are robust to option order."
+  }
+ ],
+ "failure_modes_found": [
+  "student answers diverge from teacher (about 75% agreement on MMLU-Pro) despite similar accuracy",
+  "MMLU-Pro accuracy degrades faster than other benchmarks at shallower exit depths",
+  "strong prompt-format sensitivity of the teacher (17.4 percentage points between prompt recipes)",
+  "near-saturated teacher judge (says yes to 94% of runs) limits agent-selection signal",
+  "inherits teacher errors and biases",
+  "lower validation KL at later layers does not consistently improve test accuracy"
+ ],
+ "notes_for_review": "New is a tiny decision head (1.05M or 5.38M parameters) on a frozen Qwen3-8B prefix, trained only by KL to the full model's renormalized letter probabilities, reading the question and all options in one pass. It keeps about 99% of the full model's mean MCQ accuracy at two-thirds depth with real vLLM speed and memory gains, and clearly beats CLM baselines, but it is slightly below the full model it distils, so it is a cheaper approximation of the teacher rather than an improvement. Main MCQ results are single-seed; agent results use five seeds and paired bootstrap intervals that include zero; only one backbone and one GPU are tested. Single author from Fundamental AI evaluating their own method; code released, not peer reviewed."
+}

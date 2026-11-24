@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.25530",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "GenEval",
+  "T2I-CompBench",
+  "GenAI-Bench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

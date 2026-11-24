@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.34956",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "prompt_injection_hijack"
+ ],
+ "benchmarks": [
+  "S1MB",
+  "JQaRA",
+  "MIRACL",
+  "MLDR"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

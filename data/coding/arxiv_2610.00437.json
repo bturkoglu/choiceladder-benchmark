@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.00437",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "PPNL",
+  "LMRL Gym",
+  "LLF Bench",
+  "TextArena",
+  "KORGym"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

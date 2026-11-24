@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.41079",
+ "domain_cat": "education",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "MMDM-hard",
+  "JevBench",
+  "BoolQ",
+  "ARC-Challenge",
+  "ARC-Easy",
+  "WANLI",
+  "OpenBookQA",
+  "MMLU"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

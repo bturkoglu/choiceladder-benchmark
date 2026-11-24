@@ -1,0 +1,214 @@
+{
+ "key": "arxiv_2610.41079",
+ "title": "EDU-Jev: Training System-One Decision Models for Education",
+ "authors": [
+  "Jiazheng Li",
+  "Yulan He"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "EDU-Jev 0.8B",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  },
+  {
+   "name": "EDU-Jev 2B",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "EDU-Jev 4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tev1-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AstroHan-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "eve-rlcd-0.6B",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "kotoba-DeBERTa-0.4B",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "DeBERTa-v3-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "education",
+ "tasks_benchmarks": [
+  "MMDM-hard",
+  "JevBench (public split)",
+  "BoolQ",
+  "ARC-Challenge",
+  "general transfer set (e.g. WANLI)",
+  "low-overlap problem-solving set (ARC-Easy, OpenBookQA, high-school MMLU)",
+  "in-family solving/verification set",
+  "reading comprehension",
+  "8 in-domain education sets (short-answer scoring, essay scoring, rubric-point verification, step verification, error diagnosis, tutoring discourse, language assessment, item analysis)",
+  "4 cross-domain education sets (unseen prompts, unseen datasets, short-answer scoring QWK, short essay scoring QWK)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "EDU-Jev 4B averages 67.6% accuracy on twelve education benchmarks, 9.4 points above the strongest commercial decision API and 18.7 points above the best open 4B decision model.",
+  "page": "1",
+  "quote": "Across twelve education benchmarks, EDU-Jev 4B achieves an average accuracy of 67.6%, exceeding the strongest of five commercial decision APIs by 9.4 percentage points and the best open 4B decision model by 18.7 points."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the four cross-domain education sets EDU-Jev 4B is tied with the strongest API (55.2% vs 55.4%, not significant).",
+   "page": "7",
+   "quote": "On the four cross-domain education sets, the EDU-Jev 4B model achieves 55.2% average accuracy, compared with 55.4% for pplx-decider v1.2. The paired difference of −0.2 percentage points is not statistically significant."
+  },
+  {
+   "claim": "On general decisions EDU-Jev 4B is about level with open 4B decision models and trails all five hosted APIs by 3.2 to 6.7 points.",
+   "page": "8",
+   "quote": "On general decisions, the 4B model (84.3) is level with JevK5-4B (+0.6, not significant), trails OpenJev-4B by 1.3 points, outperforms the zero-shot Qwen3.5-4B model by 6.3 points, and trails the five APIs by 3.2 to 6.7 points."
+  },
+  {
+   "claim": "In controlled 0.8B comparisons, a letter-logit readout was worse than the pointer head and less consistent across option orders.",
+   "page": "3",
+   "quote": "was significantly worse (+0.033) and agreed less often across option orders (by 3.5 points)"
+  },
+  {
+   "claim": "RL on the pointer readout did not beat supervised training; binary-reward RL inflated confidence and lowered accuracy.",
+   "page": "10",
+   "quote": "Binary-reward RL raised the mean top probability on validation from 0.80 to 0.98 while reducing accuracy by 0.8 to 1.2 percentage points."
+  },
+  {
+   "claim": "Calibration is good on seen task families but degrades on cross-domain education sets.",
+   "page": "10",
+   "quote": "On the cross-domain education sets it rises to 0.161: within the range of the APIs (0.152 to 0.251) but worse than that model (0.110)."
+  },
+  {
+   "claim": "The 2B model serves about 150 decisions per second on one H100 via a vLLM plugin.",
+   "page": "9",
+   "quote": "H100 GPU, through the vLLM plugin, a 2B model processes about 150 decisions per second"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Most of the education benchmarks are held-out items from task families the model was trained on, so part of the lead reflects targeted training data.",
+   "page": "11",
+   "quote": "eight of the twelve education benchmarks are held-out items of task families we train on"
+  },
+  {
+   "text": "Every configuration is a single training run; bootstrap CIs cover item sampling only.",
+   "page": "11",
+   "quote": "Fourth, each configuration is a single training run, and bootstrap intervals over items do not capture run-to-run variation"
+  },
+  {
+   "text": "The comparison is not independent: training data include public typed-decision data and synthetic labels from third-party decision models, including a commercial decision API.",
+   "page": "12",
+   "quote": "The comparison with open Jev-style models and hosted APIs is not fully independent"
+  }
+ ],
+ "failure_modes_found": [
+  "letter-readout label/position bias (baseline)",
+  "miscalibration out of distribution (ECE 0.161 cross-domain)",
+  "overconfidence from RL on readout",
+  "overconfidence when LR decay re-reads seen data, hidden by in-distribution temperature fitting",
+  "weak transfer to unseen datasets and essay prompts"
+ ],
+ "notes_for_review": "A domain-specialised Jev-style model: full fine-tune of Qwen3.5 base models with a pointer head over option-marker hidden states, trained with soft cross-entropy and evaluated on a 20-set suite that includes five commercial decision APIs on the same items, with option-order averaging, decontamination and paired bootstrap CIs. Evidence is reasonably careful, but it is a single-run, self-evaluated, non-peer-reviewed tech report, and most of the education lead comes from in-domain task families; on cross-domain sets it only ties the best API, and on general/reasoning tasks it trails the APIs. Useful negative results: RL on a single readout adds nothing beyond the labels, and a letter-logit readout is worse than a pointer head. Training data include labels from a commercial decision API, and no code or weights URL is given (only a vLLM plugin is described). The predictions registered before each run were internal and not publicly preregistered."
+}

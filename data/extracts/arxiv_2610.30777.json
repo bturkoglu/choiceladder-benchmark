@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.30777",
+ "title": "One Pretrained Decision Model Is Enough for Training-Free Generalist Graph Anomaly Detection",
+ "authors": [
+  "Xinyu Zhao",
+  "Qingyun Sun",
+  "Ziwei Zhang",
+  "Tianchen Zhu",
+  "Daqing Li",
+  "Jianxin Li"
+ ],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Qwen3-4B used as a frozen decision model inside Jev-GAD (own pipeline)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "graph anomaly detection (web fraud, social networks, citation graphs, co-review networks)",
+ "tasks_benchmarks": [
+  "ACM",
+  "Amazon",
+  "BlogCatalog",
+  "CiteSeer",
+  "Cora",
+  "Facebook",
+  "Weibo"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across seven GAD benchmarks, Jev-GAD (frozen Qwen3-4B option-logit score fused with four statistical scorers) reaches average AUROC 89.18% and AUPRC 52.40%, beating the strongest baseline macro-averages by 7.09 and 15.44 points.",
+  "page": "6",
+  "quote": "strongest baseline macro-averages by 7.09 and 15.44 percentage"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The full system averages 89.18% AUROC and 52.40% AUPRC over the seven benchmarks.",
+   "page": "9",
+   "quote": "average AUROC and AUPRC of 89.18% and 52.40%, respectively."
+  },
+  {
+   "claim": "The decision score and the statistical scores add to each other: on CiteSeer, Decision-only, Statistical-only and the fused model reach 74.04%, 71.06% and 88.02% AUPRC.",
+   "page": "7",
+   "quote": "AUPRC scores of 74.04%, 71.06%, and 88.02%; on Cora, the scores"
+  },
+  {
+   "claim": "Using the LLM decision score as the fifth scorer gives a higher macro-AUPRC (59.72%) than using another numerical scorer (Mean-7D, Max-7D or LOF-7D) in that slot.",
+   "page": "7",
+   "quote": "59.72%, outperforming Statistical-only (51.41%), Mean-7D (49.98%),"
+  },
+  {
+   "claim": "The decision score depends on semantic labels for the evidence fields: with anonymous or mismatched field names, Decision-only AUPRC on CiteSeer falls from 74.04% to 19.79% or 41.90%.",
+   "page": "8",
+   "quote": "original descriptions to 19.79% with Anonymous Fields and 41.90%"
+  },
+  {
+   "claim": "Swapping the option order or paraphrasing the prompt changes CiteSeer AUPRC by at most about 3 points (88.02% original).",
+   "page": "8",
+   "quote": "and 86.81%, 88.20%, and 85.01% under three variants. On Cora,"
+  },
+  {
+   "claim": "The LLM readout processes about 120 nodes per second and uses about 9.6 GiB of GPU memory.",
+   "page": "9",
+   "quote": "Qwen3-4B readout processes approximately 120 nodes per second"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "LLM inference is the main added cost compared with purely numerical training-free scoring.",
+   "page": "9",
+   "quote": "primary trade-off relative to numerical training-free scoring, which"
+  },
+  {
+   "text": "How much the decision score helps differs from dataset to dataset.",
+   "page": "7",
+   "quote": "dataset-dependent contribution of pretrained decisions across het-"
+  }
+ ],
+ "failure_modes_found": [
+  "decision-only score collapses when the evidence fields lack correct semantic labels",
+  "gains vary across datasets (only +0.91 AUPRC on BlogCatalog)",
+  "loses to a training-free baseline on BlogCatalog AUROC and Weibo AUPRC",
+  "prompt paraphrase shifts AUPRC by up to about 3 points",
+  "extra GPU cost compared with numerical scorers"
+ ],
+ "notes_for_review": "The method takes its name from 'Jev' and cites Jev/Open-Jev work, but the decision model it actually uses is a frozen open-weights Qwen3-4B, read through A/B option logits in a single forward pass. No Jev model is evaluated. The LLM score is only one of five equal-weight rank-fused scorers, so the headline numbers describe the ensemble, not the decision model alone. Decision-only is reported only on four diagnostic graphs and is weaker than the fused system. The reported standard deviations for Jev-GAD come only from five Isolation Forest seeds, so they are not comparable to the baselines' training variance. There are no significance tests. Three of the citation benchmarks use injected anomalies. The 'accuracy' metrics here are AUROC and AUPRC. The ablations (anonymous fields, fifth-scorer controls, option swap) are a good design for isolating the semantic contribution."
+}

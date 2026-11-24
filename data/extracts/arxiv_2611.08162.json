@@ -1,0 +1,166 @@
+{
+ "key": "arxiv_2611.08162",
+ "title": "RouteAlign: Aligning Task Requirements with Model Profiles for LLM Service Selection",
+ "authors": [
+  "Jihao Zhao",
+  "Ding Chen",
+  "Yanfang Chen",
+  "Bo Tang",
+  "Feiyu Xiong",
+  "Junchi Yan",
+  "Zhiyu Li"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Kev 0.8B / 4B / 9B (jaredpalmer/kev-*), LoRA + pointer head",
+   "access": "open_weights",
+   "params": "0.8B, 4B, 9B",
+   "base_model": "Qwen3.5-based (exact base per size not stated)"
+  },
+  {
+   "name": "Open-Jev 2B / 9B (ZefanCai/Open-Jev-*), LoRA + scalar head",
+   "access": "open_weights",
+   "params": "2B, 9B",
+   "base_model": "Qwen3.5-based (exact base per size not stated)"
+  },
+  {
+   "name": "Decider 2B / 4B (Mapika/decider-*), full fine-tune + option-letter logits",
+   "access": "open_weights",
+   "params": "2B, 4B",
+   "base_model": "Qwen3.5-based (exact base per size not stated)"
+  },
+  {
+   "name": "SemIf-4B (pretrained letter logits)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "OpenJev-mjdileep-0.8B (pretrained affirmative-answer logits)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "RouteAlign requirement profiler (own; generates structured capability/difficulty profile, combined with kNN evidence and ridge scorer)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "LLM routing / service selection (choosing which LLM answers a request)",
+ "tasks_benchmarks": [
+  "LLMRouterBench records",
+  "AIME",
+  "ArenaHard",
+  "GPQA",
+  "HLE",
+  "LiveCodeBench",
+  "LiveMathBench",
+  "MMLU-Pro",
+  "SimpleQA",
+  "SWE-bench",
+  "tau2-bench"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "RouteAlign reaches 63.07% Sample-Avg and 68.64% Dataset-Avg, 5.22 and 6.44 points above the best open Jev-style configuration (Decider-4B at rho=0: 57.85% / 62.20%) at 9.7% lower generation cost ($110.42 vs $122.28).",
+  "page": "3",
+  "quote": "It also exceeds the strongest tested open Jev-style configuration by 5.22 and 6.44 points on the respective metrics at 9.7% lower generation cost."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "RouteAlign has the highest aggregate quality of all evaluated routing policies on the fixed 13-model catalog.",
+   "page": "10",
+   "quote": "RouteAlign achieves the highest aggregate quality among the evaluated policies in the fixed catalog, with 63.07% Sample-Avg and 68.64% Dataset-Avg (Table 1)."
+  },
+  {
+   "claim": "Across nine open Jev-style backends and three score-mixing weights (27 configurations), RouteAlign is better on both aggregate metrics.",
+   "page": "11",
+   "quote": "RouteAlign leads all 27 configurations on both aggregate metrics (Figure 4)."
+  },
+  {
+   "claim": "The Jev-style decision backends were used off the shelf, without fine-tuning on the routing data, unlike RouteAlign's trained scorer.",
+   "page": "11",
+   "quote": "The backends receive no additional routing-task fine-tuning."
+  },
+  {
+   "claim": "Removing local (nearest-neighbour) outcome evidence causes the largest ablation loss.",
+   "page": "12",
+   "quote": "The largest quality loss follows removal of all local quality evidence: 3.12 Dataset-Avg points and 1.66 Sample-Avg points."
+  },
+  {
+   "claim": "A scorer fitted on a 7-model catalog stays best after models are added, replaced, removed or repriced, when only candidate measurements are refreshed.",
+   "page": "15",
+   "quote": "RouteAlign-Frozen achieves the highest Dataset-Avg in all nine configurations (Table 7)."
+  },
+  {
+   "claim": "The Jev-style backends need about 0.6 to 3.2 seconds per request on one A800 for requirement prediction and scoring, versus 31.9 ms cached selection for RouteAlign.",
+   "page": "28",
+   "quote": "The observed means range from 593.4 to 3,212.7 milliseconds."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Baseline routers are re-implemented or adapted (e.g. RouteLLM extended from two models to many), so results depend on these adaptations.",
+   "page": "23",
+   "quote": "Our multi-candidate adaptation selects the highest candidate score; the original method applies a threshold to choose between a stronger and a weaker model."
+  },
+  {
+   "text": "Ablation deltas are conditional on refitting and overlapping features, so they describe the fitted combination, not independent contributions.",
+   "page": "13",
+   "quote": "Because refitting redistributes weight across retained features, these changes characterize the fitted combination."
+  },
+  {
+   "text": "The cost-preference weight lambda is workload-dependent.",
+   "page": "14",
+   "quote": "its appropriate value depends on the workload and desired quality-cost balance."
+  }
+ ],
+ "failure_modes_found": [
+  "several small Jev-style backends score at or below the uniform random router on Dataset-Avg (e.g. OpenJev-mjdileep-0.8B 47.44%, Open-Jev-2B 48.93%, Kev-0.8B 51.83% vs random 52.29%)",
+  "the decision score itself can hurt: the best backend (Decider-4B) does best at rho=0, where explicit profile compatibility rather than the decision score ranks candidates",
+  "no monotone size benefit (Open-Jev-9B below Kev-4B and Decider-4B)",
+  "high per-request latency of decision backends (593-3,213 ms)"
+ ],
+ "notes_for_review": "The contribution is a supervised LLM router (fine-tuned Qwen3-0.6B requirement profiler + kNN outcome evidence + ridge scorer); open Jev-style decision models appear only as untuned baselines fed 700-character profile summaries, so the comparison mainly shows that zero-shot decision models with no routing training lose to a policy trained on 8,710 routing records, not that decision models are inherently weak at routing. Evidence is a single seed-42 split with no confidence intervals or significance tests; the 1.38-point Sample-Avg gain over RouteLLM may be within noise. Readout differs across the decision backends (pointer head, scalar head, letter logits, pretrained logits), so readout is coded 'other'. Generative LLMs appear only as direct-answer candidates, not as deciders; the paper header date (November 9, 2026) is later than the arXiv v2 stamp (6 Nov 2026), and the v2 date is used here."
+}

@@ -1,0 +1,19 @@
+{
+ "key": "zenodo_22816187",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "Wine Quality"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

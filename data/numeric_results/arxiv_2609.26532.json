@@ -1,0 +1,113 @@
+{
+ "key": "arxiv_2609.26532",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "function selection (which function to call), 1,800 decisions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.4,
+   "page": "6",
+   "quote": "With the same router and function schemas, choosing which function to call achieves 98.4% accuracy over 1,800 decisions."
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "function relevance (should any function be called), 100 relevance cases",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 52.0,
+   "page": "6",
+   "quote": "Deciding whether any function should be called achieves only 52.0% accuracy over 100 relevance cases"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "routing cardinality K=2, n=300",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 99.0,
+   "page": "14",
+   "quote": "K=2 0.990 300"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "routing cardinality K=4, n=300",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 99.0,
+   "page": "14",
+   "quote": "K=4 0.990 300"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "routing cardinality K=8, n=300",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.0,
+   "page": "14",
+   "quote": "K=8 0.980 300"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "routing cardinality K=16, n=300",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 97.3,
+   "page": "14",
+   "quote": "K=16 0.973 300"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "routing cardinality K=32, n=300",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.3,
+   "page": "14",
+   "quote": "K=32 0.983 300"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "routing cardinality K=64, n=300",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 98.7,
+   "page": "14",
+   "quote": "K=64 0.987 300"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "relevance cases, n=100",
+   "setting": "zero_shot",
+   "metric": "other:false_positive_abstention_rate",
+   "value": 1.0,
+   "page": "14",
+   "quote": "False-positive abstention 0.010 100"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.08879",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "reranker_retrieval",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "LRS-GRO",
+  "MME-RealWorld-RS",
+  "LRS-VQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

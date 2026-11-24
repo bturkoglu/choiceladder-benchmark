@@ -1,0 +1,182 @@
+{
+ "key": "arxiv_2610.02076",
+ "title": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models—When and How to Fine-Tune Them",
+ "authors": [
+  "Yinheng Li",
+  "Justin Wagle"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "LLM-as-Jev 4B training-free (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "LLM-as-Jev 4B LoRA + KL anchors (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "LLM-as-Jev 0.6B fine-tuned (own)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "SemIf",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "reflex 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "open-alternative-jev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Winnow-12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma-4-12B-it"
+  },
+  {
+   "name": "Jev 1.13.0 (leaderboard score only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "JevBench (231 public items)",
+  "BoolQ",
+  "MMLU",
+  "MMLU-Pro",
+  "ARC-Challenge",
+  "WinoGrande",
+  "SciQ",
+  "Banking77",
+  "CLINC150",
+  "GSM8K",
+  "IFEval",
+  "TriviaQA",
+  "LAMBADA",
+  "WikiText-2",
+  "MMBench",
+  "MMStar",
+  "Dolly-15k",
+  "MT-Bench"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Frozen Qwen3.5-4B read via joint suffix log-probabilities scores 81.4% on public JevBench (SemIf 80.5%, reflex 4B 79.7%); LoRA with KL anchors reaches 84.0%, and budgeted thinking at 4,096 tokens reaches 94.8% vs 94.4% for GPT-5.6 Sol.",
+  "page": "8",
+  "quote": "Without task-specific adaptation, frozen Qwen3.5-4B achieves 81.4% on public JevBench (188/231 correct; Table 1), on par with the training-free SemIf (80.5%) and above the fine-tuned reflex 4B (79.7%) on the same backbone."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Scoring all options jointly in one prompt beats scoring each option in isolation by about 5 points on the same backbone.",
+   "page": "5",
+   "quote": "on JevBench, isolated scoring trails joint readouts by about 5 points on identical backbones (76.2% for LLM2Jev vs. 81.4%; Table 15)."
+  },
+  {
+   "claim": "No full-parameter fine-tuning configuration beats the frozen 4B model on JevBench.",
+   "page": "27",
+   "quote": "No full-parameter configuration beats the original 4B model on JevBench (74.9–81.4% vs. 81.4%; Reason-9k ties it)."
+  },
+  {
+   "claim": "Fine-tuning helps the small 0.6B model a lot on high-cardinality intent routing.",
+   "page": "10",
+   "quote": "substantially boosting high-cardinality routing on Banking77 from 22.2% to 60.5% and improving calibration."
+  },
+  {
+   "claim": "Without KL anchors, fine-tuned models break text generation even though benchmark scores stay flat.",
+   "page": "10",
+   "quote": "unanchored 4B compulsively emits trailing text after closing brackets in 69 of 231 JevBench queries, while unanchored 0.6B suffers non-terminating chat loops"
+  },
+  {
+   "claim": "Budgeted thinking lets the frozen 4B model match GPT-5.6 Sol on public JevBench.",
+   "page": "11",
+   "quote": "Beyond 512 tokens, accuracy scales monotonically with budget, reaching 94.8% on JevBench at 4,096 tokens (matching GPT-5.6 Sol at 94.4%)."
+  },
+  {
+   "claim": "The non-thinking readout is estimated to cost about as much as Jev and far less than GPT-5.6 Sol per million decisions.",
+   "page": "33",
+   "quote": "A decision thus costs about as much as its input: $30 per million JevBench decisions, against $27 at Jev’s price and $2,477 for GPT-5.6 Sol at its API price on 2026-10-12"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Training mixtures were shaped by error analysis on public JevBench items, so fine-tuning results are exploratory.",
+   "page": "7",
+   "quote": "Because subsequent data iterations were motivated by error analysis on public JevBench samples, we treat the evaluations in §4.3 as exploratory"
+  },
+  {
+   "text": "Each configuration was trained with a single seed, so 1-2 point differences may be run-to-run noise.",
+   "page": "28",
+   "quote": "Because each configuration is trained with a single random seed, minor fluctuations of one to two percentage points on individual benchmarks (such as Banking77) likely reflect standard run-to-run variance"
+  },
+  {
+   "text": "Latency figures come from an unoptimized FP32 implementation.",
+   "page": "17",
+   "quote": "Our reference implementation uses FP32 and is not optimized for speed."
+  }
+ ],
+ "failure_modes_found": [
+  "yes-bias after intent-only fine-tuning",
+  "avoidance of 'none of these' options",
+  "keyword matching on hard items",
+  "overconfidence / ECE rise after fine-tuning",
+  "long-context degradation from short-input training",
+  "text-generation runaway and non-terminating chats without KL anchors",
+  "option 1 vs option 10 shared-prefix (tokenizer) effect",
+  "minor option-order sensitivity of joint scoring",
+  "repetitive verification loops in long thinking"
+ ],
+ "notes_for_review": "Shows that an unmodified Qwen3.5-4B, read through prefix-free numeric option suffixes in one prefill, is a competitive Jev-style decision model and scales to 77-151 options where letter readouts cannot. Comparisons are on the same backbone with sign tests and contamination filtering, but all runs are single-seed, only the 231 public JevBench items are used (no sealed-split score), and training data choices were informed by those public items. The 94.8% thinking result is one supplementary run on a different GPU, and costs are FLOP-based estimates rather than measured bills; authors are at Microsoft, which does not own the evaluated models."
+}

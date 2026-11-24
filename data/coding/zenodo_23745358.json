@@ -1,0 +1,22 @@
+{
+ "key": "zenodo_23745358",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "PubMedQA",
+  "CaseHOLD",
+  "ContractNLI",
+  "VitaminC"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

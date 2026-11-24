@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2609.27607",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "RadEvalX",
+  "RadEvalExpert",
+  "ReXErr-v1",
+  "RaTE-Eval"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

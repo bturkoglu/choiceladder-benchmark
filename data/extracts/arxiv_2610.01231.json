@@ -1,0 +1,112 @@
+{
+ "key": "arxiv_2610.01231",
+ "title": "Judgement in the Age of Jev: From Evaluation Scarcity to Evaluation Abundance",
+ "authors": [
+  "Richard Hill"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI System One Model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "score",
+  "ranking"
+ ],
+ "domain": "organisational and executive decision-making (general)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No empirical result. The paper proposes a conditional Jevons hypothesis: if machine evaluation becomes cheap enough, organisations may use much more of it, but more evaluations do not by themselves give better-grounded organisational decisions.",
+  "page": "8",
+  "quote": "Where reductions in the marginal cost and latency of machine evaluation are sufficiently large, latent demand for evaluation is substantial, and complementary costs do not dominate, organisations will increase the aggregate consumption of evaluation"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The paper treats Jev's speed and cost figures as vendor claims, not as independent evidence.",
+   "page": "2",
+   "quote": "Those performance figures are vendor-reported, workload-dependent and not treated here as independent scientific evidence."
+  },
+  {
+   "claim": "The cost that matters is the total cost of a usable evaluation inside a workflow, not just the inference price.",
+   "page": "8",
+   "quote": "The relevant economic quantity is therefore the total cost of a usable evaluative act within a workflow, not inference price alone."
+  },
+  {
+   "claim": "Machine evaluators can make correlated errors, so many judges may add little independent information (citing Kohli 2026).",
+   "page": "3",
+   "quote": "a recent study of nine frontier LLM judges found that their joint information was approximately equivalent to only two independent votes on the tested tasks"
+  },
+  {
+   "claim": "Confidence thresholds that send cases to software or to humans in effect decide who has decision rights.",
+   "page": "11",
+   "quote": "A threshold is therefore not merely a technical parameter. In an organisational workflow it can allocate attention and practical decision rights."
+  },
+  {
+   "claim": "Cheaper evaluation can change how much checking is done and where, but does not make the grounds for commitment correspondingly abundant.",
+   "page": "15",
+   "quote": "Cheaper evaluation can change the feasible density and placement of checking without making the grounds for consequential commitment correspondingly abundant."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Conceptual synthesis only; not a systematic review and not an empirical study.",
+   "page": "4",
+   "quote": "This article uses an integrative conceptual synthesis rather than a systematic review or empirical study."
+  },
+  {
+   "text": "The rebound effect has not been tested, and Jev's performance is vendor-reported and depends on the domain.",
+   "page": "4",
+   "quote": "The Jevons rebound remains a hypothesis to be tested, Jev’s current performance remains vendor-reported and domain-dependent"
+  },
+  {
+   "text": "The author says there is not enough basis for a new general theory.",
+   "page": "14",
+   "quote": "There is insufficient basis for a new general theory of evaluation abundance."
+  }
+ ],
+ "failure_modes_found": [
+  "correlated errors across machine evaluators (cited, not tested)",
+  "scaling of misspecified rubrics/criteria",
+  "evaluation of lossy representations (qualification attrition)",
+  "thresholds silently shifting decision rights",
+  "anchoring/framing of human judgement by pre-scored work"
+ ],
+ "notes_for_review": "This is a single-author perspective essay from organisation studies. It uses Jev's launch as a prompt for a conditional 'Jevons hypothesis' about how much machine evaluation organisations will use. It does not test Jev or any other decision model and reports no data; all performance information on Jev comes from TypeSafe's blog and website, which the author clearly flags as vendor claims. It is useful for the survey's framing and discussion sections (correlated judges, thresholds as decision rights, total cost versus inference price), not as evidence on decision-model accuracy."
+}

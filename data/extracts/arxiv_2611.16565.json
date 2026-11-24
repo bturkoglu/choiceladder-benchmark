@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2611.16565",
+ "title": "Look Here, Then Decide: Small Decision Models in a Harness Find Memory-Safety Vulnerabilities at Scale on Commodity GPUs",
+ "authors": [
+  "Tim De Wachter",
+  "Kyryl Volkov",
+  "Myrto Eleftheria Gkogkou",
+  "Mathieu Huysman"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4.5B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "clef-27B (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "DiffusionGemma-26B-A4B (NVIDIA NVFP4 build), used as a campaign decider",
+   "access": "open_weights",
+   "params": "25.2B total / 3.8B active",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "software security / memory-safety vulnerability discovery in C and C++",
+ "tasks_benchmarks": [
+  "CVE function set: 91 vulnerable/patched function pairs plus 246 benign functions (71 native C/C++ pairs, 200 benign)",
+  "Method study: 339 hand-labelled functions from 82 repositories (8 confirmed bugs vs 301 false positives)",
+  "Ranker evaluation at deployment prevalence: 3,199 labelled records plus 3,000 unread candidates, reweighted to 1 bug per 200",
+  "Ranking ablation on 51 campaign queues (44,121 rows, 78 confirmed findings)",
+  "Known-CVE recall set: 75 NVD memory-safety CVEs (2023-2026), seeded draw",
+  "Throughput and cost on OpenSSL (278 decisions) vs Opengrep v1.31.0",
+  "Campaign on >4,000 C/C++ repositories (4,245 reach-ranked + 1,000 fresh mined)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Used as a ranker inside a deterministic harness, Intern-Decision-4B placed the fixed function of 75 held-out public CVEs in the repository's top 25 in 21% of cases, 1.4 times as often as random order, although alone it separates vulnerable from patched code with AUC only 0.56.",
+  "page": "1",
+  "quote": "On 75 public CVEs from projects without any of our findings, the fixed function reached its repository’s top 25 in 21% of cases—1.4 times as often as under random order of the same queues."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "As a standalone classifier the 4B decision model is weak, especially against the patched version of the same function.",
+   "page": "9",
+   "quote": "Intern-Decision-4B separates vulnerable from benign functions with AUC 0.73, but a vulnerable function from its own patch with only 0.56: a fix that changes one token can leave the score almost unchanged"
+  },
+  {
+   "claim": "On the campaign's own queues the model order put many more confirmed findings in the top 10 than random order or a site-count heuristic, but the authors label this a selection-biased upper bound.",
+   "page": "11",
+   "quote": "the model’s order put 24 confirmed findings in the top 10, against 3.2 expected at random and 6 for the site-count heuristic. That is a 7.5-fold lift (95% CI 4.3–14.1)."
+  },
+  {
+   "claim": "Recall on known CVEs is lost mostly before the model ranks anything, at the localizer and cap stages.",
+   "page": "12",
+   "quote": "Almost all of the loss happens before ranking. The changed function appeared in the chunked corpus for 72 of 75 CVEs. A localizer or miner flagged it for only 29, and 18 survived the per-repository caps to be scored."
+  },
+  {
+   "claim": "Scores were not usable as a gate; above 0.7 they barely distinguished kept from discarded leads.",
+   "page": "12",
+   "quote": "inside a band already above 0.7 the score carried almost no information (mean 0.7782 for kept leads, 0.7684 for discarded ones)."
+  },
+  {
+   "claim": "The decision step runs at 9.8 decisions per second on a consumer RTX 4090, faster than on the GB10, with near-identical scores.",
+   "page": "12",
+   "quote": "the same script made the same 278 OpenSSL decisions in 25–29 s: 9.8 decisions per second on the slowest of three passes, 2.2 times the GB10, after a 97 s cold start."
+  },
+  {
+   "claim": "The campaign confirmed 187 memory-safety findings, each reproduced under AddressSanitizer and on a hardened build.",
+   "page": "13",
+   "quote": "The campaign confirmed 187 memory-safety findings. Each reproduced as an AddressSanitizer crash in a reproducer and again on a hardened build, and each was accepted in review"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Verification used stronger, unmeasured coding-agent models; a fully small-model pipeline was not tested.",
+   "page": "14",
+   "quote": "Triage and proof used separate, stronger coding-agent models; we did not measure their cost. A fully small-model pipeline is untested."
+  },
+  {
+   "text": "Small samples and labels biased toward the incumbent model.",
+   "page": "14",
+   "quote": "The method study has 8 bugs, and the ranker evaluation’s labels were chosen by the incumbent model."
+  },
+  {
+   "text": "No end-to-end cost accounting; the cost advantage over frontier search is an untested hypothesis.",
+   "page": "13",
+   "quote": "Whether a cheap search stage lowers the total cost of finding a vulnerability is therefore a hypothesis this paper motivates but does not test."
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance separation of vulnerable vs patched function (AUC 0.55-0.57 across deciders)",
+  "miscalibration at low base rate (mean stated probability 0.35 vs true rate 0.005)",
+  "threshold behaviour shifts with serving stack (recall 15% vs 20% at 0.5, same AUC)",
+  "scores uninformative within the high band above 0.7; thresholds silently dropped known bugs",
+  "fixed top-K token read can miss a label (\"No\" below top 20 tokens at temperature 1)",
+  "cascades of model judgements lost bugs (best two-stage cascade kept 3 of 8)",
+  "missing cross-function context; smart-contract trial gave 61 of 61 false positives"
+ ],
+ "notes_for_review": "Rare large-scale field application of an off-the-shelf open-weight decision model, used as a one-pass ranker inside a deterministic harness rather than as a classifier; the paper is careful to call the 7.5-fold lift a selection-biased upper bound and puts the cleaner held-out lift at 1.3-1.4x with wide CIs (recall@25 12-31%). Intern-Decision-4B is not the best classifier in its own comparison: xLAM-2-1B read as P(Yes) has higher AUC vs benign (0.773 vs 0.731) and Phi-4-mini higher vs patched (0.617), though baselines were adapted and not tested as rankers; no generative-LLM baseline was run. Evaluation is mostly single-run, not preregistered in a formal sense (selection script fixed before one run), contamination of the 2023-2026 CVEs in model training is not discussed, and corpora, harness and lead lists are withheld; CVSS severities are the authors' worst-case ratings. Authors are from Deus Rex/Cyrex, not the model vendor; NVIDIA supplied hardware."
+}

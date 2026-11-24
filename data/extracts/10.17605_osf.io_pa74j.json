@@ -1,0 +1,119 @@
+{
+ "key": "10.17605_osf.io_pa74j",
+ "title": "Dial-and-Review: a scalable, cheap and fast automated judge for medical AI answers (preregistration of the held-out test)",
+ "authors": [],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical (automated judging of medical AI answers)",
+ "tasks_benchmarks": [
+  "HealthBench meta-evaluation",
+  "When Rubrics Fail",
+  "MedVAL-Bench",
+  "CounselBench-Eval",
+  "CounselBench-Adv",
+  "Real-POCQi"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No held-out results are reported yet; the only outcome stated is from development, where no team of cheap LLMs plus decision models beat the single decision model at the same false-alarm rate (no numbers given).",
+  "page": "abstract",
+  "quote": "On new cases, no team beat the single decision model at the same false-alarm rate; team v2's deletion probe cut false alarms at equal sensitivity."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The decision models are cheap enough to run on every held-out case, at about $0.07 per 1,000 calls.",
+   "page": "abstract",
+   "quote": "The decision models run on every held-out case because they cost about $0.07 per 1,000 calls."
+  },
+  {
+   "claim": "Eight development rounds tested teams combining cheap LLMs with decision models on about 2,300 development and validation cases.",
+   "page": "abstract",
+   "quote": "eight design rounds (about 60,000 calls on about 2,300 development and validation cases) tested teams that combine cheap LLMs with decision models."
+  },
+  {
+   "claim": "In development, Jev and the frontier LLM judges disagreed on correctness in about 27% of cases.",
+   "page": "abstract",
+   "quote": "at the measured spread between Jev and the frontier judges (they differ on correctness in about 27% of cases)"
+  },
+  {
+   "claim": "The held-out pool was not shown to any judge before the registration date.",
+   "page": "abstract",
+   "quote": "the held-out pool (the remaining 80% of the test side) was never shown to any judge before 2026-10-20."
+  },
+  {
+   "claim": "Decision-model outputs on the held-out pool were collected before registration but reportedly checked only for completeness.",
+   "page": "abstract",
+   "quote": "Stage 1a outputs were checked for completeness only (calls, errors, cost). No accuracy, agreement or other outcome was computed or viewed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The study does not claim patient benefit, deployment safety, physician equivalence, or behaviour on natural errors or other tasks.",
+   "page": "abstract",
+   "quote": "Not claimed: patient benefit, safety in deployment, physician equivalence beyond the measured agreement, or behaviour on naturally occurring errors or on tasks outside these benchmarks."
+  },
+  {
+   "text": "The held-out cases come from the same benchmarks as development, so it is not an external test.",
+   "page": "abstract",
+   "quote": "The held-out pool comes from the same benchmarks, so we call it a held-out test, not an external one."
+  },
+  {
+   "text": "Non-inferiority to frontier judges is within declared margins, not equivalence.",
+   "page": "abstract",
+   "quote": "Non-inferiority means within the declared margin, not equivalence."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration (OSF) of a held-out test of a decision-only model (TypeSafe Jev 1.13) as a judge of medical AI answers, with confirmatory non-inferiority hypotheses against GPT-6.1 Sol and Claude Opus 5.5, Holm adjustment and cluster-bootstrap intervals; no held-out results exist in this record. The design is careful (frozen hashes, paired cases, both-order comparisons, contamination probes, fairness arms), but the decision-model held-out run (stage 1a) was executed before registration and the physician re-rating sample was partly drawn using Jev's own uncertainty. Development findings are asserted without numbers, authors are not listed, and code/per-case outputs are only promised with the paper. Access type for Jev (served via OpenRouter) is assumed to be API-only; parameters and base model are not stated.",
+ "evidence_level": "abstract_only"
+}

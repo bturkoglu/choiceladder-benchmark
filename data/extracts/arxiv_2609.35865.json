@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2609.35865",
+ "title": "PACT: Pairwise-Anchored Calibrated Tuning for Single-Token Typed Decisions",
+ "authors": [
+  "Yida Lin"
+ ],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Bespoke Nimble 9B (published Nimble recipe, reproduced)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "PACT adapter (own)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general schema-based typed decisions over documents (commerce, public services, education, media, supply chain, travel); plus a Tetris placement demo",
+ "tasks_benchmarks": [
+  "Nimble contrastive typed-decision training file (2,676 records, 1,338 pairs, 34 source families)",
+  "frozen 324-item holdout (162 pairs, 6 source families; Choice, Boolean, Score fields)",
+  "Tetris piece-placement demonstration (appendix, single run)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "PACT matches the published Nimble recipe in holdout accuracy (84.6% vs 85.2%, no significant difference at any seed) while giving lower position bias (flip rate 9.8% vs 13.8%) and lower ordinal error (Score MAE 0.232 vs 0.311).",
+  "page": "1",
+  "quote": "in accuracy (84.6 vs. 85.2%; McNemar p ≥ 0.50 at every seed)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Under K=4 answer-code relabelling, PACT has the lowest permutation total variation of all arms (5.6% vs 6.9% for the Nimble recipe and 7.4% for CE-only).",
+   "page": "5",
+   "quote": "(5.6% vs. 6.9% for Nimble recipe, 7.4% for CE-only and"
+  },
+  {
+   "claim": "Against a control with the same optimiser but cross-entropy only, PACT is significantly more accurate at two of three seeds and halves the seed-to-seed spread.",
+   "page": "1",
+   "quote": "is significantly more accurate at two of three seeds, halves the"
+  },
+  {
+   "claim": "Seed-matched ablations show that no individual loss term increases raw accuracy; the gains are in robustness and stability.",
+   "page": "1",
+   "quote": "no single term raises raw accuracy"
+  },
+  {
+   "claim": "A three-parameter contextual temperature fitted post hoc lowers holdout ECE in all nine multi-seed runs without changing accuracy.",
+   "page": "5",
+   "quote": "The contextual temperature lowers holdout ECE in all"
+  },
+  {
+   "claim": "Among the terms, the evidence-necessity term on certificate-verified ablated contexts has the largest effect when removed (accuracy -3.1 pp, pair accuracy -8.0 pp).",
+   "page": "7",
+   "quote": "The necessity term is the most load-bearing."
+  },
+  {
+   "claim": "The dominant remaining error is that in 24% of holdout pairs the model gives the same answer to both members, ignoring the edited fact.",
+   "page": "8",
+   "quote": "both members, i.e. it ignores the edited fact altogether—74%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The holdout is small, synthetic and model-labelled, drawn from six source families, so shared labelling errors with the training data cannot be detected.",
+   "page": "9",
+   "quote": "The holdout contains 324 synthetic, model-labelled items"
+  },
+  {
+   "text": "The pair-margin and necessity terms trust the certificate; a wrong necessity check teaches indifference where evidence actually decides.",
+   "page": "9",
+   "quote": "LNR and LCF trust the certificate: a wrong necessity check"
+  },
+  {
+   "text": "Ablations use a single seed each, so per-term claims are only directional; all results concern one base model, one scale and one adapter rank.",
+   "page": "9",
+   "quote": "The ablations use one seed each, so per-term claims are"
+  }
+ ],
+ "failure_modes_found": [
+  "answer-code position/option-order bias (reduced but not removed)",
+  "ignoring the edited decisive fact (same answer to both pair members in 24% of pairs)",
+  "overconfidence of raw logits; confident errors (28% of errors at confidence >= 0.9)",
+  "unstable contextual-temperature slopes across seeds",
+  "post-hoc temperature slightly worsens selective risk (AURC)",
+  "checkpoint-selection noise: best selection-split NLL gives worst holdout accuracy",
+  "worse than baseline on Choice and Boolean fields while better on Score fields"
+ ],
+ "notes_for_review": "The paper proposes a loss for fine-tuning a single-token logit-readout decision model (Nimble on Qwen3.5-9B) using contrastive pairs, answer-code permutations, evidence-ablated contexts and an ordinal cost. It reports honestly that accuracy does not improve over the reproduced published recipe, which is also better calibrated; gains are in position bias, ordinal error and seed stability. Evidence is modest: 3 seeds on a 324-item synthetic, model-labelled holdout, with single-seed ablations; falsification criteria were written before the runs but not formally preregistered. PACT costs about five times more training time than the published recipe, with unchanged serving cost; the Tetris appendix is a single unreplicated demonstration."
+}

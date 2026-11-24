@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_23221455",
+ "title": "System-One Control Bench",
+ "authors": [],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiClass",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (sequential gridworld puzzles)",
+ "tasks_benchmarks": [
+  "System-One Control Bench v1.0: 100 frozen grid puzzles, ten conditions, five move rules",
+  "495-position exam"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The repository description introduces a benchmark of 100 frozen grid puzzles and a 495-position exam for non-generative decision models, but reports no result numbers.",
+  "page": "abstract",
+  "quote": "Benchmark version 1.0: 100 frozen puzzles, ten conditions, five move rules, and a 495-position exam."
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The benchmark tests whether non-generative decision models that pick from a list of options can guide an agent through grid puzzles.",
+   "page": "abstract",
+   "quote": "a benchmark that asks whether non-generative decision models, which choose from a list of options instead of writing an answer, can guide an agent through 100 grid puzzles."
+  },
+  {
+   "claim": "All recorded games are released and every table and figure can be recomputed without API calls.",
+   "page": "abstract",
+   "quote": "Data: every recorded game behind the report is in benchmarks/ and exam/; analysis/ recomputes every table and figure without API calls."
+  },
+  {
+   "claim": "Decision models are compared with generative LLMs (including a reasoning variant) and four programmed baselines.",
+   "page": "abstract",
+   "quote": "Players: Jev, Laya, GLiClass, Qwen3.5-4B, Gemma 4 26B, DeepSeek V4.1 Flash (with and without reasoning), and four programmed baselines."
+  },
+  {
+   "claim": "A public leaderboard accepts new model submissions.",
+   "page": "abstract",
+   "quote": "Website and leaderboard: https://socb.dev"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Abstract-only record (Zenodo description); the attached report main.pdf was not available, so no results, metrics or failure modes can be extracted. The contribution is a sequential, agent-control benchmark for decision models with released game logs and offline recomputation, which is unusual in this literature. Authors and affiliations are not given in the text, so vendor affiliation cannot be judged; the full report should be retrieved before any outcome is cited.",
+ "evidence_level": "abstract_only"
+}

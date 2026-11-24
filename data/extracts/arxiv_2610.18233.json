@@ -1,0 +1,186 @@
+{
+ "key": "arxiv_2610.18233",
+ "title": "Consider, Then Choose: Order-Invariant Decisions in System One Models",
+ "authors": [
+  "Jianguo Huang",
+  "Yao Long Teng",
+  "Yanchen Deng",
+  "Bo An"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Qwen3-8B read out as decision model",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Gemma 4 12B read out as decision model",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Torchcast 12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "Kev 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Intern-Decision 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Tev1 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Qwen3.5-35B-A3B / Qwen3.5-9B as classifier in computer-use agent",
+   "access": "open_weights",
+   "params": "35B-A3B; 9B",
+   "base_model": "Qwen3.5"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general; agents/tool gating (computer-use agent)",
+ "tasks_benchmarks": [
+  "Banking20 (20-intent subset of BANKING77)",
+  "20 Newsgroups",
+  "MMLU-Pro",
+  "Typed Decisions",
+  "JevBench (public items)",
+  "OSWorld (316 tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Qwen3-8B, averaged over five datasets, Runoff changes 0.0% of answers under shuffling against 11.6% for AnyJev cyclic averaging and 22.8% for Listwise, with 65.8% accuracy against 66.8% and 63.5%.",
+  "page": "6",
+  "quote": "Runoff (ours) 76.7        0.0    68.3     0.0   51.6    0.0   64.2    0.0    68.3    0.0    65.8    0.0"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Option-order dependence grows with the number of options: for Qwen3-8B with Listwise, the flip rate rises from 4.7% at K=2 to 17.0% at K=20 on Banking20.",
+   "page": "3",
+   "quote": "4.7% at K=2 to 17.0% at K=20 on Banking20"
+  },
+  {
+   "claim": "Flips mostly happen among the model's top three pointwise options; in over 90% of flips at least one of the two answers is such a candidate.",
+   "page": "4",
+   "quote": "As Table 1 shows, in over 90% of the flips at least"
+  },
+  {
+   "claim": "On closed APIs Runoff leaves small residual flips caused by API nondeterminism: Jev 1.13 and Mercury Decide go from 5.3% and 9.8% to 0.9% and 1.4%.",
+   "page": "6",
+   "quote": "flip rate from 5.3% and 9.8% to 0.9% and 1.4%"
+  },
+  {
+   "claim": "Fine-tuned System One decision models are not order-invariant; their native answers change under shuffling and Runoff removes this without retraining.",
+   "page": "6",
+   "quote": "Jev. Overall, training a model for decisions does"
+  },
+  {
+   "claim": "Averaged over the five datasets, Runoff is about 2.1 times faster than AnyJev on both open models, but slower than single Listwise and slightly slower than AnyJev with few options.",
+   "page": "7",
+   "quote": "is 2.1 times faster than AnyJev on both models,"
+  },
+  {
+   "claim": "In a computer-use agent on OSWorld, Runoff solves more tasks than native decisions: 27 vs 21 with Qwen3.5-35B-A3B and 14 vs 9 with Qwen3.5-9B (single run).",
+   "page": "7",
+   "quote": "decisions with both models: 27 against 21"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Invariance assumes the model answers identical requests identically; nondeterministic closed APIs keep a few flips.",
+   "page": "8",
+   "quote": "The invariance of Runoff assumes that the model"
+  },
+  {
+   "text": "Runoff addresses only option order, not other biases such as preference for certain option names.",
+   "page": "8",
+   "quote": "Runoff also addresses only the order of the options,"
+  },
+  {
+   "text": "On reasoning questions (MMLU-Pro) the consideration set more often misses the correct answer and Runoff trails cyclic averaging by a few points.",
+   "page": "2",
+   "quote": "main limitation is reasoning questions, where the"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in all tested System One models (open, closed, fine-tuned)",
+  "position bias toward the first-listed option",
+  "flip rate grows with number of options and with pointwise uncertainty while listwise confidence stays high (overconfidence)",
+  "arrangement of ruled-out options changes the answer",
+  "closed-API nondeterminism for identical requests",
+  "consideration set misses gold answer on reasoning questions"
+ ],
+ "notes_for_review": "A training-free two-stage readout (pointwise yes/no scoring to keep a shortlist, then listwise decisions over cyclic shifts of that shortlist) that is order-invariant by construction for deterministic models. Evidence is broad (ten decision models, five datasets, an OSWorld agent test), but each setting uses one shuffle per question and one agent run, with no confidence intervals or statistical tests. Accuracy is slightly below AnyJev on the open models (65.8 vs 66.8 on Qwen3-8B) and it is slower than AnyJev when there are few options. Two fine-tuned models were trained on BANKING77, which contains Banking20, and the authors flag this."
+}

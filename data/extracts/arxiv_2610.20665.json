@@ -1,0 +1,179 @@
+{
+ "key": "arxiv_2610.20665",
+ "title": "The World Won't Wait: Evaluating and Teaching Agents Under a Live Clock",
+ "authors": [
+  "Ningxin Pan",
+  "Hanyu Li",
+  "Yeqing Shen",
+  "Ning Ding",
+  "Yehui Tang",
+  "Wentao Zhang"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Open-Jev-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "mini-Jev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiClass Instruct-Large v1.0",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decision-model-preview (Alibaba Cloud)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (real-time game control)",
+ "tasks_benchmarks": [
+  "RealtimeBench (180 tasks): Mario, Snake, Tetris, Temple, River, Bird",
+  "Paused / Current / 1.5x / 2x clock conditions",
+  "TORSI guidance adaptation vs ACE, AHE, GEPA"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under a live clock Jev scores 13.51 vs GPT-6.1-sol's 1.51 (0-100 progress), and two TORSI rounds of offline teacher guidance raise Jev's average test score from 13.51 to 24.19.",
+  "page": "1",
+  "quote": "Two rounds raise Jev’s average test score from 13.51 to 24.19 on a 0–100 progress scale, improving all six game types."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "When the game is paused during inference, the slow reasoning LLM beats the decision model Jev in most game types.",
+   "page": "2",
+   "quote": "GPT-6.1-sol, which takes about 19 seconds per response, outperforms Jev, a faster decision model, in five of six game types when games are paused."
+  },
+  {
+   "claim": "Under the live clock the ranking flips: GPT-6.1-sol averages 1.51 and Jev 13.51.",
+   "page": "5",
+   "quote": "but under the live clock its mean score is 1.51 versus Jev’s 13.51"
+  },
+  {
+   "claim": "Decision models answer in under one second on average but reach at most 16.62 on the progress scale.",
+   "page": "8",
+   "quote": "Decision-model mean scores range from 1.65 to 16.62, with mean response latencies below one second."
+  },
+  {
+   "claim": "Speed-oriented generative LLMs (MiMo Ultra Speed, DeepSeek Flash) also make little progress live.",
+   "page": "8",
+   "quote": "Even these speed-oriented LLMs achieve limited progress under these real-time evaluation conditions."
+  },
+  {
+   "claim": "TORSI gives a higher adopted test score than adapted ACE, AHE and GEPA, though the budgets are not matched.",
+   "page": "9",
+   "quote": "TORSI achieves the highest adopted mean test score, 24.19, compared with 13.22 for ACE, 16.59 for AHE, and 14.52 for GEPA"
+  },
+  {
+   "claim": "Guidance built with Jev and applied unchanged improves average scores for other decision models and MiMo.",
+   "page": "10",
+   "quote": "StartLux 4B’s mean score rises from 12.22 to 25.05, StartLux 27B’s from 16.62 to 20.43, and MiMo’s mean score from 5.95 to 7.30."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Adaptation methods are compared without matched budgets or editable components.",
+   "page": "9",
+   "quote": "Editable components and search configurations differ (Appendix B.1), so this comparison evaluates the adapted configurations without matched budgets."
+  },
+  {
+   "text": "Teacher practice needs saved or resettable states, so the method may not carry over to physical or irreversible settings.",
+   "page": "10",
+   "quote": "TORSI relies on saved states or resettable environments for teacher practice."
+  },
+  {
+   "text": "Transfer is tested only on the same environments, produces some regressions, and covers only two rounds.",
+   "page": "10",
+   "quote": "Cross-model transfer retains the same environments and produces some game-specific regressions; it does not establish transfer to unseen environments or sustained improvement over many rounds."
+  }
+ ],
+ "failure_modes_found": [
+  "stale actions under inference latency (action age exceeds game tick)",
+  "score drop under faster clocks for all models",
+  "long latency tails (MiMo P95 13.64 s in Mario)",
+  "game-specific regressions when guidance is transferred (StartLux 27B Tetris, Temple)",
+  "round-2 guidance regresses Mario and Temple and is rejected by the validation gate"
+ ],
+ "notes_for_review": "The paper adds a live-clock game benchmark (180 tasks, six games) where several decision models (Jev, Clef, StartLux, Jev variants, GLiClass) are compared with generative LLMs under identical structured observations and legal-choice menus. Decision models win under the live clock mainly because of latency, while GPT-6.1-sol wins when games are paused, so the result is about timing rather than decision quality. Absolute scores stay low (best untuned average 16.62/100). There are no CIs or significance tests, Table 1 run counts are unclear (TORSI tables use three runs), ablation and method-comparison budgets are not matched, and observations are structured text rather than pixels. A release of tasks, guidance and logs is described, but no URL is given."
+}

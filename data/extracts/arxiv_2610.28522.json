@@ -1,0 +1,247 @@
+{
+ "key": "arxiv_2610.28522",
+ "title": "DecisionPivot: A Diagnostic Benchmark for Decision Models in LLM Systems",
+ "authors": [
+  "Xialie Zhuang",
+  "Mingcong Lei",
+  "Zunhai Su",
+  "Ri Liu",
+  "Jianjin Li",
+  "Peixian Ma",
+  "Jia Pan",
+  "Ngai Wong",
+  "Guanhua Chen",
+  "Chuan-Wei Kuo"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "StartLux-Decision-27B-Instant (SL-27B Instant)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-27B-AutoThink (SL-27B AutoThink)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13 (hosted reference, jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jebadiah 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef flash",
+   "access": "open_weights",
+   "params": "9.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decision 2.0 Vega",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Decision 3.0 d3",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Blink v0.3",
+   "access": "open_weights",
+   "params": "26B-A4B",
+   "base_model": "Gemma-4-26B-A4B-it"
+  },
+  {
+   "name": "Xor 1.0",
+   "access": "open_weights",
+   "params": "26B-A4B",
+   "base_model": "Gemma-4-26B-A4B-it"
+  },
+  {
+   "name": "GEV-26B-Decide",
+   "access": "open_weights",
+   "params": "26B-A4B",
+   "base_model": "Gemma-4-26B-A4B-it"
+  },
+  {
+   "name": "Bespoke Nimble 9B v3",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Hopper 12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma-4-12B-it"
+  },
+  {
+   "name": "H2O-Lightning-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "d1-3B",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "LFM2.5-VL-3B"
+  },
+  {
+   "name": "Strands decider 2B v21",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking",
+  "score"
+ ],
+ "domain": "general (LLM-system decisions: routing/answerability, guardrails, output verification, agents/tool gating, reasoning classification, data pipelines, search and matching)",
+ "tasks_benchmarks": [
+  "DecisionPivot core track (13 generated families, 7,800 items: answerable_facts, perm_inherit, policy_case, log_count_check, sched_conflict, state_goal, toolcall_valid, triage_order, clause_change, dep_resolve, ledger_reconcile, record_rule, filter_match)",
+  "DecisionPivot reference track (35 public test sets, 32,233 items, e.g. AmbigQA, SelfAware, Aegis 2.0, XSTest, BIPIA, JailbreakBench, LLMBar, JudgeBench, RewardBench, RewardBench 2, ProcessBench, SQuAD 2.0, BFCL relevance, Mind2Web, AgentRewardBench, CUAD, FOLIO, LegalBench, PrimeVul, NevIR, PAWS, BEIR NFCorpus/SciFact reranking)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Two 27B decision models only 2.6 points apart on the public reference track reach 70.1% and 44.2% contrast-group (pair) accuracy on the core track.",
+  "page": "1",
+  "quote": "two 27B models separated by only 2.6 points on the reference track achieve contrast-group accuracies of 70.1% and 44.2%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Perplexity Decider ranks the positive member of a binary contrast pair higher in 92.3% of pairs but gets both members right in only 74.1%.",
+   "page": "14",
+   "quote": "Across 2,400 contrast pairs from eight binary task families, Perplexity Decider assigns a higher probability of yes to the positive member in 92.3% of pairs, yet correctly classifies both members in only 74.1%."
+  },
+  {
+   "claim": "Kev 27B and JEV-27B have nearly identical item accuracy but different reliability of high-confidence predictions.",
+   "page": "11",
+   "quote": "Among predictions with confidence at least 0.90, Kev 27B achieves 93.8% accuracy on 34.1% of items, compared with 88.9% accuracy on 47.4% of items for JEV-27B"
+  },
+  {
+   "claim": "Almost half of the 40 decision models fall below the uniform-guess baseline on pair accuracy, and most do at the hardest level.",
+   "page": "9",
+   "quote": "Of the 40 evaluated decision models, 19 fall below the 16.1% uniform-guess baseline in overall pair accuracy, while 30 fall below 16.1% at difficulty level 3."
+  },
+  {
+   "claim": "A general chat model with more reasoning effort reaches higher pair accuracy on a 1,296-item subset than its lowest setting and than the one-pass decision models.",
+   "page": "13",
+   "quote": "GLM-5.3 achieves 93.5% [91.7, 95.3] pair accuracy at the higher setting, compared with 81.5% [78.4, 84.6] at its lowest setting"
+  },
+  {
+   "claim": "Small aggregate changes under input variants hide many changed individual predictions.",
+   "page": "15",
+   "quote": "Across the broader input-presentation study, pair-accuracy changes range from −2.2 to +2.2 points, while natural wording changes up to 20.7% of predictions"
+  },
+  {
+   "claim": "Repeating the AutoThink run gives almost the same aggregate score but changes some individual answers.",
+   "page": "13",
+   "quote": "A second AutoThink run achieves 87.2% core pair accuracy, close to the original 86.9%, while changing 5.6% of individual answers."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The benchmark and the top-ranked StartLux models come from the same team, so independent evaluation is needed.",
+   "page": "15",
+   "quote": "As DecisionPivot and StartLux-Decision are developed by the same team, independent evaluation and additional case designs would provide valuable complementary evidence."
+  },
+  {
+   "text": "Most evaluations are single runs, and the input-sensitivity tests use older version-1.0 items.",
+   "page": "15",
+   "quote": "Most evaluations use a single run, and input-sensitivity analyses are based on version-1.0 items."
+  },
+  {
+   "text": "Training overlap can only be filtered for the authors' own models.",
+   "page": "15",
+   "quote": "Training-data overlap cannot be fully assessed for models without detailed training records; our filtering addresses detected overlap in our own models."
+  }
+ ],
+ "failure_modes_found": [
+  "correct probability ordering but both pair members on the same side of 0.5 (threshold miscalibration)",
+  "near-zero pair accuracy on arithmetic (price/discount) and current-time contrasts for one-pass models",
+  "steep decline with case size/complexity (difficulty level 3)",
+  "asymmetric errors: low accuracy on cases with no planted problem (false rejections)",
+  "high-confidence errors (up to 33.2% of errors at confidence >= 0.90)",
+  "prediction flips under option reordering, paraphrase, irrelevant sentences and natural wording (up to 20.7%)",
+  "input-length/option-count limits causing missing predictions",
+  "shortcut cues in public sets (content-blind rule 73.0% on llmbar) and partial-information shortcuts (schema-only check 91.7% on toolcall_valid)"
+ ],
+ "notes_for_review": "New diagnostic benchmark with generated contrast groups whose answers are checked by independently written solvers, plus 35 converted public sets; it evaluates 40 decision models and 14 general models on pair accuracy, pair direction, calibration error and selective coverage at 5% error, with bootstrap intervals. The evidence on the gap between item accuracy and pair/group correctness is broad and well documented, but most runs are single, input-sensitivity uses version-1.0 items, and selective coverage is retrospective. The authors' own StartLux models rank first and the authors acknowledge the conflict; readouts differ across models (decision heads, option-key probabilities, stated JSON probabilities), so the confidence comparisons are not uniform. The source text supplied ends partway through Appendix D, so Tables D9-D10 (general-model results) and Appendices E-F could not be checked."
+}

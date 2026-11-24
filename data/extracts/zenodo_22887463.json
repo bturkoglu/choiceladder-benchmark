@@ -1,0 +1,94 @@
+{
+ "key": "zenodo_22887463",
+ "title": "Beyond Generative LLMs: The Emerging AI Decision Layer",
+ "authors": [],
+ "date": "2026-09-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No empirical result; the note proposes a layered architecture in which a Decision Orchestration Layer routes each decision to rules, encoders, decision models, small LMs, or frontier generative models.",
+  "page": "abstract",
+  "quote": "a Decision Orchestration Layer determines which level of intelligence is appropriate for each decision"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "In many agent architectures one generative LLM is used for selection, classification, ranking, completion checks, routing and escalation, not only generation.",
+   "page": "abstract",
+   "quote": "The same model that writes an answer is often asked to select a tool, classify a request, rank documents, decide whether a task is complete, choose the next worker, check an output, and determine whether to escalate."
+  },
+  {
+   "claim": "Many of these operations do not need language generation or complex reasoning.",
+   "page": "abstract",
+   "quote": "These are different computational problems: some require language generation and complex reasoning, and many do not."
+  },
+  {
+   "claim": "The note proposes treating rules, encoders, specialized decision models, small LMs and frontier models as separate computational primitives.",
+   "page": "abstract",
+   "quote": "deterministic rules, encoder models, specialized decision models, small language models, and frontier generative models are treated as separate computational primitives"
+  },
+  {
+   "claim": "Jev takes program state and predefined questions and returns typed decisions with probabilities and confidence.",
+   "page": "abstract",
+   "quote": "it accepts program state and predefined questions, then returns typed decisions with probabilities and confidence"
+  },
+  {
+   "claim": "The note does not classify Jev as an encoder model because its architecture is not publicly disclosed, and the argument does not depend on Jev.",
+   "page": "abstract",
+   "quote": "TypeSafe has not publicly disclosed enough architectural detail to classify Jev as an encoder model, so this note does not make that assumption , the broader argument is independent of Jev."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's architecture is not publicly disclosed enough to classify it.",
+   "page": "abstract",
+   "quote": "TypeSafe has not publicly disclosed enough architectural detail to classify Jev as an encoder model"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A technical/position note arguing for a routing layer that sends each agent decision to the cheapest adequate primitive, with Jev cited as an example of a typed-decision model. The abstract reports no experiments, benchmarks, or numbers, so it supports only framing, not effectiveness claims. Authors and affiliation are not given in the supplied text, so vendor affiliation cannot be judged. The note is explicit that Jev's internals are undisclosed."
+}

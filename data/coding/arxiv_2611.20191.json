@@ -1,0 +1,38 @@
+{
+ "key": "arxiv_2611.20191",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "ordinal_or_score_collapse",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "TDM-Gauntlet",
+  "XSTest",
+  "FactPICO",
+  "TREC-COVID",
+  "CLINC150",
+  "HWU64",
+  "ATIS",
+  "BANKING77",
+  "HateXplain",
+  "Implicit Hate",
+  "MATRES",
+  "TB-Dense",
+  "LifeTox",
+  "EZ-STANCE",
+  "LegalSeg",
+  "MedReadMe",
+  "MADE",
+  "TRAM",
+  "DREsS"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

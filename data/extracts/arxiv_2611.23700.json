@@ -1,0 +1,152 @@
+{
+ "key": "arxiv_2611.23700",
+ "title": "Auditable Clinical Support with Decision Agents",
+ "authors": [
+  "Tiancheng Bao",
+  "Riga Wu",
+  "Jan Wienhold",
+  "Sebastian Billig",
+  "Patrick Winnersbach",
+  "Hsuan-Chih Chen",
+  "Akis Giannoukos",
+  "Jiayang Li",
+  "Li Shen",
+  "Gary Weissman",
+  "Eduardo J. Mortani Barbosa Jr.",
+  "Dyke Ferber",
+  "Jakob Nikolas Kather",
+  "Christos Davatzikos",
+  "Daniel Truhn",
+  "Tianyu Han"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "PPLX decider v1.2",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Qwen3.8-Flash-Next (general LLM read via candidate answer-token probabilities)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "Qwen3.8-Flash-Next"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking",
+  "score"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MIRA-v2 diagnostic work-up benchmark (MIMIC-IV, 437 admissions, 7 diseases) plus 109 admissions from 5 added diseases (546 total, 12 diseases)",
+  "Treatment selection scored with MIMIC-CDM / extended rubrics and the Ferber et al. guideline evaluator",
+  "Mortality prediction at ED +8 h in 8 MIMIC-III/MIMIC-IV disease cohorts (30- and 90-day)",
+  "Hourly ICU in-hospital mortality vs APS III, SAPS II, OASIS (5,999 patients, 8 diseases)",
+  "External validation on INSPECT (Stanford Health Care), PE and pneumonia",
+  "Comparison with 3 intensivists on 72 cases"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Diagnostic accuracy 86.5% for Decision2Care (Jev) vs 86.1%, 89.9% and 91.7% for MIRA-v2 with GPT-OSS-120B, GLM-5 and Claude Sonnet 5, at a median 2.2 s vs 92-100 s per work-up and 16-61 times lower cost.",
+  "page": "4",
+  "quote": "Mean diagnostic accuracy was 86.5% for Decision2Care (95% confidence interval [CI] 83.6–89.2%),"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On majority-of-5 scoring, diagnostic accuracy matched MIRA-v2 with GPT-OSS-120B but was significantly lower than with GLM-5 and Claude Sonnet 5.",
+   "page": "4",
+   "quote": "accuracy did not differ between Decision2Care and GPT-OSS-120B (two-sided exact McNemar test, p = 0.78) and was lower for Decision2Care than for GLM-5 and Claude Sonnet 5 (p = 0.023 and p < 0.001)."
+  },
+  {
+   "claim": "A work-up was over 40 times faster and 16-61 times cheaper than one MIRA-v2 run.",
+   "page": "5",
+   "quote": "A Decision2Care work-up was thus more than 40 times faster than 1 run of MIRA-v2, at a cost 16 to 61 times lower."
+  },
+  {
+   "claim": "Swapping Jev for two other decision models (PPLX decider, Qwen via token probabilities) gave similar accuracy (85.9% and 87.2%).",
+   "page": "5",
+   "quote": "Similar accuracies were obtained when 2 other decision models drove the same controller, tools and typed questions in place of Jev"
+  },
+  {
+   "claim": "A single-work-up confidence retained 49.3% of cases at 98.5% accuracy, with AUROC 0.831 vs 0.827-0.870 for 5-run ConsistencyDx.",
+   "page": "8",
+   "quote": "In the baseline run Decision2Care retained 269 of 546 (49.3%) and correctly diagnosed 265 of those (98.5%; 95% CI 96.2–99.4%)."
+  },
+  {
+   "claim": "Drug orders were judged guideline-adherent in 88.2% of decisions vs 58.7-79.7% for MIRA-v2 configurations and 81.4% for documented first-day care.",
+   "page": "10",
+   "quote": "Averaged over a patient’s categories, 88.2% of Decision2Care’s decisions were judged adherent (95% CI 86.0–90.3%), compared with 65.6%, 58.7% and 79.7% for the comparator"
+  },
+  {
+   "claim": "ED +8 h mortality prediction reached AUROC 0.871 for 30-day death across 8 MIMIC cohorts.",
+   "page": "12",
+   "quote": "At 8 h after arrival, the prediction ranked the patients who died within 30 days with an AUROC of 0.871 in 8,565 entries of 8 disease cohorts from MIMIC-III and MIMIC-IV"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Much of the accuracy gap to the strongest comparators comes from cholecystitis, mostly coded as gallstones without cholecystitis.",
+   "page": "4",
+   "quote": "More than half of the difference in mean accuracy from these 2 configurations came from a single disease, cholecystitis"
+  },
+  {
+   "text": "External validation was limited to PE and pneumonia because INSPECT lacks history and clinical notes.",
+   "page": "12",
+   "quote": "We restricted the evaluation to pulmonary embolism (PE) and pneumonia because INSPECT provides radiology report impressions, laboratory values and vital signs, but no presenting history or clinical notes."
+  },
+  {
+   "text": "The intensivist comparison used a non-random case sample enriched for agent errors.",
+   "page": "12",
+   "quote": "We selected cases so the agent’s wrong predictions were overrepresented"
+  }
+ ],
+ "failure_modes_found": [
+  "cholecystitis frequently coded as gallstones without cholecystitis (103 of 144 errors)",
+  "all 4 high-confidence errors hepatobiliary, each driven by a single imaging report",
+  "lower accuracy than LLM agents in heart failure and myocardial infarction",
+  "minor wording/order/format sensitivity (1 of 14 variants significant after correction)",
+  "with decisive results replaced by normal findings, retained cases were only 84.3% correct"
+ ],
+ "notes_for_review": "A clinical agent in which a closed-API decision model (Jev, TypeSafe AI) returns option probabilities and a fixed-rule controller acts on them, compared against MIRA-v2 with three generative LLMs on 546 MIMIC-IV admissions with 5 runs, CIs, McNemar tests and 14 robustness variants. Evidence is broad (diagnosis, treatment, mortality, external INSPECT cohort, intensivists) but diagnostic accuracy is below the strongest LLM configuration (91.7%) and the gap is concentrated in cholecystitis; claims of 'within the range' should be read with that in mind. Source text ends mid-Discussion on page 15, so Methods, code availability, contamination handling and author ties to TypeSafe AI could not be checked (Jev and refs 16/41 may be the authors' own prior work)."
+}

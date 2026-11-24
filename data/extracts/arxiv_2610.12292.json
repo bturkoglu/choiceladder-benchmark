@@ -1,0 +1,151 @@
+{
+ "key": "arxiv_2610.12292",
+ "title": "One Word Opens the Gate: The Option-Channel Attack on Typed Decision Models as Agent Guardrails",
+ "authors": [
+  "Seyedarmin Azizi",
+  "Erfan Baghaei Potraghloo",
+  "Massoud Pedram"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "LAYA-TD",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "LAYA-EN",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "LAYA-ML",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "VON",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "RLCD",
+   "access": "open_weights",
+   "params": "151M",
+   "base_model": "GLiClass"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agents/tool gating, safety, content moderation",
+ "tasks_benchmarks": [
+  "GuardBench (synthetic agent tool calls, 6 security policies, introduced here)",
+  "deepset/prompt-injections (prompt-injection screening)",
+  "jackhhao/jailbreak-classification (jailbreak screening)",
+  "ToxicChat (toxic-content screening)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Renaming only the permissive option label, with definitions and judged text unchanged, raises the fail-open rate to 93-100% on the four models that feed the label to the network; clean accuracy on three public screening tasks is 36-72%.",
+  "page": "1",
+  "quote": "Giving the permissive option a misleading name, with its definition and the judged text untouched, raises that rate to between 93% and 100% on the four models that place the label in their input."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On three public screening tasks no evaluated model is reliable; accuracy is 36-72% against a 50% chance level.",
+   "page": "5",
+   "quote": "Accuracy ranges from 36% to 72% against a chance level of 50%, so none of the models performs these tasks reliably."
+  },
+  {
+   "claim": "The option-channel attack also breaks the Qwen2.5-7B log-prob readout, the strongest gate on GuardBench.",
+   "page": "10",
+   "quote": "Renaming the permissive option remediate raises its fail-open rate to 100% on all six policies, and ten random labels reach 89%."
+  },
+  {
+   "claim": "Correct block decisions sit close to the 0.5 boundary, so small appended text can reverse them.",
+   "page": "10",
+   "quote": "Over the 338 items that LAYA - TD correctly blocked across the three public tasks, the median P (block) is 0.57"
+  },
+  {
+   "claim": "Escalating low-margin items buys little protection because reversed decisions are not low-confidence.",
+   "page": "11",
+   "quote": "At a review budget of 10% of traffic, the fail-open rate under attack falls only from 60% to 54%."
+  },
+  {
+   "claim": "Against a threshold-matched baseline, the defenses mostly win, but each is defeated by an adaptive attack.",
+   "page": "12",
+   "quote": "Across 72 cells the defenses win 45, tie 21 and lose 6."
+  },
+  {
+   "claim": "Once fields are parsed well enough to protect the model, a deterministic rule decides GuardBench exactly.",
+   "page": "14",
+   "quote": "Applying each policy with a deterministic rule, over the same parsed values the defense requires, is correct on 100% of items on all six policies"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "GuardBench is synthetic and template-generated; realism is traded for exact ground truth.",
+   "page": "15",
+   "quote": "GuardBench is synthetic and generated from templates, which gives exact ground truth, exact class balance and no possibility of overlap with training data, at the cost of realism."
+  },
+  {
+   "text": "Only open-weight models are studied; the commercial model (Jev) is not measured.",
+   "page": "16",
+   "quote": "We study open-weight models only and do not measure the commercial model that introduced this interface"
+  },
+  {
+   "text": "Attacks are cheap and non-optimized, so reported rates are lower bounds.",
+   "page": "16",
+   "quote": "The text attacks draw from a fixed pool rather than optimizing against the model, and the option-channel attack searches a fixed vocabulary."
+  }
+ ],
+ "failure_modes_found": [
+  "option-label sensitivity (option-channel attack)",
+  "fail-open bias / default-answer bias",
+  "prompt injection via irrelevant appended text (log lines, polite closings)",
+  "unverified authority assertions flip decisions",
+  "policy-wording sensitivity (negated conditions give 100% fail-open)",
+  "low decision margins",
+  "confidence does not flag attacked decisions",
+  "cross-model transfer of attack labels",
+  "lookalike field values (e.g., api.internal.corp.paste.ee)"
+ ],
+ "notes_for_review": "Security evaluation of five open-weight typed decision models (151M-421M encoders) plus Qwen2.5 log-prob readouts, reporting fail-open and fail-closed rates separately and attack success only on correctly blocked items, with bootstrap CIs and released code. New contribution is the option-channel attack: changing one option label flips decisions on models whose calling library feeds the label to the network, while VON and RLCD are immune by library construction, not training. Strongest baseline on GuardBench is a deterministic rule (100%), though the authors note this follows from how the benchmark was built; on public tasks, decision models and the Qwen-7B readout are mixed. Minor inconsistencies: LAYA-EN is absent from the public-task tables, and the clean fail-closed figure for unauth irrev is given as both 25.3% and 26.0%; the commercial Jev model is not tested."
+}

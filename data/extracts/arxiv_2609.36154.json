@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2609.36154",
+ "title": "More Features Are Not More Evidence: Limits of Training-Free Human Activity Recognition with Jev",
+ "authors": [
+  "Orhan Konak"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe AI System One Model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "wearable sensing / human activity recognition (accelerometer windows)",
+ "tasks_benchmarks": [
+  "WISDM smartwatch accelerometer (UCI507), 18 classes, 900 windows",
+  "UCI341/HAPT smartphone acceleration, 6 classes, 300 windows",
+  "PAMAP2 hand/wrist accelerometer, 12 classes, 600 windows",
+  "three deterministic representations R1 (20 features), R2 (32 features), R3 (semantic rendering + R2)",
+  "post-hoc linear probability fusion with Random Forest"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's best representation (R3) reached macro-F1 0.038 (WISDM), 0.118 (UCI341) and 0.089 (PAMAP2), against 0.686 to 0.907 for supervised RF, SVM and 1D-CNN models on the same windows.",
+  "page": "1",
+  "quote": "datasets, compared with 0.686 to 0.907 for the supervised models."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Adding numerical features (R1 to R2) lowered Jev macro-F1 on every dataset, and R2 predictions collapsed almost entirely to 'walking'.",
+   "page": "6",
+   "quote": "R2 contains all R1 features, yet Jev macro-F1 decreases on every"
+  },
+  {
+   "claim": "The Claude Sonnet 5 generative baseline had higher point estimates than Jev in all nine dataset-representation pairs, though both were far below the supervised models.",
+   "page": "7",
+   "quote": "Jev’s point estimates remain below Claude’s across all nine dataset–representation pairs and far below the supervised references."
+  },
+  {
+   "claim": "All Jev choices were valid, but 86 of 5,400 probability vectors failed the validity check, and the valid probabilities were poorly calibrated (R3 ECE 0.25, 0.35, 0.13).",
+   "page": "6",
+   "quote": "All 5,400 Jev choices are valid, but 86 probability vectors fail the"
+  },
+  {
+   "claim": "Jev had a median latency of about 0.3 s against about 1.5 s for Claude, and the full 5,400-request run cost USD 0.28 against USD 12.82 for Claude.",
+   "page": "8",
+   "quote": "Jev’s nine condition-level medians span 0.291–0.300 s, compared"
+  },
+  {
+   "claim": "A small post-hoc fusion gain over RF on WISDM did not replicate on UCI341 or PAMAP2.",
+   "page": "11",
+   "quote": "gain does not replicate on UCI341 or PAMAP2 and therefore does"
+  },
+  {
+   "claim": "The authors conclude that the sensor-to-model representation should be evaluated as part of the model, not treated as neutral preprocessing.",
+   "page": "11",
+   "quote": "partially recover it. This shows that the sensor-to-model interface"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one response per case, one Jev version and one prompt were evaluated; option order, prompt wording and version variability were not tested.",
+   "page": "11",
+   "quote": "and one completed response per case. We do not assess alternative"
+  },
+  {
+   "text": "The public HAR benchmarks may have been in proprietary pretraining data.",
+   "page": "11",
+   "quote": "known; public benchmark contamination cannot be excluded [7]."
+  },
+  {
+   "text": "R3 changes semantics, redundancy and serialization at once, so the R3 recovery cannot be attributed to semantic text.",
+   "page": "5",
+   "quote": "establish an isolated causal effect of semantics, nor support claims"
+  }
+ ],
+ "failure_modes_found": [
+  "single-class collapse when more numerical features were given (R2 predicts 'walking' for nearly all windows)",
+  "miscalibration / overconfidence (mean max probability well above argmax accuracy)",
+  "invalid probability vectors (86 of 5,400)",
+  "native choice disagrees with probability argmax (96 cases)",
+  "sensitivity to input representation/serialization",
+  "latency tail above the 5 s window (max 5.335 s)"
+ ],
+ "notes_for_review": "This is an independent, single-author evaluation of Jev as a zero-shot classifier for accelerometer-based activity recognition. It is a negative result: Jev is far below supervised models and below a Claude generative baseline, though much faster and cheaper. The evaluation is careful (protocol frozen before inference, matched windows, subject-cluster bootstrap CIs, probability validity checks, full fusion curve reported). Its limits are that each case got one response, no option-order or prompt variants were tested, the fusion analysis is post hoc, and code is described as prepared but not yet released."
+}

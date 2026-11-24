@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.26999",
+ "title": "JevRisk: Zero-Shot Financial Risk Assessment with a Language Decision Model",
+ "authors": [
+  "Yaodong Yang",
+  "Li Huang",
+  "Junpeng Liang",
+  "Yi Ma",
+  "Hongyao Tang",
+  "Xingyu Fan",
+  "Jinpeng Li",
+  "Furui Liu"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0 (jev-1.14.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Jev-Omni (akhilaaa3)",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma-4-12B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "multi_question"
+ ],
+ "domain": "finance (anti-money laundering customer risk rating, consumer credit risk)",
+ "tasks_benchmarks": [
+  "Scotiabank IMI BigData synthetic AML customer risk rating (Khan et al., 2024)",
+  "Home Credit Default Risk (Kaggle)",
+  "Lending Club 36-month loans 2013-2015 (time split)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Without labels, JevRisk with Jev reaches AUC 0.923 on AML (vs 0.830 red-flag count, 0.898 isolation forest) and 0.628 / 0.651 on Home Credit / Lending Club credit risk.",
+  "page": "5",
+  "quote": "JevRisk achieves an AUC of 0.923, compared with 0.830"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Supervised models (GBDT, logistic regression, TabPFN) overtake JevRisk once a few thousand labels are available (3,000 for AML and Home Credit, 10,000 for Lending Club).",
+   "page": "8",
+   "quote": "the best supervised model is better than JevRisk from"
+  },
+  {
+   "claim": "Letting Jev read raw credit records instead of code-computed facts and indicators lowers AUC by 0.024 on Home Credit and costs about three times the tokens.",
+   "page": "16",
+   "quote": "Overall, the AUC is 0.024 lower than that of JevRisk."
+  },
+  {
+   "claim": "Removing the code-computed indicators from the case lowers AUC on AML and Home Credit; the Lending Club drop is within the interval.",
+   "page": "15",
+   "quote": "Without the indicators, the AUC is lower for AML and Home Credit, by 0.012 and 0.017, and lower but on par for Lending Club, by 0.006 (Table 2)."
+  },
+  {
+   "claim": "JevRisk's AML AUC is stable when peer-group thresholds come from as few as 1,000 development customers, while the red-flag count varies widely.",
+   "page": "12",
+   "quote": "Yet the AUC of JevRisk stays between 0.921 and 0.925 in all draws, while the AUC of the red-flag count ranges from 0.802"
+  },
+  {
+   "claim": "Open decision models can partly replace Jev: Clef-Flash nearly matches Jev on AML and Jev-Omni on Home Credit, but both are below Jev on Lending Club.",
+   "page": "7",
+   "quote": "AML (0.921 vs. 0.923), and Jev-Omni approaches Jev on"
+  },
+  {
+   "claim": "Scoring is cheap through the API because only input tokens are billed (about $9 for all 195,789 AML customers).",
+   "page": "19",
+   "quote": "The API charges only for input tokens, at $0.042 per million as TypeSafe listed in September 2026"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "AML data and labels are synthetic, and labels are a bank risk rating rather than confirmed laundering cases.",
+   "page": "20",
+   "quote": "For AML, the data and labels are synthetic. Moreover, the labels are a customer risk rating by the bank, not confirmed laundering cases or filed suspicious transaction reports."
+  },
+  {
+   "text": "No fairness or bias testing across protected groups; the occupation question may act as a proxy.",
+   "page": "20",
+   "quote": "We do not test JevRisk for bias across protected groups, such as groups by gender, age or ethnicity."
+  },
+  {
+   "text": "Only one API version of Jev is studied and its outputs may change across versions.",
+   "page": "20",
+   "quote": "We study Jev in one API version, and its outputs can change across versions."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy drops and cost rises when reading long raw records instead of computed facts",
+  "occupation question rates missing-occupation applicants as riskier (answer reflects the missing field), patched with a neutral value",
+  "possible proxy discrimination via occupation (untested)",
+  "question wording can change what the model weighs (untested)",
+  "API version drift"
+ ],
+ "notes_for_review": "Application of a closed decision-model API (Jev) as a zero-shot risk scorer: code computes regulator-style indicators, and two yes/no probabilities from one call are multiplied into a ranking score. Evaluation is reasonably careful (balanced 4,000-case test samples, paired bootstrap intervals, label-budget curves, ablations, a time split for Lending Club), but performance is AUC/AP only, with no calibration, no wording-sensitivity test, no contamination discussion for public Kaggle data, and code not yet released. Gains are over label-free baselines and small-label supervised models; supervised models win at 3,000+ labels, and credit AUCs are modest (0.63-0.65). The cited prior work on Jev (Yang et al., 2026) shares authors; vendor affiliation is not stated."
+}

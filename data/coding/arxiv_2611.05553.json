@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.05553",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "NY Fed SCE Household Spending Survey",
+  "Mei et al. 2024 economic games",
+  "Mas and Pallais 2017 field experiment"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

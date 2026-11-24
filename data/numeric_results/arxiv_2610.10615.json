@@ -1,0 +1,53 @@
+{
+ "key": "arxiv_2610.10615",
+ "results": [
+  {
+   "model": "Jev (direct classification)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "balanced held-out sample from first 500 test rows, n = 48 (12 per class)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 77.1,
+   "page": "10",
+   "quote": "Direct 1 1 0.771 17.99 0.846"
+  },
+  {
+   "model": "JevForest (forest path voting over Jev answers, masked predictor), budget B = 1",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "balanced held-out sample, n = 48 (12 per class)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 41.7,
+   "page": "9",
+   "quote": "AG News Forest 0.417 0.604 0.729"
+  },
+  {
+   "model": "JevForest (forest path voting over Jev answers, masked predictor), budget B = 2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "balanced held-out sample, n = 48 (12 per class)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 60.4,
+   "page": "9",
+   "quote": "AG News Forest 0.417 0.604 0.729"
+  },
+  {
+   "model": "JevForest (forest path voting over Jev answers, masked predictor), budget B = 4",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "balanced held-out sample, n = 48 (12 per class)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 72.9,
+   "page": "1",
+   "quote": "four-question forest acquisition achieves accuracy 0.729 on AG News (n = 48), compared with 0.667 for a static gain ranking and 0.583 for random ordering"
+  }
+ ]
+}

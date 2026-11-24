@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2610.24358",
+ "domain_cat": "legal_public_sector",
+ "use_pattern": [
+  "reranker_retrieval",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

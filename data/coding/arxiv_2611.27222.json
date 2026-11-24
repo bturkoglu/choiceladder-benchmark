@@ -1,0 +1,35 @@
+{
+ "key": "arxiv_2611.27222",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "judge_evaluator",
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "AndroidControl",
+  "GUI-Odyssey",
+  "GUI-Act-Web",
+  "OmniAct",
+  "ScreenSpot",
+  "ScreenSpot-Pro",
+  "Multimodal-Mind2Web",
+  "AndroidWorld",
+  "MiniWoB++",
+  "RefSpatial-Bench",
+  "Where2Place",
+  "RoboSpatial-Home",
+  "VABench-Point",
+  "Part-Afford",
+  "Point-It-Out",
+  "GUI-Critic-Test"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

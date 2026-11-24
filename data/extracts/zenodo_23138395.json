@@ -1,0 +1,147 @@
+{
+ "key": "zenodo_23138395",
+ "title": "Continuous Cheat Detection with Calibrated Decision Models",
+ "authors": [
+  "Heath Howren"
+ ],
+ "date": "2026-10-04",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI), motivating example only",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Bespoke Nimble (cited open-weight alternative)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (cited open-weight alternative)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider (cited open-weight alternative)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiNER2.5-Decide (cited open-weight alternative)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "score"
+ ],
+ "domain": "game anti-cheat (security, behavioral cheat detection in online games, FPS running example)",
+ "tasks_benchmarks": [
+  "proposed only: CS2CD (AntiCheatPT, 795 Counter-Strike 2 matches)",
+  "proposed only: XGuardian Counter-Strike 2 and Farlight 84 datasets",
+  "proposed only: controlled aimbot user study"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No empirical result: the paper proposes an architecture and research agenda for decision-model-based anti-cheat that has not been implemented or evaluated.",
+  "page": "1",
+  "quote": "The design has not yet been implemented or evaluated."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Because independent tests of decision models are mixed, the proposed agenda first compares them against a calibrated conventional classifier.",
+   "page": "1",
+   "quote": "Early independent tests of decision models are mixed, so our staged research agenda first tests them against a calibrated conventional classifier."
+  },
+  {
+   "claim": "Existing behavioral anti-cheat systems, to the author's knowledge, do not report whether their confidence scores are calibrated.",
+   "page": "3",
+   "quote": "Fourth, to our knowledge none of these systems report whether their confidence scores are calibrated"
+  },
+  {
+   "claim": "The vendor's speed and cost multiples for Jev come from its own workflow evaluations and have not been independently reproduced.",
+   "page": "7",
+   "quote": "193.6 times faster and 444.6 times cheaper on its own workflow evaluations"
+  },
+  {
+   "claim": "In the only anti-cheat test known to the author (JevCraft, Minecraft), a feature-only rule matched the Jev-based policy with one fewer false positive.",
+   "page": "10",
+   "quote": "a feature-only rule caught the same 9 of 10 cheating sessions as the Jev-based policy, with one fewer false positive."
+  },
+  {
+   "claim": "In the proposed design the fast decision model only triages; bans require slower System 2 confirmation by default.",
+   "page": "20",
+   "quote": "By default, the fast decision model never issues a ban on its own: a ban requires confirmation by System 2 review."
+  },
+  {
+   "claim": "An illustrative list-price estimate suggests decision-model scoring would likely cost more than the CPU compute Valve reported for VACnet, so no cost advantage is claimed.",
+   "page": "25",
+   "quote": "VACnet’s reported workload of roughly 600,000 ten-player matches a day would cost about $6,000 per day at these assumptions"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No empirical results; the architecture is unimplemented and its benefits are hypotheses.",
+   "page": "30",
+   "quote": "the architecture has not yet been implemented or evaluated, and its benefits remain hypotheses until the research agenda of Section 8 tests them."
+  },
+  {
+   "text": "Main feasibility risk: a general-purpose decision model may add little over a simple classifier on encoded features.",
+   "page": "30",
+   "quote": "a general-purpose decision model may add little over a simple classifier on the encoder’s features."
+  },
+  {
+   "text": "Calibration near ban-level thresholds is hard to verify, so cost-derived thresholds are not guaranteed.",
+   "page": "31",
+   "quote": "Until calibration at each action threshold has been measured on a game’s own data, cost-derived thresholds are targets, not guarantees."
+  }
+ ],
+ "failure_modes_found": [
+  "weakness on serialized numeric features (cited from other studies)",
+  "systematic miscalibration of Jev choice answers (cited)",
+  "prompt injection shifting decision probabilities (cited)",
+  "option-order sensitivity of choice questions (vendor documentation, cited)",
+  "LLM reviewers repeating decision model's confident errors (cited)",
+  "temperature scaling improving log loss but worsening ECE (cited)",
+  "risk of false flags for elite players and accessibility-hardware users (domain concern, not measured)"
+ ],
+ "notes_for_review": "A single-author position paper (Zenodo preprint, not peer reviewed) that proposes using decision models such as Jev as a per-window scorer feeding a calibrated session-trust log-odds score and cost-derived escalation thresholds for game anti-cheat; nothing is implemented or measured. It is useful for the survey mainly as a careful secondary summary of early independent Jev evaluations (mostly mixed or negative) and for its explicit reporting recommendations (calibration at action thresholds, prevalence-aware precision). The cost figures are illustrative list-price arithmetic, not measurements. The acknowledgments state the text was drafted with a generative AI assistant; the author declares no relationship with TypeSafe AI."
+}

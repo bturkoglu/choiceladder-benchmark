@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.25168",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "OpinionQA",
+  "GlobalOpinionQA",
+  "DICES-990",
+  "ArtELingo",
+  "PARA",
+  "CLEVR-Belief"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

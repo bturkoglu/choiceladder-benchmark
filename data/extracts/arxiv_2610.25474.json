@@ -1,0 +1,161 @@
+{
+ "key": "arxiv_2610.25474",
+ "title": "P(Yes): 15× Improvements via Test-Time Scaling of Decision Models",
+ "authors": [
+  "Lev Stambler"
+ ],
+ "date": "2026-10",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Qwen3.8-27B (used as decision model via Yes/No logits)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Qwen3.5-9B (used as decision model via Yes/No logits)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "StartLux Decision v1.1 27B Instant",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux AutoThink (native, no search)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1 (pplx-decider-v1.1-27b)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV 1.13 (typesafe/jev-1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "general (logic puzzles; multi-blank forms: spreadsheet fills, code compression, computer-use actions, agent-trace quality, safety decisions)",
+ "tasks_benchmarks": [
+  "128 synthetic logic puzzles (seating puzzles and 4x4 Latin squares, 654 blanks)",
+  "47 shared logic puzzles for cross-model transfer",
+  "Dev forms (68 tasks, 41 derived from SpreadsheetBench)",
+  "Held-out forms (68 tasks from claim-eval-v2 pool, written for the project)",
+  "JevBench v1.2.2 public portion, 82 held-out single-blank tasks"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (3 search seeds for the 47-puzzle transfer study)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Test-time search over a frozen model's own P(Yes) score raises Qwen3.8-27B from 2 to 30 exactly correct logic puzzles out of 128 and per-blank accuracy from 27.8% to 48.5%.",
+  "page": "1",
+  "quote": "On 128 such puzzles, it takes Qwen3.8-27B from 2 to 30 exactly correct puzzles (15×) and its per-blank accuracy from 27.8% to 48.5%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Search over JEV's own Yes/No score through its public API raises exactly correct puzzles from 9 to 31.7 of 47, versus 16.7 for random edits.",
+   "page": "10",
+   "quote": "JEV goes from 9 to 31.7/47, a gain of 48.2 percentage points in exact correctness (95% bootstrap interval 33.3 to 62.4), compared with 16.7 puzzles for random edits."
+  },
+  {
+   "claim": "Exhaustive enumeration shows the score itself is often wrong: the 27B's best-scoring answer on small logic puzzles is exactly correct only 41.2% of the time.",
+   "page": "7",
+   "quote": "On the 51 small logic puzzles, however, the 27B’s best-scoring answer is exactly correct only 41.2% of the time, so even finding the exact optimum of the score would leave many errors."
+  },
+  {
+   "claim": "StartLux Instant with search is more accurate and faster than native StartLux AutoThink on the 47 puzzles.",
+   "page": "11",
+   "quote": "It is exactly correct on 25/47 puzzles at 25.6 seconds per puzzle, compared with 35/47 at 12.9 seconds for Instant with our search."
+  },
+  {
+   "claim": "Random single-blank edits raise exact correctness but lower per-blank accuracy for every model; only coordinated BP proposals improve both.",
+   "page": "10",
+   "quote": "Random edits move the other way: they lower the per-blank accuracy of every model even as they raise its exact correctness"
+  },
+  {
+   "claim": "On the cleaner held-out forms the gain from search is small.",
+   "page": "7",
+   "quote": "On held-out forms, search gives a smaller gain, from 45.6% to 50.0%."
+  },
+  {
+   "claim": "On single-blank JevBench held-out families, Qwen3.8-27B slightly exceeds out-of-the-box JEV.",
+   "page": "12",
+   "quote": "There, the 27B gets 79.3% on 82 tasks, compared with 76.8% for JEV."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small sets and mostly single runs, so run-to-run variation is not estimated for most settings.",
+   "page": "13",
+   "quote": "Each set contains 47–128 tasks, and each reported setting comes from a single run, apart from the transfer study’s search results, which average three seeds"
+  },
+  {
+   "text": "The random-search control used far fewer evaluations, so no advantage over random search at matched compute is shown.",
+   "page": "11",
+   "quote": "so Table 3 does not establish an advantage over random search at matched compute."
+  },
+  {
+   "text": "A higher score can select a worse answer and the Yes/No score is not calibrated.",
+   "page": "13",
+   "quote": "Most importantly, a better score can select a worse answer, and the Yes/No score is not calibrated as a probability of correctness."
+  }
+ ],
+ "failure_modes_found": [
+  "score error: verifier prefers a wrong complete answer (more search cannot fix it)",
+  "P(Yes) not calibrated as probability of correctness",
+  "single-blank local search stalls when coordinated changes are needed",
+  "random edits lower per-blank accuracy",
+  "API probabilities rounded to two decimals cause ties; JEV API not fully deterministic",
+  "prompt rewriting (GEPA) overfit: hurt on dev and held-out forms",
+  "gradient direction toward correct option near chance (41-57% of blanks)"
+ ],
+ "notes_for_review": "New contribution is training-free test-time search (single-blank moves, BP on a measured pairwise energy, coupled flips) driven only by a frozen decision model's P(Yes) judgment of a complete answer, applied to open and API-only decision models; enumeration on small domains separates search errors from score errors. Evidence is moderate: large gains on synthetic logic puzzles with bootstrap CIs and 3 seeds in the transfer study, but small gains on held-out forms, mostly single runs, project-written unvalidated labels, a dev set that informed development, and no matched-compute comparison against JEV or random search. Out-of-the-box JEV still has higher per-blank accuracy on puzzles (70.5% vs 48.5%), and JEV's held-out-form number comes from an earlier API run. Single author, not peer reviewed; arXiv date given only as October 2026 (day not reported)."
+}

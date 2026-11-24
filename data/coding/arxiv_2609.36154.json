@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2609.36154",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "WISDM",
+  "UCI HAPT",
+  "PAMAP2"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

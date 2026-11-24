@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2610.18326",
+ "title": "Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees",
+ "authors": [
+  "Wenbin Hu",
+  "Huihao Jing",
+  "Haochen Shi",
+  "Yuxuan Liu",
+  "Changxuan Fan",
+  "Sirui Zhang",
+  "Kawai Chung",
+  "Hanyu Yang",
+  "Zhenhuan Wang",
+  "Ziyi Chen",
+  "Haoran Li",
+  "Yangqiu Song"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Jev-Guard (own model)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "Official Jev 1.13 (typesafe/jev-1.13, baseline via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating; safety; content moderation; cybersecurity; privacy; legal compliance",
+ "tasks_benchmarks": [
+  "7,033 matched four-domain text records (content, cyber, privacy, compliance)",
+  "147,643 native task-case records across 109 benchmark views (e.g. AEGIS, SafeMT, Nemotron-3.5, VLGuard, PrimeVul, DiverseVul, CTI-RCM, PhreshPhish, CyberBench, CyberGym authorization, OPP-115, PolicyIE, PrivacyQA, PrivaCI-Bench, OmniCompliance-100K, Unfair-ToS)",
+  "1,000-record hierarchical vs flat routing protocol",
+  "frozen-model rule, category and tree edit probes",
+  "128-case 32K policy-presentation comparison",
+  "AgentDojo tasks in Hermes harness (workspace, banking, travel, Slack; 512 episodes)",
+  "constructed boundary workflows (192 episodes)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 7,033 matched records Jev-Guard reaches 93.72% safety accuracy versus 93.36% for a generative SFT Qwen3.5-2B and 75.89% for official Jev 1.13, with 58.31 ms vs 513.94 ms median latency against SFT.",
+  "page": "5",
+  "quote": "reaches 93.72% safety accuracy, against 93.36% for SFT and 75.89% for official Jev"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The accuracy gap over the generative SFT baseline is not significant, so no accuracy advantage is claimed.",
+   "page": "5",
+   "quote": "The 0.36-point gap over SFT has a 95% interval that includes zero, so we claim no accuracy advantage."
+  },
+  {
+   "claim": "The direct-head model is much faster than the generative SFT baseline.",
+   "page": "5",
+   "quote": "The SFT median latency is 8.81 times that of Jev-Guard."
+  },
+  {
+   "claim": "A frozen model handles some category edits badly; deleting a category with a fallback halves accuracy.",
+   "page": "6",
+   "quote": "Deleting a category with an explicit fallback cuts accuracy from 95.83% to 50.00%"
+  },
+  {
+   "claim": "Hierarchical routing over the policy tree is not shown to beat flat leaf selection.",
+   "page": "7",
+   "quote": "so we find no conclusive evidence that the hierarchy improves routing accuracy."
+  },
+  {
+   "claim": "The tree is faster than putting all policies in one prompt but slower than one-step leaf selection.",
+   "page": "7",
+   "quote": "The tree is 3.53 times faster than full flat but slower than one-step leaf selection."
+  },
+  {
+   "claim": "As an agent permission gate, Jev-Guard reviews faster than an LLM judge (but completes fewer normal tasks: 51/64 vs 57/64).",
+   "page": "8",
+   "quote": "Mean review time per normal task is 1.33 seconds for Jev-Guard and 4.80 seconds for the LLM judge"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one checkpoint, a limited set of policy edits, and one actor API alias were evaluated.",
+   "page": "9",
+   "quote": "We evaluate one checkpoint, a limited set of policy edits, and one actor API alias."
+  },
+  {
+   "text": "Zero violations even without a guard mean no incremental safety benefit can be claimed.",
+   "page": "9",
+   "quote": "Zero baseline violations preclude a measured"
+  },
+  {
+   "text": "Training-data and pretraining exposure to benchmarks cannot be fully excluded.",
+   "page": "9",
+   "quote": "They do not fully exclude exposure through all historical v1–v3.1 training data or foundation-model pretraining."
+  }
+ ],
+ "failure_modes_found": [
+  "candidate-order sensitivity (reversing order drops category accuracy to 75%)",
+  "category delete/split edits fail (split-dependent actions 0/4)",
+  "inserting a new routing level drops cyber routing from 40/50 to 22/50",
+  "safety and choice heads disagree under rule edits (retention limit 0/6)",
+  "high false-positive rate on safe content (54.31%)",
+  "weak ordinal severity accuracy (15.28%)",
+  "PrimeVul paired view at chance (50%)",
+  "wrong diagnoses after correct routing (compliance 18/41)",
+  "fixed 0.55 permission threshold makes the gate stop benign actions and lowers task completion"
+ ],
+ "notes_for_review": "A 2B Qwen3.5 LoRA model with a binary safety head and a label-embedding candidate head, used both to route over an editable 85-node policy tree and to classify agent actions; it builds on the Open-Jev implementation and uses official Jev as an external baseline. The authors are careful: they report confidence intervals, McNemar tests and paired bootstraps, and they repeatedly decline to claim accuracy or safety gains. Their own results show that edits made without retraining often fail, that the tree does not beat flat routing, and that agent-safety zeros cannot be credited because the unguarded arm also had zero violations. Comparisons with SFT and official Jev mix prompts, training histories and input formats, so they do not isolate the architecture. It is a single checkpoint and single-run arXiv preprint, with no stated code release."
+}

@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2609.32160",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "not stated (wrong tool calls only; secondary report of [71])",
+   "setting": "other",
+   "metric": "other:mean_confidence_of_wrong_tool_calls",
+   "value": 0.778,
+   "page": "11",
+   "quote": "wrong tool calls on BFCL have mean confidence .778 [71]"
+  }
+ ]
+}

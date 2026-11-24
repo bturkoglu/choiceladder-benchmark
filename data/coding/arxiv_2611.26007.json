@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2611.26007",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

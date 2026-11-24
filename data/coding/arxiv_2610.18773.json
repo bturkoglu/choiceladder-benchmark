@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.18773",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "MASSIVE",
+  "Mind2Web",
+  "ToolRet",
+  "MLDR",
+  "Typed Decisions"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

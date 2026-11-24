@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2610.36311",
+ "title": "Confidence Is Not a Promise: A Reference Audit of Typed Decision Models",
+ "authors": [
+  "Pedro Carvalho Brom"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya multilingual (released)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Laya English",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya typed-decisions",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya multilingual / typed-decisions fine-tuned on MASSIVE pt-PT and on four further domains (own fine-tunes)",
+   "access": "own",
+   "params": "322M (multilingual) / unknown (typed-decisions)",
+   "base_model": "mmBERT-base / ModernBERT-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal"
+ ],
+ "domain": "general intent classification (multilingual, 52 locales), news categorisation, financial sentiment, fact-checking, fake-news detection, numeric time-series direction, drift monitoring",
+ "tasks_benchmarks": [
+  "MASSIVE 1.1 (pt-PT, en-US, 52 locales)",
+  "News Category Dataset",
+  "Twitter Financial News sentiment",
+  "LIAR2",
+  "Fake.Br",
+  "M3 monthly series (next-value direction)",
+  "synthetic drift streams D1-D3 from MASSIVE",
+  "HuffPost/Wild-Time year transitions",
+  "noise-cycle and language-cycle streams S1/S2"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 190 exchangeable evaluations, a point-estimate confidence threshold breaks a selective-accuracy promise in 147 while Learn then Test keeps it in all 190.",
+  "page": "1",
+  "quote": "Across 190 exchangeable evaluations, a threshold chosen by point estimate breaks the promise in 147, Learn then Test keeps it in all of them"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Without fine-tuning, the closed Jev 1.13 is more accurate than every released Laya checkpoint on MASSIVE in Portuguese and English.",
+   "page": "12",
+   "quote": "Without fine-tuning, Jev is more accurate than every Laya checkpoint in both languages (Table 4)."
+  },
+  {
+   "claim": "The fine-tuned Laya's advantage over Jev on MASSIVE comes from learned intent frequencies rather than from reading the utterance better.",
+   "page": "13",
+   "quote": "The edge of the fine-tuned checkpoints over Jev comes from the frequency of the intents they learned, not from a better reading of the utterance."
+  },
+  {
+   "claim": "A 95% promise calibrated for Jev in English holds in only 8 of 51 other MASSIVE locales, despite low ECE in every locale.",
+   "page": "23",
+   "quote": "Calibrated in en-US, the promise of 95% holds in 8 of the 51 locales for Jev, by the point rule, the Beta rule and Learn then Test alike"
+  },
+  {
+   "claim": "Single typos flip highly confident decisions of the fine-tuned Laya, so confidence gives no warning of fragility.",
+   "page": "21",
+   "quote": "Among the decisions flipped, the median probability of the clean decision was 0.9999, and in Portuguese 88% of them had a probability of at least 0.99."
+  },
+  {
+   "claim": "On M3 next-value direction, neither typed decider beats a constant answer, while exponential smoothing reaches 0.673 accuracy.",
+   "page": "31",
+   "quote": "A typed decider does not read the direction of a series written as numbers (Table 16)."
+  },
+  {
+   "claim": "The preregistered claim that a Bayesian retraining loop beats the best comparator under drift is not supported.",
+   "page": "27",
+   "quote": "The claim the preregistration ties to the title is therefore not supported, and the title does not make it."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Candidate thresholds and the Laya temperature are fitted on the same calibration sample, so the Learn then Test guarantee is only approximate.",
+   "page": "11",
+   "quote": "Here, as in common practice, the candidates are the observed confidences and the Laya temperature is fitted on the same sample, so the guarantee is approximate"
+  },
+  {
+   "text": "Exploratory comparisons are not corrected for multiplicity and are leads rather than findings.",
+   "page": "10",
+   "quote": "The others are labelled exploratory, their number is stated, and no correction for multiplicity is applied, so an isolated exploratory result is a lead for further work, not a finding."
+  },
+  {
+   "text": "Jev's latency was not measured, so speed comparisons with local Laya are not like-for-like.",
+   "page": "13",
+   "quote": "Jev’s latency was not measured, and a local CPU time is not comparable with an API round trip."
+  }
+ ],
+ "failure_modes_found": [
+  "point-estimate thresholds break selective-accuracy promises about half the time",
+  "calibration does not transfer across domains (Jev ECE 0.020 on MASSIVE vs up to 0.171 elsewhere)",
+  "thresholds calibrated in one language fail in others despite low ECE",
+  "typo/noise sensitivity breaks clean-calibrated gates; single typos flip 0.9999-confidence decisions",
+  "shortcut learning on intent frequency and on punctuation (Fake.Br)",
+  "rounded API probabilities (two decimals) block temperature scaling and create steps at 1.00",
+  "per-scenario miscalibration hidden by low global ECE",
+  "collapse to a constant answer on numeric time-series decisions",
+  "ascending Beta scan loses its guarantee where accuracy-coverage curve is flat near target",
+  "guarantees fail under small shift to new items (dev partition)"
+ ],
+ "notes_for_review": "Independent, single-author audit (Federal Institute of Brasília) of one closed (Jev 1.13) and several open (Laya) typed decision models, centred on what a confidence-threshold gate can promise; no generative LLM baseline is run. Evidence is unusually careful: plug-in population with 10,000 calibration draws, item-level bootstrap, paired non-inferiority with a stated 2-point margin, Holm corrections where noted, one confirmatory preregistered drift experiment whose main claim is reported as not supported, and released frozen answers and code; most other results are labelled exploratory. Outcome versus baseline is mixed: Jev wins without labels, fine-tuned Laya wins with 250-8,000 labels on some domains (not on LIAR2), and ETS beats both on M3. The supplied text was truncated partway through Section 11 (page 32), so the explanation-fidelity results, limitations section and appendices were not read; Table 2 mentions Jev 1.14 but its use was not seen in the text read."
+}

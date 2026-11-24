@@ -1,0 +1,18 @@
+{
+ "key": "zenodo_23065531",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "option_order_or_wording",
+  "version_drift_reproducibility",
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

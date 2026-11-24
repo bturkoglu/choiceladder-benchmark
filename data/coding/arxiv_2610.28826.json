@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.28826",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "HealthBench",
+  "HealthBench Professional",
+  "MedHELM",
+  "ACI-Bench",
+  "MEDIQA"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2611.00610",
+ "title": "Trail: Accurate Local Smart Home Control Using Decision Models",
+ "authors": [
+  "Maleeha Masood",
+  "Deepak Vasisht",
+  "Indranil Gupta"
+ ],
+ "date": "2026-10-31",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JevK5 (open-weight Jev alternative), finetuned with rank-16 LoRA as Trail's selector",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "smart home control (agents/tool gating, natural-language device control)",
+ "tasks_benchmarks": [
+  "Trek-Base (adapted HomeBench test split)",
+  "Trek-Robust (9 robustness categories)",
+  "Trek-Memory (100 multi-turn conversations)",
+  "HomeBench (source)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Trail reaches 85.3% exact-match accuracy on Trek-Robust against 69.8% for a finetuned Qwen3.5-4B, but trails it on Trek-Base (86.2% vs 89.7%).",
+  "page": "1",
+  "quote": "Trail achieves 85.3% accuracy on Trek-Robust versus 69.8% for a finetuned Qwen3.5-4B baseline, while remaining competitive on Trek-Base requests."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On familiar homes and phrasing the finetuned generative baseline is more accurate than Trail.",
+   "page": "8",
+   "quote": "On Trek-Base, finetuned Qwen3.5-4B achieves the highest accuracy at 89.7%, followed by Trail at 86.2%."
+  },
+  {
+   "claim": "Under changes to the home or its description, the finetuned generator loses about 20 points while Trail loses under one point.",
+   "page": "8",
+   "quote": "in Trek-Robust, the finetuned generator drops by 19.9 percentage points to 69.8%, while Trail drops by only 0.9 points, making 2.1× fewer errors."
+  },
+  {
+   "claim": "Trail is about 3 to 4 times faster at the median than the finetuned Qwen3.5-4B, even though it makes several typed decisions per request.",
+   "page": "9",
+   "quote": "Trail achieves a median latency of 0.166 s on Trek-Base and 0.169 s on Trek-Robust, making it 3.2× and 3.8× faster than its competitive baseline, the finetuned Qwen3.5-4B, respectively."
+  },
+  {
+   "claim": "Training on 80 homes gives the same accuracy on 20 left-out homes as training on all 100.",
+   "page": "9",
+   "quote": "the model trained on 80 homes achieves nearly identical accuracy on the 20 held-out homes as the model trained on all 100 homes (0.860 versus 0.859)."
+  },
+  {
+   "claim": "Structured memory raises accuracy on memory-dependent turns from 27.7% to 75.6%.",
+   "page": "10",
+   "quote": "Adding memory increases accuracy on memory-dependent turns from 0.277 to 0.756"
+  },
+  {
+   "claim": "When the information needed to act is missing, Trail refuses correctly much more often than the baselines.",
+   "page": "8",
+   "quote": "Trail correctly refuses 0.885 of these requests"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Trek-Base shares homes and sentence templates with the training split, so it measures familiar conditions only.",
+   "page": "7",
+   "quote": "Because HomeBench’s train and test splits share homes and sentence templates, this dataset measures performance on familiar homes and familiar phrasing."
+  },
+  {
+   "text": "Accuracy falls as requests become colloquial or goal-only.",
+   "page": "8",
+   "quote": "Trail reliably handles explicit commands but loses accuracy as phrasing becomes more colloquial or intent less specified, like most baselines."
+  },
+  {
+   "text": "New homes and unseen capabilities remain the weakest categories (0.685 and 0.670).",
+   "page": "8",
+   "quote": "although these remain its lowest-scoring categories, indicating that unfamiliar configurations and capabilities are more difficult to handle."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy drop on goal-only/implicit phrasing (70.3%)",
+  "weaker on new homes and unseen capabilities",
+  "wrong value on underspecified relative requests (Table 1 request 2)"
+ ],
+ "notes_for_review": "This is an application paper. A small open-weight decision model (JevK5 on Qwen3.5-4B, LoRA-finetuned) makes hierarchical room, device and operation choices from the home's device registry and refuses below a path-confidence threshold (tau = 0.27). It is the first smart-home use of decision models that we know of. The evidence comes from a single run on test sets the authors built themselves, partly generated with GPT-5, with no confidence intervals and no code release stated. The selector was finetuned on the same adapted HomeBench data, and Trail loses to the finetuned generator on familiar data. Temperature scaling was fitted (T = 1.0, so effectively no change), but no ECE is reported. The latency comparison runs Trail on HF Transformers and the baselines on vLLM, which, as the authors say, favours the baselines. Trek-Memory latency comes from only 3 conversations."
+}

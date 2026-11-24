@@ -1,0 +1,162 @@
+{
+ "key": "arxiv_2611.18655",
+ "title": "Beveridge: Open Weight System One Decision Models with Calibrated Probabilities",
+ "authors": [
+  "Sathiskumar Jothi"
+ ],
+ "date": "2026-10-17",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Beveridge-Large-C (released as open weights, Apache-2.0)",
+   "access": "own",
+   "params": "398M (0.4B)",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Beveridge-Pro-C (released as open weights, Apache-2.0)",
+   "access": "own",
+   "params": "25.8B total, about 4B active per token (LoRA adapter 11.5M)",
+   "base_model": "Gemma 4 26B-A4B"
+  },
+  {
+   "name": "Beveridge-Pro-C-Web (released as open weights, Apache-2.0)",
+   "access": "own",
+   "params": "25.8B total, about 4B active per token",
+   "base_model": "Gemma 4 26B-A4B (Beveridge-Pro-C adapter trained further)"
+  },
+  {
+   "name": "Jev (TypeSafe AI), baseline",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "operations documents (invoices, logs, alerts, tickets), request safety/refusal, general text classification, agents/tool gating (browser agent next step)",
+ "tasks_benchmarks": [
+  "Beveridge-Bench (own, 2,700 generated documents, 5,700 questions)",
+  "public typed decisions test (2,000)",
+  "Rules-Bench (own, 1,000)",
+  "JailbreakBench (200)",
+  "Aegis 2.0 (2,538)",
+  "AG News",
+  "Emotion",
+  "Banking77",
+  "SST-5",
+  "XNLI (en)",
+  "MASSIVE intents",
+  "product reviews",
+  "unfair contract terms (LexGLUE)",
+  "CaseHOLD",
+  "Twitter financial news sentiment and topics",
+  "poem sentiment",
+  "Bitext support intents",
+  "toxic comments (Civil Comments)",
+  "generated web next-step pages (500, 4 unseen site types)",
+  "24 recorded real browser steps",
+  "2 live browsing tasks"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "The 0.4B Beveridge-Large-C reaches 93.0% on the authors' Beveridge-Bench (best general LLM gpt-oss 120B 91.1%, Jev 87.9%) and 82.3% on Aegis 2.0, and can automate 76% of decisions at 95% accuracy where none of the five general LLMs can automate any.",
+  "page": "9",
+  "quote": "the 0.4B Beveridge-Large-C is the most accurate system on Beveridge-Bench (93.0%) and Aegis 2.0 (82.3%), ahead of every general LLM including models up to 675B parameters."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With calibrated confidences, Beveridge-Large-C can hand over 76% of decisions at 95% accuracy versus 59% for Jev; the general LLMs hand over none at that target because many answers share the same maximal stated confidence.",
+   "page": "15",
+   "quote": "Beveridge-Large-C automates 76% of decisions at 95% and 93% at 90%; Jev, the other System One model, automates 59%."
+  },
+  {
+   "claim": "Beveridge-Large-C takes milliseconds per decision on GPU and laptop CPU, while the cloud LLMs took seconds.",
+   "page": "15",
+   "quote": "Beveridge-Large-C answers in 4.9 ms on one H200 GPU (3.4 ms in batches of 64), 17 ms on the 20 core GPU of an Apple M4 Pro laptop and 60 ms on its 14 core CPU"
+  },
+  {
+   "claim": "General LLMs and Jev are more accurate than the Beveridge models on large intent sets, fine-grained sentiment and legal case holdings.",
+   "page": "9",
+   "quote": "General LLMs and Jev remain stronger on large intent sets (Banking77, MASSIVE), five-level sentiment and case holdings."
+  },
+  {
+   "claim": "Inference-time ablation shows the rule-engine exact facts carry most of the Beveridge-Bench accuracy.",
+   "page": "11",
+   "quote": "The exact facts carry Beveridge Bench, without them accuracy falls from 93.0% to 75.6% (17.4 points) and ECE rises from 0.029 to 0.067."
+  },
+  {
+   "claim": "The three-step recursive core adds nothing measurable over a single step.",
+   "page": "11",
+   "quote": "The recursive core is the exception, with one step instead of three, accuracy is unchanged on all three tests (to one decimal) and ECE moves by at most 0.001."
+  },
+  {
+   "claim": "Further adapter training on generated web steps raises next-step accuracy on unseen site types from 49.4% to 98.2% without losing document accuracy.",
+   "page": "16",
+   "quote": "Beveridge-Pro-C-Web reaches 98.2% on the held out pages"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Several tests are the authors' own generated suites, and LLM baselines were run zero-shot through one provider with a single prompt format.",
+   "page": "18",
+   "quote": "Evaluation: several tests are our own generated suites, general LLMs were evaluated zero-shot through one hosting provider with a single prompt format, and their numbers may change with prompting."
+  },
+  {
+   "text": "Date arithmetic against today is unreliable for Beveridge-Large-C.",
+   "page": "18",
+   "quote": "Date arithmetic against today: how late an invoice is paid is not reliable for Beveridge-Large-C (27.0%); compute due dates and lateness in code."
+  },
+  {
+   "text": "Answers are somewhat sensitive to option order.",
+   "page": "18",
+   "quote": "Option order: 3.4% of Beveridge-Large-C’s answers change when options are shuffled; keep the order stable."
+  }
+ ],
+ "failure_modes_found": [
+  "date arithmetic failure (Large-C 27.0% on invoice lateness, below 35.3% majority baseline)",
+  "weak on knowledge-heavy tasks (Large-C 42.0% case holdings, 37.8% financial topics)",
+  "option-order sensitivity (3.4% flip rate)",
+  "under-confidence on the typed decisions test (Large-C ECE 0.170)",
+  "over-confidence out of training domain (Pro-C support intents ECE 0.105)",
+  "low probabilities and lower accuracy with very large option sets (tournament for >26 options)",
+  "Pro-C weak on counting (62.7%) and ticket sentiment (70.3%)",
+  "bf16 mixture-of-experts nondeterminism with batch composition",
+  "general LLM baselines' stated confidences tie at maximum, blocking selective automation"
+ ],
+ "notes_for_review": "New open-weight decision models: an encoder (ModernBERT-large) with a small decision head plus a rule engine for exact numeric facts, and a LoRA-tuned Gemma 4 MoE read via option-letter logits at one position (so readout differs by model: decision head vs label_logits_one_pass). The strongest wins are on the author's own generated Beveridge-Bench (93.0 vs 91.1 for gpt-oss 120B, single seed, no CIs), and the ablations show those wins come mainly from the deterministic rule engine, while the recursive core contributes nothing; on public classification the general LLMs and Jev are usually better. The automation comparison is tilted: LLM baselines report verbalised JSON probabilities rather than a log-prob readout, which the paper itself cites as known to be overconfident. Single author from the company that releases the models; training data are not released, and the paper is a non-peer-reviewed arXiv preprint."
+}

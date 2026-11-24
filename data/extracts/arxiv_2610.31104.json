@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.31104",
+ "title": "DeepOpen: Decision-Oriented Intent Classification on BANKING77 and CLINC150",
+ "authors": [
+  "Shuang Song",
+  "Muhammad Luqman Naseem",
+  "Zhongqiao Yuan"
+ ],
+ "date": "2026-10-23",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "DeepOpen BANKING77 (Laya encoder + 77-class head, SAM continuation)",
+   "access": "own",
+   "params": "396M",
+   "base_model": "Laya (cited to Warner et al. 2025, ModernBERT)"
+  },
+  {
+   "name": "DeepOpen CLINC150 (Laya specialist + 3 DeBERTa-v3-large, probability fusion)",
+   "access": "own",
+   "params": "1.697B",
+   "base_model": "Laya + DeBERTa-v3-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "intent classification (banking / task-oriented dialogue)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150 (150 in-scope classes)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "A single SAM-continued Laya classifier reaches 94.1234% on BANKING77 (best of three seeds, mean 94.0368%) and a four-encoder fusion reaches 98.0222% on in-scope CLINC150.",
+  "page": "2",
+  "quote": "The resulting systems achieve observed test accuracies of 94.1234% on BANKING77 and 98.0222% on in-scope CLINC150"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Laya's original serialized-candidate interface left some CLINC150 labels uncovered, which motivated replacing it with fixed-label classification heads.",
+   "page": "1",
+   "quote": "Our archived CLINC150 audit identified incomplete candidate coverage under the evaluated input configuration."
+  },
+  {
+   "claim": "The SAM continuation on BANKING77 gives no reliable accuracy gain over the historical checkpoint.",
+   "page": "1",
+   "quote": "Thus, the continuation does not establish a reliable accuracy gain."
+  },
+  {
+   "claim": "The BANKING77 classifier is about 17.7 times smaller than fine-tuned Llama 2 7B and 0.23 points less accurate.",
+   "page": "4",
+   "quote": "The BANKING77 classifier uses approximately 17.7 times fewer parameters than the nominal 7B reference, with accuracy 0.2266 percentage points lower."
+  },
+  {
+   "claim": "On CLINC150, adding the Laya specialist to the DeBERTa-only ensemble adds 0.58 points, and the fusion beats the specialist alone by 0.27 points.",
+   "page": "5",
+   "quote": "Adding Laya increases accuracy by 0.5778 percentage points over that component ensemble, while the final system exceeds the specialist by 0.2667 points"
+  },
+  {
+   "claim": "The four-encoder CLINC150 system runs at about 49 ms per batch-1 forward pass on an NVIDIA L20.",
+   "page": "5",
+   "quote": "reports p50 49.411 ms and p95 49.632 ms for resident forward computation and probability fusion"
+  },
+  {
+   "claim": "The same BANKING77 checkpoint gives different predictions under different execution paths, and the cause is unresolved.",
+   "page": "6",
+   "quote": "Execution-path sensitivity is demonstrated, but the responsible operator and remaining historical drift have not been isolated."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The BANKING77 headline is a post-test best-seed choice and the mean gain is uncertain.",
+   "page": "7",
+   "quote": "The BANKING77 headline is selected after test evaluation, while its mean gain remains uncertain."
+  },
+  {
+   "text": "Test summaries were seen during earlier development rounds, so the CLINC150 evaluation is not blind.",
+   "page": "3",
+   "quote": "Earlier rounds had already exposed benchmark test summaries, so the overall development history is not a fresh blind evaluation"
+  },
+  {
+   "text": "Contamination is not ruled out and out-of-scope, robustness and deployment performance are not tested.",
+   "page": "7",
+   "quote": "Finally, pretraining contamination and semantic overlap have not been ruled out; in-scope accuracy does not establish out-of-scope, robustness, or deployment performance."
+  }
+ ],
+ "failure_modes_found": [
+  "incomplete label-candidate coverage when the full label inventory is serialized into the encoder input",
+  "execution-path / precision sensitivity of predictions (BF16 vs eager FP32 drift on the same weights)",
+  "post-test best-seed selection inflating the headline",
+  "repeated test-set exposure during development"
+ ],
+ "notes_for_review": "A fixed-label head on the Laya encoder is reported for two intent benchmarks; it is not an evaluation of Laya's native decision interface, and neither system beats the strongest literature baselines (SPACE-3 94.94 on BANKING77, TOATOD-small 98.45 on CLINC150), which are quoted from an evaluation explorer rather than rerun. The paper is unusually candid: all three BANKING77 seed results and bootstrap intervals are given, and every interval includes zero. Oddly, Laya is cited to the ModernBERT paper and parameters are counted with the Transformers ModernBERT implementation, suggesting Laya is a ModernBERT-large-derived encoder; this should be checked against other Laya sources. There is no generative-prompting or log-prob baseline and no calibration; the efficiency claim against Llama 2 7B is explicitly limited to parameter count, not latency or compute."
+}

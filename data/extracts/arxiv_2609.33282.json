@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2609.33282",
+ "title": "Multi-Dimensional Comparative Scale Construction for Efficient Personalized Subjective Judgment in High-Traffic Applications",
+ "authors": [
+  "Xianglong Shi",
+  "Shifeng Liu",
+  "Sirui Zhao",
+  "Shengming Yuan",
+  "Enhong Chen"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "SubJudge (own model, LoRA on Qwen3.5-9B; one model per criterion)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "score",
+  "ordinal",
+  "ranking"
+ ],
+ "domain": "content moderation / safety (personalized harm ratings) and personalized affect prediction for news",
+ "tasks_benchmarks": [
+  "PluriHarms (personalized harmfulness, Individual and Aggregated MAE)",
+  "iNews Test split (Arousal, Dominance, Valence)",
+  "iNews Personalization test",
+  "iNews Generalization test",
+  "iNews Cold-start test",
+  "auxiliary binary safety classification set (2,994 items) for Elo budget analysis"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On PluriHarms the 9B SubJudge reaches Individual MAE 0.1659 versus 0.168 for Kimi-K3 (thinking on) and 0.203 for the same-backbone Qwen3.5-9B K-Shot baseline.",
+  "page": "6",
+  "quote": "our model obtains the lowest Individual MAE among the evaluated models, reaching 0.1659 compared with 0.168 for Kimi-K3 with thinking enabled and 0.203 for the Qwen3.5-9B K-Shot baseline."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Sparse Elo scheduling with a fixed multi-judge panel reduces scale-construction comparisons from quadratic to O(NK).",
+   "page": "2",
+   "quote": "With a fixed number of judges, this reduces the number of comparisons from O(N 2 ) to O(N K), where K ≪ N , while reducing reliance on any single evaluator."
+  },
+  {
+   "claim": "SubJudge produces a continuous score from digit-token probabilities at the first response position, without decoding.",
+   "page": "2",
+   "quote": "it reads a continuous score using only digit-token probabilities at the first response position, avoiding extended decoding."
+  },
+  {
+   "claim": "On iNews, SubJudge's Arousal MAE is 15.7% below the best displayed baseline.",
+   "page": "5",
+   "quote": "Arousal MAE is 15.7% lower than the best displayed baseline, GPT-5.6-sol with T+P inputs (0.8929)."
+  },
+  {
+   "claim": "On one H100, SubJudge mean latency is 0.503 s, 1.29x to 261x faster than Qwen3.5-9B with thinking off or with 256/4,096-token thinking budgets.",
+   "page": "9",
+   "quote": "SubJudge achieves a mean latency of 0.503 seconds, providing 1.29×, 17.53×, and 261.0× speedups over thinking off and the 256-token and 4,096-token thinking configurations, respectively."
+  },
+  {
+   "claim": "Changing the judge panel changes downstream MAE only slightly, and training on judge-derived scales is close to training on human labels.",
+   "page": "7",
+   "quote": "Training on these judge-derived scales also comes close to training directly on human GT ratings."
+  },
+  {
+   "claim": "Five-judge pairwise comparison agrees with human orderings better than direct 1-7 scoring by single judges.",
+   "page": "28",
+   "quote": "The five-judge scale achieves the highest agreement in every column, exceeding direct scoring by 2.0 to 5.6 points over all pairs"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Latency statistics come from one selected measurement per question, with no between-run standard deviation.",
+   "page": "28",
+   "quote": "Statistics describe these 50 selected requests, without claiming a between-run standard deviation from three complete repetitions."
+  },
+  {
+   "text": "Reasoning effort for GLM-5.3 judge verdicts was mixed and not recorded per verdict.",
+   "page": "19",
+   "quote": "GLM-5.3 verdicts mix the default and low reasoning efforts, which were not recorded per verdict."
+  }
+ ],
+ "failure_modes_found": [
+  "single LLM judges differ strongly in tie rates (Arousal 6.59% to 26.99%)",
+  "SubJudge Valence MAE not better than best baselines on iNews Test",
+  "BPO-only training gives worse Aggregated MAE than SFT alone",
+  "untuned base model first-token readout favours non-numeric tokens without digit SFT",
+  "baseline LLMs produce occasional invalid outputs and GLM-5.3 collapses on Arousal"
+ ],
+ "notes_for_review": "A distilled 9B scorer is trained with digit SFT plus a Bradley-Terry batchwise loss on Elo rulers built from five LLM judges, and read out as an expectation over digit-token probabilities in one forward pass. Gains are clear on Individual MAE and on iNews Arousal/Dominance, but PluriHarms Aggregated MAE (0.2278 vs 0.228) is effectively tied, Valence is not best, and many confidence intervals overlap; all results are from single training runs with seed 42. Most PluriHarms baselines are copied from the benchmark paper, iNews LLM baselines get no threshold-calibration labels in Table 2 (a matched-calibration check in Table 14 is provided), and timing uses the BPO-only reference configuration rather than the main model. The code link is a placeholder ('this url') and release is promised, not done; preprint, not peer reviewed."
+}

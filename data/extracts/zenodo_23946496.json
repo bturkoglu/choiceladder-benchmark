@@ -1,0 +1,129 @@
+{
+ "key": "zenodo_23946496",
+ "title": "ParetoJev: Integrating Decision Model Signals into Multi-Objective Video Recommendation",
+ "authors": [
+  "Cheng Zeng"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JEV-27B (AutoTrust checkpoint, revision 14b42526)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B (Decision4Rec checkpoint)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-9B (latency probe only)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV (public JEV service, early MicroLens experiments)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "KuaiRand short-video reranking (six engagement objectives + negative feedback, NDCG@3 on ten-candidate pseudo-slates)",
+  "MicroLens single-objective complementarity probes (AUC, HR@5, NDCG@10)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On a frozen 10,000-group later-date KuaiRand pilot, adding JEV-27B signals to a matched EMER reranker raised six-objective mean NDCG@3 from 0.298391 to 0.302943 (+1.53% relative; user-bootstrap 95% interval for the absolute gain [0.001147, 0.008248]).",
+  "page": "1",
+  "quote": "the six-objective mean NDCG@3 rises from 0.298391 to 0.302943, a 1.53% relative improvement"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The JEV-27B signal gain over the matched no-signal EMER reranker has a positive paired user-bootstrap interval.",
+   "page": "1",
+   "quote": "bootstrap interval for the absolute gain is [0.001147, 0.008248]."
+  },
+  {
+   "claim": "Most of the gain comes from engagement objectives, especially forwarding.",
+   "page": "1",
+   "quote": "Gains are concentrated in engagement, especially forwarding."
+  },
+  {
+   "claim": "Directly substituting the small Kev-0.8B model into the frozen JEV-trained reranker cuts the gain to 0.50%, with an interval crossing zero, although it runs seven questions in about 27 ms.",
+   "page": "1",
+   "quote": "Replacing JEV-27B with an English-catalogue-trained Kev-0.8B checkpoint reduces the gain to 0.50%, with an interval crossing zero"
+  },
+  {
+   "claim": "The weak Kev result is linked to nearly uniform output probabilities; the JEV gain is larger for users not seen in reranker development.",
+   "page": "1",
+   "quote": "Additional analyses connect this result to nearly uniform Kev probabilities and show a larger point gain for users absent from reranker development."
+  },
+  {
+   "claim": "Used alone, JEV was weaker than the behavioral model in several diagnostics; its value is as a complementary feature.",
+   "page": "11",
+   "quote": "JEV alone was weaker than the behavioral model,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The later-date result is an exploratory pilot on constructed groups of already exposed videos from one dataset, not an online deployment study.",
+   "page": "11",
+   "quote": "The 10,000-group later-date result is an exploratory pilot"
+  },
+  {
+   "text": "The Kev experiment only shows the weakness of direct substitution, not how a task-adapted small model would perform.",
+   "page": "11",
+   "quote": "weakness of direct substitution; it does not determine"
+  }
+ ],
+ "failure_modes_found": [
+  "near-uniform (flat) candidate probabilities from a small decision model under domain/language transfer",
+  "long-view and click degradation under Kev substitution",
+  "underspecified prompt (long-view event definition) lowered signal quality",
+  "seed and hyperparameter sensitivity; fallback chosen for 4 of 9 fold-seed routes",
+  "first-choice flips (22 of 700) between fused eager and CUDA-graph execution",
+  "cross-date feature-scaling defect in early preprocessing"
+ ],
+ "notes_for_review": "The decision model is used as a frozen feature generator (seven per-objective candidate distributions) inside a small trained reranker, not as a standalone decider; the comparison is against a matched no-signal EMER control with equal parameter count, which is a clean design. The gain is small (+0.0046 absolute NDCG@3), concentrated in forwarding, and depends on a fallback routing policy that keeps the signal in only 5 of 9 fold-seed slots; development data were reused extensively and the later-date pilot is single-dataset, three seeds, not peer reviewed. The Kev-0.8B latency (26.65 ms) is not matched by a JEV-27B latency measurement, so no speed-vs-accuracy ratio for the main model is available; author affiliation is not stated (personal email)."
+}

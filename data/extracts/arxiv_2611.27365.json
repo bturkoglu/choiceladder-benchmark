@@ -1,0 +1,210 @@
+{
+ "key": "arxiv_2611.27365",
+ "title": "WePM: Hierarchical Conflict Reconciliation for Unified MLLMs — Unified Pocket Models for In-App Multimodal Intelligence",
+ "authors": [
+  "Zhiqiang Yuan",
+  "Qiwei Yan",
+  "Liwei Yang",
+  "Jinzhe Liu",
+  "Yang Liu",
+  "Zhongyan Hou",
+  "Liyan Xu",
+  "Peixiang Luo",
+  "Jiapei Zhang",
+  "Ying Deng",
+  "Jie Zhou",
+  "Jinchao Zhang"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "WePM-4B (own model, decision path)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "WePM-2B (own model, decision path)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "d3-mini-4.5B",
+   "access": "open_weights",
+   "params": "4.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NeoHorse-Jev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-nano",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-lite",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-3B",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OmniJev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OmniJev-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "general multimodal on-device assistance; agents/tool gating",
+ "tasks_benchmarks": [
+  "S1MB",
+  "JevBench",
+  "Open-Jev",
+  "JevAny (MM)",
+  "Valen-VDB (Image)",
+  "Valen-General5k",
+  "DecisionBench",
+  "30 embedding benchmarks (MMEB-style image tasks + MTEB text tasks)",
+  "39 generation benchmarks (AI2D, MMStar, OCRBench, MathVista, MMMU, GPQA Diamond, BFCL v3, etc.)",
+  "shared retrieval-generation protocol (16 benchmarks in 5 groups, Joint score)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On seven typed-decision benchmarks WePM-4B averages 61.11 versus 61.06 for the best dedicated decision model (d3-mini-4.5B), while also leading embedding (72.86) and generation (62.41) averages.",
+  "page": "7",
+  "quote": "As reported in Table 3, WePM achieves the highest average score of 61.11, slightly surpassing d3-mini-4.5B at 61.06."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "WePM adds a decision path to a shared vision-language backbone that scores caller-defined options with typed readouts in one forward pass.",
+   "page": "2",
+   "quote": "Its decision path introduces a schema-conditioned decision slot and lightweight typed readouts that score caller-defined options or criteria in a single forward pass."
+  },
+  {
+   "claim": "The 2B variant averages 55.81 on the decision benchmarks and ranks fourth among the compared models.",
+   "page": "7",
+   "quote": "The 2B variant, WePM-2B, already reaches 55.81 and ranks fourth overall, above several 4B- and 9B-scale decision models."
+  },
+  {
+   "claim": "The largest decision-benchmark gain is on Valen-General5k, 8.88 points above the best external model.",
+   "page": "7",
+   "quote": "and improves Valen-General5k by 8.88 points over the strongest external model."
+  },
+  {
+   "claim": "On generation benchmarks WePM-4B averages 62.41, 0.58 points above Qwen3.5-4B.",
+   "page": "7",
+   "quote": "WePM-4B obtains the best overall average of 62.41, outperforming the strongest baseline, Qwen3.5-4B, by 0.58 points."
+  },
+  {
+   "claim": "Against unified retrieval-generation methods, WePM raises the Joint score to 52.74, 14.59 points above ULME.",
+   "page": "9",
+   "quote": "WePM reaches a Joint score of 52.74, outperforming ULME by 14.59 points."
+  },
+  {
+   "claim": "Relative to separate specialist stacks (all using d3-mini-4.5B for decisions), WePM gives 2.64 times higher heterogeneous capability density.",
+   "page": "11",
+   "quote": "Its HCD is 0.244, compared with 0.092 for M1, the strongest separate stack by HCD, yielding a 2.64× improvement."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Agentic capability is degraded relative to the Qwen backbone because no agent-oriented post-training was done.",
+   "page": "12",
+   "quote": "WePM currently exhibits some degradation in agentic capabilities relative to its original Qwen backbone"
+  },
+  {
+   "text": "SEMO task weights and exposure schedules are set statically rather than adapting during training.",
+   "page": "12",
+   "quote": "SEMO relies on static analysis of the training-data mixture to determine task weights and exposure schedules, rather than adapting these configurations to evolving learning dynamics."
+  },
+  {
+   "text": "The MGVB ablation varies only the total budget and cannot separate the effects of individual token banks or the query-aware selector.",
+   "page": "9",
+   "quote": "isolating the effects of the individual token banks and the query-aware selector remains beyond what this budget-only ablation can establish."
+  }
+ ],
+ "failure_modes_found": [
+  "degraded agentic/tool-use ability vs. backbone (BFCL v3 60.80 vs 70.60 for Qwen3.5-4B)",
+  "below the best decision model on 5 of 7 decision benchmarks (e.g. JevBench 60.91 vs 63.49, DecisionBench 50.13 vs 54.50)",
+  "OCR loss under aggressive visual-token compression (B=128)"
+ ],
+ "notes_for_review": "A vendor (Tencent WeChat AI) paper that folds a typed-decision head into one on-device multimodal model alongside embedding and generation; decision is a minor part (decision batches are 1 of 13 in the 7:5:1 mix, the typed decision loss is not specified, and no ablation touches the decision path). The decision headline is a 0.05-point average lead over d3-mini-4.5B from single-run scores with no CI, so it is effectively a tie; WePM leads on only 2 of 7 decision benchmarks, driven mainly by Valen-General5k. No calibration, latency, option-order or contamination checks; resource claims are BF16 resident weight memory only, and the HCD comparison holds decision quality fixed at d3-mini-4.5B. Bootstrap CIs appear only in the MGVB/ULKD analyses; GitHub/Hugging Face links are given on the title page but release contents are not described."
+}

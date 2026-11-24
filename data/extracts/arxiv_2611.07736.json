@@ -1,0 +1,177 @@
+{
+ "key": "arxiv_2611.07736",
+ "title": "Extending Reasoning in Typed Decision Models via Adaptive Looping",
+ "authors": [
+  "David Berghaus",
+  "Arber Zela",
+  "Behzad Shomali",
+  "Markus Frey",
+  "Mehdi Ali",
+  "Rafet Sifa",
+  "Volkan Cevher"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Von (fine-tuned with RELOAD loop)",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "own model (Ettin-400M + RELOAD)",
+   "access": "own",
+   "params": "400M",
+   "base_model": "Ettin-400M encoder"
+  },
+  {
+   "name": "own model (Ettin-1B + RELOAD)",
+   "access": "own",
+   "params": "1B",
+   "base_model": "Ettin-1B encoder"
+  },
+  {
+   "name": "own model (Kev-style Qwen3-0.6B + RELOAD)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  },
+  {
+   "name": "own model (Kev-style Qwen3-1.7B + RELOAD)",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B-Base"
+  },
+  {
+   "name": "own model (Kev-style Qwen3-4B + RELOAD)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B-Base"
+  },
+  {
+   "name": "Kev-0.6B (as released, comparison)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "Kev-4B (as released, comparison)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  }
+ ],
+ "readout": "looped",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (logical, spatial and multi-step reasoning; classification and QA posed as decisions)",
+ "tasks_benchmarks": [
+  "ProofWriter",
+  "StepGame (1-5 and 6-10 statements, generated chains up to 16)",
+  "Kev decision",
+  "Kev transfer",
+  "ParaRules",
+  "JustLogic",
+  "ProverQA",
+  "BoardgameQA",
+  "MuSR",
+  "ReClor",
+  "LogiQA 2.0",
+  "ReSQ",
+  "synthetic object tracking",
+  "MMLU",
+  "ARC-Easy",
+  "OpenBookQA"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Loop training improves accuracy and Brier score for all six models, most on StepGame chains longer than in training (Von 70.6% to 85.7%, encoders +10 to +15 points), and the controller matches four passes with about 3.1 passes on average.",
+  "page": "2",
+  "quote": "The controller matches the accuracy of four passes with 3.1 passes on average and saves most on short chains, where extra passes add little."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With LoRA the damped loop still gains about 13 points on longer reasoning, while the gated update used in prior work gains nothing.",
+   "page": "15",
+   "quote": "gains 13 points on longer reasoning over a LoRA single pass, close to its gain with full fine-tuning, whereas the gated update gains nothing even with full fine-tuning."
+  },
+  {
+   "claim": "Training the single-pass model longer to match compute makes it overconfident out of distribution.",
+   "page": "14",
+   "quote": "From two to twelve epochs, the out-of-distribution Brier score of the single pass rises from 0.728 to 0.884."
+  },
+  {
+   "claim": "The loop gain is not replaced by more data.",
+   "page": "14",
+   "quote": "RELOAD trained on the 2× mixture beats the single pass trained on the 4× mixture."
+  },
+  {
+   "claim": "On object tracking beyond the trained swap count, four passes recover much of the accuracy lost by single-pass models.",
+   "page": "16",
+   "quote": "Four passes solve 6-swap problems almost perfectly and recover much of the accuracy on 8-swap problems, where the single-pass models fall below 50%."
+  },
+  {
+   "claim": "The loop protects encoders against distractor statements but barely helps the causal Qwen3 models.",
+   "page": "20",
+   "quote": "For the Qwen3 models the loop barely reduces this cost."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Gains are concentrated on multi-step reasoning; knowledge-heavy multiple choice benefits little.",
+   "page": "9",
+   "quote": "Looping helps most on multi-step reasoning and little on"
+  },
+  {
+   "text": "Intervention analyses use a single seed and some comparisons were chosen after seeing test results.",
+   "page": "24",
+   "quote": "descriptive, for three reasons: they come from a single seed, some comparisons were chosen after earlier results on the same test data had been seen, and the intervals resample items only."
+  },
+  {
+   "text": "The ODE error bounds are asymptotic and not certified for the trained transformers.",
+   "page": "19",
+   "quote": "These are asymptotic statements without certified constants for the trained transformers, so we use them to explain the behavior of the loop rather than to predict it."
+  }
+ ],
+ "failure_modes_found": [
+  "much smaller gains for causal decoders than bidirectional encoders",
+  "distractor sensitivity not reduced for Qwen3 models",
+  "single out-of-distribution sets can get worse (e.g. Kev transfer for Qwen3-0.6B)",
+  "controller allocates passes by input length rather than reasoning depth",
+  "continuing the trajectory past the trained end point hurts StepGame due to growing state norm",
+  "single-pass models become overconfident out of distribution when trained longer"
+ ],
+ "notes_for_review": "Method paper that retrofits a damped, weight-shared loop over the middle third of layers into existing typed decision models (Von, Ettin, Kev-style Qwen3) and trains all budgets K=1..4 at once, plus a logistic-regression controller choosing K per request. Evidence is fairly careful: three seeds, paired bootstrap intervals, matched-compute, data and depth up-scaling controls, and contamination checks, though most controls and all interventions are on Von only and interventions use one seed. Comparison is against single-pass decision models and released Von/Kev, not generative LLMs; looping costs extra latency (about 1.8x at K=4) in exchange for accuracy, and depth up-scaling with nearly twice the parameters matches or beats it on Kev transfer. The supplied text is truncated at page 27."
+}

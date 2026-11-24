@@ -1,0 +1,165 @@
+{
+ "key": "10.20944_preprints202611.0760.v1",
+ "title": "Deciding Without Generating: A Survey of Typed Decision Models, from Jev to Open Decision LLMs",
+ "authors": [
+  "Shangquan Sun"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown (fine-tuned existing open LLM)"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown (fine-tuned existing open LLM)"
+  },
+  {
+   "name": "OpenAI typed decision service",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "JEVal",
+  "TypedBench",
+  "Sys1Cal-v1",
+  "JevAdvBench",
+  "RLCDAlignBench",
+  "GraphDecide",
+  "PolicyBench",
+  "CallScreenBench",
+  "HakemBench",
+  "JevBench",
+  "Decision Index",
+  "S1MB",
+  "System-One Control Bench"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The survey concludes that typed decision models are often much faster and cheaper than generative models and competitive when the evidence is stated in the input, but worse on multi-step reasoning and against in-domain supervised models.",
+  "page": "2",
+  "quote": "In the reported settings, typed decision models are often much faster and cheaper than generative models, and they are often competitive on tasks where the needed evidence is stated in the input."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A formal result (Proposition 1) shows that combining a typed decision model with a fallback helps only if the fallback fixes more errors than it introduces on the passed-on inputs.",
+   "page": "2",
+   "quote": "show that such a combination improves accuracy only if the fallback corrects more errors than it introduces on the inputs passed to it."
+  },
+  {
+   "claim": "Typed decision models tend to do worse on multi-step reasoning and against supervised in-domain models.",
+   "page": "2",
+   "quote": "They tend to perform worse on tasks that require multi-step reasoning and against supervised models trained on in-domain data."
+  },
+  {
+   "claim": "The author reads Jev's main contribution as a new interface for asking for decisions, not a capability absent from general LLMs.",
+   "page": "32",
+   "quote": "In our reading, the main contribution of Jev is a new way of asking models for decisions, rather than an ability that general LLMs lack."
+  },
+  {
+   "claim": "Studies disagree on the direction of miscalibration, so calibration is not a fixed model property.",
+   "page": "30",
+   "quote": "Their disagreement shows that calibration is not a fixed property of a model, and that the meaning of the returned confidence score must be clearly documented."
+  },
+  {
+   "claim": "Probabilities from CHOICE questions behave more like selection scores than calibrated chances.",
+   "page": "30",
+   "quote": "The probabilities of C HOICE questions, in particular, behave more like scores for choosing an option than like calibrated estimates of chance."
+  },
+  {
+   "claim": "Accuracy gains are task-dependent, but losses on reasoning tasks are consistent across reviewed studies.",
+   "page": "33",
+   "quote": "Gains in accuracy depend on the task, while losses on tasks that require reasoning are consistent across the studies we reviewed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The evidence-computation boundary is offered as a working hypothesis, not an established result.",
+   "page": "10",
+   "quote": "Several studies report a pattern that we state as a working hypothesis, not as an established result."
+  },
+  {
+   "text": "No study has compared calibration and robustness of Jev and the best open models under identical conditions.",
+   "page": "32",
+   "quote": "Moreover, no study has yet compared the calibration and robustness of Jev and the best open models under identical conditions."
+  },
+  {
+   "text": "The direct comparisons in Table 8 are heterogeneous and are not aggregated.",
+   "page": "33",
+   "quote": "Studies differ in size and design and should not be counted as equal votes."
+  }
+ ],
+ "failure_modes_found": [
+  "following option names over definitions",
+  "sensitivity to added context",
+  "option-order sensitivity",
+  "prompt injection shifting probabilities among allowed answers",
+  "confidence does not signal missing knowledge",
+  "inconsistent probabilities across logically related questions",
+  "probabilities depend on question type",
+  "several inputs in one request degrade ranking",
+  "missing answers ('none of the above') rarely chosen",
+  "compressed ordered scales",
+  "weakness on multi-step reasoning",
+  "shared errors with the fallback model",
+  "calibration does not transfer across option sets or domains",
+  "errors accumulate over long decision sequences"
+ ],
+ "notes_for_review": "Single-author narrative survey (NTU, not peer reviewed); it runs no experiments of its own, so it is coded as is_decision_model_study=false and doc_type=other, with all baseline/metric/hygiene fields set to no. Its own contributions are a formal interface definition, Proposition 1 on fallback value, and a cost model for single-pass inference; Table 8 lists direct Jev comparisons without aggregation. Almost all cited evidence is 2026 preprints and community repositories, many unreviewed. The supplied text is truncated at PDF page 36 of 51 (mid Open Problems), so the conclusion, references and Appendix C were not read."
+}

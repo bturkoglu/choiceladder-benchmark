@@ -1,0 +1,30 @@
+{
+ "key": "arxiv_2610.17309",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "Decision Index",
+  "GSM8K",
+  "CRUXEval",
+  "GPQA Diamond",
+  "MMLU-Pro",
+  "HoVer",
+  "HotpotQA",
+  "CJ-Bench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

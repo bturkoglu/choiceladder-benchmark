@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2609.36115",
+ "results": [
+  {
+   "model": "Mistral-3-24B (FT, Koa-decision)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 70.94,
+   "page": "14",
+   "quote": "Banking77        Mistral-3-24B (FT, Koa-decision)                       70.94"
+  },
+  {
+   "model": "GPT-OSS-20B (FT, Koa-decision)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 79.21,
+   "page": "14",
+   "quote": "GPT-OSS-20B (FT, Koa-decision)                         79.21"
+  },
+  {
+   "model": "Gemma-4-26B (FT, Koa-decision)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 77.28,
+   "page": "14",
+   "quote": "Gemma-4-26B (FT, Koa-decision)                         77.28"
+  }
+ ]
+}

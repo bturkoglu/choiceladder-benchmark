@@ -1,0 +1,173 @@
+{
+ "key": "10.17605_osf.io_exv9s",
+ "title": "Are typed decision models invariant to the language of their options? A pre-registered study of 48 open-weight models across 6 languages",
+ "authors": [],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "48 open-weight typed decision models (six architecture families, 0.6B-27B)",
+   "access": "open_weights",
+   "params": "0.6B-27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev (family C)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SII-4B",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Intern-4B",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "decider-4b",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "pplx-flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "h2o-4b",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "StartLux-4B",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "SII-27B",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "pplx-27b",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "Belebele",
+  "Global-MMLU",
+  "MMMLU",
+  "XCOPA",
+  "XStoryCloze",
+  "XNLI",
+  "PAWS-X",
+  "MASSIVE"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a pre-registration; no confirmatory results are reported, only the planned design (48 models, 8 datasets, 6 languages, 11 conditions) and hypotheses H1-H5.",
+  "page": "abstract",
+  "quote": "Data does not yet exist. No part of the data that will be used for this analysis plan exists, and no part will be generated until after this plan is registered."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study will compare English items with translated versions in six languages across 48 models and eight parallel multilingual datasets.",
+   "page": "abstract",
+   "quote": "Across 48 models in six architecture families and eight parallel multilingual datasets (Belebele, Global-MMLU, MMMLU, XCOPA, XStoryCloze, XNLI, PAWS-X, MASSIVE), we compare all-English items with versions in Spanish, German, Chinese, Arabic, Hindi and Swahili."
+  },
+  {
+   "claim": "Invariance will only be claimed through equivalence testing with pre-set margins, not from non-significance.",
+   "page": "abstract",
+   "quote": "invariance is claimed only through equivalence tests (TOST) with pre-set margins."
+  },
+  {
+   "claim": "The English-option preference question is framed as a replication and extension of earlier work on generative LLMs, using untrained base models as a positive control.",
+   "page": "abstract",
+   "quote": "Our RQ3 is therefore framed as a replication and extension to typed decision models, with the untrained base models (A0) as a positive control."
+  },
+  {
+   "claim": "Sample sizes were set by a power simulation on a pilot split that is excluded from confirmatory analysis.",
+   "page": "abstract",
+   "quote": "Sample sizes come from a power simulation on a disjoint pilot split."
+  },
+  {
+   "claim": "The design includes controls for surface change, translation noise and option position.",
+   "page": "abstract",
+   "quote": "controls for surface change (English paraphrase), translation noise (back-translation) and option position (permutation)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The 27B models are run in 4-bit quantisation, so their results are NF4 results.",
+   "page": "abstract",
+   "quote": "The four 27B models run in 4-bit NF4 because they do not fit in bf16, so their results are reported as NF4 results."
+  },
+  {
+   "text": "Languages were reduced from nine to six for compute reasons.",
+   "page": "abstract",
+   "quote": "languages reduced from 9 to 6 for compute (ru, tr, id dropped);"
+  },
+  {
+   "text": "Only 20 of 48 models run the full grid; the rest run a core subset.",
+   "page": "abstract",
+   "quote": "20 models run the full grid, 28 a core subset of Belebele, XNLI and XCOPA in 9 conditions"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF pre-registration with no confirmatory results, so it contributes design and method, not evidence on language invariance. The design is unusually careful: paired within-item conditions, a mirror condition (distractors translated), paraphrase/back-translation/permutation controls, Holm-corrected primary tests and TOST for invariance claims. Hypotheses about English-option preference and architecture differences (dual encoder vs label readout) should not be cited as findings. Authors and affiliations are not given in the text, so vendor affiliation cannot be judged.",
+ "evidence_level": "abstract_only"
+}

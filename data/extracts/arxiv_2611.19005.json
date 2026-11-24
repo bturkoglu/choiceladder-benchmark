@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2611.19005",
+ "title": "AdaMenu: Query-Adaptive Menus for Decision Models over Large Label Spaces",
+ "authors": [
+  "Jiangze Yan",
+  "Yi Shen",
+  "Jieyun Huang",
+  "Wenjing Zhang",
+  "Zhaoxiang Liu",
+  "Ning Wang",
+  "Kai Wang",
+  "Shiguo Lian"
+ ],
+ "date": "2026-11-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev-1.14 (typesafe/jev-1.14-20261014)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jeff-1.1-Qwen-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen (exact version unknown)"
+  },
+  {
+   "name": "Jeff-1.0-Large",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1.1-4B-Instant",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Eikos-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Eikos-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general text classification (intent detection, topic/ontology classes, occupation coding)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "DBpedia (three-level)",
+  "O*NET 31.0 job titles (1,016 occupations)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Retrieval-built candidate menus with one decision-model request beat TypeSafe's beam-3 hierarchical baseline by 16.6 to 34.3 accuracy points on all 16 comparable model/label-set pairs, and match or beat the full menu (−0.5 to +7.2 points) with 3.2–22.9x fewer input tokens.",
+  "page": "5",
+  "quote": "16.6 to 34.3 points, and greedy descent by 19.4 to"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "For Jev-1.14, AdaMenu beats the hierarchical beam-3 baseline by 23.1 points on CLINC150 with a bootstrap confidence interval excluding zero.",
+   "page": "5",
+   "quote": "the gain is +23.1 points on CLINC150 (95% CI"
+  },
+  {
+   "claim": "Compared with the full menu, AdaMenu cuts input tokens by 3.2–7.4x for Jev-1.14.",
+   "page": "5",
+   "quote": "full menu by factors of 3.2–7.4 for Jev-1.14 and"
+  },
+  {
+   "claim": "Jev-1.14 price per 1,000 queries falls from USD 0.068/0.102/0.161 (full menu) to 0.021/0.019/0.022 with AdaMenu.",
+   "page": "5",
+   "quote": "0.068, 0.102 and 0.161 to 0.021, 0.019 and 0.022"
+  },
+  {
+   "claim": "Where the full menu exceeds the option limit, AdaMenu still runs with one request and reaches 66.2–92.8% accuracy.",
+   "page": "5",
+   "quote": "reaches 66.2–92.8% accuracy, and 68.1–92.5% on"
+  },
+  {
+   "claim": "A 1,016-option request was rejected by all 13 hosted decision models on OpenRouter, most citing a 255-option limit.",
+   "page": "10",
+   "quote": "a client error, and the messages of 10 state a limit"
+  },
+  {
+   "claim": "Letting the decision model choose among retrieved candidates beats the top-1 kNN label alone on most pairs.",
+   "page": "6",
+   "quote": "is significantly better on 18 of 24 pairs and not"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No comparison with classifiers trained on the labeled bank, which may be strong when labeled data are plentiful.",
+   "page": "7",
+   "quote": "with existing decision models and do not compare"
+  },
+  {
+   "text": "On O*NET the bank and queries come from the same database and may contain close paraphrases; BANKING77 uses a held-out part of the training split rather than the official test split.",
+   "page": "7",
+   "quote": "O*NET, the bank and queries come from the same"
+  },
+  {
+   "text": "Accuracy is bounded by candidate coverage and there is no mechanism to detect or recover from omitted gold labels.",
+   "page": "7",
+   "quote": "method has no explicit rejection or recovery mecha-"
+  }
+ ],
+ "failure_modes_found": [
+  "early routing errors in hierarchical label-tree classification propagate and cannot be recovered",
+  "accuracy drops as menus grow even when the gold label stays in the menu",
+  "hosted models reject menus above a 255-option limit",
+  "AdaMenu accuracy capped by retrieval coverage; large losses (19.6–27.1 points) when the example bank is thin on O*NET"
+ ],
+ "notes_for_review": "A simple inference-time method: BM25 retrieval over a labeled bank picks an adaptive candidate menu, then one decision-model call decides; no training. Evidence is broad (6 decision models, 4 label sets, paired bootstrap CIs, token/price/latency reporting) but single-run, no released code link, and AdaMenu uses a labeled bank that the full-menu and tree baselines do not get. Gains over the vendor's hierarchical cookbook are large; versus the full menu the result is tied-to-better within limits, with small losses (−2.1, −1.1 points) against split full menus on O*NET for two open models. Readout varies by model: Jev via black-box API, open models via a decision head or label logits re-implemented by the authors."
+}

@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2611.16961",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "cascade_escalation",
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "MMLU-Pro",
+  "AGIEval",
+  "GPQA-Diamond",
+  "JevBench",
+  "BANKING77",
+  "ALFWorld",
+  "MiniWoB"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

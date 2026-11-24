@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2609.27607",
+ "title": "Can Jev Judge Radiology Reports? Evaluating a System One Model for Clinical Factuality",
+ "authors": [
+  "Jiaju Huang",
+  "Hao Yang",
+  "Xinyu Ma",
+  "Xinglong Liang",
+  "Kunyan Cai",
+  "Junqiang Ma",
+  "Shaobin Chen",
+  "Yue Sun",
+  "Tao Tan"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe AI System One)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "clinical (radiology report factuality evaluation)",
+ "tasks_benchmarks": [
+  "RadEvalX (100 pairs, expert error counts)",
+  "RadEvalExpert (624 pairs, 208 studies)",
+  "ReXErr-v1 sentence test set (19,513 examples)",
+  "RaTE-Eval (sentence, paragraph, synthetic synonym/opposite)",
+  "131-item constructed negation/uncertainty stress set",
+  "three-finding API demo vs GPT-5.6 Luna"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev with one support question per statement reaches Kendall tau-b of 0.573 (RadEvalX) and 0.398 (RadEvalExpert) with expert error counts, beating a DeBERTa NLI judge under the same pipeline.",
+  "page": "1",
+  "quote": "A single-question configuration reaches Kendall correlations of 0.573 on RadEvalX and 0.398 on RadEvalExpert with expert error counts, outperforming an open natural language inference judge under matched decomposition and aggregation."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Asking one support question instead of seven cuts judgment input tokens by about 44% with nearly the same expert agreement.",
+   "page": "7",
+   "quote": "On RadEvalX, Full uses 9,695.17 input tokens per pair and OneQ uses 5,374.55, a 44.56% reduction."
+  },
+  {
+   "claim": "On the shared 200-pair RadEvalExpert subset, the local RadMatch pipeline agrees with experts better than Jev.",
+   "page": "7",
+   "quote": "RadMatch leads on both error targets in the shared RadEvalExpert subset. Across these 200 pairs, its total-error correlation is 0.453, compared with 0.322 for OneQ and 0.320 for Full."
+  },
+  {
+   "claim": "At sentence level Jev detects injected false negation with AUROC 0.977.",
+   "page": "7",
+   "quote": "Jev detects false negation with an AUROC of 0.977 [0.972, 0.982] and recall of 91.9% at threshold 0.5."
+  },
+  {
+   "claim": "When spelling and repetition perturbations are counted as errors, the NLI judge has higher AUROC than Jev; the order flips for factual errors only.",
+   "page": "7",
+   "quote": "Over all injected errors, NLI has higher AUROC than Jev, 0.8969 versus 0.8896."
+  },
+  {
+   "claim": "Jev beats a simple finding-count baseline, which itself reaches non-trivial correlation through report size.",
+   "page": "8",
+   "quote": "OneQ improves over it by 0.285 [0.157, 0.416] and 0.137 [0.080, 0.197], respectively."
+  },
+  {
+   "claim": "In a three-finding demo Jev was about 3.7x cheaper than GPT-5.6 Luna with identical labels.",
+   "page": "8",
+   "quote": "For the three findings together, mean API cost is $0.00005044 for Jev and $0.00018520 for Luna."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Agreement is measured against reference text, not the image; clinical use is not validated.",
+   "page": "10",
+   "quote": "Reference reports can contain errors or omit relevant findings; establishing correctness against the image and validating clinical use require separate studies."
+  },
+  {
+   "text": "One model version, small expert benchmarks and injected errors only.",
+   "page": "11",
+   "quote": "The study covers one Jev version, small expert benchmarks, and controlled injected errors."
+  },
+  {
+   "text": "Sentence-level detection and calibration used the Full configuration, not OneQ.",
+   "page": "11",
+   "quote": "Sentence-level detection and calibration use Full’s support outputs; direct evaluation of OneQ’s local probabilities is a further test."
+  }
+ ],
+ "failure_modes_found": [
+  "insensitivity to language perturbations (typos AUROC 0.562, repetition recall 0.003)",
+  "double-negation misclassified as contradiction",
+  "broad negative statements blur contradiction vs not-addressed",
+  "report-level error-category attribution dominated by false-finding category",
+  "raw probabilities miscalibrated (ECE 0.12) and raw scores overestimate expert counts at the high end",
+  "scores vary across runs (0% identical across 5 runs) though rankings are stable",
+  "count scores partly reflect report size"
+ ],
+ "notes_for_review": "An independent academic group evaluates a closed-API decision model (Jev 1.13) as the judge inside a RadFact-style bidirectional entailment pipeline for radiology reports, using bootstrap CIs, matched baselines, a finding-count control and repeatability runs (5 runs on 50-pair subsets; the main results come from single runs). Jev beats open NLI, GREEN and RadCliQ but trails the local 27B RadMatch on clinically significant errors and on the shared subset, so the outcome is mixed. The cost advantage covers judgment API tokens only; there is no matched end-to-end cost or timing against RadMatch/RadFact, and the GPT-5.6 Luna comparison uses only three constructed findings. The code is not released, the weight grid was tuned on the evaluation labels (the authors label it exploratory), and the stress-set labels were revised after the authors looked at the model outputs."
+}

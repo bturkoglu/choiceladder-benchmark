@@ -1,0 +1,19 @@
+{
+ "key": "zenodo_23154998",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "CIC-IDS2017"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

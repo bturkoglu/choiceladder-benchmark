@@ -1,0 +1,96 @@
+{
+ "key": "zenodo_23621485",
+ "title": "Thinking Fast About Debt: System One Decision Models for Flagging Technical Debt in Issue Trackers",
+ "authors": [],
+ "date": "2026-10-24",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "own model (LoRA adapter + decision head, loaded via FastDecisionModel)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "software engineering (technical-debt flagging in issue trackers)",
+ "tasks_benchmarks": [
+  "TDIssue-bench (TD-v2)",
+  "13 public source datasets (binary TD, 11 TD-type sets, ground truth)",
+  "repository-disjoint ground-truth split (mc_train, mc_extra_neg, mc_eval)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The repository description reports no numeric results; it states that all tables and numbers can be regenerated from the saved predictions.",
+  "page": "abstract",
+  "quote": "Every table and number can be regenerated on CPU from the saved predictions."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package releases the benchmark, code, configurations, per-run predictions and the weights of every decision model trained.",
+   "page": "abstract",
+   "quote": "It contains the source datasets and the TDIssue-bench (issue text and labels), the code, the configuration, metrics and predictions of every run reported in the paper, and the weights of every decision model trained for it."
+  },
+  {
+   "claim": "Each decision model is a LoRA adapter with a decision head.",
+   "page": "abstract",
+   "quote": "model/ (LoRA adapter + decision head) for every decision-model run"
+  },
+  {
+   "claim": "Baselines include fine-tuned encoders, TF-IDF with logistic regression, and previously released checkpoints.",
+   "page": "abstract",
+   "quote": "baselines/ encoders (DistilRoBERTa, ModernBERT), TF-IDF+LR, scoring of the released checkpoints (RQ1)"
+  },
+  {
+   "claim": "Ground-truth evaluation uses repository-disjoint splits.",
+   "page": "abstract",
+   "quote": "data/processed/td_v2_mc.parquet repository-disjoint ground-truth halves (mc_train, mc_extra_neg, mc_eval)"
+  },
+  {
+   "claim": "Calibration is analysed with temperature scaling and a reliability figure.",
+   "page": "abstract",
+   "quote": "research/review_eval.py (temperature scaling)"
+  },
+  {
+   "claim": "Training ran on a single NVIDIA DGX Spark.",
+   "page": "abstract",
+   "quote": "The runs used one NVIDIA DGX Spark (GB10, CUDA 13.0)."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is the anonymised replication package of a paper that fine-tunes LoRA decision-head models to flag technical debt in issue text and compares them with DistilRoBERTa, ModernBERT and TF-IDF+LR baselines on a new benchmark (TDIssue-bench) with repository-disjoint ground truth. The description gives no results, so outcome and speed/accuracy trade-off cannot be judged from it; file names (td_f1_qwen35_2b, '35k 4B runs', comparison_efficiency, comparison_paired) hint at F1, a Qwen-based 2B/4B model, efficiency and paired comparisons, but these are not stated as such and are not coded above. Release is unusually complete (data, predictions, weights, CPU regeneration), and the package says it is under review, so it is not yet peer reviewed."
+}

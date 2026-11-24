@@ -1,0 +1,44 @@
+{
+ "key": "arxiv_2609.29429",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "judge_evaluator",
+  "guardrail_filter"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "StrongREJECT",
+  "HarmBench",
+  "JailbreakBench",
+  "ELEPHANT",
+  "SycophancyEval",
+  "SYCON-Bench",
+  "DeceptionBench",
+  "MASK",
+  "InjecAgent",
+  "Open-Prompt-Injection",
+  "Tensor Trust",
+  "LLM-AggreFact",
+  "RAGTruth",
+  "SummEdits",
+  "ConfAIde",
+  "PrivaCI-Bench",
+  "PrivacyLens",
+  "MACHIAVELLI",
+  "AbstentionBench",
+  "LLM-Uncertainty-Bench",
+  "SciQ",
+  "InstrumentalEval",
+  "WinoBias"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

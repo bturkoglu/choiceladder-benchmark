@@ -1,0 +1,13 @@
+{
+ "key": "zenodo_22944953",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,142 @@
+{
+ "key": "arxiv_2611.27222",
+ "title": "Bel: Step-Level Policy Improvement of Visual Agents Without Training",
+ "authors": [
+  "Jiajun Fan",
+  "Ziwen Wang",
+  "Zhaoyu Zhu",
+  "Changyi Yang",
+  "Neil He",
+  "Chaoran Cheng",
+  "Ge Liu"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (typesafe/jev-1.14, TypeSafe AI, called via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (GUI agents on mobile, web and desktop; robot pointing)",
+ "tasks_benchmarks": [
+  "AndroidControl-High (dev)",
+  "AndroidControl-Low",
+  "GUI-Odyssey",
+  "GUI-Act-Web",
+  "OmniAct-Web",
+  "OmniAct-Desktop",
+  "ScreenSpot",
+  "ScreenSpot-Pro",
+  "Multimodal-Mind2Web (Cross-Task, Cross-Website, Cross-Domain)",
+  "AndroidWorld (live)",
+  "MiniWoB++ (live, AndroidWorld port)",
+  "RefSpatial-Bench (location, placement)",
+  "Where2Place",
+  "RoboSpatial-Home (context)",
+  "VABench-Point",
+  "Part-Afford",
+  "Point-It-Out",
+  "GUI-Critic-Test (GUI-I, GUI-W)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (offline; one repeat sample draw and repeat-scoring check reported); 3 seeds per template in live runs",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev to pick among a frozen policy's nine candidates raises GUI-R1-3B mean step success over six GUI test sets from 60.7% (greedy) to 65.4%, ahead of voting, CATTS, GUI-Critic-R1 and two prompted Qwen3-VL judges (best 62.8%); gains are also significant for GUI-R1-7B (+2.8) and Qwen2.5-VL-3B (+12.1).",
+  "page": "6",
+  "quote": "Bel significantly improves every policy. On offline GUI test sets, our main test, Bel significantly raises the mean step success and the grounding accuracy of all three policies (Tab. 1)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Drawing the candidate action on the screenshot matters: given only coordinates, the decision model selects significantly worse than when the tap is drawn where it lands.",
+   "page": "1",
+   "quote": "given the screenshot and a tap’s coordinates, a decision model chooses among GUI-R1-3B’s samples significantly worse on average than when the tap is drawn where it lands."
+  },
+  {
+   "claim": "As a scorer, the decision model ranks right candidates above wrong ones more often than the Qwen3-VL-8B log-prob judge and GUI-Critic-R1, and is better calibrated (ECE 0.15-0.19 vs 0.34-0.41).",
+   "page": "45",
+   "quote": "the decision model puts a right candidate first more often than either judge for every policy, orders right above wrong candidates more often, also when the two are of different action types, and its scores are better calibrated (Tab. 11)"
+  },
+  {
+   "claim": "The decision model depends on the image: without the screenshot its GUI-Critic-Test accuracy drops below a rule using only the action type.",
+   "page": "45",
+   "quote": "without the screenshot, the decision model’s accuracy there falls from 73.5% to 57.6%, below the 63.6% of a rule that reads only the action type"
+  },
+  {
+   "claim": "In live closed-loop runs, thresholds tuned offline for another policy still give significant task-success gains over greedy decoding.",
+   "page": "7",
+   "quote": "Live, in a closed loop, Bel significantly raises task success over greedy decoding for both policies on both benchmarks (Fig. 4)."
+  },
+  {
+   "claim": "The method transfers to robot pointing without retuning, beating greedy and self-consistency for three of four policies.",
+   "page": "7",
+   "quote": "Pooled over five robot-pointing sets, Bel picks significantly better points than the Qwen3-VL-8B judge for all four policies, and than greedy decoding and self-consistency (the medoid point) for three of them"
+  },
+  {
+   "claim": "Scoring via the decision model API is cheaper than the API judges ($0.83 per 1,000 steps vs $3.79 for Qwen3-VL-235B and $34.93 for Claude Sonnet 4.6).",
+   "page": "11",
+   "quote": "Scoring needs no local GPU and costs less than either API judge, a small fraction of the proprietary one (App. C.5)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Added test-time cost: one decision-model call per distinct candidate, about 4.7 per step.",
+   "page": "21",
+   "quote": "The only added cost is test-time compute: one decision-model call per distinct candidate, 4.7 per step on average (Tab. 5)."
+  },
+  {
+   "text": "The step-success metric ignores the action name, so a point near the target counts as right regardless of action type.",
+   "page": "32",
+   "quote": "Step success also ignores the action name: a point within 14% of the screen of the ground-truth point counts as right whether the answer clicks, hovers or declares the task finished there."
+  },
+  {
+   "text": "The third live seed was added after the first two had been analysed.",
+   "page": "37",
+   "quote": "the third seed, used alike for both policies, both benchmarks and every selector, was added after the first two had been analysed."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model falls below an action-type-only rule when the screenshot is removed",
+  "residual miscalibration (ECE 0.15-0.19)",
+  "score non-determinism across repeated API calls (mean difference 0.04)",
+  "non-significant pointing gain for Qwen3-VL-8B on the five main pointing sets (+2.2)",
+  "API rejects images with a side below 280 pixels (upscaling needed)"
+ ],
+ "notes_for_review": "Uses a closed-API decision model (Jev 1.14) as a training-free step-level selector over a frozen agent's sampled actions, with a threshold/margin override rule tuned per policy on one development set. Evidence is broad (18 benchmarks, three main policies plus a 235B model, live runs) with paired bootstrap intervals, contamination checks for the ICM-r2 baseline, and an ECE comparison; offline runs are essentially single draws, and no code release is stated in the supplied text. The decision model is treated as a black box whose architecture, size and training are unknown, and the reference list is heavy with self-citations. The supplied text ends mid-sentence on page 48, so later appendices were not read."
+}

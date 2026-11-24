@@ -1,0 +1,182 @@
+{
+ "key": "arxiv_2610.21412",
+ "title": "JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs",
+ "authors": [
+  "Kunlun Zhu",
+  "Tao Feng",
+  "Xu Han",
+  "Heng Wang",
+  "Ling Yang",
+  "Xiangru Tang",
+  "Jiaxuan You",
+  "Heng Ji"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AgentDecision-4B (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  },
+  {
+   "name": "AgentDecision-0.8B (own)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "StartLux-0.8B"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision (0.8B, 2B, 4B, 9B, 27B)",
+   "access": "open_weights",
+   "params": "0.8B-27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev / OpenJev-27B",
+   "access": "open_weights",
+   "params": "27B or unknown",
+   "base_model": "DiffusionGemma (razorback16 OpenJev) or unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-4b",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "BFCL v4",
+  "When2Call",
+  "DecisionGym (own; plus DecisionGym-Shift and DecisionGym-Hard)",
+  "tau2-bench (airline, retail, telecom)",
+  "ALFWorld",
+  "SWE-bench Verified (mini-SWE-agent, SWE-agent)",
+  "Terminal-Bench 2.0 (pi)",
+  "Terminal-Bench-Science"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On shifted DecisionGym tasks the agent solved 91.5% of tasks when AgentDecision-4B made its tool choices versus 82.0% with Jev, and 4B models trained on agent states made agents 81.1-89.0% cheaper and up to 2.5 times faster with a loss of less than 3 points in success.",
+  "page": "2",
+  "quote": "training data, the agent solved 91.5% of them when"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Accuracy on isolated questions does not rank decision models by how well they work inside an agent; the best isolated model solved only 69.5% of agent tasks.",
+   "page": "6",
+   "quote": "Finding 1. Isolated scores misrank decision models."
+  },
+  {
+   "claim": "Without a fitted confidence threshold, letting the decision model make every tool choice lowered task success by 19.0 points.",
+   "page": "1",
+   "quote": "egating tool choices lowered success by 19.0"
+  },
+  {
+   "claim": "A per-decision-point threshold fitted on shadow-mode trajectories cut cost by 14.2% without losing any of 500 tasks.",
+   "page": "6",
+   "quote": "Finding 2. A fitted threshold protects success. It cut cost by 14.2% without losing a single task."
+  },
+  {
+   "claim": "SFT on the agent's own visited states raised step-level accuracy on shifted states from 52.9% to 98.4%.",
+   "page": "7",
+   "quote": "accuracy on shifted states from 52.9% to 98.4%"
+  },
+  {
+   "claim": "4B models trained on agent states made customer-service and household agents 81.1-89.0% cheaper and up to 2.5 times faster.",
+   "page": "8",
+   "quote": "81.1–89.0% cheaper and up to 2.5 times faster,"
+  },
+  {
+   "claim": "GRPO in the agent loop added no measurable gain over SFT.",
+   "page": "9",
+   "quote": "GRPO added no measurable gain"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All tasks and prompts are English and most runs use Gemini agent LLMs.",
+   "page": "9",
+   "quote": "All tasks and prompts are in English"
+  },
+  {
+   "text": "No comparison with learned routers such as RouteLLM on the same tasks.",
+   "page": "9",
+   "quote": "pare with learned routers such as RouteLLM on the"
+  },
+  {
+   "text": "Adversarial observations and policy injection were not tested, so results hold for benign states only.",
+   "page": "9",
+   "quote": "did not test adversarial observations or policy"
+  }
+ ],
+ "failure_modes_found": [
+  "confident wrong choice at an irreversible step (all 34 of Jev's failed tasks)",
+  "new business rule not seen in training (agent solved 3.0% vs 88.0% for LLM alone until threshold refit)",
+  "delegation without a threshold or with a fixed threshold loses large amounts of success",
+  "stop guard with Flash-Lite accepted 40.7% of wrong finish attempts",
+  "cheapest passing delegation did not transfer to tau2-bench (lost 8.1 points)",
+  "small and inconsistent savings in coding agents",
+  "training on public tool-use data raised isolated accuracy but lowered task success on shifted tasks (96.0% to 91.5%)"
+ ],
+ "notes_for_review": "New element: a three-level benchmark (isolated, step-level on recorded runs, task-level in control of an agent), plus a cascade harness with per-decision-point thresholds and a 4B model distilled from Jev labels on agent-visited states (SFT, then GRPO). The main Stage-1 and Stage-2 tests were pre-registered one-sided non-inferiority tests with Holm correction. Many headline numbers (Table 1, Figure 4, the shifted tasks, the public-data training) come from experiments added after Stage 1, and every arm ran each task once at temperature 0. The pre-registered Jev combination failed its non-inferiority test (−2.2 points) and passed only with AgentDecision-4B. Most evaluation is on the authors' own DecisionGym, where the LLM alone already solves 99.4% of tasks, and the code and models are promised but not yet released."
+}

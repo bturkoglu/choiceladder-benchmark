@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2609.24052",
+ "domain_cat": "legal_public_sector",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "Texas CRIS"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

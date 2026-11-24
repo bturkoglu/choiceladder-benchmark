@@ -1,0 +1,138 @@
+{
+ "key": "arxiv_2610.35654",
+ "title": "Improving JEV Entailment Reranking with Span Readouts and Selective Adaptation",
+ "authors": [
+  "Haocheng Mei",
+  "Yuchuan Tian",
+  "Ye Yuan",
+  "Enhua Wu",
+  "Chao Xu",
+  "Allen Chen",
+  "Kai Han",
+  "Yunhe Wang"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "NeoHorse-1-4B with NeoHorse-Jev-style bilinear decision head (own variants: pointer/mean-span readout, all-module/no-FFN LoRA)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Qwen3-4B with the same bilinear decision head (own, readout comparison only)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "MC11 (ARC-Easy, ARC-Challenge, GSM8K four- and ten-option, GPQA Diamond with and without few-shot, MMLU with and without few-shot, HellaSwag, WinoGrande, synthetic chess)",
+  "PIQA",
+  "SocialIQA",
+  "CommonsenseQA",
+  "JevBench (frozen v1.2 public subset, 231 questions)",
+  "Kev decision/transfer suites",
+  "CLINC150"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On MC11 reranking, removing FFN adapters raised NeoHorse-1-4B accuracy from 50.28% to 52.49% and cut trainable parameters by 55.2% (131.2M to 58.8M); adding mean-span pooling raised it to 53.39%.",
+  "page": "2",
+  "quote": "Selective adaptation raises this to 52.49% while reducing trainable parameters by 55.2% (from 131.2M to 58.8M), and adding mean-span pooling lifts accuracy further to 53.39% at the same parameter count."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With the same checkpoints and questions, the best option readout depends on the interface: the two readouts are nearly tied for direct selection, while pooling leads for entailment reranking on PIQA.",
+   "page": "5",
+   "quote": "On PIQA, the readouts are nearly tied under direct selection, whereas pooling leads the pointer under reranking: the relative difference moves from −0.12 to +8.07 pp (Table 1)."
+  },
+  {
+   "claim": "Removing the FFN LoRA adapters improves MC11 reranking accuracy by about 2.2 pp over the all-module pointer.",
+   "page": "6",
+   "quote": "Starting from the all-module pointer at 50.28%, removing FFN adapters raises accuracy to 52.49%, a paired gain of 2.21 ± 0.66 pp."
+  },
+  {
+   "claim": "Training for two epochs instead of one lowers MC11 accuracy for both readouts.",
+   "page": "7",
+   "quote": "The two-epoch pointer falls to 43.96%, while pooling falls to 48.57%."
+  },
+  {
+   "claim": "On the direct-decision suites JevBench and Kev, the pooling readout loses accuracy compared with the pointer.",
+   "page": "10",
+   "quote": "Across both adapter scopes, the pointer gives higher direct-selection accuracy than pooling on these suites."
+  },
+  {
+   "claim": "The pooling readout does not raise aggregate MC11 accuracy on a Qwen3-4B backbone (51.70% vs 52.17%).",
+   "page": "10",
+   "quote": "The readout change thus retains gains on particular tasks without improving aggregate accuracy on this backbone."
+  },
+  {
+   "claim": "Sensitivity analyses support the single design-change effects more than the interaction effects or the ranking of arms with near-equal scores.",
+   "page": "23",
+   "quote": "These outcomes support the individual recipe comparisons more strongly than claims about their interactions or the ranking of near-equal arms."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The full training corpus and the prediction archive are not publicly available.",
+   "page": "18",
+   "quote": "The complete training corpus and numerical prediction archive are not currently available for public download."
+  },
+  {
+   "text": "Contamination screening covered only exact and normalized text matches.",
+   "page": "18",
+   "quote": "This coverage is limited to the recorded source text and identities; semantic paraphrases, substrings, pretraining exposure, synthetic chess, and rendered evaluation requests remain unassessed."
+  },
+  {
+   "text": "Training was not deterministic, so repeated runs from the same starting point can diverge.",
+   "page": "18",
+   "quote": "CUDA determinism was disabled, allowing repeated training runs to diverge despite matched initial parameters and data streams."
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to NLI option wording and label order (the pooling effect changes sign across templates)",
+  "loss of direct-selection accuracy on JevBench, Kev and CLINC150 when tuned for reranking",
+  "accuracy drop with longer training or higher adapter learning rates",
+  "run-to-run divergence from non-deterministic CUDA large enough to reverse small contrasts",
+  "about 2.6% of selections flip between inference environments",
+  "readout gain does not transfer to the Qwen3-4B backbone"
+ ],
+ "notes_for_review": "This is a method paper that changes the readout (mean-span pooling) and the LoRA scope (no FFN adapters) of a JEV-style decision head when it is used for cross-request NLI reranking. All comparisons are ablations within the same model family. There is no comparison with generative LLMs, log-probability readouts or other decision models, and uncertainty is reported only as descriptive SEs over 4 fold–seed settings that share training data. Two authors work at TokenRhythm, which makes the NeoHorse backbone. The reported gains are small (about 3 pp), they come with losses on direct-decision suites, and they depend on prompt wording and on the backbone."
+}

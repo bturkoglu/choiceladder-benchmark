@@ -1,0 +1,30 @@
+{
+ "key": "arxiv_2610.25456",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "Banking77",
+  "ABCD",
+  "Bitext",
+  "CFPB complaints",
+  "GSM8K",
+  "IFEval",
+  "TriviaQA",
+  "LAMBADA",
+  "WikiText-2"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2609.29769",
+ "title": "Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places",
+ "authors": [
+  "Delip Rao",
+  "Chris Callison-Burch"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider (pplx-decider-v1.1-27b)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "LLM-as-judge rubric evaluation (chemistry short answers, health chatbot replies, learner essays, dialogue quality, assistant replies, long-form QA)",
+ "tasks_benchmarks": [
+  "RiceChem",
+  "HealthBench (consensus criteria, HealthBench-100)",
+  "ELLIPSE",
+  "FED-Turn",
+  "FED-Dialogue",
+  "HelpSteer2",
+  "LFQA (ELI5)",
+  "USR Topical-Chat",
+  "USR PersonaChat"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 27 paired accuracy comparisons per condition, each decision model trails the flash-tier LLM judges significantly in at most 6 (the Decider is not significantly worse in 22), while the LLM judges cost 16 to 357 times as much and take 5 to 350 times as long.",
+  "page": "2",
+  "quote": "16 to 325 times Jev’s and their wall times 28 to 350"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Of Jev Choice's 27 comparisons with per-criterion LLM judges, 8 are separated, 8 at parity and 11 inconclusive; its leads fall mostly on binary panels and all deficits on ordinal panels.",
+   "page": "5",
+   "quote": "8 are separated, 8 at parity, and 11"
+  },
+  {
+   "claim": "The Decider is not significantly worse than the LLM judges in 22 of 27 comparisons.",
+   "page": "2",
+   "quote": "so it is not significantly worse in 22."
+  },
+  {
+   "claim": "Over the nine panels, Luna cost 29 times, Gemini 325 times and DeepSeek 66 times as much as Jev Choice.",
+   "page": "6",
+   "quote": "Luna 29 times as much, Gemini 325 times,"
+  },
+  {
+   "claim": "Errors are correlated: on the 84 confident-error pairs, 242 of 252 LLM verdicts (96.0%) repeat Jev's wrong answer against 50.3% expected; for the Decider, 218 of 252 (86.5%) against 47.9%.",
+   "page": "7",
+   "quote": "in 218 of their 252 verdicts on its confident-error"
+  },
+  {
+   "claim": "On the binary panels Jev's P(MET) separates MET from UNMET with AUROC 0.80 to 0.86 and ECE 0.056 to 0.096.",
+   "page": "7",
+   "quote": "arates MET from UNMET at an AUROC of 0.80"
+  },
+  {
+   "claim": "Confidence-based cascades from a decision model to an LLM judge mainly save cost; with flash-tier fallbacks no Jev-first cascade gains more than 2.7 points (oracle) over the best single judge.",
+   "page": "8",
+   "quote": "more than 2.7 points (oracle) or 2.5 (cross-fitted)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two decision models from two vendors were tested, so nothing is shown for decision models in general.",
+   "page": "10",
+   "quote": "We tested only two decision models, from"
+  },
+  {
+   "text": "Main runs judged each ordinal panel once, and Jev and the LLM judges are not deterministic.",
+   "page": "9",
+   "quote": "once. Jev and the LLM judges are not deterministic."
+  },
+  {
+   "text": "Most of the Decider's training rows come from the tasksource collection, which includes HelpSteer2 attribute labels, so shared training signal and contamination cannot be ruled out.",
+   "page": "9",
+   "quote": "tasksource collection, HelpSteer2’s attribute labels"
+  }
+ ],
+ "failure_modes_found": [
+  "errors correlated with LLM judges (same wrong verdicts on confident errors)",
+  "systematic negative offset on ordinal criteria (reluctance to give top levels, esp. ELLIPSE)",
+  "confidence uninformative on ELLIPSE (AUROC about 0.49-0.52)",
+  "Decider Noul overconfident on HealthBench (ECE 0.148)",
+  "wrapper/instruction wording changes accuracy by criterion (bare Noul vs wrapped, up to 43 points on one criterion)",
+  "run-to-run verdict flips (~3% of RiceChem pairs) near P=0.5",
+  "never chooses CANNOT_ASSESS on binary panels",
+  "possible benchmark contamination via training data"
+ ],
+ "notes_for_review": "A careful head-to-head of two decision models (Jev, closed API; Perplexity Decider, open-weight Qwen fine-tune) against three flash-tier and three higher-tier LLM judges on nine rubric panels with human labels, with bootstrap intervals, Holm correction, parity margins, cost and wall-time accounting. The main finding is that decision models are often not significantly worse at a small fraction of the cost, but their errors overlap so much with the LLM judges' that cascades add at most about 2.7 points. Weak spots: single main runs, a post-hoc 5-point parity margin, exploratory explanations for the ordinal offset, possible contamination (Decider trained on data including HelpSteer2), and the authors' own harness (AutoRubric); the Decider claims were recorded before its run but there was no formal preregistration. The authors are academics with no stated vendor ties, and verdict records are released."
+}

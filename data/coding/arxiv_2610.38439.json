@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.38439",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "judge_evaluator",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "MLE-bench",
+  "MLE-Dojo",
+  "Predict-Before-Execute"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

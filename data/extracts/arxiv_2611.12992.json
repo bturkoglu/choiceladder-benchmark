@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2611.12992",
+ "title": "ZeroPoint: Lightweight Energy-Based Decision Model",
+ "authors": [
+  "Javier Marín"
+ ],
+ "date": "2026-11-08",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "ZeroPoint 1.0 / 1.1.0 (own model)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "multilingual-E5-small"
+  },
+  {
+   "name": "Strands Decider 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "intent classification and customer-support ticket routing with abstention (none-of-the-options); English and Spanish",
+ "tasks_benchmarks": [
+  "ZeroPoint benchmark: 2,000-case test (everyday requests and support tickets, 4-9 options)",
+  "Ticket test with own queue removed (8-9 options)",
+  "Ticket test with unrelated texts (IMDB film reviews, 20 Newsgroups)",
+  "SNIPS",
+  "ATIS",
+  "MTOP (Spanish)",
+  "HWU64",
+  "CLINC150 (20 to 150 options)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 900 cases, ZeroPoint reaches 53.6% correct decisions, against 58.6% for Strands Decider 2B and 57.0-60.3% for six hosted LLMs. It runs at 42 ms median on a 2-core CPU with 89 MB of model files.",
+  "page": "7",
+  "quote": "ZeroPoint reaches 53.6% correct decisions. Strands Decider is ahead at 58.6%, and the six hosted models reach 57.0% to 60.3%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Standard energy-based losses cannot set an absolute reference level, so threshold-based abstention depends on a quantity the model never learns.",
+   "page": "2",
+   "quote": "Losses built on a Gibbs distribution are invariant to adding any function of the input to all energies."
+  },
+  {
+   "claim": "Most of the abstention benefit comes from training with no-correct-option examples, not from the fixed zero itself.",
+   "page": "1",
+   "quote": "Ablations show that most of the benefit comes from training with examples in which no option fits."
+  },
+  {
+   "claim": "With a frozen encoder, the fixed zero separates inputs with and without a correct option only slightly better than a learned rejection class.",
+   "page": "13",
+   "quote": "the fixed zero separates inputs with and without a correct option slightly better than the learned rejection class on both encoders, by 0.002 and 0.003 in AUROC"
+  },
+  {
+   "claim": "ZeroPoint ranks the correct option first less often than the larger decision models.",
+   "page": "7",
+   "quote": "When a correct option exists, ZeroPoint ranks it first in 43.8% of cases, against 58.4% for Strands Decider 2B, 56.2% for Clef-flash and 55.6% for Laya"
+  },
+  {
+   "claim": "ZeroPoint is exactly invariant to option order, while Strands Decider and Laya change answers when the options are shuffled.",
+   "page": "8",
+   "quote": "ZeroPoint’s answer never changed with the order of the options. Strands Decider changed its answer in 7.3% of cases and Laya in 13.1%"
+  },
+  {
+   "claim": "ZeroPoint is much smaller and faster than the other open decision models.",
+   "page": "8",
+   "quote": "ZeroPoint takes 42 ms per decision at the median on the 2-core CPU, with model files of 89 MB. Strands Decider weighs 4.8 GB and Clef-flash 19.1 GB."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The released model was trained with one seed. Seed variability was measured only on a preliminary version.",
+   "page": "10",
+   "quote": "model was trained with one seed, and seed variability was measured on a preliminary version."
+  },
+  {
+   "text": "The main 2,000-case test was written with LLM help, and larger systems lead most on it.",
+   "page": "10",
+   "quote": "The 2,000-case test was written with the help of a language model, and it is the test on which the larger systems lead most."
+  },
+  {
+   "text": "The ablation in the released architecture retrains only the output layer, so the fixed zero's effect on encoder training is not measured.",
+   "page": "9",
+   "quote": "In the released architecture, the ablation retrains only the output layer on frozen features, so any effect of the fixed zero on the training of the encoder is not measured"
+  }
+ ],
+ "failure_modes_found": [
+  "weak ranking on support tickets (about a quarter correct)",
+  "silent high-confidence mistakes on tickets whose own queue was removed (18.7%)",
+  "performance falls as lists grow (CLINC150 correct decisions 90.5% at 20 options to 68.2% at 150) because shallow wells accumulate weight",
+  "prototype could not detect texts entirely foreign to the task",
+  "option-order sensitivity in baseline decision models (Strands 7.3%, Laya 13.1%)",
+  "overconfident stated confidence in GPT models (22.7-26.0% silent mistakes)",
+  "baselines given abstention only as a 'None of these' text option; wording sensitivity not tested"
+ ],
+ "notes_for_review": "This paper adds a small energy-based decision head (multilingual-E5-small cross-encoder) in which the empty answer is fixed at zero energy, so abstention is part of the likelihood and not a separate threshold. The theory is clean, and the author reports honestly that the fixed zero adds little over a learned rejection class trained on the same no-correct-option data. The evidence is moderate: one author who also built the model, a self-released benchmark of 900 cases with one LLM-assisted subset, a single training seed for the released model, and stated confidence used as the probability for hosted models. On the plus side, the paper uses paired bootstrap CIs, fixes the threshold before seeing results, applies Holm correction in the ablations, keeps a 5-seed ablation, and releases the code."
+}

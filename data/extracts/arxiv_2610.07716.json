@@ -1,0 +1,160 @@
+{
+ "key": "arxiv_2610.07716",
+ "title": "JevCascade: Readout Stability and Inference-Time Compute Allocation for Prefill-Only Decision Models",
+ "authors": [
+  "Ran Li",
+  "Lei Chen"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "kev (0.8B/4B/9B; laptop-scale reconstruction of a Jev-style decision model)",
+   "access": "unclear",
+   "params": "0.8B, 4B, 9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Open-Jev-2B / Open-Jev-9B",
+   "access": "open_weights",
+   "params": "2B, 9B",
+   "base_model": "Qwen3.5-2B/9B + pointer head"
+  },
+  {
+   "name": "decider (0.8B/2B)",
+   "access": "unclear",
+   "params": "0.8B, 2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "this-that-model-1.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mica v0.1-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B + merged LoRA"
+  },
+  {
+   "name": "Tiny-Jev (TinyJev-0.6B / TinyJev-4B)",
+   "access": "open_weights",
+   "params": "0.6B, 4B",
+   "base_model": "Qwen3-0.6B/4B"
+  }
+ ],
+ "readout": "prefill_only",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general text classification (intent detection, question typing, topic, emotion, multiple-choice knowledge/commonsense QA, ordered sentiment scoring)",
+ "tasks_benchmarks": [
+  "CLINC150",
+  "HWU64",
+  "SNIPS",
+  "MASSIVE",
+  "TREC",
+  "AG News",
+  "DBpedia",
+  "SciQ",
+  "ARC",
+  "CommonsenseQA",
+  "OpenBookQA",
+  "MMLU",
+  "GoEmotions",
+  "CARER emotion",
+  "Amazon Toys (AmzToys)",
+  "SST-5"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the model and 500 CLINC150 items fixed, a curated 5-candidate menu lifts a 0.8B decision model from 69.0% to 95.4%, above a 4B model on the full 150-label menu (80.0%); menu-only interventions are predicted offline from the first pass to within 4.2 points.",
+  "page": "1",
+  "quote": "menu reaching 95.4% on CLINC150 against"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Across six decision-model families and sixteen datasets, the label-free restriction predictor forecasts accuracy after menu-only interventions to within 4.2 points, exactly for the Open-Jev family.",
+   "page": "1",
+   "quote": "interventions are predicted to within 4.2 points,"
+  },
+  {
+   "claim": "The property is ordinal: predicting accuracy from pass-1 probabilities errs by 21.0 points, versus 1.33 points from the pass-1 ranking.",
+   "page": "2",
+   "quote": "the pass-1 probabilities errs by 21.0 points, while"
+  },
+  {
+   "claim": "Same-scale generative models (Qwen3-4B/8B read via next-token option scores) violate the property, erring by 1.6 to 15.8 points, and the larger one errs more.",
+   "page": "5",
+   "quote": "1.6 to 15.8 points, and the larger model errs more"
+  },
+  {
+   "claim": "Sixteen order-permuted passes barely change accuracy (pooled +1.2 points, MMLU +3.83) but reduce expected calibration error from 0.09 to 0.03 at K = 2.",
+   "page": "6",
+   "quote": "by 3.83 points, and the pooled gain is 1.2 points."
+  },
+  {
+   "claim": "At matched cost, a confidence cascade from kev-0.8B to kev-4B beats every re-ask scheme on 250 held-out CLINC150 items (0.684 at 1.28 units vs 0.668 at 1.44 units).",
+   "page": "7",
+   "quote": "It reaches 0.684 at 1.28 units against 0.668 for"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only inference-time interventions are studied; training-time interventions are out of scope.",
+   "page": "9",
+   "quote": "Our study is inference-time."
+  },
+  {
+   "text": "On emotion and product label spaces with dense near-duplicate labels the predictor has a fixed positive residual of 2.5 to 4.9 points.",
+   "page": "9",
+   "quote": "a fixed positive sign of 2.5 to 4.9 points, so the"
+  },
+  {
+   "text": "The per-item flip model is a postdiction calibrated on a small set and is not a general predictor.",
+   "page": "4",
+   "quote": "general predictor, since its calibration set is small."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity on small menus (correct-label-first drops accuracy 0.622 to 0.426 on a self-selected 15-candidate menu)",
+  "family-specific wording sensitivity (26-point swing for Open-Jev-2B on a fixed menu; same phrasing helps kev and hurts Open-Jev)",
+  "residual concentrated on confusable near-duplicate labels and small menus",
+  "two-stage hierarchical menus collapse accuracy (TREC 0.270 vs flat 0.368)",
+  "confidence gate of the decider family does not reliably beat random routing",
+  "pass-1 probabilities overconfident after menu change; cascade inherits raw confidence bias"
+ ],
+ "notes_for_review": "The paper studies existing open prefill-only decision models (Jev-like reconstructions and derivatives, not Jev itself) and shows that accuracy after changing only the candidate menu can be predicted from the cached first pass, while generative Qwen3 models read via option log-probabilities do not have this property. Evidence spans many families and datasets, but several key numbers rest on 250–500 items, the confusability correlation uses n=7, seeds/runs are not reported, and only one sign test is given. There are small internal inconsistencies: the headline bound is 'within 4.2 points' while the largest exception is 5.2 points, the flat-150 baseline differs across sections (69.0, 66.25, 80.0 for 4B), and Appendix B is empty. Cost claims versus generative LLMs ('one to two orders of magnitude cheaper') are cited, not measured; within-study costs are in forward units, not latency or money."
+}

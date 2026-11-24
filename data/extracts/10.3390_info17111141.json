@@ -1,0 +1,107 @@
+{
+ "key": "10.3390_info17111141",
+ "title": "Decision Models as L2 Rerankers for Content-Based Recommendation: A Pre-Registered Evaluation",
+ "authors": [],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-v0.1-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Amazon ESCI (1000 requests)",
+  "Wayfair WANDS (299 requests)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Zero-shot Jev improves P@10 over embedding order by 0.046 to 0.054 and beats Qwen3-Reranker-0.6B by 0.02 to 0.03 on ESCI, but larger trained cross-encoders erase most of this lead.",
+  "page": "abstract",
+  "quote": "the commercial Jev model, used zero-shot, improves P@10 over embedding order by 0.046 to 0.054 and beats the 0.6B Qwen3-Reranker by 0.02 to 0.03 on ESCI, but not significantly on WANDS."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Larger trained cross-encoders remove most of Jev's advantage; Jev leads only on fully labelled ESCI lists.",
+   "page": "abstract",
+   "quote": "Larger trained cross-encoders (Qwen3-Reranker-4B and 8B, bge-reranker-v2-m3) erase most of this lead: Jev is ahead only on fully labelled ESCI lists."
+  },
+  {
+   "claim": "A prompted general LLM (Qwen3-8B) is behind Jev in every setting.",
+   "page": "abstract",
+   "quote": "A prompted Qwen3-8B stays behind Jev everywhere."
+  },
+  {
+   "claim": "The open decision model CLM-v0.1-8B is at random level in list-wise scoring but matches embedding order when scoring items one at a time.",
+   "page": "abstract",
+   "quote": "The open decision model CLM-v0.1-8B ranks at random level when scoring a whole list but matches embedding order one product at a time."
+  },
+  {
+   "claim": "Jev's cost is similar to the 4B reranker and 13 times that of bge-reranker-v2-m3.",
+   "page": "abstract",
+   "quote": "Jev costs about as much as the 4B model and 13 times bge-reranker-v2-m3."
+  },
+  {
+   "claim": "Under the pre-registered protocol a gain had to hold on both retrieved and fully labelled lists.",
+   "page": "abstract",
+   "quote": "Under a pre-registered protocol, a gain must hold on both retrieved and fully labelled lists."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The decision model is usable as an L2 reranker but not shown to be better than trained cross-encoders.",
+   "page": "abstract",
+   "quote": "A decision model can serve as an L2 reranker but not demonstrably better than trained cross-encoders."
+  }
+ ],
+ "failure_modes_found": [
+  "list-wise scoring collapse to random level (CLM-v0.1-8B)",
+  "advantage not significant on WANDS",
+  "higher cost than smaller trained cross-encoders"
+ ],
+ "notes_for_review": "Pre-registered comparison of decision models used as pointwise exact-match rerankers against embedding order, trained cross-encoders and a prompted LLM on two public e-commerce sets. The result is a careful negative-to-mixed finding: Jev beats small baselines but not larger cross-encoders, at comparable or higher cost. Only the abstract was available, so run counts, contamination handling, code release and author affiliation are unknown; the DOI prefix suggests a journal version but peer review is not stated in the text.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,142 @@
+{
+ "key": "10.21203_rs.3.rs-11460117_v1",
+ "title": "Decision-only medical AI: early evidence and pairing with language models",
+ "authors": [
+  "Mahmud Omar",
+  "Ashwin Ramaswamy",
+  "Ankit Sakhuja",
+  "Benjamin S. Glicksberg",
+  "Alon Gorenshtein",
+  "Jonathan B. Kruskal",
+  "Muneeb Ahmed",
+  "Olga Rachel Brook",
+  "Raja-Elie E. Abdulnour",
+  "Alvira Tyagi",
+  "Dhaval Patel",
+  "Alexander W. Charney",
+  "Yiftach Barash",
+  "Eyal Klang",
+  "Girish N. Nadkarni"
+ ],
+ "date": "2026-11-04",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (snapshot 1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "1,209 constructed clinical vignettes (generated with Claude Opus 5.5, physician-screened)",
+  "AcuityBench (802 presentations)",
+  "Levine vignettes (48)",
+  "Sen2Med (65 symptom reports; held-out)",
+  "HELPMed (10 scenarios; sanity check)",
+  "framing/label perturbation challenges with neutral-sentence controls"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Added labels or pressure cues caused 13.4 excess decision changes per 100 for the two decision models and 14.0 for GPT-6 Luna; pairing each decision model with the LLM cut this to 2.6 (about 81% lower in development, 42% to 48% lower in held-out reports) with triage accuracy near 81% to 82%.",
+  "page": "4",
+  "quote": "2.6, about 81% lower in development and 42% to 48% lower in held-out reports."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Standalone decision models were about as sensitive to non-clinical framing as the LLM (13.4 vs 14.0 excess changes per 100).",
+   "page": "5",
+   "quote": "development, excess decision change averaged 13.4 points for the two decision models"
+  },
+  {
+   "claim": "All systems were highly repeatable on identical requests: 98.5% for Jev, 100% for Decisions and 93.1% for Luna.",
+   "page": "5",
+   "quote": "98.5% for Jev, 100% for Decisions and 93.1% for Luna (metrics differ by system; see"
+  },
+  {
+   "claim": "In development challenges, pairing reduced excess change from 16.6 to 3.4 points for Jev and from 10.3 to 1.8 for Decisions.",
+   "page": "6",
+   "quote": "change from 16.6 to 3.4 points for Jev and from 10.3 to 1.8 for Decisions, reductions of"
+  },
+  {
+   "claim": "Pairing left AcuityBench triage accuracy essentially unchanged (Jev 80.6% to 81.6%; Decisions 82.4% to 81.9%).",
+   "page": "8",
+   "quote": "changed from 80.6% to 81.6% for Jev"
+  },
+  {
+   "claim": "Decision calls were much faster and cheaper than LLM calls.",
+   "page": "8",
+   "quote": "Decision calls took one-eighth to one-tenth as long as Luna calls"
+  },
+  {
+   "claim": "The interface mattered: the same underlying model moved 76.8 points on social labels when writing text but 7.4 when returning probabilities via Decisions.",
+   "page": "9",
+   "quote": "difference: the same underlying model, Luna, moved 76.8 points on social labels when"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Constructed cases and AcuityBench informed workflow development, so their larger reductions may not generalize; only Sen2Med and HELPMed tested a fixed workflow.",
+   "page": "10",
+   "quote": "so their larger reductions may not carry over"
+  },
+  {
+   "text": "No positive controls where an added clinical finding should change the decision.",
+   "page": "10",
+   "quote": "positive controls in which an added clinical finding should change the decision"
+  },
+  {
+   "text": "Only one LLM at low reasoning effort was tested, and Decisions runs on that same model.",
+   "page": "10",
+   "quote": "tested one LLM, at low reasoning effort, and Decisions runs on that same model; larger"
+  }
+ ],
+ "failure_modes_found": [
+  "authority/clinician-advice framing sensitivity",
+  "social-label bias (e.g. refugee, minority, veteran labels)",
+  "refusals (310 of 25,158 entries unavailable for Decisions team)",
+  "risk of removing clinically relevant context (stable treated depression still shifted decisions)"
+ ],
+ "notes_for_review": "First clinical consistency test of the two available decision models (Jev, OpenAI Decisions) against GPT-6 Luna, using very large call counts and neutral-sentence controls with source-scenario bootstrap CIs. Standalone decision models were no more robust than the LLM; the gain comes from a probe-and-classify pairing workflow that uses the stable probabilities to find influential passages. Held-out evidence is small (64 Sen2Med reports, 10 HELPMed scenarios) and much of the effect size comes from development data; Luna's own triage accuracy is not given in the main text, and code/data are only promised on publication. Decisions and the comparison LLM share the same underlying model, so the Decisions vs Luna contrast is an interface comparison."
+}

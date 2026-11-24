@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2610.33410",
+ "title": "Benchmarking System One Models for Time-Series Decision Making: A Case Study of Jev",
+ "authors": [
+  "Jianye Wang",
+  "Kexin Zhang",
+  "Jiayin Xiong",
+  "Hao Xue"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "time-series analysis (sensor/physiological classification, event sequences, equipment temperature, finance)",
+ "tasks_benchmarks": [
+  "UCR archive 2018 (41 binary, 86 multiclass datasets)",
+  "UEA multivariate archive 2018 (17 datasets)",
+  "EasyTPP event type prediction (Amazon, Retweet, StackOverflow, Taobao, Taxi)",
+  "ETT oil temperature direction (ETTh1, ETTh2, ETTm1, ETTm2; univariate and multivariate)",
+  "Binary stock movement (AAPL, BA, CAT)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev is near chance on most numerical time-series classification (mean AUC 0.52-0.53 on UCR/UEA; 63 of 86 multiclass UCR datasets have AUC 0.45-0.55), but does better on event type prediction (mean AUC 0.70).",
+  "page": "8",
+  "quote": "Among the 86 multiclass UCR datasets, 63 have AUC values between 0.45 and 0.55, with a median of 0.5047."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Good results on a few multiclass UCR datasets account for much of the multiclass mean; without SyntheticControl and SmoothSubspace, the mean AUC falls to 0.5075.",
+   "page": "8",
+   "quote": "Excluding these two datasets reduces the mean multiclass UCR AUC to 0.5075."
+  },
+  {
+   "claim": "Event type prediction on EasyTPP gives consistently above-chance discrimination.",
+   "page": "8",
+   "quote": "Across the five EasyTPP datasets, AUC ranges from 0.6466 to 0.8241."
+  },
+  {
+   "claim": "Binary stock movement prediction is at chance level.",
+   "page": "8",
+   "quote": "AAPL, BA, and CAT achieve AUC values of 0.4950, 0.5042, and 0.5129, respectively, with a mean ACC of 0.5034."
+  },
+  {
+   "claim": "Oil temperature direction prediction shows only modest discrimination, and accuracy stays near 0.5.",
+   "page": "8",
+   "quote": "Oil temperature direction prediction also shows modest discriminative ability, with a mean ACC of 0.5137 and a mean AUC of 0.5900 across the eight ETT settings (Table 5)."
+  },
+  {
+   "claim": "On some datasets the probability ranking is useful but the final decisions are poor, which points to a gap between scores and decisions.",
+   "page": "8",
+   "quote": "GunPoint achieves an AUC of 0.7215 with an ACC of 0.5200, and BasicMotions achieves an AUC of 0.7671 with an ACC of 0.3000."
+  },
+  {
+   "claim": "Physiological signals (ECG, EEG) score at or below chance.",
+   "page": "8",
+   "quote": "ECG200, ECGFiveDays, and TwoLeadECG have AUC values of 0.4696, 0.4434, and 0.4629, while the EEG dataset FingerMovements reaches 0.4138."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's internal architecture is not public, so the BERT-style architecture in the paper is only an illustration.",
+   "page": "4",
+   "quote": "Jev is a commercial model whose full internal architecture is not publicly documented [21]."
+  },
+  {
+   "text": "Some datasets have missing scores (e.g., Earthquakes in UCR binary).",
+   "page": "12",
+   "quote": "Complete UCR binary results recorded in the source file. Missing scores are shown as –."
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance discrimination on numerical sequence classification",
+  "below-chance AUC on some datasets (e.g., TwoPatterns 0.3224, SonyAIBORobotSurface2 0.2387)",
+  "gap between ranking quality (AUC) and decision accuracy (ACC)",
+  "poor performance on physiological signals",
+  "weaker performance on finer-grained label sets",
+  "chance-level stock movement prediction"
+ ],
+ "notes_for_review": "This is the first evaluation of a Structured System 1 decision model (Jev, through its Noul/Choice API) on time-series tasks. It covers many public datasets, but it has no baselines at all: no generative LLM, no classical TSC method, and no majority-class rate. That makes the low multiclass accuracies hard to judge. The paper does not report sample counts per dataset, the number of runs, how the input was serialized, how multiclass AUC was computed, or why only 17 of the 30 UEA datasets were used. Anomaly detection is formalized but no anomaly results are reported. Several AUCs well below 0.5 suggest systematic inversion, not noise. The paper is a preprint by an academic group not affiliated with the vendor, and no code is released."
+}

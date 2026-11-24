@@ -1,0 +1,25 @@
+{
+ "key": "zenodo_24323633",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "WordNet",
+  "Typed Decisions"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

@@ -1,0 +1,114 @@
+{
+ "key": "10.17605_osf.io_kaxmn",
+ "title": "Fiorillo v0.4 against Gemma 4 31B-it on Evidence Inference 2.0: a test fixed before any test prediction",
+ "authors": [
+  "unclear"
+ ],
+ "date": "2026-10-01",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Fiorillo v0.4 (EI specialist s8_ei; Laya's decision head)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "Evidence Inference 2.0 (primary, 1,218 test prompts in 333 articles)",
+  "PubMedQA (descriptive only)",
+  "Readmission window (descriptive only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a preregistration made before any model predicted on the Evidence Inference 2.0 test split.",
+  "page": "abstract",
+  "quote": "I am registering it before any model has made a prediction on EI's test split."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Fiorillo is an open medical model that answers fixed-option questions with calibrated probabilities and can pass its least confident answers to a larger model.",
+   "page": "abstract",
+   "quote": "It answers typed questions (one answer from a fixed set) with calibrated probabilities, and it can hand its least confident answers to a larger model."
+  },
+  {
+   "claim": "The tested specialist averages three seeded LoRA fine-tuning runs of Qwen3-4B-Base with Laya's decision head.",
+   "page": "abstract",
+   "quote": "The EI specialist, s8_ei, averages three fine-tuning runs of Qwen3-4B-Base with LoRA adapters and Laya's decision head."
+  },
+  {
+   "claim": "The reference model is zero-shot Gemma 4 31B-it read through option-letter probabilities, and both systems are calibrated by the same rule on the validation split.",
+   "page": "abstract",
+   "quote": "The reference is Gemma 4 31B-it, used zero-shot, with each answer's probability read from its option letters. Both are calibrated on EI's validation split by the same rule."
+  },
+  {
+   "claim": "The release bar is a conjunction of four pre-specified criteria (calibration, beating the prior, beating Gemma 4 31B-it on log loss, macro-F1 not below Gemma).",
+   "page": "abstract",
+   "quote": "v0.4 passes its bar only if all four criteria hold on EI's test split."
+  },
+  {
+   "claim": "The main claim against the large model requires lower log loss with a 95 percent article-bootstrap interval wholly below zero.",
+   "page": "abstract",
+   "quote": "H3 (the specialist's claim). s8_ei's log loss is below Gemma 4 31B-it's, and the 95 percent interval of the difference (s8_ei minus Gemma 4 31B-it) lies wholly below zero."
+  },
+  {
+   "claim": "Uncertainty is estimated with a paired bootstrap that resamples whole articles because prompts within an article are not independent.",
+   "page": "abstract",
+   "quote": "A paired bootstrap by article. Prompts from one article are not independent, so each resample draws the 333 articles with replacement"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The test labels are public, so the evaluation cannot be blind; the author fixes the order of steps instead.",
+   "page": "abstract",
+   "quote": "EI's test labels are public, so the evaluation cannot be blind."
+  },
+  {
+   "text": "Pretraining data of both models may include the benchmark's source articles and repository, which would favor both models.",
+   "page": "abstract",
+   "quote": "The pretraining text of Qwen3 and Gemma 4 is not published and may include PubMed Central articles (EI's articles come from it), EI's repository (public since 2019), PubMedQA and the UCI readmission data; this would favor both models."
+  },
+  {
+   "text": "PubMedQA and readmission results are descriptive only because their test splits were read in earlier sessions.",
+   "page": "abstract",
+   "quote": "PubMedQA and the readmission window (no readmission, readmission after 30 days, readmission within 30 days), v0.4's other two questions, are reported descriptively only, because I read their test splits in earlier sessions."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A single-developer OSF preregistration of a 4B LoRA decision-head model (built on Laya's head) against zero-shot Gemma 4 31B-it read via letter log-probabilities, with both calibrated by the same rule; no test results exist in this record. The plan is unusually detailed: a frozen ECE limit, article-level paired bootstrap, a conjunctive four-criterion bar, a hash-checked freeze before test predictions, and a disclosed contamination risk. The author states the data were observed before registration, 13 plan corrections were made pre-registration, and a possible future company on the model (conflict of interest); authorship and peer review are not stated. Published systems (LED, LongT5, DeYoung et al.) are compared only descriptively, and BioDecision-4B is named but not compared."
+}

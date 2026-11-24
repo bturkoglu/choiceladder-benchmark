@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.26339",
+ "results": [
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), bf16",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 3.0,
+   "page": "21",
+   "quote": "bf16 1.0 3.0 3.5 1.5"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), bf16",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 3.5,
+   "page": "21",
+   "quote": "bf16 1.0 3.0 3.5 1.5"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), 6-bit group",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 9.5,
+   "page": "21",
+   "quote": "6-bit group 2.0 9.5 5.0 7.0"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), 6-bit group",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 5.0,
+   "page": "21",
+   "quote": "6-bit group 2.0 9.5 5.0 7.0"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), 4-bit group",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 22.5,
+   "page": "21",
+   "quote": "4-bit group 18.5 22.5 24.0 20.5"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), 4-bit group",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 24.0,
+   "page": "21",
+   "quote": "4-bit group 18.5 22.5 24.0 20.5"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), drop 6",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 9.0,
+   "page": "21",
+   "quote": "drop 6 5.0 9.0 11.0 11.5"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), drop 6",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 11.0,
+   "page": "21",
+   "quote": "drop 6 5.0 9.0 11.0 11.5"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), drop 8",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 26.5,
+   "page": "21",
+   "quote": "drop 8 15.0 26.5 21.5 34.0"
+  },
+  {
+   "model": "Laya (421M, fine-tuned checkpoint), drop 8",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "200 rows drawn with fixed seed from test or validation files",
+   "setting": "zero_shot",
+   "metric": "other:decisions_changed_vs_fp32_pct",
+   "value": 21.5,
+   "page": "21",
+   "quote": "drop 8 15.0 26.5 21.5 34.0"
+  }
+ ]
+}

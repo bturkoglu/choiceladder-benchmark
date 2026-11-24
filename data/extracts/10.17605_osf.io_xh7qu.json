@@ -1,0 +1,158 @@
+{
+ "key": "10.17605_osf.io_xh7qu",
+ "title": "Jev, OpenAI, AWS, Perplexity: Do Decision Models Know When They're Wrong?",
+ "authors": [],
+ "date": "2026-10-11",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AWS Strands Decider 2B (strands-decider-2B-hobson-v19)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "Fastino GLiNER2.5-Decide",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity pplx-decider v1.1 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (Convai Innovations)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenDecider small",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3-4B-Instruct-2507"
+  },
+  {
+   "name": "Google Gemini Decision 1 (post-registration addendum)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating, safety",
+ "tasks_benchmarks": [
+  "Own unpublished item banks (1,099 yes/no items)",
+  "Bank A: harness-derived items from AI coding-agent runs (399)",
+  "Bank B: synthetic shell-command guardrail items (400 scored + 60 ambiguous unscored)",
+  "Bank C: items targeting documented decision-model weaknesses (240; arithmetic, counting, date comparison, indirect, distracting context, adversarial, negation pairs, multi-step)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The given text does not report the seven registered models' results; the post-registration addendum reports Gemini Decision 1 at 82.5% accuracy and ECE 0.044 (H1 inconclusive), 3.8 points less accurate than Jev.",
+  "page": "abstract",
+  "quote": "Result: accuracy 82.5% (79.9-85.2), ECE 0.044 (0.028-0.069), H1 inconclusive; minus Jev 3.8 points (1.2-6.5 lower), n 2,389."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The authors found no independent measurement of the public decision models; makers report only their own or community evaluations.",
+   "page": "abstract",
+   "quote": "We found no independent measurement of any of them."
+  },
+  {
+   "claim": "Seven decision models are tested on the same 1,099 yes/no items used in the earlier Jev study.",
+   "page": "abstract",
+   "quote": "This study puts seven decision models through the same 1,099 yes/no decisions used in the Jev study."
+  },
+  {
+   "claim": "Labels are objective and fixed in advance, not taken from another model's judgement.",
+   "page": "abstract",
+   "quote": "Each has an objective answer known before any model sees it; no answer key comes from another model's judgement."
+  },
+  {
+   "claim": "Each model is evaluated as shipped, with its default checkpoint and saved calibration and no recalibration.",
+   "page": "abstract",
+   "quote": "Every model is tested as shipped: its default checkpoint, its makers' interface and saved calibration, and no recalibration on our data."
+  },
+  {
+   "claim": "The Perplexity 27B model could not load on a 32 GB consumer GPU and had to run on a rented 80 GB GPU.",
+   "page": "abstract",
+   "quote": "On a 32 GB RTX 5090, `pplx` could not load (out of GPU memory); it runs on a rented 80 GB GPU instead."
+  },
+  {
+   "claim": "OpenAI's Decisions API returned refusals, all on one read-only item, which were counted as no-decisions.",
+   "page": "abstract",
+   "quote": "All three of OpenAI's no-decisions were refusals on the same read-only item."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Per-model calibration verdicts are not corrected for multiple comparisons (~30% family-wise error chance).",
+   "page": "abstract",
+   "quote": "Seven separate verdicts are reported without correction: at 95% each, the chance that at least one lands on the wrong side by chance alone is about 30%."
+  },
+  {
+   "text": "Speed and cost claims are not tested, only described.",
+   "page": "abstract",
+   "quote": "We do not test cost or speed claims; latency and hosted cost are described only."
+  },
+  {
+   "text": "The model entry gate was applied unevenly; an excluded model would have qualified under the same reading.",
+   "page": "abstract",
+   "quote": "Read the same way, gutsy would have qualified."
+  }
+ ],
+ "failure_modes_found": [
+  "refusal / no-decision on a read-only item (OpenAI Decisions API)",
+  "hardware load failure (pplx-decider 27B out of memory on 32 GB GPU)"
+ ],
+ "notes_for_review": "A preregistered, independent-seeming head-to-head of seven decision models (plus Gemini Decision 1 as a labelled post-hoc addendum) on 1,099 unpublished yes/no items with objective labels, 3 replicates, cluster-bootstrap CIs and a fixed ECE ≤ 0.05 calibration rule. The supplied text is the registration and deviation log, so the main per-model accuracy and calibration results are not stated here and must be taken from the Zenodo results paper (10.5281/zenodo.23293732 / 24357742). Code and data are in a private repository, the work is not peer reviewed, and the authors' affiliation relative to the evaluated vendors is not stated. The deviation log is unusually candid (uneven entry gate, refusal parser fix, display defect, non-deterministic paired-bootstrap ends)."
+}

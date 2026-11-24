@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2609.34963",
+ "title": "JevVibe: Efficient Classification-Guided Secure Code Generation",
+ "authors": [
+  "Arshak Rezvani",
+  "Sasha Behrouzi",
+  "Ahmad-Reza Sadeghi"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "code security (CWE classification and diagnosis-guided code repair)",
+ "tasks_benchmarks": [
+  "CyberSecEval Instruct subset (1,916 examples), 50-way CWE classification",
+  "Diagnosis-guided repair of Qwen2.5-Coder-32B-Instruct code evaluated with PurpleLlama Insecure Code Detector"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 50-way CWE classification Jev reached Top-1 0.458, Top-5 0.836 and MRR 0.624 versus GPT-5.6-Sol's 0.495, 0.814 and 0.628, at about 55.9x lower estimated API cost ($0.283 vs $15.83); Jev-guided repair raised the security pass rate to 0.707 versus 0.661 for LLM-guided repair and 0.635 unrepaired.",
+  "page": "6",
+  "quote": "Jev 0.458 0.766 0.836 0.269 0.624 1.0000"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "GPT-5.6-Sol has higher Top-1 accuracy and Macro-F1, while Jev has higher Top-3 and Top-5 accuracy.",
+   "page": "8",
+   "quote": "GPT-5.6-Sol achieves the highest Top-1 accuracy (0.495) and Macro-F1 (0.360), whereas Jev performs best on Top-3 (0.766) and Top-5 accuracy (0.836)."
+  },
+  {
+   "claim": "Jev beats the strongest open-weight baseline, Qwen2.5-Coder-32B-Instruct, on Top-1 accuracy (0.458 vs 0.335).",
+   "page": "5",
+   "quote": "0.335 compared with 0.458 for Jev."
+  },
+  {
+   "claim": "Estimated API cost of the full classification run fell from $15.83 (GPT-5.6-Sol) to $0.283 (Jev).",
+   "page": "5",
+   "quote": "experiment by approximately 55.9×, from $15.83 to $0.283."
+  },
+  {
+   "claim": "Median end-to-end API latency was 1.531 s for GPT-5.6-Sol and 0.244 s for Jev.",
+   "page": "6",
+   "quote": "Median latency (s) 1.531 0.244"
+  },
+  {
+   "claim": "Among 700 baseline-vulnerable generations, LLM-guided repair fixed 129 and Jev-guided repair fixed 228.",
+   "page": "7",
+   "quote": "an 18.4% fix rate. Jev-guided repair fixes 228 of these"
+  },
+  {
+   "claim": "Jev-guided repair also broke more previously secure outputs (89 vs 79), so its gain comes from more fixes, not fewer regressions.",
+   "page": "7",
+   "quote": "secure examples, compared with 89 for Jev-guided repair."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Downstream repair uses one repair model and only the Top-1 diagnosis.",
+   "page": "9",
+   "quote": "downstream evaluation uses a single repair model and only"
+  },
+  {
+   "text": "All results rest on one benchmark and one external evaluator whose labels are imperfect proxies for ground truth.",
+   "page": "9",
+   "quote": "results rely on a single benchmark, CyberSecEval’s Instruct"
+  },
+  {
+   "text": "Jev's probability outputs were not tested for calibration.",
+   "page": "9",
+   "quote": "Probability outputs do not establish calibration."
+  }
+ ],
+ "failure_modes_found": [
+  "unparseable outputs from autoregressive baselines (coverage down to 0.711 for CodeLlama-34B)",
+  "repair regressions: diagnosis-guided repair made previously secure code insecure (89 cases for Jev)",
+  "uneven per-CWE-class accuracy; no classifier dominates all classes or languages",
+  "no repair gain on C# (unrepaired baseline best)",
+  "calibration of Jev probabilities untested"
+ ],
+ "notes_for_review": "First independent evaluation of Jev on CWE classification from source code, with a downstream repair test; academic authors with no stated vendor tie. Evidence is a single deterministic run (temperature 0, seed 42) on one benchmark, with no confidence intervals, no significance tests, no option-order test and no calibration analysis. Latency and cost were measured only against GPT-5.6-Sol, yet the conclusion says Jev is faster and cheaper than all open-weight models too. In the repair stage the 'LLM-guided' arm uses Qwen2.5-Coder-32B's own diagnosis (Top-1 0.335), not GPT-5.6-Sol, so the repair gain is Jev versus a weaker classifier."
+}

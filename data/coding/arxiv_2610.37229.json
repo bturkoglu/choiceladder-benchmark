@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.37229",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "FAVABench",
+  "HADTest",
+  "RAGTruth",
+  "ContraDoc",
+  "ROSCOE",
+  "IF-RewardBench"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

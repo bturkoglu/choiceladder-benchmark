@@ -1,0 +1,131 @@
+{
+ "key": "zenodo_24005550",
+ "title": "Laya-MLX as a Fast Local Decision Engine for Browser Automation: Element Grounding in Iframes, UI Tests and Live Sites on Apple Silicon",
+ "authors": [
+  "Robert Keller"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya multilingual (Laya-ML, via laya-mlx 0.6.0)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown (ModernBERT-style encoder architecture)"
+  },
+  {
+   "name": "Laya typed-decisions (Laya-TD, via laya-mlx 0.6.0)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown (ModernBERT-style encoder architecture)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (browser automation element grounding, GUI testing)",
+ "tasks_benchmarks": [
+  "Todo app suite (variant A plus four UI mutations B-E, literal and natural instructions)",
+  "Checkout flow with same-origin, cross-origin and nested iframes, open/closed shadow DOM and canvas control (11 conditions)",
+  "Live public sites: 19 steps on the-internet.herokuapp.com and React TodoMVC (five runs)",
+  "Replay of 144 logged decisions (38 distinct instructions; 88 discriminative cases)",
+  "Scaling on Wikipedia 'Alan Turing' links with N = 5 to 160 candidates",
+  "Laya-to-LLM confidence cascade with leave-one-group-out threshold",
+  "Runtime probes: idle-gap latency, compile/padding/cache flags, batching (toy routing task)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3-5 end-to-end repeats (todo/checkout x3, live x5); replay and LLM single run per case",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 88 non-trivial replayed grounding cases, Laya reached 67% (322M) and 74% (421M) top-1 accuracy versus 55% lexical, 74% bge-m3 embeddings and 82% for Qwen3-8B, with no pairwise difference significant after Holm correction.",
+  "page": "1",
+  "quote": "On the 88 non-trivial replayed cases, top-1 accuracy was 67% (322M) and 74% (421M) versus 55% for lexical matching, 74% for embeddings and 82% for the LLM"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "With a frame-aware snapshot, the 322M Laya model completed all checkout steps through iframes and open shadow DOM, though this suite did not discriminate between grounders.",
+   "page": "5",
+   "quote": "With a frame-aware snapshot, Laya-ML completed all six checkout steps through same-origin, cross-origin and nested iframes and through open shadow DOM, in all three repeats"
+  },
+  {
+   "claim": "Across five UI variants, scripted selectors passed more todo steps than Laya-driven steps.",
+   "page": "5",
+   "quote": "Over all five variants the scripts passed more steps than Laya: CSS 60/70, role/text 46/70, Laya 43/70."
+  },
+  {
+   "claim": "No grounder pair differed significantly in accuracy after Holm adjustment.",
+   "page": "8",
+   "quote": "no pair is significant after Holm adjustment (smallest adjusted p = .070)"
+  },
+  {
+   "claim": "With 40 or more candidates Laya's accuracy dropped to about 50% and it behaved like a lexical matcher, failing natural instructions.",
+   "page": "8",
+   "quote": "At large N Laya therefore behaved like string matching."
+  },
+  {
+   "claim": "Laya-ML confidence ranked correctness: high-confidence decisions were far more accurate than the rest.",
+   "page": "8",
+   "quote": "the 42 decisions with p ≥ 0.9 were 88% correct, the other 46 only 48%"
+  },
+  {
+   "claim": "A Laya-TD to LLM cascade was slightly more accurate and faster than the LLM alone, within noise.",
+   "page": "9",
+   "quote": "the Laya-TD cascade reached 86.4% with 60% escalated at 223 ms; the LLM alone reached 81.8% at 307 ms."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small, dependent samples; intervals optimistic and most differences not significant.",
+   "page": "11",
+   "quote": "the cases are not independent (shared fixtures and candidate lists), so intervals are optimistic, and most between-grounder accuracy differences are not significant after correction."
+  },
+  {
+   "text": "Baselines are modest: one untuned LLM prompt, one 8B model, one embedding model, simple lexical scorer.",
+   "page": "12",
+   "quote": "One untuned LLM prompt, one 8B model, one embedding model, a simple lexical scorer; no vision or accessibility-tree agents"
+  },
+  {
+   "text": "Oracle resync and state reset remove error compounding present in real agents.",
+   "page": "12",
+   "quote": "Oracle resync and state reset remove error compounding that a real end-to-end agent would suffer."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy collapse with many candidates (N >= 40), behaving like string matching",
+  "failure on paraphrased/natural instructions and icon-only UIs",
+  "option formatting and option-order sensitivity (0/4 vs 4/4 by format; ~4 points from reordering)",
+  "colliding option token spans in Laya-TD on long lists",
+  "idle-gap latency penalty (8 ms to ~50 ms after 2 s idle)",
+  "closed shadow DOM and canvas controls invisible to DOM snapshot"
+ ],
+ "notes_for_review": "Single-author independent preprint testing an existing open-weight decision encoder (Laya via an unofficial MLX port) as a browser element-grounding engine against lexical, embedding and local Qwen3-8B baselines. Evidence is honest but thin: 32 distinct discriminative instructions, author-written fixtures and gold labels, post-hoc discriminative subset, and no significant accuracy differences after correction; latency advantages are clear. The 94/94 live result is 18 deterministic decisions repeated five times. Date field approximated from the experiment/access dates (5-6 Nov 2026); the exact Zenodo publication date is not stated in the text, and drafting/code were done with substantial AI assistance (declared)."
+}

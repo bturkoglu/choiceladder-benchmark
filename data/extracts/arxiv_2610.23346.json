@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.23346",
+ "title": "Jev-as-a-Judge for Brazilian Portuguese Information Retrieval: Relevance Assessment and Reranking",
+ "authors": [
+  "Leandro Carísio Fernandes",
+  "Jayr Pereira"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13 for qrels, jev-1.13.0 for reranking)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "ranking"
+ ],
+ "domain": "information retrieval relevance assessment and reranking; Brazilian Portuguese; web passages, legal/jurisprudence, normative acts, legislative proposals",
+ "tasks_benchmarks": [
+  "Quati (test set, 1M-passage corpus)",
+  "JurisTCU",
+  "NormasTCU",
+  "Ulysses-RFCorpus",
+  "system-ranking preservation (Kendall's tau, nDCG@10 and MRR) on NormasTCU (15 systems) and Ulysses-RFCorpus (16 systems)",
+  "pointwise reranking of top-1,000 BM25 candidates on 50 Quati test queries"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's relevance labels matched reference qrels exactly 52.9-64.9% of the time (quadratic weighted kappa 0.52-0.82), and reranking the top 1,000 BM25 candidates on Quati raised nDCG@10 from 0.3329 to 0.6331.",
+  "page": "1",
+  "quote": "exact agreement ranged from 52.9% to 64.9%, while quadratic weighted Cohen’s κ ranged from 0.52 to 0.82"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Most of Jev's relevance labels were exact or one level off from the reference labels.",
+   "page": "9",
+   "quote": "Across all collections, at least 94.5% of the annotations showed either exact agreement or a difference of no more than one relevance level."
+  },
+  {
+   "claim": "System rankings computed with Jev-generated qrels closely matched rankings computed with reference qrels.",
+   "page": "9",
+   "quote": "Kendall’s τ ranged from 0.90 to 0.93 across NormasTCU and Ulysses-RFCorpus for nDCG@10 and MRR."
+  },
+  {
+   "claim": "Jev's kappa values fall inside ranges reported for human annotators, though settings differ.",
+   "page": "8",
+   "quote": "Jev’s κ values overlap the ranges reported in these human-annotation studies."
+  },
+  {
+   "claim": "Pointwise Jev reranking roughly doubled nDCG@10 over the authors' own BM25 run on Quati.",
+   "page": "9",
+   "quote": "Within our experiment, Jev increased nDCG@10 from 0.3329 to 0.6331, an absolute gain of 0.3001 and a relative improvement of 90.2%."
+  },
+  {
+   "claim": "Jev's reranking score was numerically below a published BM25 + mT5-XL result, in a non-controlled cross-study comparison.",
+   "page": "10",
+   "quote": "Our BM25 + Jev result of 0.6331 is numerically below the published BM25 + mT5-XL result of 0.6593."
+  },
+  {
+   "claim": "The cost advantage of Jev is cited from the vendor's announcement, not measured in this study.",
+   "page": "2",
+   "quote": "It also has substantially lower computational costs and is reported to be up to two orders of magnitude less expensive to operate than frontier LLMs [11]."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No significance testing; latency and monetary cost not measured, so no efficiency advantage is shown.",
+   "page": "10",
+   "quote": "We report descriptive differences without claiming statistical significance. We did not evaluate latency or monetary cost, so effectiveness gains alone do not establish an efficiency advantage over other rerankers."
+  },
+  {
+   "text": "Reranking tested on one web-passage collection only; no evidence for full-length legal documents.",
+   "page": "10",
+   "quote": "However, this experiment covers a single collection of web passages and does not establish that the same gains hold for full-length legal documents."
+  },
+  {
+   "text": "Comparison of kappa with human inter-annotator studies is limited by differing settings.",
+   "page": "8",
+   "quote": "However, differences in collections, annotation protocols, and reference judgments limit direct comparisons."
+  }
+ ],
+ "failure_modes_found": [
+  "collection-dependent agreement (exact agreement 52.9% to 64.9%, kappa 0.52 to 0.82)",
+  "over-rating on Quati: 518 of 1,039 reference-irrelevant pairs labelled level 1 and 178 of 188 highly relevant pairs labelled level 2 (compression toward middle levels)",
+  "over-rating irrelevant documents on NormasTCU (231 of 513 reference-0 pairs labelled 1 or 2)",
+  "under-rating on Ulysses-RFCorpus (848 reference-relevant pairs labelled partially relevant)",
+  "MRR-based system rankings less stable than nDCG@10, including changes among top-ranked systems"
+ ],
+ "notes_for_review": "Independent academic evaluation (no TypeSafe AI authors) of Jev as relevance judge on four Brazilian Portuguese collections and as a pointwise reranker on Quati; useful as a non-English, non-vendor data point. Evidence for the judge task is reasonably broad (about 13,200 pairs, four collections, system-ranking tau 0.90-0.93), but there is no LLM-judge or other baseline run under the same conditions, and two of the four reference label sets are themselves LLM-generated. The reranking result only beats the authors' own BM25 run; the only stronger reranker (mT5-XL) is a cross-study number that Jev falls below, and the authors do not claim superiority. Single run, no significance tests, no calibration, latency or cost measurement, and no code release is stated."
+}

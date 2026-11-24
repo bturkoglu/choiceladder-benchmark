@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2611.01631",
+ "title": "Zero-shot evaluation of open vision-language models as System 1 decision models on radiology tasks",
+ "authors": [
+  "Bradley J Erickson",
+  "Sara Salehi"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Clef 27B (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "d1 3B (Liquid AI)",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical (radiology)",
+ "tasks_benchmarks": [
+  "CT-RATE reports (finding presence, 18 labels)",
+  "PadChest reports (Spanish, 20 labels)",
+  "FDA AccessGUDID MR safety status",
+  "RANZCR CLiP line and tube position",
+  "CT-RATE 3D chest CT volumes (18 findings)",
+  "MR-ART motion-artifact severity (OpenNeuro ds004173)",
+  "BraTS 2021 MRI sequence identification"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against its own backbone read out by single-token log-probabilities, Clef 27B ranked better on CT-RATE volumes (AUROC 0.749 vs 0.668) and RANZCR (0.812 vs 0.766), worse on MR-ART (0.625 vs 0.709), and raised BraTS sequence accuracy from 0.615 to 0.888.",
+  "page": "2",
+  "quote": "On BraTS it correctly identified 90 of 100 FLAIR volumes, a class its backbone never chose, and accuracy rose from 0.615 to 0.888."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On CT-RATE volumes and RANZCR the decision head greatly reduced calibration error compared with its backbone.",
+   "page": "2",
+   "quote": "expected calibration error fell from 0.436 to 0.072 and from 0.255 to 0.025."
+  },
+  {
+   "claim": "Against a backbone with thinking off and one output token, the System 1 speed advantage comes from answering many questions in one pass, not from the head.",
+   "page": "23",
+   "quote": "Under these conditions the speed of a System 1 model comes from skipping the reasoning trace and from answering several questions in one pass, not from the head itself."
+  },
+  {
+   "claim": "A single-token log-probability readout turns an open generative model into a decision model at similar cost without training.",
+   "page": "22",
+   "quote": "This approach turns any open generative model into a decision model without training, at a cost per task close to that of a System 1 model, since both make one pass over the input."
+  },
+  {
+   "claim": "The gap between good ranking and poor top-1 decisions in the backbone is attributed to a biased option prior rather than missing knowledge.",
+   "page": "21",
+   "quote": "This pattern points to a biased option prior rather than missing knowledge, and the Clef results support that reading."
+  },
+  {
+   "claim": "The 3B d1 model is close to 27B models only on report text, not on image tasks.",
+   "page": "23",
+   "quote": "For labelling findings from reports a small model may be adequate; for image interpretation these results do not support it."
+  },
+  {
+   "claim": "Even a calibrated head misses rare findings under the default decision rule, so per-label thresholds are needed.",
+   "page": "21",
+   "quote": "A calibrated probability with the default decision rule still misses rare findings, so per-label thresholds are needed whatever the readout."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Head-versus-backbone comparison is confounded by precision and serving stack differences.",
+   "page": "24",
+   "quote": "Clef ran at BF16 under vLLM for the text tasks and at Q4_K_M under Ollama for the image tasks, and its backbone at FP8 under vLLM"
+  },
+  {
+   "text": "Only one prompt and readout were used; no option-order or wording tests.",
+   "page": "24",
+   "quote": "No prompt variation, option-order permutation or reasoning mode was tested."
+  },
+  {
+   "text": "GUDID inputs were not masked and could leak the label.",
+   "page": "24",
+   "quote": "GUDID device descriptions were not masked and sometimes state the MR status outright."
+  }
+ ],
+ "failure_modes_found": [
+  "one-class collapse on MR-ART motion severity for all decision models and most generative models",
+  "backbone 'yes' bias on RANZCR and CT-RATE volumes (65% and 88% yes vs 13% and 17% prevalence)",
+  "Clef 'no' bias: never answered 'yes' on the five rarest RANZCR labels",
+  "option/letter prior bias in first-token readout (Qwen never chose FLAIR; MedGemma chose T1c for 99.8% of BraTS volumes)",
+  "d1 near chance on RANZCR and collapsing onto single classes",
+  "below-chance AUROC on some labels (lung nodule; d1 on medical material)",
+  "Clef underconfident on BraTS (ECE 0.349 despite 0.888 accuracy)",
+  "possible label leakage (GUDID) and pre-training contamination (RANZCR training split)"
+ ],
+ "notes_for_review": "Independent (Mayo Clinic) zero-shot evaluation of two open decision models (Clef 27B, d1 3B) against generative VLMs read out via single-token letter log-probabilities, including Clef's own backbone, on seven radiology tasks with paired bootstrap CIs. The useful point is that the head mainly changes top-1 decisions and calibration, not ranking, and that the speed advantage over a no-thinking backbone exists only for multi-question inputs. Evidence is limited by single runs, one prompt, no option-order tests, quantization/serving confounds (Clef image tasks at Q4_K_M via Ollama), no multiplicity correction, small CT-volume sample (n = 100), and Gemma 4/MedGemma run in a later session and excluded from timing. Not peer reviewed; code promised only upon acceptance; d1's base model is not stated."
+}

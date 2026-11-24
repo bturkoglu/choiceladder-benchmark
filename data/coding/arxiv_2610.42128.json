@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.42128",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "TREC DL",
+  "MS MARCO",
+  "BEIR",
+  "BRIGHT",
+  "R2MED"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

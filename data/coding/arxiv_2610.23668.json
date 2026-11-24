@@ -1,0 +1,16 @@
+{
+ "key": "arxiv_2610.23668",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

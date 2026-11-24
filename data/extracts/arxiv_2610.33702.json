@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2610.33702",
+ "title": "Seeing the Options: What Should a Visual Candidate See?",
+ "authors": [
+  "Fengxin Li"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Iris (independent and state-conditioned encoders)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B (initialised from Jeva-4B weights)"
+  },
+  {
+   "name": "OneJev-4B (joint encoder baseline, released and fine-tuned)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jeva-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B (language model)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating (GUI web and mobile element selection with image candidates); also multimodal retrieval reranking",
+ "tasks_benchmarks": [
+  "Multimodal-Mind2Web screenshot crops (cross-task, cross-website, cross-domain; K=16)",
+  "AndroidControl screenshot crops (IDD, unseen app, task, category)",
+  "JevBench (orig/easy/hard)",
+  "ImajevBench v2.0-lite dev",
+  "MMEB-V2 image retrieval reranking (12 tasks, top-16)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 seeds for Iris state-conditioned recipe, 5 runs for fine-tuned OneJev; every other configuration single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Mind2Web crops, letting each candidate see the request (state-conditioned encoding) reaches 89.60 / 84.46 / 87.48% accuracy, 11.2 / 12.4 / 12.6 points above independent encoding, with a flip rate of zero.",
+  "page": "6",
+  "quote": "it reaches 89.60 / 84.46 / 87.48%, which is 11.2 / 12.4 / 12.6 points above independent encoding, with a flip rate of zero."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Forking a cached encoding of the request for each candidate recovers most of the accuracy that independent encoding loses to joint encoding.",
+   "page": "1",
+   "quote": "Continuing each candidate from a forked cache of the encoded request recovers 11 to 13 of the 12 to 17 points that independent encoding loses to joint encoding, at the price of cross-request reuse"
+  },
+  {
+   "claim": "The released joint decision model changes its answer on about half of records when the same image candidates are reordered.",
+   "page": "5",
+   "quote": "it changes its answer on 51–54% of records when the same crops are listed in a different order."
+  },
+  {
+   "claim": "Isolating candidates from each other inside a retrained joint encoder costs only about one ranking point or less.",
+   "page": "7",
+   "quote": "Retraining O NE J EV with its candidates isolated in every layer (one run) costs it 1.13 / 0.39 of its 3.4 / 2.2-point ranking lead over stage-2 I RIS (three seeds)"
+  },
+  {
+   "claim": "The abstention threshold drifts heavily between checkpoints even when ranking accuracy is stable.",
+   "page": "2",
+   "quote": "within one run, abstention on null steps swings between 27 and 94% while ranking accuracy stays at 90–93%."
+  },
+  {
+   "claim": "The state-conditioned encoder gives exact order invariance at 1.3 times joint latency and is slightly less accurate than the order-averaged joint encoder.",
+   "page": "9",
+   "quote": "The conditioned encoder gets exact invariance for one request at 1.3 times the joint latency, 0.5 and 1.3 points below the averaged joint encoder."
+  },
+  {
+   "claim": "Caching candidates in the independent encoder gives large speedups that grow with the number of candidates.",
+   "page": "8",
+   "quote": "The speedup at full reuse grows with K because a is paid once: 3.6× at K = 16, 37× at 256 and 191× at 2,048."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one joint baseline family and size is compared.",
+   "page": "10",
+   "quote": "The joint baseline is one model family and size."
+  },
+  {
+   "text": "Only the main recipes have multiple runs; all other configurations are trained once.",
+   "page": "10",
+   "quote": "The state-conditioned recipe and the joint encoder have three and five runs on both benchmarks; every other configuration is trained once."
+  },
+  {
+   "text": "Fine-tuning on visual candidates reduces accuracy on text-only decision benchmarks.",
+   "page": "10",
+   "quote": "fine-tuning on visual candidates reduces text-only accuracy (Section C.13)"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of joint encoders (flip rate 8–10% after fine-tuning, 51–54% released)",
+  "first-slot selection bias of the zero-shot chat model",
+  "abstention threshold drift across checkpoints and seeds",
+  "near-identical pooled candidate vectors (narrow cone) on hard steps, ~70% ranking there",
+  "loss of text-only accuracy after visual fine-tuning",
+  "independent encoder at or below chance when reranking needs comparison with a query image"
+ ],
+ "notes_for_review": "A careful controlled decomposition of where a joint encoder's accuracy comes from for image candidates: mostly from candidates seeing the request, very little from candidates seeing each other. The state-conditioned model is exactly order-invariant but still about 0.6–1.0 points below the joint encoder on Mind2Web at a matched operating point and 2.5–4 points below on AndroidControl, so it buys invariance rather than accuracy. Statistics are thorough (task-level bootstrap, McNemar, Holm adjustment, multiple seeds for the main rows), but many ablations are single runs and the joint-vs-Iris comparison is between differently tuned systems. The diagnosis of abstention-gate drift and the quantile-threshold fix applies to any coverage-gated decision model."
+}

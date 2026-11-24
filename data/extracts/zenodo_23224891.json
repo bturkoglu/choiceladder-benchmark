@@ -1,0 +1,88 @@
+{
+ "key": "zenodo_23224891",
+ "title": "SignRule-Decide: typed, calibrated decisions on company representation rules (Austria first)",
+ "authors": [],
+ "date": "2026-10-08",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "SignRule-Decide (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "legal",
+ "tasks_benchmarks": [
+  "Austrian reference set",
+  "Norwegian reference set",
+  "Danish reference set"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no numerical results; it describes a 4B decision model evaluated on Austrian, Norwegian and Danish reference sets.",
+  "page": "abstract",
+  "quote": "evaluated on Austrian, Norwegian and Danish reference sets"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The model is a 4B-parameter typed decision model that reads company signing/representation rules from official commercial registers together with registered roles.",
+   "page": "abstract",
+   "quote": "A 4B-parameter typed decision model that reads the signing / representation rule of a company as published by an official commercial register, together with the registered roles"
+  },
+  {
+   "claim": "It answers fixed questions with calibrated probabilities and an abstention option, without generating text.",
+   "page": "abstract",
+   "quote": "with calibrated probabilities and an abstention option, without generating text"
+  },
+  {
+   "claim": "Training labels come only from the registers themselves.",
+   "page": "abstract",
+   "quote": "Trained only on labels from the registers themselves (Norway's rule interpreter, Austrian court codes)"
+  },
+  {
+   "claim": "Evaluation covers three national reference sets.",
+   "page": "abstract",
+   "quote": "evaluated on Austrian, Norwegian and Danish reference sets"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Abstract-only record of a narrow-domain legal decision model that outputs typed answers with probabilities and abstention instead of text. No numbers, baselines, calibration metrics or base model are given, so the strength of evidence cannot be judged. The use of register-derived labels (weak supervision from official sources) and cross-country evaluation are the notable design points; authors and affiliation are not stated in the text provided."
+}

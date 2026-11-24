@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2609.23136",
+ "title": "Intent Interpretation at RIC Timescales: Jev Decision Models versus Large Language Models in 6G Open RAN",
+ "authors": [
+  "Delong Li",
+  "Xu Wang",
+  "Haochen Gong",
+  "Rui Lang",
+  "Guangsheng Yu"
+ ],
+ "date": "2026-10-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf-Qwen3.5-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "AnyJev 0.0.2 (level L0, Nokia Applied Research)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "telecom network control (intent interpretation into A1 policies in 6G Open RAN)",
+ "tasks_benchmarks": [
+  "RANIntent v1 (new; 16 telemetry conditions of 3/7/21/57 cells x fresh/stale/noisy/contradictory; 300 test cases each)",
+  "Closed-loop ns-3 5G-LENA simulation, 21-cell TR 38.901 UMa with mobility and handover",
+  "Real-stack A1/E2 control path (srsRAN, Open5GS, OSC near-RT RIC, OSC A1 simulator)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Hosted Jev-1.13.0 met the 1 s near-RT RIC budget on 99.8% of calls (p99 0.472 s), against 17.9% for GLM-5.3-Flash and 0% for Qwen3.8-Flash. At 57 cells its target-cluster accuracy (0.907) was below GLM-5.3-Flash (0.967) and DeepSeek-V4.1-Flash (0.960), but neither paired difference was resolved, and no general radio SLA penalty of the slower interpreters was resolved.",
+  "page": "1",
+  "quote": "1 s near-real-time budget on 99.8% of calls, while two hosted"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the real A1/E2 path, interpreter decision time (median 0.286–2.35 s) dominates the protocol delays (A1 15.5–19.1 ms, E2 2.4–3.1 ms).",
+   "page": "18",
+   "quote": "Interpreter decision time dominates the measured A1"
+  },
+  {
+   "claim": "With four interpretation slots, AnyJev-L0 and Qwen3.8-Flash saturate at 2 intents/s (eta 1.17 and 1.09; p95 queue waits 34.5 and 20.3 s), while Jev-1.13.0 stays at eta <= 0.149.",
+   "page": "13",
+   "quote": "Two interpreters saturate at 2 intents/s. AnyJev-L0"
+  },
+  {
+   "claim": "The pre-registered hypothesis that slower hosted LLMs raise SLA violation relative to Jev-1.13.0 (H1) was not supported for any pair, and the hosted-LLM contrasts were sensitive to event ordering.",
+   "page": "12",
+   "quote": "H1 is not supported for any of the four pairs (Table 7"
+  },
+  {
+   "claim": "Jev-1.13.0's latency advantage comes with worse grounding on large and contradictory telemetry tables (0.633 vs 0.853 for GLM-5.3-Flash at 57 contradictory cells).",
+   "page": "19",
+   "quote": "advantage of Jev-1.13.0 thus comes with a measurable cost"
+  },
+  {
+   "claim": "Turning Qwen3.5-4B into a decision model (AnyJev, 0.280 at 57 cells) gave no accuracy or speed gain over generative JSON from the same weights (0.287), so the typed interface alone does not explain Jev's accuracy.",
+   "page": "20",
+   "quote": "benchmark, the conversion of a small open model gained"
+  },
+  {
+   "claim": "Calling the interpreter every second for direct per-cell control gave no resolved SLA reduction over the policy-plus-xApp split; 5 of 28 contrasts were resolved increases.",
+   "page": "17",
+   "quote": "Direct control by the interpreter produced no resolved"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The real stack serves one cell without handover, so it validates the control path only and makes no claim about the simulated radio trends.",
+   "page": "10",
+   "quote": "real stack thus validates the control path at small scale and"
+  },
+  {
+   "text": "H2 could not be tested because only 3 of the 9 design points passed the eligibility controls; 5 were required.",
+   "page": "12",
+   "quote": "H2 is not testable. It requires no fewer than 5 of the"
+  },
+  {
+   "text": "The simulated control loop carries A1/E2 semantics but does not implement the E2 protocol.",
+   "page": "9",
+   "quote": "E2 semantics but does not implement the E2 protocol."
+  }
+ ],
+ "failure_modes_found": [
+  "latency tails beyond the 1 s near-RT budget (GLM-5.3-Flash, Qwen3.8-Flash, AnyJev-L0 p99)",
+  "queue saturation under intent load (AnyJev-L0, Qwen3.8-Flash at 2 intents/s)",
+  "accuracy degradation with larger telemetry tables and with stale or contradictory rows (Jev-1.13.0, Qwen3.8-Flash, SemIf, AnyJev)",
+  "very low target-cluster accuracy of small open decision models (SemIf 0.140, AnyJev-L0 0.280 at 57 cells)",
+  "radio contrasts sensitive to simulator event ordering",
+  "schema-invalid outputs under contradictory telemetry (GLM-5.3-Flash 0.920 valid)"
+ ],
+ "notes_for_review": "This study compares three decision models (closed-API Jev-1.13.0 and two Qwen3.5-4B-based open decision models) with three hosted LLMs and a same-weights generative reference on intent-to-A1-policy interpretation, and links the latency of each interpreter to O-RAN loop budgets, closed-loop radio outcomes and a real control path. The design is careful: pre-registered hypotheses (the C-1 control was revised twice before arm outcomes were seen), a paired block bootstrap with Holm correction, and an event-ordering robustness check. The main radio hypotheses were not supported or could not be tested. The evidence mostly says that Jev is fast and cheap with statistically similar accuracy on fresh telemetry, that it grounds worse on large or contradictory tables, and that open-weight decision-model conversion gave no benefit. Each case was run once, the benchmark text was generated by an LLM (Gemini, verified by Claude), the paper is not peer-reviewed, and the affiliation with TypeSafe or Nokia is not stated. The readout field is set to 'other' because it is mixed: an API black box for Jev, one Choice question per field for SemIf, and rotation-averaged option log-probabilities for AnyJev."
+}

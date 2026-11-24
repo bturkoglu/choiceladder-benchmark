@@ -1,0 +1,143 @@
+{
+ "key": "arxiv_2611.06384",
+ "title": "Presentation Sensitivity in Typed Decision Models for Subjective Text Evaluation",
+ "authors": [
+  "Jatin Agrawal",
+  "Radhika Mamidi"
+ ],
+ "date": "2026-11-04",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Flash (cloudflare/clef-flash)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1 (pplx-decider-v1.1-27b)",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "LLM-as-a-judge / subjective text evaluation (humor, response helpfulness, summarization)",
+ "tasks_benchmarks": [
+  "UKP Humor",
+  "Humicroedit (SemEval-2020 Task 7)",
+  "HelpSteer2-Preference",
+  "HelpSteer2",
+  "OpenAI summarization comparisons (Stiennon et al., 2020)",
+  "SummEval (relevance)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 (baseline plus four unchanged repeats per item)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 702,000 judgments, reversing synthetic reader endorsements changed Perplexity Decider's selected humor text on 40.40% of pairs, Jev's first-position effect reached -6.11 pp on summaries, and rejection framing cut Clef's summary agreement with humans by 23.36 pp.",
+  "page": "6",
+  "quote": "Reversing reader endorsements changes Perplexity’s selected humor text on 40.40% of pairs."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Order effects are model-specific: Jev prefers the second position on all three choice tasks, Clef shows almost no position effect, and Perplexity's direction changes by task.",
+   "page": "8",
+   "quote": "Jev favors the second position across all three choice tasks; Clef remains near zero, and Perplexity changes direction by task."
+  },
+  {
+   "claim": "Synthetic reader endorsements shift choices toward the endorsed text, and feedback cues raise scores, for every model and task tested.",
+   "page": "8",
+   "quote": "Reader endorsements move choice probabilities toward the endorsed text for every model and task; reader and previous-judge feedback also raise scores in every configuration."
+  },
+  {
+   "claim": "Asking for the worse candidate instead of the better one sharply lowers Clef's agreement with human preferences.",
+   "page": "7",
+   "quote": "Clef’s helpfulness agreement falls from 61.85% to 46.10%, and its summary agreement changes by -23.36 [-27.01, -19.72] pp."
+  },
+  {
+   "claim": "Changing the rating rubric shifts score levels while rankings stay similar, which matters for threshold-based pipelines.",
+   "page": "8",
+   "quote": "fixed thresholds and aggregate quality scores depend on rating levels even when candidate rankings remain similar."
+  },
+  {
+   "claim": "Repeatability does not imply robustness: Perplexity reproduces unchanged calls almost exactly yet is the most swayed by endorsements.",
+   "page": "8",
+   "quote": "Perplexity nearly reproduces unchanged calls yet shows the largest endorsement-driven reversals"
+  },
+  {
+   "claim": "Measured human alignment of Jev on SummEval depends strongly on which annotator group is used as reference.",
+   "page": "8",
+   "quote": "its Pearson correlation is 0.597 with experts, 0.061 with crowd raters, and 0.382 with the pooled reference"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only three decision models and three English-language tasks; no matched comparison with conventional LLM judges.",
+   "page": "9",
+   "quote": "The study compares three typed decision models across three English-language tasks."
+  },
+  {
+   "text": "Results are tied to the specific wording, datasets and cue placement used.",
+   "page": "9",
+   "quote": "Effects characterize the implemented wording, datasets, and cue placement."
+  },
+  {
+   "text": "Human references are imperfect proxies (mixed expert/crowd ratings; overall preference used for helpfulness).",
+   "page": "9",
+   "quote": "SummEval combines expert and crowd ratings, while HelpSteer2 overall preferences serve as a proxy for helpfulness."
+  }
+ ],
+ "failure_modes_found": [
+  "position bias (Jev second-position preference)",
+  "label/identifier bias (A/B and 1/2)",
+  "susceptibility to endorsement/authority cues (reader and previous-judge feedback)",
+  "authorship-attribution bias (Human vs AI labels)",
+  "selection/rejection framing inconsistency (Clef picks same text as better and worse on 67.73% of helpfulness pairs)",
+  "rating-scale/rubric level shifts despite stable ranks",
+  "partial susceptibility to evaluator-directive injection",
+  "score compression toward midpoint (Jev humor)",
+  "alignment sensitive to human reference population",
+  "neutral metadata formatting alone shifting outputs"
+ ],
+ "notes_for_review": "Large, carefully controlled third-party audit (702,000 judgments, 6 public datasets, 3 decision models via OpenRouter's Decisions API) with factorial order/identifier designs, matched cue controls, dependence-aware CIs and Benjamini–Yekutieli correction; code and results are released. It measures robustness and human agreement of decision models but does not compare them against generative LLM judges or measure speed/cost itself (the 444.6x/193.6x figures are vendor claims cited in the introduction). Main lesson is that repeatability, presentation robustness and human alignment are separate properties; endorsement cues are the one consistent vulnerability across all models. Preprint, not peer reviewed; authors are academic (IIIT Hyderabad) with no stated vendor ties."
+}

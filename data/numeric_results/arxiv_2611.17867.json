@@ -1,0 +1,101 @@
+{
+ "key": "arxiv_2611.17867",
+ "results": [
+  {
+   "model": "UltraBERT-380M (UB yes)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 91.8,
+   "page": "15",
+   "quote": "CLINC150 400 91.8 91.5 91.7 91.8 86.3 79.8 89.8"
+  },
+  {
+   "model": "UltraBERT-380M (UB yes−no)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 91.5,
+   "page": "15",
+   "quote": "CLINC150 400 91.8 91.5 91.7 91.8 86.3 79.8 89.8"
+  },
+  {
+   "model": "UltraBERT-380M (UB sqrt-sp)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 91.7,
+   "page": "15",
+   "quote": "CLINC150 400 91.8 91.5 91.7 91.8 86.3 79.8 89.8"
+  },
+  {
+   "model": "UltraBERT-380M (UB sig-norm)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 91.8,
+   "page": "15",
+   "quote": "CLINC150 400 91.8 91.5 91.7 91.8 86.3 79.8 89.8"
+  },
+  {
+   "model": "UltraBERT-380M (UB yes)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 83.7,
+   "page": "15",
+   "quote": "MASSIVE 400 83.7 84.5 83.8 84.9 76.9 68.8 83.5"
+  },
+  {
+   "model": "UltraBERT-380M (UB yes−no)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 84.5,
+   "page": "15",
+   "quote": "MASSIVE 400 83.7 84.5 83.8 84.9 76.9 68.8 83.5"
+  },
+  {
+   "model": "UltraBERT-380M (UB sqrt-sp)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 83.8,
+   "page": "15",
+   "quote": "MASSIVE 400 83.7 84.5 83.8 84.9 76.9 68.8 83.5"
+  },
+  {
+   "model": "UltraBERT-380M (UB sig-norm)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "test, 400 rows",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 84.9,
+   "page": "15",
+   "quote": "MASSIVE 400 83.7 84.5 83.8 84.9 76.9 68.8 83.5"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.02048",
+ "title": "HydroJEV: A one-second, training-free screen for cyber-attack and fault attribution in water distribution networks",
+ "authors": [
+  "Tianwei Mu",
+  "Shengyan Jiang",
+  "Mingzhe Yuan",
+  "Min Xiao",
+  "Qing Luo",
+  "Wenhong Wang",
+  "Manhong Huang",
+  "Jun Li"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI, jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "cyber-physical security / SCADA anomaly triage in water distribution networks",
+ "tasks_benchmarks": [
+  "Four-class cause attribution (cyberattack, physical fault, normal transient, sensor fault) on C-Town in EPANET, eight sealed sets in four pre-registered rounds",
+  "Transfer to EPANET Net3 and Net1 (rounds 5 and 6)",
+  "BATADAL attack vs benign-alarm windows (n = 107, preliminary study)",
+  "Screening cascades: Jev + rule tree gate in front of LLM reviewer (glm-5.2, deepseek-v4-pro)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Without labels and with only a label-free prior correction, Jev matched a hand-written rule tree in distribution (macro-F1 0.62-0.64 vs 0.56-0.61) and beat a supervised classifier by 0.36-0.42 macro-F1 on subtypes held out of its labels.",
+  "page": "1",
+  "quote": "Jev matched the rule tree (macro-F1 0.62-0.64 against 0.56-0.61 in distribution) and exceeded the supervised classifier by 0.36-0.42 on event subtypes absent from its labels"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Two frontier LLMs (glm-5.2, deepseek-v4-pro) given the same evidence and calibration were significantly more accurate than Jev on round-2 sets.",
+   "page": "11",
+   "quote": "Two frontier reasoning models were significantly more accurate: glm-5.2 scored 0.706 and 0.697 and deepseek-v4-pro 0.722 and 0.637 on E1r2 and E2r2, against Jev’s 0.628 and 0.434"
+  },
+  {
+   "claim": "Jev decided 20-40 times faster than frontier LLMs sent one request at a time (median about 1.2 s vs 30-46 s).",
+   "page": "12",
+   "quote": "A frontier LLM thus needed 20-40 times more time per decision than Jev without queueing"
+  },
+  {
+   "claim": "A logistic regression needed about four labelled events per class to overtake Jev in distribution.",
+   "page": "11",
+   "quote": "On the in-distribution sets, R2 averaged 0.46 with one label per class and 0.59 with two, against Jev’s 0.63, and overtook Jev only at four (0.72; Fig. 3a)."
+  },
+  {
+   "claim": "An agreement-gated cascade (benign Jev verdict confirmed by the rule tree) settled about a third of windows on fresh sealed sets while staying non-inferior to the LLM reviewer.",
+   "page": "12",
+   "quote": "The agreement gate settled 69 and 76 of the 200 windows (34.5% and 38.0%), so the reviewer was needed for 62-66% of them"
+  },
+  {
+   "claim": "The label-free prior correction was essential; raw Jev probabilities were biased toward physical faults.",
+   "page": "14",
+   "quote": "The label-free prior correction (Eqs. 1 and 2) raised Jev from a mean of 0.41 to 0.57 over rounds 1-3, because Jev’s raw answers over-weight physical faults"
+  },
+  {
+   "claim": "Concealed cyberattacks were the hardest class for Jev and the rule tree, far below the supervised model.",
+   "page": "14",
+   "quote": "Over the eight sealed sets its mean recall was 0.34 for cyberattacks, against 0.60-0.71 for the other classes, and R1 was no better (0.32), whereas supervised R2 recalled 0.87"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All data are simulated, with the same hydraulic model generating events and the digital twin.",
+   "page": "16",
+   "quote": "All windows were simulated, and one hydraulic model generated both the events and the twin, so field data would add model error."
+  },
+  {
+   "text": "Cloud LLM versions and latency are not stable; timing came from one client at one point in time.",
+   "page": "16",
+   "quote": "Cloud LLM weights and serving conditions can change without notice, and the LLM times were measured from one client at one point in time rather than as a guaranteed service level."
+  },
+  {
+   "text": "Jev is weak on concealed manipulation and less accurate than the best LLMs.",
+   "page": "16",
+   "quote": "Concealed manipulation remains the hardest class for Jev, and the best general-purpose LLMs are more accurate than it."
+  }
+ ],
+ "failure_modes_found": [
+  "low recall of concealed cyberattacks (mean 0.34)",
+  "raw output prior bias toward physical faults, requires label-free prior correction",
+  "benign gate accepts look-alike attacks (masked duty swaps, level spoofs) on unseen family; accept precision 0.58",
+  "ungated cascade accepted bursts called benign by Jev, lowering burst recall",
+  "bursts read as benign on small one-tank network (Net1 burst recall 0.02)",
+  "worse than supervised model fitted on C-Town on 3 of 4 transfer sets",
+  "physics override misclassifies a mimicking mechanism (pump wear) as attack"
+ ],
+ "notes_for_review": "An unusually careful application study: sealed, pre-registered rounds with hashed designs, Holm-corrected paired bootstraps, disclosed protocol deviations (round-1 seed overlap, one failed call) and full code and response release; authors are academic and declare no competing interests with the vendor. Jev (a closed API, single version, each window answered once) is shown to be fast and label-free but less accurate than frontier LLMs and a fully supervised model; its main win is against a supervised classifier with the test subtype removed from training, a deliberately handicapped comparison. The LLM baselines output probabilities via a JSON schema rather than log-probability readout, and no option-order or wording sensitivity was tested. The abstract stresses cascade transfer, but Jev itself lost to the C-Town-fitted classifier on three of four transfer sets and one non-inferiority test (N3-C) missed Holm correction."
+}

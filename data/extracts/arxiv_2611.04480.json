@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2611.04480",
+ "title": "ReListen: Training-Free Evidence Localization in Hour-Long Audio with Frozen Audio Language Models",
+ "authors": [
+  "Ming-Hao Hsu",
+  "Shujie Liu",
+  "Yuxuan Hu",
+  "Yuxiang Wang",
+  "Yingda Shen",
+  "Jinyu Li",
+  "Zhizheng Wu"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model: Jev-style yes/no scan read from frozen Qwen3-Omni-30B-A3B-Instruct",
+   "access": "open_weights",
+   "params": "30B (3B active)",
+   "base_model": "Qwen3-Omni-30B-A3B-Instruct"
+  },
+  {
+   "name": "own model: Jev-style scan with Qwen2.5-Omni-7B as reader (robustness check)",
+   "access": "open_weights",
+   "params": "7B",
+   "base_model": "Qwen2.5-Omni-7B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "long-audio question answering and temporal grounding (evidence localization in hour-long recordings)",
+ "tasks_benchmarks": [
+  "LongAudioSpan (accuracy mode and occurrence-chain mode)",
+  "VoiceGiraffe",
+  "LAT-Bench",
+  "AMI meeting corpus k-th cough questions (own construction)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With one minute of audio chosen by the yes/no scan, the frozen reader reaches 62.0% on VoiceGiraffe versus 52.8% from its own whole-recording transcript and 51.4% from the full recording, but 53.5% on LongAudioSpan versus 59.6% for the transcript.",
+  "page": "7",
+  "quote": "ReListen (ours) ✗ 67.8 17.3 53.5 17.0 62.0 58.7 64.0"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The scan's selected minute overlaps annotated evidence for 69.2% of LongAudioSpan and 88.5% of VoiceGiraffe questions (76.5% on VoiceGiraffe sound questions), above BM25 and BGE-M3 transcript retrieval (at most 47.8% and 58.8%).",
+   "page": "7",
+   "quote": "ReListen (ours) 69.2 88.5 76.5"
+  },
+  {
+   "claim": "Without training, the scan's expanded region reaches 47.7 mIoU on LAT-Bench versus 46.3 for the trained LAT-Audio model, but with lower recall at IoU 0.7 (19.2 vs 32.5).",
+   "page": "7",
+   "quote": "ReListen (ours) 47.7 77.2 50.0 19.2"
+  },
+  {
+   "claim": "ReListen answers faster than every transcript-based system, seven to eight times faster than the reader's own transcript pipeline on both benchmarks.",
+   "page": "6",
+   "quote": "ReListen is seven to eight times faster"
+  },
+  {
+   "claim": "On VoiceGiraffe sound questions, hearing the selected excerpts beats reading the reader's transcript of the same excerpts by 8.6 points; on content questions the two differ by about two points or less.",
+   "page": "8",
+   "quote": "listening outperforms reading by 8.6 points"
+  },
+  {
+   "claim": "For k-th occurrence questions, a supervised extension with trained acoustic detectors and calibration reaches a chain score of 60.7 versus 37.4 for candidate verification; most of the gain comes from the detectors, not the scan.",
+   "page": "8",
+   "quote": "extension reaches a chain score of 60.7"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evidence comes from one reader and three benchmarks of mostly English and Mandarin speech; transfer to other model families, music, sound scenes or languages is untested.",
+   "page": "9",
+   "quote": "Our evidence comes from one reader and three"
+  },
+  {
+   "text": "The cost comparison assumes one question per recording; with several questions a transcript can be reused while the scan reruns per question.",
+   "page": "9",
+   "quote": "Our cost comparison also assumes one"
+  },
+  {
+   "text": "One fixed audio budget is used for every question; per-question budget choice is untested.",
+   "page": "9",
+   "quote": "budget for every question, and choosing the budget"
+  }
+ ],
+ "failure_modes_found": [
+  "selection by relevance misses evidence spread across the whole recording (55.7% vs 73.8% for full recording on such questions)",
+  "counting and k-th occurrence questions: all occurrences score alike, so relevance selection cannot order them",
+  "no gain on localization questions whose options are clock times",
+  "less precise interval boundaries (lower recall at IoU 0.7 than trained LAT-Audio)",
+  "yes/no scores carry little information about speed and volume changes (AUC 0.79 and 0.57)",
+  "BF16 batch-shape sensitivity: changing batch size changes at least one selected window for 952 of 1,499 VoiceGiraffe questions",
+  "remaining gap to annotated evidence (19.2 and 12.5 points), about half from scan misses"
+ ],
+ "notes_for_review": "Not a study of the Jev product: it borrows the Jev idea (a yes/no question read as log-odds of 'yes' vs 'no' from one forward pass) and applies it to a frozen open-weights audio LLM as a window scorer; the Jev citation is a TechCrunch article. Evaluation is fairly careful (configuration chosen on a development half, bootstrap CIs over recordings, sign tests, matched listen-vs-read controls), but uses a single reader run with greedy decoding, no code release is stated, and it is an arXiv preprint. Accuracy gains are clear on VoiceGiraffe but not on LongAudioSpan, where whole-recording transcripts remain more accurate; the speed advantage holds only for one question per recording. Authors are from Microsoft and CUHK-Shenzhen, not from Alibaba (Qwen) or TypeSafe AI."
+}

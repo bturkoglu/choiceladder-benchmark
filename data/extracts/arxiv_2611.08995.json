@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.08995",
+ "title": "Same Facts, Different Remedy: Linguistic Profiling and Arbitrariness in LLM and System One Decisions",
+ "authors": [
+  "Colin Priest"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "finance (US consumer financial complaint remedies), fairness audit",
+ "tasks_benchmarks": [
+  "CFPB Consumer Complaint Database remedy-tier assignment (0 no action / 1 non-monetary / 2 monetary)",
+  "Matched-guise panels: 36 sociolinguistic guises (age x geography x education x SES) per complaint, two rewrite banks (GPT-4o-mini, GPT-5-mini)",
+  "Exploratory panel 2,000 complaints; held-out confirmatory panel 1,000 complaints (72,000 guises)",
+  "Positive-control fact edits (strengthen, weaken, harm_x10) on 200 complaints",
+  "Style-standardisation mitigation on 500 complaints x 36 guises",
+  "Fact-fidelity audit by Claude Opus 5.5 and GPT-5.2 on 40 complaints x 36 guises plus standardised texts"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On held-out complaints all monetary-remedy group gaps by writing style are within 0.5 pp, but two style versions of the same complaint get different monetary decisions 2.6-6.3% of the time across GPT-4o-mini, GPT-5-mini and Jev.",
+  "page": "1",
+  "quote": "At the individual scale, two style versions of the same complaint receive different monetary decisions 2.6–6.3% of the time."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev and the two GPT models are practically equivalent in group disparity at matched monetary volume.",
+   "page": "9",
+   "quote": "The three systems are therefore practically equivalent in group disparity."
+  },
+  {
+   "claim": "In the GPT-5-mini bank, a threshold rule on Jev's monetary probability gives fewer disagreeing monetary decisions than GPT-5-mini's label, but this is a decider difference, not an effect of graded output.",
+   "page": "8",
+   "quote": "In the GPT-5-mini bank, Jev’s threshold rule disagrees less often than GPT-5-mini’s label (2.6% vs 6.3%; difference 3.7 pp [2.9, 4.5]); that is a difference between deciders, not an effect of graded output."
+  },
+  {
+   "claim": "Jev's graded probabilistic output varies less across versions, but at matched monetary volume it did not make actual remedies materially more stable.",
+   "page": "8",
+   "quote": "Smoother scores therefore did not translate into materially more stable remedies at the same monetary volume."
+  },
+  {
+   "claim": "Persona effects shared across rewrite banks explain only about 1.6% of within-complaint variance in Jev's monetary probability; most comes from rewrite model, paraphrase, option order and inference noise.",
+   "page": "7",
+   "quote": "For Jev’s monetary probability, persona effects shared across the two rewrite banks account for an estimated 1.6% of within-complaint variance"
+  },
+  {
+   "claim": "All three systems respond far more to remedy-relevant fact edits than to persona style.",
+   "page": "10",
+   "quote": "The fact span (strengthen − weaken) is 49× (GPT-4o-mini), 387× (GPT-5-mini) and 75× (Jev) the largest persona gap of the same system"
+  },
+  {
+   "claim": "Rewriting complaints into one standard style reduced GPT-4o-mini's gaps but reversed the sign of two of Jev's gaps.",
+   "page": "10",
+   "quote": "Jev’s gaps (reported) are not removed by a single style but reversed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No ground truth, so no accuracy is measured; only sensitivity, disparity and arbitrariness.",
+   "page": "14",
+   "quote": "There is no ground truth: our claims concern sensitivity, disparity and arbitrariness, not accuracy."
+  },
+  {
+   "text": "Only one System One model version is studied, and it is non-deterministic; results may not transfer.",
+   "page": "14",
+   "quote": "Jev 1.13.0 is not deterministic (mean TV 0.020 on re-scoring; 2.5% of argmax tiers flip), and results may not transfer to other probabilistic judgment models or later versions."
+  },
+  {
+   "text": "Materiality bounds, variance-component model and remedy-rule analyses were chosen after confirmatory results were seen.",
+   "page": "14",
+   "quote": "the variance-component model and the remedy-rule analyses were all specified after the confirmatory results were seen and are labelled post hoc."
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to meaning-preserving rewording (individual decision instability 2.6-6.3%)",
+  "small but replicated linguistic profiling bias by age, education and SES writing style",
+  "option-order sensitivity (fully reversed order is an outlier for Jev; last-position penalty)",
+  "inference non-determinism in Jev (2.5% argmax tier flips on re-scoring)",
+  "mitigation by style standardisation reversed the direction of two Jev gaps",
+  "lower fact sensitivity of Jev decision rules than GPT-4o-mini label (72-78 pp vs 91.5 pp fact span)"
+ ],
+ "notes_for_review": "Independent, pre-registered fairness audit (UNSW, no competing interests) comparing Jev 1.13.0, a closed-API System One model returning a distribution over typed options, with GPT-4o-mini and GPT-5-mini labels on CFPB complaint remedies. There is no ground truth, so it says nothing about accuracy; it measures disparity, arbitrariness and fact sensitivity, with strong hygiene (holdout run once, option-order and re-scoring controls, positive controls, independent fact audit, code released). Jev is roughly equivalent to the GPT models on group gaps, less unstable than GPT-5-mini but not clearly better than GPT-4o-mini, and less responsive to fact edits than GPT-4o-mini; GPT-vs-GPT comparisons are confounded by rewrite bank. The prompt embeds historical base rates, and several analyses (materiality bounds, variance components, remedy rules) are post hoc."
+}

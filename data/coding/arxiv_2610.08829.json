@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.08829",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "SST-5",
+  "TweetEval",
+  "SemEval-2018 Task 1 E-c",
+  "CMMA",
+  "SemEval-2018 Task 3A",
+  "iSarcasmEval",
+  "Humor Detection Dataset",
+  "HaHackathon"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

@@ -1,0 +1,186 @@
+{
+ "key": "arxiv_2610.36915",
+ "title": "Do We Need an LLM to Know Why Sources Conflict? Decision Models for Knowledge-Conflict Typing in RAG",
+ "authors": [
+  "Parv Khatri",
+  "Harshul Jain",
+  "Mehak Kapoor",
+  "Tanya Sah"
+ ],
+ "date": "2026-10-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider Flash v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1 Ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Baseten Elephant-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Baseten Mammoth-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "ScaleDown Classify-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "RAG / search-augmented QA (knowledge-conflict typing among retrieved sources)",
+ "tasks_benchmarks": [
+  "CONFLICTS (Cattan et al., 2025) five-way conflict typing, 406-query test split",
+  "planted single false source variant (96 No-conflict queries)",
+  "end-to-end answer adherence to expected behaviour with LLM judges"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The 11 decision models reach 50.0-67.0% five-class accuracy (median 62.6%) versus 61.3% for Gemini 2.5 Flash and 70.0% for Gemini 3.8 Flash, at $0.04-$0.41 per 1k queries versus $1.66 and 0.26-0.72 s versus 1.55 s.",
+  "page": "5",
+  "quote": "classify 50.0–67.0% of test queries correctly"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Ten of the 11 decision models match or exceed Gemini 2.5 Flash (the original paper's model); the billed ones cost 4-39x less and all are 2.6-6.0x faster.",
+   "page": "5",
+   "quote": "4–39× less, and all are 2.6–6.0× faster."
+  },
+  {
+   "claim": "Gemini 3.8 Flash at low thinking (70.0%) is significantly more accurate than 8 of the 11 decision models; the other 3 trail by 3.0-3.7 points without significant difference.",
+   "page": "5",
+   "quote": "It is significantly more accurate than 8 of"
+  },
+  {
+   "claim": "Sending each decision model's least confident 25% of queries to Gemini 3.8 Flash gives cascades statistically tied with the LLM alone for 8 of 11 models at 25-37% of its cost.",
+   "page": "6",
+   "quote": "statistically tied with the LLM alone for 8 of the"
+  },
+  {
+   "claim": "Decomposing the taxonomy into yes/no questions (tree v1) is significantly less accurate than the flat choice question for all 11 models, and a repaired tree fitted on one model helps none.",
+   "page": "5",
+   "quote": "fails for every model. Tree v1 is significantly less"
+  },
+  {
+   "claim": "In the end-to-end test, types from 10 of the 11 decision models yield answers following the expected behaviour as often as types from Gemini 2.5 Flash.",
+   "page": "8",
+   "quote": "predictor changes little: 10 of the 11 decision"
+  },
+  {
+   "claim": "Decision models rarely label a planted false source as Misinformation, but their Misinformation probability separates planted from clean copies with AUROC 0.66-0.86.",
+   "page": "7",
+   "quote": "planted from clean copies with AUROC 0.66–"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The benchmark is small, so differences under about five points are not significant and cascades cannot be shown formally equivalent to the LLM.",
+   "page": "10",
+   "quote": "test queries, differences under about five points"
+  },
+  {
+   "text": "Only five natural Misinformation queries exist, and the planted variant tests one kind of misinformation.",
+   "page": "10",
+   "quote": "the dataset has only five natural Misinformation"
+  },
+  {
+   "text": "The census covers one gateway on one day; hosted models change, several identifiers are unversioned, and sizes and training data are undisclosed.",
+   "page": "10",
+   "quote": "models change without notice: several identifiers"
+  }
+ ],
+ "failure_modes_found": [
+  "source-order sensitivity (5.4-42.1% of predictions flip under shuffling, model-dependent)",
+  "yes-bias on batched yes/no questions",
+  "tree/yes-no decomposition sharply lowers accuracy",
+  "miscalibration/over-confidence (ECE 0.031-0.188; 7 of 11 over-confident)",
+  "planted misinformation rarely made the top label",
+  "near-zero F1 on natural Misinformation class",
+  "non-determinism on identical reruns (up to 9.4% flips)",
+  "confidence poorly ranks errors for some models (GPT-6 Luna Decisions AUROC 0.65)"
+ ],
+ "notes_for_review": "First census of all 11 hosted decision models on a multi-document task (RAG conflict typing), with paired McNemar tests, bootstrap CIs, label-free cascade thresholds and pre-specified diagnostics written down before runs (not a public preregistration). Evidence is careful but the test set is small (406 queries), the rerun of Gemini 2.5 Flash scores below the published figure (60.7% vs 65.3% on all 458), and the end-to-end gain from predicted types disappears under the second judge. Decision models beat the original paper's LLM on cost and latency at similar accuracy but trail the current Gemini 3.8 Flash; authors are independent researchers with no vendor affiliation stated."
+}

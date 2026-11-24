@@ -1,0 +1,132 @@
+{
+ "key": "arxiv_2611.25530",
+ "title": "Keystone: Judging Previews at Key Steps for Test-Time Search in Diffusion Models",
+ "authors": [
+  "Jiajun Fan",
+  "Chaoran Cheng",
+  "Ziwen Wang",
+  "Changyi Yang",
+  "Bangji Yang",
+  "Qinglong Zheng",
+  "Ge Liu"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (TypeSafe AI), used as released",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Qwen3-VL-8B-Instruct (open VLM substituted as the judge, yes/no questions only)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-VL-8B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "text-to-image generation: verifier/judge for test-time search in diffusion and flow models",
+ "tasks_benchmarks": [
+  "GenEval (553 test prompts, official detector)",
+  "T2I-CompBench (300 validation prompts)",
+  "GenAI-Bench (300 prompts, VQAScore metric)",
+  "preview readability (pairs ordered correctly) on SD3.5-Medium, FLUX.1-dev, SDXL, Sana-0.6B"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On GenEval with SD3.5-Medium, Keystone pruning reaches 0.82 overall at 144 NFE and adaptive search 0.80 at 73 NFE, versus 0.68 for one sample and 0.76 for best-of-4 with VQAScore at 160 NFE; both exceed every other verifier's best-of-8 (320 NFE).",
+  "page": "1",
+  "quote": "Keystone’s adaptive search and pruning significantly outperform best-of-8 with every other verifier at under half its generator compute"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Compositional outcomes are visible in early previews; the failure of early judging comes from reward-model judges, which rank previews near chance on several prompt types.",
+   "page": "1",
+   "quote": "what fails on them is the judge, as reward models read them near chance on several kinds of prompts"
+  },
+  {
+   "claim": "From step-8 previews, the Keystone score (Jev answering compiled slot questions) orders candidate pairs better than VQAScore, HPSv2.1 and ImageReward on counting, two-object and position prompts.",
+   "page": "8",
+   "quote": "Reading the same previews, the Keystone score is significantly better than every other judge on counting, two-object and position prompts"
+  },
+  {
+   "claim": "Most of the gain comes from the decision model itself: Jev asked one holistic question already beats both reward models; compiled questions add mainly on position.",
+   "page": "11",
+   "quote": "With the one question, Jev already orders step-8 preview pairs better than either reward model and prunes to higher accuracy, both significantly"
+  },
+  {
+   "claim": "An open VLM (Qwen3-VL-8B) answering the yes/no questions can replace Jev and still keeps both searches above best-of-N with every verifier at equal cost.",
+   "page": "9",
+   "quote": "as the judge of both searches on SD3.5-Medium, it keeps them significantly above best-of-N with every verifier at the same cost"
+  },
+  {
+   "claim": "Without retuning, the gain holds on average over four base models and two further benchmarks, by about +0.05 on the 0-1 scale.",
+   "page": "45",
+   "quote": "the differences from the strongest other verifier’s best-of-N are +0.050 [+0.042, +0.057] for adaptive search"
+  },
+  {
+   "claim": "The Jev judge is cheap per call but not instant: about $6.5e-5 per call with a median latency of 8.4 s.",
+   "page": "31",
+   "quote": "a call cost $6.5×10−5 on average, with a median latency of 8.4 s"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The LLM slot compiler (Claude Sonnet 4.6) does not reproduce all GenEval slots from the sentence; 7 of 553 prompts differ.",
+   "page": "29",
+   "quote": "the same compiler reproduces every slot of 546 prompts (98.7%) from the sentence alone"
+  },
+  {
+   "text": "An oracle selecting with GenEval's own detector reaches 0.90, leaving headroom above Keystone's 0.82.",
+   "page": "39",
+   "quote": "Selecting among the eight candidates with GenEval’s own detector, which is not available at test time, reaches 0.90 overall"
+  }
+ ],
+ "failure_modes_found": [
+  "reward models (ImageReward, HPSv2.1) rank blurry previews near chance on several categories",
+  "HPSv2.1 does not read relative position even from finished images",
+  "holistic single question too coarse on position",
+  "open judge (Qwen3-VL-8B, yes/no only) weaker on position than Jev with boxes",
+  "LLM slot compiler errors on a few prompts",
+  "small gains on GenAI-Bench (+0.010 to +0.013)"
+ ],
+ "notes_for_review": "The paper uses Jev as an off-the-shelf, closed-API decision model that returns a probability per answer, and gets its gain by compiling prompts into typed slot questions and reading early denoising previews; the decision model is the verifier, not the generator. Evaluation is careful for this area: disjoint dev/test prompts, settings fixed on dev, official evaluators, and paired bootstrap intervals for nearly every comparison, but each search is a single run, no code release is stated, it is not peer reviewed, and the reference list is heavily self-cited. Generator compute (NFE) is lower than baselines, but the judge's 8.4 s median API latency per call is not set against generation wall-clock, so the speed claim is about NFE only. Qualitative example rows are filtered by GPT-5.4 agreement, and the source text ends mid page 61 in appendix figures."
+}

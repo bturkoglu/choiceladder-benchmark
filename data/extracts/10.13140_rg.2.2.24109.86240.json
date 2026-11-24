@@ -1,0 +1,70 @@
+{
+ "key": "10.13140_rg.2.2.24109.86240",
+ "title": "Az Evolúciós Hiperjáték-Intelligencia és a Kompozíciós Többfőkönyvi Módszertan Szinergiája a Gemini Decisions API Tükrében: Architekturális Stratégia Egy Személyes Fejlesztők Számára",
+ "authors": [],
+ "date": "2026-11-18",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Gemini Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is reported; only the title is available, which frames the work as an architectural strategy for individual developers in light of the Gemini Decisions API.",
+  "page": "abstract",
+  "quote": "a Gemini Decisions API Tükrében: Architekturális Stratégia Egy Személyes Fejlesztők Számára"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The title presents the work as an architectural strategy for individual developers, framed around the Gemini Decisions API.",
+   "page": "abstract",
+   "quote": "a Gemini Decisions API Tükrében: Architekturális Stratégia Egy Személyes Fejlesztők Számára"
+  },
+  {
+   "claim": "The title links evolutionary hypergame intelligence with a compositional multi-ledger methodology.",
+   "page": "abstract",
+   "quote": "Az Evolúciós Hiperjáték-Intelligencia és a Kompozíciós Többfőkönyvi Módszertan Szinergiája"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only the Hungarian title, date and DOI were provided; no abstract or full text, so only two title-based claims could be quoted (below the spec's 3-claim minimum, by necessity). The title (roughly: 'Synergy of evolutionary hypergame intelligence and compositional multi-ledger methodology in light of the Gemini Decisions API: an architectural strategy for individual developers') suggests a conceptual/position piece rather than an empirical study; is_decision_model_study is set to false because nothing shows it builds, uses or evaluates a decision model. It is a ResearchGate DOI (10.13140), not peer-reviewed, with authors not given; treat as grey literature and fetch the full text before citing it for anything beyond its existence.",
+ "evidence_level": "abstract_only"
+}

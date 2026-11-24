@@ -1,0 +1,171 @@
+{
+ "key": "arxiv_2610.11316",
+ "title": "MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface",
+ "authors": [
+  "Jianpeng Cheng",
+  "Guangyu Sun",
+  "Aashu Singh",
+  "Benyu Zhang",
+  "Haixing Dai",
+  "Hossein Mansour",
+  "Jiangfan Zhang",
+  "Shlok Kumar Mishra",
+  "Wei Sun",
+  "Xuanming Cui",
+  "Yanli Liu",
+  "Qi Guo",
+  "Max Xiangjun Fan",
+  "Jun Xiao"
+ ],
+ "date": "2026-10-09",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "MetaEncoder v1 (bi-encoder, full fine-tune)",
+   "access": "own",
+   "params": "30B",
+   "base_model": "Muse-Glimmer-30B"
+  },
+  {
+   "name": "MetaEncoder v0 (bi-encoder, LoRA + GradCache)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Muse-Glimmer"
+  },
+  {
+   "name": "OpenJev-27B (cross-encoder variant)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5-27B"
+  },
+  {
+   "name": "Jev-Omni (multimodal constrained-decoder variant)",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma4-12B"
+  },
+  {
+   "name": "own bi-encoder / cross-encoder / constrained-decoder scorers (scaling study)",
+   "access": "own",
+   "params": "0.6B-9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "ranking"
+ ],
+ "domain": "general (closed-set multiple choice, multimodal understanding, agents/tool gating, open-set retrieval)",
+ "tasks_benchmarks": [
+  "JevBench (orig/easy/hard)",
+  "MMLU",
+  "MMLU-Pro",
+  "MMMU",
+  "MMMU-Pro",
+  "Video-MMMU",
+  "NaturalBench",
+  "TempCompass",
+  "NanoBEIR",
+  "MMEB-V3 image",
+  "MMEB-V3 video",
+  "MMEB-V3 visdoc",
+  "S1MB (110 tasks, appendix)",
+  "MVBench (appendix)",
+  "14K-question internal validation set (scaling study)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "MetaEncoder v1 is reported best on 11 of 14 benchmark columns (counting ties), e.g. MMMU 0.665 vs 0.580 for Jev-Omni, but OpenJev-27B is higher on JevBench hard (0.766 vs 0.685) and MMLU (0.860 vs 0.837).",
+  "page": "8",
+  "quote": "MetaEncoder v1 achieves the highest score in 11 of the 14 benchmarks, demonstrating that a unified bi-encoder architecture can effectively support both multimodal decision-making and retrieval tasks."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "In the controlled scaling study, cross-encoders were the most accurate scorer at every model size.",
+   "page": "4",
+   "quote": "the cross-encoder consistently outperforms the other two architectures across all model sizes"
+  },
+  {
+   "claim": "Bi-encoder latency stays nearly flat as the candidate pool grows, while cross-encoder and constrained-decoder latency grows quadratically.",
+   "page": "5",
+   "quote": "the bi-encoder maintains near-constant latency regardless of candidate pool size, whereas the latency of both the cross-encoder and constrained decoder scales quadratically with the number of candidates."
+  },
+  {
+   "claim": "Putting the option list into the request prompt is needed for the bi-encoder to be competitive on closed-set questions.",
+   "page": "8",
+   "quote": "We find that appending option lists to request yields substantial, uniform gains across all MMLU, MMMU and Video-MMMU datasets."
+  },
+  {
+   "claim": "Candidates encoded as bare letters work poorly; the bi-encoder needs option descriptions.",
+   "page": "9",
+   "quote": "Although bare labels conceptually reduce the task to resolving a pointer in the request, the bi-encoder struggles with this abstraction."
+  },
+  {
+   "claim": "Shuffling option order over 10 permutations changed results by a standard deviation of at most 0.003.",
+   "page": "9",
+   "quote": "Across the 10 permutations for all benchmarks, none of the standard deviation exceeds 0.003."
+  },
+  {
+   "claim": "Adding a chain-of-thought trace from the decoder to the request raises MetaEncoder v0 on MMMU from 0.57 to 0.71 (0.68 with the answer label removed).",
+   "page": "10",
+   "quote": "prepending the reasoning trace to the request boosts MetaEncoder’s MMMU accuracy from 0.57 to 0.71."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The model is weak on tasks that need compositional deduction.",
+   "page": "11",
+   "quote": "while MetaEncoder excels at perception and visual judgment, it shows clear limits on tasks requiring complex compositional deduction."
+  },
+  {
+   "text": "Single-pass candidate scorers have a ceiling on complex reasoning compared with chain-of-thought generation.",
+   "page": "11",
+   "quote": "candidate-scoring models face an inherent ceiling on complex reasoning tasks compared to chain-of-thought generation."
+  },
+  {
+   "text": "More video frames do not fix the reasoning bottleneck of encoder models.",
+   "page": "10",
+   "quote": "it does not alleviate the reasoning bottleneck of encoder-based architectures on complex multimodal adaptation tasks."
+  }
+ ],
+ "failure_modes_found": [
+  "reasoning ceiling without chain-of-thought (direct scoring)",
+  "large accuracy drop when options are omitted from the request (about 0.03 to 0.20)",
+  "bare-label candidate encodings perform poorly",
+  "lower than OpenJev-27B on JevBench hard and MMLU",
+  "some MMMU/MMLU subjects score lower with options in the prompt (e.g. Finance, Accounting, global_facts)"
+ ],
+ "notes_for_review": "Vendor paper (Meta AI) that compares bi-encoder, cross-encoder and constrained-decoder scoring under one setup, then releases a 30B bi-encoder that serves both closed-set decisions and open retrieval; the latency argument and the option-order test are the most useful parts. The main comparison is one run per benchmark with no confidence intervals, and calibration is never measured even though calibrated distributions are the motivation. Odd items: Table 2 lists 3.000 accuracy for WeMM-Embedding on MMLU-Pro (impossible value), the '11 of 14' count includes ties, MetaEncoder loses MMEB-V3 visdoc and two decision benchmarks to OpenJev, and Table 7 duplicates the Finance and Accounting rows. Training data for the 10M-pair scaling study is not described, so contamination with JevBench or MMLU cannot be judged."
+}

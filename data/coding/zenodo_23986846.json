@@ -1,0 +1,15 @@
+{
+ "key": "zenodo_23986846",
+ "domain_cat": "other",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

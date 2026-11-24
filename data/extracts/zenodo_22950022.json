@@ -1,0 +1,111 @@
+{
+ "key": "zenodo_22950022",
+ "title": "Small Decision Models: Cross-Domain Transfer Degradation — a controlled study, an AI-reviewer collaboration protocol, and a taxonomy of zero-information experiments",
+ "authors": [],
+ "date": "2026-09-25",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-class System One models (two models)",
+   "access": "open_weights",
+   "params": "395M-596M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya family",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "self-authored Chinese short-rule propositions (n=12)",
+  "same-form NLI tasks across languages"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Across 5,040 forward passes, the Jev-class models showed a strong language effect on same-form NLI tasks (paired bootstrap dAUC), no detectable discrimination on 12 Chinese propositions, and uninformative confidence; no numeric effect sizes are given in the abstract.",
+  "page": "abstract",
+  "quote": "a strong language effect on same-form NLI tasks verified by paired bootstrap dAUC tests"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study ran 5,040 forward passes of two small Jev-class decision models on a single CPU-only machine.",
+   "page": "abstract",
+   "quote": "based on 5,040 model forward passes on a single CPU-only machine"
+  },
+  {
+   "claim": "The models showed no detectable discriminative power on self-authored Chinese short-rule propositions, though this test was underpowered.",
+   "page": "abstract",
+   "quote": "no detectable discriminative power on self-authored Chinese short-rule propositions (n=12, underpowered)"
+  },
+  {
+   "claim": "Model confidence carried no information.",
+   "page": "abstract",
+   "quote": "that model confidence carries no information"
+  },
+  {
+   "claim": "On a non-autoregressive Laya-family replication (2,400 forward passes), the language gap persisted but the effect pattern differed.",
+   "page": "abstract",
+   "quote": "the language gap persists, but the effect pattern differs, so the \"state-language dominance\" finding does not transfer to that architecture"
+  },
+  {
+   "claim": "The paper contributes evaluation guardrails, an early-falsification protocol, and a taxonomy of zero-information experiments.",
+   "page": "abstract",
+   "quote": "an early-falsification protocol (D1-D4), and a taxonomy of three forms of \"zero-information experiments\""
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Chinese proposition test used only 12 items and is underpowered.",
+   "page": "abstract",
+   "quote": "(n=12, underpowered)"
+  },
+  {
+   "text": "The state-language dominance finding does not transfer to the non-autoregressive architecture.",
+   "page": "abstract",
+   "quote": "so the \"state-language dominance\" finding does not transfer to that architecture"
+  }
+ ],
+ "failure_modes_found": [
+  "cross-lingual performance gap (language effect)",
+  "uninformative model confidence",
+  "no discriminative power on out-of-domain Chinese propositions"
+ ],
+ "notes_for_review": "A small, self-run audit of two open sub-1B Jev-class decision models plus a replication on the Laya family, focused on cross-lingual and cross-domain transfer. Evidence is limited: one item set has n=12, the abstract gives no effect sizes, and it is not peer reviewed. The methodological artifacts (guardrails, early-falsification protocol, zero-information taxonomy) and the retained ledger of retracted judgments may be more useful to the survey than the empirical results. Authors and vendor affiliation are not stated in the abstract."
+}

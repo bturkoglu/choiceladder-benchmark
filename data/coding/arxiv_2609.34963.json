@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2609.34963",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "CyberSecEval"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

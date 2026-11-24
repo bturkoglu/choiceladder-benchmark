@@ -1,0 +1,161 @@
+{
+ "key": "arxiv_2610.03073",
+ "title": "SecJev: Bringing Security Expertise to System One Decision Models",
+ "authors": [
+  "Zheng Chen",
+  "Fei Yu",
+  "Haohao Huang",
+  "Yang Li",
+  "Anlong Chen",
+  "Lei Chen"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "SecJev-0.8B (own model)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B via Kev-0.8B adapters and head"
+  },
+  {
+   "name": "SecJev-2B (own model)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base with own general-decision pretraining on Kev data"
+  },
+  {
+   "name": "SecJev-4B (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B via Kev-4B adapters and head"
+  },
+  {
+   "name": "SecJev-9B (own model)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B via Kev-9B adapters and head"
+  },
+  {
+   "name": "Kev (0.8B, 4B, 9B)",
+   "access": "open_weights",
+   "params": "0.8B / 4B / 9B",
+   "base_model": "Qwen3.5"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "security (prompt injection in tool outputs, network intrusion detection, federated-learning poisoning, BFT consensus voting, authentication log triage, vehicle-message misbehavior)",
+ "tasks_benchmarks": [
+  "SecJev-Corpus (14 tasks, 170,185 questions)",
+  "AgentDojo",
+  "InjecAgent",
+  "CICIoT2023",
+  "ToN-IoT",
+  "Twins/Streamlet",
+  "ByzFL-based MNIST experiments",
+  "LANL authentication",
+  "VeReMi NextGen",
+  "BIPIA (transfer)",
+  "IoT-23 (transfer)",
+  "Kev general decision suite (decision-v7)",
+  "Kev general transfer suite (transfer-v4)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Security LoRA fine-tuning of Kev raises task-macro accuracy at every size (+39.40 points at 0.8B), and SecJev-0.8B beats general Kev-9B by 20.51 points.",
+  "page": "1",
+  "quote": "SecJev-0.8B outperforms general Kev-9B by 20.51 percentage points in task-macro accuracy."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Security specialization raises task-macro accuracy over the Kev/general initialization by 24 to 41 points across the four sizes, with all bootstrap intervals excluding zero.",
+   "page": "5",
+   "quote": "Macro gains are 39.40, 40.83, 26.63, and 24.26 percentage points for 0.8B, 2B, 4B, and 9B."
+  },
+  {
+   "claim": "Against a one-token generative fine-tuned baseline (SecGen) on the same data, SecJev is only marginally more accurate in-domain.",
+   "page": "5",
+   "quote": "At FP32 precision, SecGen reaches 90.02/94.35% task-macro accuracy at 0.8B/4B, versus SecJev’s 90.34/94.51%"
+  },
+  {
+   "claim": "SecJev uses less peak GPU memory than the generative baseline at similar latency.",
+   "page": "6",
+   "quote": "SecJev reduces peak allocated GPU memory from 3.52 to 2.56 GiB at 0.8B and from 12.58 to 10.18 GiB at 4B, reductions of about 27% and 19%."
+  },
+  {
+   "claim": "In 4-shot transfer, SecJev-4B reaches 83.60% on BIPIA (vs 71.30% Kev-4B, 79.60% SecGen-4B) and 90.20% on IoT-23 (vs 73.00% and 84.30%), with high recall.",
+   "page": "6",
+   "quote": "SecJev combines 99.80% recall with 75.38% precision."
+  },
+  {
+   "claim": "Paraphrased questions and permuted choice options change aggregate accuracy by less than one point.",
+   "page": "7",
+   "quote": "paraphrasing reduces accuracy by 0.07–0.93 percentage points across all four sizes, while permutation changes it by −0.80 to +0.40 points."
+  },
+  {
+   "claim": "Temperature scaling improves NLL but worsens Brier and ECE on the security test.",
+   "page": "8",
+   "quote": "Temperature scaling improves security-test NLL for all sizes (Table 9), while Brier score and expected calibration error (ECE) worsen."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results cover finite decisions over supplied observations; real deployment needs separate evaluation.",
+   "page": "9",
+   "quote": "End-to-end attack prevention and autonomous response require separate deployment evaluation."
+  },
+  {
+   "text": "Residual overlap between splits and generalization beyond tested sources are not resolved.",
+   "page": "9",
+   "quote": "residual semantic overlap and transfer beyond the tested sources remain open."
+  },
+  {
+   "text": "Human review shows source-label tasks often lack sufficient visible evidence for the label.",
+   "page": "8",
+   "quote": "locating the main uncertainty in inferring source annotations from partial observations"
+  }
+ ],
+ "failure_modes_found": [
+  "low accuracy on vehicle-message tasks (VeReMi below 72%)",
+  "individual decisions flip under paraphrase (15–38 correct answers lost per 1,400 pairs)",
+  "temperature scaling worsens ECE and Brier on security test",
+  "degraded confidence on general transfer after specialization (0.8B calibrated ECE 21.10% vs 4.19%)",
+  "small general-transfer accuracy loss at 0.8B",
+  "source labels not recoverable from visible evidence in many cases"
+ ],
+ "notes_for_review": "Security-specialized LoRA versions of the open Kev pointer-head decision model, trained on a new 170k-question corpus built from public security datasets; the big gains are over untuned Kev, which never saw these tasks, so they mostly show the value of in-domain fine-tuning. Against an equally fine-tuned one-token generative baseline the in-domain difference is a few tenths of a point (no paired interval reported for that comparison), while 4-shot BIPIA/IoT-23 transfer favours SecJev by 4–6 points on 1,000 examples each; the real advantage is ~19–27% lower GPU memory at similar latency. Single training run per condition, paired group-bootstrap CIs, paraphrase/permutation tests, two-reviewer label audit, and code/data release make the evidence fairly careful, though six policy tasks are near-ceiling and task-macro averaging hides weak VeReMi results."
+}

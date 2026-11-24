@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2611.21155",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "EditRecBench",
+  "WildChat"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

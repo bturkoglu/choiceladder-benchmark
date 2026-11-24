@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2610.40318",
+ "title": "Decision and System One models in rheumatology: accuracy and calibration on specialty-training examination questions and diagnostic case vignettes",
+ "authors": [
+  "Alfredo Madrid-García",
+  "Diego Benavent",
+  "Fabian Lechner",
+  "Phillip Kremer",
+  "Johannes Knitza",
+  "Beatriz Merino-Barbancho"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna via OpenAI Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Laya 0.3.20 (Convai Innovations)",
+   "access": "open_weights",
+   "params": "421M (English checkpoint); multilingual checkpoint size not stated",
+   "base_model": "ModernBERT-large (English); mmBERT-base (Spanish)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "RheumaMIR expanded (172 Spanish MIR rheumatology questions, Spanish and English)",
+  "RheumBench diagnostic vignettes (70 cases, 5-18 candidate diagnoses, 52 with reference diagnosis among options)",
+  "RheumBench with added 'None of the above' option"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On RheumaMIR, Jev scored 93.0% (Spanish) and 91.9% (English) against 99.4% for GPT-6 Sol. On the 52 RheumBench cases, GPT-6 Sol scored 76.9%, GPT-6 Luna 63.5%, Clef 59.6%, Jev 50.0% and Microsoft-Decision-1 40.4%.",
+  "page": "5",
+  "quote": "Of 172 questions per language, Jev answered 160 (93.0%) correctly in Spanish and 158 (91.9%) in English, versus 171 (99.4%) for GPT-6 Sol in both languages, with and without reasoning (Table 1)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On RheumBench, every remote decision model was 13.5 to 36.5 points less accurate than GPT-6 Sol with medium reasoning.",
+   "page": "9",
+   "quote": "GPT-6 Luna answered 33 (63.5%), Clef 31 (59.6%), Jev 26 (50.0%) and Microsoft-Decision-1 21 (40.4%), 13.5 to 36.5 percentage points below GPT-6 Sol with medium reasoning"
+  },
+  {
+   "claim": "On RheumaMIR, keeping only Jev answers with probability ≥0.90 retained about three quarters of the answers, and 98.5% of those were correct.",
+   "page": "7",
+   "quote": "At the 0.90 threshold, Jev retained 130 (75.6%) and 132 (76.7%) of the 172 answers, with 98.5% accuracy in both languages (95% CI 94.6–99.6)."
+  },
+  {
+   "claim": "Jev was well calibrated on exam questions but overconfident on the diagnostic vignettes.",
+   "page": "9",
+   "quote": "Jev was overconfident (mean selected-answer probability 0.659 against 50.0% accuracy; index +0.159; ECE 0.174) and discriminated less clearly (AUROC 0.737)."
+  },
+  {
+   "claim": "Calibration gave the decision models no practical advantage over the frontier generative model.",
+   "page": "10",
+   "quote": "Against GPT-6 Sol, in contrast, calibration gave the System One models no practical advantage, as in the previous benchmark [20]."
+  },
+  {
+   "claim": "The remote decision models had a median latency under half a second, against seconds for GPT-6 Sol.",
+   "page": "9",
+   "quote": "Median latency was 0.21–0.48 s for the remote System One models, against 1.36–6.53 s for GPT-6 Sol and 3.1–39.9 s for the local generative models"
+  },
+  {
+   "claim": "When the correct diagnosis was not among the options, the 0.90 threshold still accepted wrong forced answers for most model conditions.",
+   "page": "9",
+   "quote": "In the 18 cases where no option named the reference diagnosis, every selected answer was wrong, yet the 0.90 threshold would still have accepted at least one of them for six of the nine conditions"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Neither benchmark represents routine clinical care.",
+   "page": "11",
+   "quote": "First, neither benchmark represents routine clinical care."
+  },
+  {
+   "text": "Training-data contamination cannot be ruled out because the benchmark items are public.",
+   "page": "11",
+   "quote": "Third, training-data contamination cannot be excluded, because the MIR questions are public and 60 of the 70 RheumBench vignettes are published case reports."
+  },
+  {
+   "text": "There was no registered analysis plan, and the beta/alpha endpoints may change.",
+   "page": "11",
+   "quote": "Finally, some endpoints were in public beta or alpha, no analysis plan was registered, and remote services may change without notice"
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence on harder diagnostic vignettes (Jev, Microsoft-Decision-1, Laya)",
+  "calibration does not transfer across tasks",
+  "high-confidence forced answers when the correct option is absent; 'None of the above' rarely chosen",
+  "confident errors on negatively worded questions",
+  "non-deterministic answers across identical runs (Jev, Microsoft-Decision-1)",
+  "input truncation and near-chance accuracy for Laya; uncalibrated probabilities with 11 or more options"
+ ],
+ "notes_for_review": "This is an independent clinical benchmark of five decision-model conditions against GPT-6 Sol and two local generative LLMs, in two languages. Reporting is careful: three runs, paired exact McNemar tests with Holm adjustment, Wilson and bootstrap CIs, ECE, AUROC and selective-accuracy analysis, and latency and cost. The samples are small (172 questions and 52 cases). There was no option-order permutation; wording was varied only through language and a 'None of the above' option set. The 0.90 threshold was chosen on the test data. The frontier generative model was more accurate everywhere, and its stated probabilities were as useful as the native ones. Decision models were 4 to 180 times cheaper or faster. Two other notes: chance accuracy is given only as a reference value, and the lead author previously published a Jev medical benchmark (arXiv 2609.34024)."
+}

@@ -1,0 +1,133 @@
+{
+ "key": "zenodo_23224941",
+ "title": "Who May Sign? Typed, Calibrated Decisions on Company Representation Rules in the Austrian Commercial Register",
+ "authors": [
+  "Ali Ildan"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "SignRule-Decide 4B (own, Kev-style pointer readout)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "earlier own 9B decision model (H1 comparison)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "legal / know-your-business onboarding (commercial register signing rules)",
+ "tasks_benchmarks": [
+  "Austrian reference set, 400 free-text Firmenbuch extracts (AI-consensus labels, human spot-checked)",
+  "Norwegian reference set, 250 texts the official interpreter could not read",
+  "Danish CVR reference set, 300 texts never seen in training",
+  "Norwegian held-out register-labelled test (interpreter codes)",
+  "Austrian held-out patterns (court codes)",
+  "Austrian frozen pilot, 2,500 companies"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 400 held-out Austrian extracts the 4B decision model agrees with an AI-assistant consensus on 99.3% of coalition and 97.7% of minimum-signer questions, against 80.2% minimum-signer agreement for a phrase table.",
+  "page": "1",
+  "quote": "the model agrees with a reference consensus of two independent AI assistants on 99.3% of coalition questions and 97.7% of minimum-signer questions, against 80.2% minimum-signer agreement for the phrase table"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A fine-tuned 300M mmBERT-base encoder trained on the same labels comes within about one point of the 4B model on the Austrian reference set, and the difference was not significance-tested.",
+   "page": "5",
+   "quote": "A fine-tuned mmBERT-base [11] trained on the same Austrian labels comes within about one point"
+  },
+  {
+   "claim": "The main advantage of the 4B model over the encoder is better confidence ranking for abstention (AURC 0.0052 vs 0.0075).",
+   "page": "5",
+   "quote": "the 4B model ranks its confidence better"
+  },
+  {
+   "claim": "On Norwegian texts the official interpreter could not read, the release model reaches 93.0% rule-type agreement versus 62.3% for the previous model.",
+   "page": "5",
+   "quote": "the release model reaches 93.0% rule-type agreement against 62.3% for the previous model"
+  },
+  {
+   "claim": "Abstention thresholds fitted on Norway and Austria fail on the unseen Danish register, with observed risk 14.3% at a 5% target.",
+   "page": "5",
+   "quote": "the observed risk on Denmark exceeds the target (14.3% at a 5% target); abstention does not transfer to an unseen register"
+  },
+  {
+   "claim": "Most dangerous errors on Austria were made with high confidence, so no abstention threshold would catch them.",
+   "page": "5",
+   "quote": "10 of the 12 dangerous errors were given with a confidence of 0.9 or more, where no threshold would catch them."
+  },
+  {
+   "claim": "In a pre-registered test a fine-tuned encoder matched the 9B decision model on Norwegian text.",
+   "page": "5",
+   "quote": "a fine-tuned encoder matched the 9B model on Norwegian text (H1)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Reference sets are agreement with an AI consensus with human spot checks, not human annotation.",
+   "page": "6",
+   "quote": "The reference sets are AI consensus with human spot checks, not human annotation."
+  },
+  {
+   "text": "When holders of one office have different powers, the model tends to answer yes to an office-level question that should stay open.",
+   "page": "6",
+   "quote": "When holders of one office have different powers, the office-level question is open by our convention but the model tends to answer yes."
+  },
+  {
+   "text": "Germany and most EU registers are not covered.",
+   "page": "6",
+   "quote": "Germany and most EU registers are not covered."
+  }
+ ],
+ "failure_modes_found": [
+  "abstention/risk-control thresholds do not transfer to an unseen register",
+  "high-confidence errors on unseen register (Denmark) and high-confidence dangerous errors on Austria",
+  "misreads Danish 'direktionen' as a collective body (cautious 'cannot' errors)",
+  "minimum signers derived from its own coalition answers is inconsistent with direct answers (77.7%)",
+  "partnerships (OG, KG) weakest structure",
+  "overconfident 'yes' on office-level questions when office holders have different powers",
+  "earlier benchmark silently skipped long Austrian states (>384 tokens), since corrected"
+ ],
+ "notes_for_review": "This is a single-author, non-peer-reviewed application of a Kev-style pointer-readout decision model (LoRA on Qwen3.5-4B) to commercial-register signing rules, with labels taken from the registers rather than generated by an LLM. The hard-case reference sets measure agreement with two AI assistants, not human gold labels. A fine-tuned mmBERT encoder is about as accurate (untested differences, and the encoder tied in pre-registered H1), so the claimed edge is confidence ranking, not accuracy. The author pre-registered hypotheses in a self-kept dated log and reports failed ones openly, including risk control breaking on the unseen Danish register; no generative LLM or logprob baseline is compared and latency is not compared against baselines."
+}

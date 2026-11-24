@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2609.36059",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "reranker_retrieval",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "LoCoMo",
+  "LongMemEval-S",
+  "HaluMem",
+  "BEAM"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

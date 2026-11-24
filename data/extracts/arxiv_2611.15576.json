@@ -1,0 +1,115 @@
+{
+ "key": "arxiv_2611.15576",
+ "title": "Can Model Answer Probabilities Represent Survey Populations? Conditional Prediction and Joint Validity in Jev Survey Simulation",
+ "authors": [
+  "Zengqing Wu",
+  "Chuan Xiao"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0 (TypeSafe, choice interface)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "survey simulation / social science (synthetic respondents)",
+ "tasks_benchmarks": [
+  "Pew American Trends Panel waves W29, W41, W43, W54, W92 via OpinionQA",
+  "13 comparisons over 20 binary items (pairs, observed-answer predictions, three triples: Finance1, Finance2, Race)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's population-only probabilities miss human answer shares by up to 23.5 pp, conditional predictions miss by up to 42.7 pp (e.g. 16% vs 56% for traditional-values men on workplace similarity), and reversing completion order shifts the generated joint distribution by 8.8-11.9% of probability mass.",
+  "page": "1",
+  "quote": "among men who described themselves as having traditional values, the model predicted that 16% would see men and women as similar in workplace abilities, compared with 56% in the survey."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Population-only option probabilities match some human answer shares closely but miss others by up to 23.5 percentage points.",
+   "page": "2",
+   "quote": "Population-only probabilities reproduce some shares closely but miss others by up to 23.5 percentage points."
+  },
+  {
+   "claim": "Conditioning on a recorded answer can improve the Brier score while distorting the strength of the human association.",
+   "page": "8",
+   "quote": "In the W92 corporate-profit comparison, conditioning has a positive Brier gain of 0.0740 while the human OR of 6.68 becomes 9.90 in the model."
+  },
+  {
+   "claim": "In W29 the model greatly exaggerates the association between traditional values and gender-similarity answers.",
+   "page": "8",
+   "quote": "W29 pooled human ORs of 0.59 and 0.48 become 0.051 and 0.046."
+  },
+  {
+   "claim": "Reversing the completion order changes the generated joint population, showing internally incompatible conditional predictions.",
+   "page": "9",
+   "quote": "In the matched Race order comparison, reversing the completion order changes the generated population by 11.9% of probability mass."
+  },
+  {
+   "claim": "Sequential completion can improve an average joint score while badly underestimating a specific joint event.",
+   "page": "9",
+   "quote": "Yet the share with both credit-card debt and a car loan is 16.1%, compared with 28.0% in the survey."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only selected binary items and one model version were evaluated.",
+   "page": "11",
+   "quote": "The evidence concerns selected binary items and one model version."
+  },
+  {
+   "text": "Cases were chosen adaptively rather than sampled from a defined task population.",
+   "page": "11",
+   "quote": "The cases were chosen adaptively, with two orders tested in Race and Finance2, one historical-context rewrite, and identifier controls on positive and negative cases."
+  },
+  {
+   "text": "The surveys are public and the model's training exposure to them is unknown.",
+   "page": "11",
+   "quote": "The target surveys are public, and the model’s training exposure is unknown."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibrated population shares (up to 23.5 pp)",
+  "excessive conditional separation (up to 42.7 pp error)",
+  "association amplification and attenuation",
+  "completion/question-order dependence (incompatible conditionals)",
+  "underestimation of specific joint events",
+  "sensitivity to survey identifiers (masking worsened W29 prediction)"
+ ],
+ "notes_for_review": "An independent academic evaluation of Jev's option probabilities as population frequencies, using linked Pew ATP answers and enumerated joint distributions rather than sampled respondents. Evidence is careful (respondent bootstrap, Bonferroni families, three collected outputs per request, identifier-masking controls) but covers only 13 adaptively selected binary comparisons and one model version, with no other model or decision-model baseline. Its main contribution is methodological: prediction gains, association fidelity and order compatibility need separate checks, plus a TV-based order bound that needs no linked validation data."
+}

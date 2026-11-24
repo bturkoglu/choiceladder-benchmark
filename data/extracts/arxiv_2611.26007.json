@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2611.26007",
+ "title": "System-One RSI: Building Muscle Memory for Interactive Agents through Guided Practice",
+ "authors": [
+  "Qingxu Fu",
+  "Xuanfa Jin",
+  "Ziqian Chen",
+  "Zhaoyang Liu",
+  "Bolin Ding"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JEV (27B decision model, LoRA-adapted as zzz-rsi-v1/v2/v3 and wk-rsi-v1..v4)",
+   "access": "unclear",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "real-time interactive agents / video-game control",
+ "tasks_benchmarks": [
+  "Snake game (image input only)",
+  "Zenless Zone Zero combat (attack-warning classification, online wins, completion time, nine additional opponents)",
+  "Black Myth: Wukong evasive policy (survival duration)",
+  "Black Myth: Wukong offensive policy (win rate)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "5 to 15 episodes per configuration; single training run per round",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In Black Myth: Wukong the evasive policy raises mean survival from 23.6 s (stationary reference) to 260.5 s and the offensive win rate from 0% to 66.7%; in Zenless Zone Zero LoRA adaptation raises attack-warning balanced accuracy from 44.52% to 77.98% and wins from 2/5 to 5/5 at about 230 ms median decision latency.",
+  "page": "4",
+  "quote": "In a combat scenario of Black Myth: Wukong, the evasive policy extends player mean survival time from 23.6 s to 260.5 s, and the offensive policy win rate rises from 0% to 66.7%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "During online control the reasoning model is not called; scene interpretation is a single forward pass of the decision model so the control loop fits the response window.",
+   "page": "5",
+   "quote": "Interpretation of the scene is confined to a single forward pass, which is what allows the loop to close within the response window."
+  },
+  {
+   "claim": "Training labels are produced from task knowledge and recorded interaction, without a reward function, expert demonstrations, or a parallel simulator.",
+   "page": "7",
+   "quote": "This converts task knowledge and interaction experience into training signals without requiring a reward function, expert operational demonstrations, or a parallel environment simulator."
+  },
+  {
+   "claim": "Two rounds of LoRA adaptation raise attack-warning top-1 agreement and balanced accuracy on a 260-frame validation set in Zenless Zone Zero.",
+   "page": "10",
+   "quote": "Top-1 agreement rises from 63.85% to 81.15%, while balanced accuracy rises from 44.52% to 77.98%."
+  },
+  {
+   "claim": "Adapted ZZZ models win 5/5 episodes versus 2/5 for the unadapted reference, with median decision latency near 230 ms.",
+   "page": "11",
+   "quote": "Both adapted configurations win all five episodes, compared with two wins for the reference. Their median decision latency remains approximately 230 ms."
+  },
+  {
+   "claim": "In the Snake game, using images only, adaptation raises the mean score from 1.30 to 7.35.",
+   "page": "4",
+   "quote": "the system receives image input only and reads no internal game state, and adaptation raises the mean score from 1.30 to 7.35."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "ZZZ validation frames share source episodes with training and the same set selects the checkpoint, so accuracy does not estimate performance on independent episodes.",
+   "page": "10",
+   "quote": "Training and validation share source episodes, and the same validation set selects zzz-rsi-v2; these results do not estimate performance on independent episodes."
+  },
+  {
+   "text": "Wukong offensive batches use different controller settings, so model adaptation effects are not isolated.",
+   "page": "15",
+   "quote": "The values do not isolate the effect of model adaptation across all five configurations."
+  },
+  {
+   "text": "Small samples and differing experimental settings limit comparative conclusions.",
+   "page": "18",
+   "quote": "while small samples and different experimental settings limit comparative conclusions."
+  }
+ ],
+ "failure_modes_found": [
+  "unadapted decision model fails on rare visual classes (balanced accuracy 44.52%)",
+  "adapted model top-1 accuracy still below always-none majority predictor (81.15% vs 86.15%)",
+  "possible reasoning-model label errors and correlated adjacent-frame supervision (stated risk)",
+  "checkpoint selection bias on reused validation set",
+  "confounding of model updates with controller and cooldown changes"
+ ],
+ "notes_for_review": "Proposes a loop in which reasoning-model agents write controller rules and labels, and a 27B JEV-style decision model is LoRA-tuned on few real game episodes, then used in a single forward pass per step. Evidence is weak: 5 to 15 episodes per configuration, no statistical tests, no held-out validation, and no comparison against a reasoning model, RL, or other decision models; the only baselines are the unadapted model, an always-none predictor, and a stationary player. Oddities: the abstract-level claim of success rising from 25% to 100% does not match Table 3 (2/5 = 40%), the 63.85%→81.15% figure is called 'action precision' but is top-1 agreement on warnings, the Snake result appears only in the introduction with no section or table, and the Wukong 23.6 s→260.5 s headline compares a stationary reference with v4 under a different cooldown setting."
+}

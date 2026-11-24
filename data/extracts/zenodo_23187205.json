@@ -1,0 +1,134 @@
+{
+ "key": "zenodo_23187205",
+ "title": "Paraphrastic Resistance Index (IRP) vs. Typed Decision System",
+ "authors": [
+  "José López López"
+ ],
+ "date": "2026",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Typed supervisor (LLM node in three-node chain; model not named, 'single model family')",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya typed decisions (Convai Innovations; prior study, latency table)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya multilingual (Convai Innovations; prior study, latency table)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "finance (invoice processing) / agents and multi-agent chain gating",
+ "tasks_benchmarks": [
+  "30 synthetic subscription-customer invoicing records through a three-node chain under 3 transmission modalities (90 trajectories)",
+  "Laya official invoice-processing benchmark (500 items; prior study, summarised)",
+  "41-text reformulation/perturbation corpus (prior studies, summarised)",
+  "21-text same-environment API latency comparison (gemini-flash-latest evaluator)",
+  "30-invoice complementary severity validation (6 clean controls, 24 drift cases across 9 classes)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 90 synthetic invoicing trajectories, the proprietary IRP gate reached 98.9% accuracy and 100% failure recall, while the typed supervisor reached 66.7% accuracy and 0% failure recall because it accepted all 30 degraded prose-rewrite outputs.",
+  "page": "2",
+  "quote": "The IRP gate produced 30 true positives, 59 true negatives, one false positive, and no false negatives, corresponding to 98.9% accuracy, 100% failure recall, and 98.3% specificity."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The typed supervisor caught none of the 30 real chain failures, giving 66.7% accuracy, 0% failure recall and 100% specificity.",
+   "page": "2",
+   "quote": "The typed supervisor produced no true positives, 60 true negatives, no false positives, and 30 false negatives, corresponding to 66.7% accuracy, 0% failure recall, and 100% specificity."
+  },
+  {
+   "claim": "In the earlier study, Laya reproduced its invoice benchmark at 80.4% and gave identical outputs on exact repeats.",
+   "page": "5",
+   "quote": "Laya reproduced the official invoice-processing benchmark at 402 correct decisions out of 500, or 80.4%, and produced zero exact-repeat discordance."
+  },
+  {
+   "claim": "Even so, Laya's decisions disagreed often across materially equivalent rewordings.",
+   "page": "5",
+   "quote": "Pairwise disagreement among materially equivalent formulations nevertheless ranged from 32.38% to 56.67%."
+  },
+  {
+   "claim": "The final typed node could not make up for information that an earlier node had already removed, so the whole pipeline, not the single model, has to be evaluated.",
+   "page": "10",
+   "quote": "The final supervisor had access to an authoritative record, but it could not recover material information that an upstream prose rewrite had removed."
+  },
+  {
+   "claim": "IRP added a mean of 977 ms (29%) over a typed decision in the same API environment.",
+   "page": "9",
+   "quote": "the IRP procedure was slower, but the measured increase was moderate rather than an order-of-magnitude difference."
+  },
+  {
+   "claim": "IRP missed a one-cent discrepancy, so exact deterministic rules remain necessary where they apply.",
+   "page": "10",
+   "quote": "IRP does not replace exact validation when a complete, inexpensive, and authoritative rule can resolve the condition."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The degradation condition was deliberate and strong, and subtler semantic loss was not tested.",
+   "page": "12",
+   "quote": "The C3 degradation was deliberate and strong. Performance against subtler semantic loss requires further execution."
+  },
+  {
+   "text": "Only one model family was used, and heterogeneous chains were not tested.",
+   "page": "12",
+   "quote": "The base chain used one model family to isolate transmission format and did not test heterogeneous chains."
+  },
+  {
+   "text": "The proprietary formulas, thresholds and prompts were withheld, so the study cannot be fully reproduced.",
+   "page": "12",
+   "quote": "Exclusion of proprietary formulas, coefficients, thresholds, and prompts limits complete external reproduction"
+  }
+ ],
+ "failure_modes_found": [
+  "typed supervisor accepted schema-valid outputs whose material information had been removed upstream (30/30 false negatives)",
+  "reformulation instability of typed decisions (prior studies)",
+  "checkpoint substitution changed most ternary decisions (38 of 41; prior study)",
+  "IRP gate missed a one-cent arithmetic discrepancy",
+  "IRP scores depend on which evaluator model is used"
+ ],
+ "notes_for_review": "This is a single-author Zenodo preprint (not peer-reviewed) that compares the author's own proprietary IRP gate against an unnamed LLM typed supervisor. The author is not affiliated with any model vendor, but the author did design the method that 'wins'. The main result comes from one designed condition (C3) in which the prose rewrite removes the data needed for verification, on 30 synthetic records repeated across 3 modalities. There are no CIs, the supervisor model is not identified, and the IRP prompts and thresholds are withheld, so the evidence is weak and cannot be reproduced. The Laya numbers are summarised from the author's earlier preprints. The exact publication date is not given (2026, after September 27), and the suggested-citation DOI ends in 23187206 while the key is 23187205."
+}

@@ -1,0 +1,130 @@
+{
+ "key": "zenodo_23745358",
+ "title": "Which decisions will the next model change? A label-free budget and watchlist for AI model updates, tested on a live version change",
+ "authors": [
+  "Oussama Chahed"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 / Jev 1.14.0 (hosted typed-decision model, live version change)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mapika/decider-2b v10 / v11",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "model-update governance for decision pipelines; synthetic invoice compliance, NLI, biomedical QA, legal (CaseHOLD, ContractNLI), fact verification (VitaminC)",
+ "tasks_benchmarks": [
+  "300 synthetic invoices of a compliance demonstrator (35 typed questions each; compiled rule vs code + one reading question vs one whole-decision question)",
+  "Public battery of 160 items: 100 ambiguous NLI pairs + 60 PubMedQA items, 21 question forms",
+  "Set D: 100 CaseHOLD, 148 ContractNLI, 150 VitaminC items",
+  "100 NLI items with three single-label questions (open-model retrain)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Across the live Jev 1.13.0 to 1.14.0 change, measured twice, the compiled rule changed 0 of 300 decisions while a single reading question changed 25 and 29 and a whole-decision question 24 and 25; the margin ranked changes with AUROC 0.86-0.98.",
+  "page": "1",
+  "quote": "on 300 documents the compiled rule changed 0 decisions both times where a single reading question changed 25 and 29 and a whole-decision question 24 and 25"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The decision margin ranks which decisions change across the version update, and a 20% lowest-margin watchlist captures most of the changes.",
+   "page": "1",
+   "quote": "the margin ranked the changes with AUROC 0.86–0.98, a 20% watchlist held 67–100% of them"
+  },
+  {
+   "claim": "On the open model's retrain, the rule margin beats confidence and entropy as a pre-update ranker of changed decisions.",
+   "page": "8",
+   "quote": "margin 0.82 [0.77, 0.87] against confidence 0.75 and entropy 0.77"
+  },
+  {
+   "claim": "After an update, counting a replayed sentinel's own changes gives a tighter bound than the margin-based bounds, so the margin's value is before the update and for prioritisation.",
+   "page": "9",
+   "quote": "once the new version is available and a sentinel has been replayed, count changes directly"
+  },
+  {
+   "claim": "The hosted point release behaved like a recalibration rather than a different model, refuting two preregistered hypotheses.",
+   "page": "6",
+   "quote": "A point release of this model behaves like a recalibration—every answer moves a little, the sharp ones sharpen, the mid-range ones cross in one case out of seven—not like a different model."
+  },
+  {
+   "claim": "The preregistered certificate held but was vacuous because drift was measured on an unstable answer the rule never reads; restricting it to read literals gives a budget of 6 of 200.",
+   "page": "5",
+   "quote": "The preregistered certificate held on all three arms, but it was vacuous"
+  },
+  {
+   "claim": "Coherence projection does not reliably reduce decision changes across a retrain.",
+   "page": "8",
+   "quote": "so no general claim that projection stabilises decisions survives"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one vendor and one version transition, measured twice; the second row replicates the measurement, not the event.",
+   "page": "11",
+   "quote": "One vendor, one version transition, measured twice nine days apart"
+  },
+  {
+   "text": "The invoices are synthetic with clear texts, which inflates the compiled rule's margins by construction.",
+   "page": "11",
+   "quote": "The 300 invoices are synthetic with clear texts, which gives the compiled rule large margins by construction"
+  },
+  {
+   "text": "The restricted certificate, which is the informative one, was stated post hoc after the live test.",
+   "page": "12",
+   "quote": "the restricted certificate was stated after the live test; it is declared for the next one."
+  }
+ ],
+ "failure_modes_found": [
+  "whole-decision question unstable within a version (15 of 300 decisions flipped in the same-day control)",
+  "finite-batch exceedance bound exceeded on a live run (T_N = 10 against 7) on the whole-decision arm",
+  "preregistered certificate vacuous because drift was dominated by an unstable unread negated literal",
+  "budget cliff where compiled-rule margins cluster (6 at 0.34, 130 at 0.45)",
+  "retrain improved one task family and degraded another (+3.8 vs -3.8 points)",
+  "error in the preregistered finite-batch corollary, found by external audit and corrected"
+ ],
+ "notes_for_review": "Single-author industry preprint that treats decisions compiled from thresholded typed-decision answers and derives a label-free margin budget and watchlist for model updates, tested on a real Jev 1.13.0 to 1.14.0 release plus an open 2B model's retrain. The evidence is preregistered with dated amendments, and failed predictions and one exceeded bound are reported; the costs are tiny (about US$1 per replay). Main weaknesses: one vendor and one transition, synthetic invoices that favour the compiled rule, and the useful restricted certificate being post hoc. The paper itself concedes that a simple sentinel change count bounds the number of changes more tightly than its margin-based bounds."
+}

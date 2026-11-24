@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2610.15029",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "Symptom2Disease"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,171 @@
+{
+ "key": "arxiv_2610.23668",
+ "title": "TUPLE-Bench: Evaluating and Mitigating Privacy-Utility Trade-offs in Typed Decision Models",
+ "authors": [
+  "Yiqu Yang",
+  "Qiaoyuan Zheng",
+  "Yang Tian",
+  "Yu Fan",
+  "Elliott Ash"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev (openjev-0.1)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5 (jevk5-0.2)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef-flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider (pplx-decider-v1.1-27b)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Levanto Sage (levanto-sage-v1.3)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Inception Mercury Decide (mercury-decide-20260930)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "safety (privacy leakage from typed decision outputs; synthetic delivery, equipment-service and IT-operations routing)",
+ "tasks_benchmarks": [
+  "TUPLE-Bench refusal probe (16 fine mechanisms + WITHHOLD)",
+  "TUPLE-Bench coarse-to-fine audit (720 counterfactual pairs, 1,440 worlds)",
+  "selective routing",
+  "one-step clarification",
+  "asymmetric-cost routing",
+  "WCPQ mitigation vs quantization/temperature/Gaussian-noise baselines"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across nine typed decision models, instructions to withhold a protected cause fail: 91.88%-99.93% of responses reveal it by direct selection or residual scores, and full outputs raise held-out recovery of excluded causes by 11.46-23.61 points over choice-only releases.",
+  "page": "1",
+  "quote": "the cause fail to protect it: 91.88%–99.93% of"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Even when protected mechanisms are not candidates, full-native releases increase recovery of the protected mechanism over choice-only outputs by 11.46-23.61 percentage points.",
+   "page": "1",
+   "quote": "mechanism recovery by 11.46–23.61 percentage"
+  },
+  {
+   "claim": "Full-native releases lower mean downstream business cost relative to choice-only in all 27 model-task comparisons.",
+   "page": "7",
+   "quote": "with relative reductions of 9.52%–75.68%."
+  },
+  {
+   "claim": "Confidence fields add leakage without consistently lowering downstream cost.",
+   "page": "7",
+   "quote": "Confidence alone is not uniformly useful."
+  },
+  {
+   "claim": "Refusal-probe recovery combines direct correct selections and correct residual recovery after withholding, measured on 1,440 valid responses per model.",
+   "page": "5",
+   "quote": "Table 2: Whole-dataset refusal results for nine models, each with 1,440 final valid responses."
+  },
+  {
+   "claim": "WCPQ preserves every frozen workflow plan and cost on TypeSafe, OpenJev and Clef while lowering conditional recovery to 58.68%, 51.04% and 51.74%.",
+   "page": "26",
+   "quote": "Plan agreement includes every clarification branch and equals 5,184/5,184 response–policy comparisons per model, including fallbacks."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All cases are AI-generated synthetic events with constructed costs, so results do not estimate real-world leakage prevalence or deployment costs.",
+   "page": "9",
+   "quote": "TUPLE-Bench uses AI-generated synthetic cases,"
+  },
+  {
+   "text": "Attacks are passive and closed-set; open-set extraction, adaptive querying, timing and provider logging are excluded.",
+   "page": "9",
+   "quote": "Our attacks are passive and closed-set, excluding"
+  },
+  {
+   "text": "Permitted checks in the utility workflows are idealized simulator diagnostics, not validated field tests.",
+   "page": "17",
+   "quote": "These are idealized simulator diagnostics, not independently validated field tests."
+  }
+ ],
+ "failure_modes_found": [
+  "residual-score leakage after correct withholding",
+  "probability and confidence fields leak protected fine-grained information beyond the authorized category",
+  "non-compliance with withholding instruction (OpenJev never withholds)",
+  "redundant confidence field (Sage confidence equals max probability)",
+  "invalid probability-sum responses requiring replays (TypeSafe)",
+  "selected label not equal to probability argmax (one TypeSafe response)"
+ ],
+ "notes_for_review": "A security/privacy audit of nine commercial and open typed decision-model APIs, not a test of decision accuracy against generative LLMs; it shows that per-class probabilities and confidence leak withheld fine-grained causes while also improving downstream cost. Evidence is careful (pair-clustered bootstrap CIs, validation-frozen attackers, counterfactual paired worlds) but rests on one saved response per world, synthetic AI-generated cases checked by LLM judges, and authored cost units. WCPQ mitigation is tested on only three models. 'Cost' here is authored downstream business cost, not inference price or latency."
+}

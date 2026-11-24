@@ -1,0 +1,36 @@
+{
+ "key": "arxiv_2610.19118",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter",
+  "router_gate_in_agent",
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "adversarial_attack",
+  "prompt_injection_hijack",
+  "option_order_or_wording",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [
+  "SST-2",
+  "MMLU",
+  "PromptShield",
+  "SMS Spam",
+  "AEGIS2.0",
+  "BFCL",
+  "WorkflowEvals",
+  "NevIR",
+  "ESCI",
+  "ScreenSpot",
+  "Multimodal-Mind2Web",
+  "ImajevBench",
+  "FinQA",
+  "Geometry3K"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

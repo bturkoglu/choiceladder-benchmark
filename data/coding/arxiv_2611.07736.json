@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2611.07736",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "ProofWriter",
+  "StepGame",
+  "ParaRules",
+  "JustLogic",
+  "ProverQA",
+  "BoardgameQA",
+  "MuSR",
+  "ReClor",
+  "LogiQA 2.0",
+  "ReSQ",
+  "MMLU",
+  "ARC-Easy",
+  "OpenBookQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

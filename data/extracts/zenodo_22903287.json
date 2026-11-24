@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_22903287",
+ "title": "Cached Decision Models for Multi-Hop Retrieval: An Exploratory Study of Fused Signals and Answerability Gating",
+ "authors": [
+  "Takahiro Hagino"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev-1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "retrieval-augmented generation / multi-hop question answering (passage relevance and answerability gating)",
+ "tasks_benchmarks": [
+  "HotpotQA",
+  "2WikiMultiHopQA",
+  "MuSiQue",
+  "IIRC",
+  "MultiHop-RAG"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Joint-search policies built on Jev-1.13 signals changed answer quality by -18.91 points on MuSiQue and +8.67 points on MultiHop-RAG, and the answerability gate at 0.7 lowered the primary metric on all five datasets (by 14.56 to 63.02 points).",
+  "page": "6",
+  "quote": "MuSiQue decreases by 18.91 points, and MultiHop-RAG improves by 8.67 points (Table 6)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Under the fixed default policy, none of the new fused signals (rubric score, answerability, hybrid) consistently beats the existing relevance probability.",
+   "page": "1",
+   "quote": "At a fixed default policy, no new ranking signal consistently dominates the existing relevance probability."
+  },
+  {
+   "claim": "The tested answerability gate (threshold 0.7) significantly reduces the primary answer metric on all five datasets.",
+   "page": "6",
+   "quote": "All five paired gate intervals exclude zero at 95% (Table 6) and at 99% (supplementary JSON)."
+  },
+  {
+   "claim": "The gate abstains very often in the proxy sweep, from about half to nearly all questions depending on threshold and dataset.",
+   "page": "5",
+   "quote": "Table 3 reports high proxy abstention: 49–90.5% at τ = 0.5 and 75.5–99.5% at τ = 0.8."
+  },
+  {
+   "claim": "The corrected offline replay matches the live pipeline in every checked case, while the historical proxy disagreed often.",
+   "page": "8",
+   "quote": "Corrected replay agrees in all 3,572 comparisons; historical replay disagrees in 1,077."
+  },
+  {
+   "claim": "The decision model's rubric scores are almost always fractional, so loss of ranking resolution from four anchors is not the explanation.",
+   "page": "9",
+   "quote": "More than 99% of the recovered rubric outputs inspected in each dataset are fractional, directly contradicting a four-valued-score explanation."
+  },
+  {
+   "claim": "The 40 failed questions in the MultiHop-RAG campaign came from missing cached judgments after a budget limit, not from answer-model errors.",
+   "page": "7",
+   "quote": "These independent records identify cache incompleteness, rather than answer-model errors, as the failure mechanism."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Calibration of the answerability gate was not measured.",
+   "page": "3",
+   "quote": "No reliability diagram, expected calibration error, or sensitivity/specificity analysis was performed for this gate."
+  },
+  {
+   "text": "Validation labels were used adaptively during search, so results are not untouched-test estimates.",
+   "page": "3",
+   "quote": "This is adaptive use of validation labels, not a single holdout confirmation."
+  },
+  {
+   "text": "The historical execution environment and cache state cannot be fully reconstructed.",
+   "page": "9",
+   "quote": "The historical execution environment/cache identity is therefore not fully established."
+  }
+ ],
+ "failure_modes_found": [
+  "excessive false abstention from max-aggregated answerability gate",
+  "uncalibrated passage-level answerability used as set-level gate",
+  "proxy/live selection mismatch",
+  "adaptive reuse of validation labels",
+  "incorrect metric extraction",
+  "cache incompleteness causing missing-entry failures",
+  "incomplete run provenance"
+ ],
+ "notes_for_review": "Uses the closed Jev-1.13 decision API as a cached signal source inside a multi-hop RAG pipeline; there is no comparison against generative LLM judges, rerankers or other decision models, only among signals of the same model and gate on/off. The paper is largely a self-audit that withdraws earlier claims (statistical tie, $28 total cost, four-valued-score explanation) and reports bootstrap CIs on single recorded generations from previously used development slices. Evidence is exploratory and single-author, not peer reviewed; the author's relationship with the model provider is explicitly not declared. Speed/cost gains come from caching and from the gate abstaining, the latter with large accuracy losses."
+}

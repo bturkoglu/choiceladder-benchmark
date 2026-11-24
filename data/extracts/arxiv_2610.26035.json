@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2610.26035",
+ "title": "Decision4Rec: A Jev-Inspired Framework of Decision Models on Knowledge and Active Graphs for Multi-Agent Recommender Systems",
+ "authors": [
+  "Marco Polignano",
+  "Het Darshan Mehta",
+  "Pasquale Lops",
+  "Ernesto William De Luca",
+  "Giovanni Semeraro"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, as released)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B, Kev-4B, Kev-27B (as released)",
+   "access": "open_weights",
+   "params": "0.8B / 4B / 27B",
+   "base_model": "Qwen3.5-0.8B-Base / Qwen3.5-4B-Base / Qwen3.8-27B"
+  },
+  {
+   "name": "own trained Kev-0.8B and Kev-4B (LoRA + choice head, 34,667 records)",
+   "access": "own",
+   "params": "0.8B / 4B",
+   "base_model": "jaredpalmer/kev-0.8b, kev-4b (Qwen3.5-0.8B-Base, Qwen3.5-4B-Base)"
+  },
+  {
+   "name": "own trained Kev-9B and Kev-27B (LoRA, 8,000 records)",
+   "access": "own",
+   "params": "9B / 27B",
+   "base_model": "jaredpalmer/kev-9b (Qwen3.5-9B-Base), kev-27b v1-lora (Qwen3.8-27B)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Amazon Reviews 2023 Video Games",
+  "Amazon Reviews 2023 Musical Instruments",
+  "Steam (Kang and McAuley)",
+  "Amazon Reviews 2023 Industrial and Scientific (held out)",
+  "MovieLens-1M plain and enriched (held out)",
+  "next-item reranking of 30 candidates, NDCG@10 over whole catalogue"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With a trained 4B decision model the full framework is 25 to 36% above the best trained baseline in NDCG@10 on three sparse Amazon catalogues and about ties on dense Steam, with most of the gain coming from the agent pool rather than the decision model.",
+  "page": "1",
+  "quote": "The framework with a trained 4B decision model is 25 to 36% above the best trained baseline in NDCG@10 in three sparse Amazon catalogues"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A released Kev-4B reranking SASRec's top 50 helps about as much as a random order of the same candidates.",
+   "page": "5",
+   "quote": "Yet the oracle with the decision model is only a little above the oracle with a random order (0.0802 against 0.0727 on Video Games), which already gives 64 to 88% of the gain."
+  },
+  {
+   "claim": "The agent pool with a residual ranker, without any decision model, already gives most of the gain over SASRecF.",
+   "page": "18",
+   "quote": "Without any decision model, the pool and its residual ranker are already 17% and 26% above SASRecF (p ≤ 0.001)."
+  },
+  {
+   "claim": "A small open model trained on real choices outperforms the released commercial Jev.",
+   "page": "26",
+   "quote": "The trained Kev-0.8B is above the released Jev in eleven of fifteen settings, by 14 to 43% (p ≤ 0.042), and never below it."
+  },
+  {
+   "claim": "The hosted Jev is not deterministic across repeated identical requests.",
+   "page": "27",
+   "quote": "we sent the same 1,200 requests again a few hours later, and only 0.3 to 0.7% of the answers were identical, while the first choice changed in 7% of the requests."
+  },
+  {
+   "claim": "Probabilities are calibrated but flat, so conformal sets cannot shorten the candidate list.",
+   "page": "24",
+   "quote": "Conformal sets with 90% coverage keep their promise (0.917 to 0.957) but need 23 to 25 of the 30 candidates, so they cannot shorten a list."
+  },
+  {
+   "claim": "The trained 0.8B model is faster than the hosted Jev and has no per-request cost.",
+   "page": "25",
+   "quote": "The trained Kev-0.8B model needs 157 to 167 ms per user on one consumer GPU, half the time of the hosted Jev and with no cost per request"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Gains hold for sparse catalogues; dense domains tie unless item content is rich.",
+   "page": "27",
+   "quote": "Our results support Decision4Rec for sparse catalogues, and for dense ones only with rich item content."
+  },
+  {
+   "text": "One training run per model; seed spread for 0.8B is up to 3%, so similar differences are within noise.",
+   "page": "28",
+   "quote": "For the 0.8B model, two more seeds moved the fused NDCG@10 by up to 3%, so differences of this size between single runs are within the noise of training."
+  },
+  {
+   "text": "Two-stage ceiling: the target is in the 30 candidates for only a minority of users.",
+   "page": "27",
+   "quote": "Every reranker here orders 30 candidates, and the target is among them for about 9 to 25% of the users."
+  }
+ ],
+ "failure_modes_found": [
+  "released decision models add about as much as a random order without scenario behaviour",
+  "decision model largely copies the residual ranker via 'found by' rank lines (80 to 89% variance explained at 0.8B)",
+  "flat probabilities: little separation of the target from other candidates",
+  "hosted Jev answers not repeatable across identical requests",
+  "fusion masks differences between weak decision models",
+  "plain LLM label-logit readout failed to learn over 30 options in one pass"
+ ],
+ "notes_for_review": "An open framework that uses decision models (Jev, released and LoRA-trained Kev) as next-item rerankers inside a knowledge-graph plus agent-pool pipeline. Evaluation is careful (whole-catalogue ranking, paired randomization tests, bootstrap CIs, held-out domains, contamination and order checks), but all results are on development users with single training runs, and the confirmatory fresh-user run is still pending. The main gain comes from the non-LLM pool and residual ranker; the decision model adds 0 to 8% on top, and that contribution is significant only in some settings and grows with size. The direct comparison of trained small open models with the released commercial Jev is a useful result: training mattered more than size or price."
+}

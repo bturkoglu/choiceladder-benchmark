@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.25768",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "GPQA-Diamond",
+  "SuperGPQA",
+  "MedQA",
+  "MedXpertQA",
+  "MMLU-Pro"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

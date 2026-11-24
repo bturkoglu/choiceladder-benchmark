@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2610.08829",
+ "title": "Emo-Jev: Probabilistic Reasoning for Emotion Classification with Jev",
+ "authors": [
+  "Yazhou Zhang",
+  "Junhao Yu"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0), used directly and inside the training-free Emo-Jev-D and Emo-Jev-SC frameworks",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "sentiment, emotion, sarcasm and humor classification (affective text classification), English and Chinese",
+ "tasks_benchmarks": [
+  "SST-5",
+  "TweetEval-Sentiment",
+  "SemEval-2018 Task 1 E-c (multi-label emotion)",
+  "CMMA (text only, Chinese)",
+  "SemEval-2018 Task 3A (irony/sarcasm)",
+  "iSarcasmEval Subtask A (English)",
+  "Humor Detection Dataset (Kaggle, 50 test items)",
+  "HaHackathon Task 1A"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Direct Jev classification reaches 62.93% average macro-F1 over eight benchmarks, below the strongest generative baseline (Gemini 3.8 Flash, IO prompting, 67.28%), while having the lowest median latency (250 ms) and a cost 96.41% lower than Gemini IO.",
+  "page": "5",
+  "quote": "achieves 62.93% average macro-F1, exceeding five"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Standard Jev trails the strongest generative configuration, Gemini under IO prompting (67.28% average macro-F1), by 6.47% in relative terms and does not rank first on any dataset.",
+   "page": "5",
+   "quote": "Gemini under IO (67.28%), by 6.47% in relative"
+  },
+  {
+   "claim": "Standard Jev has the lowest median and P95 latency of all configurations, 250 ms and 313 ms.",
+   "page": "7",
+   "quote": "median and P95 latency, at 250 and 313 ms"
+  },
+  {
+   "claim": "Standard Jev costs 76.38% less than Qwen IO and 96.41% less than Gemini IO, but the saving comes from the vendor's pricing, including free outputs, not from using fewer tokens.",
+   "page": "7",
+   "quote": "applied pricing, including free outputs, rather than"
+  },
+  {
+   "claim": "Standard Jev does not save tokens: it uses 403.02 input and 64.53 output tokens per instance, more than Qwen, DeepSeek and Doubao under IO.",
+   "page": "7",
+   "quote": "save tokens. It records 403.02 input and 64.53"
+  },
+  {
+   "claim": "Decomposing the task into atomic judgments (Emo-Jev-D) lowers average macro-F1 to 62.00% and helps only on CMMA.",
+   "page": "5",
+   "quote": "achieves 62.00% average macro-F1, a relative"
+  },
+  {
+   "claim": "Multi-path aggregation (Emo-Jev-SC) collapses on multi-label E-c, where macro-F1 falls from 52.47% to 42.00%.",
+   "page": "5",
+   "quote": "HD, but its E-c macro-F1 drops from 52.47% to"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two datasets per task family and text-only inputs are used, so the results may not carry over to other domains, languages or multimodal settings.",
+   "page": "8",
+   "quote": "Our evaluation covers two datasets per task family"
+  },
+  {
+   "text": "Emo-Jev uses fixed question inventories and composition rules; other decompositions or aggregation strategies may give different performance-cost trade-offs.",
+   "page": "8",
+   "quote": "rules. Alternative decompositions and aggregation"
+  },
+  {
+   "text": "Reported costs for Emo-Jev-D and Emo-Jev-SC are lower bounds because some retry usage was not recorded.",
+   "page": "7",
+   "quote": "These are lower bounds because some retry"
+  }
+ ],
+ "failure_modes_found": [
+  "composing atomic judgment probabilities lowers accuracy (decomposition alone drops average macro-F1 from 62.93% to 57.31%)",
+  "multi-path aggregation fails on multi-label emotion (E-c macro-F1 52.47% to 42.00%)",
+  "very low exact-match accuracy on multi-label E-c (11.41%) at a fixed 0.5 threshold",
+  "large gap on humor detection (61.80% vs 87.92% macro-F1)",
+  "no token savings; cost advantage depends on vendor pricing with free outputs",
+  "chained judgments add latency and cost (SC median 1,826 ms, cost at least 7.59x standard Jev)"
+ ],
+ "notes_for_review": "The paper is an independent, non-vendor evaluation of Jev on eight public affect-classification benchmarks against five generative LLMs under IO and CoT prompting. Its main result is negative: direct Jev is faster and cheaper but less accurate than the best LLM, and neither of the proposed reasoning variants improves on direct Jev. The evidence is weak in several places: every configuration is a single run with no confidence intervals or tests, the HD test set has only 50 items, and there is no calibration analysis even though the framework rests on Jev's probabilities. Some efficiency numbers look odd, for example GPT-6 Luna has identical output tokens (10.69) under IO and CoT, and Gemini IO reports 194.90 output tokens for label-only answers."
+}

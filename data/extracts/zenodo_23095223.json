@@ -1,0 +1,115 @@
+{
+ "key": "zenodo_23095223",
+ "title": "Laya-LoRA Coding Companion: Asymmetric Dual-Process Test-Time Compute, Full-Scale Curriculum on 10 Structured Coding Datasets, and Serverless Multi-Tier Inference Infrastructure on GCP",
+ "authors": [
+  "Xavier Callens"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Laya-LoRA (ModernBERT-base + LoRA r=8, four linear heads)",
+   "access": "own",
+   "params": "149M backbone (578,353 trainable)",
+   "base_model": "ModernBERT-base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (code quality and security gating for coding agents)",
+ "tasks_benchmarks": [
+  "own 50-case coding benchmark (25 malicious/anti-pattern, 25 clean)",
+  "own 12-case smoke test",
+  "curriculum training data: SmellBench, PyCode-Vul, CodeRM-UnitTest, EffiBench-X, SWE-Perf, Zenodo RAPL Energy, Lean-Workbook, miniF2F-Lean4, Magpie-Qwen2.5-20k, CRUXEval"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the author's 50-case benchmark, Laya alone reaches 50.0% accuracy, Qwen3.8-27B alone 76.0%, and the Laya-then-Qwen cascade 96.0% (Wilson CI 86.5-98.9%) at 11.48 Wh per 1k queries versus 24.50 for the 27B model alone.",
+  "page": "5",
+  "quote": "96.0% overall gate accuracy (Wilson 95% CI:"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Used alone, Laya blocks every clean case too (25/25 false positives), so its 100% recall on malicious code comes from blocking everything.",
+   "page": "5",
+   "quote": "vative blocking bias, rejecting clean algorithms"
+  },
+  {
+   "claim": "The generative System 2 model alone reaches 76.0% gate accuracy.",
+   "page": "5",
+   "quote": "Standalone Qwen3.8-27B achieves 76.0%"
+  },
+  {
+   "claim": "The System 2 model is an internal, unreleased 27B distillation, not a public Qwen release.",
+   "page": "2",
+   "quote": "Throughout this work, Qwen3.8-27B (also designated"
+  },
+  {
+   "claim": "The autoregressive latency and energy baselines are taken from published reports, not measured in this work.",
+   "page": "6",
+   "quote": "AR baselines from published reports.)"
+  },
+  {
+   "claim": "The energy figures for the 7B model and the frontier APIs are only rough directional estimates.",
+   "page": "9",
+   "quote": "Both figures are directional estimates"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Validation accuracies during curriculum training come from 12 samples and are high-variance prototype estimates.",
+   "page": "4",
+   "quote": "Wilson 95% CI, n=12 validation samples. Intervals are wide; these are high-variance prototype estimates, not stable performance scores."
+  },
+  {
+   "text": "The blocking threshold is fixed at 0.3, with no calibration.",
+   "page": "7",
+   "quote": "Static threshold: τnoul =0.3 is hardcoded with"
+  },
+  {
+   "text": "Cold-start latency is much worse than warm-path latency, and worse than a small autoregressive model's warm path.",
+   "page": "7",
+   "quote": "of 3,911.6 ms exceeds Qwen2.5-0.5B’s 385 ms"
+  }
+ ],
+ "failure_modes_found": [
+  "standalone decision model blocks all inputs (100% false-positive rate)",
+  "uncalibrated fixed threshold",
+  "routing and score heads not empirically validated (unit tests only)",
+  "cold-start latency"
+ ],
+ "notes_for_review": "The paper presents an encoder-plus-LoRA gate with multiple heads that sends code to a larger generative model. By itself the gate is no better than blocking every input (50% accuracy, 25/25 false positives), so the 96% result depends on the 27B model in the cascade. The evidence is weak. The 50-case benchmark is the author's own, results come from a single run, the 27B model is internal and unreleased, the autoregressive energy baselines come from the literature, and the routing and score heads were never evaluated. The appendix of self-reported 'peer reviews' is unusual: in it, the paper documents earlier fabricated reviews and conflicting numbers. It is not peer reviewed."
+}

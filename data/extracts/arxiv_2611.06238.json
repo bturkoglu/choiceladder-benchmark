@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2611.06238",
+ "title": "Zuse: A Decision Model for European Languages",
+ "authors": [
+  "Umair Mehmood Imam"
+ ],
+ "date": "2026-11-04",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Zuse-27B",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Zuse-9B",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "Zuse-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-27B / Kev-9B / Kev-4B",
+   "access": "open_weights",
+   "params": "27B / 9B / 4B",
+   "base_model": "Qwen bases"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "European suite (11 sources, 9 task groups, 27 languages): Belebele, SIB-200, multilingual MMLU, Norwegian knowledge sets, sentiment (MMTEB), Swiss-Judgment-Prediction, MInDS-14, ScaLA acceptability, Ger-RAG-eval, French yes/no (CroissantLLM)",
+  "Transfer v4 and v9 (Kev public English suites)",
+  "SemIf",
+  "Kev breadth report (14 public datasets)",
+  "When2Call",
+  "World languages: Belebele + SIB-200, 210 languages",
+  "Synthetic long documents 2k-32k tokens",
+  "MMLU-Pro (200 dev rows)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On an 11-source European suite held out from training but used for model selection, Zuse-27B reaches 87.5% accuracy with pooled ECE 0.016 (0.035 when weighted per source), but it trails Jev and Kev on the English public suites.",
+  "page": "1",
+  "quote": "the 27B model reaches 87.5% accuracy with a pooled expected calibration error of 0.016, and 0.035 when weighted per source."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Miscalibration depends on the task more than on the language: on parallel items the confidence gap across languages is about the size of sampling noise.",
+   "page": "1",
+   "quote": "First, miscalibration is structured by task rather than language: on parallel reading and topic items in 26 languages the confidence gap varies about as much as sampling noise"
+  },
+  {
+   "claim": "The automatable share at a 5% error budget follows chance-corrected skill more closely than raw accuracy.",
+   "page": "1",
+   "quote": "follows chance-corrected skill (Spearman 0.97 over 33 source and model pairs) more closely than raw accuracy (0.91)."
+  },
+  {
+   "claim": "Reach beyond the training languages is set by the base model: languages outside the base's documented list trail by 23 to 28 points.",
+   "page": "1",
+   "quote": "changing the training run moved scores by at most about 2 points within a size"
+  },
+  {
+   "claim": "On English public suites Zuse is behind Jev and Kev, including Kev models built on the same bases.",
+   "page": "1",
+   "quote": "On English public suites Zuse is behind Jev and Kev, including Kev models on the same bases."
+  },
+  {
+   "claim": "Building multi-source training data has two pitfalls: label-word collision between topic schemes, and an injection augmentation that taught a shortcut.",
+   "page": "1",
+   "quote": "We also report two pitfalls in building multi-source training data: label-word collision between topic schemes, and an injection augmentation that taught a shortcut."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All findings rest on single-seed runs and post-hoc analyses.",
+   "page": "1",
+   "quote": "Post-hoc analyses of these single-seed results give three findings."
+  },
+  {
+   "text": "The European suite is a development set that also guided model selection, so its scores are likely optimistic.",
+   "page": "1",
+   "quote": "a development set that also guided model selection"
+  },
+  {
+   "text": "Training data and recipe are not disclosed, so training cannot be reproduced and held-out status must be taken on trust.",
+   "page": "2",
+   "quote": "We do not disclose the sources, composition or size"
+  }
+ ],
+ "failure_modes_found": [
+  "task-dependent miscalibration (overconfident on knowledge tasks, underconfident on acceptability), so one temperature cannot fix both",
+  "overconfidence on When2Call tool choice",
+  "option-order sensitivity (5.6-8.9% flips on reversed order)",
+  "planted-instruction following above baseline (8.1-14.2% vs 5.8-8.3%)",
+  "shortcut learning from injection augmentation (accuracy rose under attack)",
+  "label-word collision across merged datasets (~10-point drop on SIB-200)",
+  "no gain over majority answer on Swiss court rulings",
+  "weak on languages outside the base model's list (23-28 points lower)",
+  "weak on knowledge-heavy questions and Nynorsk"
+ ],
+ "notes_for_review": "This is the first per-language evaluation of a LoRA-plus-pointer-head decision model family across 27 European languages and 210 world languages, built on Kev's open design. The evidence is weak to moderate. Everything comes from single seeds. The European suite was used for model selection. Training data and recipe are undisclosed. The sole author sells the model. The authors did not run Jev, Kev or generative LLMs on the European suite, so no comparative European claim can be made, and on the English suites Zuse is worse than Jev and Kev. The useful parts are the per-task calibration analysis, the automation-share-vs-chance-corrected-skill result and the two dataset pitfalls, which are reported openly."
+}

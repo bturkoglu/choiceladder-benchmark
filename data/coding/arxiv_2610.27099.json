@@ -1,0 +1,34 @@
+{
+ "key": "arxiv_2610.27099",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "MIMIC-IV",
+  "eICU-CRD",
+  "EHRSHOT",
+  "MedAgentBench",
+  "BRIE",
+  "MIMIC-IV-Ext-Apixaban-Trial-Criteria",
+  "EHRNoteQA",
+  "LongHealth",
+  "MIMIC-III",
+  "MIMIC-CXR-VQA",
+  "ReXVQA",
+  "TCGA",
+  "HISTAI",
+  "MIPA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

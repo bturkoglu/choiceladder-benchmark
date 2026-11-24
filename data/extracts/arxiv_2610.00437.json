@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2610.00437",
+ "title": "JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces",
+ "authors": [
+  "Haoyang Su",
+  "Weiran Huang"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JevSpawn (own Jev-style finite scoring on Qwen)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "TypeSafe Jev (jev-1.13.0) as finite scorer inside JevSpawn",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "prompting_only",
+ "decision_type": [
+  "categorical",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "PPNL",
+  "Maze (LMRL Gym)",
+  "Grid (LLF Bench)",
+  "LightsOut (TextArena)",
+  "RushHour (TextArena)",
+  "Sokoban (TextArena)",
+  "2048 (KORGym)",
+  "Nullify (KORGym)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against seven agent baselines on the same Qwen3.8-27B model, JevSpawn scores highest on five of eight tasks (e.g. Maze 0.96 and Grid 0.95 success vs 0.52 and 0.73 for FoldAgent), with a reported 15.6% lower average E2E latency than the fastest baseline.",
+  "page": "5",
+  "quote": "Maze and Grid, compared with 0.52 and 0.73 for FoldAgent."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "JevSpawn obtains the highest score on five of the eight tasks against the seven agent baselines.",
+   "page": "5",
+   "quote": "JevSpawn achieves the highest scores on five of eight tasks"
+  },
+  {
+   "claim": "AgentPrune remains the best method on PPNL, RushHour and Sokoban.",
+   "page": "5",
+   "quote": "AgentPrune remains strongest on PPNL,"
+  },
+  {
+   "claim": "On Maze and Grid, JevSpawn is both more accurate and faster than the fastest baseline (40.91 and 40.58 s vs 47.91 and 61.44 s).",
+   "page": "5",
+   "quote": "baseline values of 47.91 and 61.44 seconds to 40.91 and"
+  },
+  {
+   "claim": "Averaged over the eight tasks, JevSpawn latency is reported as 15.6% lower than the fastest baseline.",
+   "page": "1",
+   "quote": "15.6% lower average latency"
+  },
+  {
+   "claim": "Replacing the local Qwen finite scorer with the TypeSafe Jev API makes runs 1.4 to 2.1 times slower, with task-dependent score changes.",
+   "page": "6",
+   "quote": "takes 1.4 to 2.1 times as long as Qwen scoring across all"
+  },
+  {
+   "claim": "Parallel spawning matters: cutting expansion width from four to one sharply lowers navigation success.",
+   "page": "7",
+   "quote": "lowers Maze success from 0.88 to 0.16, Grid success from"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The locally normalized finite distribution is a relative preference, not a probability of execution success.",
+   "page": "15",
+   "quote": "Local normalization omits these factors and defines a relative action preference, not a probability of execution success."
+  },
+  {
+   "text": "Beam pruning can discard better completions, so selection only approximates exhaustive ranking.",
+   "page": "15",
+   "quote": "Pruning removes probability mass and may discard a partial assignment with a higher scoring completion. Beam selection therefore approximates exhaustive ranking."
+  },
+  {
+   "text": "Under the 300 s deadline, longer horizons cause most 2048 tasks to time out and scores to drop.",
+   "page": "23",
+   "quote": "With the deadline enforced, 82 and 85 percent of 2048 tasks time out at 72 and 108 rounds, reducing scores to 96.60 and 124.84."
+  }
+ ],
+ "failure_modes_found": [
+  "lower scores than AgentPrune on PPNL, RushHour and Sokoban (Sokoban 0.15 vs 0.79)",
+  "longer latency than baselines on LightsOut and 2048",
+  "timeouts at long interaction horizons under a deadline",
+  "strong sensitivity to expansion width and parent/child topology",
+  "declaration revision and cross-branch observation sharing help on some tasks and hurt on others",
+  "finite probabilities are local preferences, not calibrated success probabilities (calibration not measured)"
+ ],
+ "notes_for_review": "New element: the model itself declares finite action fields from task rules and then scores field values by one-pass token probabilities over a value tree, reusing shared prefixes, inside a branching agent loop; no training. Evidence is one run per configuration (temperature 0, seed 42) with paired bootstrap intervals over instances; the full-method reference in the ablations (Maze 0.88, Grid 0.94) differs from the main table (0.96, 0.95), so run-to-run variance is not negligible and is not quantified. The baselines are text-generating agent frameworks, not the same agent with generated actions, so the gain mixes search design with the finite readout; the closed TypeSafe Jev scorer is compared only as a drop-in variant and is slower with mixed scores. The source text supplied here was truncated in Appendix D (case studies), after the main results and all ablation tables."
+}

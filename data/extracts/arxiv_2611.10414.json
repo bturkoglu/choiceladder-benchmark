@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2611.10414",
+ "title": "Track or Follow? A Jev-Compatible Multi-Agent Trading System When Web News Lags the Market",
+ "authors": [
+  "Yebo Feng",
+  "Guangyan Gan",
+  "Liangrui Pan",
+  "Ruichao Liang",
+  "Cong Wu",
+  "Jiahua Xu",
+  "Yang Liu"
+ ],
+ "date": "2026-11-07",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0), descriptive panel",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NG: this-that-model-1.0 (flock-io/this-that-model-1.0@3d927195)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "emu: own Jev-schema reader from option-letter probabilities",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "gpt-4.1-mini-2025-04-14"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "Weekly long-only portfolio over the 100 most traded S&P 500 members (115 weeks, 5 Jul 2024 to 11 Sep 2026)",
+  "Benzinga news via Alpaca API (100,906 items; 27,556-item H2 frame): E[effect] vs announcement-window abnormal return AR[0,+1]",
+  "Event-type agreement with issuers' SEC 8-K item codes (AUC)",
+  "Rank IC increment over a code-only twin (H3)",
+  "Nine attack families (A1-A8 promotion/demotion; planted instructions, facts, press releases) against per-item vs holistic readers (H1)",
+  "Look-ahead probes: date-only probe (D1), re-identification probe (D2)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The confirmatory reader's (GPT-4.1-mini option probabilities in the Jev schema) item judgments correlate with announcement-window abnormal returns at weekly Spearman 0.119, but only 0.023 when measured from the first trade after publication.",
+  "page": "5",
+  "quote": "with a weekly Spearman correlation of 0.119 (95% CI [0.098, 0.140];"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The 'earnings results' event-type probability ranks items whose firm files an Item 2.02 8-K at AUC 0.833.",
+   "page": "5",
+   "quote": "an Item 2.02 8-K around the item at AUC 0.833 [0.826, 0.840]."
+  },
+  {
+   "claim": "Most earnings news items appear after the issuer's filing, so much of the association reflects reactions that precede publication.",
+   "page": "5",
+   "quote": "whose firm filed an Item 2.02 8-K around them, 72% appear after"
+  },
+  {
+   "claim": "Jev, on 549 items published after its release, gave judgments correlated 0.102 with the reaction (descriptive, wide interval).",
+   "page": "6",
+   "quote": "weights cannot reach: its judgments correlate 0.102 [0.017, 0.284]"
+  },
+  {
+   "claim": "The typed judgments added no detectable rank information over code-only features at the weekly decision horizon.",
+   "page": "6",
+   "quote": "No increment was detected at MDE ≈ 0.021–0.043 IC. (Table 4.)"
+  },
+  {
+   "claim": "Verbalized probabilities from the same LLM performed about the same as the label-probability reader on a 2,000-item sample.",
+   "page": "5",
+   "quote": "gives 0.097 [0.054, 0.138] and emu 0.100 [0.055, 0.142] (exploratory"
+  },
+  {
+   "claim": "Decision cards attributed most successful attacks to the planted item, but per-item guarded reading did not lower attack success versus a holistic reader.",
+   "page": "8",
+   "quote": "traced 88% [80.8, 94.2] of successful attacks to the planted item,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "H3 is limited by the learner: it bounds what this learner and decision layer extract, not the information in the judgments.",
+   "page": "6",
+   "quote": "learner and decision layer extract, not what the judgments contain."
+  },
+  {
+   "text": "Only one pinned LLM is confirmatory; Jev is descriptive only, with one news feed over 100 large caps and a weekly horizon.",
+   "page": "8",
+   "quote": "pinned LLM as the confirmatory reader, Jev as a descriptive reader"
+  },
+  {
+   "text": "The H2 frame is selected by the reader's own answers, which inflates the estimate.",
+   "page": "11",
+   "quote": "type: selection by the reader raises the estimate but does not create"
+  }
+ ],
+ "failure_modes_found": [
+  "judgments follow price moves already reported or realized before publication (look-ahead through item content and timing)",
+  "planted fabricated facts and press releases move names inside the band (22.5% and 31.5% attack success)",
+  "demotion attacks remove or halve held names in 57% of attacked stock-weeks",
+  "per-item guarded reader more steerable than holistic reader (10.5% vs 0.1% ASR)",
+  "adaptive attack on NG: surviving edit 100%, effect raised one level 70%",
+  "miscalibration (ECE 0.174 emu, 0.161 VERB, 0.129 NG on earnings vs Item 2.02)",
+  "no usefulness at weekly decision horizon"
+ ],
+ "notes_for_review": "A pre-registered, hash-committed, point-in-time test of typed (Jev-schema) readers of financial news against market reactions and 8-K filings, plus a code-enforced influence bound on how far text can move positions; evidence on the confirmatory LLM label-probability reader is strong (Holm-corrected, CIs, post-release window). Jev and NG are evaluated only descriptively on small samples (549 and 500 items), so the paper says little about whether typed decision models beat the label-probability readout; verbalized and logprob readouts were tied. The key finding is that announcement-window grading overstates usefulness because most Web news follows the market, and the judgments added no rank information at the weekly horizon. Accuracy/F1 is not reported; discrimination is given as Spearman correlations and 8-K AUCs."
+}

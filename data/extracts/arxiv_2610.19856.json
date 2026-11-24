@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2610.19856",
+ "title": "Lost in the Fallback: How Reliably Do Typed Decision Models Use Fallback Options?",
+ "authors": [
+  "Yuanbo Xie",
+  "Mingli Zhu",
+  "Tianyun Liu",
+  "Yingjie Zhang",
+  "Haixiao Xiong",
+  "Tingwen Liu"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Intern-Decision (0.8B/2B/4B)",
+   "access": "open_weights",
+   "params": "0.8B, 2B, 4B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "Kev (Kev-0.8B, Kev-4B, v1.0)",
+   "access": "open_weights",
+   "params": "0.8B, 4B",
+   "base_model": "Qwen3.5-4B-Base / Qwen3.5-0.8B"
+  },
+  {
+   "name": "JevK5 v0.3",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "Open-Jev-DeBERTa-v3-Large (OpenJev)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-Large"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (request routing, intent classification, fallback/defer to System 2)",
+ "tasks_benchmarks": [
+  "CLINC150 (450 class-balanced subset)",
+  "BANKING77 (385 subset)",
+  "TREC50 test split (500)",
+  "Paired Fallback Robustness (PFR) Test",
+  "Fast/Defer quality-cost policy task on TREC",
+  "matched 256-text TREC cross-backbone task"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under direct selection, the four-request PFR pass rate ranges from 18.2% to 81.0% across 12 model-dataset settings; on TREC50, Intern's accuracy on inputs it classifies correctly falls from 97.9% to 23.1% when the required output becomes the fallback option.",
+  "page": "4",
+  "quote": "Under direct selection, P4 ranges from 18.2% to 81.0% across the twelve model–dataset settings"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Even when the correct category label is given, JevK5 gets every regular case right on TREC but reaches only 71.1% (union) and 14.8% (complement) fallback recall.",
+   "page": "4",
+   "quote": "supplying the fine-category label makes every JevK5 gold-regular decision correct under both U and C, yet fallback recall reaches only 71.1% and 14.8%, respectively."
+  },
+  {
+   "claim": "Logically equivalent fallback definitions can leave aggregate recall almost unchanged while changing many individual decisions.",
+   "page": "5",
+   "quote": "JevK5’s CLINC fallback recalls differ by only 1.8% between U and C, yet one-third of its choices change."
+  },
+  {
+   "claim": "Where the fallback option sits in the list can reverse the sign of the union-versus-complement gap.",
+   "page": "5",
+   "quote": "the C-minus-U recall gap changes from −41.4 points at fallback position 1 to +35.2 at position 11"
+  },
+  {
+   "claim": "On the Fast/Defer quality-cost policy task, no model is jointly correct under either equivalent criterion when given estimates only.",
+   "page": "5",
+   "quote": "Joint policy correctness is zero for all four models under both criteria."
+  },
+  {
+   "claim": "Classifying first and then mapping deterministically to the option beats direct selection for Intern on TREC.",
+   "page": "6",
+   "quote": "For Intern on TREC, this approach achieves J = 65.8%, compared with 21.0% under direct C selection."
+  },
+  {
+   "claim": "A threshold on the fixed scores recovers much fallback recall, but at the cost of more unnecessary fallbacks.",
+   "page": "7",
+   "quote": "TREC complement recall rises from 22.6% to 75.6%, but false fallback rises from 1.4% to 20.6%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The paper diagnoses fallback failures and does not develop mitigation methods.",
+   "page": "8",
+   "quote": "fallback reliability failures in TDMs rather than developing mitigation methods"
+  },
+  {
+   "text": "The controlled settings may not reflect the complexity of real-world deployments.",
+   "page": "8",
+   "quote": "but may not capture the full complexity of real-world applications"
+  }
+ ],
+ "failure_modes_found": [
+  "fallback not selected even when the category is correctly recognized or supplied",
+  "sensitivity to logically equivalent wording (union vs complement)",
+  "option/fallback position sensitivity",
+  "fallback name sensitivity (Other vs None, etc.)",
+  "list layout sensitivity",
+  "always choosing Fast in defer policies",
+  "unnecessary deferral under equivalent utility wording",
+  "aggregate accuracy hides opposing decision changes"
+ ],
+ "notes_for_review": "A non-adversarial robustness test (PFR) for open-weight typed decision models. It checks whether models switch to a fallback option when the required assignment changes, and whether they stay consistent under logically equivalent definitions. The design is careful: paired inputs, Holm-corrected McNemar tests, paired bootstrap intervals, and controls for length, position, naming and layout. The evidence for fallback unreliability is strong within its scope, but the study covers only ~4B open models, with no closed API models and no generative-LLM baseline. Code is promised only upon acceptance, and the authors are not affiliated with the vendors of the models tested. The readout varies by model: symbol or letter scoring for Intern, JevK5 and SemIf, and an option-pointer head for Kev."
+}

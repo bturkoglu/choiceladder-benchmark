@@ -1,0 +1,132 @@
+{
+ "key": "arxiv_2610.09937",
+ "title": "Where Can a Decision Model Diagnose HVAC Faults? Reasoning Demand, Physical Representation, and Robustness Under Shift",
+ "authors": [
+  "Wooyoung Jung"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "HVAC fault detection and diagnosis (building operations)",
+ "tasks_benchmarks": [
+  "ORNL rooftop unit fault dataset (48 fault days, 3 types)",
+  "ASHRAE RP-1312 paired AHUs (49 fault days, 14 types)",
+  "LBNL FLEXLAB AHU (21 fault days, 6 types)",
+  "Nesbitt Hall occupied-building AHUs (10 fault days, 3 types)",
+  "Capability map by reasoning level (L1-L4, unobservable) and input representation (R0 raw, R1 features, R1b named levels, R2 features + Brick topology)",
+  "Nine shift tests: season (ORNL, RP-1312), control configuration (FLEXLAB VAV to CAV), building (RP-1312 to Nesbitt AHU-2)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across nine shift tests the supervised LightGBM baseline lost 0.33 macro-F1 (0.75 to 0.42) while Jev lost about 0.00-0.01, but LightGBM still led or tied within a building and Jev's shifted ECE was about 0.27.",
+  "page": "25",
+  "quote": "Averaged over the nine shift tests, LightGBM’s macro-F1 with physical features fell from 0.75 in domain to 0.42 under shift, a loss of 0.33 (95% CI 0.28–0.42)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With physical features, the open Qwen2.5 72B named more consistency faults than Jev (46% vs 37% pooled).",
+   "page": "20",
+   "quote": "With physical features (R1), Qwen2.5 72B named the correct fault on 46% of consistency-fault windows pooled over the four datasets, against 37% for Jev."
+  },
+  {
+   "claim": "Following the vendor's advice to pass features as named levels lowered accuracy for both Jev and Qwen2.5 72B.",
+   "page": "22",
+   "quote": "lowered the pooled accuracy on consistency faults from 37% to 27% for Jev and from 46% to 23% for Qwen2.5 72B."
+  },
+  {
+   "claim": "Jev's macro-F1 did not drop measurably under season, configuration, or building shift.",
+   "page": "25",
+   "quote": "Jev’s average loss was 0.00 (−0.08 to 0.08) with physical features and 0.01 (−0.07 to 0.10) with features and topology (R2)"
+  },
+  {
+   "claim": "Jev's probabilities were miscalibrated on shifted sets (ECE about 0.27), though better than Qwen2.5 72B and LightGBM as stated.",
+   "page": "28",
+   "quote": "On the shifted test sets, Jev’s ECE was 0.27 (95% CI 0.21–0.36) with physical features and 0.28 (0.22–0.36) with features and topology (R2)"
+  },
+  {
+   "claim": "Jev's separate yes/no detection answer contradicted its own condition answer in the same request, producing many false alarms.",
+   "page": "23",
+   "quote": "On the fault-free days of the ORNL unit, Jev answered “normal” to which condition was present for 95% of windows, yet answered “yes” to whether a fault was present for 84% of the same windows."
+  },
+  {
+   "claim": "Jev was cheap and fast: about US$0.0001 and 0.19 s per request.",
+   "page": "31",
+   "quote": "The study made 190,582 requests to Jev, including every sensitivity test and repeat, for US$18.69 in total."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Public datasets may be in the language models' training data (possible contamination).",
+   "page": "36",
+   "quote": "The public datasets may have appeared in the training data of the language models, which could raise their scores."
+  },
+  {
+   "text": "No simple rule-tree baseline over the same features was tested.",
+   "page": "36",
+   "quote": "A rule tree written over the same physical features was not tested, so how much of the models’ accuracy a simpler method would match remains open."
+  },
+  {
+   "text": "Reasoning levels were assigned by a single person and rest on few fault days.",
+   "page": "37",
+   "quote": "One person assigned the levels, so the results by level describe these faults and do not yet test the levels as a general scheme."
+  }
+ ],
+ "failure_modes_found": [
+  "fails on faults needing operating context (L3), near or below chance",
+  "near-zero diagnosis from raw numeric readings",
+  "yes/no detection answer inconsistent with condition answer in same request; false alarms 57-94% of fault-free windows",
+  "detection no better than flagging every window under shift",
+  "miscalibration: accuracy flat (~60%) above stated probability 0.55; recalibration overshoots to underconfidence",
+  "confident 'normal' on unobservable faults with no lowered confidence",
+  "high sensitivity to class-description wording (41% answers changed without descriptions; paraphrase moved context accuracy 13% to 43%)",
+  "state field-order sensitivity (up to 13% answers changed)",
+  "collapse to a single fallback class ('normal')",
+  "features that carry evidence on one unit distract on another",
+  "named-level inputs (vendor advice) reduce accuracy",
+  "part of accuracy from fault values leaked into logged commands"
+ ],
+ "notes_for_review": "First evaluation of a decision model (Jev 1.13) on HVAC fault diagnosis using 128 real fault days from four public datasets, with pre-fixed settings, day-level bootstrap CIs, and extensive wording/order/ablation sensitivity checks. Jev's stability under shift is partly by design (it learns nothing from source data and starts low); a supervised LightGBM led or tied within buildings, and the cross-building win rests on two non-leaked fault days. Calibration and detection were weak, and the vendor-recommended named-level input hurt accuracy. Single author, no vendor tie, not peer reviewed, data/splits only on request, and the only decision model tested is Jev."
+}

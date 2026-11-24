@@ -1,0 +1,89 @@
+{
+ "key": "arxiv_2610.35654",
+ "results": [
+  {
+   "model": "NeoHorse-1-4B (Jev head), all-module pointer, one-epoch lower-rate core model",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "frozen v1.2 public subset, 231 questions, equally averaged over 18 families",
+   "setting": "zero_shot",
+   "metric": "other:family_macro_accuracy",
+   "value": 77.11,
+   "page": "10",
+   "quote": "All-module pointer 77.11±0.84 81.37±0.59"
+  },
+  {
+   "model": "NeoHorse-1-4B (Jev head), all-module mean-span pooling, one-epoch lower-rate core model",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "frozen v1.2 public subset, 231 questions, equally averaged over 18 families",
+   "setting": "zero_shot",
+   "metric": "other:family_macro_accuracy",
+   "value": 75.37,
+   "page": "10",
+   "quote": "All-module pooling 75.37±0.96 79.91±0.35"
+  },
+  {
+   "model": "NeoHorse-1-4B (Jev head), no-FFN pointer, one-epoch lower-rate core model",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "frozen v1.2 public subset, 231 questions, equally averaged over 18 families",
+   "setting": "zero_shot",
+   "metric": "other:family_macro_accuracy",
+   "value": 77.52,
+   "page": "10",
+   "quote": "No-FFN pointer 77.52±0.98 79.78±0.35"
+  },
+  {
+   "model": "NeoHorse-1-4B (Jev head), no-FFN mean-span pooling (final model), one-epoch lower-rate core model",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "frozen v1.2 public subset, 231 questions, equally averaged over 18 families",
+   "setting": "zero_shot",
+   "metric": "other:family_macro_accuracy",
+   "value": 73.79,
+   "page": "10",
+   "quote": "No-FFN pooling 73.79±1.18 78.12±0.26"
+  },
+  {
+   "model": "NeoHorse-1-4B (Jev head), pointer, joint training at higher rate (H100 set)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "frozen v1.2 public subset, 231 questions, equally averaged over 18 families",
+   "setting": "zero_shot",
+   "metric": "other:family_macro_accuracy",
+   "value": 75.62,
+   "page": "20",
+   "quote": "Joint training, higher rate (accuracy, %) 45.90 75.62 81.47"
+  },
+  {
+   "model": "NeoHorse-1-4B (Jev head), higher-rate all-module mean-span pooling checkpoints, NLI reranking",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "GPQA Diamond",
+   "subset": "198 Diamond questions; five-shot with disjoint Main-split demonstrations",
+   "setting": "few_shot",
+   "metric": "accuracy",
+   "value": 36.87,
+   "page": "22",
+   "quote": "On the same 198 Diamond questions and eight higher-rate checkpoints, pooling scores 36.87% against the pointer's 33.46%"
+  },
+  {
+   "model": "NeoHorse-1-4B (Jev head), higher-rate all-module pointer checkpoints, NLI reranking",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "GPQA Diamond",
+   "subset": "198 Diamond questions; five-shot with disjoint Main-split demonstrations",
+   "setting": "few_shot",
+   "metric": "accuracy",
+   "value": 33.46,
+   "page": "22",
+   "quote": "On the same 198 Diamond questions and eight higher-rate checkpoints, pooling scores 36.87% against the pointer's 33.46%"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "key": "arxiv_2610.01601",
+ "title": "Permutation-Robust Decision Modeling with Candidate-Independent Block-Causal Attention",
+ "authors": [
+  "Guy Amit"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model: candidate-independent (CI) decision head on Gemma 3 1B",
+   "access": "own",
+   "params": "1B",
+   "base_model": "Gemma 3 1B"
+  },
+  {
+   "name": "own model: candidate-independent (CI) decision head on Qwen3 1.7B",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3 1.7B"
+  },
+  {
+   "name": "own model: candidate-independent (CI) decision head on Qwen3 4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3 4B"
+  },
+  {
+   "name": "own model: Qwen3-4B CI 250K research artifact (released on Hugging Face)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen/Qwen3-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating, safety (content moderation, prompt injection), general typed decisions",
+ "tasks_benchmarks": [
+  "Open-Jev typed-decision dataset (test and OOD splits)",
+  "xLAM",
+  "Aegis 2.0",
+  "ToolACE",
+  "repository prompt-injection dataset",
+  "WildGuardTrain",
+  "OOD mixture by source (Customer, Painting, Reasoning, Snake, VizDoom, Trace, Service, Invoice, Security)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against matched causal decision heads, CI attention cut test permutation flip rates from 8.3% to 0.1% (Gemma 3 1B), 18.2% to 1.2% (Qwen3 1.7B) and 7.2% to 0.7% (Qwen3 4B), with small test accuracy gains (+3.12 points on Qwen3 1.7B, 95% CI [+0.82, +5.63]) and mixed OOD quality.",
+  "page": "3",
+  "quote": "test flip rates fall from 8.3% to 0.1% for"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On Qwen3 1.7B, group bootstrap favors CI over causal on test accuracy, NLL and Brier, with an accuracy gain of 3.12 points.",
+   "page": "3",
+   "quote": "For Qwen3 1.7B, group bootstrap favors CI on all three"
+  },
+  {
+   "claim": "Order robustness does not imply robustness to distribution shift; OOD differences between CI and causal are not uniformly directional.",
+   "page": "3",
+   "quote": "not  uniformly    directional,  so order robustness should not be"
+  },
+  {
+   "claim": "In the Gemma 3 1B ablation, candidate isolation is the main source of robustness, and position resetting alone does not help.",
+   "page": "4",
+   "quote": "the primary robustness mechanism; position resetting alone is not"
+  },
+  {
+   "claim": "The frozen dual-encoder baseline is exactly invariant but reaches only 65.68% test accuracy, and it is not optimization-matched.",
+   "page": "4",
+   "quote": "but its historical proof-of-concept run reaches only 65.68%"
+  },
+  {
+   "claim": "The Qwen3-4B CI artifact trained on 250K mixed examples reaches 95.61% balanced validation accuracy and 83.84% OOD accuracy with a low flip rate.",
+   "page": "4",
+   "quote": "On the balanced validation split, the artifact reaches 95.61%"
+  },
+  {
+   "claim": "Quality gains are heterogeneous: causal attention is stronger on some binary and large-candidate slices.",
+   "page": "4",
+   "quote": "The gains are heterogeneous. Causal is stronger on some"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Main comparisons use one training seed per condition, and the CI mask runs with dense kernels, so variance and serving efficiency are not quantified.",
+   "page": "5",
+   "quote": "training seed per condition, and the CI mask is evaluated"
+  },
+  {
+   "text": "The 250K study evaluates only the CI model and gives no matched causal comparison at that data scale.",
+   "page": "5",
+   "quote": "OOD data, rather than providing a matched causal data-scale"
+  },
+  {
+   "text": "The paper does not show computational sparsity, universal quality gains, or an optimal dual encoder.",
+   "page": "5",
+   "quote": "It does not establish computational"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order (permutation) sensitivity of standard causal cross-encoder decision heads (flip rates 7-18%)",
+  "position resetting without isolation increases flips (12.16%) and lowers accuracy",
+  "CI can be worse than causal on OOD NLL (e.g. Gemma 3 1B by 0.082)",
+  "CI weaker on some binary and large-candidate slices",
+  "very low OOD accuracy on the eight-candidate slice (28.57%) for the 250K artifact",
+  "dual encoder weak on nonbinary and high-cardinality choices"
+ ],
+ "notes_for_review": "The paper proposes an attention mask that isolates candidate blocks and resets their positions, making a fine-tuned decision head nearly permutation-invariant in one forward pass. The comparison against causal heads is matched in data, schedule and checkpoint selection across three backbones, with group bootstrap intervals, but uses a single seed, and only the Qwen3 1.7B accuracy gain has an interval excluding zero. There is no comparison with generative or log-prob LLM readouts, and no latency or cost measurement. It is a single-author arXiv preprint that cites the Contrastive Language Models (CLM) notion page as inspiration, and the 250K artifact results are mostly in-distribution validation with no causal counterpart."
+}

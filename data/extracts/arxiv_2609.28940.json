@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2609.28940",
+ "title": "Calibrated Decision Models for Autonomous Penetration-Testing Harnesses: JEV and Laya as System One Decision Layers for LLM-Driven Pentest Agents",
+ "authors": [
+  "Joas Antonio dos Santos"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (specifications only, not run)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "offensive security (autonomous penetration-testing agents; agents/tool gating)",
+ "tasks_benchmarks": [
+  "NimbusCart (BenchMarkBurpAT) local web target with 13 seeded vulnerabilities",
+  "published vendor specs: typed-decisions accuracy, AG News, Banking77, ECE, latency"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In one run per condition on one target, the Jev-enabled harness hit 9 of 13 seeded scenarios versus 10 of 13 without it, reported 2 versus 5 Critical findings, and finished in 26m 53s versus 32m 12s.",
+  "page": "11",
+  "quote": "Run B completed 5 minutes 19 seconds faster (26m 53s vs."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Coverage of the 13 seeded vulnerabilities was slightly lower with Jev than without it in the single-run comparison.",
+   "page": "10",
+   "quote": "Run A hit 10 of 13 scenarios, Run B hit 9 of 13."
+  },
+  {
+   "claim": "The comparison used one run per condition on one target, so the author treats it as observation, not evidence.",
+   "page": "10",
+   "quote": "Because each condition was executed once against a"
+  },
+  {
+   "claim": "The decision layer revealed a harness bug (proof left in narrative, not the structured field) that the LLM-only grader had hidden.",
+   "page": "11",
+   "quote": "The System One integration exposed a real bug in the"
+  },
+  {
+   "claim": "Jev latency is taken from vendor documentation (236-276 ms p50), not measured under paired conditions against the LLM.",
+   "page": "3",
+   "quote": "request takes 236–276 ms at the 50th percentile [8]; a single"
+  },
+  {
+   "claim": "Calibration figures are vendor-reported on different evaluation sets (Jev ECE 0.246, Laya 0.081 after temperature scaling) and not measured in the pentest setting.",
+   "page": "9",
+   "quote": "TypeSafe reports ECE of 0.246 for Jev on their own"
+  },
+  {
+   "claim": "Jev is reported to handle many-label tasks better than Laya, based on published Banking77 numbers.",
+   "page": "15",
+   "quote": "reports 0.870 accuracy on Banking77 (77 labels) vs. Laya’s"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one target was tested; external validity needs diverse targets and at least 3 runs each.",
+   "page": "17",
+   "quote": "Single target. NimbusCart is one data point; external"
+  },
+  {
+   "text": "The decision layer can suppress real findings (false negatives), so the worst case can be worse than running without it.",
+   "page": "18",
+   "quote": "real findings may be downgraded or suppressed if the model"
+  },
+  {
+   "text": "Robustness to adversarial content in target responses was not tested.",
+   "page": "12",
+   "quote": "this risk has not been empirically tested."
+  }
+ ],
+ "failure_modes_found": [
+  "evidence format mismatch (empty structured field collapsed a credential-leak finding to Low 3.1)",
+  "false negatives / suppression of real findings",
+  "adversarial target content shifting probabilities (untested)",
+  "calibration drift off training distribution",
+  "threshold sensitivity",
+  "limited context window (Laya 512/1024 tokens)",
+  "high reported raw miscalibration (Jev ECE 0.246, Laya raw 0.466)"
+ ],
+ "notes_for_review": "Mostly an architecture and position paper: four decision points where Jev replaces LLM judgment in a pentest harness, plus decision-theory framing, cost projections and a proposed fine-tuned model (Rave) that was not built. The only measurement is one run with and one without Jev on one local target using claude-opus-4-8 as executor; the re-test changed harness code, so severity shifts (9 of 22 recalibrated) confound Jev with bug fixes. All Jev-vs-Laya and latency/ECE comparisons are copied from vendor documentation on different tasks and hardware. Odd: the cascade section states percentages of findings resolved per level 'in the benchmark' (40/25/20/15%) that do not appear in the case-study section, and one reference ID is left as a placeholder."
+}

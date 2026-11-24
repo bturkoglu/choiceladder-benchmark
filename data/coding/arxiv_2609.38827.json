@@ -1,0 +1,37 @@
+{
+ "key": "arxiv_2609.38827",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "ANLI",
+  "SST-5",
+  "TweetEval",
+  "HelpSteer",
+  "HelpSteer2",
+  "UltraFeedback",
+  "Civil Comments",
+  "RealToxicityPrompts",
+  "STS Benchmark",
+  "WMT20 QE",
+  "Measuring Hate Speech",
+  "Stanford Politeness",
+  "ASAP 2.0",
+  "SNIPS",
+  "Yahoo Answers",
+  "LexGLUE SCOTUS",
+  "DBpedia-14"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

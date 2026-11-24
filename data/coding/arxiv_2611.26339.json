@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.26339",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "ARC-Easy",
+  "ARC-Challenge",
+  "MMLU",
+  "HellaSwag"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

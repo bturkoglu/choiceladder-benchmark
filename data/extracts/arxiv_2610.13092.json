@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2610.13092",
+ "title": "When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows",
+ "authors": [
+  "Yuchen Ling",
+  "Shengcheng Yu",
+  "Zhenyu Chen",
+  "Chunrong Fang"
+ ],
+ "date": "2026-10-09",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0), TypeSafe AI System One Model",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "ALFWorld text environment, valid_unseen split (134 tasks), agents ReAct and Reflexion",
+  "AndroidWorld, 116 task types with one fixed parameter instance each (text-only UI observations), agents T3A, AutoDroid, Droidrun FastAgent"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev for action selection cut mean per-decision cost by 66.1-78.4% and decision time by 73.9-81.5% across five agents, while task success stayed within about 1.5-1.7 pp of baseline on ALFWorld but fell by 13.22 pp (T3A) and 18.10 pp (FastAgent) on AndroidWorld.",
+  "page": "5",
+  "quote": "66.1% – 78.4% and time by 73.9% – 81.5% (Fig-"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On ALFWorld, ReAct-J and Reflexion-J reach 96.02% and 98.01% success, 1.49 and 1.74 pp below their original LLM configurations; bootstrap intervals include zero.",
+   "page": "4",
+   "quote": "ReAct-J and Reflexion-J achieve 96.02% and"
+  },
+  {
+   "claim": "On AndroidWorld, Jev variants trail T3A, AutoDroid and FastAgent by 13.22, 2.30 and 18.10 pp; intervals are entirely negative for T3A and FastAgent.",
+   "page": "4",
+   "quote": "and FastAgent by 13.22, 2.30, and 18.10 pp"
+  },
+  {
+   "claim": "Tokens per decision rise by 53.5-134.9% with Jev, but its lower input price and zero output charge still make decisions cheaper.",
+   "page": "5",
+   "quote": "Tokens per decision increase by 53.5% –134.9%,"
+  },
+  {
+   "claim": "In Reflexion-J, 2.0% of executions consume 53.3% of inference spending through unsuccessful recovery.",
+   "page": "6",
+   "quote": "consume 53.3% of inference expenditure through"
+  },
+  {
+   "claim": "Cost per delivered success rises by 7.7% for T3A with Jev (68.70 to 73.97 mUSD), although the interval spans zero.",
+   "page": "6",
+   "quote": "rises by 7.7% for T3A, from 68.70 to"
+  },
+  {
+   "claim": "Reflexion-J has higher first-trial success than baseline but recovers only 11 of 19 initial failures versus 25 of 26 for baseline, so final success is lower.",
+   "page": "7",
+   "quote": "11/19 initial failures, compared with 25/26 for B"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Three repetitions use fixed task instances and a shared seed, so they do not measure variation across newly sampled environments or task distributions.",
+   "page": "9",
+   "quote": "on fixed task instances with a shared seed."
+  },
+  {
+   "text": "Comparisons are system-level; the LLM-Choice control that isolates the decision model under a shared candidate interface exists only for ALFWorld.",
+   "page": "9",
+   "quote": "interface, but this control does not cover every"
+  },
+  {
+   "text": "Latency and cost depend on model versions, hosted service conditions and prices, which may change.",
+   "page": "9",
+   "quote": "depend on the evaluated model versions, service"
+  }
+ ],
+ "failure_modes_found": [
+  "failed recovery after errors (persistence in a contradicted premise)",
+  "premature completion claims with goal unmet",
+  "wrong target identification (e.g., ambiguously labeled UI switch, wrong object)",
+  "prerequisite violations",
+  "ineffective search / navigation",
+  "auxiliary LLM reflection reinforcing a wrong premise",
+  "decision savings absorbed by auxiliary reasoning and longer interaction sequences"
+ ],
+ "notes_for_review": "Independent academic evaluation of Jev as an action selector inside five existing agent workflows (4,500 executions, 3 runs each, task-cluster bootstrap CIs, double-coded traces with reported kappa). Decision-level savings are large and consistent, but task-level success drops sharply in two mobile agents and per-success cost can rise, so this is a useful counterweight to vendor speed/cost claims. The only isolating control (LLM-Choice with the same candidate list) exists on ALFWorld; elsewhere the comparison mixes interface changes (e.g., FastAgent one tool per step) with the model swap, and all runs share seed 0 with no option-order or wording tests. The LLM baseline is a single model (gpt-5.6-luna) and costs use fixed assumed prices."
+}

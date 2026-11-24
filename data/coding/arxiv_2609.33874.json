@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2609.33874",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "MMLU",
+  "BoolQ",
+  "ARC-Easy",
+  "ARC-Challenge",
+  "SNLI"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

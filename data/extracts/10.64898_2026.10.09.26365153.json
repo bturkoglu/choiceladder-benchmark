@@ -1,0 +1,132 @@
+{
+ "key": "10.64898_2026.10.09.26365153",
+ "title": "Do Calibrated-Probability Claims Hold Up in Clinical Diagnosis? A Pre-registered Evaluation of a Decision Model Against Frontier Language Models",
+ "authors": [
+  "Avnish Deobhakta",
+  "Jonathan Chang",
+  "Royce W.S. Chen",
+  "Sujai Jaipalli",
+  "Alexander Pinhas",
+  "Tak Yee Tania Tai",
+  "Richard B. Rosen"
+ ],
+ "date": "2026-10-11",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI, jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "Semigran et al. 2015 symptom-checker vignettes (45)",
+  "DDXPlus test set, 1,000 stratified synthetic patients",
+  "Zandi et al. 2024 ophthalmic complaints (80: 40 diagnoses at 3 and 5 descriptors)",
+  "30 uninformative inputs written for the study",
+  "options-only baseline (option list with no patient information)",
+  "true-diagnosis-removed variant with and without 'none of these'"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 repeats per vignette (Semigran, Zandi); single for DDXPlus",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,000 DDXPlus cases Jev had 72.0% top-1 accuracy versus 79.5% for Opus 5 without reasoning and 87.4% for Opus 5.5, and it gave exactly zero probability to the true diagnosis in 6.2% of cases.",
+  "page": "1",
+  "quote": "On DDXPlus, top-1 accuracy was 72.0% for Jev, 79.5% for Opus 5 without reasoning, and 87.4% for Opus 5.5 (both comparisons with Jev P<.001)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev gave exactly zero probability to the correct diagnosis in 62 of 1,000 DDXPlus cases; neither Claude model ever did.",
+   "page": "5",
+   "quote": "Jev assigned exactly zero probability to the true diagnosis in 62 of 1,000 DDXPlus cases (95% CI 4.9% to 7.9%), and neither Claude model did so in any case"
+  },
+  {
+   "claim": "At similar calibration error, Jev was overconfident on DDXPlus while Opus 5.5 was underconfident.",
+   "page": "5",
+   "quote": "On DDXPlus, Jev was overconfident: in its highest-confidence bin (547 cases), mean confidence was 0.98 and accuracy 0.88."
+  },
+  {
+   "claim": "On uninformative inputs with a forced choice, Jev put far more probability on one diagnosis than the comparators.",
+   "page": "5",
+   "quote": "On the 30 uninformative inputs with a forced choice, Jev placed a mean 58% on its top diagnosis, compared with 37% for Opus 5 and 21% for Opus 5.5."
+  },
+  {
+   "claim": "When an explicit 'none of these' option was offered, Jev abstained on every uninformative input, more often than the comparators.",
+   "page": "5",
+   "quote": "When \"none of these\" was offered, Jev chose it for all 30 inputs (mean probability 0.82), compared with 77% of inputs for Opus 5 and 90% for Opus 5.5."
+  },
+  {
+   "claim": "On the 80 ophthalmic complaints accuracy did not differ, and Jev was better calibrated than the registered comparator Opus 5.5.",
+   "page": "6",
+   "quote": "Jev was better calibrated than Opus 5.5 (ECE difference -0.081; 95% CI -0.124 to -0.018) and did not differ from Opus 5"
+  },
+  {
+   "claim": "Given only the option list, Jev concentrated probability on one diagnosis while the comparators spread it nearly uniformly.",
+   "page": "6",
+   "quote": "The comparators spread probability almost evenly (normalized entropy 0.96 to 1.00, vs 0.07 to 0.66 for Jev)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No real patients; DDXPlus cases are synthetic and rendered with a stilted template.",
+   "page": "9",
+   "quote": "All cases were written, not spoken, and none came from real patients; DDXPlus patients are synthetic, and our rendering of their structured findings is stilted."
+  },
+  {
+   "text": "Possible training-set contamination favouring the Claude models; Jev training data undisclosed.",
+   "page": "9",
+   "quote": "The Claude models may have seen the public case sets in training, which could favor them; Jev's training data are undisclosed."
+  },
+  {
+   "text": "Semigran and ophthalmic sets were too small to detect moderate differences.",
+   "page": "9",
+   "quote": "Semigran and the ophthalmic set were too small to detect moderate differences."
+  }
+ ],
+ "failure_modes_found": [
+  "exact zero probability on the true diagnosis (6.2% on DDXPlus, 2.5% on ophthalmic set)",
+  "overconfidence on multi-symptom cases",
+  "high forced-choice confidence on uninformative inputs",
+  "option-list prior drives answers (up to 96% on one diagnosis with no patient information)",
+  "run-to-run nondeterminism (about a third of repeated outputs differed)",
+  "small option-order sensitivity",
+  "highest confidence among models when committing to a wrong diagnosis with the true one absent",
+  "coarse 0.01 output grid with 92% exact zeros"
+ ],
+ "notes_for_review": "Independent, pre-registered clinical evaluation of Jev 1.13 against Claude Opus 5.5 (reasoning on) and Opus 5 (reasoning off), with McNemar tests, bootstrap CIs, and public code. Jev trailed even the no-reasoning comparator by 7.5 points on DDXPlus, so the gap is not explained by reasoning alone, but matched the comparators on short ophthalmic complaints. Evidence is moderately strong but limited to synthetic or written vignettes; registered hypotheses on irrelevant options and paraphrases were not run, and several deviations are reported. Odd points: the harness and first draft were written with Claude, the comparator family, and Jev speed/cost advantages were asserted from vendor material rather than measured."
+}

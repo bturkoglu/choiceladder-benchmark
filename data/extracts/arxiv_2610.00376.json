@@ -1,0 +1,117 @@
+{
+ "key": "arxiv_2610.00376",
+ "title": "A First Glance at Jev for Network Traffic Classification: Accuracy, Processing Time, and Cost",
+ "authors": [
+  "Shenghe Xu",
+  "Lifan Mei"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "network traffic classification (encrypted QUIC application identification)",
+ "tasks_benchmarks": [
+  "CESNET-QUICEXT-25: ten application labels from the first ten packets' sizes, directions and inter-packet times, 26 test weeks (52,000 records); week-5 context-size extension (2,000 records); paired 100-record subset vs GPT-5.6 Sol"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 52,000 later-week flows, 40 labeled examples raise Jev's accuracy from 9.80% to 28.42%, while Random Forest and Extra Trees trained on 8,000 records reach 69.95% and 66.80%.",
+  "page": "1",
+  "quote": "40 fixed labeled examples raise Jev’s accuracy from 9.80% to 28.42%. Random Forest and Extra Trees trained on 8,000 records achieve 69.95% and 66.80%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The trained tree ensembles beat Jev-40 in every one of the 26 test weeks.",
+   "page": "5",
+   "quote": "RF and ET remain above Jev-40 in all 26 test weeks (Figure 1)."
+  },
+  {
+   "claim": "With no examples, Jev puts almost all predictions on two classes, so its behaviour is not uniform random guessing.",
+   "page": "5",
+   "quote": "Zero-shot predictions concentrate on google-www (45,010), youtube (6,958), and google-gstatic (32), with no other predicted class."
+  },
+  {
+   "claim": "On week 5, adding more context examples (0, 40, 150) keeps raising Jev's accuracy, but it stays far below the tree ensembles.",
+   "page": "6",
+   "quote": "Jev with zero, 40, and 150 examples correctly classifies 206, 518, and 690 records, respectively: 10.30%, 25.90%, and 34.50% (Figure 2)."
+  },
+  {
+   "claim": "On a paired 100-record subset, GPT-5.6 Sol with 40 examples gets 37% against Jev-40's 29%, and the difference is not statistically significant.",
+   "page": "6",
+   "quote": "An exploratory two-sided exact McNemar test gives p = 0.2005: this small sample does not establish stable superiority or equivalence"
+  },
+  {
+   "claim": "Jev's median request time is about 8 times shorter than high-reasoning Sol's, but the authors say this compares service setups, not architectures.",
+   "page": "6",
+   "quote": "The 40-example request medians differ by 5.29 s, a ratio of about 8.0 (Figure 3). This describes service configurations, not architectural speedup."
+  },
+  {
+   "claim": "Jev's API charges are much lower than the estimated Sol charges for the same 100 paired queries.",
+   "page": "7",
+   "quote": "For 100 paired successful responses, Jev-0/40 report USD 0.002341/0.028234; Sol estimates are USD 3.927254/5.613564 before failures and allowances."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The study uses one network, ten classes, one weekly sample and one fixed set of context examples, so the results may not generalise.",
+   "page": "8",
+   "quote": "One network, ten classes, one weekly selection, and one fixed context family limit generalization."
+  },
+  {
+   "text": "The supervision budgets differ (8,000 training records against 40 or 150 examples), and no tree model was trained on a matched number of examples.",
+   "page": "8",
+   "quote": "No matched-example tree control was run, so this study cannot estimate intrinsic label efficiency."
+  },
+  {
+   "text": "Near-duplicate flows cannot be ruled out, and it is unknown whether the hosted models saw this data in pretraining.",
+   "page": "8",
+   "quote": "Exact ID/prefix isolation does not exclude near duplicates or shared host/session conditions; hosted-model pretraining overlap is unknown."
+  }
+ ],
+ "failure_modes_found": [
+  "zero-shot predictions collapse onto 2-3 classes and score below the majority-class baseline",
+  "uneven per-class recall with context (e.g. google-ads 15.8% vs apple-privaterelay 98.3%)",
+  "weak use of raw numerical inputs without examples",
+  "accuracy gap to trained tree ensembles persists across all weeks"
+ ],
+ "notes_for_review": "A careful, well-hedged evaluation of Jev 1.13 as a black-box API on a numerical tabular task: in-context examples help a lot, but Jev stays more than 35 points below RF/ET trained on 8,000 records. The comparison with GPT-5.6 Sol uses only 100 records and one high-reasoning configuration, and the accuracy difference is not significant (McNemar p=0.20). On speed and cost, Jev is faster and cheaper than Sol but slower than local RF/ET, which also have no API fee, so 'other' was chosen. There is one run per arm with one fixed example set, and only aggregate data are shared. Neither author works for TypeSafe; one author is at Amazon but did this work outside that role."
+}

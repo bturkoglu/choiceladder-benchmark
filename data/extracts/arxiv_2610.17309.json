@@ -1,0 +1,174 @@
+{
+ "key": "arxiv_2610.17309",
+ "title": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions",
+ "authors": [
+  "Xialie Zhuang",
+  "Zunhai Su",
+  "Jia Pan",
+  "Ngai Wong",
+  "Guanhua Chen",
+  "Chuan-Wei Kuo"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "StartLux-Decision Instant (0.8B, 2B, 4B, 9B, 27B)",
+   "access": "own",
+   "params": "0.8B-27B",
+   "base_model": "Qwen3.5 / Qwen3.8 (per Figure 2; exact mapping per size unclear)"
+  },
+  {
+   "name": "StartLux-Decision AutoThink (4B, 9B, 27B)",
+   "access": "own",
+   "params": "4B-27B",
+   "base_model": "Qwen3.5 / Qwen3.8 (per Figure 2; exact mapping per size unclear)"
+  },
+  {
+   "name": "Decision 3.0 d3 / d3-flash / d3-mini / d3-nano / d3-lite / d3-edge (vLLM Semantic Router)",
+   "access": "open_weights",
+   "params": "0.6B-27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev (hosted, 1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef 27B / Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B / 9.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-27B, JEV-9B (AutoTrust AI Lab), Kev 27B, FlyMyJev-4B, H2O-Lightning-4B, d1-3B, Bespoke Nimble 9B v3, Bosun 3.1 1.7B, OneJev 0.8B, Decision 2.0 family",
+   "access": "open_weights",
+   "params": "0.6B-27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (LLM-system decisions: routing, retrieval assessment, tool-call validation, agent verification, policy interpretation)",
+ "tasks_benchmarks": [
+  "Decision Index 0.3 (public subset)",
+  "Decision Index 0.2.1",
+  "DecisionPivot (13 core families, 7,800 items; reused-tasks track of 35 public test sets)",
+  "GSM8K (reconstructed, 2,638 requests)",
+  "CRUXEval",
+  "GPQA Diamond",
+  "MMLU-Pro",
+  "HoVer",
+  "HotpotQA",
+  "CJ-Bench",
+  "2,986 held-out training-distribution examples"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Instant models beat the strongest comparable-scale open-weight decision models by 7.4-16.9 points on the DI 0.3 public subset, and the 27B AutoThink model reaches 86.9% pair accuracy on the authors' own DecisionPivot benchmark.",
+  "page": "4",
+  "quote": "On the public subset of Decision Index 0.3, the Instant models outperform the strongest evaluated comparable-scale open-weight decision models by 7.4–16.9 points"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "RLCD2 raises 9B reasoning termination from 45.9% to 93.9% and cuts mean trace length by 65%.",
+   "page": "12",
+   "quote": "At 9B, termination increases from 45.9% to 93.9%, while mean trace length decreases from 2,494 to 868 tokens, a 65% reduction."
+  },
+  {
+   "claim": "On DecisionPivot the 27B Instant model beats other decision models but trails GLM-5.3 with reasoning; only AutoThink 27B exceeds GLM-5.3.",
+   "page": "16",
+   "quote": "The 27B Instant model achieves 75.4% pair accuracy, outperforming Decision 3.0 d3 (71.3%), Perplexity Decider v1.1 (70.1%), and the hosted Jev (31.0%), while GLM-5.3 reaches 82.2% with explicit reasoning"
+  },
+  {
+   "claim": "AutoThink lowers calibration error at 4B and 9B relative to Instant, but not at 27B.",
+   "page": "18",
+   "quote": "The AutoThink models achieve calibration errors of 2.4, 3.3, and 5.2 percentage points at 4B, 9B, and 27B, respectively, compared with 7.3, 6.4, and 5.1 points for their Instant counterparts."
+  },
+  {
+   "claim": "Best-of-N selection breaks calibration of a 9B verifier: 80-90% confidence answers drop from 92% to 78% accuracy at N=32.",
+   "page": "21",
+   "quote": "Among individual responses assigned 80–90% confidence, 92% are correct. After selecting the highest-scoring response from 32 candidates, accuracy within the same confidence range falls to 78%."
+  },
+  {
+   "claim": "Bidirectional prompt attention gives small gains in controlled comparisons.",
+   "page": "9",
+   "quote": "bidirectional attention improves DI 0.3 performance at four of the five evaluated model scales, with gains of up to 2.4 points"
+  },
+  {
+   "claim": "Extra training data mainly helps task families seen in training, with little transfer.",
+   "page": "18",
+   "quote": "These results indicate task-family specialization, with limited evidence of transfer to unrepresented families."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The DI public subset was used for development and model selection, so DI scores are not independent test results.",
+   "page": "15",
+   "quote": "We compared Stage 2 data recipes, prompt attention variants and the seed averages that form the Instant checkpoints by their DI public scores, so these scores reflect model selection and are not independent test results."
+  },
+  {
+   "text": "Policy-aware calibration maps do not transfer cleanly under distribution shift.",
+   "page": "23",
+   "quote": "maps fitted on the held-out distribution exhibit residual overconfidence of up to 6.1 percentage points when transferred to unseen datasets."
+  },
+  {
+   "text": "The RL length penalty reduces accuracy on long computations.",
+   "page": "13",
+   "quote": "At 4B, a 2,048-token budget improves accuracy by 2.5 points on examples with pre-RL traces shorter than 512 tokens but reduces accuracy by 5.9 points on those with traces of 2,048–4,095 tokens."
+  }
+ ],
+ "failure_modes_found": [
+  "decision training impairs reasoning generation/termination (empty traces at 4B, repetitive loops to the length limit at 9B)",
+  "overconfidence before temperature scaling (all fitted temperatures > 1)",
+  "post-reasoning overconfidence (4B: 4.0 points)",
+  "selection- and routing-induced miscalibration (best-of-N, think-gate, cascades)",
+  "accuracy loss on long computations under length penalty",
+  "weak transfer to task families not in training",
+  "Q4_K_M quantization loss up to 4.3 points",
+  "reference decision models (Jev, Clef, Perplexity Decider) systematically overconfident"
+ ],
+ "notes_for_review": "New open-weight family (CC BY-NC weights) with option-letter logit readout, bidirectional prompt attention for single-pass Instant models, and a confidence-gated reasoning variant trained with a proper-score RL reward (RLCD2); it also adds a useful formal treatment of policy-induced miscalibration. Evidence is extensive and includes bootstrap CIs, ablations, and latency tables, but all authors are affiliated with the model vendor, DI public scores were used for model selection, and the independent test (DecisionPivot) is the authors' own companion benchmark. Most baselines are other decision models; the only generative LLMs are GLM-5.3 and DeepSeek-V4-Pro on DecisionPivot, and GLM-5.3 beats every Instant model there. The supplied text ends partway through Appendix C (Table C.1, p. 34), so C.4 onward and Appendix D were not read."
+}

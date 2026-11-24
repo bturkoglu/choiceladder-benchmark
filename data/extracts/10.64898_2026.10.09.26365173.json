@@ -1,0 +1,125 @@
+{
+ "key": "10.64898_2026.10.09.26365173",
+ "title": "Label-free, low-cost AI ranking for systematic review screening",
+ "authors": [
+  "Taeho Jo",
+  "Donghyun Lee",
+  "Leonard Lee"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI, System One model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "SYNERGY+ v3.0 (73 development, 23 held-out reviews, open-access subset)",
+  "CLEF 2019 Technology Assisted Reviews task 2 test set (31 Cochrane reviews, post hoc)",
+  "Pilot Alzheimer's disease genetics systematic review (1572 PubMed records)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev outranked the best free ranker (bge-base) in all 23 held-out reviews (mean AUC 0.966 vs 0.831) and was 0.011 AUC below Claude Opus 5.5 on 1999 records at about 1/700 of its list-price cost (US$0.02 per 1000 records).",
+  "page": "1",
+  "quote": "Jev outranked the best free ranker in all 23 held-out reviews (mean AUC 0.966 vs 0.831) and came within 0.011 AUC of Claude Opus 5.5 on 1999 records at about 1/700 of its list-price cost"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Jev had a higher AUC than the best free ranker in every held-out review, by 0.135 on average.",
+   "page": "3",
+   "quote": "Jev was higher in all 23 reviews, with a difference of 0.135 (95% CI 0.098–0.173; P<0.0001), which met criterion C1."
+  },
+  {
+   "claim": "On 1999 held-out records Jev beat GPT-4o-mini (log-probability readout) and was slightly below Claude Opus 5.5 (verbalized probability).",
+   "page": "3",
+   "quote": "Jev exceeded GPT-4o-mini by 0.025 (95% CI 0.010–0.040) and was 0.011 (0.005–0.019) below Claude Opus 5.5"
+  },
+  {
+   "claim": "Jev cost about $0.02 per 1000 records in ten-record batches, versus $14.65 list-price equivalent for Claude Opus 5.5 with single-record requests.",
+   "page": "3",
+   "quote": "Jev cost $0.020 per 1000 records in ten-record batches and $0.042 with single-record requests."
+  },
+  {
+   "claim": "Adding Jev scores to ASReview active learning raised WSS@95 from 0.659 to 0.806, though most of the gain came from the label-free Jev ranking alone.",
+   "page": "3",
+   "quote": "The mean WSS@95 was 0.659 for the default ASReview model and 0.806 for the hybrid, a gain of 0.147 (95% CI 0.089–0.213; P<0.0001)"
+  },
+  {
+   "claim": "Jev scores were poorly calibrated despite vendor claims, overestimating the inclusion rate.",
+   "page": "4",
+   "quote": "Calibration of the scores was assessed post hoc and was poor (Supplementary Fig. 4)."
+  },
+  {
+   "claim": "The fixed label-free threshold failed the 95% recall target in 3 of 28 Cochrane reviews, so it did not replicate as a stand-alone stopping rule.",
+   "page": "5",
+   "quote": "The threshold kept recall at 95% or higher in 25 of 28 reviews, below the 90% target, and read 39.1% of records (Fig. 4b)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Benchmark labels were public before Jev's release, so training contamination is possible.",
+   "page": "6",
+   "quote": "All benchmark labels were public before the model's release, so the model might have encountered them in training."
+  },
+  {
+   "text": "The analysis plan was not preregistered.",
+   "page": "7",
+   "quote": "The analysis plan was not preregistered"
+  },
+  {
+   "text": "Repeated-scoring stability of Jev was not measured and the threshold needs re-derivation on labeled reviews.",
+   "page": "8",
+   "quote": "without re-derivation on labeled reviews, and score stability on repeated scoring was not measured."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration (scores overestimate inclusion rate; observed-to-expected ratio 0.13)",
+  "fixed score threshold misses recall in some reviews with no within-review warning",
+  "batch vs single-record request sensitivity (143 of 1405 excluded records and 1 of 597 includes changed side of threshold)",
+  "no model version string; scores may drift and not be reproducible",
+  "lower AUC and more reading in reviews closer to complete searches",
+  "topic knowledge contributes (title-only AUC 0.895)",
+  "threshold re-selection unreliable in 13.5% of bootstrap resamples"
+ ],
+ "notes_for_review": "Large, carefully reported independent evaluation of one closed decision model (Jev) on 128 reviews with pre-specified decision criteria, a single held-out evaluation, and bootstrap CIs; data, code and per-record responses are on Zenodo. Jev beat free rankers and GPT-4o-mini but was slightly below Claude Opus 5.5, at far lower cost; vendor calibration claims were not supported. Weaknesses: not preregistered, single scoring run, LLM comparison only on 1999 records with unequal elicitation (log-prob vs verbalized), no comparison with other decision models or supervised ensembles. Possible conflicts worth noting: the first author received Anthropic credits and wrote a Claude Code book, and prompts were drafted with Claude Fable 5.1, one of the vendor's own reference models."
+}

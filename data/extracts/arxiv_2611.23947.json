@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2611.23947",
+ "title": "When Do Decision Models Help LLM-Driven Network Discovery?",
+ "authors": [
+  "Alperen Örsdemir",
+  "Rochelle Xenia Mendoza Santos",
+  "Wen Shei Ong",
+  "Matthew Caesar",
+  "Ertem Esiner"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT encoder"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating (LLM-driven penetration testing, network discovery)",
+ "tasks_benchmarks": [
+  "Discrete-event simulation of network discovery at n = 10, 100, 1,000 hosts with decoy tarpits, 600 s budget",
+  "Calibration on a 30-node Docker testbed running live Laya and local Llama 3.1 8B"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "20",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the weak local Llama 3.1 8B model, Laya gating raised port recall from 75.5% to 89.0% on 10-host networks, but at 1,000 hosts with chunked dispatch it lowered recall by 8.3 points (p = 0.008) and gave no gain for the frontier model.",
+  "page": "1",
+  "quote": "decision gating increases its port recall from 75.5% to 89.0% on"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Dispatch design matters more than gating at scale: chunked batch dispatch recovers 92-100% of open ports, while per-host dispatch falls below 6%.",
+   "page": "1",
+   "quote": "show that chunked batch dispatch recovers 92% to 100% of"
+  },
+  {
+   "claim": "At 1,000 hosts with chunked dispatch, gating lowers port recall by 8.3 points for Llama 3.1 8B (significant) and 1.0 point for the frontier model (not significant).",
+   "page": "4",
+   "quote": "8.3 points for Llama 3.1 8B (p = 0.008) and by 1.0 point"
+  },
+  {
+   "claim": "Gating mainly helps the small model through multi-candidate selection: scoring three candidates raises its useful-command rate about 2.8-fold.",
+   "page": "5",
+   "quote": "(u = 0.08), evaluating m = 3 candidates yields a 2.8-fold"
+  },
+  {
+   "claim": "The main benefit of gating is intercepting decoy tarpit scans during fingerprinting, cutting decoy timeouts to at most five of 20 trials.",
+   "page": "5",
+   "quote": "Incorporating Laya intercepts these sweeps, reducing"
+  },
+  {
+   "claim": "For the frontier model, gating gives no recall gain and delays full coverage (e.g. 126 s to 135 s at n = 10, per-host).",
+   "page": "5",
+   "quote": "benefit and delays complete coverage from 126 s to 135 s"
+  },
+  {
+   "claim": "Sensitivity analysis shows that escalation to the LLM judge, not decision-model speed, is the main overhead.",
+   "page": "5",
+   "quote": "latency rather than classification speed constitutes the primary"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The small model's proposal quality is estimated from only 3 of 38 testbed proposals, so the gains are indicative only.",
+   "page": "5",
+   "quote": "As u is estimated from only 3 of 38 testbed proposals, these"
+  },
+  {
+   "text": "No comparison against a simple rule-based filter, which would likely catch the modelled tarpit decoys.",
+   "page": "5",
+   "quote": "should compare decision gating against a rule-based filter, such"
+  },
+  {
+   "text": "The simulation assumes honest scan output, so forged telemetry that misleads the LLM and decision model is not quantified.",
+   "page": "6",
+   "quote": "simulation assumes honest scan output, so this threat remains"
+  }
+ ],
+ "failure_modes_found": [
+  "latency overhead from judge escalation reduces coverage within a fixed time budget",
+  "false rejections of viable actions lower recall (sensitivity runs)",
+  "no benefit for strong frontier LLMs beyond decoy avoidance"
+ ],
+ "notes_for_review": "This is a simulation study. Laya's rejection accuracies, false-rejection rate and escalation fraction (Table II) are assumed values rather than measurements, and the frontier LLM is anonymous with assumed parameters, so the results describe the trade-off structure more than Laya's real accuracy. Port recall measures the task outcome, not the accuracy of the decisions themselves. Twenty seeded runs and Welch's t-tests are reported, but no code is released and there is no rule-based baseline. The authors are academic and not affiliated with the vendor."
+}

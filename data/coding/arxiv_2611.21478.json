@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.21478",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "InMind Memory Bench",
+  "MemoryAgentBench",
+  "LongMemEval"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

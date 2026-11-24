@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2610.38439",
+ "title": "Predict the Reward, Not the World: World Reward Models for ML Agents",
+ "authors": [
+  "Yuxiao Lee",
+  "Zherui Yang",
+  "Fan Liu",
+  "Hao Liu"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "ForeCritic (own WRM, adapted from Kev-9B)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Kev-9B (frozen Qwen3.5-9B-Base + LoRA + pointer head)"
+  },
+  {
+   "name": "Kev-9B (Kev 1.0)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating (choosing which ML-engineering program to execute in search-based ML agents)",
+ "tasks_benchmarks": [
+  "Predict-Before-Execute corpus (18,438 program pairs, 26 MLE-bench tasks; 12,438-pair final test)",
+  "MLE-Dojo (10 tasks, fresh ForeAgent candidates, 91 pairs / 182 judgments)",
+  "Agent integration in AIDE, ML-Master, ForeAgent on 10 MLE-Dojo tasks"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 9,879 shared final-test pairs, ForeCritic picks the better ML program 79.89% of the time versus 52.82-53.12% for Qwen3.5-9B (with or without reasoning), 54.55% for released Kev-9B and 60.82% for an earlier fine-tune; on the full 12,438-pair test it reaches 79.44% versus 54.53% for Kev-9B.",
+  "page": "18",
+  "quote": "Reasoning raises Qwen3.5-9B from 52.82% to 53.12%, and neither adaptation trained on these pairs. The earlier adaptation reaches 60.82%; the recipe of Section 4.2 reaches 79.89%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Training the typed decision model on executed outcomes lifts pairwise accuracy from 54.53% (Kev-9B) to 79.44% on the final test, with no change from temperature scaling.",
+   "page": "19",
+   "quote": "accuracy is unchanged by scaling (54.53% for Kev-9B, 79.44% for ForeCritic)."
+  },
+  {
+   "claim": "Kev-9B is badly overconfident (ECE 0.345); temperature scaling fixes its calibration but not its accuracy, while ForeCritic is already close to calibrated.",
+   "page": "18",
+   "quote": "Temperature scaling lowers Kev-9B’s NLL from 1.525 to 0.685 and its ECE from 0.345 to 0.025, but its accuracy stays at 54.53%"
+  },
+  {
+   "claim": "ForeCritic's confidence supports selective decisions: higher thresholds keep fewer decisions at higher accuracy, up to 97.3% at 25.2% coverage.",
+   "page": "18",
+   "quote": "Raising τ from 0.5 to 0.95 shrinks ForeCritic’s accepted share from 100% to 25.2% and raises its accuracy from 79.4% to 97.3%."
+  },
+  {
+   "claim": "Used in place of execution in AIDE, ForeCritic cuts mean task time sharply while mean score stays close to the original.",
+   "page": "8",
+   "quote": "Mean task time falls from 3,164 to 725 seconds in"
+  },
+  {
+   "claim": "Each comparison is a single prefill with no decoding, and the selector calls take a small share of task time.",
+   "page": "20",
+   "quote": "The 446 ForeCritic comparisons in the 30 runs took about 560 seconds of logged service time in total, including queueing (median 1.2 seconds)."
+  },
+  {
+   "claim": "On fresh agent candidates ForeCritic is less order-consistent than DeepSeek-V4.1-Flash, despite higher accuracy.",
+   "page": "19",
+   "quote": "ForeCritic makes the same choice on 69 of 91 pairs (75.8%): 53 are right in both orders, 16 wrong in both, and 22 split (Figure 10); DeepSeek is consistent on 82.4%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Agent comparisons use one scored run per task and are not tested for significance.",
+   "page": "20",
+   "quote": "means summarize each configuration rather than measure a common quantity, and with one run per task we do not test the differences for significance."
+  },
+  {
+   "text": "Train and test share tasks and can share programs; only pairs are kept disjoint.",
+   "page": "17",
+   "quote": "tasks are shared across partitions, and a program can appear in pairs of different partitions."
+  },
+  {
+   "text": "The transfer set overlaps the training corpus in one task.",
+   "page": "18",
+   "quote": "one task, random-acts-of-pizza, also occurs in ForeCritic’s training corpus."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (24% of fresh pairs flip across presentation orders)",
+  "severe overconfidence of untrained general typed decision model (Kev-9B ECE 0.345)",
+  "near-chance general selectors (Jev 56%) lower final agent scores when used in search",
+  "accuracy drop on pairs of unseen programs (79.4% to 71.5%)"
+ ],
+ "notes_for_review": "Strong decision-model case study: a 9B typed decision model (Kev architecture, pointer head, one-pass readout) LoRA-adapted on 5k executed program pairs beats generative LLM judges and general decision models (Jev, Kev-9B) on a large held-out set, with paired bootstrap tests and calibration/selective analysis. The theoretical part (a world-model selector cannot beat the Bayes direct selector under a no-new-evidence assumption) is standard garbling reasoning. Weaker points: GPT-5.1 and DeepSeek-V3.2 numbers are copied from prior work on the full corpus rather than the same test set; tasks and programs are shared between train and test; agent speedups come from one run per task on ten tasks without significance tests; no code release stated."
+}

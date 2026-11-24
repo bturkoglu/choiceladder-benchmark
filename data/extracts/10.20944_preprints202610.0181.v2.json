@@ -1,0 +1,134 @@
+{
+ "key": "10.20944_preprints202610.0181.v2",
+ "title": "JevBench: An Open Evaluation Framework for Typed Decision Models",
+ "authors": [],
+ "date": "2026-10-12",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid D1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "djev-0.1",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "DiffusionGemma 26B-A4B"
+  },
+  {
+   "name": "Laya",
+   "access": "unclear",
+   "params": "421M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (medicine, examinations, banking intent, sentiment, agent safety)",
+ "tasks_benchmarks": [
+  "12 task slices",
+  "prompt-injection detection",
+  "BANKING77",
+  "Aegis prompts",
+  "MMLU-Pro",
+  "ScienceQA (image-bearing and text-only rows)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On prompt-injection detection Jev has AUROC 0.978 but only 73.3% accuracy at the default 0.5 threshold; option reordering changes correctness on 2.6-5.4% of items for Jev versus 12.0-33.6% for djev and Laya.",
+  "page": "abstract",
+  "quote": "On prompt-injection detection Jev reaches an AUROC of 0.978 yet only 73.3% accuracy at 0.5"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The framework runs typed decision models on identical inputs across 12 slices, with 24,799 decisions in the original evaluation.",
+   "page": "abstract",
+   "quote": "runs models exposing this interface on identical task inputs across 12 slices covering medicine, examinations, banking intent, sentiment and agent safety"
+  },
+  {
+   "claim": "Jev's accuracy on prompt-injection detection depends strongly on the decision threshold.",
+   "page": "abstract",
+   "quote": "On prompt-injection detection Jev reaches an AUROC of 0.978 yet only 73.3% accuracy at 0.5"
+  },
+  {
+   "claim": "Option reordering changes correctness far more often for djev and Laya than for Jev.",
+   "page": "abstract",
+   "quote": "Correctness changes under option reordering on 2.6–5.4% of matched items for Jev, against 12.0–33.6% for djev and Laya."
+  },
+  {
+   "claim": "Liquid D1 beats Jev on BANKING77 and Aegis prompts but trails it substantially on MMLU-Pro.",
+   "page": "abstract",
+   "quote": "D1 exceeds Jev by 4.4 percentage points on BANKING77 and 3.8 on Aegis prompts, but trails by 14.1 points on MMLU-Pro"
+  },
+  {
+   "claim": "djev's accuracy is similar on image-bearing and text-only ScienceQA rows.",
+   "page": "abstract",
+   "quote": "accuracy is 82.8% on image-bearing ScienceQA rows and 84.7% on text-only rows"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "D1 comparisons lack paired uncertainty estimates.",
+   "page": "abstract",
+   "quote": "These D1 comparisons are point estimates, without paired uncertainty estimates in this revision."
+  },
+  {
+   "text": "The tuned-threshold accuracy is selected on the scored data and is optimistic, not a held-out gain.",
+   "page": "abstract",
+   "quote": "selecting a threshold on the scored data raises accuracy to 94.8%, an optimistic diagnostic rather than a held-out gain"
+  },
+  {
+   "text": "The D1 extension had rate-limit failures and is not part of the released dataset.",
+   "page": "abstract",
+   "quote": "the D1 extension is recorded separately from the existing dataset release"
+  }
+ ],
+ "failure_modes_found": [
+  "threshold sensitivity (default 0.5 threshold poorly placed)",
+  "option-order sensitivity",
+  "API rate-limit failures"
+ ],
+ "notes_for_review": "An independent-looking benchmark harness for typed decision models covering hosted (Jev 1.13, Liquid D1) and local/diffusion (djev-0.1, Laya) systems. Its main value is diagnostic: threshold and option-order effects, which are directly relevant to evaluation hygiene. It compares decision models only against each other, with no generative LLM or classifier baseline stated, and the D1 numbers lack uncertainty estimates. Authors and vendor affiliation are not given in the abstract; it is an unreviewed preprint."
+}

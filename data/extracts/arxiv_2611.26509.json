@@ -1,0 +1,208 @@
+{
+ "key": "arxiv_2611.26509",
+ "title": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers",
+ "authors": [
+  "Sahibzada Allahyar",
+  "Julia White",
+  "Dhruv Atreja",
+  "George Hurn-Maloney",
+  "Urchade Zaratiana"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "GLiDE V1.2 (own model)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "GLiDE 27B (V1.2 + checkpoint averaging + parameter-free recurrent depth; own)",
+   "access": "open_weights",
+   "params": "26.1B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "GLiDE 9B / 2B / 0.8B (own, distilled from GLiDE 27B)",
+   "access": "open_weights",
+   "params": "7.9B / 1.9B / 0.75B",
+   "base_model": "hybrid bases with the same architecture and tokenizer as Qwen3.8-27B"
+  },
+  {
+   "name": "GLiDE 0.4B (own, bidirectional encoder)",
+   "access": "open_weights",
+   "params": "0.39B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jeffan-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "mammoth-1 / Mammoth 27B (Baseten)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider v1.2 (Perplexity)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-turbo v1.1 (vLLM-SR)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max v1.1 (Nace.AI)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Gemini Decision 1 (Google)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna (Decisions) (OpenAI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Elephant 9B (Baseten)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (knowledge, reasoning, tool use, safety classification; plus clinical and scientific claim verification in the extra evaluations)",
+ "tasks_benchmarks": [
+  "Hugging Face Decision Index edition 0.4.1 (hidden same-skill and new-domain sets; 37 public benchmarks not ranked)",
+  "Artificial Analysis Decision Index v1, v2, v2.1 (AA-Omniscience-Decision, Humanity's Last Exam MCQ, When2Call, WildGuardTest; v2 adds document decisions and a rewording-consistency test)",
+  "JevBench",
+  "SciFact",
+  "held-out clinical decision set (internal)",
+  "internal regression suite (eight decision categories)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the hidden sets of the Hugging Face Decision Index 0.4.1, GLiDE V1.2 (27B) scores 71.52 and ranks first of 225 models, 1.77 points ahead of Jeffan-31B, with an ECE of 2.0% and a median latency of 92.9 ms; GLiDE 27B with recurrent depth later reaches 73.37.",
+  "page": "7",
+  "quote": "of 71.52, ranking first of 225 models, 1.77 points"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "GLiDE V1.2 has an ECE of 2.0% on the board's calibration sample, the lowest among the ten highest-ranked models, with no temperature or other fix applied after training.",
+   "page": "7",
+   "quote": "2.0% (10 bins on the board’s sample; interval about"
+  },
+  {
+   "claim": "If only answers with confidence of at least 0.8 are accepted, 68% are kept and 95.0% of them are correct; at 0.9, 56% are kept and 97.4% are correct.",
+   "page": "8",
+   "quote": "95.0% of those are correct. At 0.9, 56% are kept"
+  },
+  {
+   "claim": "The median latency is 92.9 ms on one RTX PRO 6000 GPU, faster than the next-ranked decision models.",
+   "page": "8",
+   "quote": "GLiDE V1.2 has a median latency of 92.9 ms on"
+  },
+  {
+   "claim": "Drex Max has the same Qwen3.8-27B backbone and the same architectural changes but different training, and scores 66.60, which is 4.92 points below GLiDE V1.2. The authors attribute the gap to training.",
+   "page": "7",
+   "quote": "255-way readout. It scores 66.60 on this board,"
+  },
+  {
+   "claim": "Checkpoint averaging plus recurrent depth (two middle blocks applied twice, with no new parameters) gives GLiDE 27B a hidden-set score of 73.37, with median latency rising from 92.9 to 122 ms.",
+   "page": "9",
+   "quote": "GLiDE 27B obtains a hidden-set score of 73.37,"
+  },
+  {
+   "claim": "All five GLiDE sizes are on the score–parameter Pareto frontier and beat every evaluated model of equal or smaller size by 3.2 to 10.9 points.",
+   "page": "10",
+   "quote": "equal or smaller size by 3.2 to 10.9 points. Median"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Each ablation step (removing the mask, soft targets) is within single-seed variability, so the authors call these results indicative, not conclusive.",
+   "page": "9",
+   "quote": "single-seed variability, so we treat these results as"
+  },
+  {
+   "text": "A small gap between public and hidden scores fits good generalization, but one benchmark cannot show robustness across distributions.",
+   "page": "7",
+   "quote": "cannot establish distribution-wide robustness."
+  },
+  {
+   "text": "The architecture does not guarantee invariance to option order. Option shuffling during training only encourages approximate equivariance.",
+   "page": "17",
+   "quote": "This property is not guaranteed by the architecture"
+  }
+ ],
+ "failure_modes_found": [
+  "calibration varies by task area (ECE 7.5% on knowledge vs 1.8% on language tasks)",
+  "Brier score higher than three models that are more accurate on the calibration sample",
+  "smaller variants are less well calibrated (ECE 6.6% at 2B, 7.6% at 0.8B)",
+  "option-order invariance only approximate (not guaranteed by architecture)",
+  "applying recurrent blocks three times, or undamped recurrence (eta=1), performs worse"
+ ],
+ "notes_for_review": "This is a vendor paper (Fastino Labs) on a distilled single-pass decision model. It removes the causal mask in the full-attention layers, adds a 255-way option readout, and distils soft targets from a thinking teacher and several other teachers. The main numbers come from third-party leaderboards that score hidden sets, which is stronger than self-reported evaluation. However, the only baselines are other decision models: there is no generative-LLM or logprob-readout comparison, ablations use one seed, and the JevBench/SciFact/clinical/regression results are internal with small margins. The framing as 'shares first place' on Artificial Analysis rests on rounded display scores. In the unrounded scores, GLiDE is below Drex Max on v2 and v2.1 and below d1-ultra on v1. Weights are released, but code and training data are not."
+}

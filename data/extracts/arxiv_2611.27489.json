@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.27489",
+ "title": "Efficient Natural Language to Temporal Logic Translation for Real-Time Physical AI",
+ "authors": [
+  "Oliver Schön",
+  "Adrien Banse",
+  "John Lygeros",
+  "Lars Lindemann"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya (as released, Convai Innovations)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "own model: one-pass and level-by-level System-One translators (Laya encoder fine-tuned, new task heads)",
+   "access": "own",
+   "params": "0.40B",
+   "base_model": "Laya (ModernBERT-large encoder)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "robotics / formal methods: natural language to linear temporal logic (LTL) translation on embedded hardware",
+ "tasks_benchmarks": [
+  "Open APs (Sundarsingh et al. 2025; 678 instruction-formula pairs, test only)",
+  "Unseen Patterns (Bayat et al. 2026; template-split test set of 1,992 pairs, 249 unique formulas)",
+  "Mine Rover (new; 599 LM-paraphrased commands plus two extra test sets: new formulas and held-out family combinations)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The fine-tuned Laya-based translator matches the best fine-tuned local LLM (Qwen2.5-1.5B) on Open APs (80.0 vs 80.1%) and beats it on Unseen Patterns (66.3 vs 52.2%) and Mine Rover (95.4 vs 83.6%), while cloud models Claude Opus 5.5 (91.0/74.0/97.2%) and GPT-6 Astra remain more accurate.",
+  "page": "10",
+  "quote": "On every benchmark, our System-One translator is at least as accurate as the most accurate fine-tuned local language model"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Across three benchmarks the translator matches or exceeds the best local LLMs at up to ten times lower runtime and energy.",
+   "page": "1",
+   "quote": "On three benchmarks, our translator matches or exceeds the accuracy of the best local LLMs available, at up to one order of magnitude lower runtime and energy consumption."
+  },
+  {
+   "claim": "Because the model only selects among allowed options, every output is a well-formed formula by construction, unlike unconstrained generation.",
+   "page": "5",
+   "quote": "it selects only allowed options, so the renderer produces a well-formed formula by design"
+  },
+  {
+   "claim": "Where one forward pass suffices (Open APs, Mine Rover), the one-pass translator uses 5-10x less runtime and 7-14x less energy than Qwen2.5-1.5B on the M1 Pro.",
+   "page": "11",
+   "quote": "translator also needs 5 to 10 times less runtime and 7 to 14 times less energy than Q WEN 2.5-1.5B"
+  },
+  {
+   "claim": "The System-One translators give identical formulas on laptop and Raspberry Pi in every run, whereas fine-tuned LLM outputs agree for only 84.2-98.8% of pairs.",
+   "page": "22",
+   "quote": "Our translators produce the same formulas on both machines for every test pair in every run"
+  },
+  {
+   "claim": "Generalisation to unseen formula structures depends on added grammar-generated and paraphrased training data; on the original training sentences alone accuracy is 44.1%.",
+   "page": "21",
+   "quote": "Trained on them alone, the level-by-level translator reaches 44.1 ± 1.5% over three training seeds"
+  },
+  {
+   "claim": "On Mine Rover test sets with new formulas and held-out family combinations, the one-pass translator reaches 98.9% and 99.3%.",
+   "page": "22",
+   "quote": "On these, the one-pass translator reaches 98.9 and 99.3%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The one-pass translator only works when a fixed question catalog covering the fragment exists.",
+   "page": "11",
+   "quote": "The former translates in a single pass but only when a fixed question catalog characterizing the fragment is available."
+  },
+  {
+   "text": "On the Raspberry Pi, the multi-pass level-by-level translator is slower and uses more energy than Qwen2.5-1.5B.",
+   "page": "11",
+   "quote": "needs 3.9 times the runtime and 4.2 times the energy of Q WEN 2.5-1.5B"
+  },
+  {
+   "text": "The Open APs catalog was designed after inspecting the test reference formulas, so a held-out subset check was needed.",
+   "page": "19",
+   "quote": "Because we designed the catalog after inspecting the reference formulas, we also evaluated on the 452 pairs never used for design decisions"
+  }
+ ],
+ "failure_modes_found": [
+  "catalog incompleteness caps accuracy (4 of 678 Open APs formulas outside range)",
+  "error propagation across levels in the level-by-level translator",
+  "rule-based atomic-proposition extraction misses (98.2% coverage; typos, inconsistent names)",
+  "multi-pass encoder is arithmetic-bound and slow on CPU",
+  "baseline LLMs: hardware-dependent nondeterminism under greedy decoding; very low accuracy when prompted off-the-shelf"
+ ],
+ "notes_for_review": "Applies the open-weight decision model Laya (fine-tuned, with new per-question heads) to NL-to-LTL translation, reframing generation as a fixed set of multiple-choice questions; one-pass and depth-bounded variants guarantee well-formed output and bounded forward passes. Evaluation is careful for the area (3 seeds, bootstrap CIs, measured energy on M1 and Raspberry Pi 5, template-split test, held-out check for catalog design), but baselines are only LoRA-fine-tuned LLMs up to 3B plus single-run cloud references (Opus 5.5, GPT-6 Astra), which stay more accurate; no fine-tuned plain encoder baseline isolates what Laya pretraining adds. The '14 and 12 percent' gains are percentage points; on Unseen Patterns the level-by-level variant is slightly costlier than Qwen2.5-1.5B; Mine Rover test commands are LM-paraphrased, not human-written; code is promised only upon acceptance."
+}

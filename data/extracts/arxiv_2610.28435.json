@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2610.28435",
+ "title": "Multimodal Reranking Is a System One Decision",
+ "authors": [
+  "Zhuchenyang Liu",
+  "Yao Zhang",
+  "Yu Xiao"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "JEV-27B-VL (AutoTrust, LoRA adapter + decision head tuned on text decisions)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Qwen3.8-27B read as a Jev-style decision model via label logits (no decision tuning)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Gemma 4 E2B, E4B, 12B, 26B-A4B, 31B read via label logits (choice readout)",
+   "access": "open_weights",
+   "params": "5.1B to 31.3B",
+   "base_model": "Gemma 4"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ranking",
+  "categorical",
+  "binary"
+ ],
+ "domain": "multimodal retrieval reranking (natural images and visual documents/pages)",
+ "tasks_benchmarks": [
+  "MMEB-V2 image retrieval (12 tasks, hit@1)",
+  "MMEB-V2 visual-document retrieval (24 tasks, nDCG@5)",
+  "ViDoRe V3 (8 datasets, 6 languages, nDCG@10)",
+  "latency on 100 English ViDoRe V3 queries"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot Qwen3.8-27B with one choice question over the top 16 candidates beats the supervised Qwen3-VL-Reranker-2B on all three benchmarks and stays within 1.6 points of Reranker-8B, matching it on MMEB-V2 visual documents (84.79 vs 84.78 nDCG@5).",
+  "page": "1",
+  "quote": "With the choice, zero-shot Qwen3.8-27B beats the supervised Qwen3-VL-Reranker-2B on all three benchmarks and comes within 1.6 points of Reranker-8B on each."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On MMEB-V2 image retrieval, a yes/no question per candidate gives 69.50 and 71.42 hit@1, below the first stage (74.85), while one choice question over all candidates is above it.",
+   "page": "5",
+   "quote": "Asked one yes/no question per candidate, they reach 69.50 and 71.42, below it."
+  },
+  {
+   "claim": "Zero-shot Qwen3.8-27B matches the supervised Reranker-8B on MMEB-V2 visual documents.",
+   "page": "5",
+   "quote": "It matches Reranker-8B on MMEB-V2 visual documents (84.79 vs. 84.78), where it is higher on 9 of the 24 tasks (Table 8)."
+  },
+  {
+   "claim": "Decision tuning on text only (JEV-27B-VL) slightly improves page reranking over the untuned backbone; sign tests give p = 0.017 and p = 0.008, and natural images show no gain.",
+   "page": "6",
+   "quote": "On pages JEV-27B-VL is higher by 0.63 nDCG@5 on MMEB-V2 visual documents (17 of 24 tasks, two ties) and by 1.09 nDCG@10 on ViDoRe V3 (all 8 datasets)"
+  },
+  {
+   "claim": "Small Gemma 4 models make the first-stage ranking worse when used zero-shot with the choice readout.",
+   "page": "6",
+   "quote": "E2B and E4B lower the first stage on all three benchmarks."
+  },
+  {
+   "claim": "The 27B choice pass is slower than the dedicated rerankers.",
+   "page": "7",
+   "quote": "One choice pass of Qwen3.8-27B takes 3.97 s, 1.1 times the 3.67 s of Reranker-8B, whose released code scores the 16 pairs one after another, and 1.4 times the 2.75 s of Reranker-2B."
+  },
+  {
+   "claim": "The choice readout loses to the first stage on tasks whose query is an image alone.",
+   "page": "8",
+   "quote": "It loses on the three tasks whose query is an image alone"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The comparison is confounded: a larger zero-shot model from a newer generation is compared with smaller supervised rerankers.",
+   "page": "8",
+   "quote": "Our comparison sets a zero-shot 27B model against supervised 2B and 8B models of a different generation, so it changes supervision together with scale and generation."
+  },
+  {
+   "text": "Option-order sensitivity and label bias were not tested; candidates appear only in first-stage order.",
+   "page": "9",
+   "quote": "Listwise readouts depend on option order [14, 39] and prefer some labels whatever the input [39], and we present the candidates in first-stage order only."
+  },
+  {
+   "text": "One prompt holds at most 16 candidates, while the published reranker numbers use the top 100.",
+   "page": "9",
+   "quote": "One prompt holds at most 16 candidates under the labels A–P, while the published Qwen3-VL-Reranker numbers rerank the top 100."
+  }
+ ],
+ "failure_modes_found": [
+  "zero-shot pointwise yes/no readout falls below the first stage (no shared scale across candidates)",
+  "losses on image-only queries (MSCOCO i2t, VisualNews i2t, NIGHTS)",
+  "small general VLMs (Gemma 4 E2B/E4B) degrade ranking",
+  "gains not monotonic in model size",
+  "higher latency and GPU memory than dedicated rerankers",
+  "option-order sensitivity untested"
+ ],
+ "notes_for_review": "This position paper uses existing open decision-style models (JEV-27B-VL and label-logit readout of Qwen3.8-27B and Gemma 4) as zero-shot listwise multimodal rerankers. The authors compare them with supervised Qwen3-VL-Rerankers on public benchmarks. Each configuration was run once, with sign tests across tasks, and the authors state the scale and generation confound openly; the text-decision-tuning effect is small (0.6 to 1.1 points). There is no calibration analysis and no order test, and the latency comparison favours the dedicated rerankers."
+}

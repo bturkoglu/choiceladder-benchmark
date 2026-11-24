@@ -1,0 +1,158 @@
+{
+ "key": "arxiv_2611.03371",
+ "title": "EO-Jev: Decision Model for Earth Observation",
+ "authors": [
+  "Mohamed Atef Abouelhadid",
+  "Diaa Addeen Abuhani",
+  "Muhammad Akhtar Munir",
+  "Fahad Shahbaz Khan",
+  "Salman Khan"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "d3-flash (vLLM Semantic Router Decision 3.0)",
+   "access": "open_weights",
+   "params": "8.4B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "EO-Jev (own, LoRA-adapted d3-flash)",
+   "access": "own",
+   "params": "8.4B",
+   "base_model": "d3-flash (Qwen3.5-9B)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "Earth observation / remote sensing (vision-language)",
+ "tasks_benchmarks": [
+  "UC Merced",
+  "AID",
+  "WHU-RS19",
+  "SIRI-WHU",
+  "EuroSAT (RGB)",
+  "NWPU-RESISC45",
+  "fMoW facility type",
+  "BigEarthNet v2",
+  "VRSBench-VQA",
+  "RSVQA-LR",
+  "RSVQA-HR",
+  "NWPU VHR-10 counting",
+  "DOTA-v2 counting",
+  "Absent-class questions (NWPU VHR-10)",
+  "CDVQA",
+  "DVL-Bench",
+  "EarthMind (optical)",
+  "xBD",
+  "DisasterM3",
+  "GEOBench-VLM",
+  "CHOICE",
+  "LHRS-Bench",
+  "fMoW-WILDS",
+  "UrBench",
+  "VHM-HnstD",
+  "Decision Index (general retention)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "LoRA-adapted EO-Jev improves significantly over d3-flash on 26 of 30 EO settings (+23.8 points in-domain, +8.0 out-of-domain on average) and matches or exceeds the best open EO specialist on 20 of 28, at a 1.8-point cost on the general Decision Index.",
+  "page": "1",
+  "quote": "EO-Jev improves significantly over d3-flash on 26 of 30 settings and matches or exceeds specialist references on 20 of 28."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Against its own backbone read through the same answer-code readout, the zero-shot decision model is more accurate in most settings, but only by small margins.",
+   "page": "6",
+   "quote": "d3-flash achieves higher accuracy in 23 of 30 settings, although the gains are generally modest."
+  },
+  {
+   "claim": "Zero-shot, d3-flash collapses onto one answer for change-quantification questions on CDVQA.",
+   "page": "6",
+   "quote": "on CDVQA, it answers “buildings” for 401 of 468 questions asking which class changed most, regardless of the image."
+  },
+  {
+   "claim": "All in-domain settings improve significantly after EO adaptation.",
+   "page": "6",
+   "quote": "All 18 in-domain settings improve significantly, by +23.8 points on average (median +24.6)."
+  },
+  {
+   "claim": "Gains partly transfer to datasets held out from adaptation.",
+   "page": "6",
+   "quote": "Of the 12 out-of-domain settings, 8 improve significantly, by +8.0 points on average across all 12."
+  },
+  {
+   "claim": "EO-Jev is better calibrated than the best specialist and than the Qwen3.5-9B backbone on most settings.",
+   "page": "8",
+   "quote": "EO-Jev achieves lower ECE than the best specialist in 21 of 28 settings and lower ECE than Qwen3.5-9B in 27 of 30."
+  },
+  {
+   "claim": "Single-pass decision readout is faster than the specialists, mainly because generative specialists must decode answers.",
+   "page": "10",
+   "quote": "With one question per call, EO-Jev is a median 3.2× faster than the best specialist (range 0.8–109×)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "EO adaptation costs some general decision ability.",
+   "page": "8",
+   "quote": "On the general Decision Index, EO-Jev scores 91.9 against 93.7 for d3-flash, a drop of 1.8 points."
+  },
+  {
+   "text": "Counting on unseen imagery remains behind specialists.",
+   "page": "10",
+   "quote": "Counting is the only capability where a specialist still leads clearly."
+  },
+  {
+   "text": "Calibration worsens (over-confidence) away from the training distribution.",
+   "page": "10",
+   "quote": "Adaptation sharpens the output distributions everywhere, but accuracy improves less out of domain."
+  }
+ ],
+ "failure_modes_found": [
+  "weak counting and change quantification",
+  "answer collapse onto one option (CDVQA 'buildings')",
+  "poor abstention on absent-object questions (zero-shot)",
+  "erosion of option-order consistency after adaptation (LHRS-Bench strict -5.2, CHOICE -1.5)",
+  "over-confidence out of domain / on many-similar-class label sets",
+  "'yes' bias on object-presence questions",
+  "rotation sensitivity on nadir imagery",
+  "near-chance orientation estimation / no cross-view reasoning",
+  "small catastrophic forgetting (-1.8 Decision Index)"
+ ],
+ "notes_for_review": "First systematic test of a general open decision model (d3-flash) on Earth observation, with a same-backbone control (Qwen3.5-9B read via its LM-head rows on identical prompts) that isolates the effect of decision training, plus a LoRA adaptation (EO-Jev). Evidence is fairly careful: 30 settings, perceptual-hash de-duplication, time/space-separated fMoW splits, paired bootstrap CIs and CircularEval option-order tests; but it is one training run, specialists are scored best-of option-probability vs generation mode, and the per-question deferral threshold shown in Figure 2 is not evaluated. Specialist ECE is computed from prefilled option probabilities that specialists were not built to produce, so the calibration advantage over specialists is partly an artefact of the interface; speed figures use 160-question samples per row and report throughput, not monetary cost. The 'equal supervision' framing is loose, since some specialists (e.g. TerraScope on DisasterM3) were not trained on the benchmark split, and the RQ3 TL;DR on p.8 is garbled."
+}

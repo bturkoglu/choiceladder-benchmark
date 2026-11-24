@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2610.26325",
+ "title": "Typed Decision Models under Prevalence Shift and Label Budgets: Decision Training, Calibration, and Implicit Priors",
+ "authors": [
+  "Abdul Rahman Iqbal",
+  "Muhammad Fawad Nasim",
+  "Amir Saleem"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, Cloudflare API typesafe/jev)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tev1-4B (togethercomputer/Tev1-4B-experimental)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Nimble-9B (bespokelabs/Bespoke-Nimble-9B, original-2676 release, LoRA)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (intent routing for assistants, financial sentiment, content moderation/hate speech, question type)",
+ "tasks_benchmarks": [
+  "CLINC150 (in-scope, fixed label groups K=18-19)",
+  "HWU64 (fixed label groups K=21-22)",
+  "Financial PhraseBank (FPB, 50% agreement)",
+  "HateXplain",
+  "TREC-6",
+  "simulated Dirichlet prevalence shift (alpha 10, 1, 0.1)",
+  "label-budget learning curves (100 to full training set)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With only a LoRA adapter separating them, Nimble-9B was better calibrated than its base Qwen3.5-9B on intent tasks but 12 Macro-F1 points worse on financial sentiment; Jev's extra calibration loss under moderate shift versus fine-tuned DeBERTa was at most about one point on average.",
+  "page": "25",
+  "quote": "Nimble-9B was better calibrated than Qwen3.5-9B on intent tasks and 12 Macro-F1 points worse on financial sentiment"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Under matched prompt, readout and precision, Nimble-9B is 12.0 Macro-F1 points below its own backbone on FPB.",
+   "page": "11",
+   "quote": "Nimble-9B’s Macro-F1 is 12.0 points below its base"
+  },
+  {
+   "claim": "Tev1-4B's 10-point FPB gain over Qwen3.5-4B comes from the prompt format, whereas the Nimble-9B loss persists across formats and in bf16.",
+   "page": "13",
+   "quote": "The Tev1-4B gain on FPB is a prompt-format effect; the Nimble-9B loss is not (exploratory)."
+  },
+  {
+   "claim": "The authors do not read the shift tests as showing Jev is more fragile than a trained classifier; the difference is small.",
+   "page": "15",
+   "quote": "We therefore do not treat RQ2 as evidence that Jev is more fragile under shift than a trained classifier; the robust conclusion is that the difference is small."
+  },
+  {
+   "claim": "Label-free EM with Jev's implicit prior helps modestly, while labelled BCTS+EM recalibration reduces calibration error far more.",
+   "page": "16",
+   "quote": "on HateXplain, Jev’s mean ECE under shift falls from 0.271 to 0.254, whereas bias-corrected temperature scaling followed by EM, which needs development labels, reaches 0.071."
+  },
+  {
+   "claim": "Full-data DeBERTa-v3-large does not clearly overtake Jev on CLINC150 within the gold label's intent group.",
+   "page": "18",
+   "quote": "On CLINC150 it is not reached: with the full 14,939 training examples, about 100 per class, DeBERTa-v3-large is +0.4 points above Jev ([−0.07, 0.8])."
+  },
+  {
+   "claim": "A QLoRA adapter on Qwen3.5-4B trained on 100 labels already beats Jev on FPB and HateXplain.",
+   "page": "18",
+   "quote": "Qwen3.5-4B fine-tuned with QLoRA on 100 labels is above Jev on FPB (+8.5, [5.2, 11.9]) and HateXplain (+7.0, [4.4, 9.5])."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one commercial TDM in one version is tested.",
+   "page": "23",
+   "quote": "We test one commercial TDM in one version, which limits how far the Jev results generalise."
+  },
+  {
+   "text": "Significant FPB shift results may be an artefact of the single fixed set of 50 target priors.",
+   "page": "23",
+   "quote": "The significant FPB results for PA1 and PA2 may therefore reflect the particular prior set as much as a property of Jev."
+  },
+  {
+   "text": "Shift is simulated by resampling, so label-shift assumptions hold by construction; real shifts would be harder.",
+   "page": "23",
+   "quote": "Real deployments also change p(x | y) (covariate or concept shift), under which prior correction can fail; our results are therefore an optimistic case for prior correction."
+  }
+ ],
+ "failure_modes_found": [
+  "decision training can hurt the backbone on some tasks (Nimble-9B on FPB, neutral sentences moved to positive)",
+  "apparent TDM gains can be prompt-format artefacts that handicap the base model",
+  "overconfidence and miscalibration on low-accuracy tasks (HateXplain, FPB)",
+  "label bias in the implicit prior (e.g. hate speech over-predicted)",
+  "API non-determinism: Jev probability vectors differ across repeated calls",
+  "exact-zero probabilities on the gold label (0.4-7% of examples), which EM cannot repair",
+  "large threshold excess risk under individual strong shifts (up to 22 points for Jev on HateXplain)",
+  "high confidence on misrouted examples when the gold label is not offered",
+  "content-free calibration ill-posed for Jev"
+ ],
+ "notes_for_review": "Independent (non-vendor) evaluation of Jev, Tev1-4B and Nimble-9B with same-backbone pairs under identical prompts and letter-logit readout, plus controlled prevalence shift, implicit-prior EM correction and label-budget curves; the Nimble-9B vs Qwen3.5-9B pair is the cleanest isolation of decision training in the literature so far. Evidence quality is high: 35 Holm-corrected paired-bootstrap tests frozen and hashed before final runs, extensive exploratory checks, released per-example probabilities; however, the protocol freeze is internal (hash files, not an external registry), FPB test data were touched in pre-freeze pipeline checks, and Jev results rest on a single full run of a non-deterministic API. Readout is mixed (Jev API black box; open TDMs and bases via candidate-letter logits), so 'readout: other'. All decisions are within-group candidate sets with gold label always present, so absolute numbers overstate deployment accuracy on many-intent tasks; full-data DeBERTa has the highest Macro-F1 everywhere, while Jev leads among zero-shot systems."
+}

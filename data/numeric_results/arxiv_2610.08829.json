@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2610.08829",
+ "results": [
+  {
+   "model": "Jev-Direct (jev-1.13.0)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 56.24,
+   "page": "6",
+   "quote": "Jev-Direct Direct 56.24 52.40 68.30 68.51 11.41 52.47 52.28 21.06 83.67 83.61 79.57 70.71 64.00 61.80 93.30 92.90"
+  },
+  {
+   "model": "Jev-Direct (jev-1.13.0)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 52.4,
+   "page": "6",
+   "quote": "Jev-Direct Direct 56.24 52.40 68.30 68.51 11.41 52.47 52.28 21.06 83.67 83.61 79.57 70.71 64.00 61.80 93.30 92.90"
+  },
+  {
+   "model": "Emo-Jev-D (λ = 0.5, on jev-1.13.0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 55.25,
+   "page": "6",
+   "quote": "Emo-Jev-D Decomposed 55.25 51.87 67.43 67.60 10.71 52.15 54.86 21.53 81.63 81.61 76.71 68.08 64.00 60.94 92.70 92.21"
+  },
+  {
+   "model": "Emo-Jev-D (λ = 0.5, on jev-1.13.0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 51.87,
+   "page": "6",
+   "quote": "Emo-Jev-D Decomposed 55.25 51.87 67.43 67.60 10.71 52.15 54.86 21.53 81.63 81.61 76.71 68.08 64.00 60.94 92.70 92.21"
+  },
+  {
+   "model": "Emo-Jev-SC (M = 3, seed 42, on jev-1.13.0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 57.42,
+   "page": "6",
+   "quote": "Emo-Jev-SC SC 57.42 53.55 68.51 68.60 12.18 42.00 51.81 20.84 83.93 83.85 76.64 68.15 66.00 63.53 92.80 92.34"
+  },
+  {
+   "model": "Emo-Jev-SC (M = 3, seed 42, on jev-1.13.0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 53.55,
+   "page": "6",
+   "quote": "Emo-Jev-SC SC 57.42 53.55 68.51 68.60 12.18 42.00 51.81 20.84 83.93 83.85 76.64 68.15 66.00 63.53 92.80 92.34"
+  },
+  {
+   "model": "Emo-Jev-D decomposition only (λ = 1)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 45.84,
+   "page": "6",
+   "quote": "SST-5 52.40 45.84 51.87"
+  },
+  {
+   "model": "Emo-Jev-SC (M = 1, mean of seeds 42–46)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 52.94,
+   "page": "6",
+   "quote": "SST-5 52.94 52.73 52.74 53.03"
+  },
+  {
+   "model": "Emo-Jev-SC (M = 3, mean of seeds 42–46)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 52.73,
+   "page": "6",
+   "quote": "SST-5 52.94 52.73 52.74 53.03"
+  },
+  {
+   "model": "Emo-Jev-SC (M = 5, mean of seeds 42–46)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 52.74,
+   "page": "6",
+   "quote": "SST-5 52.94 52.73 52.74 53.03"
+  },
+  {
+   "model": "Emo-Jev-SC (M = 10, full inventory)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "SST-5",
+   "subset": "test, 2,210",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 53.03,
+   "page": "6",
+   "quote": "SST-5 52.94 52.73 52.74 53.03"
+  }
+ ]
+}

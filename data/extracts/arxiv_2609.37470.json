@@ -1,0 +1,132 @@
+{
+ "key": "arxiv_2609.37470",
+ "title": "Probability Contracts: Accuracy, Coherence, and Decisions Across LLM Interfaces",
+ "authors": [
+  "Han Chen",
+  "Yingrui Li"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (Noul/Event and Choice interfaces)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B (rank-16 LoRA adapter + pointer decision head)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B lineage (exact base variant unclear)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (synthetic finite-world probabilistic reasoning with exact posteriors)",
+ "tasks_benchmarks": [
+  "Probability contracts benchmark: 1,000 finite worlds, 12 requests per root (11,913 eligible), 10 probability relations",
+  "400-root headroom cohort (secondary)",
+  "200-world cross-family subset with Mistral-7B-Instruct-v0.3 and OLMo-2-1124-7B-Instruct (likelihood and generated-JSON readouts)",
+  "Qwen3.5-4B reasoning-budget diagnostic (16 worlds, exploratory)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,000 exact-posterior worlds, Kev-4B has the lowest canonical posterior error (TV 0.2350) versus Jev 0.2677, Qwen3.5-4B posttrained 0.3202 and base 0.3740, but no configuration passes the coherence criterion and Jev's Event and Choice interfaces change the binary action on 32.8% of pairs at defer cost 0.10.",
+  "page": "13",
+  "quote": "Kev has the lowest aggregate canonical TV: 0.2350, compared with 0.3740 for base, 0.3202 for posttrained, and 0.2677 for Jev (Appendix Table 8)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The Kev-versus-Jev accuracy ordering is not uniform: each has lower canonical TV in four of eight generator-encoding strata.",
+   "page": "14",
+   "quote": "Kev and Jev each have lower canonical TV in four of the eight strata (Appendix Table 16); one Jev advantage is near a tie, 0.1858 versus 0.1866."
+  },
+  {
+   "claim": "Equivalent binary Event and Choice requests change the action at defer cost 0.10 on 14.9% of roots for Kev, 34.2% for posttrained Qwen, and 32.8% for Jev.",
+   "page": "5",
+   "quote": "on 14.9% of roots for Kev, 34.2% for Posttrained, and"
+  },
+  {
+   "claim": "Disagreement between interfaces certifies only part of the true error: 52% of mean pair error for Jev and 11% for Kev.",
+   "page": "21",
+   "quote": "For Jev, the absolute-error lower bound accounts for 0.522 of mean pair error; for Kev, 0.107."
+  },
+  {
+   "claim": "No configuration, including both decision models, meets the prespecified validity and relation pass-rate criterion.",
+   "page": "17",
+   "quote": "Applying the same specified validity threshold, relation tolerances, and lower-bound rule to all four complete configurations found that none met the broad conjunction (Table 10)."
+  },
+  {
+   "claim": "Kev's event and complement probabilities sum to more than one on every pair, a systematic coherence violation.",
+   "page": "18",
+   "quote": "Every Kev and posttrained pair has excess mass; the posttrained median is 1.8151, with range 1.5743–1.9150."
+  },
+  {
+   "claim": "Jev assigns zero probability to possible outcomes in some reports, producing infinite log loss.",
+   "page": "14",
+   "quote": "Jev has 20 infinite expected and 5 infinite realized log losses among its 990 valid roots."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Possible overlap between Kev's training suites and benchmark-equivalent worlds was not audited.",
+   "page": "13",
+   "quote": "We have not established whether the released training suites contain benchmark-equivalent worlds."
+  },
+  {
+   "text": "Results concern synthetic four-cell finite worlds and the specified decision costs only.",
+   "page": "13",
+   "quote": "The evidence concerns these finite-world configurations and their specified decision costs."
+  },
+  {
+   "text": "Bootstrap intervals cover sampling over worlds, not repeated API collection or other model families.",
+   "page": "21",
+   "quote": "They quantify sampling over these worlds, not repeated API collection or generalization to model families."
+  }
+ ],
+ "failure_modes_found": [
+  "interface sensitivity: equivalent Event vs Choice requests cross decision thresholds (Jev 32.8% action changes at c=0.10)",
+  "complement incoherence / excess affirmative mass (Kev mean p(A)+p(notA) = 1.51)",
+  "option-permutation and opaque-key sensitivity",
+  "zero mass on possible outcomes (Jev, infinite log loss)",
+  "simplex-validation failures in served outputs (Jev 62 rejected responses)",
+  "non-deterministic exact repeats (Jev only 745/1,000 repeat pairs within 0.02)",
+  "miscalibration against exact posterior (Jev exact-q gap 0.1952)",
+  "decision loss above always-defer at c=0.10 for both Kev (0.1090) and Jev (0.1336)",
+  "bounded-reasoning arms produced no valid reports within the 160-token cap"
+ ],
+ "notes_for_review": "Builds a synthetic benchmark with exact finite-world posteriors so per-case probability error, coherence across equivalent requests, and reject-option decision loss can be scored together; it compares two decision models (hosted Jev-1.13.0, open-weight Kev-4B) against Qwen3.5-4B answer-token likelihood readouts, with Mistral/OLMo in an appendix. Statistical reporting is careful (stratified root bootstrap, explicit validity accounting, failures counted as deferral), and the authors mark which analyses were fixed before collection and which are post hoc; prespecification was internal rather than a public preregistration. Both decision models score worse than always-defer at the primary cost, partly because the primary cohort has little decision headroom (oracle gain 0.0103), and one Jev revision and Qwen-lineage local models limit generality. The authors are independent researchers and report heavy generative-AI assistance in analysis and drafting."
+}

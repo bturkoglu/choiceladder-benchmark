@@ -1,0 +1,113 @@
+{
+ "key": "10.17605_osf.io_w4pzq",
+ "title": "Eligibility Criteria in Oncology Trials, 2000–2025: A Full-Census Classification Study With Policy Evaluation and Patient-Impact Conversion",
+ "authors": [],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev jev-1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decisions gemini-decision-1 (Google)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "clinical (oncology trial registry eligibility criteria)",
+ "tasks_benchmarks": [
+  "Classification of eligibility criteria of 91,014 ClinicalTrials.gov interventional oncology trial records (start 2000–2025) on one screening question plus ten prespecified restriction items",
+  "Human-adjudicated validation sample of 800 records (500 era-stratified random; 300 enriched for discordant and rare-label records)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results yet: this is a registered protocol planning to classify a frozen snapshot of 91,014 trial records with two decision models and validate against 800 human-adjudicated records.",
+  "page": "abstract",
+  "quote": "frozen snapshot of 91,014 records pulled 2026-11-18"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Two existing non-generative decision models from different vendors classify every record on the same typed questions.",
+   "page": "abstract",
+   "quote": "Classification uses two independent non-generative decision models (Jev, TypeSafe AI, jev-1.13.0; Gemini Decisions, Google, gemini-decision-1) answering identical typed questions"
+  },
+  {
+   "claim": "Labels are accepted automatically only where both models agree with high probability; the rest is queued.",
+   "page": "abstract",
+   "quote": "records on which both models agree at probability ≥0.9 form the agreement zone."
+  },
+  {
+   "claim": "The registered accuracy hypothesis is a sensitivity of at least 0.95 for the guidance-targeted items against human labels.",
+   "page": "abstract",
+   "quote": "The two-model agreement pipeline will achieve sensitivity ≥0.95 against the human reference standard for the primary (targeted) items in the validation sample."
+  },
+  {
+   "claim": "Census prevalence estimates will be corrected for measured misclassification.",
+   "page": "abstract",
+   "quote": "Primary census estimates use agreement-zone labels corrected by item-specific validation sensitivity/specificity (Rogan–Gladen)."
+  },
+  {
+   "claim": "Items failing the sensitivity target are handled by a prespecified fallback rule.",
+   "page": "abstract",
+   "quote": "Item failure rule: if an item's validation sensitivity is below 0.95, fallbacks in prespecified order"
+  },
+  {
+   "claim": "Question wording and the agreement threshold were tuned on a 200-record pilot before registration.",
+   "page": "abstract",
+   "quote": "A pilot classification of 200 records was performed before registration to calibrate question wording and the agreement threshold; pilot results are reported in the attached protocol."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Authors had already accessed some of the data before registration.",
+   "page": "abstract",
+   "quote": "At least some of the data that will be used for this analysis plan has been accessed and observed by the authors."
+  },
+  {
+   "text": "The record count differed between the count and the frozen pull on the same day because of registry updates.",
+   "page": "abstract",
+   "quote": "91,009 records when counted on 2026-11-18, and 91,014 records in the frozen snapshot pulled the same day (registry updates between count and pull)."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A preregistered applied protocol that uses two closed decision-model APIs as a dual-annotator pipeline with a high-agreement zone, human validation, and Rogan–Gladen correction; no results are reported yet, so it provides design evidence only. The design is careful (pinned model versions, blinded adjudicators, prespecified sensitivity target and fallback rule, Wilson CIs), but threshold and wording were tuned on a pre-registration pilot. Authors are not listed in the record; vendor involvement is explicitly denied. It links to a companion multi-domain methods benchmark and an imaging-AI validation registration (OSF AQ8NT), which may be separate survey records.",
+ "evidence_level": "abstract_only"
+}

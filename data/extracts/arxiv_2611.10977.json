@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2611.10977",
+ "title": "DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback",
+ "authors": [
+  "Minhyeong Yu",
+  "Wonduk Seo",
+  "Seunghyun Lee"
+ ],
+ "date": "2026-11-07",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "PPLX Decider v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "BFCL single-turn Python (3,035 cases, AST metric)",
+  "API-Bank first-call (156 cases, 53-API catalog, exact match)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as verifier, DM-Call raises BFCL accuracy for gpt-5-nano from 64.12% to 74.63% (+10.5 points over Direct) and gives the highest BFCL accuracy for all four generators, but gains for strong generators are small (e.g. 88.25 to 88.56 for claude-sonnet-5.5).",
+  "page": "3",
+  "quote": "(+10.5 percentage points over Direct)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On API-Bank, DM-Call's gains are smaller and some baselines beat it on individual generators.",
+   "page": "3",
+   "quote": "gains are more limited, with DM-Call achieving competitive results"
+  },
+  {
+   "claim": "All ablation variants beat Direct by 8.9 to 10.2 points on BFCL with gpt-5-nano.",
+   "page": "4",
+   "quote": "rect by 8.9–10.2 percentage points."
+  },
+  {
+   "claim": "Keeping only the latest rejection instead of the full history lowers call accuracy by 1.3 points.",
+   "page": "4",
+   "quote": "1.3 points, highlighting the benefit of retaining earlier verification"
+  },
+  {
+   "claim": "For generators that rarely need repair, the choice of feedback representation changes accuracy by at most 0.1 points.",
+   "page": "4",
+   "quote": "ences among the representations remain within 0.1 points."
+  },
+  {
+   "claim": "Raising the repair budget from 3 to 10 adds 1.8 points of accuracy but p95 latency grows from 9.7 s to 24.3 s.",
+   "page": "4",
+   "quote": "by only 1.8 points, while p95 latency rises from 9.7 to 24.3 s."
+  },
+  {
+   "claim": "At r = 3, DM-Call has a mean latency of 4.0 s, slower than Direct but faster than the multi-agent baselines.",
+   "page": "4",
+   "quote": "2.6 s for Direct, 6.1 s for PF-FC, and 10.5 s for MAD-FC."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "API-Bank evaluation is first-call exact match only and contains no no-call negatives.",
+   "page": "3",
+   "quote": "API-Bank uses first-call exact match without no-call negatives."
+  },
+  {
+   "text": "16 BFCL live-relevance cases were excluded.",
+   "page": "3",
+   "quote": "We exclude 16 live-relevance cases that test only whether a call is made."
+  },
+  {
+   "text": "An initial no-call output is returned without any verification or repair.",
+   "page": "2",
+   "quote": "no-call, DM-Call returns it without verification or repair and marks"
+  }
+ ],
+ "failure_modes_found": [
+  "small or no gains for strong generators",
+  "underperforms some baselines on API-Bank",
+  "repeated failed repairs before success (case d)",
+  "initial no-call candidates bypass verification",
+  "higher cost and latency than direct generation"
+ ],
+ "notes_for_review": "Uses existing decision models (Jev, PPLX Decider) as yes/no verifiers of function choice and arguments, with cumulative feedback for repair; the clearest gain is for the weakest generator (gpt-5-nano), while gains for strong generators are within about 0.3 points and API-Bank results are mixed. Evidence is three-run means with s.d. but no significance tests, and the repair budget r*=3 and the 0.5 threshold appear to be chosen on the same BFCL evaluation data, with no calibration check of the verifier probabilities. Oddities: the PDF keeps ACM template placeholders (2018, Woodstock), and the PPLX Decider (27B) is cited as reference [1], which points to Bespoke Labs' Nimble 9B, so the verifier's identity and size should be checked. Short 4-page preprint, not peer reviewed; DM-Call costs about 3x Direct for gpt-5-nano but less than the multi-agent baselines."
+}

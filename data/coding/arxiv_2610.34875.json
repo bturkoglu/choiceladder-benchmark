@@ -1,0 +1,28 @@
+{
+ "key": "arxiv_2610.34875",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "HealthBench",
+  "BiGGen Bench",
+  "ELLIPSE",
+  "SummEval",
+  "JudgmentBench",
+  "QAGS-CNN",
+  "QAGS-XSUM",
+  "Feedback Collection",
+  "HelpSteer",
+  "HelpSteer2",
+  "HelpSteer3"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

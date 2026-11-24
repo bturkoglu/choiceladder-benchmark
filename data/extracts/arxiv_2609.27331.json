@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2609.27331",
+ "title": "JEV-Star: Fast, Low-Cost StarCraft II Control with Language-Model Planning",
+ "authors": [
+  "Weiyu Ma",
+  "Liangbing Zhao",
+  "Yongcheng Zeng",
+  "Jian Zhao"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JEV 1.13 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (real-time game control: StarCraft II macro and multi-unit micromanagement)",
+ "tasks_benchmarks": [
+  "StarCraft II full game, Protoss vs built-in Zerg AI on AltitudeLE (Lv2, Lv5, Lv6, Lv7, Lv8 stress test)",
+  "SMAC-Hard micromanagement, 35 maps x 3 episodes per method (105 episodes)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "1 JEV-only full game and 4 combined full games (2 seeds at Lv7); 3 episodes per micro map with one shared plan per map",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "JEV used for action selection with GPT-6 planning won four full games at Lv5–Lv7, two of them at Lv7, with a median JEV response time of 0.422 s, and raised mean micro enemy elimination from 16.50% to 37.69% (wins 3 to 7 of 105) compared with JEV alone.",
+  "page": "1",
+  "quote": "The combined system wins four full games at Lv5–Lv7, including two Lv7 victories with different seeds, while retaining a median JEV response time of 0.422 seconds."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "JEV action selection stays below one second: the median is 0.406 s alone and 0.422 s with planning in macro control.",
+   "page": "12",
+   "quote": "JEV latency is 0.406 seconds for standalone macro control and 0.422 seconds with planning;"
+  },
+  {
+   "claim": "Almost all model cost per full game comes from the GPT-6 planner, not from JEV.",
+   "page": "13",
+   "quote": "JEV accounts for USD 0.1499 per game and GPT-6 for USD 3.5604: planning contributes 96.0% of the total."
+  },
+  {
+   "claim": "Used alone, the JEV controller never saved enough minerals to expand, so the expansion option never appeared in its candidate set.",
+   "page": "10",
+   "quote": "Across 1,024 requests, the largest observed mineral balance is 335, below the 400 required for a Nexus."
+  },
+  {
+   "claim": "With persistent planning, the rapid attack-to-retreat reversals seen in the JEV-only game disappear.",
+   "page": "11",
+   "quote": "None of the four combined-system wins contains a reversal within that interval"
+  },
+  {
+   "claim": "In micromanagement, JEV seldom moves away from melee pressure while its weapon is on cooldown.",
+   "page": "12",
+   "quote": "among 930 decisions with a long weapon cooldown, nearby melee pressure, and an available movement endpoint that increases separation, 794 continue attacking and only 63 choose such a separating endpoint."
+  },
+  {
+   "claim": "JEV often picks a healing target again after that target was already rejected.",
+   "page": "12",
+   "quote": "Among 378 subsequent decisions that expose a previously rejected healing target together with an alternative legal target, 243 repeat the previous target."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Candidate descriptions and execution handling also changed between the two controllers, so the planner's contribution is not isolated by an ablation.",
+   "page": "4",
+   "quote": "Candidate descriptions and execution handling also improved between the two controllers; these experiments measure the implemented systems rather than an isolated planner ablation."
+  },
+  {
+   "text": "The sample is too small to show that the system is reliable.",
+   "page": "14",
+   "quote": "Four successful macro games and three micro episodes per map cannot establish broad reliability."
+  },
+  {
+   "text": "Win counts in the battle maps stay low.",
+   "page": "14",
+   "quote": "Low battle win counts remain a material weakness."
+  }
+ ],
+ "failure_modes_found": [
+  "myopic one-step selection: cannot save for a future purchase without an external plan",
+  "attack/retreat oscillation without persistent posture",
+  "poor cooldown kiting (keeps attacking under melee pressure)",
+  "repeats previously rejected healing targets; no joint target allocation",
+  "higher enemy elimination often not converted into wins (98 of 105 combined episodes lost)",
+  "loss to the Lv8 opponent, which has a vision advantage"
+ ],
+ "notes_for_review": "This is an application study that uses the closed JEV 1.13 decision model as a fast categorical action selector in StarCraft II, with GPT-6 as an occasional planner. The only comparison is JEV-only against JEV + GPT-6. That measures what the planner adds; it does not compare JEV with a generative LLM or any other selector on the same decisions, and the two controllers also differ in their adapters. The evidence is thin: 1 vs 4 full games against unmatched opponents, and 3 episodes per micro map that share one plan, with no statistical tests. JEV returns a confidence value (e.g., 0.83), but calibration is not evaluated. The latency and cost figures are logged carefully, and the costs are estimates at standard API rates."
+}

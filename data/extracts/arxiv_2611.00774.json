@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.00774",
+ "title": "Decision-Centric Research: A Calibrated Decision Model and Benchmark for Scientific Agents",
+ "authors": [
+  "Shaoning Zeng",
+  "Wen Huang",
+  "Xinzhong Zhu",
+  "Yi Duan",
+  "Jianhang Zhou",
+  "Jianping Gou"
+ ],
+ "date": "2026-10-31",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "DCRM (state-aware), own model",
+   "access": "own",
+   "params": "0.6B (also 1.7B and 4B variants)",
+   "base_model": "Qwen3-0.6B-Base (Qwen3-1.7B, Qwen3-4B for size variants)"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "science (research decisions of scientific agents; agents/tool gating and escalation)",
+ "tasks_benchmarks": [
+  "RD-Bench (2,000 rule-generated cases, 10 decision types, held-out research-domain split)",
+  "exploratory three-type benchmark (Research stage, Evidence sufficiency, Next action; 150 test cases)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the held-out-domain RD-Bench test split, the 0.6B DCRM (state-aware) reaches 89.4% Top-1 accuracy versus 27.8% for a question-only DCRM trained the same way and 36.4% for DeepSeek-V4.1-Flash.",
+  "page": "9",
+  "quote": "achieves 89.4% Top-1 accuracy, compared with 27.8%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Giving the LoRA-tuned 0.6B model the full Research State raises ten-type Top-1 accuracy from 27.8% (question-only) to 89.4%.",
+   "page": "5",
+   "quote": "rises from 27.8% for DCRM (question-only) to 89.4%"
+  },
+  {
+   "claim": "The state-aware model beats DeepSeek-V4.1-Flash (36.4%) by 53.0 points; DeepSeek was run once in reasoning mode with no task training.",
+   "page": "5",
+   "quote": "Its advantage over DeepSeek-V4.1-Flash (36.4%)"
+  },
+  {
+   "claim": "Against DeepSeek-V4.1-Flash, the decision model is higher in all 30 type-seed comparisons, with 28 significant unadjusted and 26 after Holm correction.",
+   "page": "6",
+   "quote": "observed Top-1 in all 30 paired comparisons, with 28"
+  },
+  {
+   "claim": "Split-conformal prediction sets at nominal 0.95 contain 1.515 candidates on average at 97.1% empirical coverage, versus 3.557 for the question-only model.",
+   "page": "9",
+   "quote": "prediction sets containing 1.515 candidates"
+  },
+  {
+   "claim": "LoRA adaptation of Qwen3-4B with the same candidate-token readout lifts Top-1 on three types from 18.7% to 57.3%.",
+   "page": "8",
+   "quote": "Qwen3-4B Top-1 accuracy from 18.7% (28/150) to 57.3%"
+  },
+  {
+   "claim": "The 0.6B model's GPU forward pass takes about 13 ms per decision (tokenization excluded), versus about 5.4 s end-to-end for the API model.",
+   "page": "8",
+   "quote": "The 0.6B run records a mean of 13.146 ms"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Labels come from programmatic rules; an independent blind model matched them only at near-random rate, so the benchmark measures agreement with the rule generator.",
+   "page": "5",
+   "quote": "These counts describe agreement between"
+  },
+  {
+   "text": "The cost comparison excludes input-token charges, training, idle capacity and serving overhead.",
+   "page": "9",
+   "quote": "idle capacity and serving overhead are excluded from this"
+  },
+  {
+   "text": "The six-type subset analysis was chosen post hoc.",
+   "page": "5",
+   "quote": "A post-hoc analysis considered the six"
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration on harder types (Research stage ECE 0.371 with 0.300 accuracy in exploratory run)",
+  "low accuracy on the exploratory three-type benchmark (0.58) not improved by scaling 0.6B to 4B",
+  "unequal comparison: rule-trained model vs untrained zero-shot API model",
+  "rule-generated labels with weak agreement to independent judgment (0.250 vs 0.230 random)",
+  "conformal coverage on some types below nominal (Research stage 0.927)"
+ ],
+ "notes_for_review": "Builds a small LoRA-tuned decision model that reads one forward pass over candidate-token logits and adds split-conformal prediction sets, evaluated on a new rule-generated research-decision benchmark. The statistics are careful (three seeds, exact McNemar with Holm, paired bootstrap CIs, held-out domain split, train/test text disjointness, a leaking metadata field excluded), but the core comparison pits a model trained on the generator's rules against an untrained API model on labels that an independent blind model matched only at near-chance rate, so the 89.4% vs 36.4% gap mainly shows that the rules are learnable, not that the model makes better research decisions. Latency comparison mixes local GPU forward time (tokenization excluded) with API end-to-end time; candidate order is randomized but sensitivity to it is not tested, and no code or data link is given in the text."
+}

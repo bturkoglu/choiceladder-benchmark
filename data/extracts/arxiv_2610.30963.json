@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.30963",
+ "title": "ReDence: A Hybrid Agentic and System One-Model Framework for Rapid, Evidence-Grounded Detection of Social Engineering Scams",
+ "authors": [
+  "Jaishnoor Kaur",
+  "Josef Horáček",
+  "Ian Waskom",
+  "Sayak Saha Roy"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Tev1-4B (Tev1 4B Experimental, fine-tuned as the 'Decider')",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Tev1-4B"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "security: social-engineering scam website detection; agents/tool gating (browser action selection, evidence assessment, continue/stop control)",
+ "tasks_benchmarks": [
+  "Own BBB Scam Tracker test set: 1,551 scam + 1,500 benign websites, 12 categories (5 held out from training)",
+  "Report quality: Evidence Coverage (EC) and Auditable Evidence Coverage (AEC) judged by two coders on 60 malicious + 60 benign sites",
+  "Live deployment on Certstream URL stream, 2026-10-01 to 2026-10-28 (552,809 accessible sites investigated)",
+  "Comparison of found scams against Google Safe Browsing, Microsoft SmartScreen, Malwarebytes Browser Guard, Norton Safe Web, and hosting-provider takedowns"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the 3,051-site test set the full ReDence system (Qwen3.5-4B Investigator + Tev1-4B Decider) reached F1 0.97 (accuracy 0.96) versus 0.82 for the 27B Mentor and 0.82 for ScamFerret with GPT-4.1, with a median of 43.8 s per site versus 194 s for Mentor.",
+  "page": "9",
+  "quote": "achieves an F1 score of 0.97, substantially outperforming"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "In the teacher (Mentor, Qwen3.5-27B) runs, most runtime went to routine decisions such as tool selection, evidence assessment and investigation control.",
+   "page": "5",
+   "quote": "per website. Notably, 68% of aggregate runtime is spent"
+  },
+  {
+   "claim": "The Decider is trained on single decision examples from Mentor trajectories and outputs only the chosen option label, not an explanation.",
+   "page": "8",
+   "quote": "return the selected option without generating an extended"
+  },
+  {
+   "claim": "With decisions delegated to the Tev1 Decider, decision-making fell to 14% of ReDence runtime versus 71% for Mentor; median time per site was 43.8 s versus 194 s.",
+   "page": "9",
+   "quote": "Decision-making accounts for only 14% of Re-"
+  },
+  {
+   "claim": "On the five scam categories held out from training, ReDence kept an F1 of 0.96 versus 0.82 for Mentor.",
+   "page": "9",
+   "quote": "held-out scam categories, achieving an F1 score of 0.96,"
+  },
+  {
+   "claim": "ReDence used 3.4 GB of GPU memory versus 33.8 GB for Mentor.",
+   "page": "9",
+   "quote": "GB of GPU memory, compared with Mentor’s 33.8 GB GPU"
+  },
+  {
+   "claim": "In a 28-day live deployment ReDence found 4,042 new scam sites in 17 categories, at least 71% of which none of four blocklists flagged.",
+   "page": "1",
+   "quote": "71% were missed by all four popular anti-scam blocklists"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Scam sites that hide evidence behind registration, external messaging platforms, or location-dependent content are not fully explored, causing false negatives.",
+   "page": "18",
+   "quote": "dependent workflows that ReDence cannot fully explore."
+  },
+  {
+   "text": "The report's confidence field is the model's expressed certainty, not a calibrated probability.",
+   "page": "5",
+   "quote": "rather than a calibrated probability [57]."
+  },
+  {
+   "text": "The framework was not yet released at the time of writing.",
+   "page": "2",
+   "quote": "Note: The framework is currently undergoing final"
+  }
+ ],
+ "failure_modes_found": [
+  "false negatives when fraud moves to WhatsApp/Telegram, sits behind registration, or appears only at later checkout stages",
+  "geo-dependent content hides malicious pages",
+  "false positives on new legitimate businesses with recent domains and sparse history",
+  "false positives on legitimate urgency-based promotions and third-party booking redirects",
+  "teacher model: repetitive investigative loops and duplicate tool calls leading to inconclusive verdicts",
+  "uncalibrated expressed confidence"
+ ],
+ "notes_for_review": "Uses an existing System One model (Tev1-4B) fine-tuned with QLoRA on decisions distilled from a 27B teacher to handle binary and multiple-choice steps inside a scam-investigation agent; the gains are reported for the whole system, and there is no ablation that isolates the Decider (e.g. 4B Investigator alone, or Decider replaced by generative choice), so the decision model's own contribution to accuracy is not measured. The 4B student beating its 27B teacher by 15 F1 points is odd given training used only the teacher's correct trajectories; teacher failures to finish (208 runs) partly explain it, and all results are single runs without confidence intervals (the chi-square tests concern blocklist coverage only). The test set is time-separated and includes held-out categories, which is a strength, but the readout mechanism of the Decider is not described, code is not yet released, and the pipeline includes a reCAPTCHA solver."
+}

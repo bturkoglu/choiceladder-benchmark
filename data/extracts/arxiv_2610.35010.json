@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.35010",
+ "title": "JevVLA: Jev-Inspired Energy-Based Adaptation for Vision-Language-Action Policies",
+ "authors": [
+  "Wei Wang",
+  "Wenqiao Zhang",
+  "Zheqi Lv",
+  "Zheng Dong",
+  "Yingjie Niu",
+  "Jiaqi Zhu",
+  "Jun Xiao",
+  "Chao Li",
+  "Yueting Zhuang"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": false,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JevVLA energy adapter (own; only conceptually inspired by Jev, Jev itself not used or evaluated)",
+   "access": "own",
+   "params": "79,817 trainable parameters per adapter",
+   "base_model": "none; standalone adapter over frozen policies (pi0.5, VIMA-200M, CLIPort, language BC)"
+  }
+ ],
+ "readout": "other",
+ "construction": "from_scratch",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "robotics / vision-language-action manipulation (candidate action selection and continuous action correction)",
+ "tasks_benchmarks": [
+  "MetaWorld MT50",
+  "VIMA L1",
+  "LanguageTable",
+  "LIBERO Plus",
+  "CLIPort"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 evaluation seeds averaged; single trained adapter per benchmark",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Compared with the frozen base policies, the adapter raises held-out task success by 1.28, 2.31, 1.60, 1.52 and 1.28 percentage points on MetaWorld MT50, VIMA, LanguageTable, LIBERO Plus and CLIPort.",
+  "page": "1",
+  "quote": "JevVLA improves task success over the respective matched base-policy controls by 1.28, 2.31, 1.60, 1.52, and 1.28 percentage points"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "One small energy network with the same architecture is used on all benchmarks, with separately trained weights for each benchmark.",
+   "page": "3",
+   "quote": "Each benchmark has fixed input/output encodings and independently trained weights, while the energy core remains identical, with 79,817 trainable parameters per adapter."
+  },
+  {
+   "claim": "The link to Jev is conceptual only; the robot energy model, the training objectives and the guidance mechanism are the authors' own.",
+   "page": "3",
+   "quote": "JevVLA draws on Jev’s public decision-interface concepts; its robotic action energy, training objectives, and gradient-guidance mechanism are developed independently."
+  },
+  {
+   "claim": "On CLIPort, learned selection beats the non-learned selection rules by roughly 1 to 3 points.",
+   "page": "13",
+   "quote": "JevVLA reaches 35.50%, a gain of 1.28 pp over Direct, 2.61 pp over the minimum-norm rule, and 2.17 pp over the nearest alternative."
+  },
+  {
+   "claim": "On CLIPort, the strongest tabular classifier baseline (TabM) trails JevVLA by 12 successes out of 1,800.",
+   "page": "17",
+   "quote": "On CLIPort, TabM is the strongest alternative in this set at 627/1,800. JevVLA obtains 639/1,800, 12 more completed tasks than TabM."
+  },
+  {
+   "claim": "Most candidate replacements do not change the outcome; the net gain comes from 82 rescues against 59 harms.",
+   "page": "15",
+   "quote": "It changes the candidate in 1,316 of 1,800 cases (73.11%), but only 141 cases change their binary outcome."
+  },
+  {
+   "claim": "Gains are uneven across tasks: VIMA improves on 6 of 13 families and gets worse on 3.",
+   "page": "11",
+   "quote": "VIMA improves on six of 13 families, is unchanged on four, and decreases on three."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's internal model cannot be reproduced from the public materials, so the paper borrows only the interface idea.",
+   "page": "5",
+   "quote": "The public Jev materials do not provide a complete model and training recipe for reproduction"
+  },
+  {
+   "text": "Candidate selection can only be as good as the proposals and the candidate set it chooses from.",
+   "page": "4",
+   "quote": "However, finite-candidate selection remains limited by the proposal distribution and candidate set."
+  },
+  {
+   "text": "There is no LoRA or fine-tuning comparison, so the gain over a fine-tuned base policy is unknown.",
+   "page": "9",
+   "quote": "We omit an additional LoRA fine-tuning comparison because these base policies are already well trained for their benchmark task families"
+  }
+ ],
+ "failure_modes_found": [
+  "per-task regressions (MetaWorld faucet open -16 pp, coffee pull and stick pull -14 pp; CLIPort separating piles unseen colors -12 pp; VIMA rearrange_then_restore -7 pp)",
+  "LIBERO Plus background-texture perturbation decreases by 1.95 pp",
+  "59 harms (successes turned into failures) on CLIPort",
+  "aggregate gain disappears when global visual features are removed (70 rescues vs 70 harms)"
+ ],
+ "notes_for_review": "This is not a decision-model study. It is a robot-policy adapter (about 80k parameters, energy-based) that cites Jev's Choice/Score interface only as inspiration and never runs or evaluates Jev; it belongs in the survey at most as an example of borrowing the term. The gains are small (1.3–2.3 pp), each benchmark has a single trained adapter, there are no confidence intervals or significance tests, and per-task results are mixed. 'Success' here means robot task success rate, not classification accuracy, and the code is promised but not yet released."
+}

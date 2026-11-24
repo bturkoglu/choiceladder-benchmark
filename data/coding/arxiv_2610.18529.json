@@ -1,0 +1,33 @@
+{
+ "key": "arxiv_2610.18529",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "CARE",
+  "ESI",
+  "MIMIC-IV-ED",
+  "ICD-proxy",
+  "MedCalc",
+  "MedQA",
+  "MedXpertQA",
+  "MIMIC-CDM",
+  "SCT",
+  "MEDEC",
+  "MedVAL",
+  "RxSafe",
+  "CTG-21",
+  "VitalDB"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

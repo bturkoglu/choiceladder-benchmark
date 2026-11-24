@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2611.07896",
+ "title": "AffordJEV: Affordance Grounding by Confirming Candidate Regions",
+ "authors": [
+  "Jincheng Li",
+  "Yutian Zhang",
+  "Jianyu Zhang",
+  "Xinshun Wang",
+  "Mengyuan Liu"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "AffordJEV region-set judge (own model)",
+   "access": "own",
+   "params": "4B (101M updated via LoRA and new modules)",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Valen-4B (released and retrained)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown (retrained variant from Qwen3.5-4B)"
+  },
+  {
+   "name": "H2O-Lightning-4B (released)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevAny-4B-LoRA (released and retrained)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "robotics / embodied vision: affordance grounding (region selection)",
+ "tasks_benchmarks": [
+  "InstructPart (186-query in-domain validation set from held-out photos)",
+  "UMD novel/test (70 queries, zero-shot)",
+  "IIT-AFF test (90 queries, zero-shot)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under aligned operation words AffordJEV reaches 70.44 gIoU in domain versus 67.67 for retrained JevAny and 59.49 for Affordance-R1, leading ten of twelve columns across all eight methods.",
+  "page": "6",
+  "quote": "Across all eight methods, we lead ten of twelve columns."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Against the retrained native-head baselines, the purpose-built judge leads on eleven of twelve aligned columns with four times fewer requests.",
+   "page": "2",
+   "quote": "baselines on eleven of twelve aligned columns with four"
+  },
+  {
+   "claim": "Judging all candidates of a level in one pass cuts judge requests from 33.0 to 8.1 and encoded images from 99.1 to 8.1 per query.",
+   "page": "9",
+   "quote": "Judging a level in one pass reduces the judge to 8.1 requests and 8.1 encoded images per query, from 33.0 and 99.1 for a per-candidate interface"
+  },
+  {
+   "claim": "Removing evidence passing between hierarchy levels lowers in-domain gIoU from 70.44 to 65.69.",
+   "page": "6",
+   "quote": "this lowers gIoU from 70.44 to 65.69 in domain"
+  },
+  {
+   "claim": "The Yes-No answer-embedding readout is informative before any training, separating part candidates at AUROC 0.618 and picking the object extent in 61.0% of groups versus 33.3% chance.",
+   "page": "5",
+   "quote": "at AUROC 0.618 and picks the object extent in 61.0% of"
+  },
+  {
+   "claim": "Many chain-of-thought (Affordance-R1) failures locate the right place but over-predict extent: 38 of 124 sub-0.5 queries cover at least 70% of the target with at least twice its area.",
+   "page": "6",
+   "quote": "already cover at least 70% of the target but predict at least"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The operation-word alignment mapping is a human choice whose validity cannot be checked on the same sets; under original words retrained JevAny leads on UMD.",
+   "page": "9",
+   "quote": "The fixed mapping is a human choice, and its validity cannot be established on the same sets without circularity."
+  },
+  {
+   "text": "Ablations are single training runs.",
+   "page": "7",
+   "quote": "and the 0.70 spread among configurations, though each is a"
+  },
+  {
+   "text": "End-to-end latency is not reported; cost is measured for the judge only.",
+   "page": "9",
+   "quote": "We do not report end-to-end latency: the segmenter stages are shared by all judges in Tab. 1 and our measurement covers the judge only."
+  }
+ ],
+ "failure_modes_found": [
+  "over-acceptance of whole vessels on large contain/wrap-grasp queries (loses IIT-AFF cIoU)",
+  "overconfident judge keeps absolute confidence gate closed, so wrong object hypotheses are not revisited",
+  "sensitivity to operation wording / dataset annotation conventions",
+  "rejection of thin parts such as a telescopic suitcase handle"
+ ],
+ "notes_for_review": "New task-specific decision model: candidate regions enter a Qwen3.5-4B as pooled mask tokens, all candidates of a level are scored in one forward pass, and the score is the projection on the model's own Yes-No embeddings, trained with LoRA on about 30k framework-generated requests. Comparisons against retrained Valen and JevAny match base weights and optimiser settings but not supervision or steps (the authors' model sees extra tasks), margins are a few points, all results come from single runs with no CIs, and the main headline depends on a post-hoc but pre-fixed operation-word alignment. The in-domain InstructPart set is a validation split drawn from the same held-out photos used to fit temperatures, not the official test split; no code release is mentioned. Elephant-1 and Jev 1.14 are cited as similar direct-interface models but not evaluated; cost is reported as request and image counts, not wall-clock latency."
+}

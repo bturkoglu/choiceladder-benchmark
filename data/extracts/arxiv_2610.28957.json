@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2610.28957",
+ "title": "Scan or Index? Evidence Coverage, Answer Quality, and Cost in Long-Document RAG",
+ "authors": [
+  "Juan Terven",
+  "Diana-Margarita Córdova-Esparza",
+  "Julio-Alejandro Romero-González",
+  "Edgar Chavez-Urbiola",
+  "Juan Irving Vasquez",
+  "Julian Andres Ramirez-Bautista",
+  "Silvia L. Chaparro-Cárdenas",
+  "Gendry Alfonso-Francia"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ranking",
+  "categorical"
+ ],
+ "domain": "long-document retrieval for RAG / question answering (research articles, textbooks)",
+ "tasks_benchmarks": [
+  "QASPER (396 questions, 264 articles)",
+  "8 OpenStax textbooks (80 questions generated with GPT-Astra)",
+  "evidence coverage EC@5",
+  "RAGAS 0.4.3 Faithfulness and Answer Accuracy"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On textbooks, Hybrid + Jev retained the most reference evidence (94.1% EC@5), compared with 88.7% for a Jev full scan and 81.3% for OpenAI dense retrieval.",
+  "page": "1",
+  "quote": "On books, Hybrid + Jev achieves the highest observed evidence coverage (94.1%), compared with 88.7% for Jev full scan and 81.3% for OpenAI dense retrieval."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Full-document scans see every passage at first but lose relevant evidence during the later reduction rounds.",
+   "page": "1",
+   "quote": "Full scans examine every passage initially, yet later reduction steps can discard relevant evidence."
+  },
+  {
+   "claim": "Higher evidence coverage did not reliably give better answers; Hybrid + Decisions had the best book Answer Accuracy while recovering less evidence than Hybrid + Jev.",
+   "page": "1",
+   "quote": "Higher evidence coverage also does not consistently produce better answers: Hybrid + Decisions achieves the highest observed book Answer Accuracy among retrieval methods (0.892), despite recovering less reference evidence."
+  },
+  {
+   "claim": "Reranking a hybrid candidate pool is much faster than full scanning on books for all three decision models.",
+   "page": "6",
+   "quote": "Median reranking takes 1.72 s with Jev, 4.51 s with Decisions, and 54.69 s with local Clef. Full scans take 25.10 s, 63.36 s, and 23.3 min, respectively."
+  },
+  {
+   "claim": "Because dense indexes are reused, dense retrieval costs far less in API charges than the paid decision models over many queries.",
+   "page": "7",
+   "quote": "For 1,000 queries per book, OpenAI dense projects to US$0.01351 including preparation. Hybrid + Jev costs at least US$2.52 and Jev full scan at least US$64.43"
+  },
+  {
+   "claim": "QASPER cannot separate preselection from full scanning, because the hybrid pool almost always already holds the whole article.",
+   "page": "5",
+   "quote": "However, the hybrid candidate pool already contains the complete article in 395 of 396 questions, including 319 of the 320 answerable cases."
+  },
+  {
+   "claim": "The configurations that used decision models rarely abstained on unanswerable questions.",
+   "page": "9",
+   "quote": "On the 40 unanswerable QASPER questions, the six Jev, Decisions, and Clef configurations abstain in only 11–14 cases, compared with 17 for OpenAI dense"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The book evaluation is small and depends mostly on model-generated references and automated answer scoring.",
+   "page": "9",
+   "quote": "The book evaluation covers eight textbooks and relies largely on model-generated references and automated answer scores."
+  },
+  {
+   "text": "Latency results depend on deployments that differ in hardware, precision, concurrency and hosted service conditions.",
+   "page": "9",
+   "quote": "Latency reflects the tested deployments: hardware, precision, concurrency, and hosted service conditions differ across methods."
+  },
+  {
+   "text": "API cost leaves out local compute, so it is not the total operating cost.",
+   "page": "9",
+   "quote": "API charges exclude local computing resources, including Clef’s GPU use, so they do not represent total operating cost."
+  }
+ ],
+ "failure_modes_found": [
+  "evidence loss during hierarchical window reduction in full scans",
+  "retrieval failures on long books (Jev 4/80, Decisions 8/80 full scans)",
+  "weak abstention on unanswerable questions",
+  "very high full-scan latency (Clef median 23.3 min per book)",
+  "context-packing loss after retrieval",
+  "382 of 400 Clef timing repetitions incomplete"
+ ],
+ "notes_for_review": "This is an independent academic comparison of three decision models (Jev, OpenAI Decisions, Clef) used as passage selectors, against lexical, dense, hybrid and cross-encoder rerankers. It reports document-bootstrap CIs, failure accounting and API cost projections, and releases its code. All primary results come from single runs. The book questions and references were generated by GPT-Astra and the answers were judged by gpt-6.1-sol, with no human assessment. The no-evidence control scores 0.808 on books, so the book answer scores say little about whether retrieval helped. Decision models clearly improve evidence coverage on books, but answer gains are small, often within the CIs, and come with much higher latency and API cost."
+}

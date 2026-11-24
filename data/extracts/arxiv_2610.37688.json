@@ -1,0 +1,164 @@
+{
+ "key": "arxiv_2610.37688",
+ "title": "One Confidence Threshold, Unequal Coverage: Language Gaps in Typed Decision Interfaces and How Translating Inputs Reduces Them",
+ "authors": [
+  "Junwei Yao",
+  "Yongxi Zhou",
+  "Zike Yang",
+  "Zhijun Wang",
+  "Jianan Liu",
+  "Yanxian Chen",
+  "Wenbo Ye"
+ ],
+ "date": "2026-10-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "gpt-6-luna (OpenAI Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1 (snapshot microsoft-decision-1-20261009, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1 27B (pplx-decider-v1.1-27b-20261006, via OpenRouter)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-decider (Mapika/decider-2b)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-bosun (Hanno-Labs/bosun-v3.1-1.7b)",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-lumma (FrontiersMind/Lumma-fev-0.6b)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "laya-multilingual (convaiinnovations)",
+   "access": "open_weights",
+   "params": "about 0.3B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "MASSIVE intent classification (51 languages, 1,000 confirmatory + 150 exploratory items)",
+  "XNLI (15 languages, 300 items)",
+  "InjongoIntent (16 African languages, native requests with human or machine English translations)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With one 0.9 confidence threshold, on items answered correctly in both English and another language, the three interfaces handle the English version automatically 8.6–11.7 points more often on average (Holm-adjusted p < 0.001 for each).",
+  "page": "1",
+  "quote": "Even when a request is answered correctly in both English and another language, the English version clears the threshold more often, by 8.6–11.7 percentage points on average."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "When each language gets its own threshold fitted to 5% selective error, English's held-out coverage still exceeds the mean other language's by 17.3–18.9 points.",
+   "page": "5",
+   "quote": "English’s held-out coverage then exceeds the mean other language’s by 17.3–18.9 points in the three interfaces, each 95% interval above zero, at held-out selective error of 5.1–5.2%."
+  },
+  {
+   "claim": "On one interface, ECE does not detect the coverage gap.",
+   "page": "1",
+   "quote": "a standard calibration metric (ECE) does not detect it on one interface."
+  },
+  {
+   "claim": "Translating inputs into English before the gate shrinks the gap at 0.9 to 0.8–1.4 points.",
+   "page": "7",
+   "quote": "The mean paired handling gap falls from 8.6–11.7 to 0.8–1.4 points (Table 5), fewer languages fall detectably below English, and English’s lead over the lowest language shrinks."
+  },
+  {
+   "claim": "An XLM-RoBERTa classifier fine-tuned on all MASSIVE languages has a much smaller gap, but its handled requests are wrong more often (up to 13.9%).",
+   "page": "7",
+   "quote": "Its mean paired handling gap is 1.8 points [0.9, 2.7], against 8.6–11.7 for the interfaces."
+  },
+  {
+   "claim": "For requests written natively in African languages, the English human translation is still handled more often than the native original.",
+   "page": "6",
+   "quote": "On items correct in both versions, the gate handles the English translation more often than the native original, by 25.0–33.4 points."
+  },
+  {
+   "claim": "A small open decision model shows the opposite failure: high coverage in every language with high selective error.",
+   "page": "7",
+   "quote": "handles 71–83% of XNLI requests in every language at selective error up to 34%, a failure a coverage check alone would miss."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one translator was used for translate-test.",
+   "page": "10",
+   "quote": "Translate-test used one translator."
+  },
+  {
+   "text": "MASSIVE is public, so English originals may be over-represented in training data relative to translations.",
+   "page": "10",
+   "quote": "MASSIVE has been public since 2022, so its English utterances may be better represented in the models’ training data than its translations."
+  },
+  {
+   "text": "The cost of deferral is not measured.",
+   "page": "10",
+   "quote": "We measure deferral but not its cost: human-review availability, latency and outcomes are outside the data."
+  }
+ ],
+ "failure_modes_found": [
+  "lower confidence (coverage) outside English at a fixed threshold despite correct answers",
+  "ECE blind to coverage gaps",
+  "schema-language sensitivity (localized schema widens gap on gpt-6-luna)",
+  "per-language thresholds miss the 5% error budget on held-out data in about half of splits",
+  "run-to-run non-determinism of the hosted API (93.8% gate agreement)",
+  "overconfidence with high selective error in a small open model (laya-multilingual)",
+  "rounded probabilities (two decimals) distort conformal and certification results"
+ ],
+ "notes_for_review": "This is a carefully designed multilingual audit of fixed-threshold gating on three typed decision APIs. The confirmatory study follows a written analysis plan, but no public registration is mentioned, so it is coded as not preregistered. It uses a paired bootstrap, Holm correction and simultaneous bands. Most of the extra findings are labelled exploratory (translate-test, native inputs, schema localization, certification and conformal analyses), and the authors keep that boundary clear. The released material is aggregate ancillary files, not code. The authors are independent researchers with no vendor affiliation. One generative LLM (gpt-5.4-mini) is used only as a translator, not as a baseline."
+}

@@ -1,0 +1,29 @@
+{
+ "key": "10.62762_tis.2026.197904",
+ "results": [
+  {
+   "model": "nano-jev v1.0",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "7,600 test items, custom option set (K=4); mean ± std over five seeds",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 34.2,
+   "page": "11",
+   "quote": "nano-jev v1.0 0.342±.048 0.171±.036 0.583±.041"
+  },
+  {
+   "model": "nano-jev v0.1",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "7,600 test items, custom option set (K=4); mean ± std over five seeds",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 61.8,
+   "page": "11",
+   "quote": "nano-jev v0.1 0.618±.031 0.377±.042 0.709±.028"
+  }
+ ]
+}

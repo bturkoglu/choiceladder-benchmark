@@ -1,0 +1,169 @@
+{
+ "key": "arxiv_2611.25435",
+ "title": "VisualJevBench: A Benchmark and Black-Box Attacks for Visual Typed Decision Models",
+ "authors": [
+  "Li Zeng",
+  "Yeqi Zeng",
+  "Hengkai Liang",
+  "Shiguo Wang",
+  "Meng Xie",
+  "Zeyu Ye",
+  "Jinheng Zhang",
+  "Xianlong Wang",
+  "Ziqi Zhou",
+  "Hangtao Zhang"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0 (Visual Jev, via TypeSafe API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-ultra 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Valen-Decision-1.5-4B",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DecisionNode Main (decisionnode-main-0.9.1-rc1)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Amos 1 Large",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "H2O-Lightning-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SubQ Snap 1.2",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max v1.1",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "safety (adversarial robustness of visual typed decisions; general visual scenes)",
+ "tasks_benchmarks": [
+  "VisualJevBench (800 images, 3,200 questions, 8 scenarios; NOUL, CHOICE, SCORE, BOX question types)",
+  "source images/annotations from COCO, CV-Bench, GQA, Visual Genome, BLINK"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On jev-1.14.0, image-specific ABPS attacks reach up to 69.6% attack success rate, and universal attacks frozen on training images reach 33.15% average ASR on unseen images.",
+  "page": "2",
+  "quote": "ASR of up to 69.6%, while universal attacks achieve 33.15%"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "With image-specific search, Overall ASR on Visual Jev reaches 54.90% on CHOICE questions (vs 38.40% for static attacks).",
+   "page": "7",
+   "quote": "On Visual Jev, Overall ASR rises to 54.90%"
+  },
+  {
+   "claim": "A single manipulation frozen after training-set search still flips 33.15% of clean-correct decisions on unseen images, averaged over surfaces and question types.",
+   "page": "7",
+   "quote": "universal attacks achieve 33.15% ASR"
+  },
+  {
+   "claim": "Geometric transformations transfer best across scenarios, with 40.09% mean off-diagonal ASR.",
+   "page": "8",
+   "quote": "unweighted off-diagonal mean ASR of 40.09%"
+  },
+  {
+   "claim": "ABPS raises ASR over static attacks for all nine evaluated typed decision models, not only Jev.",
+   "page": "7",
+   "quote": "black-box parameter search consistently exposes"
+  },
+  {
+   "claim": "Safety-filter defenses intercept under 9% of successful attacks on average; preprocessing intercepts 17.77–28.00% but can hurt clean accuracy.",
+   "page": "8",
+   "quote": "Figure 5 shows that safety filters intercept fewer than"
+  },
+  {
+   "claim": "The returned probabilities/scores/IoU are the key attack signal: removing typed-output feedback lowers average ASR by 12.12 points, and full ABPS needs 7.2 queries per image on average.",
+   "page": "8",
+   "quote": "typed-output feedback causes the steepest drop"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation covers only predefined manipulation families and defenses tested against non-adaptive attacks.",
+   "page": "9",
+   "quote": "predefined manipulation families and non-adaptive"
+  }
+ ],
+ "failure_modes_found": [
+  "typographic text injection in images",
+  "fabricated visual evidence (arrows, icons, panels)",
+  "distractor markings redirecting target selection",
+  "sensitivity to rotation/perspective/mirroring, especially for BOX localization",
+  "universal attacks that transfer to unseen images and scenarios",
+  "returned probabilities leak a search signal to black-box attackers",
+  "existing image-level defenses give only partial protection"
+ ],
+ "notes_for_review": "First visual adversarial benchmark for typed decision models: 800 images, four question types, four attack surfaces, evaluated on Jev 1.14.0 plus eight other decision models (BOX only on six). ASR is counted only on clean-correct instances with an answer-preservation audit on a stratified sample, and the per-surface universal averages in Table 3 are arithmetically consistent with the 33.15% headline; however, results appear to be single runs with no confidence intervals, clean accuracy and query budgets are deferred to an appendix not included in the text, and no data or code release is stated beyond a project page. Several authors overlap with the earlier JevAdvBench text-attack paper, and the benign flip rate is up to 5% for BOX, which bounds how much of the low-end ASR is noise."
+}

@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2609.24395",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "AOM CTC",
+  "AVT-VQDB-UHD-1"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

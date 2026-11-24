@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2610.09328",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "reward_signal",
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "MICo-Bench",
+  "MICo-150K"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

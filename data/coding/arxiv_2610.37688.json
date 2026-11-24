@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.37688",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "multilingual_drop",
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "MASSIVE",
+  "XNLI",
+  "InjongoIntent"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

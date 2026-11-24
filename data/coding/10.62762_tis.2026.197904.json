@@ -1,0 +1,31 @@
+{
+ "key": "10.62762_tis.2026.197904",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval",
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "label_or_definition_sensitivity",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "HotpotQA",
+  "SQuAD 2.0",
+  "MultiNLI",
+  "MuSiQue",
+  "VitaminC",
+  "LLM-AggreFact",
+  "AG News",
+  "Yahoo Answers",
+  "SST-2"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2610.00831",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "20 Newsgroups",
+  "MASSIVE",
+  "JevBench",
+  "BEV Decision Mix"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "better_calibration_similar_accuracy"
+}

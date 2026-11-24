@@ -1,0 +1,119 @@
+{
+ "key": "arxiv_2610.21411",
+ "title": "Jev-LiteMAS: Separating Decisions from Generation in Multi-Agent Workflows",
+ "authors": [
+  "Kaixiang Wang",
+  "Zhaojiacheng Zhou",
+  "Jiong Lou",
+  "Jie Li"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (multi-agent routing and artifact review)",
+ "tasks_benchmarks": [
+  "MATH",
+  "MBPP+",
+  "API-Bank",
+  "IDRBench I3",
+  "error-injection review robustness on MATH and MBPP+"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across four benchmarks and two generative backbones, using Jev for routing and first-pass review cut generative-LLM tokens by 12.7–54.6% compared with LAS, with accuracy within 1.34 percentage points and lower latency in 7 of 8 settings.",
+  "page": "1",
+  "quote": "12.7–54.6% over LAS, maintaining accuracy within 1.34 percentage"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "In three profiled MAS frameworks, routing and review take 31.7–43.5% of generative-LLM tokens.",
+   "page": "1",
+   "quote": "for 31.7–43.5% of generative-LLM tokens. However, replacing these"
+  },
+  {
+   "claim": "Compared with LAS, Jev-LiteMAS uses 12.7–54.6% fewer generative tokens, and its accuracy stays within 1.34 points.",
+   "page": "1",
+   "quote": "12.7–54.6% over LAS, maintaining accuracy within 1.34 percentage"
+  },
+  {
+   "claim": "As a router, Jev beat an LLM router by 6.66 and 0.67 accuracy points on IDRBench I3 and API-Bank.",
+   "page": "7",
+   "quote": "by 6.66 and 0.67 accuracy points on IDRBench I3 and API-Bank,"
+  },
+  {
+   "claim": "When substantive expert outputs were hidden from the router, accuracy fell from 75.33% to 57.33% on I3.",
+   "page": "7",
+   "quote": "semantic feedback lowers accuracy from 75.33% to 57.33% on I3 and"
+  },
+  {
+   "claim": "As a screener for injected errors, Jev reached TPRs of 95.33% (MATH) and 91.33% (MBPP+). The LLM judge reached 96.67% and 92.00%.",
+   "page": "8",
+   "quote": "MATH and 91.33% on MBPP+, approaching the LLM judge’s 96.67%"
+  },
+  {
+   "claim": "Jev calls add 1.13–2.21 s of latency per evaluation unit and make up 1.56–2.14% of model cost.",
+   "page": "8",
+   "quote": "while Jev adds only 1.13–2.21 seconds per evaluation unit."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Routing works only over a predefined pool of expert roles and legal actions. It cannot create new experts.",
+   "page": "11",
+   "quote": "operates over a predefined pool of expert roles and legal actions."
+  },
+  {
+   "text": "Savings depend on how good the intermediate artifacts are. If many artifacts need generative review, the savings shrink.",
+   "page": "11",
+   "quote": "revision, the achievable token and latency savings may decrease."
+  }
+ ],
+ "failure_modes_found": [
+  "higher clean-case false-escalation rate than the LLM judge (4.00% vs 1.33% on MATH, 6.67% vs 5.33% on MBPP+)",
+  "erroneous release of undetected errors bypasses LLM re-review",
+  "without screening, the Jev workflow is vulnerable to injected agent errors (Attack-Jev 38.67% on MATH)",
+  "routing accuracy collapses when substantive expert outputs are masked (content-blind router)"
+ ],
+ "notes_for_review": "This is a systems paper. It uses Jev, a closed decision model, as a router and as a pass/escalate screener inside an AutoGen multi-agent workflow, and keeps generative LLMs for doing the task and writing feedback. Every benchmark uses a fixed sample of 150 items (seed 42) and one run per setting, with no CIs. Most accuracy gaps against LAS are about 1–2 items in either direction, so any claim that accuracy is 'maintained' has not been tested statistically. The token counts leave out decision-model tokens. The manuscript still has template placeholders (a 'Trovato et al.' running header and a placeholder CCS block). One of the baselines, MAS-Shield, is the authors' own earlier work."
+}

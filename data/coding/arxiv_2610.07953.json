@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2610.07953",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "PluRule",
+  "HateModerate",
+  "OLID",
+  "HateXplain",
+  "ModerationBench"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

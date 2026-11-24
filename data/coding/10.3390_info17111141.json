@@ -1,0 +1,19 @@
+{
+ "key": "10.3390_info17111141",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "Amazon ESCI",
+  "WANDS"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

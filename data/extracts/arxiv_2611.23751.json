@@ -1,0 +1,143 @@
+{
+ "key": "arxiv_2611.23751",
+ "title": "Thinking Fast, Anywhere: One System-1 for the Decision Points of Any Agent Workflow",
+ "authors": [
+  "Rui Li",
+  "Liyang He",
+  "Zheng Zhang",
+  "Zhenya Huang",
+  "Qi Liu"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "AnyS1 System-1 (own 4B pointer model with option-interaction head)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Jev 1.14.0 (commercial, baseline)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B (zero-shot baseline)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AgentDecision-4B (zero-shot baseline)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "SOPBench (268 held-out tasks)",
+  "ALFWorld (134 unseen games)",
+  "WebShop (500 instructions)",
+  "Any-DP held-out container development set (Dev, 185 states)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Relative to an uncompiled System-2 agent, AnyS1 cuts episode cost by 75–91% and model-call time by 63–92% while keeping task success level with the compiled all-System-2 workflow (+0.5 avg. pt warm, +0.1 cold on DeepSeek-V4.1-Flash).",
+  "page": "1",
+  "quote": "AnyS1 preserves task reliability while cutting episode cost by 75–91% and model-call time by 63–92% relative to an uncompiled System-2 agent"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Most of the cost saving comes from compiling skills into D/E/G workflows: the compiled all-System-2 workflow alone saves 76–86% (81% on average) of the uncompiled agent's cost on DeepSeek-V4.1-Flash.",
+   "page": "6",
+   "quote": "saving 76–86% of the uncompiled agent’s episode cost (81% on average)"
+  },
+  {
+   "claim": "Against commercial Jev as System-1, the self-hosted 4B model saves more cost (89% vs 84% on average) with lower latency because it avoids remote API calls.",
+   "page": "6",
+   "quote": "Compared against commercial Jev, self-hosted 4B AnyS1 saves more of the uncompiled agent’s cost (89% vs. 84% on average) at lower per-episode latency by avoiding remote API round-trips."
+  },
+  {
+   "claim": "Training on container-executed states beats training on LLM-written synthetic states on every split, by +18.8 points on the held-out Dev set (83.8% vs 65.0%).",
+   "page": "7",
+   "quote": "Training on Any-DP’s executed container states outperforms S1-syn across every split"
+  },
+  {
+   "claim": "Without the confidence gate (All-S1), long-horizon ALFWorld success collapses from 96.3% to 40.3%.",
+   "page": "7",
+   "quote": "Confidence gating prevents cascading search failures in long horizons."
+  },
+  {
+   "claim": "Hard-label cross-entropy keeps accuracy similar but saturates confidence, pushing the fitted threshold near 1.0 and lowering gated agreement from 97.7% to 92.4–93.7%.",
+   "page": "14",
+   "quote": "the threshold fitted for 95% agreement inflates near 1.0 and reduces three-set mean gated agreement from 97.7% to 92.4–93.7%."
+  },
+  {
+   "claim": "Confidence ranking beats equal-rate random delegation, cutting AURC by 2–6x and ALFWorld disagreements from 16.0 to 3.8 per 100.",
+   "page": "14",
+   "quote": "cutting AURC by 2–6× and reducing ALFWorld disagreements from 16.0 to 3.8 per 100 decisions."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The largest savings (warm variant) need about 50 development episodes per workflow in which System-2 answers every E node.",
+   "page": "9",
+   "quote": "achieving the largest cost reductions under AnyS1warm uses about 50"
+  },
+  {
+   "text": "Large episode-level savings depend on compiling procedural skills into explicit programs.",
+   "page": "9",
+   "quote": "large episode-level cost savings rely on compiling procedural skills"
+  },
+  {
+   "text": "On ALFWorld search decisions the 4B models, including System-1, plateau at 38–44% accuracy.",
+   "page": "14",
+   "quote": "plateau at 38–44% due to missing room priors."
+  }
+ ],
+ "failure_modes_found": [
+  "ungated delegation collapses long-horizon tasks (ALFWorld 96.3% -> 40.3%)",
+  "overconfidence/miscalibration out of domain with hard-label training",
+  "single transferred threshold over-delegates on some workflows (WebShop 55% delegated at 80.0% agreement)",
+  "low accuracy on exploration/search decisions lacking world priors",
+  "option-order bias in LLM teachers used for labeling"
+ ],
+ "notes_for_review": "New element is mining decision points from public SKILL.md files and training one general 4B pointer model with label smoothing plus a confidence gate, instead of per-workflow System-1 hooks. Most of the reported 75–91% saving comes from compiling skills into D/E/G programs (All-S2 already saves 81%); the decision model adds roughly 81%->89% with success tied to All-S2 and Jev (+0.5 vs +0.3 pt). Offline, commercial Jev and zero-shot Qwen3.5-27B are more accurate than System-1 on several splits (e.g. ALFWorld E 81.2 and 77.2 vs 68.9), and 'accuracy' on SOP/ALFWorld means agreement with System-2, not ground truth. Online results appear to be single temperature-0 runs without CIs (three seeds only for offline accuracy); thresholds were 'pre-registered' before test runs but no formal registration is cited, and dataset release is claimed via a project page."
+}

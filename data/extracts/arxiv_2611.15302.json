@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2611.15302",
+ "title": "Browser Immune System (BIS): Innate and Adaptive Threat Detection in the Browser with a Cybersecurity Transformer",
+ "authors": [
+  "Víctor Mayoral-Vilches",
+  "Eduardo Worrel"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "alias-web (released as alias3-web; alias3-micro-1026 + fused decision adapter + context-category sensor adapter, int4 ONNX for WebGPU)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "alias3-micro-1026 (Qwen3.5-4B-derived hybrid transformer)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "cybersecurity: in-browser web threat detection (phishing, keylogger, miner, dropper, obfuscation, scareware, fingerprinting)",
+ "tasks_benchmarks": [
+  "BISBENCH-8 (8 synthetic sites: 6 threats, 2 controls; introduced here)",
+  "6-snippet code-vulnerability validation battery (Chrome/WebGPU)",
+  "3-snippet System 1 vs System 2 cost comparison",
+  "single-variable diagnostics D1-D8",
+  "probe on 11 real public pages (unlabelled, one sample)",
+  "one-prompt parity check against bf16 PyTorch reference"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the 8-site BISBENCH-8, BIS gives the expected page verdict on 7/8 sites with both controls green, class-level micro-F1 0.71, and 0.9-6.4 s per page scan.",
+  "page": "1",
+  "quote": "BIS returns the expected page verdict on 7/8 sites, with both controls green and a class-level micro-F1 of 0.71, scans a page in 0.9 to 6.4 s"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The 4-bit model answers a typed security question in about 150 ms on a laptop GPU and matches the bf16 reference's decision direction on the compared prompt.",
+   "page": "1",
+   "quote": "It answers a typed security question in about 150 ms on a laptop GPU, in the decision direction of the bf16 reference where we compared them"
+  },
+  {
+   "claim": "Generating a text explanation from the same weights costs 6 to 39 times as much as a one-pass decision.",
+   "page": "1",
+   "quote": "the same weights generate explanations at 10.5 tokens/s on demand, 6 to 39× the cost of a decision"
+  },
+  {
+   "claim": "Verdicts are deterministic: identical across two samples and across Chrome and Firefox, with Firefox 5.9 times slower.",
+   "page": "1",
+   "quote": "its verdicts are identical across independent samples and across Chrome and Firefox, the latter 5.9× slower"
+  },
+  {
+   "claim": "Both benchmark errors were traced by single-variable diagnostics to the input shown to the model, not to the head or quantisation.",
+   "page": "1",
+   "quote": "Single-variable diagnostics on the exact observations trace both benchmark errors to what the model was shown"
+  },
+  {
+   "claim": "On real pages, two of the seven directed questions fire on ordinary content, so real-web specificity is unsolved.",
+   "page": "1",
+   "quote": "two of the seven questions answer yes on ordinary scripts and login forms: specificity on the real web is the open problem."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All false positives on the real-page probe come from two non-specific questions (dropper on external scripts, keylogger on forms).",
+   "page": "15",
+   "quote": "every red in this table comes from the dropper question on external scripts or the keylogger question on a form."
+  },
+  {
+   "text": "The eight-scenario benchmark gives no statistical power on accuracy, only on reproducibility.",
+   "page": "15",
+   "quote": "ours gives no statistical power on accuracy, only on"
+  },
+  {
+   "text": "All measurements come from a single high-end laptop; modest GPUs are unmeasured.",
+   "page": "16",
+   "quote": "number comes from one Apple M3 Max with 128 GB; there"
+  }
+ ],
+ "failure_modes_found": [
+  "question-wording sensitivity (generic question P=0.040 vs directed 0.822 on the same XSS snippet)",
+  "in-content text manipulation: a comment claiming harmlessness suppressed the miner detection (0.9999 -> 0.0001/0.007), a prompt-injection-like channel",
+  "low specificity on real web: dropper and keylogger questions fire on benign pages (example.com, Wikipedia, plain login form)",
+  "dependence on observation fields (host-name vs origin comparison caused phishing miss)",
+  "cross-attribution of classes (phishing page flagged as scareware and keylogger)",
+  "choice/score readouts semantically misdirected or uncalibrated (sql-injection 0.9988 for any injectable snippet; weak severity ordering)",
+  "saturated head when final RMSNorm omitted (e^-52 scores)",
+  "System 2 in 4-bit fails to close deliberation block; exposed to prompt injection"
+ ],
+ "notes_for_review": "An application paper deploying a typed decision model (bilinear pointer head on hidden states, one prefill, no decoding) in a browser extension at 4-bit on WebGPU; it cites Jev/System One as the readout lineage. Evidence is thin on accuracy: an 8-site synthetic benchmark built by the authors, two deterministic samples, no statistical tests, no comparison with external detectors or a generative/logprob baseline (System 2 of the same model is compared only on cost, on 3 snippets), and bf16 parity checked on a single prompt. Useful for the survey as a documented case of question-wording sensitivity and of page text steering the decision readout (harmlessness comments). Authors are affiliated with the model vendor (Alias Robotics); weights and bundle are released on Hugging Face; arXiv preprint, not peer reviewed."
+}

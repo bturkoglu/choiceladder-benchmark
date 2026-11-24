@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2610.11316",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "reranker_retrieval",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "MMLU",
+  "MMLU-Pro",
+  "MMMU",
+  "MMMU-Pro",
+  "Video-MMMU",
+  "NaturalBench",
+  "TempCompass",
+  "NanoBEIR",
+  "MMEB-V3",
+  "MVBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

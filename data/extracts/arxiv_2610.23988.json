@@ -1,0 +1,147 @@
+{
+ "key": "arxiv_2610.23988",
+ "title": "Single-Pass Decision Scores Enable Rapid Classification with Adjustable Thresholds in Medical Multimodal Large Language Models",
+ "authors": [
+  "Patrick Wienholt",
+  "Frederik Hauke",
+  "Christiane Kuhl",
+  "Jakob Nikolas Kather",
+  "Sven Nebelung",
+  "Daniel Truhn"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "MedGemma-27B (yes/no renormalized readout)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Gemma 3 27B"
+  },
+  {
+   "name": "MedGemma-4B (yes/no renormalized readout)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Gemma 3 4B"
+  },
+  {
+   "name": "Gemma-3-27B (yes/no renormalized readout)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Gemma 3 27B"
+  },
+  {
+   "name": "Gemma-3-4B (yes/no renormalized readout)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Gemma 3 4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "clinical (medical imaging: chest radiography, dermatology, ophthalmology, histopathology)",
+ "tasks_benchmarks": [
+  "CheXpert",
+  "MIMIC-CXR-JPG",
+  "NCT-CRC-HE-100K",
+  "G1020",
+  "HAM10000 (ISIC Archive version)",
+  "DERM12345"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "For MedGemma-27B, the renormalized yes/no score gave the highest mean AUROC on four of six datasets (CheXpert 0.819 vs 0.777 raw yes-probability and 0.743 text-elicited), and one decision took a median of 53-79 ms on one H100 GPU.",
+  "page": "1",
+  "quote": "Normalization achieved the highest AUROC on four of six datasets (CheXpert: 0.819 vs. 0.777 for raw and 0.743 for text-elicited probabilities)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The default 0.5 threshold implied by greedy decoding can be badly misplaced: on CheXpert 'No Finding' MedGemma-27B called every image abnormal, while a validation-selected threshold gave sensitivity 0.945 and specificity 0.696.",
+   "page": "1",
+   "quote": "for identifying normal chest radiographs, MedGemma-27B labeled every image as abnormal, whereas a validation-selected threshold yielded a sensitivity of 0.945 and a specificity of 0.696."
+  },
+  {
+   "claim": "The renormalized score beat text-elicited probabilities significantly on five of six datasets for MedGemma-27B.",
+   "page": "4",
+   "quote": "The normalization approach demonstrated a statistically significant improvement in mean AUROC for five of the six datasets compared to text-elicited probability"
+  },
+  {
+   "claim": "The raw (unnormalized) yes-probability was slightly but significantly better than the renormalized score on MIMIC-CXR and NCT-CRC-HE.",
+   "page": "9",
+   "quote": "whereas raw probabilities were slightly but significantly better on MIMIC-CXR and NCT-CRC-HE."
+  },
+  {
+   "claim": "On CheXpert the validation-optimal threshold was below 0.5 for 11 of 13 classes, indicating a bias toward 'no'.",
+   "page": "8",
+   "quote": "For 11 of the 13 classes, the optimal threshold lies below the implicit threshold"
+  },
+  {
+   "claim": "One decision took about 53-79 ms median; querying all findings of an image in one call cut this to 12-14 ms per finding.",
+   "page": "9",
+   "quote": "When all findings of an image were queried in a single call, the latency per finding decreased to 12–14 ms"
+  },
+  {
+   "claim": "Domain fine-tuning mattered for chest radiographs (MedGemma-27B 0.819 vs Gemma-3-27B 0.535 on CheXpert), though model differences were not formally tested and Gemma-3 was better on dermatology.",
+   "page": "7",
+   "quote": "the MedGemma-27B model achieved an average AUROC of 0.819, substantially outperforming the Gemma-3-27B’s score of 0.535."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Requires access to token probabilities or logits, which closed API models may not provide.",
+   "page": "11",
+   "quote": "Our method relies on access to the token probabilities (or logits), which may not be available for closed-source models accessed via APIs."
+  },
+  {
+   "text": "For NCT-CRC-HE-100K, validation and test patches may come from the same slides, so metrics at the validation-chosen threshold may be optimistic.",
+   "page": "11",
+   "quote": "so validation and test patches may originate from the same slides"
+  },
+  {
+   "text": "Results depend on prompt wording and structure, which was not optimized or tested; the study is limited to binary questions.",
+   "page": "12",
+   "quote": "performance is sensitive to prompt formulation and structure."
+  }
+ ],
+ "failure_modes_found": [
+  "default 0.5 threshold misaligned with task (all-negative on CheXpert No Finding; low specificity on Support Devices)",
+  "systematic bias toward 'no' (optimal threshold < 0.5 for 11/13 CheXpert classes)",
+  "near-chance discrimination on some tasks (G1020 glaucoma AUROC ~0.49; several DERM12345 classes below 0.5)",
+  "text-elicited numeric probabilities discriminate poorly even with constrained decoding",
+  "general-purpose Gemma-3 near chance on chest radiographs",
+  "renormalization not uniformly better than raw yes-probability (worse on MIMIC-CXR, NCT-CRC-HE)"
+ ],
+ "notes_for_review": "Applies the label-logit 'LLM-as-decision-model' readout (two-token renormalized yes/no from one forward pass) to open medical multimodal models, explicitly positioned as an image-capable, training-free analogue of Jev; no typed decision model is actually run. Evidence is moderate: public held-out splits, bootstrap CIs with Bonferroni correction, and CheXpert is excluded from MedGemma training, but the scoring-method comparison is only for MedGemma-27B, runs are single and deterministic, prompts are fixed, and no calibration metric (ECE/Brier) is reported despite the repository name. The main contribution is threshold selection on a validation set (Youden-type), which improves operating points but not AUROC; latency is reported only for the proposed readout, so there is no speed comparison against the text-elicited baseline."
+}

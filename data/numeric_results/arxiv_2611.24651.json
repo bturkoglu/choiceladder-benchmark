@@ -1,0 +1,77 @@
+{
+ "key": "arxiv_2611.24651",
+ "results": [
+  {
+   "model": "Piccolo-27B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench-231 (231 questions)",
+   "setting": "other",
+   "metric": "other:score",
+   "value": 92.21,
+   "page": "20",
+   "quote": "Piccolo-27B 84.41 82.60 92.21"
+  },
+  {
+   "model": "Piccolo-9B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench-231 (231 questions)",
+   "setting": "other",
+   "metric": "other:score",
+   "value": 88.74,
+   "page": "20",
+   "quote": "Piccolo-9B 71.53 72.40 88.74"
+  },
+  {
+   "model": "Piccolo-4B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench-231 (231 questions)",
+   "setting": "other",
+   "metric": "other:score",
+   "value": 87.01,
+   "page": "20",
+   "quote": "Piccolo-4B 66.10 70.20 87.01"
+  },
+  {
+   "model": "Piccolo-2B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench-231 (231 questions)",
+   "setting": "other",
+   "metric": "other:score",
+   "value": 86.15,
+   "page": "20",
+   "quote": "Piccolo-2B 56.10 52.80 86.15"
+  },
+  {
+   "model": "Piccolo-0.8B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench-231 (231 questions)",
+   "setting": "other",
+   "metric": "other:score",
+   "value": 75.32,
+   "page": "20",
+   "quote": "Piccolo-0.8B 51.19 52.20 75.32"
+  },
+  {
+   "model": "Perplexity Decider v1.3 (27B)",
+   "family": "perplexity",
+   "authors_built_it": false,
+   "benchmark": "JevBench",
+   "subset": "JevBench-231 (231 questions)",
+   "setting": "other",
+   "metric": "other:score",
+   "value": 90.91,
+   "page": "20",
+   "quote": "Perplexity Decider v1.3 (27B) 82.03 83.00 90.91"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2610.31104",
+ "results": [
+  {
+   "model": "DeepOpen (SAM) — SAM seed 13 (headline)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 94.1234,
+   "page": "4",
+   "quote": "BANKING77 SAM seed 13 2,899 / 3,080 94.1234 Best observed SAM seed"
+  },
+  {
+   "model": "DeepOpen (SAM) — SAM seed 42",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 94.026,
+   "page": "6",
+   "quote": "SAM seed 42 2896 94.0260"
+  },
+  {
+   "model": "DeepOpen (SAM) — SAM seed 87",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.961,
+   "page": "6",
+   "quote": "SAM seed 87 2894 93.9610"
+  },
+  {
+   "model": "DeepOpen (SAM) — SAM three-seed mean",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 94.0368,
+   "page": "6",
+   "quote": "The SAM mean is 94.0368%, compared with 93.9935% for the historical checkpoint under the same evaluation path."
+  },
+  {
+   "model": "DeepOpen BANKING77 classifier — Control seed 13",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.9935,
+   "page": "5",
+   "quote": "Control seed 13 2895 93.9935"
+  },
+  {
+   "model": "DeepOpen BANKING77 classifier — Control seed 42",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.961,
+   "page": "6",
+   "quote": "Control seed 42 2894 93.9610"
+  },
+  {
+   "model": "DeepOpen BANKING77 classifier — Control seed 87",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.8961,
+   "page": "6",
+   "quote": "Control seed 87 2892 93.8961"
+  },
+  {
+   "model": "DeepOpen BANKING77 classifier — Control three-seed mean",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.9502,
+   "page": "6",
+   "quote": "Control three-seed mean – 93.9502"
+  },
+  {
+   "model": "DeepOpen BANKING77 historical checkpoint (uniform eager FP32 path)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.9935,
+   "page": "5",
+   "quote": "Historical checkpoint, uniform path 2895 93.9935"
+  },
+  {
+   "model": "DeepOpen BANKING77 historical checkpoint (archived predictions)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 94.0909,
+   "page": "6",
+   "quote": "Archived historical predictions 2,898 94.0909"
+  },
+  {
+   "model": "DeepOpen BANKING77 historical checkpoint (replay of original BF16 script)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test, 3,080",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 94.0584,
+   "page": "6",
+   "quote": "Current replay of original BF16 script 2,897 94.0584"
+  },
+  {
+   "model": "DeepOpen (ensemble) — Laya specialist + 3 DeBERTa-v3-large probability fusion",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test, 150 classes, 4,500",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 98.0222,
+   "page": "4",
+   "quote": "CLINC150 four-encoder ensemble 4,411 / 4,500 98.0222 In-scope ensemble result"
+  }
+ ]
+}

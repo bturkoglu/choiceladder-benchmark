@@ -1,0 +1,163 @@
+{
+ "key": "arxiv_2611.15592",
+ "title": "Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models",
+ "authors": [
+  "Ritvik Rastogi"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Cosine head (own; proposed minimal readout)",
+   "access": "own",
+   "params": "0.53M head on 0.6B backbone (backbones 0.6B to 14B tested)",
+   "base_model": "Qwen3-0.6B (main); also Qwen3-1.7B/4B/8B/14B, Qwen3-Embedding, Qwen3-Reranker, Gemma 4 E2B/E4B/12B"
+  },
+  {
+   "name": "Joint schema head re-implemented from Clef (Cloudflare)",
+   "access": "own",
+   "params": "27.3M head on 0.6B backbone",
+   "base_model": "Qwen3-0.6B (also scaled to Qwen3-14B and Gemma 4 E4B)"
+  },
+  {
+   "name": "Bilinear-MLP head re-implemented from Decision 1.0/2.0 (vLLM Semantic Router)",
+   "access": "own",
+   "params": "1.05M head on 0.6B backbone",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "Learned letter readout re-implemented from Decision 3.0 (causal attention, not ported bidirectional)",
+   "access": "own",
+   "params": "0.26M head on 0.6B backbone",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "LM letter readout re-implemented from Nimble (Bespoke Labs)",
+   "access": "own",
+   "params": "0 head parameters on 0.6B backbone",
+   "base_model": "Qwen3-0.6B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "BoolQ",
+  "SST-5",
+  "Emotion",
+  "SNLI",
+  "MNLI",
+  "MASSIVE (English)",
+  "Banking77",
+  "CLINC150",
+  "TyDi QA (English, answerability)",
+  "Cosmos QA",
+  "SQuAD 2.0 (answerability)",
+  "HelpSteer2",
+  "OASST1",
+  "typed-decisions",
+  "procedural-typed-decisions",
+  "held-out: AG News",
+  "held-out: DBpedia-14",
+  "held-out: QASC",
+  "held-out: Belebele (English)",
+  "held-out: Kev transfer"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under one backbone, data mix and recipe, all five readouts reach 81.3-82.0% in-domain accuracy on Qwen3-0.6B, and the 0.53M-parameter cosine head matches the 27.3M-parameter Clef-style head in-domain at about half its inference time (6.4 vs 13.6 ms per row).",
+  "page": "2",
+  "quote": "On Qwen3-0.6B, every readout reaches 81.3–82.0% in-domain accuracy, and the 0.5M-parameter cosine head matches the 27M-parameter joint schema head in-domain at half its inference time"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Encoding all of a row's questions in one prompt gives the same accuracy as one prompt per question, with faster inference and training.",
+   "page": "2",
+   "quote": "Reading all of a row’s questions from one prompt matches one prompt per question in accuracy, with 1.6 times faster inference and 2.1–2.5 times faster training on one H100"
+  },
+  {
+   "claim": "Backbone size matters more than the head: moving from Qwen3-0.6B to Qwen3-4B adds about 4 points in-domain and 11 points held-out.",
+   "page": "16",
+   "quote": "From Qwen3-0.6B to Qwen3-4B, the cosine head rises from 82.0% to 85.9% in-domain and from 78.0% to 88.9% held-out (table 7)."
+  },
+  {
+   "claim": "The LM letter readout's held-out advantage over the cosine head comes only from Belebele, whose options are labelled A to D, and shrinks or reverses when answer codes are swapped.",
+   "page": "14",
+   "quote": "The LM letter readout’s held-out lead comes entirely from Belebele, the one held-out source with options labelled A to D: +9.8 points over the cosine head"
+  },
+  {
+   "claim": "Base and post-trained checkpoints of the same Qwen3 model give nearly identical in-domain accuracy.",
+   "page": "16",
+   "quote": "At every size from 0.6B to 14B, the base and post-trained checkpoints are within 0.25 points in-domain (table 8)."
+  },
+  {
+   "claim": "Checkpoints further trained for embedding or reranking do not improve on the general checkpoint as backbones.",
+   "page": "18",
+   "quote": "Both are trained for tasks close to ours, but neither improves on the general checkpoint (table 10)."
+  },
+  {
+   "claim": "Switching the backbone to bidirectional attention lowers accuracy for every pooling choice under this adaptation recipe.",
+   "page": "16",
+   "quote": "Bidirectional attention reduces accuracy for every pooling combination, by 3.5–6.0 points"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Confidence intervals cover test-set noise only; every run uses a single seed, so seed variance is not measured.",
+   "page": "13",
+   "quote": "with a 95% bootstrap interval that resamples whole rows (test-set noise only, not seed noise)"
+  },
+  {
+   "text": "Per-question architectures are ported to a shared joint prompt for the head comparison, which does not reproduce the released designs exactly.",
+   "page": "12",
+   "quote": "The implementations let us compare the readouts on a shared row-level prompt, but they do not make the released architectures support joint prompts."
+  },
+  {
+   "text": "The cause of the bidirectional-attention accuracy loss is not isolated, and longer training or more adaptation capacity is not tested.",
+   "page": "16",
+   "quote": "the experiments do not isolate the cause or test whether greater adaptation capacity or longer training would recover the deficit."
+  }
+ ],
+ "failure_modes_found": [
+  "answer-code sensitivity of the LM letter readout (relies on pre-training prior over uppercase letters; symbols drop Belebele to 59.3%)",
+  "large accuracy loss and worse held-out calibration under bidirectional attention",
+  "training divergence at the default LoRA learning rate on larger backbones (Qwen3-4B-Base collapsed to 36.1% held-out)",
+  "higher held-out than in-domain ECE after calibration",
+  "type-level temperatures cannot fix sources of one type that are miscalibrated in opposite directions"
+ ],
+ "notes_for_review": "A controlled single-seed comparison of five readouts (four re-implemented from Nimble, Decision 1.0/2.0, Decision 3.0 and Clef, plus a new cosine head) on one backbone, data mix and recipe, with paired row-bootstrap intervals and a pre-fixed one-point non-inferiority margin; re-implementations are checked against released checkpoints. Jev is described but not evaluated, and there is no generative LLM or fine-tuned encoder baseline, so the study says which head design matters, not whether decision models beat prompted LLMs. Backbones of 8B and above train for one epoch and several runs use lowered learning rates, which confounds some scaling comparisons. Code is promised but not yet released, and the paper is a single-author arXiv preprint (v4)."
+}

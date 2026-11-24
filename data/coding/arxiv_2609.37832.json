@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2609.37832",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "LegalBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

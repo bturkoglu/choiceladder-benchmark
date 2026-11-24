@@ -1,0 +1,166 @@
+{
+ "key": "arxiv_2610.17205",
+ "title": "Releasing the Inner Jev: A Simple Recipe for Open Decision Models",
+ "authors": [
+  "Jonathan Geuter",
+  "Andrew Cheng",
+  "David Alvarez-Melis"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jeff-1.1-Large",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Jeff-1.1-Qwen-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.6-27B"
+  },
+  {
+   "name": "Jeff-1.1-Medium",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "Jeff-1.1-Qwen-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-27B Instant",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "OpenDecisions (2,352 items, new)",
+  "JevBench-Open (231 items)",
+  "official JevBench leaderboard v1.8.10",
+  "TREC",
+  "CB",
+  "WANLI",
+  "SemIf synthetic and perturbation sets",
+  "TypeSafe public decision examples",
+  "decider 29 held-out tasks",
+  "BoolQ",
+  "MMLU",
+  "MMLU-Pro",
+  "ARC-Challenge",
+  "WinoGrande",
+  "SciQ"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "LoRA fine-tuning raises Gemma 4 31B from 79.6 to 89.0 OpenDecisions Capability, 8.9 ± 2.3 points above Jev (80.1) and level with StartLux-27B Instant (88.5).",
+  "page": "6",
+  "quote": "Jeff-1.1-Large leads Jev by 8.9 ± 2.3"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Without training, open ~30B models read via answer-letter logits match Jev's average accuracy on seven held-out public decision datasets.",
+   "page": "20",
+   "quote": "Jev (88.0) are within half a point of each other."
+  },
+  {
+   "claim": "Raw letter probabilities of instruction-tuned Gemma are overconfident; temperature scaling alone adds 6.7 (31B) and 10.0 (12B) Capability points.",
+   "page": "22",
+   "quote": "Temperature scaling improves Capability by 6.7 points for Gemma 4 31B and 10.0 points for Gemma 4 12B."
+  },
+  {
+   "claim": "Most of the gain comes from LoRA adaptation of the backbone; training only a head on frozen features adds little.",
+   "page": "21",
+   "quote": "All of these heads stay far below LoRA training: the recipe raises the 4B model to 85.0 on these sets (Table 4)."
+  },
+  {
+   "claim": "On knowledge-heavy multiple-choice benchmarks Jev remains ahead of the best trained open model (92.9 vs 89.5 average accuracy).",
+   "page": "8",
+   "quote": "Jev is ahead: 92.9 average accuracy"
+  },
+  {
+   "claim": "Instruction tuning is needed as a starting point: the recipe applied to pretrained Gemma 4 31B scores below the untrained instruction-tuned model.",
+   "page": "25",
+   "quote": "(and our prompt) gives 70.3, below the instruction-tuned model without training (79.6)."
+  },
+  {
+   "claim": "After LoRA training the 4B model still flips its answer on about 6% of choice and yes/no questions when option order is reversed.",
+   "page": "21",
+   "quote": "training, the 4B model still changes its answer on about 6% of choice and yes/no questions when the option order is reversed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "OpenDecisions is mostly English and largely LLM-generated, and was partly used to select training settings.",
+   "page": "10",
+   "quote": "dataset is 78% English, and many questions were generated"
+  },
+  {
+   "text": "Paraphrased overlap with training data or overlap with backbone pretraining data cannot be ruled out.",
+   "page": "19",
+   "quote": "We cannot rule out paraphrased overlap or overlap with the backbones’ pretraining data."
+  },
+  {
+   "text": "The head has 16 answer slots versus Jev's 256; the grouped mode for more options was not systematically evaluated.",
+   "page": "10",
+   "quote": "passes); we have not evaluated this mode systematically."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (~6% answer flips for 4B after training)",
+  "overconfidence of instruction-tuned raw letter probabilities",
+  "weaker than Jev on knowledge-heavy multiple choice (MMLU-Pro, MMLU, WinoGrande)",
+  "fitted temperatures below 1 do not transfer to the evaluation set",
+  "temperature scaling lowers competence on score questions",
+  "pretrained backbones fail with chat-template prompt"
+ ],
+ "notes_for_review": "Shows that one-pass answer-letter logit readout from open instruction-tuned LLMs already matches the closed Jev API, and that a plain supervised LoRA recipe (soft teacher labels from Qwen3.8-27B, model soup of 3 seeds, per-type temperatures) exceeds it on the authors' own OpenDecisions set, while being level with the best open system (StartLux, +0.5 ± 1.6). Evidence is fairly careful (bootstrap CIs with seed variance, overlap checks, held-out public sets, recalibration offered to competitors), but the main benchmark was built by the authors, used for recipe selection, and labelled partly by a panel that includes the teacher model. On held-out public sets the gains over Jev are small (88.2 vs 88.0 average) and Jev is better on knowledge benchmarks; Jev latency includes network round-trip, so the speed comparison is not like-for-like. Ablations use the older Jeff 1.0 recipe with single seeds."
+}

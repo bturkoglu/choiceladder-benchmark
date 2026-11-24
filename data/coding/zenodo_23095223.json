@@ -1,0 +1,17 @@
+{
+ "key": "zenodo_23095223",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "guardrail_filter",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

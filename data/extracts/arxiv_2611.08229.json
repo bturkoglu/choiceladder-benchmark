@@ -1,0 +1,172 @@
+{
+ "key": "arxiv_2611.08229",
+ "title": "Escalate or Close: How Fast-Tier Models Handle Held-Out Web Attack Families in Two-Tier Triage",
+ "authors": [
+  "Maciej Kisielewicz",
+  "Michał Kędziora",
+  "Ngoc Thanh Nguyen"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0; drift check against jev-1.14.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen 27B (exact version not stated); queried via hosted Workers AI"
+  },
+  {
+   "name": "Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen 9B (exact version not stated); queried via hosted Workers AI"
+  },
+  {
+   "name": "Laya (zero-shot)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "von",
+   "access": "open_weights",
+   "params": "unknown (within 151M–421M)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Verdict (RLCD ModernBERT)",
+   "access": "open_weights",
+   "params": "151M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "Laya (ft), fine-tuned per fold on known families (supervised baseline)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "security: web attack detection as the fast tier of two-tier SOC triage",
+ "tasks_benchmarks": [
+  "open-appsec 2026 WAF comparison benign browsing traffic with mgm WAF Payload Collection attacks spliced in (7 families, leave-one-family-out)",
+  "423 exploits for 2025-2026 CVEs converted from nuclei templates, with benign twins and re-rendering controls",
+  "9 prospective exploits published after Jev's release",
+  "ECML/PKDD 2007 discovery challenge",
+  "CSIC 2010 normal traffic as second benign source",
+  "manipulation battery (5 fixed edits) and score-guided adaptive search",
+  "attack-like benign slice (503 requests) and padding flood test",
+  "Log4Shell/Shellshock header placement test"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "10",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At a 5% benign budget Jev and Clef escalated at least 97.6% of every held-out attack family, while supervised detectors lost much of held-out path traversal (ModernBERT 50% to 81% over 10 runs).",
+  "page": "8",
+  "quote": "Under the plain budget rule at a 5% budget, Jev and Clef escalate at least 97.6% of every held-out family while the supervised detectors lose much of traversal"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Supervised detectors give large shares of a held-out family a confident benign verdict even when they rank it reasonably well.",
+   "page": "7",
+   "quote": "ModernBERT’s main runs separate held-out traversal from benign traffic with an AUROC of 0.889 on average, yet give 56% of these attacks a probability below 0.05"
+  },
+  {
+   "claim": "The confident-miss rate of the supervised detector varies widely between training runs with identical data.",
+   "page": "7",
+   "quote": "over 10 runs that differ only in the seed or the GPU’s nondeterminism, it ranges from 37% to 60% for traversal"
+  },
+  {
+   "claim": "Benign twins show that part of the hosted models' exploit recall reflects request shape rather than attack content.",
+   "page": "9",
+   "quote": "Jev escalates 37% of the twins and Clef 27%, against a 5% budget, while the rule set, Qwen2.5-7B and the supervised detectors escalate at most 2.6%."
+  },
+  {
+   "claim": "A score-guided search evades Jev on 43% of attacks, but Jev's answers vary on repeated calls so many evasions do not hold.",
+   "page": "10",
+   "quote": "Of the 99 held-out attacks Jev escalated, the search of Section 4.5 got 43% past it within 300 queries (19% within 100)."
+  },
+  {
+   "claim": "A local LLM read via token probabilities follows injected benign assertions, unlike Jev and Clef.",
+   "page": "10",
+   "quote": "the benign assertion lowers its escalation of attacks from 88% to 23% as a parameter and to 24% appended to"
+  },
+  {
+   "claim": "Running a hosted decision model on all traffic of a large service is costly.",
+   "page": "11",
+   "quote": "A service with ten million requests a day would pay about $93,000 a year to put Jev in front of all of its traffic and $614,000 for Clef."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Held-out families may have been seen in pretraining; providers do not document training data.",
+   "page": "11",
+   "quote": "the payload lists, Log4Shell and Shellshock are public, and none of the providers we test documents its training data in full."
+  },
+  {
+   "text": "Very few exploits postdate model release.",
+   "page": "11",
+   "quote": "So far only 9 exploits postdate the models’ release"
+  },
+  {
+   "text": "Results depend on the benign traffic source.",
+   "page": "12",
+   "quote": "The results depend on the benign traffic: on ECML’s synthetic benign requests, which the hosted models find suspicious, Jev escalates only 10% of held-out LDAP injection"
+  }
+ ],
+ "failure_modes_found": [
+  "confident misses on held-out families by supervised and fine-tuned detectors (incl. fine-tuned decision model Laya (ft), 76% on traversal)",
+  "large run-to-run variance of fine-tuned detectors",
+  "request-shape shortcuts (benign twins escalated; detectors learning scanner request shape)",
+  "prompt injection steering a local LLM (Qwen2.5-7B)",
+  "instruction text and padding make Jev/Clef escalate benign requests (slow-tier flooding; Clef escalates 97% of padded benign)",
+  "score-guided adaptive evasion",
+  "nondeterministic hosted answers (Jev varies up to 0.21 in probability)",
+  "fixed 0.5 threshold does not transfer across benign sources",
+  "small open decision models near-uninformative zero-shot; Verdict ranks attacks below benign",
+  "conformal guarantee fails for non-exchangeable held-out families",
+  "silent model version drift (jev-1.14.0, unversioned Clef)",
+  "authentication bypasses missed by content-judging models"
+ ],
+ "notes_for_review": "Independent academic evaluation of six decision models as a zero-shot fast tier for web attack triage, with leave-one-family-out holds, fixed benign budgets, benign-twin shape controls and repeated-call checks on evasions. Evidence is strong in design (internal but unregistered analysis plan, Holm-corrected primary tests, bootstrap intervals, released artifact), but the hold-out does not remove pretraining exposure for hosted models and only 9 post-release exploits exist. Hosted decision models (Jev, Clef) clearly beat small supervised detectors and the CRS on held-out families, but are slower (~300-375 ms median) and costlier than a local ModernBERT (21 ms), and small open decision models (Laya, von, Verdict) were near chance zero-shot. Not peer reviewed; the third primary comparison (disagreement signal) was negative."
+}

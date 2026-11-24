@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.14861",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "multilingual_drop",
+  "miscalibration_overconfidence",
+  "ordinal_or_score_collapse"
+ ],
+ "benchmarks": [
+  "MEMERAG",
+  "Global-MMLU-Lite",
+  "MENLO",
+  "METAL"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

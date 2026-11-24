@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.22588",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "MuSiQue",
+  "2WikiMultiHopQA",
+  "HotpotQA",
+  "EnterpriseRAG-Bench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

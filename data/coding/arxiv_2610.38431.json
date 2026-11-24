@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.38431",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "CLINC150"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,154 @@
+{
+ "key": "arxiv_2611.21053",
+ "title": "System 1 agents: a method for local, reliable and fast agentic AI",
+ "authors": [
+  "Eleftherios Tzanis",
+  "Michail E. Klontzas"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "decider-4b (Mapika)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "pplx-decider-flash v1.2 (Perplexity)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "decider-35b-a3b (Mapika)",
+   "access": "open_weights",
+   "params": "35B (3B active)",
+   "base_model": "Qwen3.5-35B-A3B"
+  },
+  {
+   "name": "OpenJev",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown (Qwen3.5 architecture)"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5-27B with a joint schema head"
+  },
+  {
+   "name": "pplx-decider-27b v1.2 (Perplexity)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (MCP tool calling for medical imaging and biomedical research)",
+ "tasks_benchmarks": [
+  "Own evaluation set of 2,126 requests over 157 MCP tools from 18 servers (1,645 complete, 307 out-of-scope, 174 underspecified)",
+  "Main benchmark of 1,952 complete and out-of-scope requests (6,056 stated argument values)",
+  "123 prompts taken verbatim from ReclAIm and mAIstro notebooks (authors' earlier systems)",
+  "Measures: tool calling, argument filling, fully correct requests, invented content, underspecified handling, out-of-scope declines, GPU energy, time"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,952 requests, the best System 1 agent (pplx-decider-27b) chose the right tool or correctly declined for 97.0% of requests versus 95.2% for the best of 18 local LLM-agent settings, with no invented content against 5.5–19.7% of LLM calls.",
+  "page": "1",
+  "quote": "the best System 1 agent chose the right tool, or correctly declined, for 97.0% of requests, significantly ahead of all 18 local LLM-agent settings (best 95.2%)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Across 108 System 1 vs LLM-agent pairs on fully correct requests, System 1 was significantly ahead in 73, the LLM in 11, with 24 ties.",
+   "page": "3",
+   "quote": "On fully correct requests, System 1 was significantly ahead in 73 pairs and the LLM in 11, with no significant difference in 24."
+  },
+  {
+   "claim": "No System 1 call contained invented content, while 5.5–19.7% of LLM-agent calls contained at least one invented value.",
+   "page": "3",
+   "quote": "A total of 5.5–19.7% of LLM-based agent calls contained at least one invented value."
+  },
+  {
+   "claim": "On underspecified requests the LLM agents behaved correctly at most 5.7% of the time, versus 86.2–93.7% for System 1 agents.",
+   "page": "3",
+   "quote": "The LLM-based agents behaved correctly in at most 5.7% of cases."
+  },
+  {
+   "claim": "The OpenJev-based System 1 agent was more accurate, faster and used less energy than the best LLM-agent setting.",
+   "page": "3",
+   "quote": "OpenJev-based System 1 agent was fully correct on 92.9% of requests, with 2.6 s per request and 0.228 Wh per fully correct request, against 91.3%, 4.5 s and 0.413 Wh for the best LLM-based agent setting."
+  },
+  {
+   "claim": "On argument filling the larger LLMs were close to System 1 agents.",
+   "page": "3",
+   "quote": "On argument filling, the larger LLMs were closer (46 System 1 leads, 19 LLM leads, 43 ties)."
+  },
+  {
+   "claim": "The two pplx-decider models beat their own base LLM run as an agent on fully correct requests, but decider-35b-a3b did not.",
+   "page": "3",
+   "quote": "The two pplx-decider models were ahead of their own base model run as an agent, by 2.6-9.6 percentage points on fully correct requests"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "System 1 agents still make wrong choices among grounded options (wrong tool, value in wrong argument, schema-invalid form).",
+   "page": "4",
+   "quote": "System 1 agents are not error-free. They still make wrong choices among grounded options."
+  },
+  {
+   "text": "Out-of-scope requests where a tool does the task but not for the given input type were hard for every agent.",
+   "page": "4",
+   "quote": "Requests for which a tool performs the task but not on the given input were hard for every agent."
+  },
+  {
+   "text": "On argument filling, several LLM agents were not significantly different from the best System 1 agent.",
+   "page": "4",
+   "quote": "On argument filling, five LLM-based agents were not significantly different from the best System 1 agent."
+  }
+ ],
+ "failure_modes_found": [
+  "wrong tool selected among grounded options",
+  "written value placed in the wrong argument",
+  "schema-invalid value form (22 of 10,888 System 1 calls)",
+  "poor declining of modality-mismatch out-of-scope requests (mean 57.3% for System 1)",
+  "weaker argument filling on identifier-heavy databases (ClinicalTrials.gov, ChEMBL, proteomics)",
+  "decider-35b-a3b underperformed its own base LLM",
+  "LLM baselines: invented argument values, invented required values, nonexistent argument names, unnecessary declines"
+ ],
+ "notes_for_review": "Uses six existing open-weight decision models unchanged as the only decision-maker in a tool-calling agent, with a deterministic compiler that turns tool schemas and request text into multiple-choice questions; zero invented content holds by construction because only offered options can be chosen. Evaluation is large, uses McNemar/sign-flip tests with Holm correction, releases code, data and stored answers, but the benchmark is self-built by the authors (123 'published' prompts come from their own earlier systems), each setting is run once, and option-order or prompt-wording sensitivity is not tested. Readout differs by family (label log-probs for decider, read-out matrix over non-causal hidden state for pplx-decider, native head for OpenJev/Clef). Caveats: the abstract's 'significantly ahead of all 18' for tool calling mixes with a fully-correct claim in the text; the best System 1 agent (pplx-decider-27b, 10.1 s) is slower and uses about as much energy as the best LLM setting, so the speed/cost gain holds mainly for OpenJev; LLM invented-content rates are reported as lower bounds (upper bounds reach 27.8%), and LLM agents ran with no system prompt and an answer without a call counted as a decline."
+}

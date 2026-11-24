@@ -1,0 +1,141 @@
+{
+ "key": "zenodo_23745356",
+ "title": "Ask every way, decide once: making AI decisions invariant to how a question is worded",
+ "authors": [
+  "Oussama Chahed"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-2b (v10 and v11)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "Bongard-mini",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (NLI, biomedical QA, legal contracts and case holdings, fact verification)",
+ "tasks_benchmarks": [
+  "ChaosNLI",
+  "PubMedQA",
+  "ContractNLI",
+  "VitaminC",
+  "CaseHOLD"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the hosted model, single-form decision rules disagree on 12.5% (set B) and 11.8% (set D) of items versus 0.6% and 1.3% between identical repeats; projection removes the disagreement and lowers Brier on all 560 items without a clear accuracy change.",
+  "page": "8",
+  "quote": "the hosted model’s single-form rules disagree on 12.5% and 11.8% of items against 0.6% and 1.3% between identical repeats; projection removes that disagreement"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The Brier gain from projection equals the label-free certificate on every item.",
+   "page": "4",
+   "quote": "the gap, 0.135 [0.114, 0.159], equals the certificate to machine precision on every item"
+  },
+  {
+   "claim": "At equal budget, no pooling beats a single call on accuracy for any of the four models.",
+   "page": "7",
+   "quote": "No pooling beats one call on accuracy within these intervals, at two calls or at seven, on any of the four models"
+  },
+  {
+   "claim": "Typed training, not the backbone, gives competence on affirmative forms but leaves negation unlearned.",
+   "page": "5",
+   "quote": "Typed training lifted the affirmative forms to 0.68–0.72 and the Choice to 0.70—competence is learned, not inherited—but left negation unlearned"
+  },
+  {
+   "claim": "Open typed models read negated wordings largely as affirmations.",
+   "page": "6",
+   "quote": "the open typed models and the untyped base over-endorse the negated wordings by 15–20 points (Bongard) to 26–36 points (Decider-2b, Laya)"
+  },
+  {
+   "claim": "Routing the most incoherent items to review helps less than routing the lowest-margin items.",
+   "page": "7",
+   "quote": "Sending the 20% most incoherent items to review raises the accuracy of the rest from 0.820 to 0.856 and catches 36% of the errors"
+  },
+  {
+   "claim": "Form dependence is largest on long statutory inputs in a companion study.",
+   "page": "8",
+   "quote": "the affirmative wording and its “is it false that” wording disagree on 39.5% of cases, with accuracies of 0.80 and 0.60"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The procedure multiplies API calls by the number of forms, raising cost and latency.",
+   "page": "9",
+   "quote": "the procedure multiplies the number of calls by the number of forms (k = 7 here per proposition), which is its cost in money and latency"
+  },
+  {
+   "text": "Set D forms are English-only and authored by the researcher; the five-label part is small.",
+   "page": "9",
+   "quote": "set D’s forms were written by us in English and the five-label design has 100 items"
+  },
+  {
+   "text": "The additivity-weighting constant was tuned on hosted-model data and tested once.",
+   "page": "9",
+   "quote": "the weighting constant 0.05 was fixed on the hosted model’s data and tested once"
+  }
+ ],
+ "failure_modes_found": [
+  "logical-form (wording) sensitivity of thresholded decisions",
+  "yes-bias on affirmative wordings",
+  "negation read as affirmation in open typed models",
+  "miscalibration of pooled estimates when all forms share a yes excess",
+  "additivity weighting up-weights wrong but additive forms and discards informative incoherent forms",
+  "label noise in a Hugging Face benchmark mirror"
+ ],
+ "notes_for_review": "Single-author Zenodo preprint applying coherent projection (Predd et al. 2009) to typed decision-model outputs across logically equivalent question forms; the new parts are the exact Brier certificate and the projection-equals-mean decision result. Brier improvement is guaranteed by construction, and accuracy does not improve over one call, which the author states plainly. Evidence is moderately strong for the hosted model (bootstrap CIs, preregistered predictions with five of six held, repeat-noise baseline) but rests on 560 items, one pass of most forms, and one hosted model. Affiliation with the Jev vendor is not stated; several cited works are companion or anonymous manuscripts."
+}

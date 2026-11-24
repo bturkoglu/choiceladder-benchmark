@@ -1,0 +1,53 @@
+{
+ "key": "zenodo_23186352",
+ "results": [
+  {
+   "model": "Noma (released model)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "test set sample, 462 items, all 77 intents as options",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 70.1,
+   "page": "9",
+   "quote": "Banking77 [6] (462 items) and the in-scope part of CLINC150 [22] (450 items). It reaches 70.1% [65.8, 74.1] and 83.6% [79.8, 86.7]"
+  },
+  {
+   "model": "Noma (released model)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "in-scope test sample, 450 items, all 150 intents as options",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 83.6,
+   "page": "9",
+   "quote": "Banking77 [6] (462 items) and the in-scope part of CLINC150 [22] (450 items). It reaches 70.1% [65.8, 74.1] and 83.6% [79.8, 86.7]"
+  },
+  {
+   "model": "Noma (released model)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "public original tier, choice-type items, n=36, original option order",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 97.2,
+   "page": "26",
+   "quote": "Original 36 97.2 5.6 [1.5, 18.1] 97.2 0.0 [0.0, 9.6] 97.2"
+  },
+  {
+   "model": "Noma (released model)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "public easy tier, choice-type items, n=36, original option order",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 100.0,
+   "page": "26",
+   "quote": "Easy 36 100.0 0.0 [0.0, 9.6] 100.0 0.0 [0.0, 9.6] 100.0"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.08155",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [],
+ "benchmarks": [
+  "MMLU",
+  "GSM8K",
+  "AQuA",
+  "MultiArith",
+  "SVAMP",
+  "HumanEval",
+  "WebSRC"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

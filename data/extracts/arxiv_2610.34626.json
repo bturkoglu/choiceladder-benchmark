@@ -1,0 +1,147 @@
+{
+ "key": "arxiv_2610.34626",
+ "title": "Entity Matching using Decision Models",
+ "authors": [
+  "Aaron Steiner",
+  "Ralph Peeters",
+  "Christian Bizer"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.2 (PPLX)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Cloudflare Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Cloudflare Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "GPT-6 Luna via OpenAI Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "entity matching / data integration (product offers, bibliographic records, semi-structured book records; English and German)",
+ "tasks_benchmarks": [
+  "Abt-Buy",
+  "Walmart-Amazon",
+  "Dn7 Walmart-Amazon",
+  "WDC Products",
+  "billiger.de 100un",
+  "DBLP-ACM",
+  "DBLP-Scholar",
+  "Machamp Semi-HETER"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot, the best decision model (PPLX, mean F1 88.13) beats fine-tuned Ditto but stays 2.7 F1 points below the frontier LLMs (about 90.8–91.1), at under 1% of their cost ($7.1 vs $753–2,715 per million pairs).",
+  "page": "1",
+  "quote": "Without task-specific training data, the best decision model exceeds Ditto in mean F1 score and stays a few F1 points below the frontier LLMs at less than 1% of their cost."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Three of the six decision models (PPLX, Clef, Jev) give well-calibrated match probabilities; the pooled REL ranges from 0.08 to 0.21 (×100).",
+   "page": "1",
+   "quote": "We show that three of the decision models produce well-calibrated match probabilities."
+  },
+  {
+   "claim": "Cascades that send the least certain pairs (11–23%) to a frontier LLM raise mean F1 by 2.7–4.8 points. Their F1 does not differ significantly from running the LLM on every pair, and cost falls by a factor of 2.5–5.1.",
+   "page": "1",
+   "quote": "These cascades achieve F1-scores that do not differ significantly from those obtained by applying the frontier LLM to all record"
+  },
+  {
+   "claim": "Using an LLM-labeled development set for demonstrations or derived rules raises mean F1 less than the cascades do (up to 1.9 points for PPLX).",
+   "page": "1",
+   "quote": "approaches raise the mean F1 score less than the model cascades."
+  },
+  {
+   "claim": "With the default prompt, one million pairs cost 7.1 USD with PPLX, compared with 753 to 2,715 USD with the frontier LLMs.",
+   "page": "5",
+   "quote": "one million pairs cost 7.1 USD with"
+  },
+  {
+   "claim": "Deleting one attribute lowers F1 significantly for all six decision models and for Luna Gen., by 2.0–3.7 points. Swapping entries, reversing attribute order and lowercasing never lower it significantly.",
+   "page": "8",
+   "quote": "lowers F1 significantly for all six decision models and Luna"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All benchmarks except billiger.de have been public for years, so data contamination cannot be ruled out for them.",
+   "page": "2",
+   "quote": "potential data contamination cannot be ruled out for these"
+  },
+  {
+   "text": "Per-benchmark thresholds tuned on only 200 LLM-labeled pairs likely overfit.",
+   "page": "10",
+   "quote": "overfit the smaller sets: they no longer raise F1 significantly"
+  }
+ ],
+ "failure_modes_found": [
+  "overestimated match probabilities (miscalibration) for Clef-flash, Kev and Luna Dec.",
+  "low resolution for Kev and Clef-flash that threshold tuning cannot fix",
+  "sensitivity to record serialization (values only, attribute pairs: up to -5.8 F1)",
+  "F1 loss when an attribute is deleted",
+  "weaker on product data and German billiger.de; prompts span 10-20 F1 points on billiger.de",
+  "smaller backbones (Clef-flash 9B, Kev 4B) far below frontier LLMs"
+ ],
+ "notes_for_review": "This is a careful independent academic evaluation: six decision models, eight entity-matching benchmarks, 3 runs, a paired bootstrap for significance, released code and prompts, and contamination discussed. Decision models are not more accurate than frontier generative LLMs here; their advantage is cost and throughput, and their calibrated probabilities make cheap deferral cascades possible. The study has no label-logprob readout from a comparable LLM, so it cannot separate the typed-output effect from the backbone effect. It is an arXiv preprint and has not been peer reviewed."
+}

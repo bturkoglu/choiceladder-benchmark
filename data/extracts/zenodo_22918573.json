@@ -1,0 +1,131 @@
+{
+ "key": "zenodo_22918573",
+ "title": "SystemOne-UAV: Testing the Calibration Claims of Fast Typed Decision Models with Ground-Truth Epistemic Uncertainty",
+ "authors": [
+  "Zhimai Hou",
+  "Jinhuan Wu",
+  "Ying Geng",
+  "Shuo Lin",
+  "Guoliang Yang"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya-421M (laya==0.3.4, ConvAI Innovations)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "own typed MLP decision heads M1-M6 (CE, accuracy-only REINFORCE, RL+Brier, projection, CE+Brier)",
+   "access": "own",
+   "params": "18.6k",
+   "base_model": "none (MLP 10-128-128-5)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "UAV autonomy / robotic control (go/abort mission decisions)",
+ "tasks_benchmarks": [
+  "SystemOne-UAV IID",
+  "SystemOne-UAV noise×3",
+  "SystemOne-UAV events×3"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot, the open-weight Laya-421M decision model reaches .399 accuracy on the UAV benchmark (majority class .366), with Brier .751 and confidence-vs-error AUROC .655, versus .940 accuracy for an 18.6k-parameter head trained on the benchmark.",
+  "page": "2",
+  "quote": "Laya-421M [ConvAI Innovations, 2026] zero-shot reaches .399 accuracy (majority class .366), Brier .751 and confidence-vs-error AUROC .655"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Accuracy-only RL training of a typed decision head leaves accuracy unchanged but makes calibration much worse, replicated over five seeds.",
+   "page": "5",
+   "quote": "Accuracy-only RL leaves accuracy statistically untouched while calibration collapses: over five seeds, mean ECE is .0418 ± .0024 against CE’s .0049 ± .0025"
+  },
+  {
+   "claim": "Zero type errors follow automatically from a closed action vocabulary and say nothing about the model.",
+   "page": "5",
+   "quote": "F2: “Zero type errors” is the vocabulary, not the model."
+  },
+  {
+   "claim": "Laya's collapse toward one action is not caused by option position; rotating the option order does not change it.",
+   "page": "6",
+   "quote": "Rotating the option order through all five positions never moves the collapse (accuracy .371 in every rotation), so the bias is semantic rather than positional."
+  },
+  {
+   "claim": "ECE alone can be gamed: a constant predictor gets a better ECE than a trained RL head while its Brier score is far worse.",
+   "page": "7",
+   "quote": "The constant predictor of F6’s JSON arm attains ECE .033—better than the accuracy-only RL arm’s .038 on the same subsample—while its Brier is .752 against .097."
+  },
+  {
+   "claim": "A conformal escalation gate on Laya's confidence fails to control risk at the nominal level because the confidence barely ranks errors.",
+   "page": "7",
+   "quote": "At α=.05 the val-calibrated gate on M7 sets threshold .732, covers .915 of IID steps, and still executes at risk .585—against M6’s threshold .311, coverage .922, risk .027"
+  },
+  {
+   "claim": "Refitting only the head on a frozen Laya encoder recovers about 30% of the accuracy gap, so most of the failure is attributed to the representation.",
+   "page": "4",
+   "quote": "the refit recovers .158 accuracy—roughly 30% of the zero-shot-to-M6 gap (.399→.557 against our .940)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The oracle utility is a design choice and the hidden-bias uncertainty is synthetic.",
+   "page": "7",
+   "quote": "The oracle utility is a design opinion (weights released); hidden-bias epistemic structure is synthetic"
+  },
+  {
+   "text": "Laya was trained on four non-robotics workflows, so the zero-shot result measures transfer, not model capacity.",
+   "page": "7",
+   "quote": "Laya documents itself as a specialist on four synthetic non-robotics workflows, so F6 measures transfer, not capacity."
+  },
+  {
+   "text": "Full end-to-end fine-tuning of the 421M model was not run.",
+   "page": "7",
+   "quote": "What remains un-run is full end-to-end fine-tuning of the 421M model"
+  }
+ ],
+ "failure_modes_found": [
+  "collapse toward the majority/prior class under zero-shot transfer (100% CONTINUE under JSON rendering)",
+  "accuracy below majority class under distribution shift (events×3)",
+  "poor confidence-vs-error ranking (AUROC .655) that temperature scaling does not fix",
+  "ECE sensitive to option order (.034–.113) and state rendering (JSON vs prose)",
+  "ECE gameable by a constant predictor",
+  "conformal gate risk far above nominal alpha",
+  "RL (accuracy-only) over-confidence in trained heads"
+ ],
+ "notes_for_review": "Synthetic UAV decision benchmark with a hidden sensor bias that gives ground-truth uncertainty, used to test the speed, type-safety and calibration claims made for 'System One' decision models. The hosted Jev API was not evaluated (adapter left as a pending slot); the only third-party decision model tested is open-weight Laya-421M, zero-shot and on out-of-domain robotics data, so its poor result is a transfer result, not a fair in-domain comparison. Trained-head results use five seeds with paired t-tests, but Laya rows are single runs on a 20,000-step subsample; latency is compared to vendor-advertised hosted figures, not measured hosted calls. Formatted as a NeurIPS Datasets & Benchmarks submission with an anonymized archive yet named authors; a 'companion control-contract paper' is mentioned without a reference."
+}

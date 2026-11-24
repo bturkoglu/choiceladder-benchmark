@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2610.07953",
+ "title": "Benchmarking System One Models in Online Moderation",
+ "authors": [
+  "Federico Mazzoni",
+  "Andrea Failla"
+ ],
+ "date": "2026-10-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev v1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya v0.3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "content moderation",
+ "tasks_benchmarks": [
+  "PluRule (six largest communities and 2,829-pair test intersection)",
+  "HateModerate (Facebook hate-speech policy, 41 policies)",
+  "OLID level A",
+  "HateXplain (offensive vs normal)",
+  "ModerationBench (text-plus-caption adaptation of Bluesky posts)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev is competitive with Detoxify and published PluRule references (e.g. highest F1 on OLID at 66.1% vs 65.7% for Detoxify-Multilingual; 87.4% accuracy and .940 AUROC on ModerationBench with precedents) and gains up to 22.2 EMA points from retrieved precedents, while Laya is clearly weaker.",
+  "page": "1",
+  "quote": "Jev is competitive with specialized or published reference systems, matching or exceeding them in several policy-grounded and harmful-content settings."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "With the full rule inventory held fixed, adding retrieved precedents raises Jev-compact exact-match accuracy by 12.35 points on six-community PluRule.",
+   "page": "8",
+   "quote": "General-all raises Jev-compact EMA by 12.35 points over NAD-all (95% pair-bootstrap CI 11.62–13.09) and raises VRR from 37.1% to 62.3%."
+  },
+  {
+   "claim": "On OLID, the Detoxify classifiers have higher accuracy, but Jev Direct has the highest F1.",
+   "page": "11",
+   "quote": "On OLID, Detoxify obtains the highest accuracy, with the Multilingual variant reaching 81.0%. Jev Direct instead attains the highest F1, 66.1%, closely followed by Detoxify-Multilingual at 65.7%."
+  },
+  {
+   "claim": "On OLID and HateXplain, retrieval lowers Laya's AUROC and accuracy, the opposite of its effect on Jev.",
+   "page": "11",
+   "quote": "Laya responds in the opposite direction on both datasets."
+  },
+  {
+   "claim": "On ModerationBench, retrieved precedents improve Jev's AUROC, accuracy, F1 and Brier score under both interfaces.",
+   "page": "12",
+   "quote": "With Choice, AUROC increases from .893 to .936 (∆ = .043, 95% paired-bootstrap CI .034–.053), accuracy from 84.0% to 86.7%"
+  },
+  {
+   "claim": "Restricting the answer space inflates exact-match accuracy by favouring no-violation decisions rather than by better rule identification.",
+   "page": "9",
+   "quote": "Restricted conditions again inflate raw EMA by favoring compliance: Jev-compact RAD reaches 58.3% EMA but only 26.5% VRR"
+  },
+  {
+   "claim": "Jev's confidence supports selective review (e.g. 71.9% coverage at 94.3% accuracy for C >= 0.8 on ModerationBench); Laya's confidence does not.",
+   "page": "13",
+   "quote": "Jev confidence is useful for selective review across both policy-selection and harmful-content settings."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two SOM implementations were evaluated, so the findings may not generalize and differences cannot be attributed solely to architecture.",
+   "page": "14",
+   "quote": "We evaluate only two SOM implementations, so differences between Jev and Laya should not be generalized to all structured-output models, nor attributed solely to architecture."
+  },
+  {
+   "text": "Retrieved precedents can carry historical inconsistency or bias.",
+   "page": "14",
+   "quote": "retrieved precedents may reproduce historical inconsistency or bias; provenance makes that risk visible"
+  },
+  {
+   "text": "Published reference systems (GPT-5.2, ModerationBench models) were not run under the same inputs, so comparisons with them are descriptive only.",
+   "page": "27",
+   "quote": "The table should therefore be interpreted as contextual evidence about benchmark difficulty rather than as an input-matched model comparison."
+  }
+ ],
+ "failure_modes_found": [
+  "indiscriminate flagging (Laya 100% violation recall with 6.2% EMA on HateModerate)",
+  "retrieval shifts operating point / positive prediction rate without improving discrimination (Laya)",
+  "answer-space restriction inflates EMA through compliance bias",
+  "Jev not consistently calibrated (overconfident in some arms, underconfident in others)",
+  "Laya systematically underconfident; confidence AUC near or below chance",
+  "sensitivity to label wording (semantic vs opaque policy labels) and request serialization (Jev-full vs Jev-compact)",
+  "sensitivity to caption generator in text adaptation of multimodal posts"
+ ],
+ "notes_for_review": "First broad evaluation of two System One Models (Jev v1.13, Laya v0.3) for content moderation, with a clean design that separates written rules, retrieved precedents and answer-space restriction, plus paired bootstrap CIs and released code. The only baseline actually run is Detoxify (OLID/HateXplain only) and an always-no-violation rule; GPT-5.2, Qwen3-VL and the ModerationBench models are published numbers under different inputs, so no input-matched generative-LLM comparison exists. Each condition appears to be a single run, the CIs are not corrected for multiple comparisons, and ModerationBench is a text-plus-generated-caption adaptation. The authors are independent/CNR, not affiliated with either vendor; arXiv preprint, not peer reviewed."
+}

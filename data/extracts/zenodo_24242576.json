@@ -1,0 +1,112 @@
+{
+ "key": "zenodo_24242576",
+ "title": "Will Microsoft 365 roadmap items ship by their promised month? A registered forecast by three decision models and three baselines (frozen 15 November 2026)",
+ "authors": [],
+ "date": "2026-11-15",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Google Gemini Decision 1",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API with gpt-6-luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  },
+  {
+   "name": "TypeSafe Jev 1.14",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "forecasting (software product roadmap delivery)",
+ "tasks_benchmarks": [
+  "Microsoft 365 public roadmap delivery forecasts: 1,647 yes/no questions on 896 In-development items (by promised month, within three months after, and by end of January/April 2027 for overdue items)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results yet: 1,647 forecasts were frozen on 15 November 2026 and outcomes will be scored from December 2026 to May 2027.",
+  "page": "abstract",
+  "quote": "Outcomes will be read from the public roadmap feed on the first day of each month from December 2026 to May 2027 and added as a new version."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The registration covers 1,647 yes/no forecasting questions with deadlines between 30 November 2026 and 30 April 2027.",
+   "page": "abstract",
+   "quote": "That is 1,647 questions with deadlines from 30 November 2026 to 30 April 2027."
+  },
+  {
+   "claim": "Three decision models produce probabilities for yes/no statements without text output.",
+   "page": "abstract",
+   "quote": "The probabilities come from three decision models, which return a probability for a yes or no statement and no text"
+  },
+  {
+   "claim": "The decision models are compared with three baselines fitted only on already-resolved history.",
+   "page": "abstract",
+   "quote": "three baselines fitted only on history that was already resolved (a base rate, a rule on the item's own history, and a logistic regression)"
+  },
+  {
+   "claim": "Contamination is ruled out by design because all deadlines fall after the deposit date.",
+   "page": "abstract",
+   "quote": "Because every deadline is later than this deposit, no outcome can be in any model's training data."
+  },
+  {
+   "claim": "The pre-registration fixes targets, resolution rules, hypotheses and scoring by Brier score, log loss and binned calibration.",
+   "page": "abstract",
+   "quote": "The record holds the pre-registration (targets, resolution rules, hypotheses, scoring by Brier score, log loss and calibration by bin, comparison with the baselines)"
+  },
+  {
+   "claim": "A multiple-comparison correction (Holm) was specified before any outcome, and no forecast was changed in version 2.",
+   "page": "abstract",
+   "quote": "Version 2 (15 November 2026): clarifications and the Holm procedure specified before any outcome; no forecast changed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The record is a forecast deposited before outcomes exist, so no performance results are available yet.",
+   "page": "abstract",
+   "quote": "A forecast deposited before its outcomes exist."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A pre-registered prospective forecasting test of three closed decision-model services against simple history-based baselines, scored by Brier score, log loss and calibration; contamination is excluded by design because all outcomes postdate the deposit. There are no outcome results yet, so it currently provides design evidence only, not performance evidence. Each model was queried twice with two input variants, but the abstract does not say what the variants are. Authors are not named in the given text; the abstract discloses that Claude wrote the code, ran the forecasts and prepared the registration under the author's direction, and the resolution target is the roadmap status (Rolling out or Launched), a proxy for actual delivery."
+}

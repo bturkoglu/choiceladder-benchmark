@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2610.07177",
+ "title": "CLM-as-a-Judge: Evaluating an Open Contrastive Decision Model on Public Judge Benchmarks",
+ "authors": [
+  "Gowthamkumar Nandakishore"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Contrastive-LM/CLM-v0.1-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-v0.1-8B with fine-tuned decision heads (author-trained on 10,000 Skywork preference pairs)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Contrastive-LM/CLM-v0.1-8B"
+  },
+  {
+   "name": "laya 0.3.20 base checkpoint",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "LLM evaluation / LLM-as-a-judge (preference judging, hallucination detection)",
+ "tasks_benchmarks": [
+  "RewardBench (filtered)",
+  "RewardBench 2 (best-of-four)",
+  "RewardBench 2 pairwise conversion",
+  "RM-Bench",
+  "JudgeBench",
+  "HaluEval"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot CLM-v0.1-8B scores 0.351 to 0.593 accuracy (near chance), trailing a same-size generative judge by 0.136 to 0.324 and a same-size reward model by 0.289 to 0.525, all significant.",
+  "page": "1",
+  "quote": "Contrastive-LM/CLM-v0.1-8B scores between 0.351 (best-of-four, chance 0.250) and 0.593 (pairwise, chance 0.500), is statistically indistinguishable from coin flipping on RM-Bench and JudgeBench"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On RM-Bench and JudgeBench CLM's accuracy intervals contain chance.",
+   "page": "5",
+   "quote": "On RM-Bench (0.508, interval 0.487 to 0.529) and JudgeBench (0.475, interval 0.426 to 0.518) both intervals contain chance"
+  },
+  {
+   "claim": "On HaluEval CLM outputs one constant label for every item, matching the always-first baseline at 0.581.",
+   "page": "6",
+   "quote": "CLM answers every HaluEval item with the same label."
+  },
+  {
+   "claim": "Fine-tuning new decision heads on 10,000 preference pairs changes benchmark accuracy only slightly and does not change the conclusions.",
+   "page": "2",
+   "quote": "Fine-tuning new decision heads on ten thousand preference pairs moves accuracy by -0.028 to +0.060 per benchmark, which changes none of these conclusions."
+  },
+  {
+   "claim": "CLM is almost immune to answer-order swaps (flip rate 0.0002), while the generative judge flips on about 22% of items and laya on 44%.",
+   "page": "6",
+   "quote": "the generative judge flips at 0.2188, more than one in five items; laya flips at 0.4395."
+  },
+  {
+   "claim": "Raw CLM confidence is strongly overconfident, but one pooled temperature brings ECE down to 0.032-0.062.",
+   "page": "6",
+   "quote": "expected calibration error falls from 0.235–0.402 under identity to between 0.032 and 0.062"
+  },
+  {
+   "claim": "A confidence-gated cascade to a stronger judge escalates nearly all items at the 0.97 retention bar, so the gate saves almost nothing.",
+   "page": "7",
+   "quote": "the retention-selected threshold escalates 0.923 to 1.000 of items; on RewardBench 2, JudgeBench, and HaluEval the cascade is the strong judge."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Different context windows and truncation mean judge rankings partly reflect window size.",
+   "page": "8",
+   "quote": "Rankings between judges with different windows partly reflect window size."
+  },
+  {
+   "text": "CLM was served through a locally built path; if it differs from the reference implementation, results could shift.",
+   "page": "8",
+   "quote": "If the reference path differs in some unprobed way, CLM’s numbers could shift."
+  },
+  {
+   "text": "The hosted strong judge (Qwen3-32B on Bedrock) is not revision-pinned.",
+   "page": "8",
+   "quote": "provider weights, precision, and serving configuration are not revision-pinned and can change without notice"
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance accuracy as a judge",
+  "constant-label collapse on hallucination detection",
+  "severe raw overconfidence (+0.235 to +0.401)",
+  "confidence gating ineffective because base accuracy is near chance",
+  "indifference to correctness (length-choice rate barely changes with gold label)",
+  "input truncation on long items (majority of RewardBench 2 for CLM, most items for laya)"
+ ],
+ "notes_for_review": "Independent, preregistered evaluation of an open contrastive (embedding-similarity) decision model as a judge, with per-item predictions and code released and BH-corrected bootstrap tests; the evidence is strong for a negative result. The decision model is clearly worse than same-size generative and reward-model judges; only order stability and post-hoc calibration hold up. Latency is reported as context only: CLM is faster than the generative Qwen3-8B judge but not consistently faster than the far more accurate reward model, and no cost comparison is made. Single author, arXiv preprint, experiments run by LLM agents under author direction; follows the JEV-as-a-Judge design and reuses the author's earlier laya reproduction protocol."
+}

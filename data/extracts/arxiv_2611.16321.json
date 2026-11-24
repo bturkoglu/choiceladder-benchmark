@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2611.16321",
+ "title": "From Large Language Models to Efficient System One Models via Adaptive Computation",
+ "authors": [
+  "Minh-Anh Nguyen"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "NestOne (own; nested multi-exit decision model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "full32 (own re-training of Qwen3.5-4B with the Intern-Decision recipe)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (routing, tool selection, safety/jailbreak flagging, intent recognition, topic classification)",
+ "tasks_benchmarks": [
+  "AGNews",
+  "WildJailbreak",
+  "Typed",
+  "J-Hard",
+  "J-Easy",
+  "J-Orig",
+  "seven-benchmark macro average (seventh benchmark not named in text)",
+  "training splits from AGNews, ToolACE, ToxicChat, BeaverTails, Banking77-style intent data, MASSIVE, BoolQ"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "One nested checkpoint matches separately trained models at every depth and beats them at shallow depths, with the largest gain at 12 layers (64.4% vs 61.5%, +2.9 points, CI excluding zero); the 24-layer exit reaches 83.7% vs 84.3% for the full 32-layer model while cutting latency from 46.5 to 34.7 ms.",
+  "page": "7",
+  "quote": "The largest gain occurs at 12 layers (64.4% vs. 61.5%, +2.9 points), with a confidence interval excluding zero"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "In a decision-tuned LLM the decision is formed in middle layers 15-23 on top of feature-building early layers; the last body layers carry no decision information.",
+   "page": "5",
+   "quote": "A decision-tuned LLM writes its decision in a band of middle layers (15–23) on top of feature-building early layers, and its last body layers carry no decision."
+  },
+  {
+   "claim": "Early layers contribute little direct margin but are essential: mean-ablating layer 0 costs 46.6 accuracy points and layer 6 costs 7.8.",
+   "page": "5",
+   "quote": "ablating layer 0 costs 46.6 points and layer 6 costs 7.8"
+  },
+  {
+   "claim": "Independently trained smaller decision models mostly reproduce the full model's decisions rather than learning different skills; about 89-91% of their correct answers are also correct for the full model.",
+   "page": "5",
+   "quote": "M16 and M12 remain largely subsets of full32: 91% and 89% of their correct"
+  },
+  {
+   "claim": "The 24-layer exit of the nested checkpoint is close to the full model in accuracy while using 25% fewer layers and lower latency.",
+   "page": "7",
+   "quote": "achieves 83.7%, comparable to M24 (+0.2 points) and full32 (−0.6 points), while using 25% fewer layers and reducing latency from 46.5 to 34.7 ms."
+  },
+  {
+   "claim": "A logistic-regression gate on the hidden state predicts exit correctness slightly better than the exit's own calibrated top probability (AUROC 0.86-0.89 vs 0.84-0.86).",
+   "page": "8",
+   "quote": "reaches 0.86, 0.89, and 0.88 at exits 9, 13, and 21, against 0.85, 0.86, and 0.84 for the calibrated top probability,"
+  },
+  {
+   "claim": "On the four largest benchmarks (96% of decisions) the state gate keeps the fixed-exit accuracy while lowering average depth.",
+   "page": "8",
+   "quote": "of decisions, the state gate preserves the fixed-exit accuracy, with changes of only +0.08 and +0.03 points at the two thresholds."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The gate threshold varies across training splits and must be calibrated on deployment-like held-out traffic.",
+   "page": "8",
+   "quote": "it should be calibrated on held-out deployment-like traffic."
+  },
+  {
+   "text": "End-to-end latency, gate calibration under real traffic, and scaling to larger models are left for future work.",
+   "page": "9",
+   "quote": "Future work will investigate end-to-end latency, gate calibration under real-world traffic"
+  },
+  {
+   "text": "Adaptive exiting loses macro accuracy, concentrated on the three smallest benchmarks.",
+   "page": "8",
+   "quote": "drop (−1.56 and −1.68 points) comes almost"
+  }
+ ],
+ "failure_modes_found": [
+  "sharp accuracy loss when truncating into the mid-layer decision band (e.g. -11.6 points at T22)",
+  "separately trained shallow models lose many confidently correct decisions of the full model",
+  "confidence-based stopping rules spend extra layers on hard inputs",
+  "gate threshold unstable across splits (0.80 vs 0.92)",
+  "macro-accuracy drop under adaptive exit concentrated on small benchmarks"
+ ],
+ "notes_for_review": "New contribution is a layer-wise analysis of where a fine-tuned decision model forms its decision (logit lens, linear probes, integrated gradients, mean ablation) plus a nested multi-exit training method with self-distillation and a hidden-state stop gate. Evidence is controlled (same data and recipe, 3 seeds, bootstrap CIs) but limited to one 4B backbone, no generative-LLM or encoder baselines, latency only at batch size one, and gate results reported for a single seed (42). The re-trained full32 reaches 84.3%, well below the 90.0% of the released Intern-Decision-4B, so absolute numbers are not state of the art; minor inconsistencies appear (full32 given as 84.2/84.3/84.4; method labelled 'NestExit' in Figure 4). Construction combines full fine-tuning with self-distillation; preprint, no code release mentioned."
+}

@@ -1,0 +1,185 @@
+{
+ "key": "arxiv_2610.18529",
+ "title": "How Reliable Are System-One Decisions in Medicine? A Comparative Study of Jev, Jev-like Models, and LLMs",
+ "authors": [
+  "Yanrui Du",
+  "Danyang Zhao",
+  "Sendong Zhao",
+  "Wenhao Li",
+  "Yibo Gao",
+  "Haochun Wang",
+  "Zhuoer Xu",
+  "Shiwen Cui",
+  "Bing Qin"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev",
+   "access": "open_weights",
+   "params": "26B-A4B",
+   "base_model": "diffusiongemma-26B-A4B-it"
+  },
+  {
+   "name": "SemIf",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "AnyJev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  },
+  {
+   "name": "GLiNER2.5-Decide",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-large"
+  },
+  {
+   "name": "StartLux-0.8B / 4B / 9B / 27B",
+   "access": "open_weights",
+   "params": "0.8B, 4B, 9B, 27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "D3-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "CARE",
+  "ESI (MIMIC-IV / TriageAgent)",
+  "MIMIC-IV-ED",
+  "Ramaswamy care-seeking",
+  "ICD-proxy",
+  "MedCalc (threshold adaptation)",
+  "MedQA",
+  "MedXpertQA",
+  "MIMIC-CDM",
+  "SCT",
+  "MEDEC",
+  "MedVAL",
+  "RxSafe",
+  "CTG-21",
+  "VitalDB"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Over 15 medical datasets (8,742 items), Jev gets 61.6–62.3% overall accuracy. That is below D3-27B (66.5%) and Gemma4-31B-IT (66.3%). On the numerically driven physiological tasks Jev gets only 35.9–39.4%.",
+  "page": "4",
+  "quote": "Jev-1.14 54.4 / 50.1 76.8 / 76.2 58.9 / 58.0 39.4 / 32.0 62.3 / 59.7"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev comes close to leading LLMs on text-driven medical tasks but is much weaker on numerically driven physiological assessment.",
+   "page": "2",
+   "quote": "driven tasks but remains substantially weaker on"
+  },
+  {
+   "claim": "Jev keeps its decisions stable when options are relabeled, reordered or recast as binary judgments, with mean reversal rates of 5.69–6.17%.",
+   "page": "5",
+   "quote": "maintains low mean reversal rates of 5.69–6.17%,"
+  },
+  {
+   "claim": "The open D3-27B model has the highest overall accuracy and the lowest mean reversal rate (4.74%), ahead of both Jev versions.",
+   "page": "5",
+   "quote": "D3-27B achieves the lowest mean reversal rate"
+  },
+  {
+   "claim": "Most models, Jev included, fail to recognise a missing correct answer and do not use an optional abstain choice well.",
+   "page": "1",
+   "quote": "do not extend to reliable abstention awareness:"
+  },
+  {
+   "claim": "For Jev, option-wise binary scoring (OBS) raises retained accuracy at a 0.90 threshold to 90.34–96.96%, compared with 79.43–80.31% under Choice, but keeps fewer decisions.",
+   "page": "8",
+   "quote": "achieves 90.34–96.96% retained accuracy"
+  },
+  {
+   "claim": "The OBS gain depends on the model: D3-27B and all StartLux models do worse under OBS at every matched coverage level.",
+   "page": "9",
+   "quote": "Unlike Jev, D3-27B and all four StartLux"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Because evaluation is costly, only representative configurations of a fast-changing model landscape were evaluated, so the results are a snapshot.",
+   "page": "10",
+   "quote": "Given evaluation costs, our study focuses on"
+  },
+  {
+   "text": "The benchmark tests isolated decisions only, not use inside interactive or agent workflows.",
+   "page": "10",
+   "quote": "do not establish Jev’s effectiveness"
+  }
+ ],
+ "failure_modes_found": [
+  "poor recognition of a missing correct answer (accuracy falls 11–16 points when the correct option is replaced by NONE)",
+  "optional abstention gives little or negative gain in retained accuracy",
+  "weak on numerical and time-series inputs (Jev scores below the majority-class baseline on CTG-21)",
+  "overconfidence: Jev-1.13 under Choice gives probability 1 to 1,819 decisions, 102 of them wrong",
+  "option-order and label sensitivity in several Jev-like models (GLiNER2.5-Decide reversal rate under reordering is 71.7%)",
+  "reformulating as option-wise binary judgments lowers accuracy for most LLMs"
+ ],
+ "notes_for_review": "This is a broad third-party medical benchmark: 23 configurations, 15 datasets and 4 task families. It goes beyond accuracy to test format robustness, abstention and selective prediction. The LLMs are read through a forced-prefill label log-probability readout, not free generation, so there is no comparison with generative LLMs. Each configuration was run once, with no confidence intervals or significance tests, and there is no check for data contamination. Latency and cost are not reported, even though speed is Jev's main selling point. The authors stress that the probability analysis gives selection results, not calibration results."
+}

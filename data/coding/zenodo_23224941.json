@@ -1,0 +1,19 @@
+{
+ "key": "zenodo_23224941",
+ "domain_cat": "legal_public_sector",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

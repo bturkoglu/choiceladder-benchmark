@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2610.33702",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "version_drift_reproducibility",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Multimodal-Mind2Web",
+  "AndroidControl",
+  "JevBench",
+  "ImajevBench",
+  "MMEB-V2"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

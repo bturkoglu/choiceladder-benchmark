@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.20335",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "MetaTool",
+  "BFCL",
+  "Mind2Web",
+  "Open-Jev",
+  "JevBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

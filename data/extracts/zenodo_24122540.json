@@ -1,0 +1,99 @@
+{
+ "key": "zenodo_24122540",
+ "title": "Nava-HyperLink: A Sub-Euclidean Neurosymbolic Architecture for Local Developer Agents via Poincaré Code Geometry and Calibrated System 1 Reflexes",
+ "authors": [
+  "Kondeti Navyanth"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (software-engineering developer agents)",
+ "tasks_benchmarks": [
+  "SWE-Bench Lite subset (100 multi-file Python bug-fixing tasks)",
+  "Hierarchical commerce catalog retrieval (25,000 SKUs across 50 dark-store inventory graphs)",
+  "Ablation on the 100 SWE-Bench tasks (Laya replaced with regex, Poincaré graph replaced with Euclidean, OKF removed, DLQ removed)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On a 100-task SWE-Bench Lite subset the full pipeline reports 73.6% Pass@1 against 51.4% for dense Euclidean RAG, with 480 against 6,850 context tokens per task.",
+  "page": "6",
+  "quote": "Key Result: Nava-HyperLink achieved a +22.2% absolute gain in Pass@1 while reducing context token consumption by 93.0%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Laya, a 421M non-autoregressive decision model, is used as a pre-flight router and guardrail and is said to run in about 33 ms on CPU.",
+   "page": "2",
+   "quote": "We integrate Laya, a 421M parameter non-autoregressive decision engine trained via Reinforcement Learning for Calibrated Decisions (RLCD), as an ultrafast pre-flight router and guardrail"
+  },
+  {
+   "claim": "Laya returns categorical routing decisions, relevance scores and binary gates in a single forward pass.",
+   "page": "3",
+   "quote": "Laya computes typed categorical decisions, continuous relevance scores, and binary gates in a single forward pass"
+  },
+  {
+   "claim": "Autoregressive routing is said to cost 800–2500 ms per step, which motivates a one-pass decision model.",
+   "page": "3",
+   "quote": "introduces 800ms–2500ms of latency per step and exposes the system to prompt injection"
+  },
+  {
+   "claim": "When Laya's confidence falls below 0.85, the agent abstains and asks the developer instead of acting.",
+   "page": "3",
+   "quote": "the agent halts autonomous execution and solicits developer clarification, eliminating speculative execution errors."
+  },
+  {
+   "claim": "Replacing Laya with regex routing lowers Pass@1 from 73.6% to 58.2% in the ablation.",
+   "page": "7",
+   "quote": "w/o Laya System 1 (Replaced with Regex)"
+  },
+  {
+   "claim": "The full system reports a 94.2% zero-hallucination rate, against 63.2% for dense RAG.",
+   "page": "6",
+   "quote": "Zero-Hallucination Rate      41.0%                    63.2%                     58.0%                      94.2%"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a single-author competition write-up (Gemma 4 paper track) that uses Laya as a router, guardrail and faithfulness gate inside a retrieval pipeline. It is not a study of decision models as such. The only test of the decision model on its own is one ablation against regex. No calibration metric is reported, even though the paper claims calibration, and the 0.85 abstention threshold is never evaluated. The evidence is weak: there are no runs or seeds, no CIs, no task-selection procedure for the '100 challenging' SWE-Bench tasks, no code links despite the open-source claim, and only a month is given for the date (2026-11-01 is a placeholder). The paper contradicts itself in several places: the abstract gives 87.4% token compression where the table gives 93.0%; the abstract claims 3.4× lower latency where the table gives 16.8 s/5.1 s ≈ 3.3× against RAG and 2.4× against BM25; the conclusion says 'zero hallucinations' against a reported 94.2%; the Laya repository is named three different ways; and 'RLCD' is described as reinforcement learning while the listed training is a supervised spherical-score loss."
+}

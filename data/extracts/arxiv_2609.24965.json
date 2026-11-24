@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2609.24965",
+ "title": "Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences",
+ "authors": [
+  "Boyuan Deng",
+  "Shuyi Fan",
+  "Hongyang Zhang",
+  "Xinhong Xie"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "science",
+ "tasks_benchmarks": [
+  "Author-built scientific decision cases: 10 model-resolved cases with 20 Choices (from a 20-group, 40-Choice development set) built from published sources in manufacturing, materials, simulation, climate, metrology and biology, including the Luria-Delbrück culture question"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev 1.13 answered 100/100 semantic Choices correctly, tying five of eleven LLM configurations, with the lowest median latency (0.335 s vs 1.385 s for GPT-5.6 Sol) and lowest known mean cost (about $0.00006 vs $0.003 per response).",
+  "page": "3",
+  "quote": "Jev answered every Choice correctly and was the fastest"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jev answered all 100 planned semantic questions correctly and obtained all 50 downstream results.",
+   "page": "2",
+   "quote": "Jev answered all one hundred planned semantic questions"
+  },
+  {
+   "claim": "Jev had a median successful-request latency of 0.335 s with a p95 of 0.442 s.",
+   "page": "3",
+   "quote": "0.335 s, with a p95 of 0.442 s. Its known mean cost was"
+  },
+  {
+   "claim": "All 588 received final labels were correct, while only 581 downstream outputs were exact; seven wrong culture selections by comparison models were hidden by correct labels.",
+   "page": "2",
+   "quote": "Across the 588 received results, all final labels were correct,"
+  },
+  {
+   "claim": "Because every model-resolved reference label is 'inconsistent', a constant baseline solves the label task, so label accuracy is not a meaningful quality measure here.",
+   "page": "2",
+   "quote": "inconsistent baseline solves the label task."
+  },
+  {
+   "claim": "Reported reasoning tokens did not track correctness; configurations reporting almost no reasoning were fully correct.",
+   "page": "3",
+   "quote": "Reported reasoning tokens did not track correctness."
+  },
+  {
+   "claim": "Extended reasoning was not needed to reach complete correctness on these prepared-candidate questions.",
+   "page": "3",
+   "quote": "reasoning was not needed to reach complete correctness."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The comparison uses a small development set of twenty model-resolved Choices in ten cases, with the same curated English inputs repeated.",
+   "page": "3",
+   "quote": "The comparison uses a development set of twenty model-"
+  },
+  {
+   "text": "All observed semantic errors concern a single Choice, and six configurations reach complete correctness, so the task does not discriminate among top models.",
+   "page": "3",
+   "quote": "All observed semantic errors concern"
+  },
+  {
+   "text": "Latency and cost depend on serving provider, timing, reasoning settings and caches; costs of missing responses and preparation are unmeasured.",
+   "page": "4",
+   "quote": "Latency and cost depend on the serving provider, the time"
+  }
+ ],
+ "failure_modes_found": [
+  "wrong semantic selections on one culture question (GPT-5.6 Luna, Qwen3.8 Flash, Qwen3.8 Max) that changed downstream counts while the final label stayed correct",
+  "label-only evaluation conceals wrong quantities",
+  "missing/incomplete responses from several comparison configurations (Qwen3.8 Flash 42/50, DeepSeek, Terra)",
+  "ceiling effect: six configurations at 100%, single reference label for all cases"
+ ],
+ "notes_for_review": "A small, carefully constructed evaluation of Jev 1.13's Choice interface on 20 author-built scientific relation-selection questions, scored at semantic, downstream and label levels; the three-level scoring is the main methodological contribution. Jev ties five general LLMs at ceiling, so the only differentiators are latency and cost, where Jev is clearly ahead, but Jev requests left reasoning and output limits unspecified and its cost is provider-reported while most comparison costs are token-based estimates. Evidence is weak for accuracy claims: one development set, one reviewer for reference answers, no statistical tests, no option-order test, and all errors on one question. The harness follows the vendor's (TypeSafe AI) documented guidance; listed author affiliations are universities only, with no stated vendor tie; date is the v5 arXiv date (first version September 2026)."
+}

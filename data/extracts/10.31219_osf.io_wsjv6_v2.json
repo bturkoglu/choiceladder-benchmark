@@ -1,0 +1,133 @@
+{
+ "key": "10.31219_osf.io_wsjv6_v2",
+ "title": "Decision Models in a System Built for Language Models: How a new class of bounded-output AI fits an expert-referenced grading system for community corrections supervision",
+ "authors": [
+  "Ted Green",
+  "Madeline Warren"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (gpt-6-luna, public beta)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1 (microsoft/microsoft-decision-1-20261009 via OpenRouter Azure route)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "community corrections supervision (grading officer supervision visits against a rubric)",
+ "tasks_benchmarks": [
+  "Paper 3 expert reference standard: 10 de-identified supervision visits (5 adult, 5 juvenile), 43-item three-tier rubric, 429 unanimous YES/NO/NA expert judgments"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "After task adaptation the decision models matched 70.4–83.0% of 429 expert judgments, within the range of three of five frontier LLM workflows (80.9–90.2%) but below GPT-6 Astra (90.2%), at under half a cent per visit versus an estimated US$2.22.",
+  "page": "2",
+  "quote": "The best decision-model workflows fell in the same range as three of five frontier LLM workflows, but below the best, GPT-6 Astra (90.2%)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Used unchanged in the LLM-built system, the decision models matched 65–77% of expert judgments; adapting the task presentation raised this to 70–83%.",
+   "page": "2",
+   "quote": "Dropped into the system unchanged, they matched 65–77% of expert judgments. Adapting the task to each model raised agreement to 70–83%."
+  },
+  {
+   "claim": "Most decision-model disagreements were under-credit (expert YES, model NO), so the models scored officers lower than the experts.",
+   "page": "11",
+   "quote": "Most of the decision models’ disagreements came from withholding credit."
+  },
+  {
+   "claim": "When OpenAI Decisions P01 was at least 80% confident it agreed with experts 90.6% of the time, but this covered fewer than half of the judgments.",
+   "page": "5",
+   "quote": "configuration was at least 80% sure of its answer, it agreed with the experts 90.6% of the time. Those confident answers covered fewer than half of the judgments (201 of 429)"
+  },
+  {
+   "claim": "Three P01 runs of OpenAI Decisions were byte-identical, including the same 89 disagreements with experts.",
+   "page": "11",
+   "quote": "The three P01 runs returned byte-identical responses: the same 429 labels, probabilities and usage each time. That includes the same 89 disagreements with the experts."
+  },
+  {
+   "claim": "Microsoft Decision-1 was not fully repeatable: identical requests changed 17 of 429 labels.",
+   "page": "11",
+   "quote": "Microsoft behaved differently: its byte-identical baseline and control requests changed 17 of 429 labels."
+  },
+  {
+   "claim": "Inference cost was very low: all OpenAI Decisions requests cost about 23 cents and all Microsoft work about 2.5 cents.",
+   "page": "12",
+   "quote": "All 60 OpenAI Decisions requests across six passes cost about 23 cents in total; all recorded Microsoft work cost about 2.5 cents."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All ten visits were development cases used to design the adapted conditions; results may be optimistic and do not generalize.",
+   "page": "14",
+   "quote": "All ten visits were purpose-selected and informed development, including the design of the adapted conditions. Results may be optimistic and do not establish performance on new officers, agencies or populations."
+  },
+  {
+   "text": "Comparisons are unequal; the best Jev result was selected post hoc from six conditions.",
+   "page": "14",
+   "quote": "The best Jev result was selected from six conditions after seeing results. The comparison describes workflows as run, not the causal effect of model architecture."
+  },
+  {
+   "text": "Frontier LLM cost is a retail-price estimate, not a matched measurement; staff time and end-to-end savings were not measured.",
+   "page": "14",
+   "quote": "The frontier cost is an estimate at retail prices, not a matched measurement, and staff time and end-to-end savings were not measured."
+  }
+ ],
+ "failure_modes_found": [
+  "systematic under-credit (model stricter than experts; Microsoft scored every visit below reference)",
+  "over-credit rose after task adaptation (OpenAI Decisions 16 to 19)",
+  "inappropriate NA answers, including NA on never-NA items",
+  "answer-order sensitivity (Jev six order votes ranged 345–356 matches)",
+  "run-to-run label variation on the Microsoft route (17 of 429)",
+  "confident answers that still disagree with experts (19 of 201 high-confidence answers)",
+  "prompt adaptations did not transfer between vendors"
+ ],
+ "notes_for_review": "First study placing three API decision models into an existing, expert-referenced LLM grading pipeline in a professional domain, with breakdowns by disagreement direction, validity, repeatability, latency and cost. Evidence is weak for generalization: 10 purpose-selected visits that were also used to develop the prompts, no held-out set, frontier comparators from a prior paper with more development and 3-run votes, and the best Jev figure chosen post hoc; bootstrap ranges are explicitly descriptive. Authors are from a company with a commercial interest in supervision technology (not a model vendor), materials are available only by agreement, and the paper is not peer reviewed. The suggested citation lists DOI _v1 while the key is _v2; the comparison with human graders (67.1%) uses pre-adjudication ratings, which the authors note favors the models."
+}

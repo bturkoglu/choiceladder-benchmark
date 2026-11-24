@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2611.18330",
+ "title": "marimba: A System One Model for Speech",
+ "authors": [
+  "Solano Amadori"
+ ],
+ "date": "2026-11-13",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "marimba (own model)",
+   "access": "own",
+   "params": "0.6B frozen backbone; head/readout size unknown",
+   "base_model": "Qwen3-ASR 0.6B"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "speech/audio: voice agents (turn end), term spotting, voice activity, language ID, speaker decisions, PII; clinical (Brazilian Portuguese medical consultations)",
+ "tasks_benchmarks": [
+  "term spotting / keyword presence (private Brazilian Portuguese consultations: ID, out-of-domain, curated, gold)",
+  "Common Voice",
+  "FLEURS",
+  "Speech Commands",
+  "turn-end detection (Smart Turn v3.2 test set, ICSI meetings)",
+  "voice activity (AMI, VoxConverse, MUSAN noise)",
+  "language identification (FLEURS, Common Voice)",
+  "same speaker, speaker change, speaker count (AMI, VoxConverse)",
+  "personal-information detection (200 synthetic Piper TTS Brazilian Portuguese clips)",
+  "unseen-task scene classification (CochlScene subset)",
+  "1,000 fixed public questions vs audio LLMs"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (voice activity: 3 seeds)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Zero-shot decoder scoring for term questions gives AUROC 0.80-0.92 on private conversational tests and 0.92-0.97 on public read speech, with binary lexical ECE at most 0.08.",
+  "page": "1",
+  "quote": "On private conversational test sets, decoder AUROC is 0.80–0.92; on public read speech it is 0.92–0.97."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the shared public question set, marimba beats both audio LLMs (scored by option log-probability) on FLEURS binary term detection and on turn end.",
+   "page": "7",
+   "quote": "marimba exceeds both LLMs on FLEURS binary term detection (AUROC 0.901 vs. 0.791 and 0.682) and on turn end (200-clip subset; 0.935 vs. 0.786 and 0.476)."
+  },
+  {
+   "claim": "Qwen3-Omni is better than marimba on Speech Commands and on Common Voice language identification.",
+   "page": "7",
+   "quote": "Qwen3-Omni is better on Speech Commands (binary AUROC 0.991 vs. 0.926; choice accuracy 1.000 vs. 0.933) and on Common Voice language identification (accuracy 1.000 vs. 0.904)."
+  },
+  {
+   "claim": "The frozen layer-18 turn-end readout is worse than the dedicated Smart Turn v3.2 model on Smart Turn's own test set.",
+   "page": "7",
+   "quote": "The paired AUROC gap is −0.052, with 95% CI [−0.075, −0.032], on Smart Turn’s in-distribution test."
+  },
+  {
+   "claim": "Layer-12 speaker-change readouts exceed the ECAPA and pyannote 3.1 baselines on AMI and VoxConverse.",
+   "page": "8",
+   "quote": "Speaker change exceeds ECAPA [9] on both sets and pyannote 3.1 [12] (0.865 and 0.812)."
+  },
+  {
+   "claim": "PII detection on synthetic Portuguese speech reaches F1 0.904 using a private external text pipeline on the greedy transcript.",
+   "page": "7",
+   "quote": "With a private, curated PII pipeline applied to the greedy transcript, item-level precision is 0.966, recall 0.850, and F1 0.904 (95% CI 0.856–0.945); 3 of 100 negatives are flagged."
+  },
+  {
+   "claim": "Per-question p95 latency on one L4 GPU is milliseconds for head/readout tasks but seconds for lexical term detection, which needs autoregressive decoding.",
+   "page": "9",
+   "quote": "is 13 ms for turn end, 16 ms for voice activity, 161 ms for language identification, and 2.35 s for term detection with greedy plus four-beam decoding."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Lexical scoring inherits ASR errors, and private results do not establish clinical validity.",
+   "page": "10",
+   "quote": "Exact term scoring inherits ASR omissions and confusions. Private lexical results are specific to the evaluated test sets; public read speech does not establish clinical validity."
+  },
+  {
+   "text": "All evaluated heads are at chance on the unseen CochlScene scene-classification task.",
+   "page": "8",
+   "quote": "every evaluated head is at chance: four-way choice accuracy 0.24–0.29 (n = 492, chance 0.25)"
+  },
+  {
+   "text": "Private clinical recordings were used without ethics committee review or study-specific patient consent.",
+   "page": "10",
+   "quote": "The study was not reviewed by a research ethics committee, and patients did not give study-specific research consent."
+  }
+ ],
+ "failure_modes_found": [
+  "ASR misses on rare medication names propagate to lexical decisions",
+  "PII recall drops on spoken digits (CPF 0.60, phone numbers 0.70) due to transcription errors",
+  "speaker count undercounts 3+ speakers (predicts two for 395 of 667 VoxConverse windows)",
+  "no generalization to unseen task (CochlScene at chance)",
+  "miscalibration under domain shift (turn-end ECE 0.200 on ICSI; frozen Platt raised ECE 0.034 to 0.041 on Smart Turn)",
+  "LoRA lexical adaptation failed calibration and latency criteria",
+  "baseline Qwen2-Audio shows affirmative-option bias on turn end"
+ ],
+ "notes_for_review": "First System One / typed-decision interface for speech covering many tasks, but it is a routing system rather than one decision model: lexical questions use exact-match scoring of frozen Qwen3-ASR beam hypotheses plus Platt scaling, non-lexical ones a trained question-conditioned head or separate logistic/MLP readouts, and language ID the ASR model's own token scores. Evidence is reasonably careful (clustered bootstrap CIs, held-out terms, conversation-disjoint splits, frozen calibration before test, a preregistered criterion for speaker readouts), but much of the lexical evaluation is on private unreleased Brazilian Portuguese clinical data and the PII result depends on a private, unreleased detector. Audio-LLM baselines are read by summed option log-probability, not free generation, and no other typed decision model (ASOM, Jev, Laya) is compared directly. Single-author vendor preprint (charcot.ai); not peer reviewed; pretraining contamination of Qwen3-ASR on FLEURS/Common Voice is not discussed."
+}

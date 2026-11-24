@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2610.11392",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "ordinal_or_score_collapse",
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "TypedBench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

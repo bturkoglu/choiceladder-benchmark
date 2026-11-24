@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2610.15710",
+ "title": "Suggested Is Not Superseded: A Pre-Registered Evaluation of a System-One Model as a Memory-Retirement Gate",
+ "authors": [
+  "Xupeng Chen",
+  "Chenqian Le"
+ ],
+ "date": "2026-10-11",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0; binary Noul and three-way Choice)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (long-term memory retirement for assistants)",
+ "tasks_benchmarks": [
+  "STALE (relabelled under a three-way task contract: SUPERSEDED / NEEDS-CONFIRMATION / COMPATIBLE), 500 test pairs plus a 176-pair sealed vault, with same-conversation and cross-session controls"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev retired none of the 313 COMPATIBLE neighbour controls. As a binary gate it retired 39.2% of claims where change was only suggested. The three-way Choice cut this to 15.5% but lost 15.3 points of detection (93.1% to 77.8%), so H3 failed.",
+  "page": "4",
+  "quote": "it retires 39.2% of claims whose change"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "No Jev variant retired any compatible neighbour control, including the 141 same-conversation ones. The MiniLM baseline retired 21.3% of the within-session ones.",
+   "page": "4",
+   "quote": "No Jev variant retired any of the 313 COMPATIBLE"
+  },
+  {
+   "claim": "The three-way Choice lowered premature retirement but lost more detection than the pre-registered 10-point budget allowed, so H3 failed.",
+   "page": "4",
+   "quote": "over the 10-point budget; H3 fails."
+  },
+  {
+   "claim": "The three-way Choice sits on the binary gate's own threshold frontier (S2 at τ=.65 gives 79.2%/17.5%). On this data the third option works as a threshold shift and adds no information. This comparison was not pre-registered.",
+   "page": "4",
+   "quote": "acts as a threshold shift, not as extra information."
+  },
+  {
+   "claim": "Option names change Jev's decisions: neutral names change 3.6% and swapped names 10.2%, and detection falls to 51.4%. AUROC stays within .01.",
+   "page": "4",
+   "quote": "Neutral names change 3.6% of S3’s decisions"
+  },
+  {
+   "claim": "Dividing out a label-free option prior does not remove the name effect, because the effect varies from item to item.",
+   "page": "4",
+   "quote": "so a correction built for position bias does not reach it."
+  },
+  {
+   "claim": "A cascade that escalates uncertain cases to Claude Sonnet 5 was selected on development data. On the held-out vault it was no better than a raised threshold (premature retirement 26.8% vs. 6.5% on dev).",
+   "page": "5",
+   "quote": "The dev advantage did not replicate."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Each human-labelled item had a single adjudicator. The vault labels were confirmed by people after a model pre-fill, so the vault analysis is exploratory.",
+   "page": "7",
+   "quote": "Each human-labelled item has one adjudicator (one author"
+  },
+  {
+   "text": "The three-way Choice was not run on the vault, so its 15.5% test premature-retirement rate has not been replicated.",
+   "page": "7",
+   "quote": "was not run on the vault"
+  },
+  {
+   "text": "Cost, latency and end-to-end effects inside a memory system were not analysed. The study covers one Jev version on one English benchmark.",
+   "page": "7",
+   "quote": "We did not analyse cost or latency, which"
+  }
+ ],
+ "failure_modes_found": [
+  "premature retirement on suggested (not established) changes",
+  "option-name sensitivity of the argmax decision",
+  "prior-division correction does not fix name bias",
+  "near-but-not-exact determinism of the hosted API near thresholds",
+  "dev-set selection overestimates cascade performance on a small sample",
+  "LLM-majority gold shares errors with same-family escalation model"
+ ],
+ "notes_for_review": "This is a carefully pre-registered evaluation of Jev as a binary or three-way gate for retiring stored memory claims. It uses a new contract that separates established from suggested change. Jev is safe on non-changes but retires too often on hints, and its three-way option behaves like a threshold shift. The study also replicates the option-name bias at a smaller size. Sample sizes are small (72/97 test items, 20/41 vault items), human labels came from one adjudicator per item, and the vault labels started from a model pre-fill, which the authors disclose openly. Code and data are promised for publication but not yet released."
+}

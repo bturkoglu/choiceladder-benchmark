@@ -1,0 +1,14 @@
+{
+ "key": "10.13140_rg.2.2.22213.41443",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

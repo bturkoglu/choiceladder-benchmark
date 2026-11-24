@@ -1,0 +1,65 @@
+{
+ "key": "10.13140_rg.2.2.17189.26084",
+ "title": "Az Evolving Hypergame Intelligence és a Kompozicionális Többfőkönyves Architektúra Stratégiai Integrációja a Google Gemini Decisions API Alapján",
+ "authors": [],
+ "date": "2026-11-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Google Gemini Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is stated; only the title is available, which describes integrating an 'Evolving Hypergame Intelligence' framework and a compositional multi-ledger architecture on top of the Google Gemini Decisions API.",
+  "page": "abstract",
+  "quote": "a Kompozicionális Többfőkönyves Architektúra Stratégiai Integrációja a Google Gemini Decisions API Alapján"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work proposes a strategic integration of an 'Evolving Hypergame Intelligence' concept with a compositional multi-ledger architecture, built on the Google Gemini Decisions API (title only).",
+   "page": "abstract",
+   "quote": "Az Evolving Hypergame Intelligence és a Kompozicionális Többfőkönyves Architektúra Stratégiai Integrációja a Google Gemini Decisions API Alapján"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only the Hungarian title is available; no abstract, authors, methods, or results were provided, so every study detail is unclear. The DOI prefix 10.13140 is a ResearchGate DOI, so this is a self-deposited, non-peer-reviewed item posted six days before extraction. The title suggests a conceptual architecture paper built around Gemini Decisions API rather than an empirical evaluation, but this cannot be confirmed. Low evidential weight; at most cite as an example of grey-literature interest in the API."
+}

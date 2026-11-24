@@ -1,0 +1,180 @@
+{
+ "key": "arxiv_2610.33718",
+ "title": "RoboJev: An Open Vision-Language Judge for Robot Success Detection",
+ "authors": [
+  "Josef Chen"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "RoboJev-27B (own model)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "JEV-27B-VL (Qwen3_5ForConditionalGeneration architecture)"
+  },
+  {
+   "name": "JEV-27B-VL",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown (Qwen3.5-class architecture per checkpoint config)"
+  },
+  {
+   "name": "TypeSafe Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider (and Decider Flash v1.2)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid D1 (and D1 Ultra)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef (Clef, Clef Flash, Clef Omni)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Respan Span-02",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "robotics (task-success detection for robot manipulation videos)",
+ "tasks_benchmarks": [
+  "ArmnetBench SO-101 held-out rollouts (268 episodes; 80 task-held-out)",
+  "RBM-1M OOD unseen lab/robot domains (459 episodes, 8 domains)",
+  "LeRobot community evaluation videos (135 clearly labelled of 200)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 268 held-out SO-101 episodes RoboJev-27B reaches 95.2% balanced accuracy and 0.993 AUROC; on 459 unseen-domain episodes it reaches AUROC 0.890, slightly below the unadapted base model's 0.900.",
+  "page": "1",
+  "quote": "On 268 held-out episodes of the same robot model (SO-101), RoboJev-27B attains 95.2% balanced accuracy and 0.993 AUROC."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With the same ten-frame inputs, LoRA adaptation raises SO-101 balanced accuracy over the base JEV-27B-VL by 7.08 points (95% CI 3.04 to 11.45).",
+   "page": "5",
+   "quote": "(paired difference in balanced accuracy 7.08 percentage points,"
+  },
+  {
+   "claim": "On unseen labs/robots, the unadapted base model with the same inputs has a slightly higher AUROC (0.900 vs 0.890), so adaptation gives no transfer benefit.",
+   "page": "1",
+   "quote": "episodes), where the base model attains an AUROC = 0.900 on the unseen-lab/robot subset with the same inputs."
+  },
+  {
+   "claim": "Against four-frame GPT-6 Astra on SO-101, the +1.91 point balanced-accuracy gain is not significant, and the inputs differ.",
+   "page": "5",
+   "quote": "(95% interval [−1.56, 5.21]), which is not resolved as superior"
+  },
+  {
+   "claim": "Calibration degrades out of domain: ECE rises from 0.032 on SO-101 to 0.148 on unseen domains.",
+   "page": "5",
+   "quote": "0.032 on SO-101 to 0.148 on the unseen domains, and the"
+  },
+  {
+   "claim": "On clearly labelled community episodes RoboJev gets 93.3% accuracy, against 94.1% for Claude Opus 5.5 and 92.6% for Astra/Sol, so the differences are only one or two episodes.",
+   "page": "5",
+   "quote": "RoboJev correctly labels 126 of the 135 (93.3%)"
+  },
+  {
+   "claim": "Serial inference takes about 0.26 s per episode on one H100, roughly $0.19 per 1,000 predictions, excluding media and serving costs.",
+   "page": "1",
+   "quote": "0.26 seconds per episode (median, serial) to infer on a single H100, which is about $0.19 per 1,000 success predictions"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Test sets were inspected while the released models were built, so this is not a blind one-shot test; each variant comes from a single run.",
+   "page": "3",
+   "quote": "were inspected while creating the released models, so they are"
+  },
+  {
+   "text": "Training labels come from teacher models that are also used as API baselines; community test labels come from one annotator.",
+   "page": "13",
+   "quote": "Accordingly, the teachers used for training overlap the API baseline panel."
+  },
+  {
+   "text": "Sensitivity to instruction paraphrasing was not tested.",
+   "page": "7",
+   "quote": "instructions being phrased differently, which is a known failure"
+  }
+ ],
+ "failure_modes_found": [
+  "no transfer gain over the base model on unseen domains",
+  "miscalibration out of domain (underestimates success probability)",
+  "weaker on task-held-out SO-101 episodes than four-frame frontier APIs",
+  "final-frame-only input loses accuracy (AUROC 0.776 on unseen domains)",
+  "wrist-camera and long-horizon tasks remain hard",
+  "teacher-label correlated errors (teachers overlap baselines)"
+ ],
+ "notes_for_review": "This is an open-weight LoRA specialisation of an existing decision model (JEV-27B-VL) for binary robot-success judgments. It reads out a single forward pass from two calibrated answer tokens. The evaluation is unusually candid: paired bootstrap CIs, a matched-input base comparison that shows no out-of-domain gain, and a released per-episode prediction artifact covering about 15 other decision-model APIs. The comparisons with frontier APIs use unequal inputs (10 frames plus auxiliary views vs 4 frames), and all numbers come from single runs on test sets the author had already inspected. One oddity: the abstract and licensing section say the weights are released under Apache-2.0, but Appendix A says the artifact does not include the model weights."
+}

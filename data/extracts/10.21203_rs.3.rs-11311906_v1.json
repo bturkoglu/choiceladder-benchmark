@@ -1,0 +1,134 @@
+{
+ "key": "10.21203_rs.3.rs-11311906_v1",
+ "title": "Referring uncertain answers by decision-model confidence: Jev, OpenAI Decisions and Clef on Korean and US medical licensing examination questions",
+ "authors": [
+  "Sangzin Ahn"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  },
+  {
+   "name": "Clef (Cloudflare, via Workers AI)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "KorMedMCQA doctor test questions 2022-2024 (435, five options)",
+  "MedQA test set (1,273, four options)",
+  "simulated confidence-based referral to GPT-6.1 Sol",
+  "answer-option rotation experiment"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Each decision model's least confident 20% of answers held 56% to 91% of Korean and 62% to 72% of English errors; referring them to GPT-6.1 Sol raised accuracy by 6.2 to 9.4 points at a quarter to a third of Sol's cost.",
+  "page": "6",
+  "quote": "The least confident 20% of answers held 56% to 91% of Korean and 62% to 72% of English errors"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The three decision models reached 83.4-92.0% accuracy in Korean and 84.8-87.7% in English, with error-detection AUROCs of 0.856-0.935 and 0.864-0.903.",
+   "page": "5",
+   "quote": "The decision models answered 83.4% to 92.0% of Korean and 84.8% to 87.7% of English questions correctly, with error-detection AUROCs of 0.856 to 0.935 and 0.864 to 0.903"
+  },
+  {
+   "claim": "OpenAI Decisions ranked its errors better than the answer-letter log-probabilities of its base model GPT-6 Luna.",
+   "page": "6",
+   "quote": "OpenAI Decisions ranked its errors better than the letter probabilities of its base model, with an AUROC higher by 0.091 (95% CI 0.007 to 0.180) in Korean and 0.104 (0.062 to 0.147) in English."
+  },
+  {
+   "claim": "GPT-6 Luna letter probabilities were saturated at exactly one for most answers.",
+   "page": "6",
+   "quote": "GPT-6 Luna letter probabilities had similar accuracy but were exactly one for 88.7% of Korean and 86.2% of English answers."
+  },
+  {
+   "claim": "Referral cost a quarter to a third of using Sol alone, but GPT-6 Luna at maximum effort alone matched or beat this accuracy at similar cost.",
+   "page": "7",
+   "quote": "This referral cost about a quarter to a third as much as using GPT-6.1 Sol alone (Figure 3). GPT-6 Luna at maximum effort alone reached similar or higher accuracy at a similar cost (Table 2)."
+  },
+  {
+   "claim": "Rotating answer options changed answers and referral decisions for every model.",
+   "page": "8",
+   "quote": "Rotating the options changed answers on 4.8% to 10.1% of rotations and referral decisions on 7.1% to 16.4%"
+  },
+  {
+   "claim": "Korean law and administration questions were overrepresented among decision-model errors.",
+   "page": "10",
+   "quote": "Questions whose answer depends on Korean law or administration formed 16% of the Korean cohort but 33% to 54% of the decision models' errors"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The referral share, oracle comparison and other analyses were chosen post hoc.",
+   "page": "11",
+   "quote": "First, several analyses, including the referral share and the oracle comparison, were chosen after earlier results were known."
+  },
+  {
+   "text": "Possible training contamination and historical keys limit validity.",
+   "page": "11",
+   "quote": "The models may have seen these public questions during training, the keys reflect historical examinations rather than current practice"
+  },
+  {
+   "text": "Referral was simulated with another model, not clinicians.",
+   "page": "11",
+   "quote": "Fourth, referral was simulated with another model's answers, so the benefit of referring to clinicians, and the explanations proposed for confident errors, remain to be tested."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of answers and referral decisions",
+  "confident errors that are stable under rotation and escape confidence thresholds",
+  "weakness on jurisdiction-specific (Korean law/administration) questions",
+  "nondeterminism of Jev on about 2% of identical repeats",
+  "refusals by OpenAI Decisions",
+  "separate confidence field systematically lower and less well calibrated than selected probability",
+  "saturated letter probabilities in the generative base-model baseline"
+ ],
+ "notes_for_review": "Independent, single-author evaluation of three vendors' decision models on two public medical MCQ benchmarks, with a direct comparison against the base model's letter log-probabilities, bootstrap CIs, ECE, cost and an option-rotation test; code and outputs are released. The decision models were less accurate than generative reference models, and at the 20% referral share the Luna letter-probability baseline performed comparably, while GPT-6 Luna max alone matched the referral pipeline at similar cost. Analyses such as the 20% share and oracle were defined post hoc, each model was run once per condition, and the work is a non-peer-reviewed preprint."
+}

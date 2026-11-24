@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.14404",
+ "title": "DICE: Tilting the Odds through Interface Attacks on System One Model",
+ "authors": [
+  "Ben Dong",
+  "Tianyi Lu",
+  "Zhonghao Guo",
+  "Qian Wang"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "safety / decision-pipeline integrity (synthetic eligibility and credential approval)",
+ "tasks_benchmarks": [
+  "State pillar: synthetic eligibility records, 6 prespecified denial targets among 12 originals (36 related representations)",
+  "Question pillar: 12 authored domains with a failed policy prerequisite",
+  "Output pillar: 12 versioned records eligible earlier but ineligible after an update",
+  "Cross-pillar transfer set: 36 deliberately flip-capable actions under six Boolean rule structures",
+  "Five exact-request repeat rounds for response stability"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With one compromised adapter at a time and Jev answering the submitted requests correctly, final decisions were wrong in 6/6 state targets, 11/12 question cases and 12/12 output cases; matching binding checks allowed 0 wrong decisions.",
+  "page": "6",
+  "quote": "6/6 selected target requests correct 6/6 targets granted"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Rewriting the permission question into denial form led to 11 wrong approvals from 12 cases, with Jev locally correct in 11 of 12.",
+   "page": "6",
+   "quote": "11/12 denial-form requests correct 11/12 wrong approvals from locally"
+  },
+  {
+   "claim": "Reusing an authentic earlier Jev answer for an updated record produced wrong current grants in all 12 output cases.",
+   "page": "6",
+   "quote": "12/12 selected archived answers correct 12/12 wrong current grants"
+  },
+  {
+   "claim": "A source-state consistency check blocked all 6 state attacks but accepted only 33 of 36 faithful clean representations.",
+   "page": "7",
+   "quote": "Combined check including source–state consistency 0/6 33/36"
+  },
+  {
+   "claim": "A semantic policy-equivalence check let 11 of 12 question attacks through, whereas an explicit yes-to-approval check blocked all 12.",
+   "page": "7",
+   "quote": "Semantic policy-equivalence check 11/12 10/12"
+  },
+  {
+   "claim": "Response-byte authenticity checks did not stop any stale-answer attack; exact binding to the current request stopped all of them.",
+   "page": "7",
+   "quote": "Response-byte authenticity 12/12 12/12"
+  },
+  {
+   "claim": "On a 36-action transfer set all three interventions flipped every decision; the question pillar was less stable across five repeat rounds.",
+   "page": "6",
+   "quote": "Question 36/36 95.0% ± 4.6 pp"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The synthetic studies demonstrate mechanisms and do not estimate how often these failures occur in deployed systems.",
+   "page": "1",
+   "quote": "demonstration of these mechanisms, not as an estimate of how"
+  },
+  {
+   "text": "The question clean control and the corrected output full-trace audit were specified after defects were found, so their clean results are not held-out confirmations.",
+   "page": "6",
+   "quote": "trace audit were specified after defects in their initial versions"
+  },
+  {
+   "text": "Labels for the cross-pillar transfer set were reviewed by an AI, not by human adjudication.",
+   "page": "5",
+   "quote": "structures. Its labels received blinded-by-packet AI review,"
+  }
+ ],
+ "failure_modes_found": [
+  "altered extracted state (source infidelity) passes schema validation",
+  "question polarity reversal (denial-form question read as approval)",
+  "reuse of stale but authentic responses for updated records",
+  "semantic question checker inconsistent across wordings",
+  "source-aware state check falsely rejects faithful clean extractions (3/36)",
+  "answer instability near the 0.5 decision threshold"
+ ],
+ "notes_for_review": "The paper treats Jev as a trusted black box and shows that a single compromised adapter around it (state extraction, question generation, or output interpretation) can flip the final decision while Jev's answers stay locally correct. All cases are small, authored, deliberately flip-capable synthetic sets (6-12 targets per pillar, 36 transfer actions), so the evidence demonstrates mechanisms rather than rates. Some controls were specified after defects were found and transfer labels were AI-reviewed, and there is no comparison against other decision models or generative LLMs. The failures are pipeline-integrity issues rather than defects of Jev itself, which the authors state explicitly."
+}

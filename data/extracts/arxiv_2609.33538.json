@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2609.33538",
+ "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+ "authors": [
+  "Gabriele Cinà"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest, September 2026)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical (speech neuroprosthesis / brain-computer interface N-best rescoring)",
+ "tasks_benchmarks": [
+  "Brain-to-Text benchmark, participant T15 (validation split, 1,397 sentences; 419 dev / 978 test seeded split), 100-best Kaldi + OpenWebText 3-gram candidate lists"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 978 held-out T15 sentences, Jev rescoring gives 7.46% word error against 7.80% (OPT-6.7b) and 7.75% (Qwen2.5-7B) at the published setting, and 6.93% against 7.20% and 7.42% with the decoder weight re-tuned. The decoder alone gives 8.09%.",
+  "page": "1",
+  "quote": "On 978 held-out sentences from a participant with ALS, where the published decoder alone reaches 8.1% word error, Jev reaches 7.5% against 7.8% for both OPT-6.7b and Qwen2.5-7B"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev has a lower word error than both 7B rescorers in all four paired comparisons, but only one comparison is significant before correction and none after.",
+   "page": "4",
+   "quote": "Paired against each 7B model, Jev is ahead in all four comparisons by 0.28–0.49 points"
+  },
+  {
+   "claim": "The author reads the results as equivalence, not superiority.",
+   "page": "5",
+   "quote": "The data therefore support equivalence rather than superiority"
+  },
+  {
+   "claim": "Open models given the same typed prompt stay at the baseline. When they pick something other than the decoder's top candidate, they almost never pick the true sentence.",
+   "page": "5",
+   "quote": "Jev’s deviations select the truth 26.6% of the time; the open models’ deviations select it 0.2–2.4% of the time, close to noise."
+  },
+  {
+   "claim": "The gain is credited to the trained decision model, not to the typed format.",
+   "page": "5",
+   "quote": "The gain comes from the model, not from the typed format."
+  },
+  {
+   "claim": "A dedicated GPU is cheaper per sentence only at high utilisation, far above what one user produces.",
+   "page": "5",
+   "quote": "The GPU wins only above 43% utilisation, about 640,000 sentences a day."
+  },
+  {
+   "claim": "Jev is slower than a local 7B scorer in end-to-end latency.",
+   "page": "6",
+   "quote": "Jev answers in a median 282 ms against 27 ms for OPT-6.7b on the local GPU."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "One closed model of undisclosed size and architecture, so the study shows that it works but not why.",
+   "page": "6",
+   "quote": "Jev’s size and architecture are undisclosed, so the result shows that a typed-decision model can do this job, not why."
+  },
+  {
+   "text": "The 0.2-point equivalence margin was chosen after seeing the results.",
+   "page": "6",
+   "quote": "We chose the 0.2-point matching bound after seeing the results; a confirmatory study should fix it in advance."
+  },
+  {
+   "text": "A cloud-hosted rescorer sends patient speech to a third party and needs a network connection.",
+   "page": "6",
+   "quote": "A hosted rescorer sends a user’s decoded speech to a third party and fails without a network."
+  }
+ ],
+ "failure_modes_found": [
+  "open general LLMs show position bias / anchoring on the decoder's top candidate (label A) in listwise typed selection",
+  "open 421M decision model (Laya) gives no gain over the decoder",
+  "network-bound latency of the hosted API (about 194 ms transport)",
+  "privacy and availability risk from cloud dependence",
+  "only one prompt wording tested; the prompt asks for fluency, not correctness",
+  "candidates shown only in decoder order (no option-order test for Jev)"
+ ],
+ "notes_for_review": "This is the first test of a hosted decision model (Jev) as the LM rescoring stage of a speech neuroprosthesis. All arms score byte-identical cached candidate lists, and the statistics are sound: paired bootstraps with Holm correction. The evidence is modest: one participant, one closed model, a single run, and an equivalence margin fixed after seeing the results. Jev is numerically ahead, but no comparison survives correction. The 7B baselines are per-candidate likelihood scorers, not generative chat models. The cost advantage holds only at low GPU utilisation, and latency is about 10x worse than a local GPU. Jev's architecture is undisclosed, and the author is a single person with a gmail address, so vendor affiliation cannot be determined."
+}

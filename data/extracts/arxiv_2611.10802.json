@@ -1,0 +1,247 @@
+{
+ "key": "arxiv_2611.10802",
+ "title": "Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects",
+ "authors": [
+  "Hossam Elsafty",
+  "Tobias Deußer",
+  "Lorenz Sparrenberg",
+  "Rajkumar Ramamurthy",
+  "Rafet Sifa"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI-Decisions-gpt-6-luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "h2o-lightning-31b",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SII-Decision-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiDE-1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "strands-decider-26B-A4B-gemma4",
+   "access": "open_weights",
+   "params": "26B (A4B)",
+   "base_model": "Gemma-4-26B-A4B"
+  },
+  {
+   "name": "Jev-AR",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "ara-jev-Faisal",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "multilingual (Arabic NLP: MSA and dialects; sentiment, intent, moderation/safety, knowledge, news/claims, rating/grading)",
+ "tasks_benchmarks": [
+  "Belebele",
+  "SIB-200",
+  "DialectalArabicMMLU",
+  "TUNIZI",
+  "NADI 2021",
+  "ArSarcasm-v2",
+  "Mawqif",
+  "MADAR-26",
+  "LABR",
+  "SemEval-2018 Affect",
+  "MASSIVE ar-SA",
+  "SemEval-2016 ABSA hotels",
+  "ArBanking77",
+  "XNLI Arabic",
+  "MIRACL Arabic",
+  "SemEval-2017 STS",
+  "Egyptian offensive and hate speech",
+  "AraTrust",
+  "OSACT 2020 offensive",
+  "Arabic spam and ham tweets",
+  "ArCyC cyberbullying",
+  "AraTox",
+  "Multilingual HateCheck",
+  "Aya red-teaming",
+  "ArabicMMLU",
+  "MMMLU Arabic",
+  "CheckThat! 2025 subjectivity",
+  "ArMPro propaganda",
+  "CheckThat! 2022 tweets",
+  "ArAIEval 2023 disinformation",
+  "AIRABIC",
+  "HalluTruthQA-4K",
+  "ArabCulture",
+  "Arabic ComVE",
+  "Arabic Humor",
+  "Global PIQA",
+  "BAREC 2025 readability",
+  "AR-AES",
+  "AR-ASAG",
+  "CARE",
+  "MetRec poetry meter",
+  "Arabic word sense disambiguation",
+  "Nahw-MCQ grammar"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Across 43 Arabic-focused tasks, Jev 1.14.0 scores a mean task-primary metric of 69.24 (x100), above Jev 1.13.0 (68.77) but below Gemma-4-31B (71.81), ranking 6th of 67 systems.",
+  "page": "1",
+  "quote": "Jev 1.14.0 achieves a mean task-primary metric of 69.24 on a scale multiplied by 100, compared with 68.77 for Jev 1.13.0 and 71.81 for Gemma-4-31B"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "An open LLM read via restricted answer-code probabilities, Gemma-4-31B, has the highest aggregate score of all 67 systems.",
+   "page": "8",
+   "quote": "Gemma-4-31B has the highest available-task mean at 71.81 on the scale multiplied by 100."
+  },
+  {
+   "claim": "Jev 1.14.0 beats Gemma-4-31B on the knowledge and news-and-claims families but trails it most on Arabic language tasks.",
+   "page": "8",
+   "quote": "Jev 1.14.0 exceeds Gemma-4-31B in the saved knowledge mean (81.95 versus 80.19) and news-and-claims mean (70.57 versus 68.65)."
+  },
+  {
+   "claim": "The full system ranking does not change when English controls or overlapping MMMLU items are removed.",
+   "page": "8",
+   "quote": "The complete 67-system order is unchanged under English-control removal, overlap removal or both"
+  },
+  {
+   "claim": "Jev 1.14.0 loses accuracy on dialect versions of matched content in three of four datasets, while the SIB-200 gap is near zero.",
+   "page": "9",
+   "quote": "The respective gaps are -5.69, -3.63 and -7.94 percentage points, with pointwise source-aware intervals below zero."
+  },
+  {
+   "claim": "On Palestinian banking intents, Jev's dialect penalty is larger than that of both Gemma-4-31B and Jais-2-8B under simultaneous bands.",
+   "page": "10",
+   "quote": "Both simultaneous bands lie below zero, indicating a larger penalty for Jev on this population."
+  },
+  {
+   "claim": "The smaller dialect gap in the newer Jev version partly reflects lower MSA accuracy rather than better dialect accuracy.",
+   "page": "10",
+   "quote": "On DialectalArabicMMLU, dialect accuracy is nearly unchanged (81.10% to 81.12%), while MSA accuracy falls from 85.68% to 84.75%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The task suite is a selected inventory, not representative of all Arabic use.",
+   "page": "12",
+   "quote": "The suite covers selected Arabic tasks and varieties rather than a representative sample of all Arabic use."
+  },
+  {
+   "text": "Only one template/readout condition was used; prompt tuning or generated reasoning for LLMs was not tested.",
+   "page": "12",
+   "quote": "They also do not establish how the systems would compare with task-specific prompt tuning or generated reasoning."
+  },
+  {
+   "text": "Training-data contamination of public benchmarks cannot be ruled out.",
+   "page": "13",
+   "quote": "the present evaluation cannot establish that public benchmark material was absent from every evaluated model’s training data."
+  }
+ ],
+ "failure_modes_found": [
+  "dialect accuracy penalty (largest for Palestinian banking, Moroccan and Mesopotamian varieties)",
+  "weak performance on Arabic language tasks (poetic meter, word sense, grammar)",
+  "version update lowered knowledge and rating/grading means",
+  "limited Score range (19-level readability scheme unsupported)",
+  "refused/incomplete required heads in a hosted decision service (OpenAI Decisions on AraTox)",
+  "low task coverage for some decision models (e.g. Jev-AR 50.86%)",
+  "conflicting gold labels for identical inputs (MADAR)"
+ ],
+ "notes_for_review": "Large zero-shot comparison of 47 decision models and 20 LLMs (LLMs read via normalized single-token answer-code probabilities, thinking disabled) on 43 Arabic-focused tasks, plus a source-clustered bootstrap analysis of matched MSA-dialect gaps. The focal decision model Jev ranks 6th and is beaten by Gemma-4-31B and by several open decision models (h2o-lightning-31b, d3, GLiDE-1.2, pplx-decider-v1.2); Jev is also slower than Gemma-4-31B in recorded records/s (4.93 vs 7.86), though hardware and batching differ across systems. Both research questions were chosen after evaluation from a broader preregistered study whose original hypothesis tests are only in companion files, so results are explicitly descriptive; a single prompt/readout condition was used and no calibration metrics are reported. Authors overlap with the earlier Jev evaluation paper; whether any author is affiliated with Jev's developer is not stated."
+}

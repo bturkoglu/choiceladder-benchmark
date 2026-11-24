@@ -1,0 +1,16 @@
+{
+ "key": "zenodo_24117595",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [
+  "MacGyver",
+  "PIQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

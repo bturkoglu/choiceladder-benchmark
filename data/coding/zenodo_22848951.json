@@ -1,0 +1,18 @@
+{
+ "key": "zenodo_22848951",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "option_order_or_wording",
+  "ordinal_or_score_collapse",
+  "miscalibration_overconfidence"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

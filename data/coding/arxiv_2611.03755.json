@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.03755",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "kev decision-v7",
+  "kev transfer-v4"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

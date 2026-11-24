@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2611.13843",
+ "title": "PolyRoute: A Twelve-Language and Code-Mixed Benchmark for Typed-Decision Routing, with Baselines and a Leaderboard",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Sarun Kumar K S"
+ ],
+ "date": "2026-11-10",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya root (English ModernBERT-large)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya typed-decisions checkpoint",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Laya root (ModernBERT-large)"
+  },
+  {
+   "name": "Laya-multilingual (shipped)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own fine-tunes of Laya root and Laya-multilingual (6 variants)",
+   "access": "own",
+   "params": "421M / 322M",
+   "base_model": "Laya root / Laya-multilingual"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "multilingual; customer-support department routing",
+ "tasks_benchmarks": [
+  "PolyRoute native split (322 items, 12 languages)",
+  "PolyRoute code-mixed split (156 items: Hinglish, Spanglish, Arabizi)",
+  "withheld-language variant (Tamil, Bengali, Korean, Arabic)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 seeds for the best recipe; single runs for all other systems",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the 322-item native split the English-root Laya checkpoint scores 61.2%, the shipped multilingual checkpoint 77.3%, the best multilingual fine-tune 96.6%, and TF-IDF with logistic regression 91.9%.",
+  "page": "1",
+  "quote": "A leaderboard of 13 systems gives 61.2% for the English-root checkpoint, 77.3% for the shipped multilingual one and 96.6% for the best fine-tune; TF-IDF with logistic regression reaches 91.9%."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A prompted independent LLM (gemma4-31b) is statistically tied with the best fine-tuned decision encoder, nominally 0.6 points ahead.",
+   "page": "11",
+   "quote": "gemma4-31b agrees with the gold labels on 97.2%, +0.6 points (p=0.804) relative to the best fine-tuned model."
+  },
+  {
+   "claim": "A TF-IDF plus logistic regression baseline trained on all rows comes within about 5 points of the best fine-tuned encoder.",
+   "page": "11",
+   "quote": "TF-IDF + LR trained on all rows scores 91.9%, +4.7 points (p=0.014) from the best fine-tuned model"
+  },
+  {
+   "claim": "Fine-tuning makes the multilingual encoder better calibrated, while the English-root fine-tune is badly calibrated.",
+   "page": "11",
+   "quote": "ECE falls from 0.058 (root) and 0.078 (shipped multilingual) to 0.011 for the best fine-tune, whereas the English-root fine-tune has 0.166"
+  },
+  {
+   "claim": "Task fine-tuning transfers to four languages left out of the native rows, with reduced rather than zero exposure.",
+   "page": "14",
+   "quote": "The shipped multilingual checkpoint scores 76.7% on them; the model fine-tuned without them scores 90.3% (+13.6 points, p=0.004)"
+  },
+  {
+   "claim": "Fine-tuned models are much less sensitive to option order than the shipped checkpoints.",
+   "page": "18",
+   "quote": "Cycling the option order changes the answer for 37% of root predictions, 8% for the shipped multilingual checkpoint and 1.6% for the best fine-tune"
+  },
+  {
+   "claim": "The decision head follows option names rather than descriptions: rotating names collapses accuracy of the best fine-tune.",
+   "page": "18",
+   "quote": "rotating the names while keeping the descriptions drops it to 6.5%, and the model follows the name of the gold option on 92% of items."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All texts and labels are LLM-generated and filtered by one model family; agreement between two LLMs is not human agreement.",
+   "page": "22",
+   "quote": "The labels were produced and filtered by one model family; the independent audit (97.2%) bounds but does not remove the dependence, and agreement between two language models is not agreement with speakers"
+  },
+  {
+   "text": "The split cannot resolve differences among the top systems.",
+   "page": "9",
+   "quote": "the resolvable difference among them is 3.6 points — larger than the largest gap between them (2.8 points)."
+  },
+  {
+   "text": "Only the best recipe was run with multiple seeds.",
+   "page": "22",
+   "quote": "only the best recipe has three seeds (the others are single runs)"
+  }
+ ],
+ "failure_modes_found": [
+  "option-name following (rotated names drop accuracy to 6.5%)",
+  "option-order sensitivity in shipped checkpoints (37% flips for root)",
+  "weak performance on Indic scripts and Arabic for shipped checkpoints",
+  "confident errors (17 of 73 errors at confidence >=0.9 for shipped multilingual)",
+  "residual 'other' class confusion",
+  "code-mixed score does not reflect native multilingual competence"
+ ],
+ "notes_for_review": "An independent benchmark of the open Laya typed-decision encoders (option-placeholder decision head, one forward pass) on synthetic multilingual three-way routing, with careful statistics (Wilson intervals, exact McNemar tests, a power analysis, leakage and label audits). The evaluation is careful, but the data are entirely LLM-written and LLM-labelled, the task is lexically easy (TF-IDF reaches 91.9%), and a prompted 31B LLM ties the best fine-tune. The fine-tuned decision encoder ties the LLM at about 2 ms per item, while the LLM needs a network round trip for each item. The stress test showing that the head follows option names (6.5% under rotation) is a notable failure mode for decision-head designs."
+}

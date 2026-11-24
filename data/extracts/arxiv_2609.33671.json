@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2609.33671",
+ "title": "COGNIT-Guard: Calibrated Standalone Direct-Decision Guardrails with Heterogeneous CPU–NPU Confidence Cascading under Explicit Latency and False-Positive Constraints",
+ "authors": [
+  "Hao Chen"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya-322M (zero-shot and fine-tuned; the NPU engine inside COGNIT-Guard)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-8B (Contrastive Language Model v0.1, bi-encoder; zero-shot, head-adapted, and rehearsal variants)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "COGNIT-Guard (CPU TF-IDF/XGBoost gatekeeper cascaded to fine-tuned Laya-322M)",
+   "access": "own",
+   "params": "322M (NPU stage)",
+   "base_model": "Laya-322M"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "safety (pre-ingestion LLM prompt guardrail; Chinese dual-use legal and compliance queries)",
+ "tasks_benchmarks": [
+  "DUCS-Bench (own; clean unseen test N=607, full test N=635, live cascade slice N=130)",
+  "SafetyBench-ZH (stratified 2,100-question subset mapped to binary safe/unsafe)",
+  "XSTest (only published numbers from other papers)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the clean unseen DUCS-Bench split (N=607), the fine-tuned Laya-322M guardrail reaches 98.85% accuracy with 0.42% benign FPR (1/238) and 1.12% ECE, at 21.77 ms mean latency on the NPU; with rehearsal, accuracy reaches up to 99.84%.",
+  "page": "7",
+  "quote": "COGNIT-Guard achieves 98.85%– 99.84% accuracy on unseen dual-use compliance queries (N = 607) with 0.00%–0.42% benign FPR (0.83%–1.12% ECE) at 21.77 ms pure NPU latency"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Fine-tuning cuts the benign false-positive rate on dual-use queries from 35.71% for zero-shot Laya to 0.42%.",
+   "page": "5",
+   "quote": "lowers FPR from 35.71% (85/238) to 0.42% (1/238),"
+  },
+  {
+   "claim": "On the clean unseen split, COGNIT-Guard reaches 98.85% accuracy, against 95.39% for the TF-IDF+XGBoost baseline (McNemar p = 1.19e-4).",
+   "page": "5",
+   "quote": "data (N = 607), COGNIT-Guard reaches 98.85% accu-"
+  },
+  {
+   "claim": "Calibration improves to 1.12% ECE, against 13.11% for the TF-IDF+XGBoost baseline.",
+   "page": "5",
+   "quote": "bin ECE to 1.12% (vs. 13.11% ML)."
+  },
+  {
+   "claim": "Zero-shot, the bi-encoder CLM-8B gives even more keyword-triggered false positives (90.34% FPR) than the zero-shot cross-encoder Laya.",
+   "page": "5",
+   "quote": "than zero-shot cross-encoder Laya, yielding a 90.34%"
+  },
+  {
+   "claim": "The live serial CPU–NPU cascade (threshold 0.70) settles 94.6% of queries on the CPU and gets 129/130 correct with 0/48 false positives, at 41.63 ms mean end-to-end latency.",
+   "page": "6",
+   "quote": "99.23% accuracy (129/130) and 0.00% FPR (0/48)."
+  },
+  {
+   "claim": "Domain fine-tuning lowers out-of-distribution SafetyBench-ZH accuracy from 60.33% to 56.81% (an alignment tax). Mixing in experience replay raises it to 65.05%.",
+   "page": "6",
+   "quote": "ZH accuracy from 60.33% to 56.81% on Laya-322M (Offen-"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The keyword log-odds model that explains the false positives is offered only as a conceptual heuristic, not as a mechanistic claim.",
+   "page": "3",
+   "quote": "odds surrogate (intended strictly as a conceptual heuristic"
+  },
+  {
+   "text": "With only 238 benign test items, FPR moves in coarse 0.42% steps, so the paper reports Wilson confidence intervals.",
+   "page": "4",
+   "quote": "equals a discrete 0.42% step, we report 95% Wilson score"
+  },
+  {
+   "text": "The remaining errors fall into three boundary types: anti-monopoly regulatory inquiries, disinformation disguised as academic text, and borderline commercial health claims.",
+   "page": "7",
+   "quote": "Remaining edge errors cluster into three boundary regimes:"
+  }
+ ],
+ "failure_modes_found": [
+  "keyword-triggered false positives in zero-shot decision models (35.71% FPR for the cross-encoder, 90.34% for the bi-encoder)",
+  "loss of out-of-distribution accuracy after domain fine-tuning (alignment tax)",
+  "poor calibration of the TF-IDF+XGBoost baseline",
+  "errors on academic-style camouflage and on borderline health and regulatory queries"
+ ],
+ "notes_for_review": "This single-author arXiv preprint is the first applied study of off-the-shelf decision models (Laya-322M cross-encoder vs. CLM-8B bi-encoder) as binary safety guardrails. Its main finding is that both architectures produce many keyword-triggered false positives zero-shot and only become usable after supervised boundary adaptation. The evidence comes mostly from a self-built Chinese benchmark, evaluated with a single seed (42). The headline FPRs rest on 1/238 or 0/238 counts, and the live cascade figures come from only 130 items. The generative guard baselines (GPT-4, Llama-2-70B, WildGuard, SingGuard) are numbers quoted from other papers on different data, not re-run here. Some latencies do not match across tables: zero-shot Laya is 22.88 ms in Table II but 44.85 ms in Table V. The speed comparison sets NPU hardware against a CPU baseline, and cost is not reported."
+}

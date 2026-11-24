@@ -1,0 +1,110 @@
+{
+ "key": "arxiv_2610.18488",
+ "title": "Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits",
+ "authors": [
+  "Xiaoyu Li",
+  "Chiwun Yang"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": false,
+ "doc_type": "theory",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "general (recalibration theory for probabilities returned per yes/no question; decision models named only as motivation)",
+ "tasks_benchmarks": [
+  "synthetic simulations: uniform outputs, Bernoulli labels around a nondecreasing shape with random shifts or bump perturbations (10,800 runs)",
+  "numerical global search over constant-map priors (n <= 60) with exact rational re-evaluation"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "30",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The compound minimax excess-Brier risk for recalibrating m questions with n labels each is (mn)^-2/3 + min{tau^2, 1/n} + min{tau^2, V^2, (V/n)^2/3}, attained adaptively by a pooled isotonic fit tuned once across questions; under random effects the cost of not identifying the prior is at most 2^-n and at least about beta*^-n/(72 sqrt n), beta* ~ 3.583.",
+  "page": "1",
+  "quote": "Beyond a few labels per question, what cannot be learned is nearly unnecessary."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work is motivated by decision models such as Jev that return a probability for any developer-written yes/no question, but it does not evaluate any such model.",
+   "page": "1",
+   "quote": "motivated by decision models such as Jev (TypeSafe AI, 2026a,b) that return a probability"
+  },
+  {
+   "claim": "Under random effects, other questions reveal the law of one question's data but generally not the Bayes rule.",
+   "page": "3",
+   "quote": "Other questions reveal the law of one question’s data, but in general not the Bayes rule."
+  },
+  {
+   "claim": "In practice, the correction radii should be tuned once using hold-out error summed over all questions, not per question.",
+   "page": "25",
+   "quote": "Tune once, for all questions. The radii of the correction should be chosen once, from the hold-out error summed over questions (Definition 3.1)."
+  },
+  {
+   "claim": "In simulations, per-question cross-validation cost a median factor of 2.5 to 2.6 and up to 14.6 over the best fixed estimator.",
+   "page": "22",
+   "quote": "costs a median factor 2.5 to 2.6 and up to 14.6 over the best fixed estimator"
+  },
+  {
+   "claim": "Compound tuning, chosen once for all questions, stayed within a factor 1.40 of the best fixed estimator (median 1.05) in the simulations.",
+   "page": "22",
+   "quote": "Choosing once for all questions, by the cross-validation error summed over questions, stays within a factor 1.40 of the best fixed estimator everywhere in the declared range (median 1.05)"
+  },
+  {
+   "claim": "The paper notes that Jev and Laya probabilities have been studied empirically elsewhere for coherence and cross-question calibration.",
+   "page": "34",
+   "quote": "For the decision models Jev and Laya, the probabilities have been examined empirically for coherence and for calibration across questions (Joy, 2026; Sharma et al., 2026)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All questions are assumed to share one output law, and the recalibration maps are assumed monotone.",
+   "page": "34",
+   "quote": "One output law µ shared by all questions, and monotone maps, are assumptions; the upper bound uses the first (Section 2.4)."
+  },
+  {
+   "text": "The main rate theorem does not apply to models that output probabilities on a finite grid.",
+   "page": "26",
+   "quote": "Deployed models often report probabilities on a finite grid, and then Theorem 3.2 does not apply"
+  },
+  {
+   "text": "The guarantees cover average risk over questions, not the risk of the worst question.",
+   "page": "26",
+   "quote": "In particular, the rate theorems bound the average risk over questions, not the worst question’s."
+  }
+ ],
+ "failure_modes_found": [
+  "per-question tuning of recalibration cannot adapt (loss factor of order min{n, log(m^2/n)})",
+  "non-identification of the Bayes rule from few labels per question (prior not recoverable from data law)"
+ ],
+ "notes_for_review": "This is a mathematical statistics paper on recalibrating many questions that each have few labels. It names Jev and Laya only as motivation and runs no experiments on any decision model. Its results are proofs plus seeded synthetic simulations, graded E1 to E3, and it clearly marks which analyses were post hoc; the compound cross-validation rule was added after the per-question failure had been seen. For the survey it is useful background on per-question calibration of decision-model probabilities, such as pooling the shape and tuning once across questions, but it is not empirical evidence about decision models."
+}

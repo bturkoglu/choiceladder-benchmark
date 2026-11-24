@@ -1,0 +1,119 @@
+{
+ "key": "zenodo_22980292",
+ "title": "Knows Its Slips, Reads the Page: A Pre-registered Study of Confidence and Abstention in Jev, a Calibrated Decision Model",
+ "authors": [
+  "Joseph Vanhorn"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (build typesafe/jev-1.13-20260917, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "general (synthetic decision tasks; metacognition, calibration, abstention / action gating)",
+ "tasks_benchmarks": [
+  "J1 F1 evidence: pick machine with highest true mean from noisy readings (4 options; 2-option version for meta-d')",
+  "J1 F2 geometry: match noisy 14-coordinate code to candidate (dropped by registered titration rule)",
+  "J1 F3 lanes: pick the clear lane from five sensors of stated reliability",
+  "J1 arms: clean, reworked layout same evidence, reworked layout matched accuracy, evidence removed, neutral labels",
+  "J2: 120 evidence-removal ladders (30 scenario templates x 4 variants) with payoff tables (c = 1, 3, 9) and a no-action option, incl. forced, sham, history and renamed ('witness') arms"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's confidence predicted its own errors beyond an input-only null (ΔAUROC +0.039 in F1, +0.005 in F3, both p = .0005), but it also tracked page layout: overconfident by 0.10 on clean pages and underconfident by 0.04 on reworked pages at matched accuracy (difference −0.136, 95% CI −0.173 to −0.099).",
+  "page": "1",
+  "quote": "On clean pages Jev was overconfident by 0.10; on reworked pages at matched accuracy it was underconfident by 0.04 (difference −0.136, 95% CI −0.173 to −0.099)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev's confidence carried trial-level information about its own errors beyond an input-only classifier in both analysed task families.",
+   "page": "11",
+   "quote": "P1 passed in both families. Jev’s confidence predicted its own errors beyond the input-only null."
+  },
+  {
+   "claim": "With all evidence removed and no way to decline, Jev still chose with about 0.82 mean confidence at chance accuracy.",
+   "page": "12",
+   "quote": "mean confidence was 0.817 (CI 0.815–0.818) at chance accuracy, against a bar of 0.35."
+  },
+  {
+   "claim": "Given a priced no-action option, Jev held in the right direction, but its threshold for acting barely moved with stakes compared with the ideal.",
+   "page": "13",
+   "quote": "puts Jev’s switch from holding to acting at 0.39, 0.42 and 0.44 for c = 1, 3 and 9. The ideal thresholds are 0.50, 0.75 and 0.90"
+  },
+  {
+   "claim": "Renaming the no-action option to 'witness' with a contemplative preface raised holding by up to 28 points in otherwise identical situations.",
+   "page": "14",
+   "quote": "It peaked at +0.284 (CI 0.269–0.300) with seven of eight sources off, where the decision is most open."
+  },
+  {
+   "claim": "The vendor's confidence field is just the top probability rescaled, not an independent signal.",
+   "page": "9",
+   "quote": "The field is the top probability rescaled so that uniform scores 0 and certainty scores 1. It is not a second channel."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one build through one access route; generated text-only stimuli in three families, one dropped.",
+   "page": "16",
+   "quote": "The stimuli were generated, text-only layouts in three task families, and one family was dropped by rule."
+  },
+  {
+   "text": "The competence manipulation worked strongly in only one family.",
+   "page": "16",
+   "quote": "The competence manipulation worked strongly in only one family"
+  },
+  {
+   "text": "The label effect confounds the renamed option with an added preface.",
+   "page": "16",
+   "quote": "The named arm changed the option’s label and added a preface together, so their separate contributions are unknown."
+  }
+ ],
+ "failure_modes_found": [
+  "confidence sensitive to input layout/presentation (underconfident on reworked pages at matched accuracy)",
+  "overconfidence on clean pages",
+  "confident choices at chance accuracy when evidence is removed (no built-in abstention)",
+  "action threshold nearly insensitive to stakes",
+  "option label / framing effect (up to +0.28 on no-action option)",
+  "option position bias (third listed option favoured in errors)",
+  "wide numeric tables harder than labeled lists"
+ ],
+ "notes_for_review": "Single-author, pre-registered behavioural audit of one closed decision model (Jev 1.13) with code-generated stimuli and exact ideal observers; 48,300 calls for US$1.53, raw responses and analysis public. There is no competing model or LLM baseline: the comparison points are an ideal observer and an input-only classifier, so it says nothing about Jev versus generative LLMs. Latency (median 0.24-0.26 s) and cost are reported only in absolute terms. Odd points: the work is framed within the author's 'Qualia Algebra' consciousness programme, the acknowledgments say the experiments and text were done by Claude Opus 5.5 under the author's direction, and the repository history was rewritten for version 2 (date used here is the v2 date, 10 October 2026)."
+}

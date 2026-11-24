@@ -1,0 +1,119 @@
+{
+ "key": "arxiv_2611.22296",
+ "title": "SpecSearch: Towards Hardware-Aware Efficient Speculative Decoding",
+ "authors": [
+  "Selin Yildirim",
+  "Ali Zeyrek",
+  "Deming Chen"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev-based policy predictor (own, Qwen3-4B with rank-8 LoRA and linear answer-logit correction)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  },
+  {
+   "name": "Frozen Qwen3-4B Jev-style decision model (no fine-tuning, zero correction)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "LLM inference systems: choosing speculative-decoding configuration (AR vs SD, draft length, KV precision) per GPU and workload",
+ "tasks_benchmarks": [
+  "Eight-way decoding-configuration selection on held-out GPUs (leave-one-GPU-out over RTX 5090, MI300X, H100, L40; 48 workload-GPU pairs)",
+  "Throughput of Qwen3-4B with DFlash drafter in vLLM on prompts from GSM8K, MATH-500, MBPP, MT-Bench, HumanEval"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On four held-out GPUs the fine-tuned Jev-based predictor reaches 2.02x the throughput of vLLM AR and 1.30x that of default vLLM SD, keeping 97.36% of the throughput of full-calibration search.",
+  "page": "10",
+  "quote": "The learned policy predictor achieves 2.02× the throughput of AR and 1.30× that of vLLM SD, retaining 97.36% of the throughput achieved by full calibration"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The best speculative-decoding configuration depends on workload and GPU; on the RTX 5090 SD speedup over AR falls from 3.50x to 0.76x as concurrency rises with short outputs.",
+   "page": "10",
+   "quote": "For example, on the RTX 5090, its speedup over AR drops from 3.50× at low concurrency to 0.76× at high concurrency when generation length shortens."
+  },
+  {
+   "claim": "Averaged over four held-out GPUs, the Jev-based predictor's throughput is 2.50% below the best configuration found by full calibration.",
+   "page": "10",
+   "quote": "it maintains a minimal throughput gap of 2.50% to the best-performing configurations returned by full calibration"
+  },
+  {
+   "claim": "Per held-out GPU, the mean throughput loss is 0.75% (RTX 5090), 1.80% (MI300X), 1.52% (L40) and 5.95% (H100).",
+   "page": "8",
+   "quote": "loss is 0.75% on RTX 5090, 1.80% on MI300X, 1.52% on L40,"
+  },
+  {
+   "claim": "Fine-tuning helps most at B=8, where the gap to the best configuration drops from 10.76% (frozen Qwen3-4B) to 1.82%.",
+   "page": "8",
+   "quote": "decreases from 10.76% to 1.82%. The Jev-based model selects"
+  },
+  {
+   "claim": "The predictor picks a configuration within 5% of the best throughput for 38 of 48 workloads.",
+   "page": "9",
+   "quote": "ration within 5% of the best configuration’s throughput for 38 of"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one target model and one diffusion drafter (DFlash) are studied.",
+   "page": "9",
+   "quote": "This study focuses on a single target model and a single"
+  },
+  {
+   "text": "The learned predictor selects only static configurations, not dynamic draft-length policies.",
+   "page": "9",
+   "quote": "However, the learned Jev-based predictor currently selects only"
+  },
+  {
+   "text": "The predictor has gaps on some workload-GPU combinations, especially moderate concurrency on H100 where it prefers too-short drafts.",
+   "page": "9",
+   "quote": "moderate concurrency on H100, where it favors shorter drafts"
+  }
+ ],
+ "failure_modes_found": [
+  "systematic preference for short drafts (k=3) at moderate concurrency on H100, throughput gaps 13.73–21.64%",
+  "frozen base model picks poor draft length at low concurrency",
+  "supplied-value reading checks not uniformly perfect (appendix)"
+ ],
+ "notes_for_review": "Applies a Jev-style multiple-choice decision model (Qwen3-4B + LoRA, label-logit readout over eight options A–H) as a zero-shot policy selector for speculative-decoding configuration on unseen GPUs; the decision model is a small component of a systems paper. Evidence is thin for generalization: four GPUs, leave-one-GPU-out, about 96 labelled points per source GPU, a single training seed, and no confidence intervals. IDW, shallow tree, TabICL and a compact numerical model are described as alternative selectors in the appendix, but only IDW's chosen policies are shown and no throughput comparison against them is reported, so whether the LLM selector beats simple tabular baselines is unclear. Reported averages are not fully consistent: full calibration is 2.01x over AR in the abstract but 2.09x in the conclusion, and the predictor (2.02x over AR) appears to exceed full calibration while 'retaining 97.36%' of it."
+}

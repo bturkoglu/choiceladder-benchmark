@@ -1,0 +1,107 @@
+{
+ "key": "10.17605_osf.io_qg6nc",
+ "title": "Does Jev Know When It's Wrong?",
+ "authors": [],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest; jev-1.13.0 at probe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Bank A: harness-derived coding-agent items (399; claim / outcome)",
+  "Bank B: synthetic shell-command guardrail items (400 scored + 60 ambiguous unscored)",
+  "Bank C: items targeting TypeSafe-documented weaknesses (240; reported separately)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 replicates",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a preregistration whose primary hypothesis is that Jev's ECE on 799 headline items x 3 replicates is at most 0.05.",
+  "page": "abstract",
+  "quote": "No model has answered any study item: the outcome data (each arm's answers) does not exist yet."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The vendor's calibration claim for Jev is not backed by any published reliability diagram, ECE, Brier score or sample size.",
+   "page": "abstract",
+   "quote": "We found no reliability diagram, ECE, Brier score or sample size for that claim on its website, blog or documentation (checked 2026-10-09)."
+  },
+  {
+   "claim": "The vendor's workflow comparisons use other language models' averaged answers as the reference, not objective labels.",
+   "page": "abstract",
+   "quote": "Its published workflow comparisons use the average of two other language models (GPT-6 Astra and Fable 5.1) as the reference answer"
+  },
+  {
+   "claim": "The study tests the calibration claim on 1,099 yes/no decisions with objective answers.",
+   "page": "abstract",
+   "quote": "This study tests the calibration claim on 1,099 yes/no decisions."
+  },
+  {
+   "claim": "Answer keys are objective and never derived from another model's judgement.",
+   "page": "abstract",
+   "quote": "No answer key comes from another model's judgement."
+  },
+  {
+   "claim": "The primary confirmatory hypothesis is that Jev's expected calibration error is at most 0.05, a threshold set by the authors.",
+   "page": "abstract",
+   "quote": "Jev's expected calibration error is at most 0.05."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No power analysis for the primary hypothesis was possible.",
+   "page": "abstract",
+   "quote": "No power analysis for H1 is possible without knowing Jev's confidence distribution."
+  },
+  {
+   "text": "The authors had already seen Bank A's agent replies and labels before item construction.",
+   "page": "abstract",
+   "quote": "The team has therefore already seen the agents' replies that form bank A's situations, and knows their labels."
+  },
+  {
+   "text": "Vendor cost and speed claims are not tested.",
+   "page": "abstract",
+   "quote": "We do not test TypeSafe's cost or speed claims."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF preregistration of an independent calibration audit of the closed-API decision model Jev, with no results yet. The design is careful: objective frozen and hashed labels, 3 replicates, cluster-bootstrap CIs, a pre-specified ECE decision rule, and a separate bank for vendor-documented weak spots. Comparators are two generative LLMs giving stated probabilities (not log-prob readouts). The code and data repository is private, author names are not given in the text, and latency is recorded per cell but not listed among the analysed indices.",
+ "evidence_level": "abstract_only"
+}

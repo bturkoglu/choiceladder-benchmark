@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2610.06425",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

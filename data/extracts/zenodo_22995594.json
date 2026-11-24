@@ -1,0 +1,107 @@
+{
+ "key": "zenodo_22995594",
+ "title": "DecisionModelBench: Empirical Benchmark of Non-Autoregressive Decision Models vs Foundation LLMs in Cyber-Physical Systems, Algorithmic Trading, and Civic Emergency Triage",
+ "authors": [
+  "Richie O. Sumual"
+ ],
+ "date": "2026-09-27",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya 421M ModernBERT",
+   "access": "unclear",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "OpenJev 0.5B",
+   "access": "unclear",
+   "params": "0.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe JEV",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "cyber-physical systems (air defense), algorithmic trading, civic emergency triage (911/112 dispatch, public administration)",
+ "tasks_benchmarks": [
+  "DecisionModelBench (own simulations)",
+  "air defense simulation",
+  "algorithmic trading simulation",
+  "911/112 emergency hotline triage / intent gating"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Compact non-autoregressive decision models ran at roughly 35-240 ms with zero output tokens, while 7-9B autoregressive LLMs took 2,200-12,680 ms on the same dual T4 setup.",
+  "page": "abstract",
+  "quote": "Compact non-autoregressive models (Laya 421M ModernBERT at 35–55 ms, OpenJev 0.5B at 180–240 ms, TypeSafe JEV at 160 ms) achieve sub-second determinism with 0 output tokens."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The repository benchmarks non-autoregressive decision models against generative LLMs on dual NVIDIA T4 GPUs.",
+   "page": "abstract",
+   "quote": "evaluating Non-Autoregressive Decision Models (System 1) against Foundation Generative Large Language Models (System 2) across dual NVIDIA Tesla T4 GPU distributed topologies."
+  },
+  {
+   "claim": "Small non-autoregressive models produce decisions in about 35-240 ms with no generated tokens.",
+   "page": "abstract",
+   "quote": "Compact non-autoregressive models (Laya 421M ModernBERT at 35–55 ms, OpenJev 0.5B at 180–240 ms, TypeSafe JEV at 160 ms) achieve sub-second determinism with 0 output tokens."
+  },
+  {
+   "claim": "Standalone 7-9B autoregressive LLMs take 2.2-12.7 s per decision, which the author links to decision drift in air defense and a -$19.41 trading slippage.",
+   "page": "abstract",
+   "quote": "Standalone autoregressive LLMs (Sahabat-AI 8B, Qwen 2.5 7B, Gemma 2 9B) incur multi-second memory bandwidth bottlenecks (2,200 ms to 12,680 ms), inducing catastrophic state-decision drift in air defense, -$19.41 P&L slippage in trading"
+  },
+  {
+   "claim": "A two-tier design with fast triage first and LLM deliberation second is said to meet the <3 s dispatch SLA and cut GPU compute cost by 80-100%.",
+   "page": "abstract",
+   "quote": "decoupling sub-100ms deterministic triage (System 1) from asynchronous conversational deliberation (System 2) resolves statutory SLA violations (<3s in 911/112 dispatch) and saves 80%–100% of GPU compute costs."
+  },
+  {
+   "claim": "The deposit includes code, sharding pipelines, simulation engines, results and two papers.",
+   "page": "abstract",
+   "quote": "This deposition contains the complete reproducible experimental codebase, multi-GPU sharding pipelines, simulation engines, dataset results, and two foundational scientific research papers"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "latency-induced state-decision drift in generative LLM baselines (as reported by the author)",
+  "queue build-up (Erlang-C) in emergency hotlines under LLM latency"
+ ],
+ "notes_for_review": "Single-author Zenodo deposit, not peer reviewed, with all results from the author's own simulations on T4 GPUs. The abstract reports latency, a trading P&L figure and cost savings, but no accuracy, F1 or calibration numbers for the decision models, so the speed-accuracy trade-off cannot be judged. Baselines are small open LLMs (7-9B) on low-end GPUs rather than frontier APIs, and the wording is promotional ('Autoregression Fallacy', 'catastrophic'). Useful mainly as an example of latency-first framing of decision models in time-critical settings."
+}

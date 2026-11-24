@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2610.16967",
+ "title": "Proactive Physical AI through Continuous Observation and Timely Intervention",
+ "authors": [
+  "Zhenhua Yang",
+  "Jiafeng Liang",
+  "Xingyu Zhou",
+  "Yi Jiang",
+  "Xiayu Cao",
+  "Zui Chen",
+  "Luqi Wang",
+  "Haiyang Sun",
+  "Yufei Xiang",
+  "Chang Li",
+  "Rongchuan Mu",
+  "Bowen Chi",
+  "Zihe Tong",
+  "Mingyu Li",
+  "Huijie Ma",
+  "Yiqiao Yang",
+  "Baoqi Ren",
+  "Zhiming Ma",
+  "Zhihao Zhu",
+  "Jiahao Ji",
+  "Zhuoyao Wang",
+  "Qianyu Wang",
+  "Xiangyu Liu",
+  "Wang Zixiang",
+  "Shunliang Zhang",
+  "Ming Liu",
+  "Xiaocheng Feng",
+  "Duyu Tang",
+  "Bing Qin"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "StreamingJev (Jev-style proactive timing model, own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating; embodied robotics and streaming-video proactive assistance",
+ "tasks_benchmarks": [
+  "Omni-MMI PA/PT",
+  "ProactiveVideoQA-derived Explicit and Role episodes (200-video purposeful subset, EGO and WEB)",
+  "OVO-Bench SSR and CRR",
+  "StreamingBench Proactive Output (PO)",
+  "60-case Reachy Mini embodied evaluation (Guidance, Warning, Interaction)",
+  "Efficiency workload: 398 sequences, 3,768 timing decisions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With a shared Qwen3.8-27B Worker, StreamingJev reaches event-level F1 of 42.43% on Explicit episodes, 6.27 points above the strongest evaluated baseline, with 0.04 false triggers per minute.",
+  "page": "2",
+  "quote": "Under explicit assistance objectives, ProAgent achieves an event-level F1 of 42.43%, exceeding the strongest evaluated baseline by 6.27 percentage points"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Under role-only context, the system leads LiveStar by 1.47 F1 points and cuts false triggers from 7.65 to 0.18 per minute.",
+   "page": "6",
+   "quote": "Under Role constraints, ProAgent leads LiveStar by 1.47 points while reducing FP/min from 7.65 to 0.18."
+  },
+  {
+   "claim": "With the response Worker held fixed, training the timing model raises Explicit F1 by 11.94 and Role F1 by 4.73 points over the untrained base.",
+   "page": "7",
+   "quote": "With the Worker fixed, training the Timing Model improves Explicit and Role F1 by 11.94 and 4.73 points, respectively."
+  },
+  {
+   "claim": "Closed-source models take about 14.6-19.8 s to first visible text versus about 1.1 s for ProAgent.",
+   "page": "7",
+   "quote": "The three closed-source systems incur mean first-text latencies of 14.55–19.81 s, compared with 1.07–1.14 s for ProAgent."
+  },
+  {
+   "claim": "Caching, token dropping and prefix-constrained decoding together cut median decision latency from 346.84 ms to 147.05 ms at 98.65% agreement with full recomputation.",
+   "page": "9",
+   "quote": "The combined configuration reduces median latency from 346.84 ms to 147.05 ms and P95 latency from 512.63 ms to 251.77 ms, with 98.65% decision agreement relative to full recomputation."
+  },
+  {
+   "claim": "On public timing benchmarks, fine-tuning improves the 4B backbone substantially (SSR 328 to 475 of 629, CRR 105 to 200 of 240).",
+   "page": "16",
+   "quote": "StreamingJev correctly classifies 475 of 629 SSR probes and 200 of 240 CRR probes, compared with 328 and 105 for Base, respectively."
+  },
+  {
+   "claim": "Most first-response errors on StreamingBench PO are premature triggers.",
+   "page": "16",
+   "quote": "Early responses constitute 71 of the 107 errors (66.36%), making premature intervention the largest error category."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Responding to a supplied condition is not open task discovery, and timely responses on recorded video do not show physical benefit.",
+   "page": "9",
+   "quote": "recognizing a supplied condition is not unrestricted task discovery, and a timely response in recorded video does not establish physical benefit."
+  },
+  {
+   "text": "The Explicit/Role evaluation subset was purposefully selected, not randomly sampled.",
+   "page": "19",
+   "quote": "The subset is purposefully selected rather than a random sample of the complete benchmark."
+  },
+  {
+   "text": "Efficiency sweeps were single passes; small differences are descriptive only.",
+   "page": "26",
+   "quote": "Because each threshold was evaluated in a single full pass, small non-monotonic differences, particularly in P95 latency, should be treated as descriptive rather than statistically significant."
+  }
+ ],
+ "failure_modes_found": [
+  "premature (early) intervention triggers",
+  "weaker performance when only role context is given instead of an explicit objective",
+  "decision drift under aggressive visual token dropping (agreement down to 93.42% at tau=0.5)",
+  "false triggers (unmatched responses)"
+ ],
+ "notes_for_review": "A 4B Qwen3.5 model is fully fine-tuned (LM + output head) on 224,268 auto-built video sequences to emit a binary <response>/<silence> decision via prefix-constrained decoding, gating a separate 27B response model. On the authors' own streaming setup it beats the untrained base and closed models, largely because the closed models are 14-20 s slower; on public timing benchmarks (OVO SSR/CRR, StreamingBench PO, Table B.2) closed models such as Gemini 3.7 Flash and Claude Fable 5 score higher, and GPT-6 has higher Explicit Outcome, so the overall comparison is mixed. Evidence is single-run with no CIs or released code, input budgets differ across systems, semantic scoring uses GPT-4.1/GPT-4-turbo judges, and the embodied test has only 20 cases per category with differently named baselines (e.g. GPT-6-Astra, Gemini 3) and no matched-base row. Appendix F.1 says DTD was fixed at tau=0.5 while Table 4 states tau=0.9, an internal inconsistency."
+}

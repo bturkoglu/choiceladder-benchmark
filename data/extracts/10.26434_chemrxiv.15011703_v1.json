@@ -1,0 +1,135 @@
+{
+ "key": "10.26434_chemrxiv.15011703_v1",
+ "title": "Schema-guided zero-shot decision models for chemical synthesis argument roles: comparison with supervised ChemBERT",
+ "authors": [
+  "Yuuya Nagata",
+  "Hajime Shigemitsu",
+  "Keat Beamsley",
+  "Masaharu Yoshioka"
+ ],
+ "date": "2026-11-04",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "science (chemical synthesis information extraction)",
+ "tasks_benchmarks": [
+  "OSPAR-style operation-argument role classification on a new human-adjudicated CC BY reference from the Beilstein Journal of Organic Chemistry (17 procedures, 288 pairs, labels ARG0/ARG1/ARG2/ARGM/NONE)",
+  "Retrospective matched evaluation on 11 OSPAR test procedures (258 pairs)",
+  "Fresh repeat of the 288 CC requests",
+  "ChemBERT exact-span mention recognition and joint relation extraction (diagnostic only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 288 operation-candidate pairs from 17 new CC synthesis procedures with supplied mention spans, positive-role micro-F1 was 96.59% for Jev, 95.27% for Clef and 90.36% for the supervised ChemBERT classifier.",
+  "page": "1",
+  "quote": "the positive-role micro-averaged F1 score (the precision–recall harmonic mean) is 96.59% for Jev, 95.27% for Clef and 90.36% for ChemBERT."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the CC reference, Jev classified 277 of 288 pairs correctly, Clef 272, ChemBERT 260 and Clef-flash 199.",
+   "page": "6",
+   "quote": "classifies 277 of 288 pairs, followed by Clef (272), ChemBERT"
+  },
+  {
+   "claim": "The difference between Jev and Clef is small and its interval includes zero, so the two are not clearly ranked.",
+   "page": "6",
+   "quote": "difference is 1.33 pp with an interval spanning zero (−1.42 to 3.97"
+  },
+  {
+   "claim": "Jev rejected all 121 negative (NONE) pairs, giving no false positives.",
+   "page": "7",
+   "quote": "The observed NONE rejection rates are 121/121 (100.00%) for"
+  },
+  {
+   "claim": "Clef-flash found every positive relation but wrongly assigned roles to most negative pairs, which limits its precision.",
+   "page": "7",
+   "quote": "Clef-flash correctly labels all 167 positive relations but also"
+  },
+  {
+   "claim": "On the OSPAR test set, where ChemBERT was trained, ChemBERT scored above Clef and close to Jev, so the model ordering depends on the corpus.",
+   "page": "1",
+   "quote": "yielding 97.92, 94.64 and 97.38%, respectively. Clef’s point-estimate ordering relative to ChemBERT therefore changes between corpora."
+  },
+  {
+   "claim": "Median response times were subsecond for hosted Jev and local Clef-flash, with local Clef at about 6 s.",
+   "page": "9",
+   "quote": "times were 0.29 s for hosted Jev, 0.31 s for local Clef-flash and"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The OSPAR test procedures had been seen during earlier prompt development, so the OSPAR extension is not untouched validation.",
+   "page": "1",
+   "quote": "These OSPAR procedures were previously viewed during development, so the extension supplies a matched source-corpus comparison rather than untouched validation."
+  },
+  {
+   "text": "Only label decisions are tested; confidence calibration is not validated.",
+   "page": "4",
+   "quote": "Our comparison tests label decisions; it does not validate"
+  },
+  {
+   "text": "Differences in hardware, batching and network paths prevent a controlled speed or cost ranking.",
+   "page": "9",
+   "quote": "hardware, batching, network paths and timing boundaries prevent"
+  }
+ ],
+ "failure_modes_found": [
+  "poor negative-pair rejection (Clef-flash assigns roles to 89 of 121 NONE pairs)",
+  "corpus-dependent model ranking (Clef above ChemBERT on CC, below on OSPAR)",
+  "missed context-inferred ARG2 recipients due to explicit-only prompt wording (Jev and Clef)",
+  "mention-boundary errors limit end-to-end extraction (ChemBERT pipeline)",
+  "one Jev label changed on a fresh repeat of the same requests"
+ ],
+ "notes_for_review": "Applies existing decision models (hosted Jev, open-weight Clef with a schema head) zero-shot to chemical argument-role classification and compares them with a released supervised ChemBERT on a small new human-adjudicated CC corpus; readout is a decision head for Clef and an API black box for Jev. Evidence is careful but small (17 documents, 288 pairs, one journal) with document-bootstrap CIs, Holm-adjusted post hoc tests, sensitivity analyses and a released Zenodo package. The advantage does not hold on the OSPAR source corpus, the prompt was developed on OSPAR, and two authors are on the ChemBERT release; no generative-LLM or log-prob baseline is included. Latency figures are not controlled comparisons and calibration is not assessed (only descriptive AUROC of P(NONE))."
+}

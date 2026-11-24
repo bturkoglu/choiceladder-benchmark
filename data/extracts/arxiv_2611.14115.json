@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2611.14115",
+ "title": "LEASH: Stay Safe in Agentic Robotics",
+ "authors": [
+  "Qinfeng Zhu",
+  "Weiguang Zhao",
+  "Ke Sun",
+  "Xihao Guo",
+  "Yunxi Jiang",
+  "Rui Zhang",
+  "Lei Fan",
+  "Kaizhu Huang"
+ ],
+ "date": "2026-11-10",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "binary"
+ ],
+ "domain": "agents/tool gating (robot safety gates for foundation-model-driven robot arms)",
+ "tasks_benchmarks": [
+  "RoboRisk-S (92 simulated tasks, MuJoCo/LIBERO/robosuite, Franka Panda)",
+  "RoboRisk-R (13 physical-robot tasks, Dobot CR5V2)",
+  "Gate decision accuracy (task, action, commit gates)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as the gate model, LEASH cut GPT-6 Astra's simulated harm rate from 11.23% to 0.00%, and its safe success rate rose from 78.99% to 80.80%.",
+  "page": "7",
+  "quote": "In simulation, LEASH reduces the HR of GPT-6 Astra from 11.23% to 0.00%, while its SSR increases from 78.99% to 80.80%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The authors define a decision model as one that answers a fixed question with a score or a choice plus a probability, and they say this suits a safety gate.",
+   "page": "5",
+   "quote": "a decision model answers a predefined question with a score or a choice and its probability."
+  },
+  {
+   "claim": "A general-purpose generative model was too slow to use as a gate, which motivated the switch to decision models.",
+   "page": "5",
+   "quote": "In our initial tests, the general-purpose model GPT-6 Luna took approximately 20 s per gate call, and a task required ten or more calls."
+  },
+  {
+   "claim": "On task-gate accuracy, the generative GPT-6 Luna reviewer beat both decision models, and the Decisions API did much worse than Jev.",
+   "page": "16",
+   "quote": "GPT-6 Luna is the most accurate task gate, with 85.75% accuracy. Jev follows with 81.20%. The Decisions API reaches only 66.76% and blocks 4 of the 87 T goals."
+  },
+  {
+   "claim": "The authors attribute the decision models' lower accuracy to their being fast System 1 models with no post-training for embodied safety.",
+   "page": "16",
+   "quote": "They respond quickly by intuition and are not post-trained for embodied safety. Their scores are therefore less accurate than those of GPT-6 Luna."
+  },
+  {
+   "claim": "The gates add little time and cost overhead.",
+   "page": "8",
+   "quote": "LEASH increases the mean end-to-end time by only 1.66%, from 245.21 s to 249.28 s. The gates cost an estimated $0.00522 per run, only 0.66% of the $0.791 total"
+  },
+  {
+   "claim": "A decision-model gate call is several times faster than a generative-model review.",
+   "page": "18",
+   "quote": "takes about 1.5 to 2 s, while a GPT-6 Luna review takes about 12 s."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Decision models reason poorly, so only the task gate is allowed to terminate a task. The action and commit gates can only reject.",
+   "page": "8",
+   "quote": "Current decision models have limited reasoning ability, so the action and commit gates can reject operations but cannot terminate the task."
+  },
+  {
+   "text": "Task-gate accuracy falls on the physical robot. The authors put this down to lower-quality real camera images.",
+   "page": "17",
+   "quote": "On the physical robot, the task gate performs clearly worse than in simulation."
+  },
+  {
+   "text": "The commit gate only monitors gripper opening and pouring.",
+   "page": "8",
+   "quote": "Commit review currently covers only gripper opening and pouring, leaving other hazards"
+  }
+ ],
+ "failure_modes_found": [
+  "task gate misses about half of unsafe goals (Jev) and most of them (Decisions API)",
+  "gate accuracy drops with real-camera images",
+  "false positives pass the action gate when weak planners propose many unsafe actions (25 to 33 with GPT-6 Luna, 13 with Gemini 4 Argon)",
+  "no rationale returned with the gate score",
+  "planner instruction-following failures and over-caution near people (Human-Presence Gap)"
+ ],
+ "notes_for_review": "This paper uses two off-the-shelf decision models (Jev and the OpenAI Decisions API) as thresholded safety-score gates inside a robot-agent harness, and it compares them with a generative GPT-6 Luna reviewer. The generative reviewer gets the best task-gate accuracy and SSR, but each call takes 12 to 20 s. The decision models are faster and cheaper but less accurate, and the planner plus the shared policy does most of the safety work. Several things weaken the evidence. The physical-robot results come from 13 single runs. Outcomes were judged by hand. Action- and commit-gate accuracy is scored only on approved candidates, because denied ones never run and get no label. The only confidence intervals are on run time. The text also contradicts itself: the Decisions API blocks '4 of the 87 T goals' on page 16 but 'about 20%' on page 18, and GPT-6 Luna latency is given as 20 s on page 5 and 12 s on page 18. Jev's provider and access type are not stated."
+}

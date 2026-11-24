@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2609.33971",
+ "title": "Do System One Decisions Add Up? A Study of Probabilistic Coherence",
+ "authors": [
+  "Saman Sarker Joy"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe, jev-1.13.0, Choice interface)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (English root checkpoint, convaiinnovations/laya, runtime 0.3.20)",
+   "access": "open_weights",
+   "params": "approx. 421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (question classification and intent classification)",
+ "tasks_benchmarks": [
+  "TREC question classification (500 test, 6 parents / 50 fine labels)",
+  "CLINC150 in-scope test (1,000 sampled, 10 domains / 150 intents)",
+  "MASSIVE en-US test (1,000 sampled, 18 scenarios / 60 intents)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Reconstructing fine-label predictions through broad categories (marginalization) lowers Jev's CLINC150 accuracy by 22.9 points and raises Laya's by 21.3 points, with the same directions on all three datasets.",
+  "page": "1",
+  "quote": "On CLINC150, reconstruction reduces Jev’s accuracy by 22.9 percentage points (paired 95% bootstrap interval: [−24.9, −20.9]) and improves Laya’s by 21.3 points ([18.0, 24.5])."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Both systems' separately asked category probabilities disagree substantially with the sums of their fine-label probabilities, more so for Laya.",
+   "page": "1",
+   "quote": "mean category-level total variation ranges from 0.219 to 0.349 for Jev and from 0.424 to 0.689 for Laya, on a scale where zero means exact agreement."
+  },
+  {
+   "claim": "Jev is more accurate than Laya under every fine-label decision rule on every dataset.",
+   "page": "8",
+   "quote": "Jev remains more accurate than Laya for each matched fine-label rule in every dataset."
+  },
+  {
+   "claim": "Full marginalization over all branches is more accurate than hard routing through the top parent in all six model-dataset cells.",
+   "page": "8",
+   "quote": "Full marginalization has higher observed accuracy than hard routing in all six model–dataset combinations."
+  },
+  {
+   "claim": "Higher accuracy can come with worse calibration: Laya on MASSIVE gains accuracy while ECE nearly triples.",
+   "page": "1",
+   "quote": "on MASSIVE, Laya gains 9.2 accuracy points while its expected calibration error rises from 0.046 to 0.124."
+  },
+  {
+   "claim": "Reordering the same choices often flips Laya's flat prediction, and Jev's less often.",
+   "page": "11",
+   "quote": "Its flat labels change in 62.5% of TREC, 61.7% of CLINC150, and 76.7% of MASSIVE permutation comparisons. Jev’s corresponding rates are 20.0%, 5.8%, and 5.8%."
+  },
+  {
+   "claim": "Jev's hierarchical losses on CLINC150 come mainly from wrong broad-category decisions, not within-category errors.",
+   "page": "12",
+   "quote": "On CLINC150, Jev has 317 wrong-parent decisions and only 37 wrong-child decisions among correctly routed examples."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Narrow scope (two systems, three English closed-set datasets, fixed hierarchies), and scope was narrowed after pilots and partial results.",
+   "page": "14",
+   "quote": "This exploratory study covers two configurations, three English closed-set datasets, and fixed label hierarchies. Scope narrowed after pilots and partial results."
+  },
+  {
+   "text": "Instructions, choices, ordering and calibration change together, so causes cannot be isolated.",
+   "page": "14",
+   "quote": "Instructions, choices, ordering, and calibration change together, limiting causal interpretation."
+  },
+  {
+   "text": "The order audit is small, repeated-request checks cover only Jev, and outputs are rounded.",
+   "page": "14",
+   "quote": "The order audit is small and reuses examples, repeated-request checks cover Jev only, and rounded outputs limit numerical precision."
+  }
+ ],
+ "failure_modes_found": [
+  "probabilistic incoherence between coarse, flat, and reconstructed distributions",
+  "option-order sensitivity (severe for Laya, moderate for Jev; marginalization increases Jev's order flips on CLINC150/MASSIVE)",
+  "wrong-parent routing errors that zero out a correct fine label (e.g., 'utility' vs 'banking' ambiguity)",
+  "calibration worsening under decomposition (Jev on all datasets; Laya on MASSIVE)",
+  "repeated identical-request variability in Jev's API outputs",
+  "confusion among abbreviated or semantically close labels (e.g., TREC DESC:def vs DESC:desc)",
+  "weak Laya performance in high-cardinality choice sets (temperature for 11+ choices clamped by runtime)"
+ ],
+ "notes_for_review": "Independent (non-vendor) audit of two decision models, Jev 1.13.0 via API and the open Laya encoder checkpoint, testing whether probabilities stay coherent when a categorical decision is split into parent and child questions; 72,000 questions on public benchmarks with paired stratified bootstrap CIs and released code. Main finding is substantial incoherence in both systems and opposite accuracy effects of decomposition (Jev loses 11.8–22.9 points, Laya gains 5.6–21.3), so the value of a decision formulation is configuration-dependent. There is no comparison against generative LLMs or fine-tuned classifiers, latency/cost are out of scope, and only a single main run per configuration; scope was narrowed after pilots and post-hoc checks were added during review. Oddities: Laya's flat accuracy is very low (23–29%) and was run with an expanded token budget (1,088/960) beyond defaults, and readout differs by system (Jev black-box API, Laya non-autoregressive encoder), so readout is coded as 'other'."
+}

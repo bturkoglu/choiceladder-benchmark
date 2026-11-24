@@ -1,0 +1,22 @@
+{
+ "key": "10.20944_preprints202610.1910.v1",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval",
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "Amazon Shopping Queries (ESCI)"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

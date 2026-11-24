@@ -1,0 +1,34 @@
+{
+ "key": "arxiv_2611.00505",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator",
+  "reward_signal",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "option_order_or_wording",
+  "input_length_or_context",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "JudgeBench",
+  "LLMBar",
+  "MT-Bench",
+  "RM-Bench",
+  "RewardBench 2",
+  "PPE",
+  "HelpSteer2",
+  "EvalBiasBench",
+  "CALM",
+  "LongRewardBench",
+  "AgentRewardBench"
+ ],
+ "access_main": "both",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

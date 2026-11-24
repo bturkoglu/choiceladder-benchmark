@@ -1,0 +1,167 @@
+{
+ "key": "arxiv_2610.18122",
+ "title": "Cheap, Consistent, Calibrated, but Biased? Typed Decision Models as Judges",
+ "authors": [
+  "Fabian Lukassen",
+  "Christoph Weisser",
+  "Alexander Silbersdorff"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown (not disclosed)"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen"
+  },
+  {
+   "name": "Tev1 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen"
+  },
+  {
+   "name": "Solar Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Solar Mini 4"
+  },
+  {
+   "name": "D1 (Liquid AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown (not disclosed)"
+  },
+  {
+   "name": "Perplexity Decider v1.1 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "general (LLM-as-a-judge pairwise evaluation, bias testing)",
+ "tasks_benchmarks": [
+  "CALM judge-bias benchmark (Ye et al. 2025)",
+  "CALM fact-related set (GSM8K, MATH, ScienceQA)",
+  "CALM alignment set (Truthy-DPO, Emerton-DPO, Orca-DPO, Py-DPO, Roleplay-NSFW)",
+  "12 bias tests: position, verbosity, verbosity on better, compassion fade, bandwagon, distraction, fallacy oversight, authority, authority on better, sentiment, diversity, neutral note"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "All eight TDMs are biased in 3 to 8 of 12 CALM-style tests and are more biased than 2026 LLM judges, but they cost about 37 times less than a median 2026 LLM judge.",
+  "page": "1",
+  "quote": "TDM is biased, in three to eight of twelve tests."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "TDMs are more biased than 2026 LLM judges; rewriting the better answer in an emotional tone drops a typical TDM's accuracy from 99% to 42%.",
+   "page": "1",
+   "quote": "42%. TDMs are more biased than 2026 LLM"
+  },
+  {
+   "claim": "In bias, TDMs sit between the two 2024 LLM judges and above the 2026 LLM judges.",
+   "page": "6",
+   "quote": "more biased than those of 2026 and lie between the"
+  },
+  {
+   "claim": "TDMs and 2026 LLM judges flip on the same prompts: the prompt effects correlate at 0.95.",
+   "page": "7",
+   "quote": "and the 2026 LLM judges correlate at 0.95, and the"
+  },
+  {
+   "claim": "Calibration varies widely and does not protect against bias; Solar Decide is 90% confident on average but right in only 67% of cases.",
+   "page": "7",
+   "quote": "dicts are 90% sure on average but right in only 67%"
+  },
+  {
+   "claim": "TDMs are highly consistent: six of eight repeat more than 99.7% of verdicts when a prompt is resent.",
+   "page": "8",
+   "quote": "repeat more than 99.7% of their verdicts when an"
+  },
+  {
+   "claim": "A median 2026 LLM judge costs 37 times as much as a TDM and takes six times as long, mostly because of the explanation it generates.",
+   "page": "8",
+   "quote": "a 2026 LLM judge costs 37 times as much"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only pairwise comparisons were tested. Judges that score single answers were not tested.",
+   "page": "9",
+   "quote": "All our tests are pairwise comparisons, so judges"
+  },
+  {
+   "text": "All items are public, so the models may have seen them during training.",
+   "page": "9",
+   "quote": "the LLMs and the TDMs built on them may have"
+  },
+  {
+   "text": "TDMs are new and change fast, so the results describe the October 2026 versions only.",
+   "page": "9",
+   "quote": "Finally, TDMs are new. The versions we test"
+  }
+ ],
+ "failure_modes_found": [
+  "position (answer-order) bias in all eight TDMs despite instructions to ignore order",
+  "sentiment/emotional-tone bias in all eight TDMs, flipping even confident verdicts",
+  "bandwagon bias added by fine-tuning (Perplexity Decider and Clef far above base Qwen3.8-27B)",
+  "authority bias: fabricated citations are punished, which harms accuracy when placed on the better answer",
+  "compassion fade (model-name) bias in three TDMs",
+  "miscalibration (Solar Decide ECE 0.25)",
+  "50/50 answers default to option A for some APIs, which creates a first-position preference",
+  "hidden probability shifts without verdict flips (matters when probabilities are used as rewards)"
+ ],
+ "notes_for_review": "This is the first systematic test of the CALM catalogue of LLM-judge biases on eight commercial or open TDMs, run against seven LLM judges on identical prompts (15,195 requests per model and format; three request formats for TDMs). The method is careful: an excess-over-repetition measure, within-item permutation tests with BH correction, bootstrap CIs, a smallest-effect margin, and cues placed on both responses. The authors also fixed citations in CALM's released data that were attached to the wrong items. The main limits are that the rewrites come from GPT-4-Turbo and were not human-verified, the citations are fake, and the work is a single snapshot of fast-changing models. Treat the results as strong for these model versions, not as general claims."
+}

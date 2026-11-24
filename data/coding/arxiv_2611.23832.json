@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.23832",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "option_order_or_wording",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "MedMCQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

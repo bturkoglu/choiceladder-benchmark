@@ -1,0 +1,141 @@
+{
+ "key": "10.20944_preprints202610.1480.v1",
+ "title": "Decision Models for Business Customer-Service Triage: Accuracy, Calibration, Out-of-Scope Detection and Cost of Jev, Clef and Perplexity Decider",
+ "authors": [
+  "Konstantinos I. Roumeliotis",
+  "Dionisis Margaris",
+  "Dimitris Spiliotopoulos",
+  "Nikolaos D. Tselikas"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-flash 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Perplexity Decider v1.1 27B (local and hosted Decisions API)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "customer-service triage / intent classification (business)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "Bitext customer support",
+  "CLINC150 (plus, with out-of-scope)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Compared with a probability readout of their shared Qwen3.8-27B backbone, Clef gained 14.9 points of accuracy on BANKING77 and 9.3 on CLINC150 but lost 1.5 on Bitext; Perplexity Decider gained 1.2–3.0 points.",
+  "page": "2",
+  "quote": "Clef raised accuracy over this backbone readout by 14.9 percentage points on BANKING77 and 9.3 points on CLINC150, but not on Bitext (−1.5 points)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The same-backbone LLM probability readout was already as well calibrated as the decision models, so decision post-training gave no consistent calibration gain.",
+   "page": "10",
+   "quote": "The Qwen3.8 readout had ECEs of 0.041, 0.020 and 0.019, within the range of the decision models (0.010–0.091)."
+  },
+  {
+   "claim": "At a 2% error tolerance, Clef models could automate about 90–93% of BANKING77 requests, far more than Jev or Perplexity Decider (about 31%).",
+   "page": "10",
+   "quote": "On BANKING77, Clef and Clef-flash could automate 90.1% and 93.0% of requests with at most 2% errors."
+  },
+  {
+   "claim": "With an explicit out-of-scope option, Clef detected most OOS requests with very few false alarms, while trained classifiers caught only 56–64%.",
+   "page": "12",
+   "quote": "When OOS was offered as an explicit option, Clef recognised 93.7% of OOS requests and wrongly flagged only 0.2% of in-scope requests."
+  },
+  {
+   "claim": "Clef's order invariance comes from its input pipeline sorting options, not from training.",
+   "page": "13",
+   "quote": "This is a design property, not learned robustness: Clef’s release code sorts the options alphabetically before the model sees them."
+  },
+  {
+   "claim": "Hosted and self-hosted copies of Perplexity Decider with the same weights did not return identical decisions.",
+   "page": "14",
+   "quote": "They agreed on 98.4%, 99.0% and 98.9% of requests."
+  },
+  {
+   "claim": "Trained classifiers were nearly perfect on the synthetic Bitext data, beating every zero-shot system there.",
+   "page": "8",
+   "quote": "The trained classifiers were nearly perfect on the synthetic Bitext data: ModernBERT reached 99.8% and TF-IDF 99.9%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Contamination cannot be excluded for Clef or Jev because their training data are unpublished.",
+   "page": "16",
+   "quote": "Second, contamination cannot be ruled out for Clef or Jev, whose training data are not published."
+  },
+  {
+   "text": "The backbone readout used FP8 weights while the decision models were post-trained from original weights, so the same-backbone comparison is not bit-exact.",
+   "page": "16",
+   "quote": "Third, the readout used the FP8 release of Qwen3.8-27B, while Clef and Perplexity Decider were post-trained from the original weights."
+  },
+  {
+   "text": "Option descriptions were generated mechanically from label names; richer descriptions might change the ranking.",
+   "page": "16",
+   "quote": "Fourth, the option descriptions were derived mechanically from label names."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (0.8–11.2% decision churn for all except Clef)",
+  "dataset-dependent gains likely tied to vendor benchmark targets (possible contamination)",
+  "overconfidence of verbalized confidence and of Gemma-4 readout",
+  "Jev overconfident on BANKING77",
+  "hosted vs self-hosted decision disagreement (1–2%)",
+  "poor OOS recall of trained classifiers; high OOS false alarms of generative Qwen3.8"
+ ],
+ "notes_for_review": "This is an independent benchmark (the authors state no vendor affiliation) and the first to compare decision models against a careful readout of their own backbone. The evaluation is unusually well controlled: paired bootstrap CIs, Holm-adjusted McNemar tests, TOST equivalence, an analysis plan frozen before the run, an option-order test against a noise floor, and released predictions. Large Clef gains appear only on the datasets the vendor reported, and Clef falls below its backbone on Bitext, which suggests benchmark targeting. Odd points: the Qwen readout cost is inflated by the implementation and should be read as an upper bound, Clef-flash scored far above its vendor-reported macro-F1, each condition was run once, and the preprint is not peer-reviewed."
+}

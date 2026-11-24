@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.27721",
+ "title": "Decision Models for Multilingual Emotion Classification: A Comparative Study Against LLMs and Encoders",
+ "authors": [
+  "Alessandro Piccolo",
+  "Francesco De Nicolò",
+  "Francesco Manco",
+  "Eufemia Lella"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest, served version 1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (/v1/decisions endpoint on gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  },
+  {
+   "name": "Strands Decider 2B (hobson-v21)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base (LoRA adapter + read-out head, partly distilled from Qwen3.5-4B)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "multilingual emotion classification (social-media texts)",
+ "tasks_benchmarks": [
+  "BRIGHTER (de)",
+  "EMit (it)",
+  "EmoEvent (en)",
+  "EmoEvent (es)",
+  "GoEmotions (en)",
+  "MultiEmotions-It (it)",
+  "SemEval-2018 Task 1 (en)",
+  "SemEval-2018 Task 1 (es)",
+  "Universal Joy (de)",
+  "Universal Joy (fr)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The three best zero-shot systems (Jev 0.708, OpenAI Decisions 0.707, GPT-6 Luna 0.706 mean macro-F1) are about one point below an in-domain fine-tuned encoder (0.717), but a 4–5 point gap cannot be excluded.",
+  "page": "1",
+  "quote": "The three best zero-shot systems (two decision models and one LLM) score on average about one macro-F1 point below an encoder fine-tuned on the target dataset; our test sets cannot exclude a gap of 4–5 points"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "OpenAI Decisions is equivalent in quality to GPT-6 Luna, the LLM it runs on, at about one fifth of the median latency.",
+   "page": "16",
+   "quote": "OpenAI Decisions gives the same quality as GPT-6 Luna, the LLM on which it runs, with a median latency about five times lower."
+  },
+  {
+   "claim": "Strands Decider 2B beats Qwen3.5-2B by about 10 points, but label scoring shows the gain comes from training (adapter plus distillation), not the decision format.",
+   "page": "16",
+   "quote": "At two billion parameters, the advantage of the decision model in quality therefore comes from its training, the decision adapter with its partial distillation from Qwen3.5-4B, and not from the decision format."
+  },
+  {
+   "claim": "Zero-shot systems beat encoders fine-tuned on a different dataset by 11.5 to 15.5 points against tabularisai.",
+   "page": "15",
+   "quote": "Against tabularisaiout the three leading systems and Strands Decider 2B are better on average by 11.5 to 15.5 points"
+  },
+  {
+   "claim": "Jev, OpenAI Decisions and GPT-6 Luna are stable across prompt wording and option order; Strands is borderline and Qwen3.5-2B is unstable.",
+   "page": "17",
+   "quote": "H4 is supported for Jev, OpenAI Decisions and GPT-6 Luna, inconclusive for Strands Decider 2B, which misses the stability threshold by a narrow margin, and rejected for Qwen3.5-2B"
+  },
+  {
+   "claim": "As returned, decision-model probabilities have lower ECE than fine-tuned encoders; the in-domain gap disappears after temperature scaling.",
+   "page": "18",
+   "quote": "The expected calibration error [38] of the three decision models, 0.088–0.098, is lower than that of the encoders fine-tuned in-domain (0.129 and 0.134)"
+  },
+  {
+   "claim": "The decision format itself does not add quality; it adds speed and per-option probabilities.",
+   "page": "20",
+   "quote": "On the second question, the decision format does not add quality."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Closed systems were called through changing aliases/endpoints; reruns may differ and test-set contamination cannot be excluded.",
+   "page": "22",
+   "quote": "re-running the experiments may give different results, and contamination with the public test sets cannot be ruled out."
+  },
+  {
+   "text": "Hypotheses and analysis plan were written after descriptive results were known and not preregistered.",
+   "page": "22",
+   "quote": "the hypotheses and the analysis plan were written after the mean macro-F1 of every system was known and were not preregistered"
+  },
+  {
+   "text": "The latency advantage of OpenAI Decisions may reflect less internal computation, which cannot be verified.",
+   "page": "22",
+   "quote": "OpenAI Decisions was run with its default settings, so its latency advantage over GPT-6 Luna may partly reflect a different amount of internal computation, which we cannot verify."
+  }
+ ],
+ "failure_modes_found": [
+  "large per-dataset heterogeneity (up to ~22 points either way; GoEmotions joy label convention not captured zero-shot)",
+  "non-determinism of Jev and GPT-6 Luna (1.1% and 4.0% disagreement on duplicate texts)",
+  "OpenAI Decisions empty answers (4) and refusals on two French texts",
+  "small but significant position bias (≤1.4 pp) in decision models; 10.6 pp first-option bias in Qwen3.5-2B",
+  "decision-model probabilities still miscalibrated as returned (ECE 0.088–0.098; Jev/OpenAI overconfident, Strands slightly underconfident)"
+ ],
+ "notes_for_review": "First multi-decision-model comparison with paired group bootstrap, TOST equivalence tests, Holm correction and random-effects meta-analysis over 10 datasets in five languages; statistical reporting is unusually careful. Matched pairs (OpenAI Decisions vs GPT-6 Luna; Strands 2B vs Qwen3.5-2B with label scoring) separate format from training and find the format adds speed and probabilities, not quality. Readout is mixed: two closed APIs are black boxes, Strands uses a trained read-out head; cost does not separate the APIs (about USD 0.02 per 1,000 requests, two prices unverified), so speed is better but not cost. Analysis plan post-dates descriptive results, many analyses are complementary/post hoc, and data/code are promised only upon publication."
+}

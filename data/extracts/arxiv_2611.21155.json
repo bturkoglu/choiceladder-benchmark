@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.21155",
+ "title": "Edit Recommendation: Can LLMs Anticipate Edit Requests from Users, and When?",
+ "authors": [
+  "Daisuke Kikuta"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "own gating model (base Qwen3.5-4B)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "own gating model (base Qwen3.5-2B)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "d3-mini",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-flash-v1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API with gpt-6-luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score",
+  "multi_question"
+ ],
+ "domain": "recommendation (gating next-edit suggestions in chat assistants)",
+ "tasks_benchmarks": [
+  "EditRecBench (built from WildChat-4.8M; train 10,277 / dev 885 / test 1,136, chronological split)",
+  "gating AUROC for 8 LLM predictors (4 seen, 4 unseen in gate training)",
+  "pass@5 among shown suggestions vs fraction shown"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The LoRA-tuned Qwen3.5-4B gate reaches mean test AUROC .690 on predictors seen in training versus .587 for the best zero-shot decision model (pplx-decider-flash-v1.2), and .675 vs .583 on unseen predictors.",
+  "page": "5",
+  "quote": "Ours (base: Qwen3.5-4B) .662 [.63,.69] .665 [.63,.70] .710 [.67,.74] .723 [.68,.76] .690 [.67,.71]"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The best edit-request predictor, gpt-6.1-sol, reaches pass@5 of .47 on the test split, against an empirical ceiling of .61 across all predictors.",
+   "page": "4",
+   "quote": "gpt-6.1-sol .28 [.26,.31] .41 [.38,.44] .47 [.45,.50] .57 [.54,.60] .18 [.14,.23]"
+  },
+  {
+   "claim": "Among zero-shot gates, the OpenAI Decisions API with gpt-6-luna has the lowest mean AUROC (.547) on seen predictors, below a TF-IDF logistic regression (.579).",
+   "page": "5",
+   "quote": "gpt-6-luna (Decisions API) .508 [.47,.54] .569 [.53,.61] .563 [.52,.60] .549 [.51,.59] .547 [.53,.57]"
+  },
+  {
+   "claim": "On predictors not used in gate training, the Qwen3.5-4B gate keeps a mean AUROC of .675, above the best zero-shot decision model at .583.",
+   "page": "5",
+   "quote": "Ours (base: Qwen3.5-4B) .640 [.61,.67] .677 [.64,.71] .723 [.67,.77] .663 [.61,.72] .675 [.66,.70]"
+  },
+  {
+   "claim": "Setting the threshold to pass 20% of dev samples raises pass@5 by 12-25 points (47% to 62% for gpt-6.1-sol) but cuts suggestion frequency by 72%.",
+   "page": "6",
+   "quote": "25 points (from 47% to 62% for gpt-6.1-sol), but"
+  },
+  {
+   "claim": "Without the predicted edit requests as input, even the fine-tuned gate is near chance, about .11 AUROC below the full-input gate.",
+   "page": "13",
+   "quote": "Qwen3.5-4B reaches average AUROCs of only .579 and .567, approximately .11 below the same model with the predicted edit requests."
+  },
+  {
+   "claim": "The gating model adds 0.43 s per decision on one GPU, against a median 4.0 s for the predictor call.",
+   "page": "7",
+   "quote": "gating model adds only 0.43 s on a single GPU."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The gate needs the predicted edit requests, so predictor inference cost cannot be avoided even when suggestions are not shown.",
+   "page": "7",
+   "quote": "Our gating model requires both the preceding con-"
+  },
+  {
+   "text": "No user study; offline metrics do not establish the effect on user experience.",
+   "page": "7",
+   "quote": "We do not conduct a user study to quantify how"
+  }
+ ],
+ "failure_modes_found": [
+  "requests carrying new information absent from context are rarely predicted (best pass@5 .18)",
+  "zero-shot decision models give weak gating (mean AUROC about .55-.59)",
+  "context-only gating at or near chance",
+  "gates achieve lower AUROC on predictions from stronger predictors",
+  "moderate LLM-human agreement in sample curation (kappa .41 for clear vs not clear)"
+ ],
+ "notes_for_review": "New benchmark for anticipating user edit requests, plus a gate built as a LoRA-tuned Qwen3.5 decision model with a classification head that answers K+1 yes/no questions. The comparison is uneven: the own gate is trained on 40,711 in-domain samples, while d3-mini, pplx-decider-flash-v1.2 and the gpt-6-luna Decisions API are used zero-shot; absolute AUROC remains modest (about .69). Labels come from a Claude Haiku 5.5 judge (majority of 3 votes; kappa .86 against one human on 100 pairs); gate results are from a single training run with bootstrap CIs over test samples. Single-author industry preprint (NTT), not peer-reviewed; chronological split addresses train/test leakage but pretraining exposure to WildChat is not discussed."
+}

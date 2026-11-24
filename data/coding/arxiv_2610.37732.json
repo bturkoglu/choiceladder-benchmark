@@ -1,0 +1,30 @@
+{
+ "key": "arxiv_2610.37732",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "cascade_escalation",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "WANLI",
+  "LocalLLaMA/typed-decisions",
+  "BIG-Bench Hard",
+  "MMLU-Pro",
+  "GPQA Diamond",
+  "SuperGPQA",
+  "MuSR",
+  "Lichess puzzles",
+  "JevBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

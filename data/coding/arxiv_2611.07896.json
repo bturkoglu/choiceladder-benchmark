@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.07896",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "InstructPart",
+  "UMD",
+  "IIT-AFF"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

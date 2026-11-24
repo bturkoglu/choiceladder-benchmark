@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2610.30947",
+ "title": "RetiJev: Fast and Source-Grounded Ophthalmic Decision Models",
+ "authors": [
+  "Bo Liu",
+  "Lianyu Wang",
+  "Meng Wang",
+  "Ching-Yu Cheng",
+  "Huazhu Fu"
+ ],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "RetiJev-0.8B (own)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  },
+  {
+   "name": "RetiJev-2B (own)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "RetiJev-9B (own)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "Jev 1.13 (baseline)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "MedJev (baseline)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "clinical (ophthalmology decision support)",
+ "tasks_benchmarks": [
+  "RetiJev-Bench (24,662 questions, self-built)",
+  "Decision-Unseen",
+  "Decision-Seen",
+  "Diagnosis-Unseen",
+  "Diagnosis-Seen",
+  "Grading-OOD",
+  "Grading-Hard",
+  "Grading-Standard",
+  "Grading-Paraphrase",
+  "11 guideline grading systems (ICDR, Beckman AMD, CAS, ETROP, EVS, Chandler, WHO VI, SUN, hyphema, HPA, target IOP)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "RetiJev-9B reaches 84.9% on Decision-Unseen and 83.9% on Decision-Seen, against 79.5% and 77.4-77.8% for Qwen3.8-27B and Jev 1.13; all RetiJev sizes reach 95.9-97.3% on Grading-OOD, against 77.6% and 83.0% for the two baselines.",
+  "page": "8",
+  "quote": "Decision-Unseen (84.9% vs. 79.5% for both baselines)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On guideline grading, every RetiJev size scores far above both zero-shot baselines and reaches 99.9% on the in-distribution standard renderings.",
+   "page": "17",
+   "quote": "Every RetiJev model achieves near-perfect accuracy on standard renderings (99.9%)."
+  },
+  {
+   "claim": "On unseen-source diagnosis the 0.8B model falls well short of the large baselines; only the 9B model closes the gap.",
+   "page": "8",
+   "quote": "els. On Diagnosis-Unseen, RetiJev-0.8B reaches 68.9%,"
+  },
+  {
+   "claim": "Generating an answer with the 27B LLM takes 546 ms per case, 3.5 times RetiJev-9B, and reasoning takes 74.5 s, about 470 times.",
+   "page": "9",
+   "quote": "3.5 times RetiJev-9B, and answering after reasoning takes"
+  },
+  {
+   "claim": "Sharing the patient-state encoding keeps latency almost flat as the number of questions per case grows.",
+   "page": "16",
+   "quote": "As K increases from one to twenty, RetiJev-0.8B latency increases from 138 ms to 146 ms, and RetiJev-9B reaches 198 ms (Figure 5)."
+  },
+  {
+   "claim": "RetiJev-0.8B and RetiJev-9B are calibrated at least as well as the baselines on Decision-Unseen (ECE 0.033 and 0.016 vs 0.033 and 0.027).",
+   "page": "9",
+   "quote": "(ECE) of 0.033 and 0.016, respectively, compared with"
+  },
+  {
+   "claim": "Training on standard renderings only makes the model fragile to wording changes; paraphrase augmentation fixes this.",
+   "page": "18",
+   "quote": "Standard-only training yields high accuracy on familiar wording but lower accuracy than either baseline under both wording shifts."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Labels are LLM-generated and cross-verified but not clinician-adjudicated, and all patient cases are synthetic.",
+   "page": "9",
+   "quote": "not clinician-adjudicated, and all patient states are synthetic."
+  },
+  {
+   "text": "No prospective evaluation.",
+   "page": "9",
+   "quote": "RetiJev has also not been evaluated prospectively."
+  },
+  {
+   "text": "The diagnosis test sets are small, so comparisons on them are imprecise.",
+   "page": "9",
+   "quote": "diagnosis sets are small, these comparisons have limited"
+  }
+ ],
+ "failure_modes_found": [
+  "weak disease recognition at small model sizes (Diagnosis-Unseen 68.9% at 0.8B)",
+  "wording sensitivity without paraphrase training",
+  "zero-shot baselines misapply grading criteria near thresholds (e.g. Jev 1.13 on ETROP type, WHO visual impairment, target IOP)",
+  "positional bias in generated candidate lists (60% of correct answers were first before randomization)",
+  "possible generator-family bias toward Qwen models"
+ ],
+ "notes_for_review": "This paper fine-tunes Qwen3.5 backbones with LoRA, a pointer-style decision head, distillation from a 27B teacher and a paraphrase-consistency loss, and adds a shared-state cache so several questions about one case are scored in one pass. All of the evidence comes from a benchmark the authors built themselves: synthetic cases with LLM-generated, LLM-verified labels and no clinician adjudication. On grading, RetiJev is trained on the rule-coded tasks while the baselines are zero-shot, so the 10-23 point gap mostly shows the value of in-domain supervision. The 27B baseline's accuracy uses letter scoring, not generation; results come from one training run per size with paired bootstrap CIs, and on Qwen-written questions the gains over the baselines nearly disappear."
+}

@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.01015",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "20 Newsgroups",
+  "MMLU-Pro",
+  "JevBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

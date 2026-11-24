@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2611.06238",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "prompt_injection_hijack",
+  "label_or_definition_sensitivity",
+  "multilingual_drop",
+  "other"
+ ],
+ "benchmarks": [
+  "Belebele",
+  "SIB-200",
+  "multilingual MMLU",
+  "MMTEB",
+  "Swiss-Judgment-Prediction",
+  "MInDS-14",
+  "ScaLA",
+  "Ger-RAG-eval",
+  "SemIf",
+  "When2Call",
+  "MMLU-Pro"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2611.01463",
+ "title": "DIMWIT: Directly Invoking Models Without Intensive Tuning",
+ "authors": [
+  "Saarth Deshpande",
+  "Neeraja J. Yadwadkar",
+  "Venkat Arun"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (english model)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "systems resource management (microservice autoscaling, tiered-memory DRAM sizing, video encoder configuration)",
+ "tasks_benchmarks": [
+  "Horizontal autoscaling on Kubernetes: TeaStore, Online Boutique, Social Network (DeathStarBench) with Alibaba trace replay, 300 ms p95 SLO",
+  "Dynamic DRAM sizing on ARMS with emulated CXL: Liblinear, GapBS-PR, GapBS-CC, Silo TPC-C, Silo YCSB-C, Btree, XSBench, GUPS (95% performance target)",
+  "Per-segment x264 parameter selection: Big Buck Bunny, Elephants Dream, Sintel Trailer (720p, 2 Mbps, VMAF target)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A small decision model met autoscaling latency targets using within 10% of the replicas of policy-based autoscalers and within 13% of Opus 5.5, cut DRAM by up to 27.5% versus static provisioning, and encoded video up to 4.3x faster than Opus 5.5 at a 1.1-point VMAF cost.",
+  "page": "1",
+  "quote": "On two microservice applications, a small decision model meets latency targets while using within 10% of the replicas allocated by policy-based autoscalers and within 13% of the frontier LLM."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A small decision model reduces DRAM usage by up to 27.5% versus static provisioning while keeping at least 95% of baseline performance.",
+   "page": "1",
+   "quote": "In DRAM sizing, a small decision model reduces DRAM usage by up to 27.5% relative to static provisioning while maintaining at least 95% of baseline performance."
+  },
+  {
+   "claim": "Per-decision latency is 0.1-0.2 s for Jev or Laya on a GPU, versus 3-4 s for Opus 5.5 at low reasoning effort.",
+   "page": "1",
+   "quote": "16 threads), against 3–4 s for Opus 5.5 at low reasoning"
+  },
+  {
+   "claim": "Giving Jev application-wide state instead of per-service state cut replica allocation by more than 6x on TeaStore and Social Network.",
+   "page": "6",
+   "quote": "application-wide state reduces replica allocation by over 6×"
+  },
+  {
+   "claim": "In video encoding Opus-Low ran 4.3x and 3.8x longer than Laya on two videos for under 1 VMAF point of gain.",
+   "page": "8",
+   "quote": "Elephants Dream, Opus-Low runs 4.3× and 3.8× longer than"
+  },
+  {
+   "claim": "Opus-Low and Opus-High gave nearly identical video quality, so extra reasoning did not help in this task.",
+   "page": "8",
+   "quote": "and Opus-High: their VMAF scores differ by at most 0.04"
+  },
+  {
+   "claim": "Small decision models matched the frontier LLM and policy-based systems only in some cases and not always within performance targets.",
+   "page": "9",
+   "quote": "policy-based systems in several cases, though not always"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The models do not clearly beat hand-designed heuristics and are sometimes worse.",
+   "page": "2",
+   "quote": "hand-designed heuristics, and sometimes perform worse,"
+  },
+  {
+   "text": "Laya's 512-token input limit restricts how much history it can be given compared with Jev and Opus 5.5.",
+   "page": "5",
+   "quote": "the question and its options, which restricts the history it can"
+  },
+  {
+   "text": "Laya violated the performance target on the BTree DRAM workload (about 85% of static baseline).",
+   "page": "7",
+   "quote": "but violates the performance target on BTree"
+  }
+ ],
+ "failure_modes_found": [
+  "over-provisioning beyond cluster capacity with SLO violations when the decision model sees only per-service state (Laya, Jev-Single on TeaStore)",
+  "overly aggressive DRAM reduction violating the performance target (Laya on BTree)",
+  "overly conservative choices retaining more DRAM (Jev on Liblinear, PageRank, CC)",
+  "frontier LLM ignoring the instruction to minimise encoding time and picking near-maximum encoder settings",
+  "short input context (512 tokens) limiting history for the small open model"
+ ],
+ "notes_for_review": "Applies two decision models (closed Jev, open 421M Laya) and Opus 5.5 zero-shot as in-the-loop controllers for three systems tasks, with task-specific baselines (HPA, Erlang, Agar, TierSizer, static 2:1, x264 medium). Evidence comes from single runs read off figures; no seeds, variance, statistical tests, prompt-wording or option-order checks, or released code are reported, and the prompts and information given differ between models (Opus gets longer history and its own past reasoning, Jev is called per service). Two baselines (Agar, TierSizer) are the authors' own prior systems. The 27.5% DRAM figure appears only in the abstract; the body reports 25-30% on PageRank from bar charts."
+}

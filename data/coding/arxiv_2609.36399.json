@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2609.36399",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "bias_fairness",
+  "multilingual_drop",
+  "option_order_or_wording"
+ ],
+ "benchmarks": [
+  "VSM 2013"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

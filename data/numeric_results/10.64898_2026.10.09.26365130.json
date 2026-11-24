@@ -1,0 +1,17 @@
+{
+ "key": "10.64898_2026.10.09.26365130",
+ "results": [
+  {
+   "model": "Jev (original version released in September 2026)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,571 board questions pooled: MedQA US test set (1,273 questions, four options) + Medbullets (308 questions, five options), loaded via MedHELM; not MedQA-only",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 85.6,
+   "page": "2",
+   "quote": "Board-question accuracy was 85.6% (LLMs 91.2–95.9%)."
+  }
+ ]
+}

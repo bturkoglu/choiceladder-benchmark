@@ -1,0 +1,153 @@
+{
+ "key": "arxiv_2611.03982",
+ "title": "SLATE: A Large-Scale Benchmark for Long-Horizon API Selection in E-commerce Tool Use",
+ "authors": [
+  "Rongzhe Wei",
+  "Ge Shi",
+  "Min Cheng",
+  "Sarthak Ghosh",
+  "Vaibhav Gorde",
+  "Leman Akoglu",
+  "Pan Li",
+  "Na Zhang"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jevify-SmolLM3-3B",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "SmolLM3-3B (APO checkpoint)"
+  },
+  {
+   "name": "AgentDecision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  },
+  {
+   "name": "Strands-Decider-E4B",
+   "access": "open_weights",
+   "params": "E4B (exact count unknown)",
+   "base_model": "Gemma-4-E4B-it"
+  },
+  {
+   "name": "Jevify-Tulu-3-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Llama-3.1-Tulu-3-8B-DPO"
+  },
+  {
+   "name": "OpenJev-Flash-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Strands-Decider-12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma-4-12B-it"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (e-commerce API selection)",
+ "tasks_benchmarks": [
+  "SLATE (100 tasks, ~1,000-tool e-commerce library, 52-way candidate selection per substep)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On SLATE the best task success of any model is 5.0% (Gemma-4-12B-it backbone), and step-wise accuracy ranges from 36.6% to 74.8% (best: OpenJev-Flash-9B).",
+  "page": "1",
+  "quote": "show that even the best model completes only 5.0% of the tasks"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Four of six decision models beat their own backbone LLM (read via label probabilities) on step-wise accuracy by 6.6 to 15.7 points.",
+   "page": "5",
+   "quote": "Decision models improve step-wise accuracy over their backbone LLMs in four of six pairs (by 6.6–15.7 points)"
+  },
+  {
+   "claim": "Both Strands deciders are worse than their Gemma backbones by 17.8 and 20.3 points, so decision-model training does not always help.",
+   "page": "5",
+   "quote": "Gemma backbones (by 17.8 and 20.3 points), so decision-model training does not uniformly help on this task"
+  },
+  {
+   "claim": "Step-wise accuracy is moderate but per-step errors compound, so task success stays near 5% at best.",
+   "page": "5",
+   "quote": "step-wise accuracy ranges from 36.6% to 74.8%, and per-step errors compound over the dependent substeps of a task."
+  },
+  {
+   "claim": "Results are stable across three option orders.",
+   "page": "5",
+   "quote": "Results vary little across option orders (standard deviation at most 1.3 points)."
+  },
+  {
+   "claim": "Almost all errors are choosing a wrong tool rather than skipping a tool or calling one when none is needed.",
+   "page": "17",
+   "quote": "Nearly all errors select a wrong tool; skipping a needed tool or calling a tool for a no-tool substep is rare."
+  },
+  {
+   "claim": "The reference tool is always inserted into the 52 candidates; plain retrieval would miss it for some steps and for most full tasks.",
+   "page": "17",
+   "quote": "Without this guarantee, the 51 top-ranked tools would contain the reference tool for 91.1% of tool substeps, and for every tool substep of a task in only 48% of tasks."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The benchmark is fully synthetic, with LLM-generated queries and tools and simulated outcomes.",
+   "page": "20",
+   "quote": "SLATE is synthetic: its queries, procedures, and tool schemas are LLM-generated and its execution outcomes come from a simulator rather than live APIs."
+  },
+  {
+   "text": "Data were generated with Claude, so only non-Claude open models up to 12B were tested; larger and closed models are not evaluated.",
+   "page": "20",
+   "quote": "Because generation used Claude models, our study evaluates non-Claude, open models to avoid rewarding generator-family bias; a sweep over larger and closed models is left to future work."
+  },
+  {
+   "text": "Only tool selection is evaluated; arguments are supplied from the reference.",
+   "page": "20",
+   "quote": "They isolate API selection by supplying reference arguments to correctly selected tools; argument generation is supported by the harness but not evaluated here."
+  }
+ ],
+ "failure_modes_found": [
+  "error compounding over long dependent horizons",
+  "wrong-tool selection among semantically similar distractors",
+  "decision-model fine-tuning degrading the backbone (both Strands pointer-head deciders)",
+  "Strands-Decider-E4B much worse on substeps that name their reference tool (26.3% vs 53.2% for its backbone)"
+ ],
+ "notes_for_review": "A small benchmark (100 tasks) whose experiments compare six open decision models with their own backbones read via next-token label probabilities, which is a fair matched comparison but includes no generative LLM, encoder, or closed-model baseline. The evaluation is teacher-forced: each step sees the reference history and a 52-way list that always contains the correct tool, so the abstract's credit for diverse valid trajectories is not actually exercised. Readouts are mixed: four models use label probabilities and the two Strands models use a pointer head, and those two are the ones that underperform their backbones. All authors but one are at Amazon; whether Strands Agents is an Amazon project is not stated in the text and should be checked before coding vendor affiliation; peer review is a NeurIPS 2026 workshop, and variability is reported only as std over three option orders with no statistical test."
+}

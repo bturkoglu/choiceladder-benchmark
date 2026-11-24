@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2611.16477",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "input_length_or_context",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

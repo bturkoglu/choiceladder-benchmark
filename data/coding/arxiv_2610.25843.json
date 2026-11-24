@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2610.25843",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "adversarial_attack",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

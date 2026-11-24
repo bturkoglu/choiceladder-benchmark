@@ -1,0 +1,92 @@
+{
+ "key": "10.17605_osf.io_fpmg3",
+ "title": "Pre-registration for Jev vs Claude Opus clinical coherence study",
+ "authors": [],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI, early access)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a pre-registration only; it plans a head-to-head test of Jev against Claude Opus 5.5 on identical clinical inputs and reports no results.",
+  "page": "abstract",
+  "quote": "This study tests whether Jev’s diagnostic probabilities behave like probabilities, and compares it head to head with Claude Opus 5.5 on identical clinical inputs."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Because Jev only outputs probabilities over developer-defined options, its relevant failure mode is miscalibration rather than hallucination.",
+   "page": "abstract",
+   "quote": "Because output is restricted to developer-defined options, Jev cannot hallucinate in the LLM sense."
+  },
+  {
+   "claim": "The vendor's calibration claims rest on self-run, non-clinical evaluations.",
+   "page": "abstract",
+   "quote": "The vendor markets these probabilities as calibrated, but its evidence comes from self-run, non-clinical workflow evaluations."
+  },
+  {
+   "claim": "The authors know of no independent clinical evaluation of Jev.",
+   "page": "abstract",
+   "quote": "No independent clinical evaluation exists to our knowledge as of the as-of date."
+  },
+  {
+   "claim": "Four properties are tested: discrimination, calibration, coherence under meaning-preserving changes, and closed-world behavior when the true answer is absent.",
+   "page": "abstract",
+   "quote": "We therefore test four properties: discrimination (does the right diagnosis rank high), calibration (do stated probabilities match observed frequencies), coherence"
+  },
+  {
+   "claim": "Coherence tests are run first because they need no ground truth and a failing model's probabilities are clinically uninterpretable.",
+   "page": "abstract",
+   "quote": "Coherence tests need no ground truth and are run first; a model that fails them has probabilities that cannot be interpreted clinically regardless of accuracy."
+  },
+  {
+   "claim": "A frontier LLM comparator is needed because LLMs are themselves order-sensitive, so Jev violations are only meaningful relative to it.",
+   "page": "abstract",
+   "quote": "LLMs are known to be sensitive to answer order in multiple-choice formats, so a Jev violation is informative only relative to the comparator."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF pre-registration, not a results paper: it fixes a plan to test Jev's probabilities for discrimination, calibration, coherence and closed-world behavior against Claude Opus 5.5 on clinical inputs. It is useful as the only stated attempt at an independent clinical audit of a decision model, and it commits to reporting either direction of result. Authors, dataset, sample size, metrics and analysis details are not given in the available text, so it supplies design intent only, no evidence on performance.",
+ "evidence_level": "abstract_only"
+}

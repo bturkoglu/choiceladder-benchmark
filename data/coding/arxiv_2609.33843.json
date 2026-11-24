@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2609.33843",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "Typed Decisions benchmark"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

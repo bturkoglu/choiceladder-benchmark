@@ -1,0 +1,118 @@
+{
+ "key": "arxiv_2609.35293",
+ "title": "Decide, Don't Generate: Competitive Dimensional ABSA with Jev's Typed Decisions",
+ "authors": [
+  "Yiqun Zhang",
+  "Peidong Wang",
+  "Zihan Wang",
+  "Shi Feng"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "categorical",
+  "binary"
+ ],
+ "domain": "aspect-based sentiment analysis (multilingual: English, Chinese, Japanese, Russian, Tatar, Ukrainian; restaurants, laptops, hotels, finance)",
+ "tasks_benchmarks": [
+  "SemEval-2026 Task III Track A: DimASR (given-aspect valence-arousal regression)",
+  "DimASTE (dimensional triplet extraction)",
+  "DimASQP (dimensional quadruplet prediction)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using frozen Jev decisions plus 488 CPU-fitted coefficients, the system reaches 1.0645 RMSE on ten-corpus valence-arousal regression (lowest aggregate of any participant) and 52.09/44.06 cF1 on triplet/quadruplet extraction, below the best participants but above fine-tuned Llama-3.3-70B and GPT-OSS-120B baselines.",
+  "page": "1",
+  "quote": "the system reaches 1.0645 RMSE, the lowest aggregate error of any participating system."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The system neither tunes a backbone nor generates text; its whole task adaptation is 488 coefficients fitted on CPU.",
+   "page": "5",
+   "quote": "It is the only system that neither tunes a backbone nor generates text in any task: its whole task adaptation is 488 coefficients fitted on CPU"
+  },
+  {
+   "claim": "On extraction the system ranks mid-field among complete-coverage participants but beats the fine-tuned LLM baselines.",
+   "page": "6",
+   "quote": "Task 2 reaches 52.09 cF1, between the sixth and seventh of the 12 complete-coverage participants, and Task 3 reaches 44.06, between the fifth and sixth of 9. Both exceed the fine-tuned Llama-3.3-70B and GPT-OSS-120B baselines."
+  },
+  {
+   "claim": "Removing the learned reranker and keeping only the model's pair judgment costs 15.31 points of pair F1, so the learned combination of signals, not any single model answer, drives extraction.",
+   "page": "6",
+   "quote": "loses 15.31 points: no single signal decides boundaries well; their learned combination does."
+  },
+  {
+   "claim": "Most remaining extraction error is in span selection, not in valence-arousal values.",
+   "page": "7",
+   "quote": "Gold VA on our extracted pairs would add only 4.46 cF1 to Task 2"
+  },
+  {
+   "claim": "Adding categories costs the system less than other leading systems.",
+   "page": "7",
+   "quote": "This loss of 8.03 points is the smallest among the systems that match or exceed us on both tasks"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The 0.0018 RMSE margin over the best participant cannot be tested for significance.",
+   "page": "6",
+   "quote": "Without participant predictions this margin cannot be tested for"
+  },
+  {
+   "text": "Compared systems differ in backbone and supervision, so the comparison does not isolate the effect of generation.",
+   "page": "5",
+   "quote": "The systems also differ in backbone and supervision, so the comparison places our results in context rather than isolating the effect of"
+  },
+  {
+   "text": "Development-set scores used for selection are not nested estimates, and train-test overlap removal is incomplete for Task 2.",
+   "page": "9",
+   "quote": "these scores are not nested estimates of the full selection procedure"
+  }
+ ],
+ "failure_modes_found": [
+  "raw model scores badly miscalibrated without supervised calibration (2.0731 vs 1.0645 RMSE)",
+  "span-boundary near-misses and missed candidates in extraction",
+  "low category accuracy on large label inventories (60.2% English laptop, 75.3% Japanese hotel)",
+  "single model signals unreliable for boundary decisions without a learned combiner"
+ ],
+ "notes_for_review": "Applies a closed-API decision model (Jev) to all three SemEval-2026 DimABSA tasks with no text generation, using label probabilities, rubric scores and yes/no judgments plus small fitted postprocessors. The Task 1 'best aggregate' claim rests on a 0.0018 RMSE margin computed from reconstructed participant aggregates and is untestable; on extraction it trails the best participants by 5-6 cF1 and only beats the weaker fine-tuned LLM baselines. Much of the accuracy comes from supervised calibration and a dev-trained reranker, so the result shows decision outputs as usable features rather than a strong frozen model; latency and cost are not measured despite the framing."
+}

@@ -1,0 +1,180 @@
+{
+ "key": "arxiv_2611.05553",
+ "title": "Decision Models as Scalable Economic Surrogates that Capture Human Variation",
+ "authors": [
+  "Maxime Saxena",
+  "Fabio Caccioli",
+  "R. Maria del Rio-Chanona"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity (pplx-decider-v1.1-27b)",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mammoth (baseten-mammoth-27b)",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "D1 Ultra (Liquid)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Luna Decisions (gpt-6-luna, OpenAI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury (mercury-decide, Inception)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Omni (Cloudflare)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AnyJev (Nokia)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Laya (ConvAI)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "economics / social simulation (DMs as human surrogates in surveys and agent-based models)",
+ "tasks_benchmarks": [
+  "NY Fed SCE Household Spending Survey (2 questions, 7 options each, 1000 persona-conditioned households, 2020-2024)",
+  "Mei et al. 2024 economic games: Dictator, Ultimatum (2 roles), Trust (2 roles), Bomb Risk, Public Goods (7 positions, 10 bins)",
+  "Mas and Pallais 2017 alternative-work-arrangement field experiment (5 treatments, 29 wage gaps, WTP curves)",
+  "Artificial Analysis Decision Index (used only to define 'frontier' DMs)",
+  "Speed/cost projections for Maier et al. 2025 purchase intent and three economic ABMs"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "50 repeats per game; 6 per labour choice (both option orders); 1 call per persona x 1000 personas for survey",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Frontier DMs (Jev, D1 Ultra, Mammoth, Perplexity) are closer than all LLMs to human response distributions in all three settings (e.g. 36/36 KL tests in the survey, 79/80 Wasserstein tests in the games), but LLMs win on the modal-response Turing test in the games; Jev is about 10-100x faster than the LLMs.",
+  "page": "1",
+  "quote": "Frontier DMs, those that score highest on general decision-making benchmarks, reproduce the variation in human responses more closely than LLMs in all three settings."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "In the spending survey every frontier DM has lower mean KL divergence from humans than every LLM, with all 36 pairwise tests significant.",
+   "page": "8",
+   "quote": "every frontier DM is closer to humans than every LLM: all 36 pairwise comparisons (4 DMs, 9 LLMs) are significant at the 1% level under a two-sided bootstrap test with Holm correction."
+  },
+  {
+   "claim": "In the economic games all LLMs beat the frontier DMs on the Turing test, i.e. LLMs capture the modal human response better.",
+   "page": "9",
+   "quote": "all LLMs have statistically significantly higher Turing test win rates than the frontier DMs"
+  },
+  {
+   "claim": "In the labour experiment LLMs switch abruptly between jobs as the wage gap changes, while DMs give smoother curves closer to humans.",
+   "page": "12",
+   "quote": "LLMs look much more like step functions, as once they decide that one option is better than another, they tend to repeat their choice consistently."
+  },
+  {
+   "claim": "Non-frontier open DMs Laya and AnyJev perform near a uniform random baseline on the survey.",
+   "page": "9",
+   "quote": "Laya and AnyJev perform close to the Uniform benchmark on both Turing test and KL divergence."
+  },
+  {
+   "claim": "Frontier DMs are roughly an order of magnitude or more faster per call than the LLMs tested.",
+   "page": "12",
+   "quote": "a DM like Jev is around 10-100 times faster across experiments compared to the LLMs we test."
+  },
+  {
+   "claim": "Neither DMs nor LLMs reproduce the 25-30% human inattention seen in the field experiment.",
+   "page": "12",
+   "quote": "DMs and LLMs, except Laya, all have low estimated inattention proportions, all less than 10% averaged over the five"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Survey and labour data are US-only.",
+   "page": "14",
+   "quote": "The consumption and labour study data are US based."
+  },
+  {
+   "text": "All models were trained after the datasets were published, so contamination is likely.",
+   "page": "14",
+   "quote": "since both LLMs and DMs were trained after the publication of the datasets and experiments used, there is likely data contamination."
+  },
+  {
+   "text": "Models do not reproduce human inattention, which matters for surrogate use.",
+   "page": "12",
+   "quote": "the low inattention of DMs and LLMs is worth bearing in mind if considering using these models as human surrogates."
+  }
+ ],
+ "failure_modes_found": [
+  "DMs miss the modal human response in economic games (lower Turing-test win rate than every LLM)",
+  "no reproduction of human inattention/random responding",
+  "weaker DMs (Laya, AnyJev) near uniform-random on survey and games; Laya near 100% inattention",
+  "score vs choice answer format changes DM results inconsistently across models",
+  "uniform baseline is strong on Wasserstein-1 because human data is near-uniform in places",
+  "LLMs over-concentrate on the modal answer (step-function choices, some beat humans on Turing test)"
+ ],
+ "notes_for_review": "First study of DMs as human surrogates in economics: 10 DMs vs 8 LLMs (plus reasoning variants) on three human datasets, with Holm-corrected paired bootstrap tests and simple wording, 'act like a human' and system-prompt robustness checks. Evidence that frontier DMs give wider, more human-like distributions is fairly consistent, but the metric matters: LLMs win on the modal Turing test in games, the authors note KL favours DMs by penalising empty bins, and the uniform baseline is hard to beat. Oddities: Jev 1.13 was run while the frontier ranking uses Jev 1.14's index score, Mammoth's index score is vendor-reported, Gemma is counted as 'local/free' though run via API, no code release is mentioned, and one author is at Google DeepMind while Gemini/Gemma models are evaluated (Google provided API credits). Speed/cost projections for ABMs are extrapolations from mean per-call figures, not measured runs."
+}

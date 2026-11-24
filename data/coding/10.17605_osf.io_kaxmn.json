@@ -1,0 +1,17 @@
+{
+ "key": "10.17605_osf.io_kaxmn",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [],
+ "benchmarks": [
+  "Evidence Inference 2.0",
+  "PubMedQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

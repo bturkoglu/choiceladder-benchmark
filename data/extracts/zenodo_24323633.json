@@ -1,0 +1,150 @@
+{
+ "key": "zenodo_24323633",
+ "title": "DecideKV: a Free, Ready-to-Use Tool for Fast Typed Decisions with Any Local LLM",
+ "authors": [
+  "Hobey Garrone"
+ ],
+ "date": "2026-11",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "DecideKV (with Qwen3-8B)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "DecideKV (with Qwen3.8-27B, hybrid recurrent)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "DecideKV trained catalogue (low-rank correction of embeddings)",
+   "access": "own",
+   "params": "about 650,000 trained parameters on a frozen encoder",
+   "base_model": "Qwen3-Embedding-4B"
+  },
+  {
+   "name": "OpenJev (library and re-implemented architecture)",
+   "access": "open_weights",
+   "params": "8B / 27B (as run here)",
+   "base_model": "Qwen3-8B, Qwen3.8-27B"
+  },
+  {
+   "name": "CLM-v0.1-8B (Contrastive Language Model heads)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (intent classification, reverse dictionary, typed agent decisions, game)",
+ "tasks_benchmarks": [
+  "Banking77 (77 intents, 300 test messages; 3,080/3,300-message streams)",
+  "CLINC150 (4,500 messages)",
+  "WordNet reverse dictionary (200 to 30,000 candidate nouns, 150 definitions)",
+  "Typed Decisions (400 test cases x 5 questions, 2,000 decisions)",
+  "Aim game on a 15x15 grid (20 games)",
+  "15-question turn timing (4 Score, 11 Noul)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under equal conditions on one GPU, DecideKV is 1.4-5.7x faster than the OpenJev architecture and at least as accurate on 6 of 7 task-model pairs (Banking77, Qwen3-8B: 63.0% in 64 ms vs 39.7% in 90 ms); a trained catalogue reaches 93.0% on Banking77 and 75.6% on Typed Decisions without an LLM call.",
+  "page": "1",
+  "quote": "DecideKV is 1.4 to 5.7 times faster than the OpenJev architecture and at least as accurate on six of the seven task–model pairs"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A prefix tree that shares one state across many questions cuts a 15-question turn on the 27B hybrid model from 11.2 s to 1.4 s with a long state.",
+   "page": "1",
+   "quote": "a turn of 15 questions on a 27B hybrid model: from 11.2 s to 1.4 s with a long state"
+  },
+  {
+   "claim": "Using an embedding shortlist above 3,000 options, the tool handles lists up to 30,000 options, while OpenJev is limited to 255.",
+   "page": "1",
+   "quote": "it scales to 30,000 options where OpenJev stops at 255"
+  },
+  {
+   "claim": "A low-rank trained embedding catalogue raises Banking77 accuracy from 65.7% to 93.0% without calling the LLM.",
+   "page": "8",
+   "quote": "On Banking77 the trained catalogue alone rises from 65.7% to 93.0% at the cost of one embedding"
+  },
+  {
+   "claim": "A catalogue trained only on the LLM's own labels reproduces the LLM's accuracy (50.4% vs 51.1% for 8B; 66.6% vs 69.6% for 27B) at lower latency.",
+   "page": "8",
+   "quote": "Trained on the LLM’s own answers, with no human label, it reproduces its teacher"
+  },
+  {
+   "claim": "A confidence cascade to the LLM helps only when the LLM is more accurate than the trained head.",
+   "page": "8",
+   "quote": "a cascade pays when the LLM is the better judge."
+  },
+  {
+   "claim": "Placing the question before the state was never less accurate in paired McNemar tests and was significantly better on CLINC150 (p = 0.0002).",
+   "page": "9",
+   "quote": "The question before the state is never less accurate, is significantly more accurate on CLINC150 [11], and saves about eleven tokens per decision"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "llama.cpp probabilities change with how the prompt is split into batches; an uncertain Noul answer moved between 0.76 and 0.93.",
+   "page": "10",
+   "quote": "Probabilities computed by llama.cpp depend on how the prompt is split into batches (the kernels are not batch-invariant)"
+  },
+  {
+   "text": "One GPU, one model family; OpenJev library and CLM rows come from earlier measurements, not the shared prompt.",
+   "page": "10",
+   "quote": "All results come from one GPU and one model family (Qwen); the OpenJev library and CLM rows were not re-measured under the shared prompt"
+  },
+  {
+   "text": "A head trained on a subset of options is confidently wrong on the other options.",
+   "page": "6",
+   "quote": "A head trained on some options gets the others wrong, and confidently"
+  }
+ ],
+ "failure_modes_found": [
+  "batch-split dependence of llama.cpp probabilities (non-batch-invariant kernels)",
+  "confident errors on options without training examples (margin does not flag them)",
+  "semantic cache loses accuracy on structured states with near-identical text",
+  "accuracy falls as open-vocabulary option list grows",
+  "LLM re-ranking of trained-catalogue top-5 lowers accuracy (93.0% to 61.0%)",
+  "parallelism limited to eight sequences on hybrid models; full=True slow there"
+ ],
+ "notes_for_review": "A systems/tool paper: it reorganises typed LLM decisions (Choice/Score/Noul) around the KV cache with resident option prefixes, a per-state prefix tree and an embedding catalogue for large lists; the author states none of the techniques is new alone. Evidence is single-run on one GPU and Qwen models only, with a stated standard error of about 3 points at 300 queries; the 'OpenJev architecture' baseline is the author's own re-implementation, and CLM/OpenJev-library rows were measured earlier under different prompts. Untrained DecideKV is less accurate than the OpenJev architecture on Typed Decisions (56.7% vs 59.3%) and below fine-tuned CLM-8B where training data exist; the 93.0% Banking77 figure is a supervised embedding classifier trained on 10,003 examples, so it is not a like-for-like comparison with untrained LLM readouts. Readout is label-logit for Score/Noul but trie-constrained greedy decoding for Choice; the tool developer evaluates their own tool, and code was written by a local code model with AI assistance."
+}

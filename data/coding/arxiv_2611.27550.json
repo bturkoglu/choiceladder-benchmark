@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.27550",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "multilingual_drop",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "ARC-Easy",
+  "ARC-Challenge",
+  "MMLU",
+  "HellaSwag"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

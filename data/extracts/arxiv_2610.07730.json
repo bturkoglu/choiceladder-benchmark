@@ -1,0 +1,186 @@
+{
+ "key": "arxiv_2610.07730",
+ "title": "SanSi: A Looped Typed Decision Model for System 1.5 Thinking",
+ "authors": [
+  "Shuyu Gan",
+  "Young-Jun Lee",
+  "Dongyeop Kang"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "SanSi (own model)",
+   "access": "own",
+   "params": "1.4B backbone (60.8M trained)",
+   "base_model": "Ouro-1.4B"
+  },
+  {
+   "name": "SanSi-2.6B (own model)",
+   "access": "own",
+   "params": "2.7B backbone (121.4M trained)",
+   "base_model": "Ouro-2.6B"
+  },
+  {
+   "name": "Jev API (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B (released)",
+   "access": "open_weights",
+   "params": "4.2B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev-4B (our data), Kev recipe retrained by authors",
+   "access": "own",
+   "params": "4.2B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "looped",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (NLU, multi-step reasoning, uncertain evidence, long documents, sentence pairs, knowledge QA; verifier/judge for RL)",
+ "tasks_benchmarks": [
+  "own 59-source decision suite (10,027 test items)",
+  "JevBench public items (231)",
+  "AG News",
+  "DBpedia",
+  "Yelp",
+  "Amazon",
+  "IMDB",
+  "SST-5",
+  "TREC",
+  "Banking77",
+  "Emotion",
+  "TweetEval",
+  "Yahoo Answers",
+  "ProofWriter",
+  "CLUTRR",
+  "MuSiQue",
+  "FOLIO",
+  "BBH",
+  "HoVer",
+  "SQuAD 2.0",
+  "ChaosNLI",
+  "Sys1Cal",
+  "HotpotQA",
+  "ContractNLI",
+  "QuALITY",
+  "MNLI",
+  "BoolQ",
+  "ANLI",
+  "WANLI",
+  "PAWS",
+  "QNLI",
+  "ARC",
+  "CommonsenseQA",
+  "MMLU",
+  "MMLU-Pro",
+  "SciQ",
+  "liar chains (program-generated)",
+  "object swaps (program-generated)",
+  "2WikiMultiHopQA (GRPO verifier case study)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the same data, recipe and seeds, SanSi (1.4B, 8 loops) reaches 72.0% accuracy on 10,027 test items against 58.4% for the same-shape single-pass SmolLM2-1.7B, but stays 1.8 points below single-pass Qwen3.5-4B and well below the Jev API (78.9%).",
+  "page": "5",
+  "quote": "SanSi reaches 72.0% against 58.4%, a gain of 13.5 points (95% interval [12.5, 14.5]; Table 8)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Single-pass Qwen3.5-4B, with three times the parameters, is 1.8 points more accurate than SanSi at loop 8 while SanSi uses 3.3 times its GPU time.",
+   "page": "6",
+   "quote": "stays ahead: by 1.8 points [1.2, 2.5] at loop 8, where SanSi uses 3.3× its GPU time"
+  },
+  {
+   "claim": "Ouro's frozen exit gate keeps loop-8 accuracy with 4.5 loops on average, 44% fewer than the full pass.",
+   "page": "7",
+   "quote": "SanSi keeps the accuracy of loop 8 (72.0% against 72.0%; 0.0 [−0.3, 0.2]) with 4.5 loops on average, 44% fewer than the full pass"
+  },
+  {
+   "claim": "Calibration improves only up to loop 3; after answers settle, confidence keeps rising and ECE worsens again.",
+   "page": "8",
+   "quote": "Once the answers settle, confidence keeps rising and the ECE climbs back to 0.093 at loop 8"
+  },
+  {
+   "claim": "On liar chains deeper than any training depth, one loop is at chance while eight loops reach 72.6%.",
+   "page": "8",
+   "quote": "On the unseen depths (9–16), one loop is at chance (49.9%) and eight loops reach 72.6%."
+  },
+  {
+   "claim": "Used as the sole RL reward without gold answers, SanSi read at loop 8 raises the generator's graded-correct share from 37.0% to 52.1%; read at loop 1 it gives no gain.",
+   "page": "11",
+   "quote": "Rewards read at loop 8 raise this share to 52.1% (+15.1 points [13.3, 16.9])"
+  },
+  {
+   "claim": "Averaging the option probabilities over the eight loops keeps accuracy and halves the ECE at no extra cost.",
+   "page": "10",
+   "quote": "and halves the ECE (0.044 against 0.093"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results rest on one family of loop-pretrained backbones (Ouro); the gain depends on that pre-training.",
+   "page": "11",
+   "quote": "gain of looping relies on this pre-training (§7)"
+  },
+  {
+   "text": "The verifier case study uses only one dataset and one generator.",
+   "page": "12",
+   "quote": "The verifier case study uses one dataset and one generator"
+  },
+  {
+   "text": "English-only suite built from public datasets; pre-training contamination of backbones cannot be excluded.",
+   "page": "12",
+   "quote": "we cannot exclude that a backbone has seen some of these public datasets"
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence grows after loop 3 (ECE rises as confidence keeps increasing on wrong answers)",
+  "confidence barely separates right from wrong answers (AUROC 0.760 to 0.795)",
+  "19.7% of errors carry confidence >= 0.9",
+  "loops break correct answers (7.3% of loop-1 answers broken by loop 8)",
+  "running beyond the trained number of loops lowers accuracy",
+  "loops cannot supply missing knowledge (gap to Qwen3.5-4B on knowledge questions)",
+  "seed instability on near-transfer items",
+  "Jev API accuracy on liar chains drops from 100% at 1 step to chance from 6 steps",
+  "Jev API gives hard answers on 62.8% of unanswerable items"
+ ],
+ "notes_for_review": "New looped typed decision model: LoRA plus a per-loop readout on a frozen loop-pretrained backbone (Ouro), each loop trained with cross-entropy plus Brier, so one model serves 1-8 loop budgets. Evidence is comparatively strong for this literature: controlled same-recipe baselines, three seeds, grouped bootstrap intervals, leakage controls, a retrained Kev recipe as a check on the baseline, and a fair-split comparison with the released Kev-4B and the Jev API. Looping buys accuracy per parameter, not per unit of compute: larger single-pass models are more accurate at lower GPU time, and the Jev API outperforms all trained models (78.9%). The provided text ends at page 26, so later appendices (stopping-rule tables, depth-task details, verifier and error appendices) were not read; no explicit code release statement appears beyond a 'Project Page' link."
+}

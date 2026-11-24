@@ -1,0 +1,162 @@
+{
+ "key": "10.20944_preprints202611.2129.v1",
+ "title": "Jev-Like Models and Decision Systems: A Survey",
+ "authors": [
+  "Yiwei Gao",
+  "Chenhao Zhang",
+  "Mingcheng Ye",
+  "Mingxuan Li",
+  "Junbo Zhang",
+  "Jiale Chen",
+  "Yucheng He",
+  "Lizheng Zu",
+  "Hongbin Xu",
+  "Hehe Fan",
+  "Baoyuan Wu",
+  "Ming Li",
+  "Zheng Zhu"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "other",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "general; agents/tool gating (also surveys clinical, education, recommendation, legal, science, security, multimodal)",
+ "tasks_benchmarks": [
+  "JEVal",
+  "TypedBench",
+  "DecisionPivot",
+  "GraphDecisionBench",
+  "System1-Arena",
+  "JevAgentHarness / DecisionGym",
+  "BLADE",
+  "BrowseComp-Plus",
+  "ALFWorld",
+  "GSM8K-Verify",
+  "MMLU-Pro",
+  "Mind2Web",
+  "TrialGPT criteria"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "As a narrative survey with no new experiments, its main conclusion is that a decision model's effectiveness depends on the evidence and candidate alternatives it is given, and collaboration benefits depend on how judgments steer computation and execution.",
+  "page": "2",
+  "quote": "Our analysis shows that a decision model’s effectiveness depends on the evidence and alternatives it receives, while the benefit of collaboration depends on how judgments guide computation and execution."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Equal static accuracy does not predict closed-loop agent success: three models at 67.8% static accuracy reach 26.5%, 17.4% and 5.7% task completion.",
+   "page": "17",
+   "quote": "In System1-Arena, Decision-2.0-Vega-27B, Jev 1.13, and Qwen3.5-9B each report 67.8% static agent-category accuracy, but closed-loop completion is 26.5%, 17.4%, and 5.7%, respectively [174]."
+  },
+  {
+   "claim": "Closed-set decision models often fail to reject when the correct answer is missing; a fitted threshold improves rejection at a small accuracy cost.",
+   "page": "16",
+   "quote": "In 100 paired arithmetic cases with an explicit rejection option, a threshold fitted on 20 separate cases raises answer-absent rejection from 7% to 79%, while answer-present accuracy falls from 99% to 97% [156]."
+  },
+  {
+   "claim": "Confidence thresholds do not transfer across languages/locales.",
+   "page": "13",
+   "quote": "In one multilingual evaluation, a threshold fitted on U.S. English failed to maintain the target accepted-set accuracy in 43 of 51 other locales [164]."
+  },
+  {
+   "claim": "A decision-model controller for coding agents raised cost per attempt without a detectable pass-rate gain.",
+   "page": "17",
+   "quote": "coding control incurs a geometric-mean USD-per-attempt ratio of 1.19 relative to no controller (95% CI: 1.02–1.36)"
+  },
+  {
+   "claim": "Reported savings can shrink sharply under complete cost accounting.",
+   "page": "17",
+   "quote": "In a paired harness study, including an omitted pre-screening call reduces the reported saving from 23.9% to 4.3% [175]."
+  },
+  {
+   "claim": "Reading an intermediate layer of a frozen LLM can keep accuracy nearly unchanged while raising throughput.",
+   "page": "15",
+   "quote": "FunDM reads Qwen3-8B after 24 of 36 layers with one added head layer, retaining 75.0% versus 75.7% mean accuracy across eight benchmarks"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only within-study comparisons are possible; heterogeneous tasks and cost measures prevent ranking models across studies.",
+   "page": "15",
+   "quote": "The following within-study comparisons identify four recurring findings; heterogeneous tasks and cost measures preclude a cross-study ranking."
+  },
+  {
+   "text": "Broad benchmarks differ in task composition and aggregation, so their overall scores are not directly comparable.",
+   "page": "15",
+   "quote": "They provide broad capability profiles, although differences in task composition and aggregation limit direct comparisons of overall scores."
+  },
+  {
+   "text": "Wide confidence intervals in some studies mean that not detecting degradation should not be read as equivalence.",
+   "page": "17",
+   "quote": "Failure to detect degradation does not establish equivalence."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order, label and candidate-composition sensitivity",
+  "no rejection when the correct answer is absent (NONE option does not reliably help)",
+  "probability mass split when several options are correct",
+  "score predictions concentrating on few levels",
+  "miscalibration hidden by pooled ECE; thresholds failing under language/distribution shift",
+  "confident decisions on insufficient or outdated evidence",
+  "static accuracy not translating into closed-loop task success",
+  "controllers increasing total cost without success gains",
+  "adversarial decision hijacking despite fixed output types"
+ ],
+ "notes_for_review": "Narrative survey (no new experiments) of Jev and Jev-like typed decision models, organised by decision space, information state and computation policy; useful mainly as a map of the field and for its evaluation-protocol taxonomy (static, intervention, replay, closed-loop, trajectory audit). No search strategy, inclusion criteria or study-quality assessment is reported, and almost all cited primary work is non-peer-reviewed preprints from Sept–Nov 2026, so the synthesized numbers inherit their weaknesses. The authors themselves avoid cross-study ranking and stress that savings and reliability depend on complete cost accounting and held-out threshold fitting. One affiliation is a company (GigaAI) but none with an evaluated vendor; the source text supplied was truncated within the reference list."
+}

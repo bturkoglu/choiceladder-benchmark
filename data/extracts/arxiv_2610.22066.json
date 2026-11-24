@@ -1,0 +1,154 @@
+{
+ "key": "arxiv_2610.22066",
+ "title": "Prism-1: Position- and Rival-Independent Scoring for System One Models",
+ "authors": [
+  "Yao Long Teng",
+  "Jianguo Huang",
+  "Jiayi Cai",
+  "Yanchen Deng",
+  "Bo An"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Prism-1 (own model, Qwen3-8B)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Prism-1 (own model, Gemma 4 12B)",
+   "access": "own",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Torchcast Decision 12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (web systems: intent routing, topic classification, tool and page-element selection, mixed decision questions)",
+ "tasks_benchmarks": [
+  "Banking20 (Banking77 subset, 20 intents)",
+  "20 Newsgroups (20 topics)",
+  "BEV Decision Mix (12 domains)",
+  "Typed Decisions",
+  "JevBench (public split, held out)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Prism-1 reaches 79.5% (Gemma 4 12B) and 78.0% (Qwen3-8B) mean accuracy against 80.4% and 77.9% for trained SCQ (not significant), with 0% flips, 0 probability drift and 0% steering; on order-robust accuracy SCQ drops to 77.8% and 74.3%, so Prism-1 leads by 1.6 and 3.7 points.",
+  "page": "5",
+  "quote": "Prism-1 reaches 79.5% on Gemma and 78.0% on"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With letter (SCQ) reads, a single shuffle of the options changes 20.0% (Qwen3-8B) and 11.9% (Gemma 4 12B) of answers.",
+   "page": "1",
+   "quote": "20.0% and 11.9% of the answers on the five sets of our benchmark,"
+  },
+  {
+   "claim": "Commercial decision APIs also depend on option order: one shuffle changes 4.7% of Jev 1.13 answers and 7.6% of Mercury Decide answers, above their noise floors of 1.3% and 0.7%.",
+   "page": "2",
+   "quote": "are no exception: one shuffle changes 4.7% of the answers of Jev"
+  },
+  {
+   "claim": "An adversary who adds one option steers 4–34% of decisions for every other read and for the published decision models, and none of Prism-1's.",
+   "page": "5",
+   "quote": "one option steers 4–34% of the decisions of every other read and of"
+  },
+  {
+   "claim": "Order invariance alone does not protect against injected options; set architectures are easily redirected, while Prism-1 is never redirected because no option's text reaches another option's score.",
+   "page": "6",
+   "quote": "The choice axiom does. Prism-1 is never redirected, since"
+  },
+  {
+   "claim": "Prism-1 is the cheapest read measured: on Banking20 it processes 221 tokens, against 282 for SCQ and 322 for Set-LLM.",
+   "page": "6",
+   "quote": "On Banking20 it processes 221 tokens, against 282 for SCQ and 322"
+  },
+  {
+   "claim": "Satisfying the choice axiom costs little accuracy: Prism-1 is 0.9 points below SCQ on Gemma and level with it on Qwen, and mechanisms that let options compare did not improve accuracy beyond noise.",
+   "page": "7",
+   "quote": "is small: on average Prism-1 is 0.9 points below SCQ on Gemma"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Prism-1 needs fine-tuning; untrained it answers only 28.5% and 32.5% of validation questions correctly.",
+   "page": "8",
+   "quote": "Prism-1 needs fine-tuning: nothing in a block asks for an answer,"
+  },
+  {
+   "text": "Prism-1 trails SCQ on the held-out JevBench, which is missing from the training data, so the learned read may transfer less well.",
+   "page": "8",
+   "quote": "held-out JevBench by 3.6 and 4.1 points, a task missing from our"
+  },
+  {
+   "text": "Only two open models (8–12B) with one to three seeds per configuration, at most 20 options; Set-LLM is a re-implementation.",
+   "page": "8",
+   "quote": "We evaluate two open models of 8–12B parameters, with one to"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of letter (SCQ) reads, including after shuffled-order fine-tuning",
+  "position rather than letter drives order dependence",
+  "sorting options only freezes an arbitrary convention (Z–A vs A–Z changes 7–8% of answers)",
+  "added irrelevant options shift probability and answers (violating Luce's choice axiom), including for set-invariant architectures and commercial APIs",
+  "prompt injection via added options that name another option as correct (3–55% redirected for non-Prism reads)",
+  "commercial decision APIs are non-deterministic on identical repeated questions",
+  "Prism-1: text injected into the state still reaches every option's score",
+  "Prism-1: near-duplicate options take probability from all options in proportion, not mainly from their twin",
+  "Prism-1: cannot handle answers defined relative to other options (e.g. 'none of the above')",
+  "Gemma 4 SDPA attention path in transformers 5.17 is not causal (logits shift up to 17.6)"
+ ],
+ "notes_for_review": "The paper proposes a per-option scoring read (isolated causal blocks at shared positions, with a yes/no logit difference and a softmax across options) that satisfies order invariance and Luce's choice axiom by construction. It links this to Luce's theorem with full proofs. Raw accuracy is statistically tied with trained SCQ (exact McNemar tests, 3 seeds), and the gains appear only in order-robust accuracy and the axiom/injection tests, where Prism-1 scores zero by construction. It also measures commercial decision APIs (Jev 1.13, Mercury Decide) and Torchcast Decision 12B against a noise floor. Limits: an arXiv preprint with no stated code release, only two 8–12B models, and a weaker result on the held-out JevBench."
+}

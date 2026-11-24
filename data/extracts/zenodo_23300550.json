@@ -1,0 +1,134 @@
+{
+ "key": "zenodo_23300550",
+ "title": "Where a typed decision model judges well: Jev on six decisions from one builder’s tools",
+ "authors": [
+  "Oscar Mörke"
+ ],
+ "date": "2026-10-11",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (snapshot typesafe/jev-1.13-20260917, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "ranking"
+ ],
+ "domain": "agents/tool gating (one developer's own agent tooling: memory contradiction checking, claim support, correction detection, event picking, done-claim and reply-draft gates, ruling prediction)",
+ "tasks_benchmarks": [
+  "memory contradiction bench (26 probes)",
+  "claim-support gate (29 labelled + 30 unlabelled items)",
+  "correction detector over typed prompts (185 rows; 183 also labelled by the operator)",
+  "event picker in a daily email (138 candidates)",
+  "synthetic stress suite with code-computed labels (248 items)",
+  "ruling prediction over past product decisions (22 + 16)",
+  "done-claim check (28 pairs)",
+  "reply-draft gate (39 sent)",
+  "audit rulings (21 sent)",
+  "41-option Choice ties check",
+  "negation-invariant test",
+  "code pre-check cascade (stress suite + 48 held-out pairs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 (2 for the stress suite, 1 for the September tests)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On three single-item decisions Jev matched the incumbent LLM (25/26 vs 25/26 on contradictions, 28/29 vs 27/29 on claim support, held-out F1 0.769 vs 0.800 on corrections) at 16 to 186 times lower cost per call.",
+  "page": "1",
+  "quote": "On the three single-item judgments, Jev agreed with the labels about as well as the incumbent: 25/26 on contradictions (incumbent LLM 25/26), 28/29 on claim support (27/29)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the event picker, a comparative decision, Jev failed badly against a one-line rule, and its ranking ran backwards.",
+   "page": "1",
+   "quote": "On the event picker, a comparative decision scored against one prompt’s past picks, it failed: 17/63 against 53/63 for a one-line rule, and the ranking ran backwards."
+  },
+  {
+   "claim": "On the code-labelled stress suite, every Jev error was a missed contradiction (sums, weekdays, percentages, differences, unit scales), with no false flags.",
+   "page": "13",
+   "quote": "Jev made 0 false flags in 248 negative judgments, and all 37 errors were missed contradictions in six sub-types"
+  },
+  {
+   "claim": "A 41-option Choice puts exactly zero probability on almost all options, so it gives a pick, not a ranking.",
+   "page": "15",
+   "quote": "Every run gave exactly 0 to 36 or 37 of the 41 options: 37 in 6 runs, 36 in 4."
+  },
+  {
+   "claim": "Showing Jev an assistant's recommendation makes it mostly copy that recommendation.",
+   "page": "17",
+   "quote": "A typed decision model placed downstream of an assistant that already recommends will mostly echo the recommendation; used as a second opinion, it must run blind."
+  },
+  {
+   "claim": "Jev's probability was about as well calibrated as the incumbent LLM's own answer-token probability on the same items, not better.",
+   "page": "20",
+   "quote": "So this paper cannot say that Jev’s probability is better calibrated than a generative model’s own token probability."
+  },
+  {
+   "claim": "Against the operator's own blind labels on 183 correction rows, Jev and Haiku were close, and only Opus 5.5 clearly exceeded the model rater.",
+   "page": "22",
+   "quote": "Jev fell to 137/183, Haiku to 139/183, the model rater that wrote the original labels sat at 142/183, and only Opus 5.5,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Samples are small; differences of one or two items fall inside the noise.",
+   "page": "21",
+   "quote": "Differences of one or two items (28/29 vs 27/29, 25/26 vs 24/26) are inside the noise;"
+  },
+  {
+   "text": "One person built all the decisions and wrote much of the question wording.",
+   "page": "21",
+   "quote": "One person built all nine decisions, and the question wording often came from that person’s own prompts."
+  },
+  {
+   "text": "Only one snapshot was tested, through one gateway, and its equivalence to the vendor release was not checked.",
+   "page": "21",
+   "quote": "we did not test TypeSafe’s direct API or check equivalence to jev-1.13.0."
+  }
+ ],
+ "failure_modes_found": [
+  "blind to arithmetic sums, weekday computation, percentages, differences and factor-of-10 unit changes, often with confident wrong answers",
+  "inverted ranking on a comparative, history-dependent picker",
+  "Choice over many options puts zero mass on most options (pick, not order)",
+  "anchoring on a visible recommendation",
+  "verdict flips near the 0.5 threshold across identical calls",
+  "confident false accept on a detail the criteria did not name (wrong annex)",
+  "under-confidence in the 0.3-0.7 band",
+  "fails on rubric decisions that depend on one reader's taste (reply drafts)"
+ ],
+ "notes_for_review": "A single-author, non-peer-reviewed field evaluation of a closed typed decision model (Jev) against incumbent LLMs, rules and simple classifiers across nine small decisions from one developer's tools. Its strengths are label provenance stated for every decision, partial pre-registration, repeated runs, cost and latency figures, bootstrap intervals, and a fair comparison with the incumbent's own logprob readout, which matched Jev on calibration. Most label sets come from models, code or production, and only one set was labelled blind by a human. Samples are small (21 to 248 items), and raw data and most runners are not public. The decision-shape taxonomy is offered as a hypothesis built from the same data."
+}

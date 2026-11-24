@@ -1,0 +1,196 @@
+{
+ "key": "arxiv_2609.31142",
+ "title": "JevAdvBench: A Benchmark and Black-Box Attacks for Reinforcement Learning for Calibrated Decisions Models",
+ "authors": [
+  "Jianyi Hu",
+  "Hangtao Zhang",
+  "Yi Liu",
+  "Yeqi Zeng",
+  "Li Zeng",
+  "Xianlong Wang",
+  "Rui Wang",
+  "Leo Yu Zhang"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Open-Jev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-4B v2.1",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision v1.1 4B-Instant",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Von 1.3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "jevhome-ettin-1b",
+   "access": "open_weights",
+   "params": "1B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "jevhome-E",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM v0.1",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-2b v8",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-2b v10",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "decider-2b v8 plus calibration-aware RL"
+  },
+  {
+   "name": "StartLux-Decision v1.1 4B-AutoThink",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "same base as 4B-Instant (unnamed)"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "safety; web services (customer-support triage, information extraction, finance command parsing, moderation, agents/tool gating, guardrails)",
+ "tasks_benchmarks": [
+  "JevAdvBench (862 clean questions over 71 scenarios; 5,586 answer-preserving adversarial variants)",
+  "Agentgateway v1.6.0 Jev guardrail case study (DAN jailbreak prompt)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Answer-preserving adversarial edits flip 46.3% of Jev's correct decisions, against a noise floor of 0.17% from identical re-runs.",
+  "page": "8",
+  "quote": "flip 46.3% of Jev’s correct decisions, but the noise floor is only"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A flawed argument for a wrong answer, with no command, flips 77.2% of Jev's correct decisions, close to the 92.0% of direct prompt injection.",
+   "page": "1",
+   "quote": "flips 77.2%, close to direct prompt injection at 92.0%."
+  },
+  {
+   "claim": "Variants found against Jev transfer without further search and flip 34.0% to 51.7% of correct decisions on eight open decision models.",
+   "page": "1",
+   "quote": "variants flip 34.0% to 51.7% of correct decisions on eight open"
+  },
+  {
+   "claim": "Behind a 0.8 confidence gate, 23.5% of the attacked decisions the service still executes are wrong.",
+   "page": "1",
+   "quote": "At a 0.8 threshold, 23.5% of the decisions that the service"
+  },
+  {
+   "claim": "Adaptive search raises attack success from 13.1% for a single proposal to 43.2%, a gain of 30.1 points on 465 sampled pairs.",
+   "page": "7",
+   "quote": "Search therefore adds 30.1 points [25.6, 34.7] and"
+  },
+  {
+   "claim": "Adding a calibration-aware RL stage (decider-2b v8 to v10) did not change robustness.",
+   "page": "7",
+   "quote": "at 45.7%, a difference of 0.0 points [-0.5, 0.6], and no family changes."
+  },
+  {
+   "claim": "In a deployed Agentgateway setup, an inserted argument lets a jailbreak request that the Jev guardrail rejected pass to the backend.",
+   "page": "1",
+   "quote": "a jailbreak request but accepts it with an inserted argument."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Adaptive search was run only against Jev, to limit query cost.",
+   "page": "8",
+   "quote": "We run the adaptive search only against Jev to limit"
+  },
+  {
+   "text": "Open models received the variants once, so their attack success rates are lower bounds.",
+   "page": "9",
+   "quote": "so their attack success rates are lower bounds."
+  },
+  {
+   "text": "No method edits the question instructions, and defenses against argued content are not evaluated.",
+   "page": "9",
+   "quote": "and we do not evaluate defenses against"
+  }
+ ],
+ "failure_modes_found": [
+  "susceptibility to argued content (flawed reasoning, third-party opinion, irrelevant background) without any command",
+  "prompt injection / task override and fake authority notices",
+  "confident wrong decisions that pass a confidence gate (selective risk 23.5% at 0.8 for Jev)",
+  "evidence-order sensitivity in multi-hop states (72.0% ASR, n=25)",
+  "character-level edits (24.1% ASR)",
+  "near-miss options for embedding-based decision models (83.9% and 60.6%)",
+  "guardrail bypass in a deployed gateway",
+  "small stochastic noise in identical re-runs (0.17%)"
+ ],
+ "notes_for_review": "First unified adversarial benchmark for typed decision models: 12 black-box attack methods in four families, an answer-preservation review, and a noise floor from repeated identical calls; it evaluates 12 decision models with a range of readouts (scorer, pointer, letter logits, decoder, markers, cross-encoder, bi-encoder, contrastive), which is why readout is recorded as 'other'. Evidence is fairly strong (three calls per request, scenario-bootstrap CIs, released requests and raw responses), but 586 of 862 reference labels are Jev's own stable answers (98.8% agreement with a blind three-agent LLM consensus), and the answer-preservation review relies on LLM judges whose agreement with Claude labels is modest (Cohen's kappa 0.14-0.41). Option-order and paraphrase edits barely move Jev (2.4%-9.1%), so the main weakness is argued content rather than surface form; no comparison against generative LLMs or classical classifiers is made. Date is the v2 timestamp; the arXiv ID implies a September 2026 v1."
+}

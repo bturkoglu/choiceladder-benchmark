@@ -1,0 +1,176 @@
+{
+ "key": "arxiv_2610.38090",
+ "title": "Predicting What Answer Engines Cite: Open Decision Models, Rerankers and a Distilled 4B Student on Ten Engines under Controlled Retrieval",
+ "authors": [
+  "Elisha Bajemon",
+  "André-Louis Rochet"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (snapshot 20260917), hosted",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-27B (autotrust)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.1-27b (Perplexity AI)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-9B (autotrust)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NeoHorse-Jev-4B (TokenRhythm)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-4b (Mapika)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "opendecider-small-td (manjunathshiva)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "kev-4b (jaredpalmer)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "laya-typed-decisions (convaiinnovations)",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GEO Citation Ranker 4B (own distilled student; also 0.6B and 8B students)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-Reranker-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "information retrieval / generative engine optimization (predicting answer-engine citations)",
+ "tasks_benchmarks": [
+  "GEO-Bench test queries (229 queries, 1220 engine-query groups, ten answer engines, controlled retrieval with five candidate sources)",
+  "own released benchmark citead/geo-citation-benchmark"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Used zero-shot, the hosted Jev and two open 27B decision models are the strongest citation scorers (mean within-group Spearman 0.575 to 0.578), above pretrained rerankers (0.341 to 0.452); a distilled 4B student reaches 0.542 to 0.549 and is not statistically distinguishable from them.",
+  "page": "1",
+  "quote": "Jev and two open 27B decision models, used without training, are the strongest scorers at 0.575 to 0.578."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Open 27B decision models used zero-shot match the hosted Jev on citation ranking.",
+   "page": "4",
+   "quote": "Used without training, JEV-27B and pplx-decider-27B reach 0.578 and 0.575, against 0.575 for the hosted Jev."
+  },
+  {
+   "claim": "Engines agree with one another more than any scorer predicts them.",
+   "page": "4",
+   "quote": "On the 1141 groups whose query has at least two engines, the engines agree with one another at 0.704 [0.669, 0.737]"
+  },
+  {
+   "claim": "LoRA distillation on teacher labels improves the Qwen3-Reranker-4B by 0.090 over its zero-shot version.",
+   "page": "5",
+   "quote": "Fine-tuning adds 0.090 [0.059, 0.121] over the same reranker without training."
+  },
+  {
+   "claim": "Equivalence between the 4B student and Jev within a 0.05 margin is not established, even though differences are not significant.",
+   "page": "5",
+   "quote": "Equivalence with Jev at a margin of 0.05 is not established"
+  },
+  {
+   "claim": "Scoring one passage per call lowers Jev, which explains most of its lead over the single-passage student.",
+   "page": "6",
+   "quote": "Asked one passage at a time, Jev falls from 0.575 to 0.529"
+  },
+  {
+   "claim": "At 0.6B, Jev labels alone train a student as well as the LLM-judge labels or their mean.",
+   "page": "6",
+   "quote": "At 0.6B, labels from Jev alone give 0.467, labels from the LLM judge alone 0.444 and their mean 0.457, and no pairwise difference excludes zero"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Controlled retrieval: results may not transfer to engines that search the live web.",
+   "page": "7",
+   "quote": "It does not establish that the ranking transfers to engines that search the web, which would require answers collected from live search products."
+  },
+  {
+   "text": "English only, one source dataset, five candidates per query, four of ten engines from one vendor.",
+   "page": "7",
+   "quote": "The benchmark is English, built from one source dataset, with five candidates per query, and four of the ten engines come from one vendor."
+  },
+  {
+   "text": "Decision-model prompts were written once and not tuned.",
+   "page": "7",
+   "quote": "Decision models were run with one state and one set of questions, written once and not tuned."
+  }
+ ],
+ "failure_modes_found": [
+  "decision models lose accuracy when scored one passage at a time instead of listwise",
+  "small open decision models hit context limits (NeoHorse-Jev-4B 2048 tokens, laya 1024 tokens) on the five-passage state",
+  "accuracy falls with decision-model size (0.4B laya scores 0.214)",
+  "8B student unstable across seeds (difference 0.026)",
+  "lower scores on some engines (e.g. llama-3.3-70b-instruct) and many all-zero groups for gpt-oss-120b"
+ ],
+ "notes_for_review": "One of the few studies that puts the hosted Jev, eight open decision models, pretrained rerankers and distilled students side by side on the same groups, with query-clustered bootstrap intervals, paired differences and a TOST equivalence test. The decision models are the strongest scorers, but the distilled 4B reranker is not significantly worse, and the listwise-versus-pointwise protocol accounts for most of the gap. The authors work at a GEO services firm (Citead) and release their own model, so there is a conflict of interest, partly offset by releasing the predictions and code. Inference latency and cost are not reported; only the teacher-label cost (about 0.10 USD) is given."
+}

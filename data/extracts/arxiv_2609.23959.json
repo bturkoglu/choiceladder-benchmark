@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2609.23959",
+ "title": "Open-Jev Judgments on CallScreenBench: Calibrated One-Pass Scam Screening with a Small Language Model",
+ "authors": [
+  "Simiao Ren",
+  "Kidus Zewde",
+  "Xingyu Shen",
+  "Yuchen Zhou",
+  "Dennis Ng",
+  "Ankit Raj",
+  "Tommy Duong",
+  "Yuxin Zhang",
+  "Neo Tiangratanakul"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JevLite (open Jev-style typed-decision readout, own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "fraud / scam-call screening",
+ "tasks_benchmarks": [
+  "CallScreenBench (41 held-out scenarios, 82 generated calls, 577 turn-end decisions)",
+  "streaming mid-utterance and after-secretary prefixes",
+  "five unseen questions (amount, callback number, urgency, sympathy, organization type)",
+  "hang-up rule replay (two consecutive turns with P(scam) >= tau)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 577 held-out turn-end decisions from 41 unseen CallScreenBench scenarios, the three-seed JevLite ensemble reaches AUROC 97.4% (95% CI 93.3–99.7) with ECE 5.2%. It is non-inferior to the MiniMax-M3 judge (+.027 AUROC, CI −.011 to .065) but not better.",
+  "page": "6",
+  "quote": "JevLite is a three-seed ensemble (AUROC 95% CI [93.3, 99.7]%); all other systems are single models."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Against the MiniMax-M3 LLM judge, the ensemble's AUROC difference clears the pre-set −.02 non-inferiority margin by only .009, so it is non-inferior but not superior.",
+   "page": "5",
+   "quote": "the ensemble is non-inferior but not better."
+  },
+  {
+   "claim": "JevLite and both encoders classify every legitimate-call decision correctly, while the judge gets .823 of them right. This is the only paired difference against the judge whose interval excludes zero, and it rests on 12 scenarios.",
+   "page": "6",
+   "quote": "while the judge classifies .823 of them"
+  },
+  {
+   "claim": "A decision takes 64.5 ms at the median on one RTX 3090. The same backbone fine-tuned to generate a JSON answer takes 317 ms.",
+   "page": "6",
+   "quote": "about 4.9× slower than the readout."
+  },
+  {
+   "claim": "The fine-tuning, not the readout interface, provides the accuracy. Reading the ordinary fine-tune's label-token probability recovers AUROC .950 and ECE .050.",
+   "page": "13",
+   "quote": "Arm A produced 0 unparseable answers out of 577 and omitted a confidence value on 0 when asked for one."
+  },
+  {
+   "claim": "For a fixed question the authors recommend the fine-tuned encoder. The decoder readout is worth its cost only when questions must be posed at run time.",
+   "page": "8",
+   "quote": "for a fixed question, use the encoder;"
+  },
+  {
+   "claim": "Swapping the order of the answer options flips 2.6% of decisions, and a held-out paraphrase flips 5.2%, mostly towards 'legitimate'.",
+   "page": "7",
+   "quote": "flips 5.2% ([2.0, 9.4]%), 28 of 30 towards"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "About ten recipes were scored on the test set before the selection rule was written, so the headline recipe was chosen with test-set exposure and may suffer winner's-curse inflation.",
+   "page": "4",
+   "quote": "recipe is therefore chosen with test-set exposure"
+  },
+  {
+   "text": "All callers are synthetic (LLM-generated), and the test scenarios reuse archetypes seen in training.",
+   "page": "1",
+   "quote": "and all callers are synthetic."
+  },
+  {
+   "text": "Non-inferiority is shown against only one judge, which comes from the same model family that generated the calls and supplied the auxiliary labels.",
+   "page": "5",
+   "quote": "belongs to the model family that wrote the calls and"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (2.6% flips)",
+  "paraphrase sensitivity skewed towards 'legitimate' (exploitable direction)",
+  "weak on ambiguous gray/legit calls (38.1% accuracy)",
+  "accuracy drop when asked mid-utterance (−3.8 pp)",
+  "no gain over zero-shot on unseen judgment-like questions (urgency, sympathy)",
+  "untuned backbone badly over-confident (ECE .170)",
+  "hang-up threshold sensitive to small temperature changes"
+ ],
+ "notes_for_review": "This is an application and evaluation of an open Jev-style label-logit readout (LoRA on Qwen3-4B, CE+Brier loss on label logits) for per-turn scam-call screening. The authors claim no architectural novelty. Evaluation hygiene is unusually careful: scenario-bootstrap CIs, three seeds, matched ablation arms, option-order and paraphrase tests, and a leakage check. The authors also admit test-set exposure in recipe selection and find that a fine-tuned ModernBERT encoder is not significantly worse and is faster. The 'pre-registered' criterion was written down internally before training, not filed in a public registry. The benchmark, the judge pipeline and the model all come from the same company (Scam.ai), and the code/data release is promised via a generic portal."
+}

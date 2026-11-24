@@ -1,0 +1,13 @@
+{
+ "key": "10.13140_rg.2.2.10117.92645",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

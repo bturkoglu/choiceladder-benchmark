@@ -1,0 +1,127 @@
+{
+ "key": "zenodo_24138942",
+ "title": "Self-Activating Plug Layers: Teaching New Skills to a Frozen Vietnamese Decision Model Without Forgetting",
+ "authors": [
+  "Ho Hiep"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "VIYA research line (Laya-style typed-decision model; bodies v1.7, mm05, 12-layer mini3) with self-activating plug layers",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "22-layer ModernBERT/mmBERT encoder (12-layer mini variant)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multilingual (Vietnamese/English): rumour-rebuttal and fact-checking, relation classification, historical event typing; continual learning without forgetting",
+ "tasks_benchmarks": [
+  "rumour-rebuttal articles (bacbo, Vietnamese)",
+  "ViFactCheck",
+  "ViWikiFC",
+  "negation/number-swap adversarial claims (robust)",
+  "standard Vietnamese tasks: sentiment, hate speech, NLI (vi_std)",
+  "SREDFM relation classification",
+  "VHE historical event typing and relation",
+  "VIRA (181 intents, layer probing)",
+  "142 shared dev sets in 16 skill groups"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the self-activating detector, a zero-initialised plug layer raised rumour-rebuttal accuracy by +21.4 points (v1.7 body) and +19.3 points (mm05 body), while groups where the detector did not fire stayed unchanged.",
+  "page": "1",
+  "quote": "rumour-rebuttal reading improves by +21.4 points on the v1.7 body and +19.3 points on the mm05 body;"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Linear probes show the encoder represents rumour rebuttal at about 0.94 accuracy while the model's final decision reaches only 0.57.",
+   "page": "2",
+   "quote": "The encoder represents \"this article rebuts the claim\" with about 0.94 accuracy, yet the final decision barely uses this information (0.57)."
+  },
+  {
+   "claim": "An always-on plug learns the new skill but degrades other tasks.",
+   "page": "3",
+   "quote": "The plug learns the skill strongly, but when it is always on, it harms other tasks."
+  },
+  {
+   "claim": "Plugs taught two new Vietnamese skills: +20.0 points on SREDFM and +29.0 points on VHE event typing.",
+   "page": "1",
+   "quote": "two new Vietnamese skills improve by +20.0 points (SREDFM [4] relation classification) and +29.0 points (VHE [5] historical event typing);"
+  },
+  {
+   "claim": "Groups on which the detector does not fire show exactly zero change in the last experiment.",
+   "page": "1",
+   "quote": "groups on which the detector does not fire are unchanged: exactly zero difference on all 16 groups (142 dev sets) in the last experiment"
+  },
+  {
+   "claim": "A plug for a skill the body already has adds nothing.",
+   "page": "4",
+   "quote": "mm05 had already learned vi_std from these same sentences, and the plug adds nothing."
+  },
+  {
+   "claim": "In plug3 the detectors separated cleanly between the new skills and other groups.",
+   "page": "5",
+   "quote": "Each detector fires on 100% of its own skill's items and 0% elsewhere."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All results are on dev sets; test sets were not scored.",
+   "page": "6",
+   "quote": "All numbers are on dev sets; test sets have not been scored."
+  },
+  {
+   "text": "The rebuttal detector may rely on source style; out-of-source articles were not tested.",
+   "page": "6",
+   "quote": "The detector may have learned source style; articles from other sources have not been tested."
+  },
+  {
+   "text": "The method failed on the 12-layer mini model.",
+   "page": "6",
+   "quote": "The method has not yet passed on the mini model."
+  }
+ ],
+ "failure_modes_found": [
+  "forgetting when the plug is always on",
+  "detector leakage to similar tasks (vi_std detector fires on 12.7% of heldout_vi; false activations in fact-checking on mini model)",
+  "collapse to majority label with small skewed training data (VHE relation)",
+  "no gain when body already has the skill",
+  "possible numerical non-determinism in batched inference (unverified)",
+  "possible source-style shortcut in rebuttal detector"
+ ],
+ "notes_for_review": "Single-author preprint by a high-school student (AI-assisted, not peer-reviewed) that adds a zero-initialised copy of the last encoder layer plus a linear layer-10 gate to a frozen Laya-style typed-decision encoder; the router+adapter idea is acknowledged as prior work. Evidence hygiene is unusually explicit (logbook pre-registration, paired bootstrap CIs, per-item predictions, verify script), but all numbers are dev-set, single-run, and compared only against the unmodified body and majority baselines, not against LLMs or other continual-learning methods. Results are mixed: 4 clean passes, plus failures on the mini model, VHE relation, and an already-learned skill; model weights are not released."
+}

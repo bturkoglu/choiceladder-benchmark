@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2609.35286",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "bias_fairness",
+  "ordinal_or_score_collapse",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

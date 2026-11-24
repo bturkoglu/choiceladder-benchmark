@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2610.06425",
+ "title": "SoK: Semantic Decision Engines in Network Control Loops",
+ "authors": [
+  "Delong Li",
+  "Chen Li",
+  "Xu Wang",
+  "Haochen Gong",
+  "Rui Lang",
+  "Guangsheng Yu"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev-1.13 (Jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AnyJev-L0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf-Qwen3.5-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "network control and orchestration (intent-based networking, O-RAN policy, edge service orchestration, routing/forwarding, agents/tool gating)",
+ "tasks_benchmarks": [
+  "Systematization of 139 paper families on semantic and intent-based network decision engines (18-field codebook audit)",
+  "Service-contract selection and full-contract exact match (reanalysed from the Edge study arXiv:2609.22753)",
+  "RAN-policy target-cluster selection at 3/7/21/57 telemetry cells (reanalysed from the RAN study arXiv:2609.23136)",
+  "SoK-owned access-policy task with 4/16/64 requirements, long irrelevant context and repetition",
+  "SoK-owned placement observation task (complete, prose, missing, stale, conflict, resolved conflict)",
+  "Contract catalogue coverage (stable IDs, rekeying, replacement, absent candidate) and route coverage (infeasible paths)",
+  "Public-gate vs self-check workflow with independent and shared quotas",
+  "Fixed-action execution-path delay interventions on containerlab/FRRouting transport and k3d/k3s edge stacks with FIFO queue replay"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Of 139 surveyed paper families, 50 claim that their decision engine fits a control loop or time budget. Only 4 support that claim with measurement matched to the stated budget and boundary, and only 4 report deadline attainment.",
+  "page": "1",
+  "quote": "50 claim that their engine fits a control loop or time"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the isolated transport task, a 0.5 s decision meets the 10 s budget for every request. At 4.992 arrivals/s, once decisions queue, it meets the budget for none.",
+   "page": "11",
+   "quote": "A 0.5 s decision meets the 10 s transport budget"
+  },
+  {
+   "claim": "Jev requests a new candidate in 45 of 48 absent-candidate contract cases, but escalates only 4 of 120 infeasible forwarding instances.",
+   "page": "11",
+   "quote": "escalates only 4/120 infeasible forwarding instances."
+  },
+  {
+   "claim": "On the access-policy task, Jev's correctness falls from 107/120 to 47/120 as the number of interacting requirements grows from 4 to 64.",
+   "page": "13",
+   "quote": "107/120, 97/120 and 47/120 for 4, 16 and 64 requirements."
+  },
+  {
+   "claim": "Jev's RAN target selection drops by 9.33 percentage points between 3 and 57 telemetry cells.",
+   "page": "13",
+   "quote": "cells of −9.33 pp, with a paired 95% interval of [−14.00, −5.32]"
+  },
+  {
+   "claim": "On the access-policy base condition, a deterministic full rule is correct on 120/120 cases in under 1 ms. Jev gets 107/120, and the hosted LLMs get 81–86/120.",
+   "page": "21",
+   "quote": "Jev-1.13                           52/60               55/60        107/120   120/120     0.382"
+  },
+  {
+   "claim": "A public-gate workflow redesign raises Jev's independent-quota correctness from 29/120 to 84/120.",
+   "page": "11",
+   "quote": "from 29/120 to 84/120."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Each experiment uses one random stream, so the intervals come from resampling within that run, not from independent replications.",
+   "page": "13",
+   "quote": "Each experiment uses one random stream."
+  },
+  {
+   "text": "The access-policy, placement and forwarding tasks were constructed by the authors. Their graph costs are not measured network delay.",
+   "page": "14",
+   "quote": "constructed application-layer tasks with complete predicates."
+  },
+  {
+   "text": "The synthesis questions were written after the measurement records had been inspected, so the tests are exploratory.",
+   "page": "8",
+   "quote": "The questions were formulated after inspecting the"
+  }
+ ],
+ "failure_modes_found": [
+  "deadline misses under queued load even though isolated latency is fine",
+  "accuracy degradation as structure grows (output fields, telemetry cells, interacting requirements)",
+  "poor escalation when coverage is absent (infeasible routes)",
+  "poor handling of resolved observation conflicts (11/120)",
+  "per-stage checking fails when shared quotas need joint accounting",
+  "sensitivity to padding and repetition of the input"
+ ],
+ "notes_for_review": "This is a systematization of 139 network-control paper families plus bounded experiments. Most of the experiments test Jev decision models against hosted LLMs and rules. Several authors also wrote the two Jev source studies whose data are reanalysed here, so independence is limited, and no vendor affiliation is stated. The audit numbers come from independent coding and include agreement statistics. The experiments use one random stream on mostly author-built tasks, with questions set after the data were inspected. On tasks with complete predicates, deterministic rules beat every model. The source text supplied for this extraction stops partway through page 22 (Appendix B), so appendix tables after Table 9 were not read."
+}

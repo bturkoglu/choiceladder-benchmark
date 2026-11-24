@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2609.33874",
+ "title": "JET: Justification Evaluation in Transformer",
+ "authors": [
+  "Shenghao Ding"
+ ],
+ "date": "2026-09-29",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JET / Qwen3.5 (0.8B, 2B, 4B, 9B, 27B) and Qwen3.6-35B-A3B via candidate likelihood scoring",
+   "access": "open_weights",
+   "params": "0.8B-35B (35B-A3B MoE)",
+   "base_model": "Qwen3.5 / Qwen3.6"
+  },
+  {
+   "name": "JET LoRA-adapted Qwen3.5-4B (own)",
+   "access": "own",
+   "params": "4B (32.46M LoRA params)",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev 1.13 (external reference, author-measured)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "MMLU full test set (14,042 questions)",
+  "BoolQ (256-example validation subset within 541-request workload)",
+  "Doom visual controller demo (not quantitatively evaluated)",
+  "LoRA training mix: BoolQ, ARC-Easy, ARC-Challenge, SNLI"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Scoring candidate answers by likelihood with local Qwen models gives 85.09% on full MMLU (Qwen3.5-27B, 2.21 req/s) and 82.62% (Qwen3.6-35B-A3B, 4.17 req/s) on an RTX 4090 with Vulkan, versus an author-measured 89.06% for Jev 1.13 at 2.86 req/s under unmatched protocols.",
+  "page": "1",
+  "quote": "In the RTX 4090 Vulkan series, Qwen3.5-27B reaches 85.09% at 2.21 requests/s, while Qwen3.6-35B-A3B reaches 82.62% at 4.17 requests/s."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Prefix reuse plus cache management gives 2.18-2.23x speedups with identical outputs on a 541-request workload.",
+   "page": "1",
+   "quote": "A controlled execution experiment shows 2.18–2.23-fold speedups from prefix reuse and cache management, with unchanged outputs on the tested workload."
+  },
+  {
+   "claim": "On the optimized runs every response, including probabilities, matched the baseline exactly.",
+   "page": "4",
+   "quote": "All 541 response objects, including probabilities and usage, are exactly equal to the fresh baseline in both new runs for each model."
+  },
+  {
+   "claim": "The dedicated decision model Jev 1.13, measured manually by the author, scored higher on full MMLU than the best JET configuration.",
+   "page": "6",
+   "quote": "The author’s manual evaluation of Jev 1.13 yields 89.06%, with a separately reported API throughput of 2.86 requests/s."
+  },
+  {
+   "claim": "Accuracy grows with model size while throughput falls on the Arc A770.",
+   "page": "5",
+   "quote": "Across the four A770 runs, accuracy rises from 32.87% with 0.8B to 73.58% with 9B, while throughput falls from 4.66 to 1.06 requests/s."
+  },
+  {
+   "claim": "LoRA training on the decision format raised Qwen3.5-4B full-MMLU accuracy by about 8 points versus a separately sourced base model.",
+   "page": "8",
+   "quote": "Accuracy rises from 66.46% to 74.39%, a gain of 7.93 percentage points. Mean gold NLL falls from 0.9671 to 0.7721."
+  },
+  {
+   "claim": "Changing only the GPU backend changes individual decisions even on the same hardware.",
+   "page": "11",
+   "quote": "On a fixed 570-question RTX 4090 subset, changing only the backend with one executable changes 16, 12, and 14 choices"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The LoRA comparison does not isolate LoRA because the base model came from a separate conversion.",
+   "page": "8",
+   "quote": "The reference model comes from a separate conversion, and we have not verified that it uses exactly the same pretrained weights as the training checkpoint."
+  },
+  {
+   "text": "JET and Jev results are not directly comparable because prompts, scoring, aggregation and timing differ.",
+   "page": "9",
+   "quote": "Shared benchmark coverage also does not make JET and Jev directly comparable: prompts, scoring, aggregation, and local versus API timing may differ."
+  },
+  {
+   "text": "Likelihood scores depend on answer wording and length, and calibration was not evaluated.",
+   "page": "9",
+   "quote": "Candidate likelihoods are sensitive to answer wording, length, and answer priors. Their normalization does not establish calibration"
+  }
+ ],
+ "failure_modes_found": [
+  "GPU backend sensitivity: CUDA vs Vulkan change top-1 decisions (328 differ on full MMLU for Qwen3.6; 12-16 on a 570-question subset) while aggregate accuracy looks similar",
+  "state leakage in hybrid/recurrent candidate scoring: an initial schedule changed 9 of 20 diagnostic answers until candidate states were isolated",
+  "batching independent requests exceeded numerical tolerance and was dropped",
+  "sensitivity to answer wording, token length and candidate set (stated, not measured)",
+  "no calibration evidence; normalized likelihoods not calibrated confidences"
+ ],
+ "notes_for_review": "Training-free decision readout from open-weight LLMs via full-vocabulary teacher-forced candidate likelihoods (summed over answer tokens, not length-normalized), implemented in llama.cpp with shared-prefix reuse; the novelty is execution engineering, not the scoring rule. Accuracy and throughput come from single complete-process runs, so there are no variance estimates, and the Jev comparison is unmatched (author's manual API measurement, unknown timing boundaries). The LoRA gain is confounded with a different base conversion, and the BoolQ data appear only in the 541-request speed workload; the ordinal and vision paths are not evaluated. Useful for the survey as a strong, honestly hedged logprob-readout baseline against a dedicated decision model, and for its evidence that backend/kernel choice flips individual decisions."
+}

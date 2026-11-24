@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.14631",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "judge_evaluator",
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "option_order_or_wording",
+  "input_length_or_context",
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "TREC DL 2019",
+  "TREC DL 2020",
+  "MS MARCO",
+  "BEIR SciFact"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

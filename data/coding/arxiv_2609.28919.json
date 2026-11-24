@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2609.28919",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "TraceLab",
+  "SWE-chat"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

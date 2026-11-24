@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2611.24636",
+ "results": [
+  {
+   "model": "Jev v1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "JevBench",
+   "subset": "231 questions",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 86.58,
+   "page": "15",
+   "quote": "Jev v1.13 86.58 57.93"
+  },
+  {
+   "model": "Clover-Decision",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "231 questions",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 88.31,
+   "page": "15",
+   "quote": "Clover-Decision 88.31 58.23"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "key": "arxiv_2611.20992",
+ "title": "MedJev: A System One Vision-Language Decision Model for Fast and Effective Medical Image Understanding",
+ "authors": [
+  "Fan Zhang",
+  "Hao Wu",
+  "Jinyang Wu",
+  "Hongyu Qu",
+  "Zheng Lian",
+  "Dongfu Yin",
+  "Qingsong Wen",
+  "Pheng-Ann Heng"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "MedJev-4B",
+   "access": "own",
+   "params": "3.55B (reduced from 4.44B)",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "d1-3B",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "LFM2.5-VL-3B"
+  },
+  {
+   "name": "Visual Jev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-VL-4B"
+  },
+  {
+   "name": "OmniMed-Jev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "MedGemma-1.5-4B"
+  },
+  {
+   "name": "PathJev-P",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "MedGemma-1.5-4B"
+  },
+  {
+   "name": "Clef-Flash-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "d3-flash-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical (medical image classification and medical VQA)",
+ "tasks_benchmarks": [
+  "HAM10000 (ISIC 2018 Task 3 test split)",
+  "PneumoniaMNIST",
+  "MedThinkVQA",
+  "PMC-VQA v2"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against its own base Qwen3.5-4B, MedJev-4B raises mean accuracy over four medical benchmarks from 61.13% to 69.06% and cuts mean end-to-end latency from 685.03 ms to 113.44 ms (6.04x).",
+  "page": "3",
+  "quote": "MedJev-4B improves the average accuracy by an absolute 7.93%, from 61.13% to 69.06%, and accelerates end-to-end inference by 6.04×, from 685.03 ms to 113.44 ms, with accuracy gains on every benchmark."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Among 20 off-the-shelf 4B-9B general and medical VLMs, MedJev-4B has the highest accuracy on all four benchmarks and the lowest latency on three and on average.",
+   "page": "9",
+   "quote": "As shown in Table 1, MedJev-4B is the most accurate model on all four benchmarks and the fastest on three of them and on average"
+  },
+  {
+   "claim": "Removing language layers 24-31 does not reduce accuracy and saves about 16 ms per request.",
+   "page": "9",
+   "quote": "The depth reduction costs no accuracy under either head, raising the mean from 68.31% to 68.70% under QKH and from 68.93% to 69.06% under RDH while cutting about 16 ms of latency."
+  },
+  {
+   "claim": "The gain over the backbone is significant by paired bootstrap on three of four benchmarks but not on PneumoniaMNIST.",
+   "page": "10",
+   "quote": "The exception is the 1.44% on PneumoniaMNIST, spanning [−0.80, 3.69]"
+  },
+  {
+   "claim": "Permuting candidate order lowers mean accuracy only slightly, from 69.06% to 68.10%.",
+   "page": "10",
+   "quote": "The permuted accuracies sit on the native bars and the unweighted mean falls only from 69.06% to 68.10%, so the order is not what the head reads."
+  },
+  {
+   "claim": "Six released decision models score below MedJev-4B, and one (d1-3B) behaves like a constant majority-class answer on two benchmarks.",
+   "page": "19",
+   "quote": "d1-3B lands on exactly 37.50% on PneumoniaMNIST, the share of the smaller class"
+  },
+  {
+   "claim": "The candidate softmax is reasonably calibrated (ECE 6.18%) and supports selective answering, reaching 92.67% accuracy on the most confident 14.4% of cases.",
+   "page": "20",
+   "quote": "raises accuracy from 62.33% at full coverage to 92.67% on the most confident 14.4% of cases"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The PneumoniaMNIST gain is not distinguishable from sampling noise, and significance tracks test-set size.",
+   "page": "10",
+   "quote": "so separation follows test set size as much as gain size."
+  },
+  {
+   "text": "In the comparison with released decision models, MedThinkVQA cases are scored from the first image only, leaving most images unseen.",
+   "page": "19",
+   "quote": "which keeps the input identical across interfaces and leaves 5,125 images unseen"
+  },
+  {
+   "text": "Candidate permutation changes which examples are correct far more than the aggregate accuracy suggests.",
+   "page": "20",
+   "quote": "the order rearranges which examples are decided correctly far more than it changes how many of them there are."
+  }
+ ],
+ "failure_modes_found": [
+  "candidate-order sensitivity on free-text options (13.1% of correct MedThinkVQA and 9.4% of correct PMC-VQA decisions lost under permutation, largely offset by gains)",
+  "asymmetric HAM10000 confusion: 25% of melanocytic nevus cases predicted as melanoma; AKIEC recall 5/43",
+  "released decision models collapsing to majority-class answers (d1-3B on PneumoniaMNIST and HAM10000)",
+  "generative baselines: unparseable answers and context-window overflow on multi-image cases; long latency tails"
+ ],
+ "notes_for_review": "New element is a decision head that reuses the last layer's pretrained query-key projections plus a zero-initialised MLP residual on a depth-reduced Qwen3.5-4B, keeping all visual tokens; the ablation shows the query-key match alone gives most of the accuracy (68.70% vs 69.06%). The main comparison is uneven: MedJev-4B is LoRA-trained on the training splits of the same four benchmarks (174,360 examples), while all 20 generative baselines and the six released decision models are run zero-shot off the shelf, and there is no fine-tuned generative or label-logprob baseline of Qwen3.5-4B on the same data, so the accuracy gain cannot be attributed to the readout alone. Single training seed; bootstrap CIs and a three-seed order-permutation test are reported, plus ECE and selective-accuracy curves. Small unexplained discrepancies between tables (PMC-VQA 61.68 in Table 1 vs 61.66 in Table 2; MedThinkVQA latency 250.7 vs 260.6 ms), and the 25% nevus-to-melanoma confusion is framed favourably as over-referral."
+}

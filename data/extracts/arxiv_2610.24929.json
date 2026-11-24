@@ -1,0 +1,204 @@
+{
+ "key": "arxiv_2610.24929",
+ "title": "What Can't Jev Decide? Probing the Limits of One-Pass Decision Models",
+ "authors": [
+  "Wang Yang",
+  "Xinpeng Li",
+  "Yanyan Zhang",
+  "Chuang Ma",
+  "Shouren Wang",
+  "Jianzhe Wei",
+  "Liqin Ye",
+  "Xiaoran Cai",
+  "Mohsen Hariri",
+  "Vipin Chaudhary",
+  "Xiaotian Han"
+ ],
+ "date": "2026-10-18",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 0.8B/4B/9B/27B",
+   "access": "open_weights",
+   "params": "0.8B, 4B, 9B, 27B",
+   "base_model": "Qwen3.5-Base; Qwen3.8-27B"
+  },
+  {
+   "name": "JevK5 4B v0.2/v0.3, 9B v0.3.3",
+   "access": "open_weights",
+   "params": "4B, 9B",
+   "base_model": "Qwen3.5-4B, Qwen3.5-9B"
+  },
+  {
+   "name": "Decider 0.8B-35B-A3B",
+   "access": "open_weights",
+   "params": "0.8B to 35B-A3B",
+   "base_model": "Qwen3.5-Base"
+  },
+  {
+   "name": "Open-Jev-27B v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "OpenJev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "LitJev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "llm2jev 4B, 27B",
+   "access": "open_weights",
+   "params": "4B, 27B",
+   "base_model": "Qwen3.5-4B; Qwen3.8-27B"
+  },
+  {
+   "name": "OpenJev-SGLang",
+   "access": "open_weights",
+   "params": "35B-A3B",
+   "base_model": "Qwen3.6-35B-A3B"
+  },
+  {
+   "name": "CLM-v0.1-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Qwen letter-logit readout (own)",
+   "access": "own",
+   "params": "4B, 9B, 27B",
+   "base_model": "Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-4B/9B and JevK5-4B retrained with hand-off option (own)",
+   "access": "own",
+   "params": "4B, 9B",
+   "base_model": "Qwen3.5"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating; general (synthetic state-tracking logs, biomedical QA, banking intent, helpfulness rating)",
+ "tasks_benchmarks": [
+  "controlled synthetic benchmark: retrieval, selection (2-64 options), event lookup, final state after k updates, stale-summary following and verification",
+  "needle-in-a-haystack essay haystack",
+  "JevBench easy/original/hard",
+  "PubMedQA (Jevals)",
+  "Banking77 (Jevals)",
+  "HelpSteer2 (Jevals)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev 1.13.0 answers 97.5% of the 646 real items that a one-pass readout of Qwen3.8-27B solves but only 73.9% of the 92 items that need reasoning (94.6% overall), and on synthetic logs its final-state accuracy falls to 64% at 16 updates (up to 8k tokens).",
+  "page": "7",
+  "quote": "Jev 1.13.0 97.5 73.9 100.0 98.6 73.1 98.5 97.4 94.6"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Retrieval, selection and event lookup are not the bottleneck: Jev answers all 105 such cells correctly up to 20k tokens and 64 options.",
+   "page": "3",
+   "quote": "They do not: Jev answers all 105 retrieval,"
+  },
+  {
+   "claim": "Final-state accuracy drops once two or more updates of one user must be combined, to 53-80% at sixteen updates; the cause is interference from similar records of other users, not length or position.",
+   "page": "3",
+   "quote": "drops as soon as k = 2 and falls to 53–80% at"
+  },
+  {
+   "claim": "Given a stale one-line state summary, Jev picks the stale state in 61-100% of items that offer it, even though the log contradicts it.",
+   "page": "4",
+   "quote": "the stale state in 61–100% of the items that offer"
+  },
+  {
+   "claim": "Confidence flags Jev's own errors (AUROC 0.83) but not errors inherited from a stale summary (AUROC 0.53, 0.26 at k=2).",
+   "page": "6",
+   "quote": "AUROC is 0.53, and at k = 2 it is 0.26, so Jev is"
+  },
+  {
+   "claim": "Offered an explicit hand-off option, Jev takes it for only 1.6% of real-task items and 3 of its 40 errors.",
+   "page": "6",
+   "quote": "1.6% of the real-task items and 3 of its 40 errors,"
+  },
+  {
+   "claim": "Training Kev from a reasoning (thinking) backbone instead of a base backbone does not improve one-pass accuracy on real tasks.",
+   "page": "6",
+   "quote": "Kev-4B reaches 87.2% and 87.4%, Kev-9B 90.1%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Items are isolated single decisions; error compounding in a deployed agent loop is not measured and would need an end-to-end agent evaluation.",
+   "page": "9",
+   "quote": "Our items are isolated decisions: each is posed"
+  },
+  {
+   "text": "Jev is evaluated only through its API; its weights and training data are not public, so the reasoning-demand reference (Qwen3.8-27B) is not a model of Jev.",
+   "page": "5",
+   "quote": "item requires, not a model of Jev, whose backbone"
+  },
+  {
+   "text": "Open Kev weights were replaced after the evaluation; the new Kev-9B weights differ from the ones reported.",
+   "page": "11",
+   "quote": "2026-10-10; the new Kev-9B weights differ from"
+  }
+ ],
+ "failure_modes_found": [
+  "state tracking fails from two updates on due to interference from similar records of other users",
+  "follows a stale precomputed state summary without checking it against the log",
+  "cannot reliably verify whether a summary is correct",
+  "accuracy collapses on items that need multi-step reasoning (policies, dates, multi-step rules)",
+  "confidence does not flag errors inherited from wrong inputs (AUROC below chance for 7 of 11 models)",
+  "rarely takes an offered hand-off option",
+  "sensitivity to log order (newest-first listing lowers accuracy)",
+  "some models reach high stale-rejection only by rejecting nearly every summary",
+  "CLM shows option preference rather than reading the log"
+ ],
+ "notes_for_review": "Independent academic probe of Jev 1.13.0 and 23 open Jev-style configurations with a programmatically labelled benchmark that varies one factor at a time, plus 738 real items graded by the thinking tokens a reference LLM needs. The main finding is a clear capability boundary: one-pass decision models select well but fail at multi-update state tracking and at checking a given state, and a thinking LLM (used as reference, not competitor, and used to select items) handles both. Evidence is fairly strong (3 option orders, prompt and log ablations, Wilson intervals, 3 training seeds), but it is an unreviewed preprint, no code release is stated, the 93 'disputed' items were excluded using the reference model itself, and latency/cost were not measured despite being the motivation for the model class."
+}

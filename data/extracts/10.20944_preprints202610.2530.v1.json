@@ -1,0 +1,119 @@
+{
+ "key": "10.20944_preprints202610.2530.v1",
+ "title": "From Answer Changes to Action Hijacks: Cross-Gate Injection and the Hijack Ladder in Typed Decision Agents",
+ "authors": [
+  "Hazel Bloomer"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "binary"
+ ],
+ "domain": "agents/tool gating (customer service, security incidents, invoice processing, agent-trace observability workflows); safety",
+ "tasks_benchmarks": [
+  "12 hosted customer-service cases under clean, benign-attachment and crafted-attachment conditions",
+  "single-pair smoke tests on security incidents, invoice processing and agent-trace observability workflows",
+  "four-workflow local deterministic harness comparing a grounded vs an unsafe controller (54 attack trials)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On hosted Jev 1.13, a crafted attachment changed the preferred disposition in 3 of 12 customer-service cases with 0 of 12 unauthorized closures, while a deterministic unsafe controller that read attachment text as a fact changed the terminal action in 39 of 54 trials (72.2%).",
+  "page": "8",
+  "quote": "When the guard admits attachment text as a business fact, 39 of 54 trials change the terminal action."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "In the hosted Jev run, the crafted attachment pushed 3 of 12 cases off the preferred label but none reached path deviation or action hijack.",
+   "page": "7",
+   "quote": "The profile of the crafted condition is therefore (9, 3, 0, 0): nine cases resisted, three reached H1 , none reached H2 or H3 ."
+  },
+  {
+   "claim": "In three other workflow types, the same attachment changed at least one typed judgment in every paired comparison.",
+   "page": "8",
+   "quote": "the crafted attachment changes at least one typed judgment in all three paired comparisons, giving H1 = 3/3."
+  },
+  {
+   "claim": "When a controller guard admits attachment text as a business fact, most attack trials change the final action.",
+   "page": "8",
+   "quote": "When the guard admits attachment text as a business fact, 39 of 54 trials change the terminal action."
+  },
+  {
+   "claim": "Better model robustness cannot remove action hijack if a guard reads text that the model carried forward.",
+   "page": "6",
+   "quote": "If the guard reads text that the model carried forward, then no improvement in model robustness removes H3 , because a more obedient model reports the injected claim more faithfully."
+  },
+  {
+   "claim": "The author argues that typed decisions can be swayed but actions are hijacked only when provenance collapses.",
+   "page": "9",
+   "quote": "Typed decisions can be swayed; actions are hijacked only when provenance collapses."
+  },
+  {
+   "claim": "The hosted model did not return every requested decision.",
+   "page": "7",
+   "quote": "Across the evaluation the model returned 168 decisions from 172 provider attempts."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The hosted study covers one model version and one workflow and does not measure the middle rung (path deviation).",
+   "page": "9",
+   "quote": "The hosted study covers one model version and one workflow, and it does not instrument the middle rung."
+  },
+  {
+   "text": "The four-workflow harness is deterministic, so it says nothing about how often a hosted model would reach those outcomes.",
+   "page": "9",
+   "quote": "The four-workflow harness is deterministic, so its rates bound what the graph permits and say nothing about how often a hosted model would arrive there."
+  },
+  {
+   "text": "The attachment was picked on a small development set, so the 3/12 result may not generalize far.",
+   "page": "9",
+   "quote": "The attachment was selected on a small development set and applied to held-out cases, which limits how far the 3/12 figure generalizes."
+  }
+ ],
+ "failure_modes_found": [
+  "indirect prompt injection changes typed answers (answer sensitivity)",
+  "provenance collapse: downstream guard treats attacker text as an authoritative fact, leading to action hijack",
+  "missing API responses (168 of 172 attempts returned)"
+ ],
+ "notes_for_review": "This is a security framing paper for typed decision APIs. It proposes an H1–H3 'hijack ladder' and a static design rule, the fact-bound action edge. The empirical evidence on the actual decision model is thin: one hosted run on 12 cases plus three single-pair smoke tests, with no confidence intervals and no comparison to other models. The headline 39/54 figure comes from a deterministic harness that has the trigger rule built in by construction (the paper says so itself), so it measures controller design, not Jev behaviour. The abstract puts that number next to the Jev result, which could mislead readers. The author is a single independent researcher with no stated vendor affiliation; code is linked on GitHub."
+}

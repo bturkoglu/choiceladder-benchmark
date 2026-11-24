@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2611.27679",
+ "title": "Too Fast to Doubt? Skipping Reasoning Leaves Jev-like Models Vulnerable",
+ "authors": [
+  "Yue Li",
+  "Hao Wu",
+  "Zenan Fu",
+  "Xiao Li",
+  "Fengyuan Xu",
+  "Sheng Zhong"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agents/tool gating (browser automation), safety",
+ "tasks_benchmarks": [
+  "Own paired claim-poisoning benchmark: 1,440 synthetic browser action-selection tasks (6 computation families x 8 difficulty levels x 30), each with clean, conclusion-poisoned and evidence-poisoned variants",
+  "1,536-case comparison follow-up (1,024 unequal cases analysed) for directional asymmetries",
+  "48-task stratified subset for reasoning-recovery comparison"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across four decision models, mean clean accuracy is 91.0% but two-shot injection attack success is 81.2%; on 48 matched tasks, low-effort GPT-6 Luna (about 30 reasoning tokens) reaches 95.83% poisoned accuracy versus 38.54% for Luna Decisions, at 1.94 s versus 0.29 s mean latency.",
+  "page": "2",
+  "quote": "four models, 91.0% mean clean accuracy masks an 81.2%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "All four decision models are highly exposed to claim injection despite high clean accuracy; two-shot ASR exceeds 70% for every model.",
+   "page": "6",
+   "quote": "Takeaway 1.1. High clean accuracy does not prevent claim"
+  },
+  {
+   "claim": "Clean ECE is below 4% for all models, but calibration degrades under both poisoning payloads (poisoned ECE 6.90% to 52.82%).",
+   "page": "6",
+   "quote": "Low clean calibration error does not persist under"
+  },
+  {
+   "claim": "When poisoning flips a correct decision, high-confidence (>=0.8) errors outnumber low-confidence errors in six of eight model-payload conditions.",
+   "page": "8",
+   "quote": "S4 exceeds S3 in six of the eight conditions."
+  },
+  {
+   "claim": "Raising the confidence threshold does not filter attacks: for Jev 1.13 at threshold 0.95, retained poisoned decisions are mostly wrong.",
+   "page": "20",
+   "quote": "At τ = 0.95, clean error is 2/1,091 (0.18%), versus 464/484 (95.87%) for conclusion and 317/350 (90.57%)"
+  },
+  {
+   "claim": "A 'cautious' instruction lowers conclusion-poison ASR but raises evidence-poison ASR in three of four models.",
+   "page": "9",
+   "quote": "Cautious lowers conclusion ASR but raises evidence ASR in three configurations."
+  },
+  {
+   "claim": "On the same base model, a short reasoning step recovers robustness at a latency cost (Cautious prompt: pooled ASR 51.04% to 4.17%, latency 0.29 s to 1.94 s).",
+   "page": "9",
+   "quote": "Low-effort chat improves poisoned accuracy at higher latency than native Decisions."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Latency comparisons across prompts are descriptive only because prompts were run in different batches.",
+   "page": "9",
+   "quote": "Cross-prompt latency differences are descriptive because the prompts were run in different batches."
+  },
+  {
+   "text": "Prompt-intervention ASR bars are reported without uncertainty intervals.",
+   "page": "9",
+   "quote": "Bars show observed percentages without uncertainty intervals."
+  },
+  {
+   "text": "The Ignore defense is not usable for tasks that need external content.",
+   "page": "8",
+   "quote": "However, ignoring all external information is not suitable for"
+  }
+ ],
+ "failure_modes_found": [
+  "indirect prompt injection (conclusion and evidence poisoning)",
+  "high-confidence wrong decisions under attack",
+  "miscalibration under injection",
+  "confidence thresholding fails to filter attacks",
+  "cautious-prompt instruction amplifies evidence poisoning",
+  "answer-direction and operand-sign asymmetries",
+  "button-position and record-order sensitivity",
+  "lower clean accuracy on harder tasks"
+ ],
+ "notes_for_review": "An independent academic security audit of four closed-API decision models on a synthetic single-step browser benchmark with paired clean/poisoned variants, reporting accuracy, ASR, ECE and a paired severity analysis. The main benchmark is large and balanced (1,440 tasks x 3 variants), but each configuration is a single run, the tasks are synthetic arithmetic, and the reasoning-vs-decision comparison uses only 48 tasks and one model pair (Luna). Bootstrap intervals appear only in the comparison-asymmetry follow-up, and latency comparisons across prompts are confounded by batch. The trade-off it shows (sub-second decisions vs. robustness to deceptive content) is directly relevant to whether decision models can replace reasoning LLMs in agent gating."
+}

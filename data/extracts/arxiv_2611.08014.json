@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2611.08014",
+ "title": "Probabilistic Relevance Decisions for Semantic Retrieval",
+ "authors": [
+  "Bahadır Tatar",
+  "Cevat Şener"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (Noul interface, spec jev-relevance-v1)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (Predicate interface, gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "scientific information retrieval / reranking (claim-evidence retrieval)",
+ "tasks_benchmarks": [
+  "BEIR SciFact test (300 queries, 5,183 documents)",
+  "controlled positive-enriched 100-document pools",
+  "full-corpus BGE-M3 Top-50 and Top-100 reranking"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Reranking the full-corpus BGE-M3 top-50 raised nDCG@10 from 0.6413 (dense only) to 0.7545 with OpenAI Decisions and 0.7805 with Jev on SciFact.",
+  "page": "1",
+  "quote": "At depth 50, full-corpus nDCG@10 is 0.6413 for BGE-M3, 0.7545 with OpenAI and 0.7805 with Jev."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On identical positive-enriched 100-document pools, Jev scored highest on Recall@5 and nDCG@10, and OpenAI Decisions beat the dense baseline but stayed below Jev.",
+   "page": "7",
+   "quote": "Jev has the highest observed Recall@5 and nDCG@10. OpenAI exceeds the dense baseline in both point estimates and remains below Jev."
+  },
+  {
+   "claim": "In the controlled pools, the OpenAI-minus-BGE Recall@5 confidence interval includes zero, so that gain is not clearly established.",
+   "page": "8",
+   "quote": "Controlled OpenAI-minus-BGE nDCG@10 has a positive interval, whereas its Recall@5 interval, [−0.000333, 0.060667], includes zero."
+  },
+  {
+   "claim": "OpenAI Decisions returns exact-zero probabilities for most pairs, creating large tie groups that make rankings sensitive to tie-breaking.",
+   "page": "9",
+   "quote": "Table 5 shows that OpenAI returns exact zero for 0.974567 of controlled pairs and 0.783533 of hybrid pairs"
+  },
+  {
+   "claim": "Doubling the reranking depth from 50 to 100 gave small, uncertain changes in final metrics; all four depth intervals include zero.",
+   "page": "11",
+   "quote": "The evidence therefore supports small and uncertain final-metric changes, not a reliably positive depth effect."
+  },
+  {
+   "claim": "Doubling depth roughly doubles unique-condition API cost per query.",
+   "page": "12",
+   "quote": "OpenAI USD/query changes from 0.002829934 to 0.005668149, approximately doubling unique-condition cost."
+  },
+  {
+   "claim": "Both decision APIs add latency and monetary cost on top of local dense retrieval (median Jev reranking about 3.1 s vs about 56 ms dense).",
+   "page": "15",
+   "quote": "Both APIs add hosted-request latency and monetary expenditure to local dense retrieval."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single dataset, incomplete relevance judgments and multiple unadjusted exploratory intervals.",
+   "page": "2",
+   "quote": "One dataset, incomplete judgments and multiple unadjusted exploratory intervals constrain the conclusions."
+  },
+  {
+   "text": "Calibration of the returned probabilities was not evaluated.",
+   "page": "4",
+   "quote": "Probabilistic calibration was not evaluated."
+  },
+  {
+   "text": "No cross-encoder or other neural reranker baseline was run.",
+   "page": "15",
+   "quote": "No cross-encoder experimental baseline was included."
+  }
+ ],
+ "failure_modes_found": [
+  "exact-zero score saturation (OpenAI Decisions)",
+  "exact score ties causing tie-break-dependent rankings (both providers)",
+  "first-stage candidate-recall ceiling limits reranking",
+  "possible drift from provider updates and nondeterministic serving"
+ ],
+ "notes_for_review": "A careful, narrow comparison of two closed decision APIs as binary relevance scorers for reranking on one benchmark (SciFact), against a dense BGE-M3 baseline only. Statistics are paired bootstrap CIs, explicitly exploratory and unadjusted; scoring is a single deterministic pass with no wording or order variation tested and no calibration analysis. Latency and cost comparisons mix cached and fresh calls and local vs remote hardware, as the authors stress. No cross-encoder or generative-LLM reranker baseline, so the gain over dense retrieval says little about decision models versus standard rerankers; authors are from Recruspace LLC and METU with no stated link to either vendor."
+}

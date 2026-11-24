@@ -1,0 +1,24 @@
+{
+ "key": "zenodo_23092471",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "prompt_injection_hijack",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "AIT-LDS",
+  "CAM-LDS"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

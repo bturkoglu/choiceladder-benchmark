@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_22901248",
+ "title": "When a Judgment Layer's Self-Reported Fields Lie",
+ "authors": [],
+ "date": "2026-09-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [
+  "common item set (unnamed); three task regimes"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Of four claims tested, three hold; the claim that a heterogeneous judge adds incremental coverage over the generator is not supported in any of three task regimes (no numbers given in the abstract).",
+  "page": "abstract",
+  "quote": "Four claims are tested; three hold independently"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The study compares a local non-autoregressive typed-decision model, a remote typed-decision service and a frontier autoregressive model on one item set.",
+   "page": "abstract",
+   "quote": "three judgment layers -- a local non-autoregressive typed-decision model (Laya), a remote typed-decision service (TypeSafe Jev), and a frontier autoregressive model (DeepSeek-V4.1-Flash) -- on a common item set"
+  },
+  {
+   "claim": "Cost is not the binding constraint.",
+   "page": "abstract",
+   "quote": "cost is not the binding constraint"
+  },
+  {
+   "claim": "Fields self-reported by the access layer cannot be trusted.",
+   "page": "abstract",
+   "quote": "access-layer self-reported fields are not trustworthy"
+  },
+  {
+   "claim": "Capability collapses on tasks that require detecting an absence.",
+   "page": "abstract",
+   "quote": "capability collapses on tasks requiring the detection of an absence"
+  },
+  {
+   "claim": "A heterogeneous judge does not add incremental coverage over the generator in any of the three task regimes.",
+   "page": "abstract",
+   "quote": "that a heterogeneous judge provides incremental coverage over the generator -- is NOT supported in any of three task regimes"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "untrustworthy self-reported fields from the access layer",
+  "capability collapse on absence-detection tasks",
+  "no incremental coverage of a heterogeneous judge over the generator"
+ ],
+ "notes_for_review": "A characterisation study placing two typed-decision models (Laya, TypeSafe Jev) beside a frontier autoregressive model as judges, with a negative result on judge-over-generator coverage. The abstract gives no numbers, item counts, metrics, run counts or authors, so evidence strength cannot be judged from this record. Readout differs across models (Laya non-autoregressive, Jev a remote service), hence readout coded 'other'. Check authorship before citing: the topic (judge vs generator coverage, Jev) overlaps closely with the planned synthetic-data headroom/judge study."
+}

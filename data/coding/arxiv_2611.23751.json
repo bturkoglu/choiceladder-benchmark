@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.23751",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "SOPBench",
+  "ALFWorld",
+  "WebShop"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

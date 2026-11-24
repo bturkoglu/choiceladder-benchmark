@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2609.33609",
+ "title": "You Only Edit Once: Incentivizing In-Context Capability of LLMs via Local Demonstration Refinement",
+ "authors": [
+  "Jiarong Wen",
+  "Qi Wang",
+  "Yun Qu",
+  "Yixiu Mao",
+  "Heming Zou",
+  "Haoang Chi",
+  "Lizhou Cai",
+  "Yiqin Lv",
+  "Kaiyu Zhang",
+  "Yuhang Jiang",
+  "Xiangyang Ji"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev-LDE (own model)",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B"
+  }
+ ],
+ "readout": "other",
+ "construction": "rl",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "in-context learning demonstration selection (text classification; math reasoning as secondary)",
+ "tasks_benchmarks": [
+  "TREC",
+  "DBPedia",
+  "Banking77",
+  "AGNews",
+  "SST-2",
+  "GSM8K",
+  "AQuA-RAT",
+  "TACRED",
+  "TREC-50"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "One RL-trained edit of a Semantic TopK demonstration set improved it in 46 of 48 classification configurations and raised average one-shot accuracy from 81.2% to 88.1%.",
+  "page": "7",
+  "quote": "Average one-shot accuracy increases from 81.2% to 88.1%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev-LDE improves its Semantic TopK initialization in 46 of 48 classification configurations and is best or tied-best in 44.",
+   "page": "7",
+   "quote": "Jev-LDE improves its Semantic TopK initialization in 46 of 48 classification configurations and achieves the best or"
+  },
+  {
+   "claim": "The RL-trained 1.7B editor beats a directly prompted Llama-3-8B editor and the no-edit Keep policy on one-shot TREC.",
+   "page": "9",
+   "quote": "LDE reaches 65.6% accuracy, improving over Keep by 12.8 points"
+  },
+  {
+   "claim": "Without RL post-training, the base Qwen3-1.7B editor and random edits perform worse than not editing at all.",
+   "page": "9",
+   "quote": "Random editing and the Qwen3-1.7B initialization achieve 23.2% and 31.2%, respectively, both below Keep at 52.8%."
+  },
+  {
+   "claim": "The editor transfers to an unseen API target model (DeepSeek-V4-Flash) with small gains on TACRED and TREC-50.",
+   "page": "8",
+   "quote": "Transfer further extends to DeepSeek-V4-Flash on TACRED and TREC-50, with gains at every evaluated shot budget, ranging from 0.3–2.2 and 2.4–4.4 points, respectively (Fig. 5)."
+  },
+  {
+   "claim": "Applied on top of other pre-selectors, one edit improved every tested combination on TREC.",
+   "page": "8",
+   "quote": "CASE, and TopK+ConE in all 24 tested selector–target–shot combinations"
+  },
+  {
+   "claim": "The accuracy gain on one-shot TREC costs about 11% more end-to-end wall time than Semantic TopK.",
+   "page": "9",
+   "quote": "Jev-LDE raises accuracy from 65.4% to 80.6% with an 11.0% increase in end-to-end evaluation time over Semantic TopK"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Benefits do not carry over to mathematical reasoning; AQuA-RAT accuracy drops.",
+   "page": "25",
+   "quote": "Improvements on GSM8K are small and inconsistent, while average accuracy decreases on held-out AQuA-RAT."
+  },
+  {
+   "text": "A single local edit cannot fix contexts needing several changes or examples outside the candidate pool.",
+   "page": "25",
+   "quote": "It cannot recover useful demonstrations outside that pool or address cases requiring"
+  },
+  {
+   "text": "The reasons for cross-benchmark transfer are not isolated experimentally.",
+   "page": "8",
+   "quote": "experiments do not isolate the contributions of these judgments."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy drop on held-out math reasoning (AQuA-RAT -0.8 and -1.9 points)",
+  "small accuracy decreases in 5 of 24 configurations at 8/16 shots",
+  "larger replacement pools did not help (79.4% vs 80.6% when pool doubled)",
+  "untrained base editor and random edits hurt accuracy below no-edit"
+ ],
+ "notes_for_review": "The decision model here is a 1.7B Qwen3 policy trained with GRPO to output one Keep/Delete/Replace action (as JSON after optional reasoning) that reshapes the prompt of a separate target LLM; it does not answer the task itself. Evidence is a single training run from one feedback target (Llama-3-8B), deterministic evaluation repeated five times, and no confidence intervals; significance is argued from per-configuration win counts. Gains are large on TREC and one-shot settings but small or negative elsewhere, and code is promised but not released. The only generative-LLM comparison is a prompted Llama-3-8B editor in one ablation, and the wall-time comparison is against retrieval selectors, not against a large LLM answering directly."
+}

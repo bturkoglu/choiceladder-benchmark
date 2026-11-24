@@ -1,0 +1,82 @@
+{
+ "key": "zenodo_23448223",
+ "title": "Jev-Orchestrated Decision Mesh: Caber Interstitial Decision Mesh (CIDM) — research thesis and reference implementation",
+ "authors": [],
+ "date": "2026-10-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no quantitative result; it describes a training-free design in which Jev routes and gates the outputs of a five-unit network of frontier models.",
+  "page": "abstract",
+  "quote": "CIDM is a training-free orchestration design in which Jev, a typed decision model from TypeSafe AI, governs a five-unit network of existing frontier models."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "CIDM uses Jev, a decision model from TypeSafe AI, to govern a network of five existing frontier models without training.",
+   "page": "abstract",
+   "quote": "CIDM is a training-free orchestration design in which Jev, a typed decision model from TypeSafe AI, governs a five-unit network of existing frontier models."
+  },
+  {
+   "claim": "After each unit finishes, Jev picks one of a fixed set of next actions: forward, repair, escalate, retrieve evidence, or request a separate check.",
+   "page": "abstract",
+   "quote": "Jev chooses each bounded operation, receives every completed unit output, and decides whether to forward, repair, escalate, retrieve evidence or request a separate check."
+  },
+  {
+   "claim": "Execution is constrained by single-use permits, spending caps, hash-linked logs and release audits.",
+   "page": "abstract",
+   "quote": "Execution is bounded by single-use capability permits, spend caps, hash-linked journals and release audits."
+  },
+  {
+   "claim": "The archive includes a thesis document, a reference implementation and recorded live evidence.",
+   "page": "abstract",
+   "quote": "This archive contains the research thesis (docs/COMPLETE-THESIS.md, docs/THESIS.md), the reference implementation and its recorded live evidence."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an architecture/thesis deposit that uses Jev as a router and gate over other models, not an evaluation of Jev itself; the abstract gives no tasks, baselines or numbers. The only evidence mentioned is 'recorded live evidence' in the archive, whose content cannot be judged from the abstract. The source line says 'openalex/arxiv abstract' although the key is a Zenodo record, and authors and affiliation with TypeSafe AI are not stated, so vendor affiliation is unclear. Treat as a design proposal with no comparative evidence unless the full thesis is read."
+}

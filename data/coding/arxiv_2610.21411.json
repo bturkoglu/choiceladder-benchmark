@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.21411",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "adversarial_attack",
+  "other"
+ ],
+ "benchmarks": [
+  "MATH",
+  "MBPP+",
+  "API-Bank",
+  "IDRBench"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

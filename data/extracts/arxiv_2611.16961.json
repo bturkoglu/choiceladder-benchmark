@@ -1,0 +1,160 @@
+{
+ "key": "arxiv_2611.16961",
+ "title": "The Value of Thinking: Learning When to Reason in Hybrid Decision Models",
+ "authors": [
+  "Zhengxu Yu",
+  "Ke Xu",
+  "Meng Fang",
+  "Haitham Ammar",
+  "Weilin Luo",
+  "Jun Wang"
+ ],
+ "date": "2026-11-12",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "HDM-4B (own model: frozen backbone + self-routing block)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "HDM-27B (own model: frozen backbone + self-routing block)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AnyJev (Tacit-9B and Qwen3.8-27B configurations)",
+   "access": "open_weights",
+   "params": "9B / 27B",
+   "base_model": "Tacit-9B; Qwen3.8-27B"
+  },
+  {
+   "name": "LEV-2.6B, depth 4",
+   "access": "unknown",
+   "params": "2.6B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Other JevBench leaderboard systems (Laya 421M, smalljev semantic-v9, jeff 400M, Open-Jev 2B, kev 4B/8B, jev-local, LLM2Jev)",
+   "access": "unknown",
+   "params": "421M to 8B or unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal"
+ ],
+ "domain": "general (multiple-choice QA), agents/tool gating, intent classification (banking)",
+ "tasks_benchmarks": [
+  "MMLU-Pro (3 held-out categories, 346 questions)",
+  "AGIEval English multiple-choice (335 items)",
+  "GPQA-Diamond (198)",
+  "JevBench v1 (231 public items)",
+  "BANKING77 (20-way, 300 items)",
+  "ALFWorld (134 valid unseen games)",
+  "MiniWoB (27 click tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On JevBench HDM-4B (routed, λ = 0) scores 0.857 accuracy against Jev's 0.851 at a median 0.179 s per item against 0.652 s.",
+  "page": "2",
+  "quote": "JevBench HDM-4B reaches 0.857 against Jev’s 0.851 at"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "At λ = 0.5 the 27B router loses 0.029 accuracy against always thinking on MMLU-Pro while using 38% fewer tokens.",
+   "page": "6",
+   "quote": "gives up 0.029 of always thinking’s accuracy on MMLU-Pro"
+  },
+  {
+   "claim": "On BANKING77, the AnyJev Tacit-9B configuration scores 0.913 at 140.2 tokens per item, while HDM at λ = 0.05 scores 0.920 at 1.1 tokens.",
+   "page": "7",
+   "quote": "and scores 0.913, at 140.2 tokens an item against our 1.1."
+  },
+  {
+   "claim": "On MiniWoB, CDPO-trained HDM-27B gives up 0.05 reward against always thinking and cuts thinking tokens by 80.1% and wall-clock by 67.4%.",
+   "page": "7",
+   "quote": "thinking tokens by 80.1% and wall-clock by 67.4%."
+  },
+  {
+   "claim": "The hidden state carries the routing signal: layer 24 raw reaches a rescue AUROC of 0.778 against 0.671 for statistics only, in cross-validation.",
+   "page": "7",
+   "quote": "reaches 0.778 against that block’s 0.671 in cross-validation"
+  },
+  {
+   "claim": "To reach 90% of always-thinking accuracy on JevBench (27B), HDM needs 103 tokens per question, against 112 for reimplemented RouteLLM and 138 for a confidence threshold.",
+   "page": "8",
+   "quote": "90% of always-thinking’s accuracy costs us 103 tokens a"
+  },
+  {
+   "claim": "The reimplemented ThinkSwitcher switch costs more tokens than random escalation.",
+   "page": "8",
+   "quote": "The switch costs more than escalating at random, 352"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Slow mode is truncated at the 4096-token budget on 36.1% of Qwen3.5-4B questions (14.9% for 27B), so token counts and accuracies are lower bounds.",
+   "page": "5",
+   "quote": "that cap it is truncated on 36.1% of Qwen3.5-4B’s questions"
+  },
+  {
+   "text": "The authors claim competitiveness at lower token cost, not dominance; two BANKING77 configurations score higher, and latencies quoted from other work come from other backends.",
+   "page": "9",
+   "quote": "lower token cost and not dominance: on BANKING77 two"
+  },
+  {
+   "text": "CDPO does not assign credit: every decision in an episode gets the episode return, which the authors call the weakest assumption.",
+   "page": "13",
+   "quote": "this is the weakest assumption in the recipe."
+  }
+ ],
+ "failure_modes_found": [
+  "position/token prior in coded label readout (favoured positions differ by backbone)",
+  "thinking sometimes turns a correct fast answer wrong",
+  "slow-mode truncation at thinking budget",
+  "ranking of routers depends on the chosen accuracy target",
+  "final readout layer is not the best routing layer"
+ ],
+ "notes_for_review": "New idea: one frozen backbone answers either from a one-pass label-logit readout (zero tokens) or by full reasoning, and a small trained block predicts the 'value of thinking' from the hidden state to route per question against a user-set price λ; CDPO (PPO-style) trains the block for episodic agent tasks. Against always thinking it is cheaper but slightly less accurate; against other decision models results are mixed (beats Jev 0.857 vs 0.851, but AnyJev Tacit-9B adaptive reports 0.887 on JevBench and AnyJev τ = 0.5 scores 0.933 vs 0.920 on BANKING77). Evidence is mostly single-run with no confidence intervals or significance tests; the ablation is one seed, the MiniWoB routed row pools three seeds, and other systems' JevBench numbers and latencies are quoted from other backends. Baseline routers were reimplemented because no code was published; HDM code is released."
+}

@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2609.30706",
+ "results": [
+  {
+   "model": "Ctrl (controlled RL0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "Banking77 (77 options), seed 13, 400 cases",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 57.5,
+   "page": "6",
+   "quote": "Banking77 (77) .575 .533 .492 .870"
+  },
+  {
+   "model": "LAVOIR",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "Banking77 (77 options), seed 13, 400 cases",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 53.3,
+   "page": "6",
+   "quote": "Banking77 (77) .575 .533 .492 .870"
+  },
+  {
+   "model": "Laya (best released checkpoint, as reported by Laya)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "Banking77 (77 options), 400 cases",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 49.2,
+   "page": "6",
+   "quote": "Banking77 (77) .575 .533 .492 .870"
+  },
+  {
+   "model": "Jev (third-party measurement, as reported by Laya)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "Jev's Banking77: 72 labels, n = 100",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 87.0,
+   "page": "6",
+   "quote": "Banking77 (77) .575 .533 .492 .870"
+  },
+  {
+   "model": "Ctrl (controlled RL0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "MASSIVE-en (20 options), seed 13, 400 cases",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 79.0,
+   "page": "6",
+   "quote": "MASSIVE-en (20 opt.) .790 .805 .783 –"
+  },
+  {
+   "model": "LAVOIR",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "MASSIVE-en (20 options), seed 13, 400 cases",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 80.5,
+   "page": "6",
+   "quote": "MASSIVE-en (20 opt.) .790 .805 .783 –"
+  },
+  {
+   "model": "Laya (best released checkpoint, as reported by Laya)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MASSIVE",
+   "subset": "MASSIVE-en (20 options), 400 cases",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 78.3,
+   "page": "6",
+   "quote": "MASSIVE-en (20 opt.) .790 .805 .783 –"
+  },
+  {
+   "model": "Ctrl (controlled RL0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "seed 13, 400 cases",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 76.5,
+   "page": "6",
+   "quote": "AG News∗ .765 .905 .953 .910"
+  },
+  {
+   "model": "LAVOIR",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "seed 13, 400 cases",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 90.5,
+   "page": "6",
+   "quote": "AG News∗ .765 .905 .953 .910"
+  },
+  {
+   "model": "Laya (best released checkpoint, as reported by Laya)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "400 cases",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 95.3,
+   "page": "6",
+   "quote": "AG News∗ .765 .905 .953 .910"
+  },
+  {
+   "model": "Jev (third-party measurement, as reported by Laya)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "as reported by Laya",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 91.0,
+   "page": "6",
+   "quote": "AG News∗ .765 .905 .953 .910"
+  }
+ ]
+}

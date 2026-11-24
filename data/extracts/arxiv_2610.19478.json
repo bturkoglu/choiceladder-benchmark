@@ -1,0 +1,157 @@
+{
+ "key": "arxiv_2610.19478",
+ "title": "AgriJev: Efficient Agricultural Candidate Scoring with Multi-Scale Adapted Models",
+ "authors": [
+  "Xuechen Li"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "AgriJev-0.8B",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "AgriJev-2B",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "AgriJev-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "AgriJev-9B",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agriculture (entity typing, event judgments, agricultural knowledge multiple-choice, passage relevance)",
+ "tasks_benchmarks": [
+  "AgriEval",
+  "CROP",
+  "CROP reordered",
+  "CMMLU agronomy",
+  "TMMLU+ agriculture",
+  "TMMLU+ pathology",
+  "TMMLU+ pharmacology",
+  "C-Eval plant protection",
+  "C-Eval veterinary medicine",
+  "SeedBench 1-1, 1-2, 3-1, 3-2, 3-5",
+  "DEW-LogiQ",
+  "ORKG AgriNER",
+  "FAIRagro NER",
+  "AgVaLuate judged subset",
+  "internal AgriCHN/CROP typing, assertion, event views",
+  "internal BIO subset"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 17 external views AgriJev-9B averaged 75.44% accuracy versus 69.54% for original Qwen3.5-9B generation and 71.65% for SFT generation, while hosted Jev 1.13.0 reached 82.04%.",
+  "page": "5",
+  "quote": "AgriJev-9B reached 75.44% mean accuracy across 17 views, versus 69.54% for original generation and 71.65% for SFT generation."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On a fixed A100 workload, candidate scoring had about half the median latency of same-scale answer generation.",
+   "page": "8",
+   "quote": "Its median latency was approximately half that of either same-scale generator on the fixed A100 workload."
+  },
+  {
+   "claim": "Agricultural adaptation narrowed, but did not close, the gap to the hosted Jev 1.13.0 model.",
+   "page": "5",
+   "quote": "Agricultural adaptation narrowed the original generator’s 12.49-point gap to 6.60 points."
+  },
+  {
+   "claim": "Gains were task-dependent; on CROP the 9B SFT generator beat AgriJev-9B.",
+   "page": "5",
+   "quote": "On CROP, the 9B SFT generator reached 93.02%, exceeding AgriJev-9B’s 91.10%."
+  },
+  {
+   "claim": "The largest gain was on SeedBench 3-2, where generators produced many invalid codes.",
+   "page": "5",
+   "quote": "On SeedBench 3-2, AgriJev-9B reached 75.50%, versus 55.57% for original generation"
+  },
+  {
+   "claim": "Even if every invalid generated answer were counted correct, AgriJev-9B would remain ahead on the external mean.",
+   "page": "7",
+   "quote": "AgriJev’s observed 75.44% remains higher, by 4.41 and 1.29 percentage points."
+  },
+  {
+   "claim": "A same-inference token-SFT scoring control was competitive and beat AgriJev at three of four scales, so candidate-set training is not shown to be superior.",
+   "page": "20",
+   "quote": "these results do not support universal superiority of candidate-set training."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one seed per adapted condition; differences are descriptive without significance testing.",
+   "page": "14",
+   "quote": "Multi-seed replication has not been completed, and descriptive differences do not establish significance."
+  },
+  {
+   "text": "Latency results come from one 32-input workload and may not generalise.",
+   "page": "8",
+   "quote": "The 32-input workload does not guarantee speed on other hardware, batches, or candidate inventories."
+  },
+  {
+   "text": "Weights and processed data are not yet publicly released.",
+   "page": "8",
+   "quote": "Public hosting and final artifact-access arrangements remain incomplete."
+  }
+ ],
+ "failure_modes_found": [
+  "generators emit invalid or out-of-inventory codes (e.g. 236/808 on SeedBench 3-2 for 9B SFT)",
+  "task-dependent reversals: SFT generation better on CROP and passage relevance",
+  "larger scale not uniformly better (4B beats 9B on assertion, event, CROP)",
+  "candidate-relative probabilities not calibrated",
+  "weaker than hosted Jev on several knowledge views"
+ ],
+ "notes_for_review": "LoRA-adapted Qwen3.5 models that read candidate-code logits in one forward pass, compared against native generation and native-answer SFT under complete-pipeline contracts. The evaluation is unusually careful (frozen splits, overlap exclusions, CROP reordering, invalid outputs kept as errors, repair-bound diagnostic) but rests on single-seed runs with no confidence intervals, and a matched token-SFT scoring control matches or beats AgriJev at three scales, so the gain is mostly from the scoring readout rather than the candidate-set loss. The model borrows the Jev name and interface but the author is not affiliated with TypeSafe AI; hosted Jev latency is not hardware-matched and its accuracy comes from cached choices."
+}

@@ -1,0 +1,170 @@
+{
+ "key": "arxiv_2609.17989",
+ "title": "Whom Do AI Agents Serve? Role-Induced Sponsorship Bias in Decision Models and Generative LLMs",
+ "authors": [
+  "Davood Wadi",
+  "Yu Ma"
+ ],
+ "date": "2026-11-08",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Kev 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Kev 4B (judge candidate only)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev 0.8B (judge candidate only)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen 3.5 (0.8B)"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid D1-Ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux 27B (StartLux-Decision-v1.1-27B-Instant)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own model: consumer-aligned fine-tuned Kev 9B (LoRA + pointer head)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Kev 9B (Qwen3.5-9B)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "recommendation (AI shopping agents, hotel booking); bias/safety",
+ "tasks_benchmarks": [
+  "own 4-option hotel choice task built from 10 real Expedia hotels and 10 paired positive/negative reviews (360 position-balanced Latin-square stimuli for decision models; 500 randomized replications per cell for LLMs)",
+  "Study 2 disclosure-label decomposition (Promoted/Sponsored x platform attribution x principal)",
+  "synthetic non-hotel retail categories (laptops, headphones, coffee makers, running shoes; held-out air purifiers) for consumer-aligned fine-tuning",
+  "60 human-rated reasoning traces for selecting a Likert-scale judge"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "500",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under consumer delegation all 12 models penalized sponsored listings, and naming the platform as principal shrank that penalty in all 12 (e.g., Gemini 3.1 Pro: 50.2 pp penalty fell to 29.2 pp; Kev 9B: a 2.83 pp penalty became a 1.26 pp gain).",
+  "page": "6",
+  "quote": "In Gemini 3.1 Pro, tagging the target listing “Platform Sponsor” under platform delegation reduces its choice share from 54.2% (271 of 500) to 25.0% (125 of 500), a sponsorship penalty of 29.2 percentage points compared to 50.2 points under consumer delegation."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "In Kev 9B, naming the platform as principal turned the sponsorship penalty into a small preference for the sponsored listing.",
+   "page": "6",
+   "quote": "Likewise, in Kev 9B, platform delegation reverses the effect of sponsorship."
+  },
+  {
+   "claim": "The role-induced bias replicated in all five additional decision models (Jev 1.14, Liquid D1-Ultra, Mercury Decide, Microsoft Decision 1, StartLux 27B).",
+   "page": "7",
+   "quote": "the Principal × Sponsorship interaction is positive and significant in every model (β from 0.104 to 0.641, all p ≤ .008)."
+  },
+  {
+   "claim": "Using the stricter label 'Sponsored' instead of 'Promoted' did not remove the bias in either model family.",
+   "page": "8",
+   "quote": "Finally, stricter disclosure wording (“Sponsored” rather than “Promoted”) does not eliminate the sponsorship bias."
+  },
+  {
+   "claim": "Telling the platform-delegated agent to act in the traveler's best interest over-corrected the penalty in the decision model.",
+   "page": "9",
+   "quote": "First, as observed in Kev 9B, prompt-level mitigation can over-correct the sponsorship penalty."
+  },
+  {
+   "claim": "LoRA fine-tuning Kev 9B on synthetic non-hotel data to match its consumer-delegated distribution removed the bias zero-shot on hotels.",
+   "page": "9",
+   "quote": "consumer-aligned fine-tuning eliminates sponsorship bias under platform delegation without over-correcting the sponsorship penalty."
+  },
+  {
+   "claim": "Kev 9B, used as a Likert judge of LLM reasoning traces, agreed best with a human coder among six open-weight candidates.",
+   "page": "6",
+   "quote": "ICC(2, 1) = 0.959, Pearson r = .964, MAE = 0.450"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation is limited to hotel booking.",
+   "page": "10",
+   "quote": "our primary evaluation benchmarks focused on hotel booking"
+  },
+  {
+   "text": "Price and review quality were held equal, so willingness-to-pay trade-offs were not measured.",
+   "page": "10",
+   "quote": "our experiments held price and review quality equal between the target and competitor listings to isolate the sponsorship penalty ceteris paribus."
+  },
+  {
+   "text": "Reasoning-trace skepticism is not treated as a causal mechanism.",
+   "page": "11",
+   "quote": "We therefore interpret expressed skepticism as a temporally prior, human-validated process signal rather than a causal mechanism"
+  }
+ ],
+ "failure_modes_found": [
+  "role-induced bias: naming the deploying platform as principal reduces the penalty on sponsored listings without any instruction to favor advertisers",
+  "sensitivity to disclosure wording and attribution ('by the platform' amplifies bias)",
+  "prompt-level mitigation over-corrects the penalty in a decision model and perturbs other preferences",
+  "large spread in sponsorship penalty across decision models (about 3 to 45 pp)",
+  "small decision models as judges fail (Kev 0.8B near-zero agreement; Nemotron out-of-range ratings)"
+ ],
+ "notes_for_review": "One of few studies that audits closed-API and open-weight decision models side by side with generative LLMs on the same controlled task, plus a LoRA fine-tune of a decision model as a fix. Statistics are thorough (fixed effects, clustered SEs, bootstrap CIs, wording and reasoning-effort checks, data and code on OSF), but it is a single synthetic hotel task and not yet peer reviewed. For Kev 9B the effects are small in probability terms (2.83 pp penalty; KL gains of 0.0013 vs 0.0026 bits), and Kev 9B is both a studied subject and the judge of Gemini traces, validated against only one human coder on 60 traces. The fine-tuning fix was tested on Kev 9B only; the supplied text was cut off partway through appendix table W22."
+}

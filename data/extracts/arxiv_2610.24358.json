@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.24358",
+ "title": "DKnown-Jev: Fine-Tuning and Evaluation of a JEV-Style Model for Tasks Involving Normative Knowledge",
+ "authors": [
+  "Qi Li",
+  "Jianjun Xu",
+  "Pingtao Wei"
+ ],
+ "date": "2026-10-17",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "DKnown-Jev 2B (A1: 1 epoch, A2: 2 epochs)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "DKnown-Jev 27B (B1: 1 epoch, B2: 2 epochs)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Jev (commercial)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "normative knowledge / RAG evidence selection (policy and public-service questions)",
+ "tasks_benchmarks": [
+  "In-house AE/NE normative-usability paragraph classification test set (1,120 human-verified examples: 378 AE, 742 NE; policy and public-service questions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "The 27B one-epoch DKnown-Jev configuration reaches 98.75% accuracy and 98.60% macro-F1 on 1,120 test examples, 6.07 and 6.76 points above commercial Jev.",
+  "page": "7",
+  "quote": "B1 achieves the highest accuracy and macro-F1, at 98.75% and 98.60%, exceeding Jev by 6.07 and 6.76 percentage points, respectively."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Similarity-based ranking alone can treat topically relevant but inapplicable paragraphs as answer support.",
+   "page": "2",
+   "quote": "Similarity-only ranking can mistake apparently relevant content for valid answer support."
+  },
+  {
+   "claim": "The model scores each candidate class definition with a shared scalar head instead of generating the answer token by token.",
+   "page": "4",
+   "quote": "Instead of using the original vocabulary output head to generate classification answers token by token, scoring directly computes the match between each candidate and the task input."
+  },
+  {
+   "claim": "The scoring head is initialized from the difference of the base model's Yes and No output weight vectors.",
+   "page": "5",
+   "quote": "The weight w is initialized with the difference between the weight vectors for Yes and No in the base model’s original vocabulary output head, and b is initialized to zero."
+  },
+  {
+   "claim": "The 2B one-epoch model beats Jev by only two correct predictions, which the authors say is not a stable advantage.",
+   "page": "7",
+   "quote": "A1 achieves 92.86% and 92.18%, exceeding Jev by 0.18 and 0.33 points on this test set, but only makes two additional correct predictions, which is insufficient to establish a stable advantage."
+  },
+  {
+   "claim": "One training epoch gave higher aggregate scores than two epochs at both model scales.",
+   "page": "7",
+   "quote": "For these configurations and this test set, one epoch yields higher values on both aggregate metrics than two epochs at each scale."
+  },
+  {
+   "claim": "The 27B two-epoch model nearly never misses AE but wrongly accepts many NE paragraphs.",
+   "page": "7",
+   "quote": "B2 misses only 2 AE examples but classifies 63 NE examples as AE."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The epoch effect is not claimed to generalize.",
+   "page": "7",
+   "quote": "This observation cannot be directly generalized into a claim that increasing training epochs reduces performance."
+  },
+  {
+   "text": "2B vs 27B comparisons confound scale and model family.",
+   "page": "7",
+   "quote": "The 2B and 27B configurations differ in both parameter scale and model family, so these comparisons concern complete configurations."
+  },
+  {
+   "text": "Borderline paragraphs resembling definitions, rules or procedural steps remain hard to classify.",
+   "page": "8",
+   "quote": "The decision boundary remains challenging: when a paragraph provides content resembling a definition, rule, or procedural step,"
+  }
+ ],
+ "failure_modes_found": [
+  "AE/NE recall trade-off across configurations (B2 over-accepts NE as AE)",
+  "non-monotonic sensitivity to training epochs",
+  "small 2B gain over Jev within noise"
+ ],
+ "notes_for_review": "Applies a decision-head readout (shared scalar head over candidate definitions, initialized from Yes-minus-No weights, LoRA, CE plus 0.1 Brier loss) to binary evidence-usability classification for RAG over normative documents. Evidence is a single run on one private in-house test set of 1,120 examples, with no seeds, confidence intervals, released data or calibration measurement despite the Brier term in the loss. The only baseline is commercial Jev, whose base model and training are 'not publicly confirmed'; no generative LLM, encoder or retrieval-reranker baseline is reported. The 4.55-point gap between 27B one- and two-epoch runs suggests sizable run-to-run variance; vendor_affiliated is marked yes because the authors' company built the evaluated DKnown-Jev models, while their relation to Jev is not stated."
+}

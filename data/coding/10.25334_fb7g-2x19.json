@@ -1,0 +1,15 @@
+{
+ "key": "10.25334_fb7g-2x19",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "guardrail_filter"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

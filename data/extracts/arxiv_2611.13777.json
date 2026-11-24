@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.13777",
+ "title": "Omni-JEV: Text and Dual-Stream Speech Decisions",
+ "authors": [
+  "Shengzhou Kong"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Omni-JEV (Gaussian RLCD and categorical RLCD variants)",
+   "access": "own",
+   "params": "about 0.6B trainable (597,625,856 frontend + Thinker) plus frozen SenseVoice encoder",
+   "base_model": "own speech-to-speech checkpoint built on MiniMind-O (Qwen3-based Thinker, SenseVoice encoder)"
+  },
+  {
+   "name": "AudioJev (baseline)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "rl",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "full-duplex voice assistant turn and interruption control (speech and text, bilingual en/zh)",
+ "tasks_benchmarks": [
+  "Own bilingual five-action interaction corpus (listen/start/continue/stop/recover) with weak labels derived from BANKING77, MASSIVE, legacy turn text, Mini Speech Commands, MInDS-14, ESC-10, Intelligent Wakeup, FD_data_v2/v3, SmoothConv",
+  "Historical Text JEV V7-B three-class development diagnostic (appendix)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Gaussian-RLCD Omni-JEV reaches 84.08% audio accuracy (76.00% macro-F1) and 96.55% text accuracy (80.56% macro-F1) on its own weak-label test split. The best external zero-shot full-test audio baseline reaches 51.50% accuracy.",
+  "page": "1",
+  "quote": "Gaussian Omni-JEV achieves test accuracies of 84.08% for audio and 96.55% for text."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Both fine-tuned Omni-JEV variants beat all external full-test systems on the aggregate scores. The external systems were zero-shot and got only user audio.",
+   "page": "11",
+   "quote": "Both adapted endpoints score higher than the external full-scope systems on these aggregates under this protocol."
+  },
+  {
+   "claim": "The authors say the ranking reflects differences in task adaptation and inputs, so it does not show that the architecture is better.",
+   "page": "11",
+   "quote": "Because adaptation and available inputs differ, this is a task-level comparison rather than evidence of an equal-input architectural advantage."
+  },
+  {
+   "claim": "Categorical Choice RLCD gives better probability quality than Gaussian RLCD on both modalities, while accuracy is nearly equal.",
+   "page": "11",
+   "quote": "Relative to Gaussian, Brier error is lower by 10.96% on audio and 5.93% on text, computed from unrounded aggregates."
+  },
+  {
+   "claim": "Neither RLCD variant wins on every metric: Gaussian has higher audio macro-F1, while categorical has higher text macro-F1 and lower Brier error and NLL.",
+   "page": "13",
+   "quote": "Gaussian has higher audio macro-F1; categorical has higher text macro-F1 and lower Brier error and NLL in both modalities."
+  },
+  {
+   "claim": "Performance varies a lot by source. Isolated speech commands score near ceiling, while conversational SmoothConv scores much lower.",
+   "page": "12",
+   "quote": "on Mini Speech Commands, versus 78.41% and 55.26% on SmoothConv."
+  },
+  {
+   "claim": "Step-Audio2-mini's scores partly reflect whether it followed the output format, because invalid answers count as errors.",
+   "page": "11",
+   "quote": "Step-Audio2-mini’s 12,941 parser-invalid answers count as failures, so its score also reflects compliance with the decision format."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "One training seed was used, and the test set was inspected during diagnosis.",
+   "page": "13",
+   "quote": "The results use one training seed, and the test set has been inspected during diagnosis."
+  },
+  {
+   "text": "The study does not isolate the gains from waveform input, separate role spans or STS initialization, and it does not compare against SFT alone.",
+   "page": "13",
+   "quote": "The offline results characterize learning under this formulation; they do not isolate gains from waveform input, separate roles, or STS initialization."
+  },
+  {
+   "text": "Latency and closed-loop behaviour were not measured.",
+   "page": "13",
+   "quote": "synchronization, acoustic echo robustness, latency, and multi-turn utility remain unmeasured here."
+  }
+ ],
+ "failure_modes_found": [
+  "low macro-F1 on conversational interruption data (SmoothConv 55% macro-F1)",
+  "very rare recover action (17 audio test examples)",
+  "worse probability quality (Brier, NLL) under the Gaussian RLCD variant",
+  "external zero-shot audio LLMs perform poorly on audio actions and some produce many parser-invalid answers",
+  "labels are weak and come from an LLM teacher (DeepSeek) and rules; mono overlap mixes the two voices"
+ ],
+ "notes_for_review": "This is an own ~0.6B speech+text decision model. It reads candidate-token logits from the LM head in one pass and is trained with SFT and then one of two RLCD variants (Gaussian-logit vs categorical Choice), so the paper compares RL objectives directly. Evidence is limited: one seed, a self-built weak-label corpus with a test set inspected during diagnosis, and external baselines that are zero-shot with fewer inputs. The authors themselves describe the comparison as task-level, not architectural. Data, weights and code are not released, and no SFT-only ablation, option-order test or latency measurement is reported."
+}

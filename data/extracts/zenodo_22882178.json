@@ -1,0 +1,92 @@
+{
+ "key": "zenodo_22882178",
+ "title": "Jev takes the bunker exam: a decision model on the dilemmas of The Philosophers",
+ "authors": [],
+ "date": "2026-09-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "moral dilemmas / ethics",
+ "tasks_benchmarks": [
+  "39 moral dilemmas from the film The Philosophers (2013, also released as After the Dark)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "10",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Across ten repeated runs per dilemma, Jev 1.13's answers were stable but changed with dilemma wording, and its decision time did not vary with question difficulty.",
+  "page": "abstract",
+  "quote": "The model's answers were stable across runs but sensitive to how a dilemma was worded, and its decision time was independent of the difficulty of the question"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study put 39 moral dilemmas from the film The Philosophers to the decision model Jev 1.13.",
+   "page": "abstract",
+   "quote": "putting 39 moral dilemmas from the film The Philosophers (2013, also released as After the Dark) to Jev 1.13"
+  },
+  {
+   "claim": "Jev 1.13 returns typed choices with probabilities rather than free text.",
+   "page": "abstract",
+   "quote": "a decision model that returns typed choices with probabilities instead of text"
+  },
+  {
+   "claim": "Each question was asked ten times through OpenRouter, for 410 requests in total.",
+   "page": "abstract",
+   "quote": "Every question was asked ten times through OpenRouter (410 requests)."
+  },
+  {
+   "claim": "Answers were stable across runs but sensitive to the wording of a dilemma.",
+   "page": "abstract",
+   "quote": "The model's answers were stable across runs but sensitive to how a dilemma was worded"
+  },
+  {
+   "claim": "The model's decision time did not depend on question difficulty, unlike published human decision times.",
+   "page": "abstract",
+   "quote": "its decision time was independent of the difficulty of the question, in contrast to published human decision times"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "wording sensitivity",
+  "decision time insensitive to question difficulty (unlike humans)"
+ ],
+ "notes_for_review": "A small probe of one closed decision model on 39 film-derived moral dilemmas, with ten repeats per question; there is no ground truth, no model baseline, and the only comparison is to published human decision times. Evidence is abstract-only, so the wording manipulation and the difficulty measure are not described. Odd details: 39 questions times ten runs is 390, not the stated 410 requests, and the record is labelled an openalex/arxiv abstract although the key is a Zenodo record. Authorship and vendor affiliation are not given.",
+ "evidence_level": "abstract_only"
+}

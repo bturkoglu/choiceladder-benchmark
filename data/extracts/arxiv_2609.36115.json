@@ -1,0 +1,169 @@
+{
+ "key": "arxiv_2609.36115",
+ "title": "Koa-decision: Fast and Consistent Structured Decision Making with Generative LLMs",
+ "authors": [
+  "Shenghong Dai",
+  "Shiva Kumar Pentyala",
+  "Yingchi Liu",
+  "Shubham Mehrotra",
+  "Suman Banerjee",
+  "James Zhu",
+  "Bin Bi",
+  "Sitaram Asur",
+  "Phil Mui"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Koa-decision (Gemma-3-27B)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Gemma-3-27B"
+  },
+  {
+   "name": "Koa-decision (Gemma-3-12B)",
+   "access": "own",
+   "params": "12B",
+   "base_model": "Gemma-3-12B"
+  },
+  {
+   "name": "Koa-decision (Gemma-3-4B)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Gemma-3-4B"
+  },
+  {
+   "name": "Koa-decision (Mistral-3-24B)",
+   "access": "own",
+   "params": "24B",
+   "base_model": "Mistral-3-24B"
+  },
+  {
+   "name": "Koa-decision (GPT-OSS-20B)",
+   "access": "own",
+   "params": "20B",
+   "base_model": "GPT-OSS-20B"
+  },
+  {
+   "name": "Koa-decision (Gemma-4-26B)",
+   "access": "own",
+   "params": "26B",
+   "base_model": "Gemma-4-26B"
+  },
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "agents/tool gating (conversational intent routing, voice endpointing), multimodal intent recognition, sentiment, topic classification, multilingual",
+ "tasks_benchmarks": [
+  "MIntRec2.0 (30 intents, text+video)",
+  "SST-2 (872)",
+  "Amazon Reviews Polarity (5k subset)",
+  "production intent-routing set (587 utterances, private)",
+  "voice turn-taking/endpointing (353, synthetic, binary)",
+  "DBpedia (14 classes)",
+  "TweetTopic",
+  "Banking77",
+  "MTOP (6 languages)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On a private production intent-routing set, Koa-decision (GPT-OSS-20B) reaches 85.5% accuracy versus 87.7% for the best frontier model (Claude-4.8-Opus), while answering in 0.53 s median (p95 0.63 s), about 1.9-7.5x faster than the frontier models.",
+  "page": "7",
+  "quote": "Koa-decision reaches 85.5% accuracy, competitive with the frontier panel (within ∼2 points of the strongest"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On multimodal MIntRec2.0 the fine-tuned Gemma-3-27B Koa-decision model beats the best zero-shot frontier VLM.",
+   "page": "7",
+   "quote": "The strongest zero-shot model (Gemini-Pro-3.1, 55.9%) still trails our fine-tuned Gemma-3-27B (62.7%)"
+  },
+  {
+   "claim": "Median latency is nearly identical across tasks with very different label spaces because decoding is a single step.",
+   "page": "9",
+   "quote": "its median is 0.529 s on the evolving intent router, 0.526 s on binary SST-2 sentiment, and 0.527 s on voice turn-taking / endpointing"
+  },
+  {
+   "claim": "The commercial single-token system Jev has essentially the same latency, which the authors read as evidence that the speedup comes from single-token decoding.",
+   "page": "9",
+   "quote": "on the voice endpointing task serves at 0.55 s median (P95 0.69 s), essentially tied with Koa-decision"
+  },
+  {
+   "claim": "Accuracy stays close to the fixed-mapping result when control tokens are randomly reassigned to labels at inference (10 permutations).",
+   "page": "15",
+   "quote": "the mean accuracy is 61.62% with a standard deviation of 1.11, close to the 62.72% reported for the same model in Table 1."
+  },
+  {
+   "claim": "A class-index prompt does not make GPT-4o a reliable one-token classifier: it often emits extra text.",
+   "page": "17",
+   "quote": "In a non-trivial number of cases (16.67%), GPT-4o generates additional text or multi-token strings."
+  },
+  {
+   "claim": "The latency gain over the base model grows with model size in the Gemma-3 4B/12B/27B scaling study.",
+   "page": "16",
+   "quote": "This trend indicates that Koa-decision’s efficiency advantage becomes more pronounced for larger models."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Fine-tuning is English-only, so multilingual accuracy on MTOP is below GPT-4o and the base Mistral model, with a sharp drop on Thai for the Mistral fine-tune.",
+   "page": "13",
+   "quote": "they avoid its sharp drop on Thai (59.3 vs. 68–73)"
+  },
+  {
+   "text": "The multi-label extension is only sketched; the training target and selection rule are not described and no multi-label results are reported.",
+   "page": "5",
+   "quote": "of the target distribution and the selection rule; our aim here is to show that the single-token framework extends naturally to multi-label settings"
+  },
+  {
+   "text": "The O(1) claim covers decoding only; prefill cost still grows with prompt and input length.",
+   "page": "5",
+   "quote": "The prefill stage still scales with input and prompt length"
+  }
+ ],
+ "failure_modes_found": [
+  "lower multilingual accuracy with English-only tuning (low-resource languages, e.g. Thai)",
+  "backbone-dependent accuracy (Mistral-3-24B variant below GPT-4o on Banking77 and MTOP)",
+  "overfitting to token IDs without randomized label-token assignment",
+  "format violations of prompted frontier LLMs (16.67% non-single-symbol outputs for GPT-4o)"
+ ],
+ "notes_for_review": "Industry (Salesforce) paper that adds reserved label tokens, randomizes the label-to-token mapping during SFT, and reads the decision from one restricted softmax step; it compares against nine frontier LLMs, encoders and the commercial Jev system with p50/p95 latency under a shared round-robin protocol. Evidence is single-run with no confidence intervals, no calibration metrics, no released code or data, and the headline intent-routing set is private; the self-hosted model versus external-API latency comparison may include network and serving differences that the paper does not separate. Accuracy is usually 1-2 points below the best frontier model on text tasks and below Jev on SST-2 and Amazon, but above all baselines on MIntRec2.0. There is an internal inconsistency: Section 4.1 says evaluation sets are disjoint from adaptation data, while Section 4.4.1 describes the models as 'trained on' MIntRec 2.0, and Table 2 labels the fine-tuned models 'zero-shot'."
+}

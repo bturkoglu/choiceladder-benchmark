@@ -1,0 +1,167 @@
+{
+ "key": "arxiv_2610.37732",
+ "title": "ThinkJev: One Thought, Every Budget for Calibrated Typed Decisions",
+ "authors": [
+  "Xiaolu Ding",
+  "Kai Yang",
+  "Dongdong Liu"
+ ],
+ "date": "2026-10-27",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "ThinkJev (own cascade) on Qwen3.5-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "ThinkJev (own cascade) on Qwen3.5-9B",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "ThinkJev (own cascade) on Qwen3.5-27B",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.5-27B"
+  },
+  {
+   "name": "ThinkJev (own cascade) on Qwen3.8-27B",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Jev 1.13.0 (JevBench's published outcomes only, not run by the authors)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev, djev, SemIf (Qwen3.5-4B), reflex-27b (JevBench's published outcomes only)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "general (intent routing, escalation detection, NLI, typed business decisions, multiple-choice reasoning, generated multi-step decisions, chess)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150 (intent and escalation)",
+  "WANLI",
+  "SemIf authored examples",
+  "Every judgments",
+  "typed-decisions dataset (LocalLLaMA)",
+  "BIG-Bench Hard",
+  "MMLU-Pro",
+  "GPQA Diamond",
+  "SuperGPQA",
+  "MuSR",
+  "own generated multi-step families (en/zh, 4 levels)",
+  "hard200 fixture",
+  "Lichess puzzles",
+  "JevBench public items (231)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 8359 test decisions, Qwen3.5-27B scores 62.2% answering directly and 82.7% always thinking; the confidence gate reaches 81.6% with 81% of the thought tokens, and the anytime policy reaches 81.6% with 72%.",
+  "page": "10",
+  "quote": "the gate reaches 81.6% with 1511 thought tokens per decision, 81% of what always thinking spends; the anytime policy reaches 81.6% with 1344 (72%)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The pre-set savings criterion (within 1.5 points of always thinking while escalating at most 50%) failed on all four models, because the gate escalates 60.6% to 75.1% of decisions.",
+   "page": "10",
+   "quote": "The savings criterion fails on every model."
+  },
+  {
+   "claim": "The single-pass option readout depends on option position: under some cyclic shift its top option changes on 37.5% of test decisions.",
+   "page": "11",
+   "quote": "The single read is fragile: its most probable option changes under some cyclic shift on 37.5% of test decisions (55.9% on Qwen3.5-4B)."
+  },
+  {
+   "claim": "Raw answer logits become more overconfident as the thought gets longer, so each thinking budget needs its own calibration temperature.",
+   "page": "13",
+   "quote": "the longer the model has thought, the more its raw confidence overstates its accuracy, and one temperature cannot serve every budget."
+  },
+  {
+   "claim": "The Learn-then-Test risk bound was exceeded on Qwen3.8-27B at the 10% target, and the authors report it as a violation.",
+   "page": "14",
+   "quote": "On Qwen3.8-27B the threshold accepts decisions at all four targets, but at the 10% target the realized risk is 10.5% [9.5, 11.7]%, above the target."
+  },
+  {
+   "claim": "No escalation policy, whether a confidence gate or a pre-router, captures half of the oracle's gain over random escalation.",
+   "page": "15",
+   "quote": "the best normalized area is 0.491 on Qwen3.5-27B, so no policy captures even half of the oracle’s advantage over random escalation."
+  },
+  {
+   "claim": "On JevBench (an exploratory check), the Qwen3.5-27B gate cannot be distinguished in accuracy from the DeepSeek V4.1 Flash or GPT-5.6 Luna thinking APIs.",
+   "page": "17",
+   "quote": "Qwen3.5-27B’s gate cannot be told apart from either (p = 0.754 and p = 1.000), nor can Qwen3.8-27B’s (226; p = 1.000 and p = 1.000)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one thought is sampled per decision, so System 2 accuracy and the anytime curve carry sampling noise.",
+   "page": "18",
+   "quote": "System 2 is sampled once per decision, so its accuracy and every anytime point carry sampling noise that a second seed would reduce."
+  },
+  {
+   "text": "Temperatures and thresholds are fit on in-domain dev data and are not expected to transfer to other domains.",
+   "page": "18",
+   "quote": "They are not expected to transfer across domains, and a deployment needs labeled decisions from its own domain."
+  },
+  {
+   "text": "Jev was never run on the authors' test set. The only Jev comparison uses JevBench's published measurements.",
+   "page": "18",
+   "quote": "We did not call Jev’s API, so Jev is not evaluated on our test set."
+  }
+ ],
+ "failure_modes_found": [
+  "option-position sensitivity of single-pass readout",
+  "raw-logit overconfidence growing with thought length (miscalibration without per-budget temperature)",
+  "confidence gating targets where System 1 is wrong, not where thinking helps",
+  "thinking breaks some correct answers (260 on Qwen3.5-27B)",
+  "risk-guarantee violation at 10% target on Qwen3.8-27B",
+  "no System 1 acceptance at strict risk targets on smaller models",
+  "little thinking gain on chess and the typed-decisions dataset despite high escalation"
+ ],
+ "notes_for_review": "The paper builds a training-free fast/slow cascade inside one hybrid-thinking open model. It reads option-letter logits after an empty thought and after a sampled thought on a shared KV-cache prefix, and adds a Learn-then-Test risk bound for direct answers. Evaluation is broad (8359 held-out test decisions, four models) with group bootstrap CIs, McNemar tests and an option-rotation check, and the authors report their own failed criteria openly. The success criteria were fixed before the runs, but there is no registered protocol. Weak points: one sampled thought per decision; the JevBench comparison is post hoc and exploratory and uses third-party measurements for Jev and the APIs; the typed-decisions labels come from a teacher model. Contribution 1 also names Qwen3.8-27B as an exception to the risk claim."
+}

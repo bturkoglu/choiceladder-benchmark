@@ -1,0 +1,196 @@
+{
+ "key": "arxiv_2610.27099",
+ "title": "A general-purpose System One decision model for clinical records",
+ "authors": [
+  "Andrew Zhang",
+  "Trinh T.L. Vuong",
+  "Sophia J. Wagner",
+  "Dongmin Bang",
+  "Tong Ding",
+  "Yuchang Su",
+  "Mary Cipperman",
+  "Christina S. Chen",
+  "Judith Lefkes",
+  "Ramin Kahidi",
+  "Ming Y. Lu",
+  "Caiwei Tian",
+  "Tianhao Luo",
+  "Jingnan Ma",
+  "Rowland Pettit",
+  "Long Phi Le",
+  "Faisal Mahmood"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "CS1-4B (Clinical System One)",
+   "access": "own",
+   "params": "4.2B",
+   "base_model": "Decision 2.0 Nox-4B (Qwen3.5 hybrid)"
+  },
+  {
+   "name": "Decision 2.0 family (Kai-0.6B, Eos-0.8B, Sol-2B, Nox-4B, Lux-9B, Vega-27B)",
+   "access": "open_weights",
+   "params": "0.6B-27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "pplx-decider-v1-27b",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "BioDecision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "MedDecider-9B and MedDecider-27B",
+   "access": "open_weights",
+   "params": "9B and 27B",
+   "base_model": "Qwen3.5-9B and Qwen3.8-27B"
+  },
+  {
+   "name": "TypeSafe Jev (hosted)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MGBQA-1M (28 tasks, 963,408 held-out MGB patients)",
+  "MIMIC-IV / eICU-CRD / EHRSHOT Timelines, Composite and Prognosis sets",
+  "MedAgentBench records",
+  "BRIE (regenerated)",
+  "MIMIC-IV-Ext-Apixaban-Trial-Criteria",
+  "EHRNoteQA",
+  "LongHealth",
+  "MIMIC-III phenotypes",
+  "MIMIC-CXR-VQA (report text)",
+  "ReXVQA (report text)",
+  "TCGA pathology reports",
+  "HISTAI",
+  "MIPA",
+  "van Aken assertion detection",
+  "Sentence-attribution faithfulness on 200 MIMIC-IV note-question pairs",
+  "Trial screening: 17 ClinicalTrials.gov trials on 1,000 MIMIC-IV patients"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 963,408 held-out MGB patients CS1-4B beat open decision models up to 27B on 13 of 14 non-teacher-keyed tasks; on 21 public sets it averaged 86.7 vs 88.6 for Vega-27B while running 6.4 times faster.",
+  "page": "1",
+  "quote": "On 963,408 held-out patients, CS1-4B outperformed open decision models up to 27 billion parameters on 13 of 14 tasks scored independently of its training teacher."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the 21 external public data sets CS1-4B averaged slightly below the strongest 27B open decision model but was 6.4 times faster.",
+   "page": "5",
+   "quote": "Averaged over the six task types, CS1-4B scored 86.7, against 81.7 for its initialization, Nox-4B, and 88.6 for Vega-27B, the strongest open model, while answering 6.4 times faster;"
+  },
+  {
+   "claim": "Answering 40 questions about one note in a single pass took 1.80 s for CS1-4B against 11.54 s for Vega-27B on one GB10 GPU.",
+   "page": "3",
+   "quote": "CS1-4B answered 40 questions about a 2,900-token note in 1.80 s, against 11.54 s for Decision 2.0 Vega-27B (6.4 times faster);"
+  },
+  {
+   "claim": "Raw calibration on human-keyed public sets was better than its initialization but worse than JEV-27B and Clef.",
+   "page": "5",
+   "quote": "Pooled over five human-keyed public benchmarks (14,756 items), its ECE was 0.029, about half that of Nox-4B (0.058), but above that of JEV-27B (0.010) and Clef (0.024)"
+  },
+  {
+   "claim": "Absolute outcome risks did not transfer, but one log-odds shift per outcome fixed calibration.",
+   "page": "5",
+   "quote": "reduced the calibration error to 0.014 and the Brier score from 0.182 to 0.110"
+  },
+  {
+   "claim": "Sentence-level attribution is faithful: removing the top three sentences flips answers far more often than random removal.",
+   "page": "7",
+   "quote": "Removing the three highest-ranked sentences changed the model’s answer in 41% of cases when ranked by necessity and 59% when ranked by sufficiency, compared with 1% for randomly selected sentences."
+  },
+  {
+   "claim": "In trial screening the GLM-5.3 + CS1-4B harness ranked patients much better than BM25 and used 690 times fewer LLM tokens than an LLM reading every record.",
+   "page": "12",
+   "quote": "Our pipeline achieved a mean nDCG@20 of 0.64, significantly outperforming standard BM25 keyword search, which scored just 0.11."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Trial-ranking grades come from the same LLM that wrote the questions and keyed note-only criteria; judge consistency is not agreement with clinicians.",
+   "page": "12",
+   "quote": "These grades are judgements by the same LLM (GLM-5.3) that wrote the questions and keyed the note-only criteria, and LLM judges can favour their own outputs"
+  },
+  {
+   "text": "Public benchmark records may have been in the open models' (and Nox-4B's) training data.",
+   "page": "5",
+   "quote": "we cannot exclude that the published benchmarks, or the records on which any of the sets are based, were seen in their training"
+  },
+  {
+   "text": "Not validated prospectively; intended only with a human in the loop.",
+   "page": "13",
+   "quote": "CS1 is a tool for research, operations and review with a person in the loop, has not been validated prospectively and must not make autonomous decisions about individual patients."
+  }
+ ],
+ "failure_modes_found": [
+  "absolute risk miscalibration under site transfer (mean predicted 0.39 vs observed 0.19)",
+  "weaker than 27B open models on most public note and report sets and on clinical-definition sets",
+  "model-written keys diverge from human annotation (phenotype agreement 90.6%)",
+  "agent answers with omissions, overstated progression and errors inherited from aggregation (cysts misread as masses, wrong document count)",
+  "single-sentence attribution fails for redundant or distributed evidence",
+  "possible LLM-judge self-preference in trial ranking",
+  "slightly lower than full-record LLM on note-only trial criteria (0.766 vs 0.796)"
+ ],
+ "notes_for_review": "A 4.2B decision model fully fine-tuned from Decision 2.0 Nox-4B on 12.4M institutional QA pairs, mixing teacher logit readouts (GLM-5.3-Flash, averaged over option rotations) with rule and outcome labels. It shows strong gains on private held-out MGB data but trails 27B open models on public data, especially on notes and reports. The latency comparison runs the Decision 2.0 models through unoptimized released code, and the authors note that part of the speedup comes from inference code. The trial-screening and chart-QA evaluations rely on one LLM for keys and judging, the worked examples are single runs, and the code and weights are not yet released."
+}

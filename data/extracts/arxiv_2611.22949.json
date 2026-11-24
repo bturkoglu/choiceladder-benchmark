@@ -1,0 +1,178 @@
+{
+ "key": "arxiv_2611.22949",
+ "title": "Can Decision Models Replace LLMs in Real-World Contact Center Classification and Judging Tasks?",
+ "authors": [
+  "Md Tahmid Rahman Laskar",
+  "Xue-Yong Fu",
+  "Shashi Bhushan TN"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JEV 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6-Luna-Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev-Flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "lev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "contact center / customer support (classification and LLM-as-judge)",
+ "tasks_benchmarks": [
+  "Call Outcome (524 calls, 30 labels)",
+  "Purpose of Call (173 calls, 30 labels)",
+  "Quality Assurance (187 calls, 1,036 Yes/No questions)",
+  "Procedural Step (263 calls, 2,938 Yes/No questions)",
+  "Intent classification (762 utterances, 4-21 options + no intent)",
+  "RAG document selection (485 conversations, 3 articles or none)",
+  "Agent Workflow Judge (8,600 AI-agent conversations, 5-way verdict + 5 rubric ratings)",
+  "Generated Response Judge (957 response pairs, pointwise 1-5 ratings and pairwise preference in both orders)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The best decision model (Gemini-Decision-1) averaged 76.2% accuracy over six classification tasks versus 78.6% for Qwen-3.8-27B and 77.4% for Gemini-3.8-Flash, while the best decision-model judge reached 0.52 overall agreement versus 0.60 for the best generative judge.",
+  "page": "1",
+  "quote": "can match the performance of frontier LLMs"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Most decision models rarely choose the no-answer option; eight of nine correctly handle only 6-27% of no-intent requests, while Gemini-Decision-1 handles 86.8%.",
+   "page": "6",
+   "quote": "rectly classify only 6–27% of no intent requests,"
+  },
+  {
+   "claim": "Confidence of decision models predicts correctness; on Intent, JEV reaches 97.1% accuracy on predictions with p >= 0.9 versus 78.7% overall.",
+   "page": "6",
+   "quote": "97.1% accuracy at p ≥ 0.9, compared with 78.7%"
+  },
+  {
+   "claim": "Strong decision models agree reasonably with reference judges on pointwise ratings but poorly on pairwise preference.",
+   "page": "4",
+   "quote": "from 0.44 to 0.60, but pairwise κ ranges from 0.19"
+  },
+  {
+   "claim": "Decision-model judges show position bias: GPT-6-Luna-Decisions and Gemini-Decision-1 pick the first position in both orders for 45.6% and 26.1% of pairs.",
+   "page": "6",
+   "quote": "45.6% and 26.1% of pairs, consistently selecting"
+  },
+  {
+   "claim": "Judging quality drops sharply with scale: 9B decision models keep less than half the agreement of their 27B counterparts.",
+   "page": "4",
+   "quote": "agreement of their 27B counterparts: 0.18 vs. 0.45"
+  },
+  {
+   "claim": "JEV is the cheapest judge at $0.10 per 1,000 judgments, but its pairwise kappa is lower than that of the generative judges.",
+   "page": "6",
+   "quote": "at $0.10 per 1,000 judgments, versus $0.22"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The study is offline and measures no live customer outcomes.",
+   "page": "7",
+   "quote": "Our study is offline and measures no live customer"
+  },
+  {
+   "text": "Call-level labels have undocumented annotation, and the Intent utterances are synthetic.",
+   "page": "7",
+   "quote": "umented, and the Intent utterances are synthetic."
+  },
+  {
+   "text": "The confidence analysis is retrospective and uses a fixed threshold.",
+   "page": "7",
+   "quote": "The confidence analysis is retrospective and uses a"
+  }
+ ],
+ "failure_modes_found": [
+  "low abstention recall (rarely choose no-answer / none-relevant option)",
+  "confident errors on no-intent requests (12 of JEV's 14 confident Intent errors)",
+  "position bias in pairwise judging",
+  "sharp loss of judging quality at 9B and 4B scale",
+  "confidence weakly predicts pairwise judging correctness (AUROC 0.57-0.66)",
+  "low confident coverage on hard tasks (14-28% on Call Outcome)"
+ ],
+ "notes_for_review": "Zero-shot comparison of nine decision models with thirteen generative LLMs on eight proprietary contact-center tasks, with abstention, confidence-routing, position-bias, cost and latency analyses. Classification uses stored operational labels of undocumented quality and synthetic intent utterances; judging is scored only against two LLM reference judges (GPT-6.1-Sol, Claude-Sonnet-5.5), not human labels. No CIs, significance tests, repeated runs, or released data/code; authors are from Dialpad, not a model vendor. Speed/cost is mixed: decision APIs are cheapest with accuracy similar to GPT-6-Luna on classification but below the best generative models, and cheaper judges are less accurate."
+}

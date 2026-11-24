@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2610.18780",
+ "title": "BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems",
+ "authors": [
+  "Xiaoguang Guo",
+  "Yaohao Long",
+  "Chuxu Zhang"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe, jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (failure attribution in LLM multi-agent systems)",
+ "tasks_benchmarks": [
+  "Who&When Hand-Crafted (Magentic-One)",
+  "Who&When Algorithm-Generated (CaptainAgent)",
+  "Who&When Pro Magentic-One",
+  "Who&When Pro DyLAN",
+  "Who&When Pro MetaGPT"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev for every judgment, BLADE reaches 57.6% macro step accuracy and 66.8% macro agent accuracy over 1,228 failed runs, 5.6 points above the best baseline step accuracy (All-at-once, 52.0%).",
+  "page": "8",
+  "quote": "With each subset weighted equally, BLADE achieves the highest macro-average accuracy for both step attribution (57.6%) and agent attribution (66.8%)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev answers each structured multiple-choice question with probabilities over fixed options, and questions on the same context are batched.",
+   "page": "5",
+   "quote": "Jev returns probabilities over these alternatives, with questions sharing the same context evaluated independently and batched into requests"
+  },
+  {
+   "claim": "Adding handoff audit findings raises step accuracy by 2.4 to 3.4 points on all four ablation subsets.",
+   "page": "8",
+   "quote": "Adding audit findings, however, improves step accuracy by 2.4–3.4 points across all four subsets."
+  },
+  {
+   "claim": "Dependency-guided auditing checks only 13–23% of the handoffs that exhaustive auditing checks and matches or beats it on three subsets.",
+   "page": "9",
+   "quote": "BLADE examines only 13–23% as many handoffs while matching or improving step accuracy on AG, Magentic-One, and DyLAN."
+  },
+  {
+   "claim": "Breach labels concentrate at the annotated decisive step on Magentic-One.",
+   "page": "9",
+   "quote": "on Magentic-One, 70% of audited handoffs entering that step are labeled breach, compared with 4% of those entering earlier steps."
+  },
+  {
+   "claim": "Paired task-cluster bootstrap 95% CIs for BLADE's macro step gain over each of the seven baselines exclude zero.",
+   "page": "14",
+   "quote": "All seven intervals lie above zero."
+  },
+  {
+   "claim": "The full pipeline costs about $1.9 in Jev inference across all 1,228 trajectories.",
+   "page": "10",
+   "quote": "The full BLADE pipeline has an estimated Jev inference cost of approximately $1.9 across all 1,228 trajectories at the published input-token rate."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one decision model (Jev) was used; other backbones were not tested.",
+   "page": "11",
+   "quote": "Evaluating other compatible decision models would help assess how the framework generalizes across backbones."
+  },
+  {
+   "text": "The evaluation covers only research benchmarks, not real-world workflows.",
+   "page": "10",
+   "quote": "broader evaluation on real-world workflows and additional task domains would further establish the generalizability of our findings."
+  },
+  {
+   "text": "Trajectories longer than the context limit are shortened, which can drop evidence.",
+   "page": "10",
+   "quote": "For trajectories exceeding the model’s context window, input shortening may omit useful evidence."
+  }
+ ],
+ "failure_modes_found": [
+  "dependency information alone gives inconsistent gains",
+  "low absolute step accuracy on natural failures (31.0% on Hand-Crafted)",
+  "context limit of 32k tokens forces truncation of long trajectories",
+  "benchmark metadata leaks injected-error locations (removed by the authors)"
+ ],
+ "notes_for_review": "This paper uses Jev as an off-the-shelf closed-API decision model. Each judgment (dependency, handoff-use label, decisive step) is a multiple-choice question answered with option probabilities. All eight attribution strategies run on the same Jev interface, so the comparison is between pipelines, not between decision models and generative LLMs or classifiers. As a result, it gives no direct evidence on whether a decision model beats other model types. The evidence is moderate: there are five public subsets and paired bootstrap CIs, but predictions come from a single run, there is no option-order test, and calibration is not measured. The only cost figure is an absolute $1.9; latency and cost are not compared with any alternative."
+}

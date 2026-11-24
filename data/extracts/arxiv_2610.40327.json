@@ -1,0 +1,116 @@
+{
+ "key": "arxiv_2610.40327",
+ "title": "Radiology Guideline-Derived Decision Graph for Efficient Clinical Decision Support",
+ "authors": [
+  "Xuewen Zhou",
+  "Zhen Chen"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev v1.13.0 (TypeSafe AI System One model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical (radiology guideline-based risk stratification and management)",
+ "tasks_benchmarks": [
+  "CUA 2023 renal cyst management (127 cases)",
+  "O-RADS US v2022 adnexal mass stratification (117 cases)",
+  "K-TIRADS 2021 thyroid nodule stratification (103 cases)",
+  "347 text cases curated from PMC-Patients-V2 and PubMed Central case reports",
+  "graph fidelity: node and rule precision against source guidelines"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 347 cases, guiding Jev with the guideline-derived decision graph raised its accuracy from 57.3% to 90.8%, above RAG+GPT-4o CoT (80.1%) and GDGraph+GPT-4o CoT (82.7%).",
+  "page": "1",
+  "quote": "GDGraph improves System One accuracy from 57.3% to 90.8%,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Without graph guidance, Jev reaches 57.3% overall accuracy, and only 35.0% on K-TIRADS.",
+   "page": "4",
+   "quote": "options, and their definitions (Direct Jev), Jev reaches 57.3%"
+  },
+  {
+   "claim": "GDGraph+Jev needs 0.79–1.62 s of online API time per case, compared with 6.16–7.15 s for RAG+GPT-4o CoT and 17.10–34.97 s for GDGraph+GPT-4o CoT.",
+   "page": "4",
+   "quote": "RAG+GPT-4o CoT (80.1%), while requiring 0.79–1.62 s per"
+  },
+  {
+   "claim": "The automatically built graphs reach 99.8% node precision and 96.4% rule precision on manual review against the source guidelines.",
+   "page": "3",
+   "quote": "achieve 99.8% overall node precision and 96.4% rule"
+  },
+  {
+   "claim": "For GPT-4o, unstructured retrieval beats graph guidance on O-RADS, but graph guidance is better on K-TIRADS.",
+   "page": "4",
+   "quote": "forms better on O-RADS (84.6% vs. 78.6%), graph guidance"
+  },
+  {
+   "claim": "Case descriptions were rewritten with an LLM to remove explicit diagnostic labels and reduce answer leakage.",
+   "page": "3",
+   "quote": "labels and reduce the risk of answer leakage. CUA evaluates"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "In 11 K-TIRADS cases, terms that look alike were confused, which activated a higher-risk branch because the node definitions did not contrast them.",
+   "page": "4",
+   "quote": "activating a higher-risk branch because node definitions did not"
+  },
+  {
+   "text": "Qualitative vascularity descriptions in O-RADS cases were mapped wrongly to node-level criteria.",
+   "page": "4",
+   "quote": "rors arose when mapping qualitative vascularity descriptions"
+  },
+  {
+   "text": "Radiological descriptions need normalizing and aligning with model representations across varied reports.",
+   "page": "4",
+   "quote": "highlight the importance of normalizing radiological"
+  }
+ ],
+ "failure_modes_found": [
+  "confusion between similar terms (ill-defined vs irregular margins) leading to over-triage",
+  "mapping qualitative descriptions to threshold-style node criteria",
+  "low direct (unguided) accuracy on multi-feature criteria (35.0% on K-TIRADS)"
+ ],
+ "notes_for_review": "This is a closed-API System One model (Jev) used as a node-level yes/no judge inside a decision graph that an LLM compiled from the guidelines. Traversal of the graph is deterministic. The gain comes mostly from the graph, since Direct Jev is only 57.3%. The evidence is a single run on 347 cases that the authors curated themselves. There are no confidence intervals or tests, and there is no calibration analysis, even though Jev outputs option probabilities. The baselines are only GPT-4o variants, with no fine-tuned classifier and no rules-only traversal. Labels were partly derived by applying the guideline criteria, which may favour a guideline-graph method. Graph construction used 'GPT-6-Luna' and case rewriting used 'GPT-6.1-sol'. Code is promised, not released."
+}

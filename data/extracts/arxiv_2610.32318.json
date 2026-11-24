@@ -1,0 +1,183 @@
+{
+ "key": "arxiv_2610.32318",
+ "title": "System One Models Are Not Better Rerankers",
+ "authors": [
+  "Michael Dinzinger",
+  "Kanishka Ghosh Dastidar",
+  "Michael Granitzer"
+ ],
+ "date": "2026-10-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.6B",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "Kev-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ranking"
+ ],
+ "domain": "information retrieval (passage reranking)",
+ "tasks_benchmarks": [
+  "TREC DL 2019",
+  "TREC DL 2020",
+  "TREC DL 2021",
+  "TREC DL 2022",
+  "TREC DL 2023",
+  "BEIR TREC-COVID",
+  "BEIR NFCorpus",
+  "BEIR SciFact",
+  "BEIR Touché",
+  "BEIR DBPedia"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "From 0.6B to 9B parameters, reranker fine-tunes of the same Qwen backbone beat the decision fine-tunes by 5.2 to 28.8 points nDCG@10 on average over ten collections (e.g. Prism-9B 59.0 vs. Clef-Flash 53.8); at 27B the two tie (Kev-27B 60.1 vs. own reranker 59.6).",
+  "page": "4",
+  "quote": "5.2 points nDCG@10 at Qwen3.5-9B (Prism-9B 59.0 vs. Clef-Flash"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The reranker fine-tune beats the decision fine-tune on every backbone from 0.6B to 9B, significantly on 48 of 60 reranker-collection pairs, and never significantly worse.",
+   "page": "4",
+   "quote": "significant on 48 of the 60 pairs of reranker fine-tune and collection,"
+  },
+  {
+   "claim": "Up to 9B, decision fine-tuning gives about the same ranking as asking the untuned chat model the same question.",
+   "page": "5",
+   "quote": "Up to 9B, the better mode of a decision fine-tune stays within −2.5"
+  },
+  {
+   "claim": "Asked whether a passage answers the query, decision fine-tunes from 4B up are better calibrated than the published reranker fine-tunes.",
+   "page": "5",
+   "quote": "better calibrated than the published reranker fine-tunes (Kev-8B"
+  },
+  {
+   "claim": "With S1Rank's looser question wording, calibration of almost every model gets worse, often two- to threefold, and the decision models lose their calibration advantage.",
+   "page": "6",
+   "quote": "calibrated, often by a factor of two or three (Jev joint: ECE 0.224"
+  },
+  {
+   "claim": "The closed Jev ranks about as well as 8B/9B reranker fine-tunes and the Set-Encoder.",
+   "page": "5",
+   "quote": "tunes of 8B and 9B (59.0 to 59.4) and the Set-Encoder (59.0). The"
+  },
+  {
+   "claim": "Scoring all 100 candidates jointly in one state helps only the largest models and hurts small ones badly.",
+   "page": "5",
+   "quote": "Joint scoring helps only the largest models."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only released models are compared, and the fine-tunes of a backbone differ in training data as well as objective, so the results describe currently available decision fine-tuning, not the unpublished RLCD method.",
+   "page": "7",
+   "quote": "a backbone differ in their training data as well as in their objective."
+  },
+  {
+   "text": "The own reranker fine-tunes at 9B and 27B were trained once with one recipe and no hyperparameter search.",
+   "page": "7",
+   "quote": "tunes at 9B and 27B, which were trained once, with one recipe and"
+  },
+  {
+   "text": "All decision models are at most a month old, so newer versions may change the picture.",
+   "page": "7",
+   "quote": "month old, and newer versions may change the picture; we release"
+  }
+ ],
+ "failure_modes_found": [
+  "calibration highly sensitive to question wording",
+  "joint-mode collapse for small models on long states (13k-40k tokens)",
+  "small untuned models say yes to almost everything (ECE 0.75)",
+  "Platt scaling fitted on MS MARCO base rate backfires on TREC DL",
+  "Laya does not improve over BM25"
+ ],
+ "notes_for_review": "Controlled comparison of decision fine-tuning versus plain reranker fine-tuning on the same six Qwen backbones (0.6B-27B), on shared BM25 top-100 candidates. Evidence is fairly strong: paired t-tests with Holm correction, a zero-shot subset, a question-wording ablation, reproduction checks, and public code and outputs. However, each model was run once, it is not peer-reviewed, and calibration was measured only on TREC DL. The calibration advantage of decision models depends on the prompt wording, and the authors note that RLCD itself is unpublished. Readout is set to 'other': every model returns P(yes) per binary question, in isolated or joint state mode, and the paper does not describe internal readout details for Kev/Clef/Jev."
+}

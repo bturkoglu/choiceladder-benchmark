@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.08879",
+ "title": "GeoJeV: Unified Spatial Probability for Training-Free Efficient Evidence Acquisition in Ultra-High-Resolution Remote Sensing",
+ "authors": [
+  "Xinyi Niu",
+  "Lingfeng Chen",
+  "Jiehua Zhang",
+  "Panhe Hu",
+  "Li Liu",
+  "Zhen Liu",
+  "Yongxiang Liu"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JeV (metask-jev-4b-policy-mix, Metask-JEV)",
+   "access": "open_weights",
+   "params": "4B (per model name; not stated in text)",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "remote sensing visual question answering (search control / evidence acquisition in ultra-high-resolution images)",
+ "tasks_benchmarks": [
+  "LRS-GRO",
+  "MME-RealWorld-RS",
+  "LRS-VQA"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using a frozen JeV model to steer region search raises Qwen3-VL-8B average accuracy over three UHR benchmarks by 5.32 pp (43.91% to 49.23%) at 1.12 extra seconds per question, and runs 7.8x faster than ZoomSearch.",
+  "page": "11",
+  "quote": "+5.32 pp over direct answering at 1.12 additional seconds per"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "At each search node a frozen JeV model gives a probability distribution over candidate image regions, used to rank, branch and stop the search instead of generated text decisions.",
+   "page": "1",
+   "quote": "region, a frozen JeV model produces a probability distribution"
+  },
+  {
+   "claim": "On MME-RealWorld-RS, GeoJeV raises Qwen3-VL-8B average accuracy from 41.94% to 52.79%.",
+   "page": "8",
+   "quote": "average accuracy of Qwen3-VL-8B from 41.94% to 52.79%"
+  },
+  {
+   "claim": "Against the generative-search baseline ZoomSearch, GeoJeV is 7.19 pp more accurate and 7.8x faster; WeaveEarth is 1.50 s faster per question but less accurate.",
+   "page": "9",
+   "quote": "It also outperforms ZoomSearch by 7.19 pp and achieves a 7.8× speedup. WeaveEarth is 1.50 seconds faster"
+  },
+  {
+   "claim": "In the ablation, ranking regions by JeV probabilities with fixed Top-2 branching gives most of the gain (+9.82 pp over direct answering on MME-RealWorld-RS).",
+   "page": "10",
+   "quote": "improves average accuracy by +9.82 pp over direct answering,"
+  },
+  {
+   "claim": "Adaptive branching via sparsemax over JeV scores gives the best accuracy among branching settings with fewer forward passes than the best fixed width.",
+   "page": "10",
+   "quote": "achieves the highest accuracy of 51.84% and uses 10.7% fewer"
+  },
+  {
+   "claim": "With LLaVA-OV-7B as answering model the gains are larger, up to +29.04 pp on MME-RealWorld-RS.",
+   "page": "9",
+   "quote": "+14.29 pp and a maximum gain of +29.04 pp on MME-"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Selecting only a few regions can miss objects spread across the image, hurting counting.",
+   "page": "8",
+   "quote": "This suggests that selecting only a few regions may miss some"
+  },
+  {
+   "text": "Focusing on local regions can reduce understanding of the whole scene (Global category drops 3.23 pp).",
+   "page": "8",
+   "quote": "by 3.23 pp. Focusing on task-relevant regions helps the model identify small objects and local structures, but may limit its"
+  },
+  {
+   "text": "Gains are uneven across question categories, with some categories below direct answering.",
+   "page": "11",
+   "quote": "The benefits of selective evidence acquisition remain uneven"
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy drops vs direct answering on Global (LRS-GRO), Count and Status (LRS-VQA) categories",
+  "counting of spread-out objects",
+  "Reasoning drops 9.00 pp with LLaVA-OV-7B backbone",
+  "sensitivity to softmax temperature (about -4 pp at T=1.5 or T=3.0) and grid size (-5.80 pp at 4x4)"
+ ],
+ "notes_for_review": "Uses an existing open-weights JeV decision model as a one-forward-pass region scorer inside a visual search procedure; the final answer is still produced by a generative MLLM, so the decision model is a component, not the evaluated answerer. There is no ablation that swaps JeV for a generative MLLM scorer or a log-prob readout of the answering model under the same search, so the specific contribution of the decision model is not isolated; calibration is the stated motivation but is never measured. Results appear to be single runs with no confidence intervals, and the temperature, grid and branching sensitivity analyses (which pick the defaults) are run on the MME-RealWorld-RS test benchmark. JeV itself is cited only to a blog post, and code is promised but not yet released."
+}

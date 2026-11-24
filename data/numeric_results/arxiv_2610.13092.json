@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2610.13092",
+ "results": [
+  {
+   "model": "jev-1.13.0 (as action selector in ReAct-J agent)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, 134 tasks x 3 runs (402 executions)",
+   "setting": "other",
+   "metric": "other:task_success_rate",
+   "value": 96.02,
+   "page": "12",
+   "quote": "ReAct-J        386/402    96.02 ± 0.86                –   124/134"
+  },
+  {
+   "model": "jev-1.13.0 (as action selector in Reflexion-J agent)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, 134 tasks x 3 runs (402 executions)",
+   "setting": "other",
+   "metric": "other:task_success_rate",
+   "value": 98.01,
+   "page": "12",
+   "quote": "Reflexion-J    394/402    98.01 ± 0.86                –   129/134"
+  }
+ ]
+}

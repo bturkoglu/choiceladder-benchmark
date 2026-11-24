@@ -1,0 +1,104 @@
+{
+ "key": "zenodo_23209286",
+ "title": "Shifting from One-Time Education to Continuous Growth: A Dual-Process Cognitive Architecture Integrating System One Decision Models and Generative Socratic Tutors for Adaptive Lifelong Learning",
+ "authors": [
+  "Harshith D.",
+  "Aman Goud D.",
+  "Surya Teja P.",
+  "Ramya N."
+ ],
+ "date": "unclear",
+ "is_decision_model_study": false,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "GLiNER2.5-Decide (Fastino), cited as the model class for System One; not actually run",
+   "access": "open_weights",
+   "params": "340M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "education",
+ "tasks_benchmarks": [
+  "agent-based Monte Carlo simulation of 10,000 learners on a 50-module STEM curriculum (time-to-mastery, impasse rate, tokens/h, flow)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In simulation, the dual-process system used 7,400 instead of 48,200 LLM tokens per hour (84.6% fewer) than an LLM-only tutor, with lower impasse (6.2% vs 19.5%) and time-to-mastery (18.6 h vs 28.4 h).",
+  "page": "4",
+  "quote": "token consumption fell from 48,200 to 7,400"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The System One component is modelled on an encoder decision model that answers a typed question in a single pass without autoregressive decoding.",
+   "page": "2",
+   "quote": "encoder pass and without autoregressive decoding, a selected answer with probabilities and confidence scores."
+  },
+  {
+   "claim": "The reported System One round-trip latency is a simulated figure, not a measurement.",
+   "page": "3",
+   "quote": "simulated end-to-end round-trip latency is 28.4 ± 4.2 ms,"
+  },
+  {
+   "claim": "Most routine pedagogical decisions are handled by the fast System One, which the authors credit for the token reduction.",
+   "page": "4",
+   "quote": "Token and energy efficiency. By delegating 91.3% of"
+  },
+  {
+   "claim": "Simulated impasse rate fell to 6.2% versus 42.1% for a static curriculum.",
+   "page": "4",
+   "quote": "Impasse rates fell to 6.2%, compared with 42.1% for the static curriculum (an 85.3% reduction)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All latency, token and learning-outcome figures come from simulation, not a deployed system.",
+   "page": "4",
+   "quote": "learning-outcome figures in this paper are simulation outputs, not measurements from a deployed system."
+  },
+  {
+   "text": "The simulated latency assumes optimisation beyond the vendor's published single-GPU latency.",
+   "page": "3",
+   "quote": "which assumes optimization beyond the published single-GPU"
+  },
+  {
+   "text": "A fairness audit of adaptive pacing is left to future work.",
+   "page": "6",
+   "quote": "adaptive pacing, with a fairness audit"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "An architecture paper that names GLiNER2.5-Decide as the intended System One model, but the decision model is never run: System One behaviour in the evaluation is a threshold rule set (Algorithm 1) inside an agent-based simulation. All headline numbers (84.6% token reduction, 6.2% impasse, 18.6 h time-to-mastery) are simulation outputs with no reported runs, variance, code or real learners. Latency figures are taken from the vendor blog and then assumed to improve further. Useful only as an example of how decision models are being proposed as cheap routers in front of generative LLMs, not as evidence about their accuracy."
+}

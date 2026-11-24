@@ -1,0 +1,13 @@
+{"_note": "Hand-checked groups (2026-11-24). primary = record used in counts; others are versions, translations, preregistrations or data/code companions of the same study.",
+ "groups": [
+  {"primary": "zenodo_23293731", "others": {"10.17605_osf.io_xh7qu": "earlier version/preregistration"}},
+  {"primary": "10.26434_chemrxiv.15011703_v1", "others": {"zenodo_23951383": "data and code"}},
+  {"primary": "zenodo_23745356", "others": {"zenodo_23336906": "reproducibility package"}},
+  {"primary": "arxiv_2610.33389", "others": {"zenodo_23604730": "dataset and reproduction artifact"}},
+  {"primary": "zenodo_22901852", "others": {"zenodo_22901248": "abstract record of same study", "zenodo_22902024": "Chinese translation"}},
+  {"primary": "zenodo_23224941", "others": {"zenodo_23224891": "record of same study"}},
+  {"primary": "10.13140_rg.2.2.10117.92645", "others": {"10.13140_rg.2.2.17189.26084": "version", "10.13140_rg.2.2.26941.01760": "version", "10.13140_rg.2.2.24109.86240": "version"}},
+  {"primary": "zenodo_24242881", "others": {"zenodo_24431369": "raw answers, results and code"}}
+ ],
+ "artifacts_only": {"zenodo_23976191": "model checkpoint without a study"}
+}

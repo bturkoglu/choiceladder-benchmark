@@ -1,0 +1,184 @@
+{
+ "key": "arxiv_2610.21244",
+ "title": "System1-Arena: Which Decisions Can Be Left to System 1?",
+ "authors": [
+  "Tianyu Chen",
+  "Xinyang Liu",
+  "Ruyi An",
+  "Zhendong Wang",
+  "Mingyuan Zhou"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "OpenAI Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  },
+  {
+   "name": "Decision-2.0-Vega-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Decision-2.0-Lux-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decision-2.0-Nox-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decision-2.0-Sol-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decision-2.0-Kai-0.6B",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-v0.1-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "System1-Arena static part: 92,125 questions, 105 tasks, 268 public sources, 16 domains",
+  "System1-Arena closed-loop part: 138 environments from 18 families (MiniWoB++, WebShop, TextWorld, Jericho, ScienceWorld, ALFWorld, tau2-bench, SWE-bench Verified coding controller, BALROG, MuJoCo, Meta-World, Arcade Learning Environment, ViZDoom, highway-env, PyFlyt)",
+  "Agent single steps: 3,481 recorded steps, 6,943 questions, 7 tasks",
+  "Real-time mode with latency-charged environment advance"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 87 non-agentic tasks the best decision models (Decision-2.0-Vega-27B 73.0%, Jev 72.6%) beat fast closed LLMs (GPT-6 Luna 71.2%) with better Brier scores and lower latency, but Claude Opus 5.5 with reasoning reaches 81.1% at far higher cost.",
+  "page": "6",
+  "quote": "2.0-Vega-27B (73.0%) and Jev (72.6%) outperform"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "A reasoning closed LLM (Claude Opus 5.5) is the most accurate model on non-agentic tasks at 81.1% and has the lowest Brier score.",
+   "page": "6",
+   "quote": "highest overall accuracy (81.1%) and the lowest"
+  },
+  {
+   "claim": "Probabilities read at the answer token of open LLMs can be very overconfident: Gemma-4-31B gives at least 0.999 to its chosen option on 87% of questions.",
+   "page": "7",
+   "quote": "least 0.999 to its option on 87% of questions."
+  },
+  {
+   "claim": "Adding a 2,048-token reasoning budget raises Qwen3.8-27B accuracy above Jev but worsens its Brier score from 0.391 to 0.430.",
+   "page": "7",
+   "quote": "from 70.2% to 75.6%, but worsens its Brier score"
+  },
+  {
+   "claim": "Forecasting is the weakest area for decision models: the best one (OpenAI Decisions API) reaches 48.3% versus 61.6% for Claude Opus 5.5.",
+   "page": "7",
+   "quote": "achieves 48.3% accuracy, compared with 61.6%"
+  },
+  {
+   "claim": "In closed-loop environments an open LLM read at the answer token (Gemma-4-31B) succeeds most often, and step accuracy does not predict loop success.",
+   "page": "8",
+   "quote": "highest closed-loop success rate (32.9%), followed"
+  },
+  {
+   "claim": "Jev costs about $0.052 per 1,000 requests for 72.6% accuracy, versus $0.14 for GPT-6 Luna at 71.2%.",
+   "page": "8",
+   "quote": "$0.052 per 1,000 requests, compared with 71.2%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Many sources are public and several years old, so some inputs may have been in training data.",
+   "page": "9",
+   "quote": "old, so some inputs may have been seen in training."
+  },
+  {
+   "text": "Hosted-model latency includes service and network time, and costs reflect prices on the run days.",
+   "page": "9",
+   "quote": "and the network, and cost reflects the prices on the"
+  },
+  {
+   "text": "Sampling models got one draw per request, so run-to-run variation is not measured.",
+   "page": "9",
+   "quote": "answers got one draw per request, so run-to-run"
+  }
+ ],
+ "failure_modes_found": [
+  "weak accuracy on event forecasting",
+  "small decision models rarely succeed in long-horizon closed loops (at most 3.1%)",
+  "single-step accuracy does not predict closed-loop success",
+  "post-training into a decision interface lowered agentic step accuracy in all five paired comparisons",
+  "high rate of unanswered agent-step questions for several decision models (about 13-14% for Jev, Vega-27B, Microsoft-Decision-1)",
+  "deterministic refusals by the OpenAI Decisions API",
+  "overconfident answer-token probabilities in open LLMs; reasoning worsens calibration"
+ ],
+ "notes_for_review": "A large independent benchmark (92k typed questions from 268 public sources plus 138 closed-loop environments) comparing 10 decision models with 7 closed LLMs (verbalized probabilities) and 13 open LLMs (label-token probabilities). Readout is mixed by design: hosted decision models are black-box APIs, local ones use their released code, and the authors add a one-pass label-logit read for autoregressive and diffusion LLMs. Evidence is broad but single-run, with bootstrap CIs only for the thinking-budget study and no option-order robustness test; cost units differ between hosted (USD) and local (GPU-seconds) models. Paired comparisons (decision model vs its base LLM) are a useful control and show gains are mixed on static tasks and negative on agentic step accuracy."
+}

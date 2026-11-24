@@ -1,0 +1,121 @@
+{
+ "key": "zenodo_23951383",
+ "title": "Data and code for: Schema-guided zero-shot decision models for chemical synthesis argument roles: comparison with supervised ChemBERT",
+ "authors": [],
+ "date": "2026-11-04",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "science (chemical synthesis procedure text, argument-role labelling)",
+ "tasks_benchmarks": [
+  "Action-specific argument-role assignment for supplied operation-candidate mention pairs, with a NONE label (CC reference: 17 main procedures, 288 candidate pairs, 167 positive relations)",
+  "Six separate CC pilot procedures (72 candidate pairs, 52 positive relations)",
+  "Retrospective extension: 258 pairs from 11 OSPAR test procedures (viewed during prompt development)",
+  "Fresh repeat of the 288 main CC pairs",
+  "Mention detection and joint relation extraction (ChemBERT only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2 on the main CC pairs (original run plus one fresh repeat); single elsewhere",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record reports no performance numbers; it describes a main evaluation of 288 candidate pairs (167 positive relations) comparing three zero-shot decision models with a supervised ChemBERT classifier.",
+  "page": "abstract",
+  "quote": "The main evaluation comprises 226 scorable mentions, 288 resolved candidate pairs and 167 positive relations."
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The archive supports a comparison of schema-guided zero-shot decision models with a released supervised ChemBERT classifier for chemical argument roles.",
+   "page": "abstract",
+   "quote": "This dataset provides research data and code for comparing schema-guided zero-shot chemical argument-role decisions with a released OSPAR-supervised ChemBERT classifier."
+  },
+  {
+   "claim": "Three decision models are evaluated: Jev 1.13.0, Clef and Clef-flash.",
+   "page": "abstract",
+   "quote": "The evaluated decision models are Jev 1.13.0, Clef and Clef-flash."
+  },
+  {
+   "claim": "The primary task is categorical role assignment on given mention pairs, including a NONE label; mention detection and joint extraction are evaluated only for ChemBERT.",
+   "page": "abstract",
+   "quote": "The primary task assigns action-specific roles to supplied operation-candidate mention pairs, including a NONE label for unrelated candidates; mention detection and joint relation extraction are evaluated separately for ChemBERT."
+  },
+  {
+   "claim": "A frozen gold reference (v1) is kept alongside a separately reported author-corrected version (v1.1) that adds one relation.",
+   "page": "abstract",
+   "quote": "It preserves the frozen primary gold reference (v1) and a separately reported author-corrected reference (v1.1), which adds one temperature relation in CC004."
+  },
+  {
+   "claim": "The released code reproduces scores, document-bootstrap intervals and sensitivity analyses offline from saved records.",
+   "page": "abstract",
+   "quote": "The code reconstructs candidate sets and reproduces classification and extraction scores, document-bootstrap intervals, sensitivity analyses, descriptive annotation overlap and numerical plots from saved records."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The OSPAR test procedures were seen during prompt development, so they are not an untouched validation set.",
+   "page": "abstract",
+   "quote": "The OSPAR procedures had been viewed during earlier prompt development and therefore do not constitute an untouched validation set."
+  },
+  {
+   "text": "The fresh repeat reuses the same 17 documents and is not an independent sample.",
+   "page": "abstract",
+   "quote": "The fresh CC repeat uses the same 17 documents and is not an additional independent sample."
+  },
+  {
+   "text": "Full inference replication needs model weights or hosted-service access.",
+   "page": "abstract",
+   "quote": "Full inference replication additionally requires the relevant model weights or hosted-service access and the corresponding runtime/client implementations."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a data-and-code archive, not a results paper: the abstract gives dataset sizes but no scores, so the direction of the comparison with ChemBERT is unknown from this record. The design is careful (frozen gold v1 kept separate from corrected v1.1, document-bootstrap intervals, audit logs with input hashes, explicit warning that OSPAR data were seen during prompt development), but the main sample is small (17 documents, 288 pairs). Authors are not listed in the text; only a contact (Yuuya Nagata, NIMS) is given, and model access type and vendor affiliation are not stated."
+}

@@ -1,0 +1,166 @@
+{
+ "key": "arxiv_2610.29052",
+ "title": "Our Own Jev: Typed Decisions in One Forward Pass, from an In-House Judge to Open LoRA Models",
+ "authors": [
+  "Yuchuan Weng",
+  "Chi Liu",
+  "Xin Chen",
+  "Srinivasan Manoharan"
+ ],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "In-house System 1 judge, 4B (kev fork, pointer head)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "In-house System 1 judge, 27B (kev fork, pointer head)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "in-house fine-tune of Qwen3.6-27B"
+  },
+  {
+   "name": "Own 1B letter-readout model (Eikos recipe)",
+   "access": "own",
+   "params": "1B",
+   "base_model": "MiniCPM5-1B"
+  },
+  {
+   "name": "pjev-2b (own 2B letter-readout model, released)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "MiniCPM5-2B"
+  },
+  {
+   "name": "Own 35B-A3B letter-readout model (Eikos recipe)",
+   "access": "own",
+   "params": "35B (MoE, 3B active)",
+   "base_model": "Qwen3.6-35B-A3B"
+  },
+  {
+   "name": "Jev 1.13.0 (commercial reference, via JevBench per-item records)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "kev-4b (released checkpoint, zero-shot baseline in Part I)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "training-data curation of agentic coding sessions (Part I); general typed decisions incl. finance (Part II, JevBench and Eikos battery)",
+ "tasks_benchmarks": [
+  "In-house 200-session class-balanced held-out set (coding?, in-domain?, 8-way domain)",
+  "JevBench v1.4.2.2 public items (231; hard tier 111)",
+  "Eikos seven-suite battery (7,371 items, incl. DecisionBench, trade/rulebook suites, general battery, two finance suites)",
+  "Eikos categorical held-out family/topic/language sets"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the 111 public JevBench hard items the single-seed 35B letter-readout model scores 79.3% vs 73.0% for commercial Jev (not significant, p = 0.12); in-house, a 4B typed judge labels 1,000 sessions for about $0.06 vs about $6.30 for a frontier LLM judge.",
+  "page": "1",
+  "quote": "On the 111 public hard items of JevBench our single-seed 35B, developed with those items in view, scores 79.3%, not significantly different from the commercial reference (73.0%, unadjusted p = 0.12)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The self-hosted typed judge costs about 1% of the frontier LLM judge per 1,000 sessions and runs in about three GPU-minutes.",
+   "page": "1",
+   "quote": "judges 1,000 sessions in about three minutes of one GPU, about $0.06 at a reference rate and roughly 1% of the frontier judge’s cost"
+  },
+  {
+   "claim": "Stored frontier-judge labels had drifted: where two fresh judges agreed, they matched the stored label on only 26.9% of sessions.",
+   "page": "4",
+   "quote": "on those 376 sessions their shared label matched the stored one only 101 times (26.9%)"
+  },
+  {
+   "claim": "The 4B and 27B judges are statistically indistinguishable on the 200-session held-out set.",
+   "page": "7",
+   "quote": "200 sessions cannot tell the backbones apart."
+  },
+  {
+   "claim": "Training the 26 letter rows of the output layer gave no measurable accuracy gain at one seed.",
+   "page": "13",
+   "quote": "With one seed per arm, training the readout buys no accuracy we can measure"
+  },
+  {
+   "claim": "At confidence >= 0.9 on the 7,371-item battery, the 35B decides 42.3% of items with 1.9% error among them.",
+   "page": "12",
+   "quote": "the 35B commits on 42.3% of items and is wrong on 1.9% of those"
+  },
+  {
+   "claim": "Small data changes alone shifted 2B-class hard-tier accuracy by 7 to 11 points, so small differences are unresolved.",
+   "page": "14",
+   "quote": "data changes alone moved the tier by 7 to 11 points"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No cheap non-LLM classifier was trained on the rendered state, so Part I does not show the typed interface is needed for the savings.",
+   "page": "15",
+   "quote": "Nor did we train a cheap non-LLM classifier on Part I’s rendered state, the natural cost competitor to the typed judge, so Part I does not show that the typed interface is needed for its savings."
+  },
+  {
+   "text": "All JevBench results are on the public half; no sealed-half result is reported.",
+   "page": "15",
+   "quote": "Every JevBench number above is on the public half of v1.4.2.2, and systems score far lower on the sealed half than on the public items; we report no sealed result."
+  },
+  {
+   "text": "Part I accuracy is agreement with a single, self-inconsistent frontier judge.",
+   "page": "9",
+   "quote": "Accuracy here means agreement with the labels of one frontier judge, which disagrees with its own earlier pass on 8.5% of binary answers"
+  }
+ ],
+ "failure_modes_found": [
+  "label drift of the frontier LLM judge being replaced",
+  "eight-way domain confusion (new-feature sessions recalled 2-3 of 18)",
+  "pointer head untrained on a question answers at about chance",
+  "large run-to-run / data-change variance on small benchmark tiers",
+  "development and model selection with public benchmark items in view",
+  "training on since-retracted rows that likely inflate finance results",
+  "template-sibling suites lower confident-error rates vs external suites",
+  "temperature scaling worsens hard-tier ECE for larger models",
+  "kev checkpoints do not improve with size"
+ ],
+ "notes_for_review": "Two-part vendor (PayPal) report: Part I replaces a frontier LLM judge for triaging ~148K agentic coding sessions with a self-hosted kev pointer-head judge (decision_head readout), Part II trains LoRA letter-logit readout models (1B/2B/35B) on the public Eikos recipe and corpus. Statistical hygiene is unusually careful (exact McNemar, Holm correction, power analysis, overlap and contamination checks, explicit disclosure of selection with public items in view), but every model is single-seed, the 35B and 1B were selected after seeing public scores, and frontier generative LLMs remain 17 points ahead on the hard tier. Part I accuracy is agreement with one frontier judge on a class-balanced 200-session set with 56 overlapping sessions, and no cheap non-LLM classifier baseline was tried. The main contribution is negative/calibrating evidence: no benefit from training the readout and ~10-point noise floor on 111-item tiers."
+}

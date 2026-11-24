@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2609.34024",
+ "title": "Jev in Medicine: A Benchmark Evaluation",
+ "authors": [
+  "Alfredo Madrid-García",
+  "Beatriz Merino-Barbancho"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MetaMedQA (1,373)",
+  "PubMedQA expert-annotated test split (500)",
+  "DiagnosisArena-MCQ (915)",
+  "NEJM Case Challenges (34 scored, 33 with reader polls)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev 1.13 matched GPT-6 Sol (medium reasoning) on PubMedQA (78.4% vs 78.2%) but was less accurate on MetaMedQA (74.8% vs 82.7%), DiagnosisArena-MCQ (59.8% vs 82.4%) and NEJM cases (61.8% vs 82.4%), while costing US$0.082 vs US$6.87 for all items.",
+  "page": "1",
+  "quote": "Jev’s accuracy was similar to that of GPT-6 Sol with medium reasoning on PubMedQA (78.4% vs 78.2%), lower on MetaMedQA (74.8% vs 82.7%)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On the two diagnostic benchmarks Jev trailed GPT-6 Sol by about 21 to 23 percentage points.",
+   "page": "5",
+   "quote": "On the diagnostic benchmarks, the difference reached 22.6 points on DiagnosisArena-MCQ (59.8% vs 82.4%) and 20.6 points on the NEJM cases (61.8% vs 82.4%)."
+  },
+  {
+   "claim": "Removing explicit reasoning from GPT-6 Sol did not close the gap, so the gap is not explained by reasoning tokens alone.",
+   "page": "8",
+   "quote": "Without reasoning tokens, GPT-6 Sol exceeded Jev by 19.5 percentage points on DiagnosisArena-MCQ"
+  },
+  {
+   "claim": "On MetaMedQA Jev's native probabilities were better calibrated than GPT-6 Sol's verbalised probabilities.",
+   "page": "6",
+   "quote": "On MetaMedQA, Jev’s probabilities were the best calibrated (ECE 0.063 vs 0.146 with medium reasoning; difference −0.083, 95% CI −0.100 to −0.064)"
+  },
+  {
+   "claim": "Better calibration gave no selective-prediction advantage; GPT-6 Sol was as accurate at similar coverage and had lower AURC on MetaMedQA.",
+   "page": "6",
+   "quote": "This did not, however, translate into more answers that could be accepted at a given accuracy."
+  },
+  {
+   "claim": "Jev rarely chose the abstention option when it was the correct answer.",
+   "page": "8",
+   "quote": "It selected “I don’t know or cannot answer”, however, for only 10.5% (17/162; 95% CI 6.7–16.2) of the questions for which that was the correct answer"
+  },
+  {
+   "claim": "Jev was roughly 80 times cheaper than GPT-6 Sol with medium reasoning over all items.",
+   "page": "8",
+   "quote": "Evaluating all 2,823 items cost US$0.082 with Jev, US$6.87 with GPT-6 Sol with medium reasoning and US$3.94 without reasoning"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Benchmarks predate both models and training data are undisclosed, so contamination is possible.",
+   "page": "9",
+   "quote": "Second, data contamination cannot be excluded."
+  },
+  {
+   "text": "Single run per condition with original option order; repeatability and order sensitivity not tested.",
+   "page": "9",
+   "quote": "Third, each model and condition was run once, with options in their original order, so repeatability and sensitivity to option order were not assessed."
+  },
+  {
+   "text": "Text-only input; figures replaced by captions, so results do not cover image- or signal-based decisions.",
+   "page": "9",
+   "quote": "First, Jev accepts text input only, so our results do not extend to decisions that depend on images or signals."
+  }
+ ],
+ "failure_modes_found": [
+  "low abstention: rarely selects 'I don't know' when correct (10.5%)",
+  "confident selection of substantive answers for questions about a fictional organ",
+  "poor discrimination of correct vs incorrect answers on complex diagnostic cases (AUROC 0.645)",
+  "overconfidence on average in every benchmark",
+  "low recall of the 'maybe' (inconclusive) label on PubMedQA",
+  "calibration varies across tasks"
+ ],
+ "notes_for_review": "Independent (non-vendor) preprint comparing Jev 1.13 with GPT-6 Sol at two reasoning levels on four public medical MCQ benchmarks, with paired bootstrap CIs, Holm-adjusted McNemar tests, calibration and risk-coverage analysis, and released code/outputs. Jev is far cheaper and faster but less accurate except on PubMedQA, and its better ECE on MetaMedQA did not yield better selective prediction. Evidence is limited by single runs, fixed option order, unoptimised prompts, one question per item (not the developer's recommended decomposition), possible contamination, and verbalised rather than native probabilities for the comparator. The authors label the results preliminary; the abstract rounds total Jev cost to US$0.08 versus US$0.082 in the text."
+}

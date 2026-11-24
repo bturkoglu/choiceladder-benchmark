@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2611.16366",
+ "results": [
+  {
+   "model": "CURATOR",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "n = 3,270",
+   "setting": "other",
+   "metric": "other:native evaluation score",
+   "value": 91.74,
+   "page": "17",
+   "quote": "BoolQ 3,270 .9153 .9174"
+  },
+  {
+   "model": "CURATOR",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "n = 1,172",
+   "setting": "other",
+   "metric": "other:native evaluation score",
+   "value": 95.39,
+   "page": "17",
+   "quote": "ARC-Challenge 1,172 .9531 .9539"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2610.16191",
+ "title": "Correct Choices, Failed Sequences: Choice2Seq Benchmarks Correctness Retention Across Output Interfaces",
+ "authors": [
+  "Tianyou Lai",
+  "Wentao Yue",
+  "Zhiying Deng",
+  "Qilei Li"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, SDK 0.7.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "general (synthetic arithmetic, English noun retrieval, dialogue state tracking)",
+ "tasks_benchmarks": [
+  "Choice2Seq arithmetic multiplication (384 items, 8 candidates, length 3-8)",
+  "Choice2Seq lexical retrieval from WordNet definitions (384 items)",
+  "Schema-Guided Dialogue state tracking (96 dialogues; intents and categorical slots)",
+  "Isomorphic COPY/REVERSE digit/letter panel (120 bases)",
+  "Twelve-character reversal panel (32 sources)",
+  "Semantic Boolean fields panel (128 fact records, named vs binary)",
+  "Independent lexical calibration bank (2,347 targets)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single for main runs; 3 repeats on a 72-parent Jev subset",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev selects the correct complete answer on 97.1% (arithmetic) and 99.5% (lexical) of items, but only 33.0% and 2.1% of those correct choices are reproduced when the answer is built character by character (Serial).",
+  "page": "1",
+  "quote": "Jev achieves 97.1% and 99.5% selection accuracy on arithmetic and lexical retrieval, yet retains only 33.0% and 2.1% of those correct choices"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "High whole-answer selection accuracy does not carry over to sequential construction, across lengths and models.",
+   "page": "7",
+   "quote": "High Native accuracy does not guarantee Serial retention."
+  },
+  {
+   "claim": "Restricting local choices to candidate-consistent continuations (Trie) raises Jev lexical construction EM from 1.8% to 82.0%.",
+   "page": "6",
+   "quote": "On matched Jev lexical items, EM rises from 1.8% under Full to 24.0% under UnionCall and 82.0% under TrieCall"
+  },
+  {
+   "claim": "Qwen3.5-27B solves almost all items in one uninterrupted generation, while repeated position queries lose many of those successes.",
+   "page": "5",
+   "quote": "solves almost all items in one response, whereas Serial position queries lose many"
+  },
+  {
+   "claim": "Indexed evidence improves copying fidelity even for wrong plans, so fidelity and task correctness need separate scores.",
+   "page": "28",
+   "quote": "(a,b) indexing raises fidelity; Jev copies every indexed incorrect target."
+  },
+  {
+   "claim": "In dialogue state tracking, local field construction lowers Qwen mean-turn accuracy, while the Jev difference is not distinguishable from zero.",
+   "page": "20",
+   "quote": "Table C4: Local field construction reduces Qwen mean-turn accuracy; the Jev contrast spans zero."
+  },
+  {
+   "claim": "Sequence-level confidence from chained choice probabilities ranks arithmetic outcomes better than a length baseline but has very low precision at small coverage.",
+   "page": "8",
+   "quote": "At 10% coverage, Product precision is only 3.8% [1.7, 6.4]."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Tasks are short (length 3-8), with eight displayed candidates, covering only arithmetic and English noun retrieval.",
+   "page": "9",
+   "quote": "The primary tasks use known lengths of three to eight and eight displayed candidates, covering arithmetic and English noun retrieval."
+  },
+  {
+   "text": "Differences between natural-generation interfaces are not attributed to an internal decoding mechanism.",
+   "page": "9",
+   "quote": "It does not attribute their differences to a single internal decoding mechanism."
+  },
+  {
+   "text": "Fresh-plan fidelity comparisons rely on small samples.",
+   "page": "9",
+   "quote": "Fresh-plan fidelity comparisons use 30 plans per model/domain, with exact intervals quantifying"
+  }
+ ],
+ "failure_modes_found": [
+  "loss of correct answers under character-by-character (serial) construction",
+  "cross-candidate character recombination producing non-candidate strings",
+  "faithful copying of incorrect selected plans",
+  "option-name binding conflicts (StartLux arithmetic, Qwen lexical)",
+  "prompt-wording and output-contract sensitivity",
+  "miscalibrated sequence-level confidence",
+  "content and format failures under reconstructed-prefix continuation"
+ ],
+ "notes_for_review": "This is an independent academic benchmark (no vendor authors). It pairs complete-answer selection (Native) with character-by-character construction (Serial) on the same items, using a new retention metric (SCR). The design is careful: paired McNemar tests with Holm correction, item bootstrap, frozen quotas, pinned model revisions and option-order and wording perturbations. Code and data are not yet released. The serial interface is an artificial external controller that sends one request per position, and the tasks are synthetic and short, so the large gaps show limits of this interface rather than of decision models in general. Jev's dialogue results are close to its joint answers."
+}

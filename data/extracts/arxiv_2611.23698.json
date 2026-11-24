@@ -1,0 +1,155 @@
+{
+ "key": "arxiv_2611.23698",
+ "title": "Fast closed-loop STEM navigation using vision-language models with typed decisions",
+ "authors": [
+  "Shuichiro Ozawa",
+  "Izumi Takahara",
+  "Fumihiko Uesugi",
+  "Teruyasu Mizoguchi"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Cosmos-Reason2 32B (Typed Decision readout)",
+   "access": "open_weights",
+   "params": "32B",
+   "base_model": "Qwen3-VL"
+  },
+  {
+   "name": "Qwen3.8 27B NVFP4 (Typed Decision readout)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemma 4 26B-A4B NVFP4 (Typed Decision readout)",
+   "access": "open_weights",
+   "params": "26B (A4B)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nemotron 3 Nano Omni 30B-A3B Reasoning NVFP4 (Typed Decision readout)",
+   "access": "open_weights",
+   "params": "30B (A3B)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cosmos-Reason2 2B (model-size comparison only)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3-VL"
+  },
+  {
+   "name": "Cosmos-Reason2 8B (model-size comparison only)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-VL"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "science (autonomous electron microscopy navigation)",
+ "tasks_benchmarks": [
+  "Simulated HAADF-STEM closed-loop navigation to a substitutional W dopant in monolayer MoS2",
+  "Simulated HAADF-STEM closed-loop navigation to a Σ7 grain boundary in monolayer MoS2",
+  "Shot-noise robustness (two electron doses)",
+  "Target-description wording robustness (six descriptions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "50",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Reading label probabilities in one forward pass (Typed Decision) gave 0.13–0.21 s per decision for all four VLMs and the best success rate for every model on W dopant navigation (66–91%) and for Cosmos-Reason2 32B on grain boundary navigation (43%).",
+  "page": "1",
+  "quote": "Typed Decision showed the shortest decision latency for all models (0.13–0.21 s) and generally achieved the highest navigation success rate among the three methods"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Typed Decision was the fastest decision method for every model, at 0.13–0.21 s per decision.",
+   "page": "5",
+   "quote": "Typed Decision had the shortest decision latency for all models, at 0.13–0.21 s per decision."
+  },
+  {
+   "claim": "Generating a reasoning trace before the label was 21–397 times slower than Typed Decision and generally less successful.",
+   "page": "10",
+   "quote": "Reasoning+Structured Outputs, which generates an explicit reasoning trace, took 21–397 times longer per decision than Typed Decision, and its navigation success rate was generally lower."
+  },
+  {
+   "claim": "With Cosmos-Reason2 32B on grain boundaries, reasoning plus structured output mostly failed through false detection or invalid output.",
+   "page": "7",
+   "quote": "For Reasoning+Structured Outputs, 66% of the episodes ended with false detection, and another 32% with no valid answer."
+  },
+  {
+   "claim": "The best method depended on the model: for Nemotron 3 Nano Omni on grain boundaries, Typed Decision was worst and reasoning was best.",
+   "page": "6",
+   "quote": "Typed Decision achieved 1% and Reasoning+Structured Outputs achieved the highest success rate (13%)."
+  },
+  {
+   "claim": "Typed Decision on grain boundaries was very sensitive to shot noise.",
+   "page": "7",
+   "quote": "In the grain boundary task, by contrast, the success rate dropped from 43% without noise to 10% under low noise and 2% under high noise."
+  },
+  {
+   "claim": "Removing the natural-language target description sharply reduced success, showing the model used the description.",
+   "page": "10",
+   "quote": "Without a description, the success rate dropped to 49% for the W dopant and to nearly zero for the grain boundary"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation used only simulated images; drift, instrument delays and beam damage on real microscopes were not examined.",
+   "page": "12",
+   "quote": "our evaluation was performed in a simulated environment, and we did not examine the effects of factors present in actual microscopes, such as specimen drift, instrument response delays, and beam damage"
+  },
+  {
+   "text": "Only two target types in one material were tested.",
+   "page": "12",
+   "quote": "the navigation targets were limited to two types of target in monolayer MoS2"
+  },
+  {
+   "text": "Missed detection was the main failure of Typed Decision and remains unsolved.",
+   "page": "11",
+   "quote": "Missed detection can be noticed, but it still lowers the success rate and was the main cause of failure for Typed Decision, so reducing it remains an important challenge."
+  }
+ ],
+ "failure_modes_found": [
+  "missed detection (answering none when target is in view) as main Typed Decision failure",
+  "false detection / premature termination with reasoning traces",
+  "invalid output from generation, mostly hitting the 8192-token limit",
+  "strong degradation under shot noise for line-like targets",
+  "sensitivity to target-description wording (technical terms worst)",
+  "large accuracy loss with smaller model size",
+  "reasoning trace hallucination (refers to a single image as a video)"
+ ],
+ "notes_for_review": "Applies first-token label-probability readout from four open-weight VLMs (no training) to a closed-loop microscopy navigation task and compares it with constrained JSON generation with and without reasoning, on 100 simulated episodes per condition with Wilson 95% CIs and released code. Speed advantage is consistent, but accuracy advantage is not: it holds for all models on the easy W dopant task, while on grain boundaries it holds only for Cosmos-Reason2 32B (Nemotron favors reasoning, 13% vs 1%). The navigation policy gives Typed Decision probability-weighted moves while generative baselines use one-hot moves, so the comparison is of the full method, not the readout alone; generative baselines were sampled at default temperatures, and robustness tests (noise, wording) were run only for Typed Decision with one model. It cites typed decision models (Jev blog, Tang & Zheng audit) as motivation but evaluates no purpose-built decision model."
+}

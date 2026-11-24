@@ -1,0 +1,23 @@
+{
+ "key": "10.21203_rs.3.rs-11311906_v1",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "KorMedMCQA",
+  "MedQA"
+ ],
+ "access_main": "both",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

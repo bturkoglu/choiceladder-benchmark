@@ -1,0 +1,170 @@
+{
+ "key": "arxiv_2611.24651",
+ "title": "Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement",
+ "authors": [
+  "Zhenqing Ling",
+  "Qirui Jiao",
+  "Daoyuan Chen",
+  "Cheng Chen",
+  "Xinji Mai",
+  "Haowen Gao",
+  "Zhuo Zhang",
+  "Xuchen Pan",
+  "Mengsu Ding",
+  "Jiaji Deng",
+  "Yuexiang Xie",
+  "Xiaoming Qin",
+  "Weirui Kuang",
+  "Zhaoyang Liu",
+  "Yaliang Li",
+  "Bolin Ding",
+  "Jingren Zhou"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Piccolo-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen-family 27B backbone (Qwen3.5/3.6/3.8 initializations compared; released backbone not stated)"
+  },
+  {
+   "name": "Piccolo-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Piccolo-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Piccolo-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Piccolo-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (multimodal text and vision judgments), agents/tool gating, data-processing workflows, interactive games",
+ "tasks_benchmarks": [
+  "Decision Index Vision (Public, Private, Full)",
+  "Decision Index Text (Public Text)",
+  "HarnessJevBench v0.5 hard-target subset (303 questions)",
+  "DataJevBench (500 questions)",
+  "JevBench-231",
+  "CV-Bench",
+  "BLINK",
+  "RealWorldQA",
+  "CharXiv",
+  "InfographicVQA",
+  "Mind2Web",
+  "Winoground",
+  "KIE (CORD, FUNSD)",
+  "Hateful Memes (moderation)",
+  "R-Bench-M",
+  "MMMU-Pro Vision"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Piccolo-27B scores 75.59 Full, 70.97 Private and 80.22 Public on Decision Index Vision, first in the 2026-11-17 leaderboard snapshot of 86 entrants.",
+  "page": "8",
+  "quote": "Piccolo-27B ranks first on Vision Full (75.59) and Private (70.97), with 80.22 Public"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Piccolo reads decisions directly from candidate-label logits of the native language-model head in one pass.",
+   "page": "2",
+   "quote": "We present Piccolo, which implements this Jev-like interface for text and images through direct candidate-logit readout from a language-model head."
+  },
+  {
+   "claim": "At 27B, Piccolo leads HarnessJevBench by 1.36 points over the best external baseline, but is not top on DataJevBench (JDI 84.40) or JevBench (StartLux 93.94).",
+   "page": "8",
+   "quote": "Piccolo-27B scores 84.41 on Harness, 82.60 on Data, and 92.21 on JevBench, outperforming the strongest external Harness baseline by 1.36 points in the completed batch."
+  },
+  {
+   "claim": "Under the same recipe and data order, the best 27B backbone depends on the task: Qwen3.5 was best on Vision, Qwen3.8 on Harness.",
+   "page": "10",
+   "quote": "initialization (79.97) outperformed both Qwen3.6 and Qwen3.8 on Vision (79.59 and 77.86), whereas Qwen3.8 dominated agentic Harness tasks (85.93), versus 80.85 and 81.36 for Qwen3.5 and Qwen3.6."
+  },
+  {
+   "claim": "Feedback-guided replacement of 10% of a recipe beat matched random replacement by 2.11 development points.",
+   "page": "9",
+   "quote": "replacing 10% of an early recipe outperforms matched random replacement by 2.11 development points (56.56 vs. 54.45)."
+  },
+  {
+   "claim": "Changing only the input layout at fixed weights raised one benchmark while lowering another, so single-benchmark gains can hide regressions.",
+   "page": "11",
+   "quote": "Merely reorganizing the input layout at fixed weights boosted Public Text by +1.14 points while causing a 3.00-point drop on DataJevBench (Figure 11a)."
+  },
+  {
+   "claim": "Longer training on a fixed data pool shifted capabilities unevenly rather than improving the model overall.",
+   "page": "11",
+   "quote": "Scaling training exposures on a static data pool skews the capability balance rather than uniformly improving the model."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The data-allocation branches compared in Figure 8 differ in starting parameters and change several allocations at once, so they are not clean single-factor comparisons.",
+   "page": "21",
+   "quote": "Their recorded trajectories include differences in starting parameter states and concurrent changes to several data allocations."
+  },
+  {
+   "text": "The compute figure is a peak-rate estimate, not measured executed FLOPs, and covers only the archived 27B campaign.",
+   "page": "22",
+   "quote": "This estimate expresses accelerator time at the reference peak rate; executed FLOPs depend on achieved throughput."
+  }
+ ],
+ "failure_modes_found": [
+  "training loss (target-prediction KL) keeps falling while decision accuracy reverses",
+  "cross-task regressions from input-layout changes at fixed weights",
+  "degradation of Text and Harness under repeated exposure to a fixed data pool",
+  "backbone-recipe dependence (newer backbone not uniformly better)",
+  "layer-reuse inference sensitive to step size (quarter step loses 1.74 points)",
+  "weak moderation (Hateful Memes) and R-Bench-M scores for 4B/9B models"
+ ],
+ "notes_for_review": "Industry technical report from the developers (Data-Juicer/AgentScope team) describing an open-weight 0.8B-27B multimodal decision-model family with one-pass candidate-logit readout, bidirectional prompt attention, SFT plus candidate-level RL and weight-space merging, steered by an agent-led data-engineering loop. Evidence is leaderboard snapshots and single-run development comparisons with differences often under one point, no confidence intervals, no seeds, and no comparison to generative LLMs, encoders or calibration metrics, although cross-entropy is called calibration-oriented. Ranking claims are partly selective: Piccolo-9B is below Valen 1.5 9B on Vision Full (68.35 vs 69.67) and Public, and Piccolo-27B is not best on DataJevBench or JevBench; low latency is claimed for games but never measured. The loss-accuracy decoupling and backbone-recipe interaction findings are the most reusable observations, but rest on single runs."
+}

@@ -1,0 +1,578 @@
+{
+ "applications": [
+  {
+   "area": "Agents and tool use",
+   "studies": 93,
+   "bench": [
+    "ALFWorld",
+    "JevBench",
+    "tau2-bench"
+   ],
+   "base": "generative LLM",
+   "better": 25,
+   "mid": 62,
+   "worse": 12,
+   "n": 80
+  },
+  {
+   "area": "General-purpose evaluation",
+   "studies": 82,
+   "bench": [
+    "JevBench",
+    "MMLU-Pro",
+    "MMLU"
+   ],
+   "base": "other decision model",
+   "better": 16,
+   "mid": 67,
+   "worse": 16,
+   "n": 67
+  },
+  {
+   "area": "Safety and security",
+   "studies": 61,
+   "bench": [
+    "InjecAgent",
+    "HarmBench",
+    "R-Judge"
+   ],
+   "base": "generative LLM",
+   "better": 28,
+   "mid": 66,
+   "worse": 6,
+   "n": 32
+  },
+  {
+   "area": "Clinical and biomedical",
+   "studies": 52,
+   "bench": [
+    "MedQA",
+    "PubMedQA",
+    "MIMIC-IV"
+   ],
+   "base": "generative LLM",
+   "better": 14,
+   "mid": 60,
+   "worse": 26,
+   "n": 43
+  },
+  {
+   "area": "Language tasks (intent, sentiment, NLI)",
+   "studies": 51,
+   "bench": [
+    "MASSIVE",
+    "CLINC150",
+    "Belebele"
+   ],
+   "base": "generative LLM",
+   "better": 19,
+   "mid": 52,
+   "worse": 29,
+   "n": 42
+  },
+  {
+   "area": "Vision, video and speech",
+   "studies": 36,
+   "bench": [
+    "MVTec AD",
+    "AID",
+    "EuroSAT"
+   ],
+   "base": "generative LLM",
+   "better": 24,
+   "mid": 73,
+   "worse": 3,
+   "n": 33
+  },
+  {
+   "area": "Other",
+   "studies": 32,
+   "bench": [
+    "BANKING77",
+    "CLINC150",
+    "MultiRC"
+   ],
+   "base": "none",
+   "better": 21,
+   "mid": 64,
+   "worse": 14,
+   "n": 14
+  },
+  {
+   "area": "Search and recommendation",
+   "studies": 30,
+   "bench": [
+    "HotpotQA",
+    "MuSiQue",
+    "2WikiMultiHopQA"
+   ],
+   "base": "fine-tuned classifier",
+   "better": 33,
+   "mid": 56,
+   "worse": 11,
+   "n": 27
+  },
+  {
+   "area": "Networks, control, time series",
+   "studies": 22,
+   "bench": [
+    "MuJoCo HalfCheetah",
+    "MuJoCo Hopper",
+    "MuJoCo Reacher"
+   ],
+   "base": "fine-tuned classifier",
+   "better": 6,
+   "mid": 72,
+   "worse": 22,
+   "n": 18
+  },
+  {
+   "area": "Finance and business",
+   "studies": 19,
+   "bench": [
+    "CFPB Consumer Complaint Database",
+    "BANKING77",
+    "Bitext customer support"
+   ],
+   "base": "generative LLM",
+   "better": 6,
+   "mid": 82,
+   "worse": 12,
+   "n": 17
+  },
+  {
+   "area": "Judging LLM outputs",
+   "studies": 16,
+   "bench": [
+    "JudgeBench",
+    "HelpSteer2",
+    "RM-Bench"
+   ],
+   "base": "generative LLM",
+   "better": 0,
+   "mid": 92,
+   "worse": 8,
+   "n": 13
+  },
+  {
+   "area": "Literature screening and science",
+   "studies": 12,
+   "bench": [
+    "Zhang et al. 2023 Stack Overflow Copilot threads",
+    "MOCLIP",
+    "CLEF 2019 TAR"
+   ],
+   "base": "generative LLM",
+   "better": 14,
+   "mid": 57,
+   "worse": 29,
+   "n": 7
+  },
+  {
+   "area": "Legal and public sector",
+   "studies": 10,
+   "bench": [
+    "ContractNLI",
+    "Texas CRIS",
+    "Banking77"
+   ],
+   "base": "generative LLM",
+   "better": 22,
+   "mid": 44,
+   "worse": 33,
+   "n": 9
+  },
+  {
+   "area": "Simulating survey respondents",
+   "studies": 8,
+   "bench": [
+    "OpinionQA",
+    "SocSci210",
+    "Mas and Pallais 2017 field experiment"
+   ],
+   "base": "generative LLM",
+   "better": 17,
+   "mid": 50,
+   "worse": 33,
+   "n": 6
+  },
+  {
+   "area": "Education",
+   "studies": 2,
+   "bench": [
+    "ARC-Challenge",
+    "ARC-Easy",
+    "BoolQ"
+   ],
+   "base": "other decision model",
+   "better": 0,
+   "mid": 100,
+   "worse": 0,
+   "n": 2
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "BANKING77",
+   "studies": 48,
+   "builder": 30,
+   "independent": 18
+  },
+  {
+   "name": "JevBench",
+   "studies": 39,
+   "builder": 34,
+   "independent": 5
+  },
+  {
+   "name": "CLINC150",
+   "studies": 34,
+   "builder": 17,
+   "independent": 17
+  },
+  {
+   "name": "MASSIVE",
+   "studies": 27,
+   "builder": 17,
+   "independent": 10
+  },
+  {
+   "name": "MMLU-Pro",
+   "studies": 26,
+   "builder": 16,
+   "independent": 9
+  },
+  {
+   "name": "MMLU",
+   "studies": 24,
+   "builder": 17,
+   "independent": 7
+  },
+  {
+   "name": "AG News",
+   "studies": 23,
+   "builder": 13,
+   "independent": 8
+  },
+  {
+   "name": "BoolQ",
+   "studies": 22,
+   "builder": 17,
+   "independent": 4
+  },
+  {
+   "name": "ARC-Challenge",
+   "studies": 16,
+   "builder": 13,
+   "independent": 3
+  },
+  {
+   "name": "SST-5",
+   "studies": 16,
+   "builder": 7,
+   "independent": 8
+  },
+  {
+   "name": "ALFWorld",
+   "studies": 15,
+   "builder": 5,
+   "independent": 10
+  },
+  {
+   "name": "GSM8K",
+   "studies": 13,
+   "builder": 8,
+   "independent": 4
+  },
+  {
+   "name": "MedQA",
+   "studies": 12,
+   "builder": 5,
+   "independent": 7
+  },
+  {
+   "name": "Winogrande",
+   "studies": 11,
+   "builder": 9,
+   "independent": 2
+  },
+  {
+   "name": "BFCL",
+   "studies": 11,
+   "builder": 3,
+   "independent": 8
+  },
+  {
+   "name": "PubMedQA",
+   "studies": 11,
+   "builder": 3,
+   "independent": 8
+  },
+  {
+   "name": "GPQA Diamond",
+   "studies": 11,
+   "builder": 6,
+   "independent": 5
+  },
+  {
+   "name": "HotpotQA",
+   "studies": 10,
+   "builder": 5,
+   "independent": 5
+  },
+  {
+   "name": "ContractNLI",
+   "studies": 10,
+   "builder": 4,
+   "independent": 6
+  },
+  {
+   "name": "Belebele",
+   "studies": 10,
+   "builder": 5,
+   "independent": 5
+  }
+ ],
+ "care": [
+  {
+   "check": "Held-out or public test data",
+   "n": 443,
+   "pct": 91,
+   "builder": 97,
+   "independent": 88
+  },
+  {
+   "check": "Statistical test or confidence interval",
+   "n": 361,
+   "pct": 74,
+   "builder": 70,
+   "independent": 77
+  },
+  {
+   "check": "Latency reported",
+   "n": 338,
+   "pct": 69,
+   "builder": 83,
+   "independent": 64
+  },
+  {
+   "check": "Code or data released",
+   "n": 288,
+   "pct": 59,
+   "builder": 62,
+   "independent": 58
+  },
+  {
+   "check": "Cost reported",
+   "n": 261,
+   "pct": 54,
+   "builder": 42,
+   "independent": 63
+  },
+  {
+   "check": "Option-order or wording test",
+   "n": 244,
+   "pct": 50,
+   "builder": 52,
+   "independent": 49
+  },
+  {
+   "check": "Calibration metric (ECE, Brier)",
+   "n": 228,
+   "pct": 47,
+   "builder": 63,
+   "independent": 40
+  },
+  {
+   "check": "Contamination considered",
+   "n": 219,
+   "pct": 45,
+   "builder": 62,
+   "independent": 37
+  },
+  {
+   "check": "Abstention or selective accuracy",
+   "n": 200,
+   "pct": 41,
+   "builder": 43,
+   "independent": 40
+  },
+  {
+   "check": "More than one run or seed",
+   "n": 181,
+   "pct": 37,
+   "builder": 38,
+   "independent": 36
+  },
+  {
+   "check": "Preregistered",
+   "n": 66,
+   "pct": 14,
+   "builder": 10,
+   "independent": 15
+  },
+  {
+   "check": "Peer reviewed",
+   "n": 3,
+   "pct": 1,
+   "builder": 1,
+   "independent": 0
+  }
+ ],
+ "failures": [
+  {
+   "key": "miscalibration_overconfidence",
+   "failure": "Miscalibration, overconfidence",
+   "n": 262,
+   "builder": 110,
+   "independent": 141,
+   "attack": 11,
+   "examples": [
+    "zenodo_24081574",
+    "zenodo_23066521",
+    "zenodo_22933033",
+    "zenodo_22848951"
+   ]
+  },
+  {
+   "key": "option_order_or_wording",
+   "failure": "Option order or wording changes the answer",
+   "n": 212,
+   "builder": 81,
+   "independent": 124,
+   "attack": 7,
+   "examples": [
+    "zenodo_23187205",
+    "zenodo_23066521",
+    "zenodo_22848951",
+    "arxiv_2609.23886"
+   ]
+  },
+  {
+   "key": "domain_shift_transfer",
+   "failure": "Drop on new domains or tasks",
+   "n": 176,
+   "builder": 106,
+   "independent": 66,
+   "attack": 4,
+   "examples": [
+    "zenodo_23066521",
+    "zenodo_22933033",
+    "arxiv_2609.23886",
+    "arxiv_2611.18629"
+   ]
+  },
+  {
+   "key": "version_drift_reproducibility",
+   "failure": "API version drift, cannot reproduce",
+   "n": 109,
+   "builder": 33,
+   "independent": 71,
+   "attack": 5,
+   "examples": [
+    "zenodo_23187205",
+    "arxiv_2610.00213",
+    "arxiv_2609.26532",
+    "zenodo_22903287"
+   ]
+  },
+  {
+   "key": "input_length_or_context",
+   "failure": "Long inputs, truncation",
+   "n": 102,
+   "builder": 35,
+   "independent": 65,
+   "attack": 2,
+   "examples": [
+    "arxiv_2609.26532",
+    "arxiv_2609.27607",
+    "arxiv_2609.29429",
+    "arxiv_2609.28940"
+   ]
+  },
+  {
+   "key": "label_or_definition_sensitivity",
+   "failure": "Label names override definitions",
+   "n": 98,
+   "builder": 27,
+   "independent": 69,
+   "attack": 2,
+   "examples": [
+    "zenodo_22848951",
+    "arxiv_2609.23886",
+    "arxiv_2610.00213",
+    "arxiv_2609.27535"
+   ]
+  },
+  {
+   "key": "ordinal_or_score_collapse",
+   "failure": "Ordinal and score questions collapse",
+   "n": 50,
+   "builder": 11,
+   "independent": 39,
+   "attack": 0,
+   "examples": [
+    "zenodo_24081574",
+    "zenodo_22848951",
+    "arxiv_2609.24395",
+    "arxiv_2609.28919"
+   ]
+  },
+  {
+   "key": "prompt_injection_hijack",
+   "failure": "Prompt injection, action hijack",
+   "n": 37,
+   "builder": 11,
+   "independent": 9,
+   "attack": 17,
+   "examples": [
+    "arxiv_2609.28613",
+    "arxiv_2609.32160",
+    "arxiv_2610.02267",
+    "arxiv_2609.33401"
+   ]
+  },
+  {
+   "key": "adversarial_attack",
+   "failure": "Adversarial inputs",
+   "n": 31,
+   "builder": 4,
+   "independent": 8,
+   "attack": 19,
+   "examples": [
+    "arxiv_2609.28613",
+    "arxiv_2610.04985",
+    "arxiv_2610.12292",
+    "arxiv_2609.30243"
+   ]
+  },
+  {
+   "key": "multilingual_drop",
+   "failure": "Weaker in other languages",
+   "n": 29,
+   "builder": 10,
+   "independent": 19,
+   "attack": 0,
+   "examples": [
+    "zenodo_22950022",
+    "zenodo_23094627",
+    "arxiv_2610.02293",
+    "arxiv_2609.36399"
+   ]
+  },
+  {
+   "key": "bias_fairness",
+   "failure": "Bias across groups",
+   "n": 13,
+   "builder": 2,
+   "independent": 11,
+   "attack": 0,
+   "examples": [
+    "arxiv_2609.35286",
+    "arxiv_2609.36399",
+    "arxiv_2610.03935",
+    "arxiv_2610.19619"
+   ]
+  }
+ ]
+}

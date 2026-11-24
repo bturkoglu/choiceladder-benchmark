@@ -1,0 +1,207 @@
+{
+ "key": "zenodo_23022985",
+ "title": "basal-1.0: Reliable, Highly Optimized Typed Decisions for Polish. A Calibrated 4.5B Model at 12.5 ms per Decision — A Step-by-Step Research Report",
+ "authors": [
+  "Remigiusz Kinas"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "basal-1.0-4.5B (own model)",
+   "access": "own",
+   "params": "4.5B (4.76B total)",
+   "base_model": "Bielik-4.5B-v3.0 (instruction-tuned)"
+  },
+  {
+   "name": "basal-1.0-1.5B (own model, distilled)",
+   "access": "own",
+   "params": "1.5B (1.60B total)",
+   "base_model": "Bielik-1.5B-v3.0 (instruction-tuned)"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoJev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5 v0.2",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Hopper",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Winnow-12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "reflex-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Cygnet",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev-Omni",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-4b v2",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-35B-A3B",
+   "access": "open_weights",
+   "params": "35B (3B active)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "nimble-9B v2",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "legal/administrative (Polish procedural deadlines, statute rules), business decisions, content moderation; multilingual (Polish primary, English)",
+ "tasks_benchmarks": [
+  "Own Polish decision test v4 (8,560 items; 7,081 Polish) with unseen templates/statutes/domains",
+  "Polish general/baseline suite (3,079 items: Polish knowledge exams, general knowledge, PolEmo 2.0, SIB-200, entailment, Belebele, English control)",
+  "English decisions (1,479 held-out items from a public typed-decision corpus)",
+  "JevBench v1.4 public items (231, English)",
+  "v5 reasoning test (long policies, quantitative reasoning/rule priority, judging answers)",
+  "Polish moderation: Gadzi Język, KLEJ CBD, HateCheck-PL, BAN-PL, PolyGuardPrompts-PL"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On held-out Polish decisions basal-1.0-4.5B scores 0.884 versus 0.780 for the Jev API and 0.779 for the best of eleven open Jev-like systems.",
+  "page": "1",
+  "quote": "basal-1.0-4.5B reaches 0.884 on held-out Polish decisions against 0.780 for the commercial Jev API and 0.779 for the best of eleven open Jev-like systems"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With a threshold frozen on calibration data, the 4.5B model automates 58.6% of test decisions at 1.2% observed error, against 18.1% for Jev.",
+   "page": "1",
+   "quote": "With a confidence threshold fixed on calibration data it decides 58.6% of test decisions automatically at 1.2% observed error (target 1%; Jev under the same procedure: 18.1%)."
+  },
+  {
+   "claim": "On English decisions the 4.5B model is statistically indistinguishable from Jev.",
+   "page": "28",
+   "quote": "Our model (0.741) is not distinguishable from Jev (0.736; paired difference +0.005, 95% interval [−0.020, +0.029])"
+  },
+  {
+   "claim": "Serving optimisations cut a calibrated two-order decision from 177 ms to 12.5 ms on an H100; the 1.5B model needs 4.7 ms on a B300.",
+   "page": "1",
+   "quote": "reduces a calibrated decision from 177 ms to 12.5 ms on an H100 and 8.8 ms on a B300; the distilled basal-1.0-1.5B needs 4.7 ms."
+  },
+  {
+   "claim": "Decomposing a composite deadline question into two typed primitives combined in code raises accuracy from 0.48 to 0.92, and to 1.00 after targeted data.",
+   "page": "26",
+   "quote": "raised accuracy on the filing-deadline task from 0.48 to 0.92 with the same model, and to 1.00 after targeted data."
+  },
+  {
+   "claim": "Trained early exits give only a small speed-up because the decision becomes readable only in the last ten layers.",
+   "page": "16",
+   "quote": "The gain is real but small: the trained heads reach the required agreement only in the last ten layers (Steps 4 and 11)."
+  },
+  {
+   "claim": "Averaging two option orders matters: a single order costs 0.4–0.7 points and the top answer flips on 5.8% of items.",
+   "page": "19",
+   "quote": "On the full v4 test a single order costs 0.4–0.7 points (0.854/0.852 vs 0.858) and the top answer changes between orders on 5.8% of items."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The test split was consulted repeatedly during development, so results come from an adaptive process, not an untouched final evaluation.",
+   "page": "4",
+   "quote": "The v4 test split was, however, consulted repeatedly during development"
+  },
+  {
+   "text": "The Polish decision set comes from the author's own generators and favours the model.",
+   "page": "27",
+   "quote": "It comes from our generators, so it favours our model."
+  },
+  {
+   "text": "On the public English decision benchmark the basal models rank last.",
+   "page": "28",
+   "quote": "Our models are last (4.5B 0.74, 1.5B 0.68; the open systems reach 0.76–0.88, Jev 0.861)."
+  }
+ ],
+ "failure_modes_found": [
+  "residual option-order sensitivity (two-order averaging is not full permutation invariance; other permutations not measured)",
+  "composite rule questions asked directly fail (frozen model answers 'not on time' almost always, 0.476)",
+  "model reproduces a generator labelling error (notice-period rule, 18 test items)",
+  "calibration not validated in default option-key mode (ECE 0.085 on public benchmark)",
+  "bf16 batch-composition nondeterminism (MoE router flips up to 0.37 in probability)",
+  "FP8 changes ~3% and NVFP4 ~10% of decisions (NVFP4 ~3 points less accurate)",
+  "layer pruning and looped compression destroy accuracy",
+  "weak on general knowledge and open-ended English judgement",
+  "over-broad moderation definition (slur question fires on other hate)"
+ ],
+ "notes_for_review": "Single-author, non-peer-reviewed technical report releasing a LoRA-fine-tuned 4.5B letter-logit decision model (plus a distilled 1.5B) for Polish, with order averaging via a shared-prefix pass and per-type temperature calibration; evidence is unusually detailed (ablations, bootstrap CIs, frozen calibration thresholds, negative results). The main Polish advantage is measured on the author's own synthetic generators with a test split consulted during development, while the model is last on the public English benchmark and behind AutoJev-27B on Polish general knowledge, so the overall comparison is mixed. Speed is in the same band as the fastest open 4B systems (faster than all ≥9B systems; Jev latency not comparable), and in the moderation case study it is 5–10× slower than trained guards. The supplied text ends mid-page 33, so later sections (moderation weaknesses, limitations section 23, appendix) were not read; the document date is not stated in the supplied text."
+}

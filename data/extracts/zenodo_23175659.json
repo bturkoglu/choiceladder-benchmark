@@ -1,0 +1,150 @@
+{
+ "key": "zenodo_23175659",
+ "title": "Calibrated Decisions Are Not Calibrated Probabilities: An Exact-Target Audit of Jev and Three Open Decision Models",
+ "authors": [
+  "Mohit Shankar Velu"
+ ],
+ "date": "2026-10-04",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI; Choice and Noul primitives)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (Convai Innovations)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "Qwen3-0.6B PSR-FT (thefloydd/qwen3-0.6b-rlcd)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "eve-rlcd (anthonym21/qwen3-0.6b-rlcd-decision)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  },
+  {
+   "name": "eve-rlcd supervised warm-up rebuild (before RL)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (calibration audit: synthetic exact-probability probes, business templates, NLI, conversational safety)",
+ "tasks_benchmarks": [
+  "Hidden coin with witnesses of stated reliability (19 mirror-paired conditions, 6 label sets)",
+  "Stated base-rate sweeps (loan, ticket routing, refund templates; count/percentage/probability wordings)",
+  "Graded support-ticket cue ladder (L0-L5)",
+  "ChaosNLI (300 SNLI/MNLI items, 100 votes each)",
+  "DICES-350 (350 conversations, 104 raters each)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "10",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On a separately collected exact-target holdout, asking one Noul per option and normalizing gives Brier 0.0034 versus 0.0665 for raw Jev Choice (excess log loss 0.012 versus 0.663).",
+  "page": "7",
+  "quote": "Normalized Noul does best overall: Brier 0.0034 against 0.0665 for raw Choice, and excess log loss 0.012 against 0.663."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "With no evidence, Jev Choice puts 0.83-0.93 on heads for a fair coin, while Noul gives 0.52; the lean comes mainly from the word 'heads'.",
+   "page": "5",
+   "quote": "Given no evidence, Choice puts 0.83–0.93 on heads under every label set, while Noul says 0.52."
+  },
+  {
+   "claim": "When evidence states a base rate, Choice behaves like a step: a 45% to 55% change moves it by 0.59-0.89 instead of 0.10, under all three wordings.",
+   "page": "6",
+   "quote": "The step survives every wording: the 45%→55% jump is 0.59–0.89, against a correct 0.10."
+  },
+  {
+   "claim": "Temperature scaling improves Choice but leaves it about 55 times worse than normalized Noul on stated base rates.",
+   "page": "7",
+   "quote": "On stated base rates it is still about 55× worse than normalized Noul (0.0332 against 0.0006)."
+  },
+  {
+   "claim": "On the most contested human-disagreement items, neither Jev primitive beats a uniform guess.",
+   "page": "8",
+   "quote": "On the most contested bin, neither primitive beats a uniform guess (ChaosNLI Brier: uniform 0.058, Noul 0.135, Choice 0.321)."
+  },
+  {
+   "claim": "One fitted temperature per method brings Choice level with Noul on held-out human-distribution KL.",
+   "page": "9",
+   "quote": "This brings Choice level with Noul: held-out KL 0.163 against 0.176 on ChaosNLI"
+  },
+  {
+   "claim": "A rebuild of eve-rlcd's pre-RL warm-up shows the cue saturation predates calibration-reward RL.",
+   "page": "11",
+   "quote": "The saturation comes from the base model and the supervised format training."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one Jev version over a short window was studied.",
+   "page": "14",
+   "quote": "I studied one Jev version, between 22 September and 4 October 2026."
+  },
+  {
+   "text": "The warm-up rebuild uses a single seed and is not identical to the original.",
+   "page": "14",
+   "quote": "It is a single seed, and close to the original but not identical."
+  },
+  {
+   "text": "The proprietary training method cannot be tested, so causal claims about Jev are not possible.",
+   "page": "14",
+   "quote": "Above all, I cannot test TypeSafe’s actual training method."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence / step-like saturation of Choice on weak or stated-probability evidence",
+  "lexical prior on option word ('heads') under zero evidence",
+  "key-name bias without descriptions (option_1)",
+  "position bias in open checkpoints (first or second listed)",
+  "Noul compression toward the middle on witness evidence; yes/no not summing to one",
+  "worse than uniform guess on contested human-disagreement items",
+  "single global temperature over-corrects clear items",
+  "open RLCD-style checkpoints ignore stated base rates",
+  "integer-like keys reordered client-side"
+ ],
+ "notes_for_review": "Independent, pre-registered audit of Jev 1.13.0 that uses exact-target probes (mirror-paired coin witnesses, stated base-rate sweeps) to separate lexical/key/position priors from evidence response, compares six repair methods on a separate holdout, and checks against ChaosNLI and DICES vote distributions. The evidence is strong for a black-box audit: 6,844 calls, cluster-bootstrap CIs, deviations listed, a re-check 12 days later, and code released. However, it covers a single API version and the author's own templates, and the post hoc analyses are labelled as such. The cross-model comparison with three small open RLCD-style checkpoints was run off-distribution without fine-tuning. The paper is a non-peer-reviewed Zenodo preprint, and it says AI assistants helped write the code and the draft."
+}

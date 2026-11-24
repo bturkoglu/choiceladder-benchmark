@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2610.31422",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "multilingual_drop",
+  "label_or_definition_sensitivity",
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "UIT-VSFC",
+  "NEU-ESC",
+  "UIT-VSMEC",
+  "UIT-ViOCD",
+  "ViHSD",
+  "UIT-ViCTSD",
+  "PhoATIS",
+  "ViMQ",
+  "ViNLI",
+  "ViANLI",
+  "ViMedNLI",
+  "vnNLI"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

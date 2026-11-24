@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2609.30706",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "label_or_definition_sensitivity"
+ ],
+ "benchmarks": [
+  "ABCD",
+  "SGD",
+  "Banking77",
+  "MASSIVE",
+  "ToxicChat",
+  "GSM8K",
+  "MBPP",
+  "MS MARCO",
+  "Enron Spam",
+  "AG News",
+  "DAIR Emotion"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

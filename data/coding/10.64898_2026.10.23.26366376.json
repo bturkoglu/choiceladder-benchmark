@@ -1,0 +1,19 @@
+{
+ "key": "10.64898_2026.10.23.26366376",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "option_order_or_wording",
+  "ordinal_or_score_collapse",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

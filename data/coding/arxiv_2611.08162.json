@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2611.08162",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "LLMRouterBench",
+  "AIME",
+  "ArenaHard",
+  "GPQA",
+  "HLE",
+  "LiveCodeBench",
+  "LiveMathBench",
+  "MMLU-Pro",
+  "SimpleQA",
+  "SWE-bench",
+  "tau2-bench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

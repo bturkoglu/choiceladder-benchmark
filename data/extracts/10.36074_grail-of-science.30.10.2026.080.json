@@ -1,0 +1,120 @@
+{
+ "key": "10.36074_grail-of-science.30.10.2026.080",
+ "title": "System One decision models versus generative LLMs in text classification: a comparison of accuracy and cost (Моделі прийняття рішень класу System One та генеративні LLM у задачах класифікації текстів: порівняння точності та вартості)",
+ "authors": [
+  "Nazarii Romankiv",
+  "Dmytro Sytnikov"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unnamed System One decision model, smaller size (the text names Jev and Clef as the class and cites clef-flash pricing, but does not say which model was run)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "unnamed System One decision model, larger size",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "content moderation (toxicity), phishing email detection, intent routing for virtual assistants (general high-volume text classification)",
+ "tasks_benchmarks": [
+  "Civil Comments / unintended-bias toxicity data (Borkan et al. 2019)",
+  "Phishing email dataset (Liu 2024, Hugging Face)",
+  "MASSIVE intent routing, more than ten scenarios (FitzGerald et al. 2023)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "After calibration on a few hundred labelled records, the smaller decision model made fewer errors than every generative-LLM setup on all three datasets, and a cascade built on it cost less than using only the generative LLM. The abstract gives no numbers.",
+  "page": "2",
+  "quote": "Модель рішень меншого розміру після калібрування на кількох сотнях розмічених записів помилялася рідше за всі варіанти генеративних LLM на кожному з трьох наборів"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A larger model did not help, either among the decision models or among the generative LLMs, even though it cost several times more.",
+   "page": "2",
+   "quote": "Збільшення моделі не дало виграшу ні серед моделей рішень, ні серед генеративних LLM, хоча ціна зростала в кілька разів."
+  },
+  {
+   "claim": "Calibration decided the result. Without it, the decision model was worse than the generative LLM on the imbalanced task; after label-shift correction, it was more accurate.",
+   "page": "2",
+   "quote": "Без нього модель рішень на незбалансованій задачі поступалася генеративній LLM, а після корекції зсуву ймовірностей [1] стала точнішою за неї."
+  },
+  {
+   "claim": "Few-shot examples made the generative LLM worse on the imbalanced dataset because a balanced set of examples implicitly overstated how common the rare class is.",
+   "page": "2",
+   "quote": "На незбалансованому наборі вони погіршували результат, оскільки збалансована добірка прикладів неявно завищувала для моделі частку рідкісного класу."
+  },
+  {
+   "claim": "In the cascade, the generative LLM received only a small share of records and added no noticeable benefit.",
+   "page": "2",
+   "quote": "сама генеративна модель у каскаді отримувала лише невелику частку записів і помітної користі не приносила"
+  },
+  {
+   "claim": "The cost of errors dominates total cost, because token charges are fractions of a cent per thousand records.",
+   "page": "2",
+   "quote": "Оплата токенів вимірюється частками цента на тисячу записів, тоді як навіть дешева помилка за частки помилок у кілька відсотків коштує на порядки більше."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Calibration lowered recall on the rare class, so the decision threshold has to be set from the relative costs of each error type.",
+   "page": "2",
+   "quote": "Водночас корекція зменшувала повноту за рідкісним класом, тож там, де пропуск небезпечного випадку дорожчий за хибну тривогу, поріг рішення треба узгоджувати зі співвідношенням цін помилок [5]."
+  },
+  {
+   "text": "Left for future work: comparison with reasoning (step-by-step) generative models and a threshold-selection method for organisations that have no labelled data of their own.",
+   "page": "2",
+   "quote": "порівнянням із генеративними моделями, що використовують покрокове міркування, та з методикою вибору порогу для організацій без власної розмітки"
+  },
+  {
+   "text": "The cost per error is treated as a parameter over a wide range rather than measured.",
+   "page": "2",
+   "quote": "тому її розглянуто як параметр у широкому діапазоні"
+  }
+ ],
+ "failure_modes_found": [
+  "decision model miscalibrated under class imbalance / label shift without calibration",
+  "calibration lowers recall on the rare class",
+  "balanced few-shot examples overstate the rare-class prior in generative LLMs"
+ ],
+ "notes_for_review": "This is a two-page conference-style abstract in a Ukrainian journal. It is the only source so far that compares System One decision models with generative LLMs on full cost (tokens + manual review + error cost) over three public datasets. It reports no numbers, does not name the exact models or prices, and gives no seeds, statistics or code, so the evidence is weak and only directional. Its finding that calibration on a few hundred labels matters more than model size or the cascade threshold is useful as a hypothesis for the survey."
+}

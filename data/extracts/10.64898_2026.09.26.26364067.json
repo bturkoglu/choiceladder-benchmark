@@ -1,0 +1,116 @@
+{
+ "key": "10.64898_2026.09.26.26364067",
+ "title": "Comparative Evaluation of a System One Model and a General-Purpose Large Language Model on the Korean Physical Therapist Licensing Examination",
+ "authors": [
+  "Jun-hee Kim"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical (physical therapy licensing examination, Korean language)",
+ "tasks_benchmarks": [
+  "Korean Physical Therapist Licensing Examination 2024 and 2025 written questions (380 five-option single-best-answer items)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 380 Korean physical therapy licensing questions Jev scored 74.2% versus 85.8% for GPT-4o (difference -11.6 points, 95% CI -16.3 to -7.1), but at lower cost and slightly lower latency.",
+  "page": "2",
+  "quote": "Jev correctly answered 282 questions (74.2%), whereas GPT-4o answered 326 (85.8%), a difference of -11.6 percentage points."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Jev's selected-answer probability separates correct from incorrect answers well (AUROC 0.866), with a multiclass Brier score of 0.342.",
+   "page": "15",
+   "quote": "The AUROC of the selected-answer probabilities for distinguishing correct from incorrect answers was 0.866, and the multiclass Brier score was 0.342."
+  },
+  {
+   "claim": "When Jev's selected-answer probability was at least 0.90 (146 questions), its accuracy was 99.3%.",
+   "page": "15",
+   "quote": "reaching 99.3% among the 146 questions with selected-answer probabilities of at least 0.90"
+  },
+  {
+   "claim": "Jev returned valid structured output for every question; GPT-4o gave three invalid responses.",
+   "page": "15",
+   "quote": "Jev returned valid responses for all 380 questions, whereas GPT-4o produced three invalid responses (0.8%) under the predefined output criteria."
+  },
+  {
+   "claim": "Jev cost about US$0.008 for the 380 questions versus US$0.161 for GPT-4o, despite using more input tokens.",
+   "page": "16",
+   "quote": "Despite its higher token usage, Jev had a lower estimated API cost (US$0.008) than GPT-4o (US$0.161)."
+  },
+  {
+   "claim": "A retrospective cascade (keep Jev if probability >= 0.70, else ask GPT-4o) reached 86.6% accuracy with 175 GPT-4o calls.",
+   "page": "17",
+   "quote": "At a selected-answer probability threshold of 0.70, the retrospective model-cascading simulation achieved an accuracy of 86.6%, with 175 simulated GPT-4o API calls and an estimated API cost of US$0.085."
+  },
+  {
+   "claim": "On the 61 questions with patient-specific information the gap was small (82.0% vs 83.6%), but the confidence interval was wide.",
+   "page": "13",
+   "quote": "Among the 61 questions with patient-specific information, Jev and GPT-4o achieved accuracies of 82.0% and 83.6%, respectively"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Possible training-data contamination with the public exam questions could not be checked.",
+   "page": "22",
+   "quote": "Additionally, the potential overlap between publicly available examination questions and the models' training data could not be verified."
+  },
+  {
+   "text": "Cascade thresholds were chosen after seeing the primary results, so the cascade analysis is exploratory.",
+   "page": "10",
+   "quote": "Because the thresholds were selected after the primary results had been examined, this analysis was considered exploratory."
+  },
+  {
+   "text": "Only two model versions, one API call per question, in one session.",
+   "page": "21",
+   "quote": "each question was primarily assessed using a single API call within one experimental session."
+  }
+ ],
+ "failure_modes_found": [
+  "lower accuracy than a general LLM on domain-knowledge multiple choice",
+  "low selected-answer probability on wrong answers (median 0.460) but moderate overall Brier score",
+  "higher input token usage than GPT-4o",
+  "cascade total processing time longer than GPT-4o alone"
+ ],
+ "notes_for_review": "An independent single-author clinical evaluation of Jev's choice API against GPT-4o (temperature 0, answer-number-only prompt) on 380 public Korean licensing questions, with paired bootstrap CIs, calibration bins, AUROC, Brier, latency and cost. Jev is clearly less accurate (-11.6 pp) but its probabilities are informative for selective escalation; the cascade result is post hoc on the same data and the author says so. The baseline is an older GPT-4o snapshot, GPT-4o was not given a log-probability readout, there is a single run with no option-order test, and the latency gap is small and measured client-side. One limitation sentence (p22) appears garbled, saying the cascade 'was validated' with independent datasets when the context implies it still needs such validation."
+}

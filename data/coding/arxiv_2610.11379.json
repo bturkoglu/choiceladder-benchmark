@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.11379",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "AI2D",
+  "ScienceQA",
+  "POPE",
+  "BLINK",
+  "ERQA",
+  "LIBERO",
+  "OK-VQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

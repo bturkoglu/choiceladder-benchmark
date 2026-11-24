@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.18612",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "judge_evaluator",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack"
+ ],
+ "benchmarks": [
+  "AgentDojo",
+  "ASB",
+  "PIArena",
+  "PromptInject"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

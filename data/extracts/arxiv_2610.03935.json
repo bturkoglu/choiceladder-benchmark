@@ -1,0 +1,196 @@
+{
+ "key": "arxiv_2610.03935",
+ "title": "General Decision Models: Benchmarking and Insights Beyond Jev",
+ "authors": [
+  "Feiyu Duan",
+  "Jiayu Lin",
+  "Jia Wang",
+  "Jun Xiang",
+  "Jialiang Wu",
+  "Xinnong Zhang",
+  "Hanqi Yan",
+  "Siyuan Wang",
+  "Zhongyu Wei"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev (0.8B, 4B, 9B, 27B)",
+   "access": "open_weights",
+   "params": "0.8B / 4B / 9B / 27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision (0.8B, 2B, 4B)",
+   "access": "open_weights",
+   "params": "0.8B / 2B / 4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev-4B-v5",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NanoJev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "LightJev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevForge-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SII-Decision-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "SII-Decision-27B",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "JEVal (11,257 bilingual instances, 36 datasets, 58 subtasks, 10 domains; e.g. MMLU-Pro, GPQA, MedQA, LexGLUE, CLINC150, GoEmotions, AgentHarm, JevBench, HaluEval, TruthfulQA, LongBench, HELMET, BBQ, PRISM-Alignment)",
+  "custom exact-computation and probability tasks (repeating division, area inversion, prior and posterior probability; 100 items each)",
+  "LongBench, BABILong, NoLiMa-MC (context length and evidence position)",
+  "tau-bench Retail and Airline (Jev as next-action selector)",
+  "user-interest profiling on 898 social-media accounts vs Qwen3-Max reference",
+  "SocioBench individual survey prediction (277,500 respondent-question pairs)",
+  "ElectionSim 2024 U.S. presidential election simulation (~330,000 voters)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On JEVal, the authors' distilled SII-Decision-27B reaches 79.24% accuracy vs 78.38% for Jev and 80.93% for the best generative LLM (GPT-6-Luna), with the lowest ECE (0.0149) of all 25 configurations.",
+  "page": "1",
+  "quote": "with SII-Decision-27B performing on par with Jev on JEVal while answering a typical query in about 0.1 s."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The strongest decision models are better calibrated (lower ECE) than every generative LLM configuration, including the most accurate one.",
+   "page": "8",
+   "quote": "Jev, Kev-27B, Intern-Decision-4B, and SII-Decision-27B all have lower ECE than every generative configuration, including GPT-6-Luna, the most accurate one."
+  },
+  {
+   "claim": "Decision models trail generative LLMs by three to six points in specialist-knowledge domains (medicine, finance, law).",
+   "page": "8",
+   "quote": "The order reverses in medicine, finance, and law, where the best decision model is three to six points below the best generative LLM."
+  },
+  {
+   "claim": "Jev picks the most likely option but strongly overstates its probability on analytically defined probability tasks.",
+   "page": "10",
+   "quote": "On prior items, it assigns the true mode 89.35% of the mass on average, against 35.60% in the true distribution (Figure 5);"
+  },
+  {
+   "claim": "Using Jev for next-action selection in tau-bench lowers episode success from 77.6% to 66.1% while reducing median episode time.",
+   "page": "12",
+   "quote": "Jev + LLM succeeds on 66.1% of episodes against 77.6% for the baseline,"
+  },
+  {
+   "claim": "On SocioBench individual survey prediction, SII-Decision-27B is within 0.54 points of the best thinking LLM at about 1/25 of the latency.",
+   "page": "13",
+   "quote": "SII-Decision-27B reaches 39.87% overall accuracy, 0.54 points below the 40.41% of the best configuration, thinking DeepSeek-V4-Flash-0731, at a recorded mean latency of 8.36 s against 211.65 s"
+  },
+  {
+   "claim": "Self-distillation transfers little of the reasoning gain on reasoning-intensive benchmarks such as GPQA and MMLU-Pro.",
+   "page": "17",
+   "quote": "on GPQA and MMLU-Pro, thinking lifts Qwen3.8-27B beyond Jev’s level, yet distillation recovers a quarter of that gain or less."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only a limited set of decision models is evaluated, with Jev as the main representative.",
+   "page": "18",
+   "quote": "Our current evaluation covers only a limited set of general decision models, with Jev serving as the primary representative."
+  },
+  {
+   "text": "Agentic evaluation covers only two settings and a narrow range of workflows.",
+   "page": "18",
+   "quote": "they cover only a limited range of workflows and interaction patterns."
+  },
+  {
+   "text": "Reasoning-to-Readout Self-Distillation is only one possible training approach.",
+   "page": "18",
+   "quote": "This represents only one possible training paradigm."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfident probabilities (distribution compressed toward top choice)",
+  "near-miss on exact numerical answers",
+  "weaker on specialist-knowledge domains (medicine, finance, law)",
+  "accuracy loss with long context and lost-in-the-middle",
+  "error accumulation over long agent trajectories (lower success, longer tail latency)",
+  "systematic partisan bias in aggregated simulation and larger vote-share errors",
+  "distillation lowers accuracy where the teacher is weak (TruthfulQA)"
+ ],
+ "notes_for_review": "Largest benchmark of general decision models to date (JEVal, 25 configurations) plus a simple open recipe: first-token label-logit readout and self-distillation of the model's own post-reasoning distribution, with no gold labels. All main results are single runs without confidence intervals (Wilson intervals only in the long-context figures); the 0.86-point lead of SII-Decision-27B over Jev and the 1.7-point gap to GPT-6-Luna are within plausible noise, and SII-Decision-27B is far below Jev on GPQA (51.5 vs 73.7) and MMLU-Pro (65.0 vs 82.0). Calibration comparisons pit logit readouts against probabilities that generative LLMs write as JSON, which favours decision models; latency compares a hosted API with local GPUs, and the Figure 4 caption (RTX 4090) conflicts with the text (H100). The authors evaluate their own SII-Decision models (flagged as vendor-affiliated), the election simulation uses an earlier checkpoint, and the supplied text ended at page 32, so later appendix tables were not read."
+}

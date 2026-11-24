@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2610.34626",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "multilingual_drop",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Abt-Buy",
+  "Walmart-Amazon",
+  "WDC Products",
+  "DBLP-ACM",
+  "DBLP-Scholar",
+  "Machamp"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

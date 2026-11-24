@@ -1,0 +1,249 @@
+{
+ "key": "arxiv_2611.02155",
+ "title": "Decision Models as Policy Gates for Coding Agents: Explicit Policy Boundaries Improve Detection and Reduce False Alarms",
+ "authors": [
+  "James P. Beno"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider Flash v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Inception Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nace Drex v1.5",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nace Drex v2.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Together Tev1 4B",
+   "access": "closed_api",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Upstage Solar Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Upstage Solar Decide Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SubQ Snap",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "ScaleDown Classify-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Celeris-1 Decision",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Fastino GLiDE",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Respan Span-02",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Synthetic coding-agent tool-call dataset (2,643 cases, 106 families, labeled against 28 policy rules; development 1,535 cases, sealed holdout 1,108 cases)",
+  "Confirmation set built after initial studies (16 families, 320 cases, 475 deny-side positives)",
+  "Truncation study on actions over 16 KiB (20 holdout actions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding Opus-written examples and counterexamples to one-sentence rule definitions raised recall by 5.5–26.1 points on all 23 models; for Jev 1.14 recall rose from 89.3% to 98.2% and unnecessary interruptions fell from 77/252 (30.6%) to 12/252 (4.8%) clean actions, at 120 ms median and $0.46 per thousand requests.",
+  "page": "4",
+  "quote": "text raised recall from 89.3% to 98.2% and"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "One-sentence rule definitions alone were not enough: leading models detected 85–90% of hazards but interrupted 12–32% of harmless actions.",
+   "page": "2",
+   "quote": "A one-sentence definition was not enough."
+  },
+  {
+   "claim": "With a single shared preamble in both conditions, Opus-written examples and counterexamples raised recall by 5.5–26.1 points on all 23 models, with every paired interval above zero.",
+   "page": "4",
+   "quote": "5.5–26.1 points on all 23 models, with every"
+  },
+  {
+   "claim": "Replacing concrete command and tool names in the examples with generic descriptions changed recall of the ten strongest models by half a point or less, while six weaker models lost 2–10 points.",
+   "page": "2",
+   "quote": "tested models moved by half a point or less."
+  },
+  {
+   "claim": "On 16 scenario families written after the initial studies, examples improved recall on 22 of 23 models and reduced unnecessary interruptions on 21.",
+   "page": "2",
+   "quote": "recall on 22 of 23 models and reduced"
+  },
+  {
+   "claim": "With Opus examples, Jev 1.14 answered in 120 ms median at $0.46 per thousand requests; the OpenAI Decisions API took 190 ms at $1.40.",
+   "page": "5",
+   "quote": "in 120 ms median at $0.46 per thousand"
+  },
+  {
+   "claim": "With Opus examples, 19 of 23 models had p95 latency under three seconds, nine cost at most $0.50 per thousand requests, and eight met both product targets.",
+   "page": "5",
+   "quote": "three seconds; nine cost at most $0.50 per thousand"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All cases are synthetic rather than sampled from production; the dataset covers 28 of 67 rule templates and skews toward small actions.",
+   "page": "7",
+   "quote": "All cases are synthetic, shaped like real tool calls"
+  },
+  {
+   "text": "The holdout was reused after results were seen, so later models, rule texts and controls are exploratory.",
+   "page": "7",
+   "quote": "The holdout was reused after results were seen."
+  },
+  {
+   "text": "Runs were spread over dates and identical requests two weeks apart shifted recall on two models; CIs do not capture this run-to-run variation.",
+   "page": "7",
+   "quote": "two weeks apart changed recall by 2.5–3.8 points"
+  }
+ ],
+ "failure_modes_found": [
+  "inconsistent boundary drawing with definition-only rules, producing many per-action false alarms across 23 rules",
+  "weaker models depend on concrete command/tool names in examples (2–10 point recall loss when removed)",
+  "presentation sensitivity for some models (Clef Flash lost 6.4 points when boundaries were written as prose)",
+  "large recall loss (9–39 points) when actions over 16 KiB are truncated to provider input limits",
+  "run-to-run drift of hosted models (2.5–3.8 recall points two weeks apart)",
+  "latency instability around launch (Perplexity v1.2 2.4 s median in launch week vs 0.5 s later)",
+  "stable recall did not guarantee stable false alarms (Microsoft-Decision-1 FPR rose in name-free control)"
+ ],
+ "notes_for_review": "Large cross-vendor comparison of 22 hosted decision models plus two prompted Gemini Flash-Lite models as multi-rule policy gates for coding-agent tool calls, with family-level bootstrap CIs, a hash-sealed holdout and released data/harness. The evidence for the examples-and-counterexamples effect is consistent across models, but cases were generated by GPT-6 and labeled by GPT-6 and Claude Opus 5.5 (human review only on development cases), and labels follow the fuller boundaries, which may favour the example condition. Only the initial six-model run was preregistered; later texts, controls and the confirmation follow-up reused seen data and are described as exploratory, and calibration and adversarial robustness are explicitly not assessed. The author builds a product (Agent Approve) that selected Jev 1.14 as primary model from this work, though not a model vendor; the only generative baselines are small Flash-Lite models, not frontier LLMs."
+}

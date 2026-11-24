@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2609.34180",
+ "title": "Decision Readouts for Text-Mediated Video Anomaly Detection: An Exploratory Evaluation of Jev and Qwen",
+ "authors": [
+  "Xukui Qin",
+  "Youting Wang",
+  "Xinjie He",
+  "Ziyang Luo",
+  "Runxiong Wu",
+  "Yan-Syuan Chen",
+  "Zhongyao Chu"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (Noul and Choice question types)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "score"
+ ],
+ "domain": "video anomaly detection (surveillance/violence) on video-derived text",
+ "tasks_benchmarks": [
+  "UCF-Crime (sparse 20-video, 200-anchor sample)",
+  "XD-Violence (sparse 20-video, 200-anchor sample)",
+  "LAVAD cached summaries and captions",
+  "LAVAD full-cache replay (evaluation verification only)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On XD-Violence captions Jev Noul reached 75.99% AP versus 57.81% for Qwen ordinal likelihood (paired difference +18.18 points, 95% CI 5.53-31.50), but on UCF-Crime captions Noul's ROC-AUC was 52.26% versus 65.95% for Qwen ordinal likelihood.",
+  "page": "1",
+  "quote": "On XD captions, Jev Noul achieved 75.99% average precision versus 48.47% for Qwen generated probability and 57.81% for the stronger local ordinal-likelihood expectation."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev Choice failed the study's strict numerical checks on 24 of 800 requests, so its full-coverage quality could not be compared.",
+   "page": "1",
+   "quote": "Jev Choice returned 776 valid responses out of 800 under the study’s strict numerical policy, blocking its full-coverage quality comparison."
+  },
+  {
+   "claim": "The Noul advantage seen on XD did not appear on UCF, where Qwen ordinal likelihood ranked better.",
+   "page": "1",
+   "quote": "UCF did not show a corresponding advantage: caption ROC-AUC was 52.26% for Noul and 65.95% for ordinal likelihood."
+  },
+  {
+   "claim": "On UCF, both Noul and Qwen generated probabilities had worse Brier scores than trivial constant references.",
+   "page": "7",
+   "quote": "In both UCF views, both models’ Brier scores exceeded 0.0500 for p = 0 and 0.0475 for p = π."
+  },
+  {
+   "claim": "Choice failures were numerical (mass 0.99 or choice not the maximum), not structural JSON failures.",
+   "page": "8",
+   "quote": "All 800 raw Choice responses had the required answer structure, option keys and finite bounded numeric fields. Twenty failed the unit-mass policy and four failed the choice/maximum policy."
+  },
+  {
+   "claim": "Full-answer ordinal likelihood from the local Qwen model was a stronger comparator than Qwen generated probabilities in important cells.",
+   "page": "10",
+   "quote": "Complete-answer ordinal likelihood provided a stronger local ranking comparison than generated probabilities in important cells."
+  },
+  {
+   "claim": "Jev median service time was about 0.31 s versus 0.58-1.32 s for Qwen on an RTX 2080 SUPER, but the timing is not hardware-matched.",
+   "page": "8",
+   "quote": "Server hardware, batching and compute were unobserved, so the table is not a hardware-matched comparison."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Cross-model comparison confounds the output interface with weights, training and serving.",
+   "page": "9",
+   "quote": "Jev versus Qwen changes weights, training and service implementation in addition to output interface."
+  },
+  {
+   "text": "Very small sample: 20 source groups per dataset and only 10 positive UCF anchors.",
+   "page": "9",
+   "quote": "There are only 20 source groups per dataset, and UCF has ten positive anchors."
+  },
+  {
+   "text": "The binary YES/NO likelihood control was implemented but not run.",
+   "page": "9",
+   "quote": "The missing YES/NO likelihood control limits conclusions about binary readout"
+  }
+ ],
+ "failure_modes_found": [
+  "numerical inconsistency in Choice distributions (sum 0.99, choice not the argmax) on a hundredth grid",
+  "probability quality worse than constant prevalence reference on UCF (Brier)",
+  "dataset-dependent ranking performance (XD advantage, UCF none)",
+  "high NLL from confident errors in Qwen generated probabilities",
+  "mismatch between broad prompt event definition and benchmark labels"
+ ],
+ "notes_for_review": "An independent, exploratory audit comparing Jev's typed Noul/Choice readouts with three Qwen3-4B readouts on fixed LAVAD text for 400 anchors from 40 videos. Evidence is weak by design: 20 groups per dataset, single run, no code release, no preregistration, and wide bootstrap intervals; the authors repeatedly state that no causal, calibration or superiority claim is supported. Noteworthy for the survey: the strict acceptance check exposed Choice numerical inconsistencies, Noul's gain was dataset-specific, and a log-prob ordinal readout of a small open model was a competitive baseline. The cost ledger ($0.11 total) appears only as an accounting snapshot, not a per-method cost comparison."
+}

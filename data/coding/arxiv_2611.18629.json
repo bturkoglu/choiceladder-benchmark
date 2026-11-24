@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2611.18629",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "BoolQ",
+  "Belebele",
+  "Cosmos QA",
+  "SQuAD 2.0",
+  "SNLI",
+  "QASC",
+  "Kev evaluation suite"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

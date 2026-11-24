@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2609.28919",
+ "title": "Harness Tokenomics: A Router for the Enterprise Agentic Control Plane",
+ "authors": [
+  "Ted Kwartler",
+  "Alan Aqrawi",
+  "Arian Abbasi"
+ ],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI System One model, endpoint string jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (cost-aware model routing for enterprise coding-agent harnesses)",
+ "tasks_benchmarks": [
+  "Author-written scenario catalogue: 46 conversations, 109 turns, 11 job types, tagged by the authors on a four-axis taxonomy (action, domain, complexity, context) plus stakes",
+  "Emulated 10,000-seat enterprise (200 Monte Carlo variants per scenario) with behaviour drawn from TraceLab and SWE-chat Claude Code sessions",
+  "Repricing of about 10,000 real Claude Code sessions (TraceLab, SWE-chat) across vendor price sheets"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Routing with Jev labels saves 13.4% of emulated model spend at 10,000 seats (20.8% with perfect labels), while Jev gets the action label right 74% of the time, the domain 80%, complexity 63% and history dependence 82%.",
+  "page": "14",
+  "quote": "The classifier gets the action right 74% of the time, the domain 80%, the complexity level 63% and history dependence 82%."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The router recovers 13 to 21% of model spend in the emulated 10,000-seat enterprise, depending on whether today's classifier labels or perfect labels are used.",
+   "page": "2",
+   "quote": "the router recovers 13 to 21% of model spend, $3.3M to $5.1M a year"
+  },
+  {
+   "claim": "The authors measured the live Jev endpoint at a median of 250 ms per call over the 109 catalogue prompts.",
+   "page": "9",
+   "quote": "Timed on all 109 catalogue prompts from a laptop over the public internet, a call took 250 milliseconds at the median and at most 366"
+  },
+  {
+   "claim": "Among turns the router moved to a cheaper model, 12.5% were false downgrades.",
+   "page": "14",
+   "quote": "Among the turns the router moved, 12.5% were false downgrades, moved below the tier their tags required."
+  },
+  {
+   "claim": "With a 0.8 confidence threshold the router held 42% of routable turns, mostly because complexity probabilities split between neighbouring levels.",
+   "page": "15",
+   "quote": "With today’s labels the router held 42% of routable turns."
+  },
+  {
+   "claim": "Lowering the threshold to move more turns lowered the saving, because the extra false downgrades cost more than the moves saved.",
+   "page": "15",
+   "quote": "Lowering it from 0.8 to 0.5 moves 46% more turns, a fifth of them false downgrades whose correction chains cost more than the moves save, and the saving falls to 10%."
+  },
+  {
+   "claim": "The classifier flagged every generated correction prompt as a correction, so the router moved none of them.",
+   "page": "14",
+   "quote": "The classifier flagged every generated correction as one and the router moved none (rule R10)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The scenarios are synthetic and only the authors tagged the ground truth.",
+   "page": "21",
+   "quote": "Their ground-truth tags come from the authors alone, and future work should rest on real, independently tagged prompts"
+  },
+  {
+   "text": "The taxonomy has no ablations and no inter-rater agreement.",
+   "page": "21",
+   "quote": "It has no ablations and no inter-rater agreement yet."
+  },
+  {
+   "text": "The gateway and hooks are specified but not built, so every decision runs in a simulator.",
+   "page": "22",
+   "quote": "enforcement point (gateway and hooks) and the user’s view of the routing are specified but not built, so the case study runs every decision in the simulator"
+  }
+ ],
+ "failure_modes_found": [
+  "complexity confusion between neighbouring ordinal levels (routine vs complex); 63% accuracy, errors one level off",
+  "high hold rate (42% of routable turns) at threshold 0.8",
+  "12.5% false downgrades among moved turns",
+  "5% of new tasks flagged as corrections",
+  "hosted classifier sends every prompt outside the company (privacy)"
+ ],
+ "notes_for_review": "This paper uses Jev as a calibrated multi-question classifier inside a cost router for coding-agent harnesses. Most of the paper is about prompt-cache cost modelling, and the classifier is only one component. Jev is not compared with any other classifier or with a generative LLM, and its own accuracy comes from 109 synthetic turns that the authors tagged themselves: no held-out data, single cached labels, no inter-rater agreement, no CIs. The calibration figures are the vendor's plus one cited 60-case blog test, and the code and data are not released. Most of the saving (about three quarters) comes from the Fable/Opus price crossover, not from label quality."
+}

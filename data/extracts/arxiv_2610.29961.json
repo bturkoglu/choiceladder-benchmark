@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2610.29961",
+ "title": "Commit or Abstain? System One Decision Models, LLMs, and Missing Legal Authority",
+ "authors": [
+  "M. Mikail Demir"
+ ],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own model (Qwen3-8B LoRA-distilled from Jev probabilities)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "legal",
+ "tasks_benchmarks": [
+  "CaseHOLD (original, 5,314 test items)",
+  "CaseHOLD abstain condition (correct holding replaced in 1,670 items, added NONE option)",
+  "CaseHOLD contamination variants (anonymized, citation removed, citation only; 406 items)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On original CaseHOLD the best decision model (pplx-decider, 88.1%) ties the best generative LLM (Gemini 3.8 Flash, 88.2%) at about 1/55 of the cost; when no option is correct, generative LLMs pick a holding in 38-86% of items versus 30% for the most cautious decision model (Jev).",
+  "page": "1",
+  "quote": "On standard CaseHOLD, a decision model matches the best generative LLM (88.1% vs. 88.2%) at 1/55 of the cost."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On the original task the best decision model and the best generative LLM are statistically tied.",
+   "page": "7",
+   "quote": "pplx-decider reaches 88.1% and Gemini 3.8 Flash 88.2%"
+  },
+  {
+   "claim": "Jev commits to a wrong holding less often than the best generative LLM when no holding is correct.",
+   "page": "7",
+   "quote": "Jev picks a wrong holding 7.7 points less often than Gemini"
+  },
+  {
+   "claim": "Jev's caution costs many false abstentions, far more than any generative LLM.",
+   "page": "7",
+   "quote": "Jev abstains on 26.2% of items that do have a correct holding, while every generative LLM does so on fewer than 8%."
+  },
+  {
+   "claim": "Accepting Gemini's answer only when pplx-decider agrees halves wrong citations on the held-out 70% split, at the price of more items sent to review.",
+   "page": "9",
+   "quote": "This cuts wrong citations by half, to 9.4%."
+  },
+  {
+   "claim": "Qwen3-8B trained only on Jev's probabilities, without labels, matches Jev's accuracy and is better calibrated than Jev.",
+   "page": "10",
+   "quote": "Its calibration error falls to 0.025, which is lower than Jev’s own."
+  },
+  {
+   "claim": "Under case-name anonymization, decision models lose little accuracy, suggesting results do not depend on recognizing the case.",
+   "page": "16",
+   "quote": "The decision models lose the least under anonymization (0.5 to 2.2 points)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The abstain condition is one constructed form of missing authority (replacement by a real holding from another case), not overruled, wrong-jurisdiction or nonexistent cases.",
+   "page": "11",
+   "quote": "Our condition measures one controlled form of absence, not all of them."
+  },
+  {
+   "text": "Only one task, US case law in English, and one prompt per model type were tested.",
+   "page": "11",
+   "quote": "We test one task, United States case law in English, and one prompt per kind of model."
+  },
+  {
+   "text": "Each distillation configuration was trained once, so its results are more uncertain.",
+   "page": "12",
+   "quote": "distillation configuration was trained once, on 10,000 items, so its results carry more uncertainty than those of the hosted models."
+  }
+ ],
+ "failure_modes_found": [
+  "decision models still pick a wrong holding when none is correct (30.1% to 60.8%)",
+  "over-abstention (Jev abstains on 26.2% of items with a correct holding)",
+  "Gemini 3.8 Flash lies above all four decision-model threshold curves on abstention trade-off",
+  "GPT-6 Luna Decisions less accurate than most generative LLMs (72.2% original)",
+  "memorized case-law knowledge (citation-only accuracy far above chance)",
+  "distilled student inherits teacher's mistakes"
+ ],
+ "notes_for_review": "Adds a 'none of these' abstention condition to CaseHOLD and compares four closed decision models with six generative LLMs on all 5,314 test items, with bootstrap CIs, McNemar tests, contamination perturbations, and released code and outputs. Results are mixed: decision models are much cheaper and tie on accuracy, Jev abstains most but at a high false-abstention rate, and the strongest generative LLM (Gemini 3.8 Flash) dominates every decision model's threshold curve. The combination policies (agreement gate, veto) are tuned on 30% and reported on a held-out 70%, and the label-free distillation into Qwen3-8B is a single run; single prompt per model type and no option-order test. Single author, arXiv preprint, no vendor affiliation."
+}

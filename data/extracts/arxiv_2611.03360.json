@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.03360",
+ "title": "Every Pixel Is an Option: A System One Model for Medical Ultrasound Biometry",
+ "authors": [
+  "Moein Heidari",
+  "Junbo Rao",
+  "Yudan Chen",
+  "Yasamin Medghalchi",
+  "River Jiang",
+  "Wenjin Chen",
+  "David J. Foran",
+  "Jasmine Grewal",
+  "Ilker Hacihaliloglu"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Kev (Kev-0.8B, Kev 1.0)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Kev-Bio (own model, initialized from Kev adapter)",
+   "access": "own",
+   "params": "35.0M trainable; total unknown",
+   "base_model": "Qwen3.5-0.8B (via Kev)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "clinical (medical ultrasound biometry: cardiac, prenatal, intrapartum landmark detection)",
+ "tasks_benchmarks": [
+  "FU/GU Biometry 2026 (MICCAI 2026 FoundUS challenge), nine views: A4C, PLAX, PSAX, IVC, HC, FA, Femur, FUGC, AoP; 5-fold CV on 6,743 labelled images"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 (cross-validation folds)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Averaged over nine ultrasound views, Kev-Bio reaches 22.50 px mean radial error and 15.38 measurement MAE, versus 23.88 and 17.47 for the strongest baselines.",
+  "page": "7",
+  "quote": "Kev-Bio achieves the lowest average error on both metrics among the reported methods, with 22.50 pixels MRE and 15.38 MAE, compared with 23.88 and 17.47 for the strongest respective baselines."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "System One models such as Jev and Kev score candidate responses instead of generating answers token by token, and the authors reuse this idea by treating image pixels as candidate answers.",
+   "page": "2",
+   "quote": "formulate prediction as scoring candidate responses rather than generating answers autoregressively."
+  },
+  {
+   "claim": "Kev-Bio gives the best landmark localization on eight of nine views and the lowest measurement error on six.",
+   "page": "7",
+   "quote": "It achieves the best landmark localization on eight of the nine views and the lowest measurement error on six"
+  },
+  {
+   "claim": "Replacing the pixel pointer with direct coordinate regression from the decision states causes the largest drop in performance.",
+   "page": "8",
+   "quote": "the largest performance degradation, increasing MRE from 22.50 to 35.50 pixels and MAE from 15.38 to 23.64."
+  },
+  {
+   "claim": "Replacing the language-model decision states with learned image-conditioned queries raises error only slightly.",
+   "page": "9",
+   "quote": "a smaller but consistent increase in error (23.66 MRE and 16.77 MAE)"
+  },
+  {
+   "claim": "Entropy of the per-landmark probability maps flags localization errors with moderate discrimination.",
+   "page": "8",
+   "quote": "Error detection AUROCs reach 0.70, 0.76, and 0.86 for cardiac, prenatal, and intrapartum imaging, respectively."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation covers only predefined measurements on one benchmark.",
+   "page": "10",
+   "quote": "our evaluation is limited to predefined measurements on a single benchmark, despite spanning multiple anatomical regions."
+  },
+  {
+   "text": "Generalization to new instructions, structures and imaging conditions is untested.",
+   "page": "10",
+   "quote": "Generalization to unseen measurement instructions, anatomical structures, and different imaging conditions remains to be explored."
+  },
+  {
+   "text": "Official challenge test labels were unavailable, so results come from cross-validation on the labelled training data.",
+   "page": "6",
+   "quote": "Since the official challenge test annotations are unavailable for offline evaluation, we perform five-fold cross-validation on the labelled data"
+  }
+ ],
+ "failure_modes_found": [
+  "higher measurement error than competitors on femur length, cervical length and angle of progression",
+  "bimodal/ambiguous probability maps (e.g., AoP endpoint split between two candidates)",
+  "uncertainty calibration not assessed"
+ ],
+ "notes_for_review": "This is a domain application that borrows the decision-model readout (hidden state at a <decide> token from a LoRA-tuned Kev/Qwen3.5-0.8B) to drive a pixel-level pointer for ultrasound landmarks; it is not a text decision task and has no LLM or decision-model baselines. Average gains over the best challenge baselines (22.50 vs 23.88 MRE) are within the fold standard deviations (±2.10) and no statistical test is reported. The LLM ablation shows only a small contribution of the language/decision component (23.66 vs 22.50 MRE), so most of the gain comes from the pixel pointer and DINOv2 features. The 'comparable parameter count' compares trainable parameters only, and Kev is cited as a Hugging Face model card rather than a paper."
+}

@@ -1,0 +1,120 @@
+{
+ "key": "zenodo_24123260",
+ "title": "Exploring the potential of typed decision models: where and how can a decision help in RAG? An evaluation of chunk merging and candidate filtering",
+ "authors": [
+  "Robson Renor Vieira Arend"
+ ],
+ "date": "2026-11-09",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Clef-flash (Cloudflare), Q8_0 GGUF quantization",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "retrieval-augmented generation (chunk merging and candidate filtering) on Brazilian Portuguese scientific text; multilingual",
+ "tasks_benchmarks": [
+  "Own set of 199 generated questions about 109 of 358 Portuguese SciELO research articles (humanities and applied social sciences)",
+  "Reference-passage recall@k (k=1,3,5) after hybrid BM25+BGE-M3 retrieval and Qwen3-Reranker-0.6B reranking",
+  "Exploratory answer adequacy judged by GPT-6 Luna",
+  "Supplement: 220 title-choice tasks used to check quantization"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In the full-text experiment, unfiltered Clef-merged chunks had the complete reference passage in the top five for 183/199 questions, against 168/199 for conventional 512-token chunks. Adding the Clef filter lowered top-five hits by 6 for the baseline and by 24 for Clef.",
+  "page": "1",
+  "quote": "the complete reference passage appeared in the top five for 183/199 questions with unfiltered Clef and 168/199 with the conventional baseline."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Clef-flash idea-based merging of adjacent chunks cut the number of chunks by 35.4%.",
+   "page": "3",
+   "quote": "Of 6,514 decisions, 3,757 merged a pair, producing 6,867 chunks (median 1,069 tokens; maximum 2,126), a 35.4% reduction in chunk count relative to baseline."
+  },
+  {
+   "claim": "In the full-text experiment, candidate filtering at p>=0.60 lowered top-five reference hits, and lowered them most for merged chunks. Merging without filtering improved hits over the baseline.",
+   "page": "6",
+   "quote": "With filtering, baseline top-five hits changed from 168 to 162 (−6), and Clef hits changed from 183 to 159 (−24); unfiltered Clef had 15 more hits than baseline"
+  },
+  {
+   "claim": "In the earlier experiment, where the reranker saw only the first 1,200 characters of each candidate, filtering increased top-five hits.",
+   "page": "6",
+   "quote": "In the earlier limited-input experiment, filtering increased baseline hits by 25 and Clef hits by 37"
+  },
+  {
+   "claim": "The filter kept about a third or fewer of the 25 candidates per question.",
+   "page": "5",
+   "quote": "Filtering retained 1,697/4,975 baseline candidates (34.1%) and 1,260/4,975 Clef candidates (25.3%), averaging 8.53 and 6.33 candidates per question."
+  },
+  {
+   "claim": "On a title-choice check, Q8_0 and Q6_K quantization matched BF16 accuracy and Q4_K_S was slightly worse.",
+   "page": "10",
+   "quote": "Q8_0 and Q6_K made the same number of correct choices as BF16; Q4_K_S made three fewer and was not used."
+  },
+  {
+   "claim": "In the full-text experiment, answer adequacy was similar across all four arms, with unfiltered Clef the highest.",
+   "page": "7",
+   "quote": "in arms A/B/C/D (n=199 in each arm): full text, 194/193/197/192; limited input, 184/193/173/186."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small evaluation with a single configuration: one retriever setup, one reranker and one answer model.",
+   "page": "8",
+   "quote": "The evaluation comprises 199 questions about 109 of 358 Portuguese SciELO articles, using one retriever configuration, one reranker, and one answer model."
+  },
+  {
+   "text": "The author chose the filter threshold, and the same filter decisions were reused in both experiments.",
+   "page": "8",
+   "quote": "The author selected the 0.60 filter threshold, and the same filter decisions were used in both reranker experiments."
+  },
+  {
+   "text": "No human adjudication was done, and the link between recall and answer adequacy was not analysed.",
+   "page": "8",
+   "quote": "No human adjudication was available, and the relationship between reference-passage recall and answer adequacy was not analyzed."
+  }
+ ],
+ "failure_modes_found": [
+  "filter over-pruning: at the 0.60 threshold, reference-bearing candidates were discarded, especially from merged chunks",
+  "empty filtered pools (one per collection), counted as pipeline failures",
+  "the filter's benefit reversed depending on the reranker's input-length configuration",
+  "the threshold was set by the author without calibration (reference candidates scored 0.52 and 0.59)",
+  "a pre-existing 1,200-character reranker truncation was found only after the first run"
+ ],
+ "notes_for_review": "This is an independent single-author application of the open-weight Clef-flash (9B) decision model at two points in a local Portuguese RAG pipeline: merging adjacent chunks and filtering candidates by binary yes/no. Idea-based merging improved top-5 reference recall over fixed 512-token chunks (+7.5 pp, cluster-bootstrap CI excluding 0). Filtering hurt in the primary full-text run (−12.1 pp for Clef) and helped only in the earlier run with truncated reranker input. There is no comparison with other decision models or with generative/logprob LLM filters, no calibration or latency data, and the questions were generated by an LLM. The data release is promised but was not yet deposited."
+}

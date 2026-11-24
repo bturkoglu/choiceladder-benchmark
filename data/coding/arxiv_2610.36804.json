@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2610.36804",
+ "domain_cat": "other",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "LocalLLaMA/typed-decisions"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

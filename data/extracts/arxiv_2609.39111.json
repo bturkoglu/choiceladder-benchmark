@@ -1,0 +1,162 @@
+{
+ "key": "arxiv_2609.39111",
+ "title": "Bongard: Training Machine Intuition — An Open Encoder–Decoder Model for Probabilistic Judgment",
+ "authors": [
+  "Li Ding",
+  "Haidi Jin",
+  "Chen Ji"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Bongard (bongard-mini)",
+   "access": "open_weights",
+   "params": "7.51B total (7.09B trainable)",
+   "base_model": "T5Gemma 2 4B-4B"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "DecisionBench 1.0",
+  "JevBench v1.4",
+  "typed-decisions",
+  "behavior-benchmark",
+  "ImajevBench v2.0-lite",
+  "Banking77",
+  "Support-ticket triage",
+  "PAWS",
+  "SST-5",
+  "Model routing",
+  "XNLI (15 languages)",
+  "Laya long documents",
+  "RAG passage relevance (MS MARCO)",
+  "QNLI",
+  "MASSIVE scenario (14 languages)",
+  "MASSIVE intent (51 languages)",
+  "Emotion",
+  "BoolQ",
+  "TweetEval offensive",
+  "Jailbreak detection (ToxicChat)",
+  "Phishing email",
+  "SciQ",
+  "Email spam",
+  "WinoGrande",
+  "AG News",
+  "RAGTruth",
+  "Toxicity",
+  "Prompt injection (deepset)",
+  "JudgeBench",
+  "SocialIQA",
+  "RouterBench",
+  "fair-chance questions",
+  "games (2048, Tetris, Othello, Minesweeper, Snake, ViZDoom)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Bongard reaches 78.05% accuracy on 23,900 DecisionBench rows, fourth of 61 systems, ahead of Jev 1.13 (72.0%) but behind Imajev-4B (79.7%).",
+  "page": "1",
+  "quote": "On DecisionBench, the final model reaches 78.05% accuracy over 23,900 decisions and ranks fourth of 61 systems in the public comparison."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Stage-2 joint-embedding training raised accuracy on held-out re-expressions of questions from 75.7% to 85.9%.",
+   "page": "1",
+   "quote": "Joint-embedding post-training raises accuracy on held-out rephrasings from 75.7% to 85.9%."
+  },
+  {
+   "claim": "On DecisionBench, Bongard is better calibrated than Jev 1.13 (ECE 0.063 vs 0.128; NLL 0.72 vs 2.43).",
+   "page": "14",
+   "quote": "Its probabilities are also substantially more reliable than Jev’s, with an ECE of 0.063 against 0.128 under the leaderboard’s 15 bins and an NLL of 0.72 against 2.43."
+  },
+  {
+   "claim": "In a same-item comparison with Jev 1.13, Bongard's largest lead is on Banking77 (93.1% vs 79.8%).",
+   "page": "16",
+   "quote": "Its largest lead is on Banking77, where all 77 intents are candidates: 93.1% against 79.8%."
+  },
+  {
+   "claim": "Sharing one encoder pass across 32 questions about the same state cuts latency 5.2-fold to 6.9 ms per decision.",
+   "page": "17",
+   "quote": "Thirty-two such questions take 221 ms in one request, 5.2 times less than as separate requests, or 6.9 ms per decision."
+  },
+  {
+   "claim": "Self-hosted cost is about $4.4 per million decisions versus $40 for Jev and $127 for GPT-6 Luna.",
+   "page": "17",
+   "quote": "At $1.79 per GPU hour, a million decisions cost about $4.4. Jev costs $40 and GPT-6 Luna $127 for the same number."
+  },
+  {
+   "claim": "On fair-chance questions Bongard returns near-uniform distributions, while Jev and chat models favour one answer.",
+   "page": "17",
+   "quote": "Bongard returns 0.500 for each side, and its mean KL from the uniform distribution over all 18 questions is 0.0009, against 0.769 for Jev."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Judgment of consequences in environments not seen in stage 3 has not been tested directly.",
+   "page": "18",
+   "quote": "Evaluation sets excluded from stage 3 training improve as well (Table 10), but judgment of consequences in unseen environments is not yet tested directly."
+  },
+  {
+   "text": "Jev 1.13 leads by more than three points on 9 of 24 same-item benchmarks, most on JudgeBench, prompt injection and toxicity.",
+   "page": "19",
+   "quote": "On identical items, it leads by more than three points on 9 of 24 public benchmarks, most on JudgeBench, prompt injection and toxicity."
+  },
+  {
+   "text": "Because the causal decoder sees earlier candidates only, Choice probabilities can depend on option order; rotation averaging is optional and off by default.",
+   "page": "14",
+   "quote": "Choice probabilities are not guaranteed to be invariant to option order."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (architectural, rotation averaging off by default)",
+  "overconfidence after stage 2 (ECE 0.12 to 0.15 before temperature fitting)",
+  "tends to accept wrong worked answers as correct",
+  "weak on JudgeBench, prompt injection and toxicity relative to Jev",
+  "answers can change when other question instructions join the request (question-aware encoding)",
+  "lower top-label agreement than Jev on typed-decisions (59.4% vs 72.7%)"
+ ],
+ "notes_for_review": "New open-weights decision model built on an encoder–decoder (T5Gemma 2 4B-4B) with a trained bilinear head over candidates, three-stage full-parameter training (supervised, JEPA-style alignment, sandbox outcome learning), and one encoder pass shared across many questions. Evidence is a vendor technical report with single runs, no confidence intervals and no peer review; most competitor numbers are copied from public leaderboards, though the authors ran Jev 1.13 themselves on 49,291 identical items, where results are mixed (Bongard leads on 6, Jev leads by >3 points on 9). Speed and cost comparisons mix local GPU timings with leaderboard latencies that include network time and API prices, and Figure 6 labels the same frontier model as GPT-5.6 Luna in one panel and GPT-6 Luna in the other. The stage-2 alignment effect on decisions is isolated only by a short 400-update control, which the authors acknowledge."
+}

@@ -1,0 +1,152 @@
+{
+ "key": "arxiv_2610.21614",
+ "title": "Qwen-Audio-Jev: A Unified Interface for Audio Decisions",
+ "authors": [
+  "Peixin Chen",
+  "Zhigao Chen",
+  "Zhiyun Fan",
+  "Ying Fang",
+  "Zhifu Gao",
+  "Qing Gu",
+  "Jiajun He",
+  "Kangqi Jing",
+  "Xiangang Li",
+  "Yalin Li",
+  "Baiji Liu",
+  "Ying Liu",
+  "Zhaoci Liu",
+  "Yuezhang Peng",
+  "Zhendong Peng",
+  "Yu Pu",
+  "Peiyao Wang",
+  "Wupeng Wang",
+  "Yuzhong Wu",
+  "Yunchong Xiao",
+  "Nan Yang",
+  "Renjie Yu"
+ ],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Qwen-Audio-Jev",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Qwen-Audio-3.1-ASR-Flash-Next"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "score"
+ ],
+ "domain": "audio understanding (audio QA, sound/scene/emotion classification, speaker verification, deepfake detection, speech quality assessment)",
+ "tasks_benchmarks": [
+  "CochlScene",
+  "NSynth",
+  "NonSpeech7k",
+  "DiDiSpeech",
+  "MELD",
+  "MMAU",
+  "MMSU",
+  "MMAR",
+  "VoxCeleb1-O",
+  "Clotho-AQA (binary)",
+  "PodSarc",
+  "In-the-Wild",
+  "NISQA (overall, noise, coloration, discontinuity, loudness)",
+  "BVCC/VoiceMOS"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "The decision head reaches 78.40% accuracy on MMAU, 83.14% on MMSU, 93.76% on VoxCeleb1-O speaker verification, and normalized MAE 0.1235 on NISQA overall quality, with no baseline comparison.",
+  "page": "2",
+  "quote": "the model achieves 78.40% accuracy on MMAU and 83.14% on MMSU; for N OUL, it achieves 93.76% accuracy on the VoxCeleb1-O speaker verification benchmark"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Decisions come from affine heads on the final-prefix hidden state, so there is no autoregressive answer generation at inference.",
+   "page": "3",
+   "quote": "Inference requires no autoregressive answer generation."
+  },
+  {
+   "claim": "A shared supervision format lets heterogeneous audio datasets each train only the decision types their labels support.",
+   "page": "2",
+   "quote": "This formulation enables joint training across task-specific datasets without requiring every recording to be annotated for every task"
+  },
+  {
+   "claim": "Choice options are randomly permuted during training to reduce reliance on answer position.",
+   "page": "6",
+   "quote": "During training, C HOICE alternatives are randomly permuted, with their descriptions and target probabilities reordered accordingly."
+  },
+  {
+   "claim": "Choice accuracy ranges widely across benchmarks, from 100% on gender classification to 58.15% on conversational emotion.",
+   "page": "10",
+   "quote": "The model achieves 100% accuracy on DiDiSpeech and over 90% on NonSpeech7k, while MELD yields the lowest accuracy at 58.15%."
+  },
+  {
+   "claim": "Audio deepfake detection at the default 0.5 threshold misses most positives.",
+   "page": "11",
+   "quote": "On In-the-Wild, a low false-positive rate is accompanied by a false-negative rate above 60% at the 0.5 threshold."
+  },
+  {
+   "claim": "The RL calibration stage optimizes Brier and ranked-probability scoring rules, but the authors say calibration is not guaranteed.",
+   "page": "9",
+   "quote": "calibration of the resulting predictions remains an empirical property."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Multiple questions on one input need separate forward passes.",
+   "page": "3",
+   "quote": "the current implementation processes them separately, requiring a separate question-conditioned forward pass for each question."
+  },
+  {
+   "text": "Complex audio QA and quality-scoring accuracy need improvement.",
+   "page": "12",
+   "quote": "with complex audio question answering, and quality-scoring accuracy remaining areas for improvement."
+  },
+  {
+   "text": "NISQA noisiness and loudness show weaker results.",
+   "page": "11",
+   "quote": "noisiness and loudness warrant further analysis because of their higher prediction errors and weaker rank agreement, respectively."
+  }
+ ],
+ "failure_modes_found": [
+  "high false-negative rate on audio deepfake detection at a fixed 0.5 threshold",
+  "weak conversational emotion recognition (MELD 58.15%)",
+  "lower accuracy on complex audio QA (MMAR 70.00%)",
+  "weaker rank agreement on NISQA loudness and higher error on noisiness"
+ ],
+ "notes_for_review": "A vendor technical report (Alibaba) that adds a Jev-style typed decision head (Choice/Noul/Score) to an audio LLM, trained with SFT and an optional RL calibration stage based on Brier and ranked-probability scores. Results cover 18 public configurations but there are no baselines at all: not the original generative backbone, not AudioJev, not specialist models. The efficiency comparison promised in the contributions is never reported, and the paper does not say whether the reported checkpoint used the RL stage. Internal inconsistency: VoxCeleb1-O accuracy is 93.76% in the abstract and Table 3 but 93.54% in the conclusion. There are no seeds, CIs, or released code."
+}

@@ -1,0 +1,123 @@
+{
+ "key": "10.20944_preprints202609.2677.v1",
+ "title": "Semantic Decision Models for Multiscale Biomedical Research",
+ "authors": [
+  "Helder Nakaya"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (Convai Innovations), English checkpoint",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT encoder"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "science (biomedical research: genomics/variant interpretation, single-cell, cytometry, tissue, clinical records, public-health surveillance)",
+ "tasks_benchmarks": [
+  "none run; proposed author-curated catalogue of 65+ bounded biomedical questions (Supplementary Table S1, catalogue 1.1.0), e.g. EC07, GV02, GV04, HI05, FC01, TH01"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No empirical result: the paper proposes a workflow (quantitative bioinformatics, then semantic decision models, then LLM analysis, then human expert decision) and releases a question catalogue of 65+ questions plus an AI assistant skill, with no model predictions or benchmark.",
+  "page": "7",
+  "quote": "No new experimental dataset, model predictions or biomedical performance benchmark is reported."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is described, based on vendor documentation, as answering independent questions over shared context and returning typed choices, scores and probabilities without generating text. Its backbone is not specified.",
+   "page": "3",
+   "quote": "TypeSafe describes Jev as answering independent questions over shared context and returning typed choices, scores and probabilities without generating text"
+  },
+  {
+   "claim": "Laya's English checkpoint is a ModernBERT encoder with a decision head and a 512-token input budget shared by questions, options and evidence.",
+   "page": "3",
+   "quote": "Laya’s English checkpoint uses a ModernBERT encoder with a decision head and a default 512-token input budget shared by the questions, answer options and evidence."
+  },
+  {
+   "claim": "The cost saving from adding a semantic-assessment stage before LLM analysis is stated as a hypothesis that could be offset by added computation or by errors.",
+   "page": "4",
+   "quote": "That advantage is a hypothesis: semantic assessment adds computation, and longer contexts, model adaptation or correction of errors may offset savings."
+  },
+  {
+   "claim": "Fair comparisons should include efficient LLM alternatives such as constrained outputs and single-token label scoring.",
+   "page": "4",
+   "quote": "Comparisons must include efficient LLM alternatives such as constrained outputs and single-token label scoring."
+  },
+  {
+   "claim": "The accompanying resource is a catalogue of more than 65 proposed biomedical questions.",
+   "page": "7",
+   "quote": "The initial version of the accompanying catalogue contains 65+ proposed questions across biomedical domains (Supplementary Table S1)."
+  },
+  {
+   "claim": "Having a human make the final decision does not by itself show that decisions improve, so the whole workflow has to be evaluated.",
+   "page": "6",
+   "quote": "Placing a human at the end of the process does not, by itself, establish that the decisions have improved."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The catalogue is curated by the author. It is not a validated benchmark.",
+   "page": "7",
+   "quote": "The author-curated catalogue is a starting point for task design, not a systematically sampled taxonomy or validated benchmark."
+  },
+  {
+   "text": "There is no evidence yet that Jev or Laya improves biomedical research.",
+   "page": "7",
+   "quote": "It does not establish that Jev or Laya already improves biomedical research or replaces any part of final expert responsibility."
+  },
+  {
+   "text": "Shortening evidence to fit a small input budget may drop important qualifications.",
+   "page": "3",
+   "quote": "Biomedical applications must also account for the qualifications that may be lost when evidence is shortened to fit the input."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence and weak zero-shot performance in Laya base checkpoints (reported secondhand from its model card, not tested)",
+  "loss of qualifying evidence from truncation to a 512-token input budget (raised as a risk, not tested)",
+  "data leakage and pretraining contamination (raised as risks for future evaluation, not tested)"
+ ],
+ "notes_for_review": "This is a single-author concept paper on a not-peer-reviewed preprint server. It proposes placing semantic decision models (Jev, Laya) between quantitative bioinformatics and LLM analysis, with a human expert making the final decision. It contains no experiments, predictions or comparisons. What it describes about Jev and Laya comes from vendor documentation and a model card. Its main value for the survey is an evaluation agenda: compare against constrained-output and single-token label-scoring LLMs, report calibration, run perturbation tests, keep abstention separate from 'insufficient evidence', and evaluate the whole workflow. The author is CEO of Hylix, whose GitHub hosts the catalogue, and declares no relationship with TypeSafe or Convai."
+}

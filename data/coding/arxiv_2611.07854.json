@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2611.07854",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "Decision Index",
+  "Decision Bench",
+  "JevBench",
+  "DecideBench",
+  "OpenSpiel",
+  "OSWorld-Verified",
+  "HLE",
+  "GPQA Diamond",
+  "AA-Omniscience"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

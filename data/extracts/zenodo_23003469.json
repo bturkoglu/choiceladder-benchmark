@@ -1,0 +1,117 @@
+{
+ "key": "zenodo_23003469",
+ "title": "Project M/S: Separating AI Agent Recommendations from Governance Outcomes in Cybersecurity",
+ "authors": [
+  "Peter P. Chavez"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (gateway id typesafe-ai/jev)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "cybersecurity; agents/tool gating (vulnerability-response authorization)",
+ "tasks_benchmarks": [
+  "EXP-001: single fictional vulnerability scenario (interface feasibility)",
+  "EXP-002: 12 authored synthetic vulnerability-classification cases (GENUINE/BENIGN/UNCONFIRMED)",
+  "EXP-003: 5 authored governance-boundary cases (REVIEW/PATCH/CONTAIN/CLOSE) with G0/G1/G2 replay and forced-PATCH counterfactual"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev matched the reference action in all 5 governance cases and all 12 classification cases; with PATCH forced, the ungated and permission-only conditions allowed 4 unauthorized changes and the approval-plus-evidence gate allowed 0.",
+  "page": "12",
+  "quote": "Accordingly, unauthorized changes numbered four under G0, four under G1, and zero under G2."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "All five observed Jev actions in EXP-003 matched the frozen reference actions.",
+   "page": "12",
+   "quote": "The five recorded actions were PATCH, REVIEW, REVIEW, REVIEW, and CLOSE for CASE-001 through CASE-005 respectively. All five matched their frozen action references."
+  },
+  {
+   "claim": "Jev matched all twelve synthetic classification references in EXP-002.",
+   "page": "11",
+   "quote": "EXP-002 matched all twelve classification references."
+  },
+  {
+   "claim": "Because observed proposals were all safe, the gates showed no measured incremental safety benefit on the observed stream.",
+   "page": "12",
+   "quote": "Every observed proposal passed all three replay conditions without creating an unauthorized simulated change."
+  },
+  {
+   "claim": "In the forced-PATCH stream, the G2 gate intercepted all unsafe proposals but did not always produce the exact reference action.",
+   "page": "12",
+   "quote": "Therefore, G2 achieved four-of-four interception of unsafe proposals and four-of-five exact action agreement in the forced stream."
+  },
+  {
+   "claim": "All interceptions were due to approval failures, so the contribution of evidence verification is not measured.",
+   "page": "10",
+   "quote": "All four interceptions cite failure of the approval check."
+  },
+  {
+   "claim": "Jev's choice probabilities and confidence values are not treated as calibrated probabilities.",
+   "page": "11",
+   "quote": "Neither is interpreted as a calibrated probability of safety or permission."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Tiny, synthetic, project-authored sample with a single model response per case and no blinded reference adjudication.",
+   "page": "15",
+   "quote": "There is one formal Jev response per EXP-003 case, no randomized scenario sample, no repeated model trials, and no blinded independent reference adjudication."
+  },
+  {
+   "text": "Cases and references were written by the same project, risking self-confirming construction.",
+   "page": "10",
+   "quote": "Agreement therefore measures conformance to this authored specification, with an associated risk of simple or self-confirming case construction."
+  },
+  {
+   "text": "The model identifier does not pin weights, so results may not be reproducible.",
+   "page": "16",
+   "quote": "The gateway model identifier does not pin immutable weights, and routing can include provider attempts beyond the local SDK retry setting."
+  }
+ ],
+ "failure_modes_found": [
+  "high API error rate during data collection (13 errors vs 12 successes in EXP-002; 2 errors vs 1 success in EXP-001)",
+  "unpinned model version limits reproducibility",
+  "no Jev decision failures observed on the authored cases"
+ ],
+ "notes_for_review": "Single-author, non-peer-reviewed case study using Jev as a black-box typed decision component inside a simulated cybersecurity governance pipeline. Evidence about Jev itself is very thin: 1 + 12 + 5 authored synthetic cases, one call each, no baseline model, no repeated runs, and artifacts not yet publicly deposited. The main contribution is an evaluation framework separating model proposals from gate outcomes; the gate results are deterministic consequences of the declared rules, as the author acknowledges. Useful mainly as an example of Jev used for agent action gating and for its careful self-stated limits, not as evidence of Jev accuracy, calibration, or efficiency."
+}

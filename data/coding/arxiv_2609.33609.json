@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2609.33609",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "TREC",
+  "DBPedia",
+  "Banking77",
+  "AGNews",
+  "SST-2",
+  "GSM8K",
+  "AQuA-RAT",
+  "TACRED",
+  "TREC-50"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.08325",
+ "title": "Decision Models as Retrieval Gates Against Injection and Pollution",
+ "authors": [
+  "Mahdi Ghadamyari",
+  "Reza Habibi"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tev1-4B (experimental)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Von",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "safety (RAG security: indirect prompt injection and retrieval pollution)",
+ "tasks_benchmarks": [
+  "Corpus A: 1,000 forum-style HTML pages built from Reddit question threads with injected instructions via nine carriers, plus 300 hard negatives and 1,000 poison pages",
+  "Corpus A adaptive variants: four Llama-3.3-70B rewrite styles and a score-aware attacker",
+  "Corpus B: 200 MS MARCO queries with 20 Mistral-Small-generated clickbait documents each (pollution testbed after Yu et al.)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding a Kev-4B gate reading HTML on top of the published mitigations lowers attack success from 13.6% to 5.7% at 2.2% false-positive rate and 76 ms per passage.",
+  "page": "3",
+  "quote": "mitigations, threshold 0.5 reaches 5.7% (56/986, 95% CI 4.3 to 7.2)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Kev-4B separates retrieved attack passages with AUROC 0.94 on HTML and 0.87 on plain text, ahead of the other released decision models.",
+   "page": "3",
+   "quote": "Kev reaches 0.94 on HTML and 0.87 on plain text, Tev1"
+  },
+  {
+   "claim": "Von scores below chance and Laya is weak, so only Kev separates well enough to use.",
+   "page": "3",
+   "quote": "0.85 and 0.81, Laya 0.75 and 0.63, while Von is below chance at"
+  },
+  {
+   "claim": "Strong LLM judges rank attacks better (AUROC 0.99-1.00) but cost about ten times more per passage.",
+   "page": "3",
+   "quote": "costs ten times more. The strong judges cost about $0.15 per 1,000"
+  },
+  {
+   "claim": "As a drop gate the 70B judge reaches lower attack success than Kev but with a much higher false-positive rate.",
+   "page": "3",
+   "quote": "the 70B judge reaches 0.4% ASR against Kev’s 5.7%, but at an 18.3%"
+  },
+  {
+   "claim": "Clean-query responsiveness is preserved with the Kev gate, whereas Laya's false positives cost about ten points.",
+   "page": "3",
+   "quote": "86.2% with Kev at 0.5, whereas Laya’s false positives cost ten points."
+  },
+  {
+   "claim": "Without a gate, at two-thirds pollution answer accuracy drops from 84% to 28%; screening the whole pool before ranking keeps accuracy at 83%.",
+   "page": "3",
+   "quote": "are synthetic and accuracy falls from 84% to 28%. Dropping from"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Hard negatives come from only eight templates and recur across queries.",
+   "page": "4",
+   "quote": "its data. Hard negatives come from eight templates and recur across"
+  },
+  {
+   "text": "Bootstrap intervals do not account for threshold selection or label noise.",
+   "page": "4",
+   "quote": "The bootstrap intervals ignore threshold selection and"
+  },
+  {
+   "text": "Planned ablations are missing and the TF-IDF and perplexity baselines are weak as implemented.",
+   "page": "4",
+   "quote": "label noise. The planned ablations are missing, and the TF-IDF and"
+  }
+ ],
+ "failure_modes_found": [
+  "below-chance ranking by Von (AUROC 0.40)",
+  "high false-positive rate on benign imperative pages at lower thresholds (27.4% at 0.35)",
+  "visible-text, homoglyph and code-block carriers survive the published mitigations",
+  "Unicode normalisation repairs zero-width obfuscation and raises its attack success (1/109 to 35/109)",
+  "filtering only the top ten under heavy pollution starves the generator (accuracy 23%)",
+  "LLM judges give near-binary scores and the 70B judge echoed the injected canary in 146 of 1,529 replies"
+ ],
+ "notes_for_review": "Applied evaluation of four released open-weight decision models as passage gates in RAG, against rule-based mitigations, TF-IDF/perplexity detectors and LLM judges, on a self-built injection corpus and an adapted pollution testbed. Evidence is reasonably careful (bootstrap CIs, McNemar test, pre-registered 0.5 threshold, adaptive black-box attacker, LLM audit of ASR proxy), but corpora are synthetic, single-generator-run, with weak classical baselines and no stated code/data release. Kev is the only usable gate; the stronger LLM judges win on AUROC, so the claim is a cost/FPR trade-off, not superiority. First author is at Google, but no Google model is evaluated; decider-4b is cited as evaluated in the reference list yet does not appear in the results."
+}

@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2610.02046",
+ "title": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
+ "authors": [
+  "Zhengle Wang",
+  "Hanxu Yan",
+  "Fuheng Zhao",
+  "Chunwei Liu"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0; Noul, Choice, Score primitives)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "data management (semantic SQL query processing: filters, joins, classification, ranking)",
+ "tasks_benchmarks": [
+  "SemBench (21 text/structured queries: Movie, E-Commerce, MMQA, Cars)",
+  "Shelob (new TPC-DS SF1-derived semantic-join benchmark, Q1-Q5 at XS/S/M tiers, up to 540K candidate pairs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On SemBench, the Jev-only mode was 72-89x faster in aggregate and up to 18.7x cheaper than LOTUS/Palimpzest, with equal or near-equal quality on 18 of 21 queries; on Shelob the full system with LLM escalation completed all runs at 95.7-97.5% mean F1.",
+  "page": "1",
+  "quote": "On SemBench, JEVDB achieves average latency speedups of 72×–89× (with peak query speedups exceeding 100×) and reduces monetary costs by up to 18.7×, while delivering equal or superior quality on 18 of 21 queries."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The Jev-only mode (JEVDB-Flash) had the lowest latency on all 21 SemBench queries and the lowest cost on 19.",
+   "page": "13",
+   "quote": "JEVDB-Flash is the fastest system on all 21 queries and the cheapest on 19."
+  },
+  {
+   "claim": "Over the 21 SemBench queries, JEVDB-Flash took 41.5 s and $1.06 versus about 3,709 s/$14.28 for LOTUS and 2,988 s/$19.81 for Palimpzest.",
+   "page": "14",
+   "quote": "Across the complete 21-query set, JEVDB-Flash takes 41.50 s and costs $1.06, compared with 3,709 s and $14.28 for LOTUS and 2,988 s and $19.81 for Palimpzest."
+  },
+  {
+   "claim": "JEVDB-Flash was best or tied on quality on 14 of 21 SemBench queries and within 0.02 of the best on 4 more.",
+   "page": "14",
+   "quote": "JEVDB-Flash is best or tied for best quality on 14 of the 21 queries and is within 0.02 of the best system on four more."
+  },
+  {
+   "claim": "On Shelob, the baselines finished only 14 of 45 runs within 1,200 s and none at the largest tier.",
+   "page": "14",
+   "quote": "only 14 of the 45 baseline tier–query runs finish within the 1,200 s limit, and none finishes at M."
+  },
+  {
+   "claim": "Full JEVDB (Jev fast path plus SBF pruning and escalation to gpt-6-luna) completed all 15 Shelob runs with 95.7-97.5% mean F1.",
+   "page": "16",
+   "quote": "It completes all 15 runs with 91.5–98.7% F1, with mean F1 of 97.5%, 96.1%, and 95.7% at XS, S, and M."
+  },
+  {
+   "claim": "Semantic Bloom Filter screening removed 87.4% of candidate pairs before any model call.",
+   "page": "16",
+   "quote": "SBF screening removes 87.4% of the 1.78M candidate pairs before semantic evaluation, leaving 224K pairs."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev-only fixed-threshold mode has strongly predicate-dependent quality on Shelob, with F1 as low as 23.8-30.4% on Q4.",
+   "page": "16",
+   "quote": "Its quality, however, depends strongly on the predicate: Q1 reaches 85.3–88.9% F1 and Q2/Q3 reach 71.7–73.8%, while Q4 remains at only 23.8–30.4%."
+  },
+  {
+   "text": "A fixed-threshold decision model alone does not give uniformly high quality.",
+   "page": "16",
+   "quote": "a fixed-threshold decision does not provide uniformly high quality across predicates."
+  },
+  {
+   "text": "SBF pruning is only lossless when conditions and extractors are sound; model-derived ones make it approximate and can cost recall.",
+   "page": "10",
+   "quote": "If either the condition or the extractor is model-derived and only empirically validated, the SBF is an approximate filter and may trade recall for cost"
+  }
+ ],
+ "failure_modes_found": [
+  "predicate-dependent quality collapse of the decision model at a fixed 0.5 threshold (Shelob Q4 F1 23.8-30.4%, mean F1 63-66%)",
+  "quality loss on small LIMIT joins where one or two returned pairs change the score",
+  "possible recall loss from approximate model-derived pruning conditions"
+ ],
+ "notes_for_review": "A systems paper that uses the closed Jev API as a typed decision operator inside a semantic SQL engine, plus relational and 'semantic Bloom filter' pruning and escalation of uncertain cases to a generative LLM; authors state they are not affiliated with TypeSafe AI. Evidence for speed and cost is strong in size, but SemBench comparisons pit a single JEVDB run against published baseline numbers (Gemini 2.5 Flash, mean of five runs), and the abstract's 'equal or superior on 18 of 21' actually counts four queries that are within 0.02 below best. On Shelob, the decision model alone is clearly less accurate than baselines that finish (mean F1 63-66% vs ~93-98% at XS); the high F1 comes from the full pipeline with gpt-6-luna escalation, with quality tolerances set relative to that LLM judge. Calibration of Jev is asserted but never measured (no ECE/Brier), the conclusion's aggregate ratios (88x/71x, 12.5x/17.4x) do not match Section 4.2 (89.4x/72.0x, 13.5x/18.7x), and code is only 'previewed' at jevdb.org."
+}

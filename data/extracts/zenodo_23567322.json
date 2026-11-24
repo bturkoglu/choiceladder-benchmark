@@ -1,0 +1,123 @@
+{
+ "key": "zenodo_23567322",
+ "title": "Command, Then Verify: A Frozen Sub-Billion Typed Decision Model as a Wargame Opponent with Exact Simulator Verification",
+ "authors": [
+  "Tang Tian Hua",
+  "Chen Hao Yan"
+ ],
+ "date": "2026-10",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "open Apache-2.0 reproduction of the System One family (cites Kev, ref [8]); frozen checkpoint",
+   "access": "open_weights",
+   "params": "0.5B",
+   "base_model": "Qwen2.5-0.5B (rank-16 LoRA adapter + pointer head)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "games / adversarial wargame simulation (agent command and action selection)",
+ "tasks_benchmarks": [
+  "SOV_SS deterministic tactical wargame: head-to-head vs tuned utility-rule baseline (24 side-swapped games)",
+  "option-truthfulness trap ablation from logged decision streams",
+  "self-evolution gate: eight architectural variants vs v2 incumbent (>100 model-vs-model games)",
+  "1 Hz cadence latency benchmark on Apple Silicon (MPS, bf16)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "24",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With exact simulator verification and engine-true candidate tables, the frozen 0.5B typed decision model agent beat a tuned utility-rule baseline in 17 of 24 side-swapped games (70.8%) at about 0.1 s per decision.",
+  "page": "1",
+  "quote": "The agent defeats a tuned utility-rule baseline in 17 of 24 games (70.8%, side-swapped seeds)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Removing engine-impossible options from the candidate tables changed the record against the rule baseline from 0/8 to 17/24.",
+   "page": "2",
+   "quote": "Excluding non-engine-true options at enumeration time fixes all three and flipped the head-to-head record against the baseline from 0/8 to 17/24."
+  },
+  {
+   "claim": "The trap selections were made with enough confidence that confidence-based gating would not catch them.",
+   "page": "5",
+   "quote": "so confidence-based gating [17, 18] cannot catch it."
+  },
+  {
+   "claim": "Permuting option order changed few decisions; the traps depend on option content rather than position.",
+   "page": "5",
+   "quote": "option-order permutation checks left decisions unchanged in 43 of 46 cases."
+  },
+  {
+   "claim": "Eight architectural variants that share exact verification all scored 32-69% against the incumbent, consistent with symmetry (the verification plateau).",
+   "page": "7",
+   "quote": "no design change exceeded 69% against the incumbent, and all estimates are statistically consistent with symmetry"
+  },
+  {
+   "claim": "In-process inference is fast enough for a 1 Hz command budget.",
+   "page": "3",
+   "quote": "88 ms median, 257 ms 95th percentile in a 30-beat cadence benchmark with a median 344 input tokens"
+  },
+  {
+   "claim": "The authors credit the model with varied, legal intent generation rather than better per-beat tactics.",
+   "page": "8",
+   "quote": "not as superior single-beat tactics but as legal, varied, role-consistent intent generation under exact verification."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one engine, one scenario family and one hardware platform were tested.",
+   "page": "8",
+   "quote": "(1) Single engine, single scenario family, one hardware platform"
+  },
+  {
+   "text": "No pure-search or MCTS baseline; the rule baseline is not a search-based reference.",
+   "page": "8",
+   "quote": "The classical-search ablation and an MCTS-on-engine baseline are pending; the rule baseline, while tuned, is not a search-based reference."
+  },
+  {
+   "text": "Sample sizes are small (6-50 games per configuration) and no confidence intervals are reported.",
+   "page": "8",
+   "quote": "but formal confidence intervals should accompany each headline number."
+  }
+ ],
+ "failure_modes_found": [
+  "attraction to engine-impossible options (option-truthfulness traps)",
+  "abstention/wait-option lock (435-440 of 440 selections)",
+  "redundant maneuver lock (273/281)",
+  "spending purchase beats on unbuyable cards (7/13)",
+  "confident wrong selections not detectable by confidence gating",
+  "small residual option-order sensitivity (3 of 46 decisions changed)",
+  "384-token context limit forces lossy compression of the game state"
+ ],
+ "notes_for_review": "First report of a typed decision model (frozen 0.5B, pointer-head readout) commanding an agent in an adversarial game; the reusable finding is that offering impossible options draws the model to them, fixed in the candidate generator. Evidence is thin: 24 headline games, no confidence intervals, the only baseline is the rule argmax, and no pure-search ablation, so the model's contribution versus the exact verifier (which can override ground-role proposals) is not separated; ground-role agreement with the rule argmax is 50/54. Odd points: Table 1 describes the wait trap at near-uniform probability (confidence ≈ 0) while the text says top-option probability ~0.5; the 0/8 to 17/24 change compares different development states; the 80% gate is called pre-registered but no registration is cited; the exact model checkpoint is not named (only references [7,8]); the date is month-only."
+}

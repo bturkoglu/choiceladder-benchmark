@@ -1,0 +1,75 @@
+{
+ "key": "10.13140_rg.2.2.22213.41443",
+ "title": "RedactX-v3: A VaultGemma-Fine-Tuned Jev-like Decision Model for Clinical De-identification, Evidence Localization, and Policy-Aware Redaction",
+ "authors": [],
+ "date": "2026-10-09",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "RedactX-v3",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "VaultGemma"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [],
+ "domain": "clinical",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is reported in the available text; only the title is given, describing a VaultGemma-fine-tuned decision model for clinical de-identification and redaction.",
+  "page": "abstract",
+  "quote": "A VaultGemma-Fine-Tuned Jev-like Decision Model for Clinical De-identification, Evidence Localization, and Policy-Aware Redaction"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work presents a model named RedactX-v3 built by fine-tuning VaultGemma.",
+   "page": "abstract",
+   "quote": "RedactX-v3: A VaultGemma-Fine-Tuned Jev-like Decision Model"
+  },
+  {
+   "claim": "The model is described as similar to the Jev decision model rather than being Jev itself.",
+   "page": "abstract",
+   "quote": "Jev-like Decision Model"
+  },
+  {
+   "claim": "The target tasks are clinical de-identification, evidence localization and policy-aware redaction.",
+   "page": "abstract",
+   "quote": "Clinical De-identification, Evidence Localization, and Policy-Aware Redaction"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only the title is available: no abstract, authors, methods or results, so every study detail is unclear. The title claims an own decision model fine-tuned from VaultGemma (a differentially private Gemma variant) for clinical de-identification, described only as 'Jev-like'. It is a ResearchGate DOI (10.13140), so not peer reviewed as far as the record shows. Treat as a scope indicator only; it cannot support any claim about performance until the full text is obtained."
+}

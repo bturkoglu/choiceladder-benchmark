@@ -1,0 +1,31 @@
+{
+ "key": "10.64898_2026.10.07.26364991",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "IU/Open-i",
+  "ReXErr",
+  "Eurorad",
+  "RSNA-RadioQA",
+  "RadCases",
+  "MedMCQA",
+  "MedQA",
+  "MedXpertQA",
+  "MMLU",
+  "PubMedQA",
+  "RadGraph-XL"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

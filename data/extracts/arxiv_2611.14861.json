@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2611.14861",
+ "title": "Is Jev a Good Multilingual Judge?",
+ "authors": [
+  "Wei Liu",
+  "Yi Fan",
+  "Xiyan Fu"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "multilingual LLM-as-a-judge evaluation (RAG faithfulness, answer verification, response quality, summary quality)",
+ "tasks_benchmarks": [
+  "MEMERAG",
+  "Global-MMLU-Lite",
+  "MENLO",
+  "METAL"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At roughly 1/31 to 1/61 of GPT-6.1's cost, Jev reaches 74.6% MENLO preference accuracy (GPT-6.1 72.0%) but trails GPT-6.1 by 6.5 points BAcc on Global-MMLU-Lite answer verification (89.6 vs 96.1).",
+  "page": "4",
+  "quote": "At approximately 1/31– 1/61 of GPT-6.1’s evaluation cost, Jev performs competitively on several tasks, achieving 74.6% accuracy on MENLO preference judgments"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev costs $0.026–$0.082 per 1,000 samples versus $0.820–$5.010 for GPT-6.1.",
+   "page": "4",
+   "quote": "Jev costs $0.026–$0.082, compared with $0.160–$1.240 for Qwen and $0.820–$5.010 for GPT-6.1."
+  },
+  {
+   "claim": "Jev is weaker than both generative judges on MEMERAG and 6.5 points below GPT-6.1 on answer verification.",
+   "page": "4",
+   "quote": "Jev trails both generative judges in balanced accuracy on MEMERAG and falls 6.5 percentage points below GPT-6.1 on Global-MMLU-Lite answer"
+  },
+  {
+   "claim": "Jev's cross-lingual agreement with its English judgments (93.4%) lies between Qwen and GPT-6.1.",
+   "page": "5",
+   "quote": "higher than Qwen’s 85.7% but lower than GPT-6.1’s 97.8%."
+  },
+  {
+   "claim": "Most of the low-resource consistency gap to GPT-6.1 comes from Jev newly accepting incorrect answers.",
+   "page": "7",
+   "quote": "This difference accounts for about 78% of the disagreement gap between the two models in that group"
+  },
+  {
+   "claim": "Jev's confidence separates correct from incorrect binary judgments reasonably well.",
+   "page": "7",
+   "quote": "For binary verification, AUROC reaches 0.839 on Global-MMLU-Lite and 0.740 on MEMERAG, showing that correct judgments tend to receive higher confidence."
+  },
+  {
+   "claim": "Routing the lowest-confidence ~10% of samples to GPT-6.1 raises answer-verification BAcc by about 3 points.",
+   "page": "8",
+   "quote": "On Global-MMLU-Lite, routing to GPT increases performance from 89.57% to 92.73%, while routing to Qwen yields a smaller gain."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's competitiveness is task-dependent and does not hold across rating metrics.",
+   "page": "4",
+   "quote": "Jev’s competitive performance depends on the evaluation task and does not consistently extend across rating metrics."
+  },
+  {
+   "text": "Confidence is a weak error signal for graded ratings.",
+   "page": "7",
+   "quote": "By contrast, AUROC is closer to chance level for graded rating, at 0.599 on MENLO and 0.550 on METAL."
+  },
+  {
+   "text": "Gains from confidence-based routing are small on most tasks.",
+   "page": "8",
+   "quote": "although the gains over Jev alone can be small."
+  }
+ ],
+ "failure_modes_found": [
+  "false acceptance of incorrect answers in low-resource languages (e.g. Yoruba agreement with English 77.5%)",
+  "lower accuracy on knowledge-intensive answer verification",
+  "confidence near chance for graded ratings",
+  "higher macro-F1 not matched by rating correlation (lower Spearman on METAL)"
+ ],
+ "notes_for_review": "First multilingual judge evaluation of Jev: four human-annotated benchmarks, up to 47 language varieties, binary/pairwise/graded formats, plus order-swap and cross-lingual consistency tests. Evidence is single-run with only two generative baselines (Qwen3.8-27B with thinking off, GPT-6.1 at low reasoning effort); bootstrap CIs are reported only for the instruction-language comparison, and no code release is mentioned. Cost comparison uses API prices, with Qwen run locally but priced at Alibaba API rates; GPT-6.1 pairwise conflicts are scored as ties (0.5), which may slightly disadvantage it. Authors are not affiliated with TypeSafe AI."
+}

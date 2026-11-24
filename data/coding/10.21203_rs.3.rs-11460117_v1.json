@@ -1,0 +1,23 @@
+{
+ "key": "10.21203_rs.3.rs-11460117_v1",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "bias_fairness",
+  "other"
+ ],
+ "benchmarks": [
+  "AcuityBench",
+  "Levine vignettes",
+  "Sen2Med",
+  "HELPMed"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

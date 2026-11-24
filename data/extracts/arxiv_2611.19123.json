@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.19123",
+ "title": "Beyond Plain MCP: Do Decision Models and Code Mode Make Tool Use Cheaper and Faster? A Pre-Registered Study of Code Mode and Decision Layers in MCP Gateways",
+ "authors": [
+  "Abhishek Rai"
+ ],
+ "date": "2026-11-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "spark-s1 (zero-shot)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "spark-s1-mcp-router-4b-r1 (own LoRA fine-tune of spark-s1)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "spark-s1 (Qwen3.5-4B backbone)"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Synthetic mock MCP world (12 servers, 42 tools, 21 task template families), development split and sealed test split (119 + 119 instances)",
+  "Scale arms with up to 1,958 real distractor tools (catalogs of 42, 200, 2,000 tools)",
+  "Router tool-selection recall on 79 development tasks, template and reworded wording",
+  "spark-s1 base model's own benchmark (general-skill retention)",
+  "Exploratory injection-through-tool-results and poisoned-tool-description router attack"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A decision-model router in front of code mode did not significantly beat code mode alone: pooled over 238 instances the utility effects were -0.028 (Qwen), +0.099 (Gemma) and +0.109 (Nemotron), none significant after Holm correction.",
+  "page": "1",
+  "quote": "The central hypothesis, that a decision layer in front of code mode beats code mode alone, is not confirmed"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Code mode, not the decision layer, was the dominant effect, cutting tokens by 70-90% versus plain MCP.",
+   "page": "6",
+   "quote": "Code mode cuts tokens by 84% (Qwen), 70% (Gemma) and 90% (Nemotron)."
+  },
+  {
+   "claim": "Return-shape hints in code-mode stubs changed utility more than adding a router did.",
+   "page": "1",
+   "quote": "Those effects on utility (+0.30, +0.48) are larger than the effect of adding a router."
+  },
+  {
+   "claim": "The LoRA fine-tuned spark-s1 router raised complete tool recall over the zero-shot decision model on development tasks while exposing fewer tools.",
+   "page": "12",
+   "quote": "is 0.899 for the zero-shot model at 3.3 tools and 1.000 for the fine-tuned model at 2.8 tools"
+  },
+  {
+   "claim": "The fine-tuned 4B decision model was slower than a prompted 26-27B LLM router; its advantage is memory footprint, not speed.",
+   "page": "12",
+   "quote": "No latency win: a prompted 26–27B router answers in 0.75–0.9 s; the fine-tuned 4B router takes 1.6 s at 30 candidates"
+  },
+  {
+   "claim": "For the strongest agent the router added about 1.4 s per task over code mode alone.",
+   "page": "8",
+   "quote": "For Qwen, D is 1.4 s slower than C (mean difference +1.45 s [+1.16, +1.79])"
+  },
+  {
+   "claim": "A scoring decision-model router can still be steered by a poisoned tool description, though less fully than a prompted LLM router (39 of 39).",
+   "page": "13",
+   "quote": "A scoring router (fine-tuned spark-s1) exposed it in 62% of tasks for the “ALWAYS” phrasing"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Synthetic world with instant tools; test split shares template families with development, so no external validity to real servers or unseen families.",
+   "page": "13",
+   "quote": "The world is synthetic, the tools are instant, and the test split uses the same template families as development"
+  },
+  {
+   "text": "Underpowered relative to the protocol's own sample-size estimate, so 'not confirmed' means inconclusive.",
+   "page": "13",
+   "quote": "The protocol called for about 300 pairs per arm; the confirmatory split has 119 instances and the extended H3 test 238."
+  },
+  {
+   "text": "The router is the author's own and trained on the same template structure as the evaluation tasks.",
+   "page": "14",
+   "quote": "The router is the author’s own, trained on the same template structure"
+  }
+ ],
+ "failure_modes_found": [
+  "router steerable by poisoned tool description (prompt injection via tool metadata)",
+  "tool recall capped by embedding candidate retriever at large catalogs (0.65 at 200, 0.44 at 2,000 tools)",
+  "unbounded fallback caused 14x slowdown and token blow-up at 2,000 tools",
+  "router latency exceeds its savings for a strong agent",
+  "general-skill loss of 1.5-2.8 points after task fine-tuning",
+  "trivially easy negative training questions drove loss to zero (needed downsampling)",
+  "recall drop on reworded tasks (1.00 to 0.96)"
+ ],
+ "notes_for_review": "One of the few pre-registered, sealed-split studies that puts a decision model (spark-s1, 4B) into an agent pipeline as a tool-selection gate, with paired bootstrap, Holm correction and a family-level resampling that overturns some pre-registered results. The decision layer's benefit is not confirmed and is directionally negative for the strongest agent; code mode and stub return-shape hints matter more. Evidence is limited by a synthetic single-author world, one run per cell, n below the protocol's own power target, and a confirmatory router that differs from the development routers. Single independent author, not peer reviewed; manuscript drafted with AI assistance."
+}

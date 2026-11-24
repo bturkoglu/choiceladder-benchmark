@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2610.28826",
+ "title": "Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI",
+ "authors": [
+  "Rotem Gershon",
+  "Seffi Cohen",
+  "Dean Ariel",
+  "Havatzelet Bilavsky-Yarden",
+  "Amiel Sberro",
+  "Shai Yitzhaki",
+  "Osnat Tausky",
+  "Naama Golan",
+  "Maayan Rabinovitch",
+  "Ariel Avraham Hasidim",
+  "Itay Arianu",
+  "Maya Dagan",
+  "Ran Balicer",
+  "Noa Dagan"
+ ],
+ "date": "2026-10",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical (LLM-as-a-judge evaluation of clinical generative AI output)",
+ "tasks_benchmarks": [
+  "118 pediatric clinical decision-support answers (Clalit/Schneider; six rubrics + total score, ordinal 1-5 and binary)",
+  "HealthBench meta-evaluation set (29,511 response-criterion rows, 186 physicians)",
+  "MedHELM open-ended tasks v4.0.0 (45,384 responses, three-LLM jury; 56 clinician-rated responses from ACI-Bench and MEDIQA)",
+  "HealthBench Professional (525 responses, 1,135 criteria, GPT-5.4 reference grader)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 118 pediatric answers, Jev's agreement with physicians (AC2 0.50; expected score 0.53) matched or exceeded 7 of 12 LLM judges, including Claude Opus 5.5 (0.49) and GPT-6 (0.38); frontier judges cost 73-294 times more and took 7-57 times longer.",
+  "page": "1",
+  "quote": "Jev’s agreement with physicians’ ordinal quality ratings (Gwet’s AC2 0.50; expected score 0.53) matched or exceeded that of seven of 12 LLM judges"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On HealthBench, Jev's macro F1 with physicians (0.665) was level with gpt-oss-120b and above GPT-5-nano, Claude Opus 5.5 and GPT-6, but below MiMo-V2.6-Pro and GLM-5.3.",
+   "page": "8",
+   "quote": "Jev’s macro F1 with physicians was 0.665, level with gpt-oss-120b (0.667)"
+  },
+  {
+   "claim": "On HealthBench Professional, Jev gave the same label as the reference grader GPT-5.4 on 90.8% of criteria, within 2.5 points of every other judge.",
+   "page": "12",
+   "quote": "Jev and GPT-5.4 gave the same label on 90.8% of 1,135 criteria"
+  },
+  {
+   "claim": "On MedHELM, Jev treated as a fourth juror agreed with the three LLM jurors nearly as closely as they agreed with each other.",
+   "page": "11",
+   "quote": "Treated as a fourth juror, Jev agreed with the three jurors nearly as closely as they agreed with one another"
+  },
+  {
+   "claim": "Keeping only Jev's high-confidence judgments (67% of HealthBench rows) raised its macro F1 to 0.735, above inter-physician agreement on the same rows.",
+   "page": "14",
+   "quote": "On the 67% of use case 2 judgments it kept, Jev’s macro F1 was 0.735 (0.665 on all), against 0.725 between physicians on the same rows"
+  },
+  {
+   "claim": "Routing Jev's low-confidence judgments to an LLM judge gave small gains at substantially higher cost.",
+   "page": "14",
+   "quote": "The hybrids added at most 0.04 to Jev’s agreement in use cases 1 and 2 and 1.0 to 1.8 percentage points in use case 4, at 1.2 to 76 times Jev’s cost."
+  },
+  {
+   "claim": "Frontier LLM judges marked far fewer criteria as met than physicians did, which lowered their agreement.",
+   "page": "16",
+   "quote": "Frontier models judged fewer criteria met than physicians (46% and 41% against 77% in use case 2"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Use case 1 comes from a single institution and was graded in English translation.",
+   "page": "17",
+   "quote": "Limitations of this study include the origin of use case 1 in a single institution and its grading in English translation"
+  },
+  {
+   "text": "Public benchmarks may be in Jev's undisclosed training data.",
+   "page": "17",
+   "quote": "Use cases 2 to 4 use public data (use cases 2 and 3 with their labels) that Jev’s undisclosed training may have contained."
+  },
+  {
+   "text": "Two use cases measure agreement mainly with LLM graders, not humans.",
+   "page": "17",
+   "quote": "Use cases 3 and 4 measure agreement mainly with LLM graders."
+  }
+ ],
+ "failure_modes_found": [
+  "lower agreement on reasoning-heavy and long-context rubrics (faithfulness, medical reasoning, actionability)",
+  "below-chance agreement on conciseness (shared with most LLM judges)",
+  "weaker on behaviour criteria and on the 'complex responses' theme in HealthBench",
+  "most-probable-level readout discards uncertainty between adjacent levels (ICC 0.31 vs 0.49 for expected score)",
+  "first-listed-option bias in choice questions (documented by the vendor; avoided by design, not tested)",
+  "no rationale returned to explain failures",
+  "low safety sensitivity (31%) for physician-failed answers without hybrid routing"
+ ],
+ "notes_for_review": "A careful, independent (no vendor authors, competing interests declared none) comparison of the closed, undisclosed-architecture Jev 1.13 decision model with 5-12 LLM judges across four clinical-evaluation use cases, with bootstrap CIs, three Jev runs, measured cost and latency, and released code and outputs on Zenodo. Jev is consistently cheaper and faster by one to two orders of magnitude and matches mid-ranked judges, but the best judges (GLM-5.3, Llama 4, GPT-4o in use case 1; GLM-5.3 and MiMo-V2.6-Pro in use case 2) agree with physicians detectably better, so the accuracy claim is 'competitive', not 'superior'. The odd finding is that frontier judges (Claude Opus 5.5, GPT-6) were among the worst, apparently because they mark too few criteria as met. Caveats: preprint, not peer reviewed; possible training contamination on public benchmarks; two use cases have LLM references; the wording test was Hebrew vs English only (AC2 differed by at most 0.03), and option order was avoided rather than tested; date given only as the October 2026 arXiv month."
+}

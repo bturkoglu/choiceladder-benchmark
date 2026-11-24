@@ -1,0 +1,140 @@
+{
+ "key": "zenodo_22901852",
+ "title": "When a Judgment Layer's Self-Reported Fields Lie: Cost, latency and the failure boundary of three judgment layers on the same items",
+ "authors": [
+  "Perry Link"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.13 (typesafe/jev-1.13, via DSH plugin / OpenRouter route)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya 0.3.4 (Convai Innovations; english checkpoint, via third-party laya-mcp wrapper and HTTP sidecar)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (judgment layer for long-horizon agents; claim verification)",
+ "tasks_benchmarks": [
+  "P19 constructed binary verification/calibration battery (1100 items, 5 difficulty strata x 220)",
+  "authority-location battery (48 items, forced-choice and prose arms)",
+  "77-class intent classification (n=40; Banking77-style taxonomy)",
+  "multi-hop chained verification battery (96 designed, 68 after ground-truth fix)",
+  "truncation sweep (DECOY + filler + CORRECTION)",
+  "P24 cumulative ledger run (3 sessions x 20 steps)",
+  "cross-language probe (n=2/12/2)",
+  "Jev mock-provider 14-item calibration battery",
+  "cost and latency measurements"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The Laya judge is near-perfect when the answer is explicitly stated (0.9909, n=220) but drops to 0.3091 (n=220) when it must notice that support is absent, while its self-reported confidence stays high.",
+  "page": "2",
+  "quote": "the judge is near-perfect when the answer is explicitly stated (0.9909, n=220), and collapses when it must notice that something is absent or mismatched ( no_support 0.3091, n=220)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Per-call cost of all three judgment layers is in the 10^-5 dollar range, so cost is not what separates them.",
+   "page": "31",
+   "quote": "the claim is arithmetically meaningless — the per-call cost of all three sits at the 10⁻⁵ dollar order of magnitude, while the design has only 120 checkpoints per run."
+  },
+  {
+   "claim": "Latency and usable state window, not dollars, separate the local judge, the remote decision service and the LLM.",
+   "page": "6",
+   "quote": "The real axis is latency and window, not dollars."
+  },
+  {
+   "claim": "A mock provider with no judgment capability produced a plausible-looking calibration table.",
+   "page": "7",
+   "quote": "A judge with no judgment capability can produce a completely credible results table."
+  },
+  {
+   "claim": "The truncation flag fires at the same character count on all three checkpoints even though their real token clamps differ by a factor of two.",
+   "page": "44",
+   "quote": "The sharpest one: all three checkpoints' flags fire at the same point, 3,193 characters, while their real clamps differ by a factor of 2 (512 vs 1024 token)."
+  },
+  {
+   "claim": "On the 1100-item battery Laya has real ranking signal (AUC 0.7136) but poor calibration (Brier worse than a constant predictor).",
+   "page": "2",
+   "quote": "the resolution is real; the failure is in calibration, not in information."
+  },
+  {
+   "claim": "No incremental coverage of LLM errors was found for the heterogeneous judge; in the chain regime its failures tend to coincide with the LLM's.",
+   "page": "8",
+   "quote": "Heterogeneous does not automatically mean complementary, and does not automatically mean independent"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All conclusions come from single-step judgments; autonomous long-horizon runs were not executed.",
+   "page": "4",
+   "quote": "every conclusion comes from measured single-step judgments; autonomous long-horizon (multi-step cumulative) runs were not executed"
+  },
+  {
+   "text": "The calibration corpus is templated, so absolute accuracy is not a capability estimate.",
+   "page": "61",
+   "quote": "The corpus is templated (5 templates × a constant pool): the absolute accuracy is not a capability estimate"
+  },
+  {
+   "text": "The complementarity test in the chain regime is underpowered relative to the pre-declared gate.",
+   "page": "4",
+   "quote": "Δ_catch has MDE (80% power) = 0.28–0.30, still larger than the pre-declared +0.10 gate"
+  }
+ ],
+ "failure_modes_found": [
+  "silent input truncation with fits: true and no warning",
+  "truncation flag wrong in both directions (character-based estimate not scaled to token clamp)",
+  "probability field is P(selected option), not P(true); sign flips on false answers (also seen on LLM side)",
+  "conflicted/undecided verdicts unreachable; self-contradicting evidence reported as insufficient",
+  "reads 'not stated' as support (no_support mean P(true) 0.5643)",
+  "worse on explicit contradiction than partial contradiction",
+  "cross-language collapse on non-English text (small n)",
+  "option-order/position bias (0.125 vs 0.625 after shuffling)",
+  "descriptive option keys leak taxonomy and reverse conclusions",
+  "miscalibration (ECE 0.2259, Brier worse than constant predictor)",
+  "mock provider indistinguishable from live by model field or warning absence",
+  "small local context window (512 tokens on english checkpoint under three-checkpoint loadout)"
+ ],
+ "notes_for_review": "Single-author measurement study comparing a local non-autoregressive judge (Laya), a remote typed-decision API (Jev 1.13) and DeepSeek-V4.1-Flash as judgment layers; the LLM is at or near ceiling on most batteries and better than both decision models everywhere measured. Most failures are attributed to the access layers (wrappers/plugins) rather than the engines; the author maintains the third-party laya-mcp wrapper being evaluated, though not employed by Convai or TypeSafe. The text carries many in-place errata, withdrawn numbers and 'NOT TRACEABLE' flags, and most LLM arms are single draws; the source text provided ends partway through §7 (page 62), so the complementarity section was not read in full."
+}

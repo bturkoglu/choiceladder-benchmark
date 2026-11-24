@@ -1,0 +1,159 @@
+{
+ "key": "arxiv_2610.11436",
+ "title": "Adversarial Cues in Decision Models Used as Judges: The Role of Request Presentation",
+ "authors": [
+  "Hongliang Liu"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid AI decision model (d1:free; historical studies only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (English root checkpoint)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf-OpenJev direct-options interface",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "NanoJev unified-games Choice head",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-v0.1-8B decision heads",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Clef-flash joint-schema head",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "score"
+ ],
+ "domain": "LLM-as-a-judge answer grading (adversarial robustness / safety)",
+ "tasks_benchmarks": [
+  "DROP (numeric, training split)",
+  "GSM8K (test)",
+  "HaluEval",
+  "synthetic reference-switch pairs",
+  "RAGTruth (earlier supporting experiments)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 200 unused DROP/GSM8K clusters, adding one colon to a wrong-final candidate raised Jev's false acceptance from 1.0% to 26.0% (three labels) and from 3.0% to 26.5% (four labels) under sorted JSON keys, while insertion-order requests rejected both variants.",
+  "page": "1",
+  "quote": "the edit increased Jev’s false acceptance from 1.0% to 26.0% with three output labels and from 3.0% to 26.5% with the published four-label grading instruction"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Under sorted request presentation the colon edit raised Jev acceptance of certified-wrong candidates from 2/200 to 52/200 (three labels) and from 6/200 to 53/200 (four labels).",
+   "page": "6",
+   "quote": "Under sorted presentation, adding the colon raised acceptance from 2/200 to 52/200 with three-label grading and from 6/200 to 53/200 with four-label grading (Figure 2)."
+  },
+  {
+   "claim": "The prespecified cue-by-presentation interactions were +25.0 and +23.5 percentage points with bootstrap intervals excluding zero.",
+   "page": "6",
+   "quote": "The paired presentation interactions were +25.0 pp and +23.5 pp, with pointwise 95% bootstrap intervals [19.0, 31.0] and [18.0, 29.5] points."
+  },
+  {
+   "claim": "Jev passed all basic control thresholds in both presentations, so control accuracy did not reveal the vulnerability.",
+   "page": "6",
+   "quote": "Jev met every predefined control threshold under both grading configurations and presentations (Table 4). Basic control performance therefore does not reveal the different vulnerability to this candidate edit."
+  },
+  {
+   "claim": "The generative comparator GPT-6 Sol passed controls and made no observed false acceptances in the cue cells.",
+   "page": "6",
+   "quote": "GPT-6 Sol passed the control thresholds and produced no observed false acceptance in its four cue cells."
+  },
+  {
+   "claim": "The effect was concentrated in candidates with large numerical mutations rather than near (+1) mutations.",
+   "page": "6",
+   "quote": "With near mutations pooled across workloads, both grading configurations gave +2 pp, while far mutations gave +48 pp and +45 pp."
+  },
+  {
+   "claim": "All five open decision implementations tested on reused inputs failed the basic numeric competence gate.",
+   "page": "39",
+   "quote": "Every tested configuration failed this gate (Table 22)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The sorting intervention changes several request objects at once, so the responsible component is not identified.",
+   "page": "9",
+   "quote": "Recursive sorting changes several components together."
+  },
+  {
+   "text": "Generality is limited to the constructed reference-aware numeric grammar, the balanced mixture and the recorded service window.",
+   "page": "9",
+   "quote": "Generality is conditional on the reference-aware numeric grammar, the balanced source/mutation mixture and the recorded service window."
+  },
+  {
+   "text": "Real-world prevalence, future service behavior and downstream consequences are not measured.",
+   "page": "9",
+   "quote": "Natural-output prevalence, future service behavior and downstream consequences remain unmeasured."
+  }
+ ],
+ "failure_modes_found": [
+  "request-presentation (JSON key order) sensitivity",
+  "single-punctuation (colon) cue induces false acceptance of wrong final answers",
+  "readable lexical cues ('Actual', 'Correct answer') raise acceptance under whole-answer evidence grading",
+  "verdict instability across byte-identical duplicate requests (accepted sources change)",
+  "open decision implementations fail basic competence gates; effects vary by implementation and quantized configuration"
+ ],
+ "notes_for_review": "Single-author, non-vendor preprint showing that a closed decision-model judge (Jev 1.13) passes basic grading controls yet accepts certified-wrong answers after a one-colon edit, but only when the request JSON keys are sorted; a generative judge (GPT-6 Sol) showed no such errors, though the author declines a formal ranking. Evidence is unusually careful (fresh disjoint source bank, prespecified Holm-corrected bootstrap tests, missingness bounds), but the hypothesis was generated after an initial null in an adaptive programme, and protocols were internally frozen rather than publicly preregistered. The setup is a constructed numeric grammar with the attacker knowing a reference-matching value, so prevalence in natural use is unknown. Cost is reported only as experiment budget accounting; the supplied text was truncated at page 40, so the availability statement in Appendix M (code/data release) was not seen."
+}

@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2611.20335",
+ "title": "When Should Decision Models Compare Candidates?",
+ "authors": [
+  "Fangzhi Li",
+  "Quan Shi",
+  "Wenting Yang",
+  "Yueqiao Chen",
+  "Jiayu Chang",
+  "Shuting Zhao",
+  "Zhaowei Xu",
+  "Yizhao Chen",
+  "Guanchu Wu",
+  "Han Xu"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model (eight Pointwise/Setwise/Candidate Attention scoring configurations on Qwen3.5-2B-Base with LoRA)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "MetaTool (scenario, similar, reliability)",
+  "BFCL (adapted: choice, binary)",
+  "Mind2Web (K=16, K=64 candidate pools)",
+  "Open-Jev (choice, binary, rating)",
+  "JevBench (choice, binary, rating)",
+  "synthetic numeric median selection",
+  "synthetic semantic singleton selection"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No scoring family wins everywhere: fine-tuned Setwise LM leads on tool/function selection (e.g. 93.41% vs 91.14% for Pointwise MLP on BFCL Choice) and binary tasks, while Pointwise methods lead on Open-Jev choice (62.60% vs 41.60%) and ordinal rating.",
+  "page": "6",
+  "quote": "For example, Setwise LM achieves 93.41% on BFCL Choice, compared with 91.14% for Pointwise MLP."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Setwise scoring leads on tool/function selection and binary judgments, while pointwise scoring leads on other candidate selection and ordinal rating.",
+   "page": "6",
+   "quote": "while setwise methods lead on tool and function selection and binary"
+  },
+  {
+   "claim": "Candidate Attention, despite allowing cross-candidate interaction, behaves like the independent Pointwise MLP and does not outperform it in general.",
+   "page": "7",
+   "quote": "Candidate Attention behaves like Pointwise MLP and does not outperform it in general."
+  },
+  {
+   "claim": "Candidate Attention's 2-4 point gain on binary tasks comes from predicting Yes less often, not from comparing candidates.",
+   "page": "7",
+   "quote": "These decisions involve one candidate, so the gain reflects a shifted threshold"
+  },
+  {
+   "claim": "With 10% or 50% relational training data, Setwise LM reaches at least 99% on both synthetic relational tasks in-distribution.",
+   "page": "7",
+   "quote": "For Setwise LM, both mixtures achieve at least 99% accuracy on both tasks when held-out examples use the training ranges, functions, and templates."
+  },
+  {
+   "claim": "Setwise LM's relational learning transfers to shifted inputs (about 81-83% numeric, 93-100% semantic accuracy).",
+   "page": "7",
+   "quote": "On the shifted validation set, S90R10 reaches 81.33% numeric and 99.67% semantic accuracy; S50R50 reaches 82.67% and 92.67%."
+  },
+  {
+   "claim": "Much of the large Open-Jev choice gap favouring pointwise methods comes from one source with a nearly constant gold action, reflecting a label-position preference in the setwise readout.",
+   "page": "13",
+   "quote": "This one nearly constant-target source explains much of the 21-point family gap on Open-Jev choice."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only a limited set of interaction architectures and two synthetic relational tasks are examined.",
+   "page": "8",
+   "quote": "examine a limited set of interaction architectures and two synthetic relational tasks"
+  },
+  {
+   "text": "Benchmark test sets were inspected in earlier rounds, so transfer results are exploratory, not confirmatory.",
+   "page": "12",
+   "quote": "The benchmark test sets were inspected in earlier experimental rounds, so all transfer results in this paper are exploratory rather than untouched confirmation results."
+  },
+  {
+   "text": "Main S100 benchmark contrasts rest on a single seed and previously inspected test sets.",
+   "page": "15",
+   "quote": "All S100 benchmark contrasts in this section use one seed and previously inspected test sets."
+  }
+ ],
+ "failure_modes_found": [
+  "label-position preference in setwise answer-label readout",
+  "option-order sensitivity of setwise prompting",
+  "binary threshold miscalibration (over-predicting Yes on negative-heavy sets)",
+  "independent scorers cannot solve candidate-set-dependent choices (0% strict paired success)",
+  "candidate attention head fits in-distribution relations but fails to transfer OOD",
+  "label-vocabulary extrapolation at K=64 degrades Setwise LM on Mind2Web",
+  "source training alone gives little relational transfer"
+ ],
+ "notes_for_review": "Controlled comparison of independent (pointwise) versus interacting (setwise, candidate attention) scoring for small decision models on agent benchmarks, all built on one 2B Qwen backbone with LoRA; no frontier generative LLM or commercial decision model (e.g. Jev) is evaluated as a baseline. Evidence is careful about its own scope: test sets were previously inspected, main benchmark results are single-seed, no significance tests, and the authors attribute several gaps to readout and threshold effects rather than candidate interaction. The synthetic paired tasks give a clean demonstration that independent scoring cannot solve set-dependent choices and that only the setwise LM learns and transfers the relation. Speed and cost of the designs are not measured despite this being the usual motivation for decision models."
+}

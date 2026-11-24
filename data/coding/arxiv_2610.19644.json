@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.19644",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "cascade_escalation",
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "ProofWriter",
+  "LogiQA 2.0",
+  "ARC-Challenge"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

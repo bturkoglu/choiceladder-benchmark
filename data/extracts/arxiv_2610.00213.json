@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2610.00213",
+ "title": "Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)",
+ "authors": [
+  "Amir Rafe",
+  "Subasish Das"
+ ],
+ "date": "2026-09-21",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (pinned version jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "injury surveillance / road safety (public health), information extraction from police crash narratives",
+ "tasks_benchmarks": [
+  "Texas CRIS police crash narratives 2017-2025 (5,018,079 narratives)",
+  "pregnancy_v1 eight-question extraction schema (presence, role, post-crash condition, gestational stage, transport, medical episode, injury severity, witness)",
+  "blind human adjudication of a probability-stratified validation sample (174 Stage-A + 218 Stage-C narratives)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Against blind human adjudication, Jev's presence answer had weighted sensitivity 0.999 and specificity 1.000, giving a corrected count of 5,467 crashes (95% interval 5,306 to 5,577) with a documented pregnancy.",
+  "page": "2",
+  "quote": "Blind human adjudication of a probability-stratified sample gives weighted sensitivity 0.999 and specificity 1.000"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev reads each narrative under a fixed eight-question schema and returns probabilities, not text.",
+   "page": "2",
+   "quote": "which Jev, a calibrated System One decision model, reads under an eight-question schema, returning probabilities and no text"
+  },
+  {
+   "claim": "Weighted to the hit population, the presence question made 5 false negatives and 0 false positives.",
+   "page": "14",
+   "quote": "the decision errors of panel (b) are 5 false negatives and 0 false positives against 5,305 true positives and 1,477 true negatives."
+  },
+  {
+   "claim": "Within each decision group the model's mean probability was conservative relative to the adjudicated share (underconfident rather than overconfident).",
+   "page": "14",
+   "quote": "Within each decision group the model’s mean probability is conservative against what adjudication found, as panel (a) shows."
+  },
+  {
+   "claim": "Asking the presence question alone versus together with nine other questions gave essentially identical answers on 590 paired narratives.",
+   "page": "10",
+   "quote": "Binary agreement at 𝜏 = 0.5 was 100.0%, the Pearson correlation was 0.998, and the mean absolute difference in probability was 0.0034."
+  },
+  {
+   "claim": "Among coder-resolvable cases, the model's driver-role and fetal-harm labels were confirmed in every case checked.",
+   "page": "14",
+   "quote": "Of the 284 rows whose role a coder could settle, the model’s driver label was confirmed in 284, and of the 56 settled outcomes its fetal-harm label was confirmed in 56."
+  },
+  {
+   "claim": "Police narratives document only about 2.6% to 3.1% of the pregnant drivers expected from vital statistics.",
+   "page": "16",
+   "quote": "Against that expectation police narratives document 2.56% to 3.09% of the pregnant drivers, as panel (c) of Figure 4 shows."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Validation rests on a few hundred adjudicated narratives, and the specificity of 1.000 reflects zero observed false positives in a small sample.",
+   "page": "26",
+   "quote": "Validation rests on a few hundred adjudicated narratives rather than thousands"
+  },
+  {
+   "text": "Stage, transport and other outcome categories were not validated against a human reference standard.",
+   "page": "16",
+   "quote": "Stage, transport and the remaining outcome categories carry no reference standard, so those stay model outputs whose error rates are unknown."
+  },
+  {
+   "text": "The model is closed and pinned to one version, so results may not reproduce with later versions.",
+   "page": "27",
+   "quote": "The model is closed and pinned to the single version jev-1.13.0, recorded on every call, so results are not guaranteed to reproduce against a later version."
+  }
+ ],
+ "failure_modes_found": [
+  "underconfident (conservative) probabilities within decision groups",
+  "hard cases concentrated in the 0.30-0.95 probability band: 'expecting' in its ordinary sense, pregnant person named but not involved in the crash, elliptical stage statements, suspected rather than stated pregnancy",
+  "finer attributes (stage, transport) left unvalidated",
+  "closed model version dependence"
+ ],
+ "notes_for_review": "An application paper that uses Jev as a measurement instrument for a binary presence question plus gated categorical questions on 5M Texas crash narratives, with a careful probability-stratified blind human audit, Rogan-Gladen correction and a single bootstrap chain. The validation of the presence question is strong for this task, but the task is easy (97.9% of core-term hits are confirmed; the term 'pregnan' alone carries most cases), specificity rests on zero false positives among 27 unweighted adjudicated negatives, and calibration is shown only as decision-group means (no ECE/Brier). There is no comparison against any other LLM, classifier or rule baseline, and no cost or latency figures, so the paper says nothing about whether Jev beats alternatives. The supplied text ends at page 29 of 39 (appendices C-E, including Tables C.1/C.2 and E.1, were not available); vendor affiliation of the authors is not stated, and a 'companion methods paper' auditing the same instrument is mentioned."
+}

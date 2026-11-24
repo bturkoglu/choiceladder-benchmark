@@ -1,0 +1,122 @@
+{
+ "key": "https:__openalex.org_W7214565461",
+ "title": "How far can a commercial decision model's probabilities be trusted? A calibration audit of Jev against open and general-purpose classifiers",
+ "authors": [
+  "Lingsen Meng"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "general (movie-review sentiment, news topic classification)",
+ "tasks_benchmarks": [
+  "SST-2 (GLUE dev, 872 sentences)",
+  "AG News (1,500-item sample of 7,600-item test set; full-test-set GREG estimate)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's calibration varies by task and question form (ECE 0.091 vs 0.020 on the same SST-2 items); it beats an open zero-shot checkpoint not trained on these tasks by +5.72 points on AG News but trails a task-exposed checkpoint by 2.30 points.",
+  "page": "2",
+  "quote": "Against an open checkpoint trained without examples from these benchmarks, Jev is more accurate in all 16 combinations of label wording and decision rule on both tasks"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Asking the same 872 SST-2 sentences in two question forms changes Jev's calibration error by about 0.07.",
+   "page": "6",
+   "quote": "The observed difference in ECE is 0.071, with a bootstrap mean of 0.067 and an interval of [0.047, 0.086]"
+  },
+  {
+   "claim": "On four-class AG News, Jev is overconfident across the middle of its probability scale.",
+   "page": "6",
+   "quote": "pools 258 items with a mean stated confidence of 0.750 against an observed accuracy of 0.612, interval [0.552, 0.670]"
+  },
+  {
+   "claim": "Jev's probabilities are quantised and saturated: most AG News answers sit at exactly 1.00, limiting threshold-based routing.",
+   "page": "6",
+   "quote": "On AG News 71.6% of items come back with the top class at exactly 1.00, and those items are 94.3% correct"
+  },
+  {
+   "claim": "On the full AG News test set Jev beats the non-exposed open checkpoint but loses to the task-exposed one.",
+   "page": "9",
+   "quote": "Jev is more accurate than -c by +5.72 points, 95% interval [+4.70, +6.75], and less accurate than the task-exposed checkpoint by −2.30 points [−3.33, −1.28]"
+  },
+  {
+   "claim": "Under the paper's certification procedure, Jev never certified a 5% automatic tier on AG News, while both open checkpoints sometimes did.",
+   "page": "10",
+   "quote": "a 5% tier certifies for Jev in 0 splits under either wording, for -c in 23, and for the task-exposed checkpoint in 95"
+  },
+  {
+   "claim": "Benchmarker choices (which open checkpoint) moved the accuracy comparison more than the systems themselves.",
+   "page": "12",
+   "quote": "The choice between two checkpoints of the same family, one of them trained with examples from these tasks, moved the comparison by ~8 points and changed its sign"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two English classification tasks and one version of each system; no domain data, other languages, long contexts, latency or cost.",
+   "page": "12",
+   "quote": "The study covers two English text-classification tasks and one version of each system; we did not test domain data, other languages, long contexts, latency or cost."
+  },
+  {
+   "text": "The full-test-set estimate is exploratory, not a preregistered confirmation.",
+   "page": "13",
+   "quote": "the +5.72 is therefore a transparently specified exploratory estimate rather than a preregistered confirmation"
+  },
+  {
+   "text": "OpenAI baselines are read from a single output token, a proxy not comparable to what Jev returns.",
+   "page": "13",
+   "quote": "The OpenAI probabilities come from a single output token under a short completion budget, which is a proxy for the model’s belief and not the object Jev returns."
+  }
+ ],
+ "failure_modes_found": [
+  "calibration depends on question form (yes/no form underconfident)",
+  "overconfidence in the middle of the four-class probability scale",
+  "probability quantisation to 0.01 and saturation at 1.00, leaving few operating points for thresholds",
+  "fitted temperature depends on clipping of exact-zero probabilities",
+  "conformal single-label answers wrong above nominal rate (5.93% at 5% target)",
+  "no certifiable 5% automatic tier on AG News",
+  "benchmark comparisons sensitive to label wording and baseline task exposure"
+ ],
+ "notes_for_review": "Single-author external audit of the commercial Jev decision API on SST-2 and AG News, with careful calibration, selective-prediction, conformal and certification analyses and released per-item outputs, caches and hashed protocols (Zenodo). Evidence is strong for the narrow scope but exploratory by the author's own statement, uses one Jev version and two public tasks, and the gpt-nano baselines rely on a top-logprob convention that the paper shows is not neutral. Notable: it shows benchmarker choices (label wording, baseline checkpoint) move the accuracy gap by amounts comparable to the gap itself. Preprint on eScholarship; Claude used as coding and analysis assistant; no vendor affiliation."
+}

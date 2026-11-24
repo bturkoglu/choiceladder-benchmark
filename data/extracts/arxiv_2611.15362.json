@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2611.15362",
+ "title": "JEV-VAD: Efficient Semantic Endpointing via Task-First Conditioning and Decoder-Prefix Pruning",
+ "authors": [
+  "Jintao Liang",
+  "Nan Li",
+  "Longbiao Wang",
+  "Tubin Huang",
+  "Min Xu"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "JEV-VAD (own model; full L28 and pruned prefixes L00-L21)",
+   "access": "own",
+   "params": "787.01M (L28); 453.22M (L07)",
+   "base_model": "Qwen3-ASR-0.6B"
+  },
+  {
+   "name": "DuplexJev-Para",
+   "access": "open_weights",
+   "params": "4219.71M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DuplexJev-LiveTurn",
+   "access": "open_weights",
+   "params": "4219.71M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "voice agents / speech turn-taking (semantic endpointing), multilingual",
+ "tasks_benchmarks": [
+  "EOT-bench (14 languages, LiveKit)",
+  "Smart Turn v3.1 English data (training/validation)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (full-model comparison, seed 1234); 3 backbone x 3 head seeds (depth study)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Trained on English labels only, the full JEV-VAD model gets the lowest Chinese cut@300ms (19.57%) and a 14-language mean cut@300ms of 19.09%, but LiveKit TD v1 is better on English and all multilingual operating points.",
+  "page": "7",
+  "quote": "In Chinese, JEV-VAD obtains cut@300ms of 19.57%, the lowest value among the compared systems."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Placing the question and criteria before the audio tokens improves every reported metric over audio-first order in Chinese and English.",
+   "page": "9",
+   "quote": "Task-first conditioning improves all six reported metrics in Chinese and English."
+  },
+  {
+   "claim": "English-only endpoint training transfers to 14 languages, beating DuplexJev and FD-VAD on the macro average.",
+   "page": "8",
+   "quote": "These results show transfer of English endpoint adaptation beyond the training language."
+  },
+  {
+   "claim": "A published comparator, LiveKit TD v1, remains stronger on all multilingual operating points.",
+   "page": "8",
+   "quote": "LiveKit TD v1 remains stronger on all four reported multilingual operating points, including cut@300ms of 13.99% and lat@5%cut of 624.5 ms."
+  },
+  {
+   "claim": "With zero decoder blocks the readout is at chance; one retained block already recovers most endpoint discrimination.",
+   "page": "9",
+   "quote": "L00 gives AUC of 50.0% in both languages, while L01 reaches 86.9% in Chinese and 90.8% in English."
+  },
+  {
+   "claim": "Keeping seven decoder blocks cuts parameters by 42% and decoder compute by 75%, with language-dependent quality changes.",
+   "page": "10",
+   "quote": "L07 contains 453.22M parameters versus 787.01M for L28, a 42.41% reduction."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "FLOP and parameter reductions are not wall-clock speedups; inference time was not measured.",
+   "page": "10",
+   "quote": "These resource reductions do not establish wall-clock speedup; end-to-end inference time remains to be measured."
+  },
+  {
+   "text": "The public benchmark informed development and policies are tuned per language and budget; no independent held-out test.",
+   "page": "10",
+   "quote": "Public validation informed development, and policies are selected separately by language and budget; independent held-out evaluation would strengthen deployment claims."
+  },
+  {
+   "text": "Depth results have no dispersion estimates; no SFT-only ablation or calibration measurement.",
+   "page": "10",
+   "quote": "Depth results are bilingual means without dispersion estimates; the 14-language comparison uses the full model."
+  }
+ ],
+ "failure_modes_found": [
+  "readout collapses to chance without decoder attention (L00)",
+  "depth trade-offs are language-dependent and not monotone",
+  "weaker than LiveKit TD v1 in English and multilingual averages",
+  "calibration claimed as training goal but not measured"
+ ],
+ "notes_for_review": "A small speech decision model: Qwen3-ASR-0.6B with LoRA, a 1,025-parameter scalar head on the assistant-prefix state, trained with SFT then the Bernoulli RLCD objective from Qwen-Audio-Jev; construction is really SFT/LoRA plus RL. Task-first prompting and the decoder-prefix study are clean matched comparisons, but the main system comparison is single-seed, mixes local runs with published numbers, and was developed against the public benchmark. Latency figures are policy waiting times, not compute time, and the cost evidence is FLOP/parameter counts only; RLCD's contribution and calibration are not isolated."
+}

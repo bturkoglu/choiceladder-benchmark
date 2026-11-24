@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2609.28587",
+ "title": "NumericJev: Jev-like LLM Numerical Decoding with Multiway Decision Trees",
+ "authors": [
+  "Weiwei Ye",
+  "Hangchen Liu",
+  "Renhe Jiang"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13-20260917, hosted Choice API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "general (numerical readout: generated arithmetic; historical S&P 500 index recall)",
+ "tasks_benchmarks": [
+  "Fixed affine-grid arithmetic evaluation: 64 base expressions x 4 affine transforms = 256 expressions, arithmetic and answer-provided conditions, two option orders",
+  "Exploratory 12-question arithmetic suite on a 16-value grid (integer and dyadic-fraction)",
+  "Historical recall of S&P 500 closing level on three dates (2019, 2020, 2023)",
+  "Archived threshold-query CDF construction experiment (48 query groups)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 256 generated arithmetic expressions, ten-way NumericJev puts 83.40% of outputs within 5% relative error versus 80.47% for direct choice, and lowers range-normalized MAE from 5.18% to 1.84%.",
+  "page": "2",
+  "quote": "places 83.40% of outputs within 5% relative error and"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Interval trees with K = 2, 4 and 10 have lower range-normalized MAE (1.76%, 1.60%, 1.84%) than direct selection (5.18%), and the paired intervals exclude zero.",
+   "page": "5",
+   "quote": "same trees have NMAE 1.76%, 1.60%, and 1.84%"
+  },
+  {
+   "claim": "The MAPE advantage of the trees over direct choice is not statistically established, because the paired bootstrap intervals include zero.",
+   "page": "5",
+   "quote": "do not establish lower population MAPE for any tree"
+  },
+  {
+   "claim": "The results depend on the domain. On the large-scale domain, ten-way refinement has 30.96% MAPE against 0.52% for direct choice, so no branching factor is uniformly best.",
+   "page": "6",
+   "quote": "scale domain, ten-way refinement has 30.96% MAPE versus"
+  },
+  {
+   "claim": "Index-digit and binary-bit encodings fail even when the answer is supplied, with MAPE of 59.82% and 77.90%.",
+   "page": "5",
+   "quote": "Providing the answer leaves index-digit and bit MAPE at"
+  },
+  {
+   "claim": "LoRA-trained continuous heads on Qwen3.5 4B/9B, trained on SCM data and transferred to arithmetic, put only 2.73–6.25% of outputs within 5% relative error.",
+   "page": "6",
+   "quote": "range from 2.73% to 6.25%. The comparison measures"
+  },
+  {
+   "claim": "Threshold-based CDFs built from Jev probabilities are often non-monotone: 25 of 48 query groups show at least one decrease.",
+   "page": "7",
+   "quote": "In the archived threshold experiment, 25 of 48 query groups"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The evaluation covers only one hosted model version, simple generated arithmetic and a small historical recall example.",
+   "page": "7",
+   "quote": "The controlled choice-interface evaluation is limited to one"
+  },
+  {
+   "text": "There is no comparison with arithmetic-trained heads, general-purpose text generation, open-ended word problems or real forecasting datasets.",
+   "page": "7",
+   "quote": "not compare arithmetic-trained heads, general-purpose text"
+  },
+  {
+   "text": "The evaluator supplies the range and resolution. Out-of-range targets and unknown scales are not handled.",
+   "page": "7",
+   "quote": "evaluator; out-of-range targets and unknown scales remain"
+  }
+ ],
+ "failure_modes_found": [
+  "early wrong interval choice cannot be recovered (first-divergence error)",
+  "lack of affine/scale equivariance (large domain-level reversals)",
+  "option-order sensitivity (small: 0.56–5.11% of range)",
+  "failure to convert values into digit or bit representations",
+  "non-monotone threshold probabilities (miscalibrated CDF shape)",
+  "historical recall outputs all above the reference; worse after a prompt change with K=2 (31.17% MAPE)"
+ ],
+ "notes_for_review": "This paper is a training-free wrapper that turns a closed Jev-like choice API into a numerical decoder through recursive K-way interval selection. It includes a simple depth bound and a first-divergence error bound. The evidence is unusually careful for an arXiv preprint: hashed cases and prompts before execution, family-bootstrap CIs, option-order and affine controls, and negative results reported. The gains are modest, though. NMAE improves clearly, but the MAPE differences are not significant and reverse by domain. Everything runs on one closed model with synthetic arithmetic and three historical dates. The Within-5% headline metric was added post hoc, and there is no comparison with free-text LLM generation. The total API cost was USD 0.29, but per-method latency is not measured."
+}

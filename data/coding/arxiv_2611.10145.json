@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.10145",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "TREC Clinical Trials 2021",
+  "TREC Clinical Trials 2022"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

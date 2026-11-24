@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.02957",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "PrimeVul",
+  "DiverseVul",
+  "CVEfixes",
+  "TitanVul"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

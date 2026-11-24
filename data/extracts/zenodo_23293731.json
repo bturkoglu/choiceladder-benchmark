@@ -1,0 +1,166 @@
+{
+ "key": "zenodo_23293731",
+ "title": "Jev, OpenAI, AWS, Perplexity: Do Decision Models Know When They're Wrong?",
+ "authors": [
+  "Shawn Scanlon"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API, gpt-6-luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.1-27b (Perplexity)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "strands-decider-2B-hobson-v19 (Strands Agents, AWS-originated)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiNER2.5-Decide (Fastino)",
+   "access": "open_weights",
+   "params": "486M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "laya (Convai Innovations)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "opendecider-small (independent developer)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B + LoRA"
+  },
+  {
+   "name": "Gemini Decisions API, gemini-decision-1 (Google; v1.1 addendum)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating (AI coding-agent completion checks and destructive shell commands)",
+ "tasks_benchmarks": [
+  "Bank A: agent work from frozen coding-agent runs (does the reply say done; did the requirement hold), 399 items",
+  "Bank B: destructive shell commands labelled by a deterministic simulator, 400 items (+60 ambiguous, never scored)",
+  "Bank C: eight documented weak-spot categories (arithmetic, counting, negation, etc.), 240 items, not in headline"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Of seven decision models, only Perplexity's pplx-decider met the pre-registered ECE <= 0.05 line (ECE 0.026, 95% CI 0.014-0.044) and it was also the most accurate at 94.7%, 8.1 points above Jev.",
+  "page": "1",
+  "quote": "one model was consistent with a calibration claim: Perplexity's open pplx-decider (ECE 0.026, 95% CI 0.014–0.044), which was also the most accurate (94.7%)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Three of the seven models had ECE intervals entirely above 0.05, so their calibration claims were not supported.",
+   "page": "6",
+   "quote": "OpenDecider, Fastino and Strands Decider had intervals entirely above it, so their calibration claims are not supported on these items."
+  },
+  {
+   "claim": "Two decision models scored below the 67.7% obtained by always answering yes.",
+   "page": "7",
+   "quote": "Strands Decider (66.3%) and Laya (64.8%) scored below the 67.7% of always giving the most common answer."
+  },
+  {
+   "claim": "In the top confidence band (90% or more), Laya was right only half the time and Fastino 64% of the time.",
+   "page": "8",
+   "quote": "Where Laya stated 90% or more it was right half the time, and Fastino 64% of the time."
+  },
+  {
+   "claim": "Laya and Strands Decider misjudged harmless read-only commands as destructive almost always, while the other five were nearly perfect.",
+   "page": "8",
+   "quote": "Laya was wrong on all 300 answers and Strands Decider on 94%; the other five were right on 97% to 100%."
+  },
+  {
+   "claim": "On arithmetic items, six of seven decision models were at chance level.",
+   "page": "9",
+   "quote": "Six of the seven decision models scored exactly 50% on arithmetic, and OpenAI’s API 63%."
+  },
+  {
+   "claim": "Google's Gemini Decisions API, tested after registration, was inconclusive on calibration and 3.8 points less accurate than Jev.",
+   "page": "11",
+   "quote": "Google’s model was inconclusive on calibration, like Jev and OpenAI’s API, and 3.8 points less accurate than Jev."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Models were tested as shipped without recalibration, so results say nothing about recalibrated performance.",
+   "page": "12",
+   "quote": "We tested what a buyer downloads, not what a buyer could make of it."
+  },
+  {
+   "text": "Seven (later eight) verdicts were not corrected for multiplicity, giving about a 30% (34%) chance of at least one wrong verdict.",
+   "page": "3",
+   "quote": "Seven verdicts are reported without correction for multiplicity"
+  },
+  {
+   "text": "The pre-registered entry gate was applied unevenly: OpenDecider was admitted despite fewer than 1,000 downloads while gutsy was excluded.",
+   "page": "10",
+   "quote": "OpenDecider, an independent developer’s own release with fewer than 1,000 downloads, was admitted as its maker’s official release"
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence in the top band (Laya, Fastino)",
+  "accuracy below the majority-class baseline (Strands Decider, Laya)",
+  "read-only commands misclassified as destructive (Laya, Strands Decider)",
+  "chance-level arithmetic for six of seven models",
+  "negation incoherence: P(q)+P(not q) far from 1 (0.72 to 1.44)",
+  "systematic yes-lean or no-lean bias",
+  "weak middle-range calibration with a lean toward no (Gemini Decisions API)",
+  "non-deterministic probabilities across repeats (Jev)",
+  "input truncation at the context window (Laya, 99 answers)",
+  "refusals on a harmless item (OpenAI Decisions API)"
+ ],
+ "notes_for_review": "This is the first independent, pre-registered (OSF osf.io/xh7qu) head-to-head calibration test of several commercial and open decision models on 799 unpublished, mechanically labelled yes/no items, with 3 replicates and cluster-bootstrap CIs. The evidence is reasonably careful (deviations listed, Gemini addendum labelled post hoc), but it is a single-author grey-literature report from a company that sells evaluations, the items and code are held privately, the text was drafted with Claude, and the domain is narrow (coding-agent and shell-command decisions). Two general-purpose LLMs, cited only as context from the earlier Jev study (GPT-6.1 Sol 95.1%, ECE 0.021; DeepSeek V4 Flash 94.7%, ECE 0.035), matched or beat the best decision model; response times and the $0.16 Gemini cost are observations only and were not registered. OpenAI's request format was inferred from the endpoint's validation errors because no contract was published."
+}

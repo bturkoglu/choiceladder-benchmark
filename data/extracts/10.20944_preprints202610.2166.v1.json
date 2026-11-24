@@ -1,0 +1,121 @@
+{
+ "key": "10.20944_preprints202610.2166.v1",
+ "title": "PANNER: A Low-Cost, High-Recall Pre-Screening Module for Systematic Reviews",
+ "authors": [
+  "Honghao Lai"
+ ],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "Al Said 2025 (NOACs after TAVR, Cochrane review; 240 citations)",
+  "Ananthakrishnan 2024 (advanced therapies for ulcerative colitis; 5,409 citations)",
+  "Gao 2024 (antivirals for severe influenza; 13,330 citations)",
+  "Pitre 2023 (wakefulness agents in obstructive sleep apnoea; 7,216 citations)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across four completed reviews, PANNER with Jev excluded 21,768 of 26,195 citations (83.1%), kept all 67 reference reports, and the Jev screening step cost US$3.39.",
+  "page": "2",
+  "quote": "In four worked examples, it screened 26,195 deduplicated citations and excluded 21,768 (83.1%), leaving 4,427 for downstream screening. All 67 supplied reference reports were retained"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "PANNER excluded 83.1% of the deduplicated citations across the four cases.",
+   "page": "6",
+   "quote": "Of the 26,195 deduplicated citations, PANNER excluded 21,768 (83.1%) and retained 4,427."
+  },
+  {
+   "claim": "All 67 supplied reference reports were retained, so observed recall was 100% in each case.",
+   "page": "6",
+   "quote": "The supplied reference sets contained 13, 31, 8 and 15 reports; all 67 were retained (Table 3)."
+  },
+  {
+   "claim": "The Jev screening step cost US$3.39 in total across the four runs.",
+   "page": "7",
+   "quote": "Jev screening cost US$3.39 across the four runs."
+  },
+  {
+   "claim": "Jev processing times per case were short, 17.1 minutes in total.",
+   "page": "7",
+   "quote": "Jev times ranged from 0.2 to 8.2 minutes and summed to 17.1 minutes."
+  },
+  {
+   "claim": "A protocol cannot be frozen if it falsely excludes any known included record during calibration, which ties the recall result to the reference sets.",
+   "page": "4",
+   "quote": "Where labels for known included records are available, protocol calibration checks the draft against those records for false exclusions; a draft that excludes one cannot be frozen."
+  },
+  {
+   "claim": "The decision model is chosen partly for its low price, with no charge for output tokens.",
+   "page": "3",
+   "quote": "TypeSafe’s Jev is listed at US$0.042 per million input tokens, with no output-token charge [10]."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The reference reports were also used for protocol calibration, so the 100% recall is not an independent estimate and recall on other eligible records was not measured.",
+   "page": "9",
+   "quote": "Their preservation describes performance on those reference sets; recall for other potentially eligible records in the pools remains unmeasured."
+  },
+  {
+   "text": "Humans always accepted the agent's recommended choices, so the effect of independent interpretation by review teams was not tested.",
+   "page": "9",
+   "quote": "Human confirmation followed the agent’s recommendations throughout, leaving the effects of independent interpretation by different review teams untested."
+  },
+  {
+   "text": "The decision-model channel stores answers and confidence but no evidence quotes, so factual checks need the original title and abstract.",
+   "page": "9",
+   "quote": "The current calibrated channel saves selected answers and confidence without verbatim evidence quotations, so factual checks require the original title and abstract."
+  }
+ ],
+ "failure_modes_found": [
+  "none measured empirically",
+  "stated risk: misread criteria (e.g. age boundary) or wrong judgement object yield a wrong protocol that still passes structural checks",
+  "stated risk: atomic answer errors propagate through rules to record-level decisions",
+  "stated risk: import field loss and false deduplication merges (not measured)"
+ ],
+ "notes_for_review": "A closed-API decision model (TypeSafe Jev) answers atomic four-value signal questions, and a fixed rule engine combines the answers into retain/exclude decisions. Protocols are compiled by an agent (DeepSeek) together with the review team, and the pipeline is released as an MCP server. The evidence is weak: four worked examples, no baselines (no generative-LLM or classifier comparison), a single run, and 100% recall measured on the same 67 reference reports used to calibrate the protocols, so no held-out recall exists. Model calibration is mentioned but never measured. The cost and time figures are concrete but cover only the agent and Jev steps."
+}

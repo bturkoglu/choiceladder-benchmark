@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2610.09896",
+ "title": "NL2Hull: A Natural Language-Driven Constrained Ship Design Decision Framework",
+ "authors": [
+  "Wenhua Huo",
+  "Fenglei Han",
+  "Wangyuan Zhao",
+  "Jialin Wu",
+  "Jiayi Han"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Chip (main, 0.8B)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Kev-0.8B decision checkpoint (Qwen3.5-0.8B-Base backbone)"
+  },
+  {
+   "name": "Chip-2B",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B-Base (own preliminary Kev-style decision training)"
+  },
+  {
+   "name": "Chip-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Kev-4B decision checkpoint (Qwen3.5-4B-Base backbone)"
+  },
+  {
+   "name": "JEV",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-Base (0% data reference)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "engineering design (ship-form / CAD editing)",
+ "tasks_benchmarks": [
+  "SDDBench (5,000 records, 43,496 typed questions; subset of SDD Dataset test partition)",
+  "JevBench (Easy 48, Original 72, Hard 111 tasks)",
+  "End-to-end KVLCC2 hull editing (300 experiments, 400 requests)",
+  "NURBS reconstruction of 12 hulls (geometry, not decision model)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On SDDBench the LoRA-adapted 0.8B Chip model reached 95.90% question accuracy and 99.32% FFD exact match with ECE 0.0032 and Brier 0.0551, versus 90.96%/84.52% for JEV and 92.87%/99.12% for Claude Opus 5.",
+  "page": "2",
+  "quote": "Chip reaches 95.90% question accuracy and 99.32% FFD exact match, with a negative log-likelihood of 0.0951, an expected calibration error of 0.0032, and a Brier score of 0.0551."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The general decision model JEV scored 90.96% question accuracy and 84.52% FFD exact match on SDDBench, below Chip.",
+   "page": "10",
+   "quote": "JEV, which reached 90.96% question accuracy and 84.52%"
+  },
+  {
+   "claim": "Claude Opus 5, prompted to return JSON probability distributions, came close to Chip at the action level (99.12% FFD exact match) but had lower question accuracy and worse calibration.",
+   "page": "12",
+   "quote": "Claude Opus 5                                  92.87                        99.12          0.2385          0.0607          0.1066"
+  },
+  {
+   "claim": "Chip had the lowest per-request latency, a mean of 118.01 ms, compared with 1,510 ms for JEV and 4.6 to 25 s for the language models.",
+   "page": "14",
+   "quote": "118.01 ms and a 95th-percentile latency of 235.55 ms."
+  },
+  {
+   "claim": "Scaling Chip from 0.8B to 2B and 4B parameters changed results very little.",
+   "page": "16",
+   "quote": "model sizes did not show marked performance differences."
+  },
+  {
+   "claim": "Ship-design adaptation with only 1% of the training data raised question accuracy from 80.82% (Kev-Base) to 94.02%.",
+   "page": "16",
+   "quote": "the 1% model reached 94.02% question accuracy"
+  },
+  {
+   "claim": "After ship-design specialization, Chip scored only 36.94% on the JevBench Hard tier, well below JEV's 72.07%.",
+   "page": "12",
+   "quote": "Chip (Ours)                         100.0000              81.9444                36.9369              0.3489               0.1633"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Multi-region single-turn edits reached only 60% end-to-end success because the displacement and deck-line constraint checks failed when actions were composed.",
+   "page": "14",
+   "quote": "Multi-region, single turn                100           60.00%           96.00%          100.00%            13.33%           70.48%"
+  },
+  {
+   "text": "The decision interface only selects discrete magnitude levels and cannot predict continuous magnitudes or spatial extents.",
+   "page": "19",
+   "quote": "it does not predict an explicit continuous deforma-"
+  }
+ ],
+ "failure_modes_found": [
+  "output serialization failures (JSON key mismatches, missing answer objects) in small local LLMs: 2,359-4,443 of 5,000 records rejected",
+  "678 invalid or failed responses for JEV",
+  "constraint-composition failure: displacement compensated per action but checked per turn",
+  "low magnitude-level accuracy (52% for single edits) despite 100% end-to-end success",
+  "loss of general decision ability after domain adaptation (JevBench Hard 36.9%)"
+ ],
+ "notes_for_review": "A domain application: Kev-0.8B is LoRA-adapted on about 89k synthetic ship-editing records and evaluated on a held-out split of the same synthetic generator, so the in-domain advantage over prompted LLMs and JEV is expected and comes from a single run without confidence intervals. The request texts were generated by Claude Opus 5, GPT-5.6 Sol, DeepSeek-V4.1-Flash and others, and some of these models are also baselines; this possible contamination is not discussed. Question accuracy is computed only over successfully parsed questions, which flatters the baselines with many failures. The JevBench numbers for other models are copied from a public table rather than rerun, and the end-to-end success criterion ignores magnitude level, which explains how single edits can reach 100% success with 52% level accuracy."
+}

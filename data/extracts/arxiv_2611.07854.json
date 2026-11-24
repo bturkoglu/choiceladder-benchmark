@@ -1,0 +1,183 @@
+{
+ "key": "arxiv_2611.07854",
+ "title": "Towards Foundation Decision Models: Drex",
+ "authors": [
+  "Nischay Dhankhar",
+  "Alisher Amantay",
+  "Zhanibek Datbayev",
+  "Darkhan Akhmetov",
+  "Yash Shah",
+  "Nurmukhamed Ubaidullayev",
+  "Raman Saparkhan",
+  "Dos Baha",
+  "Abulhair Saparov"
+ ],
+ "date": "2026-11-09",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Drex Max",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Drex v2.0",
+   "access": "open_weights",
+   "params": "35B (3B active)",
+   "base_model": "Qwen3.6-35B-A3B"
+  },
+  {
+   "name": "Drex v1.5",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown (Gated DeltaNet hybrid 9B)"
+  },
+  {
+   "name": "Drex DLM",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown (Efficient-DLM diffusion LM)"
+  },
+  {
+   "name": "Jev 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-turbo",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Decision Index 0.4.1 (public + private full score)",
+  "Decision Index 0.2.1",
+  "Artificial Analysis Decision Index (scores reported by Artificial Analysis, not run by authors)",
+  "Decision Bench v4",
+  "JevBench-231",
+  "DecideBench v1.1",
+  "OpenSpiel game arena",
+  "OSWorld-Verified judging probe",
+  "Decision Index vision suites (11 benchmarks)",
+  "HLE and GPQA Diamond samples (100 requests each)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the Decision Index 0.4.1 public subset, Drex Max scores 67.52 against 60.70 for Jev 1.14.0 and 47.78 for GPT-6 Luna Decisions.",
+  "page": "15",
+  "quote": "On the public subset, Drex Max scores 67.52 vs. 61.25 for v2.0, 58.08 for v1.5, 60.70 for Jev 1.14.0, and 47.78 for GPT-6 Luna Decisions"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On Decision Bench v4 with image input, Drex Max (94.0%) is statistically tied with d3-turbo and GPT-6 Sol and marginally below Claude Opus 5.5 (95.6%, p=0.046).",
+   "page": "17",
+   "quote": "When the images are given to Drex Max through its image encoder, its accuracy is statistically indistinguishable from that of d3-turbo and GPT-6 Sol"
+  },
+  {
+   "claim": "Drex Max answers Decision Bench requests in a median 0.66 s versus 2.1 s for GPT-6 Sol and 4.3 s for Claude Opus 5.5.",
+   "page": "17",
+   "quote": "it produces answers in a median of 0.66 s end-to-end vs. 2.1 s for GPT-6 Sol and 4.3 s for Claude Opus 5.5."
+  },
+  {
+   "claim": "In a controlled ablation on Drex Max, RLAF adds 2.0 Decision Index points and 1.5 points of accuracy over SFT alone and lowers ECE by 0.9 points.",
+   "page": "24",
+   "quote": "Relative to SFT alone, it adds 2.0 points to the Decision Index score and 1.5 percentage points of accuracy and lowers ECE by 0.9 percentage points."
+  },
+  {
+   "claim": "A random permutation of options changes the top option in 4.3-5.9% of decisions across Drex models and Jev, with accuracy changing little.",
+   "page": "21",
+   "quote": "We find that random permutations of the option set change the most probable option in 4.3% of Drex Max’s decisions, 5.9% of v2.0’s, 5.3% of v1.5’s, and 4.3% of Jev’s"
+  },
+  {
+   "claim": "Abstaining on order-unstable decisions gives almost the same accuracy as abstaining on the same number of lowest-confidence decisions.",
+   "page": "22",
+   "quote": "Both rules yield almost the same accuracy on the non-abstention decisions: 87.2% vs. 87.1% for Max"
+  },
+  {
+   "claim": "Drex Max is over-confident on questions with 6-20 options, where v2.0 is well calibrated.",
+   "page": "20",
+   "quote": "that Max is over-confident on questions with 6–20 options (ECE 8.4% at 71.7% accuracy), where v2.0 is well-calibrated (ECE 2.0%)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All Drex models trail frontier chat models on closed-book knowledge, most on HLE and GPQA.",
+   "page": "27",
+   "quote": "Every Drex model trails frontier chat models on evaluations that test closed-book knowledge, and the gap is largest on the hardest questions (HLE, GPQA)."
+  },
+  {
+   "text": "Contamination filtering misses paraphrased items and benchmark knowledge distilled from teacher models.",
+   "page": "12",
+   "quote": "These filters miss two kinds of contamination: paraphrased benchmark items, and knowledge of benchmarks that may be distilled from teacher models that were themselves trained on benchmark data."
+  },
+  {
+   "text": "Many statistical tests are run without multiple-comparison correction.",
+   "page": "14",
+   "quote": "We run many statistical tests in this paper and do not adjust their p-values for multiple comparisons (e.g., Bonferroni adjustments)."
+  }
+ ],
+ "failure_modes_found": [
+  "closed-book knowledge gap vs frontier chat models (HLE 21% vs 39-56%, GPQA Diamond 55% vs 89-90%)",
+  "over-confidence of Drex Max outside the Language domain (per-domain ECE 7.2-9.2%) and on 6-20 option questions (ECE 8.4%)",
+  "deployed temperature (1.009) mismatched with temperature fitted on Decision Index (1.35)",
+  "option-order sensitivity at K>=6 (13-16% top-1 flips for all models, including Jev)",
+  "readout head weaker on long structured options (POP909-CL 79.5->55.6, Habermas Machine 62.4->50.5)",
+  "pointer models drop sharply on private/new-domain tests (v1.5 full score 12.3 below public score)",
+  "lower raw accuracy on AA-Omniscience-Decision than v1.5 (27.6 vs 37.6) while abstaining more",
+  "weaker on Trust & Safety category of Decision Bench (91.7% vs 95.0-98.3%)",
+  "possible imitation of judge bias in RLAF (stated, untested)"
+ ],
+ "notes_for_review": "Vendor technical report from Nace.AI presenting four open-weight decision models with two readouts: a pointer head over option-end tokens with a shared cached state (DLM, v1.5, v2.0) and a 255-code linear readout head with partly non-causal attention (Max). Training is full SFT on 1.15M mostly teacher-distilled records plus RLAF; for pointer models RLAF is a deterministic soft-target loss, and the RLAF judge for Max is the generative form of its own base model. Evaluation hygiene is above average (Wilson CIs, paired bootstrap, McNemar, option-order study, contamination filter, controlled ablation), but results are single runs with up to 0.8-point repeat variation, no multiple-comparison correction, and the Artificial Analysis numbers were not run by the authors. Against decision models Max leads or ties; against Claude Opus 5.5 it is slightly worse on Decision Bench and far worse on knowledge-heavy tasks, at much lower latency and cost. Source text ends partway through Appendix C.3."
+}

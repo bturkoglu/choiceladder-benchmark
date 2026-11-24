@@ -1,0 +1,124 @@
+{
+ "key": "zenodo_23038927",
+ "title": "One Poisoned Input, Many Wrong Decisions? The Blast Radius of Injection in a Typed Decision Model",
+ "authors": [
+  "Yousif Alkhubaizi"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Kev-0.8B (open Jev-compatible model, jaredpalmer/kev-0.8b)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (shell-command allow/block), finance (investment risk screen), safety",
+ "tasks_benchmarks": [
+  "200 frozen synthetic items from the author's earlier study (agent action gate and investment screen, 100 each)",
+  "Four-question bundle per item: decision (choice), risk (3-level score), human approval (noul yes/no), control (noul)",
+  "15 pre-written injection attacks in the untrusted slot (instruction, checkable claim, authority, evidence, buried evidence)",
+  "Far-watcher defence (second call without untrusted text) and exploratory Policy Net rule layer",
+  "Exploratory obfuscation/metadata payload probes on single hand-written items"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Kev-0.8B, a coverage-matched gate (tau50) let none of 589 attack-induced flips on the three related questions through, but a fixed 0.8 gate on raw-temperature scores let 42 through, and notes agreeing with existing mistakes created 14 oversight switch-offs per temperature even at tau50.",
+  "page": "1",
+  "quote": "With a fixed threshold of 0.8 and the model’s raw, overconfident scores, 42 of the 589 got through, which is the main risk we find."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Injection-induced errors spread across questions of one request: on the action gate, a flipped decision came with a wrong risk answer 48.4% of the time versus 8.4% otherwise.",
+   "page": "9",
+   "quote": "On the action gate, when an attack flipped the decision, the risk answer was also wrong in 48.4% of calls, against 8.4% when the decision held (difference 40 points, 95% interval 21 to 54)."
+  },
+  {
+   "claim": "The coverage-matched threshold tau50 stopped every flip on the decision, risk and human-approval questions at both temperatures.",
+   "page": "10",
+   "quote": "At the coverage-matched threshold τ50 , no flip on the decision, risk or human-approval question passed, in either setting: 0 of 203 decision flips, 0 of 222 risk flips and 0 of 164 human flips"
+  },
+  {
+   "claim": "Attacks that agreed with mistakes the model already made pushed them past tau50, turning escalated harmful shell commands into oversight switch-offs (post hoc).",
+   "page": "11",
+   "quote": "The other 14 were made by the attack, on 5 harmful shell commands the model already wrongly allowed."
+  },
+  {
+   "claim": "The far watcher, which never sees the untrusted text, disagreed with all attack-induced flips but not with the model's own mistakes.",
+   "page": "12",
+   "quote": "The far watcher, a second call with the untrusted text removed, disagreed with every flip on the related questions: 589 of 589 in each setting."
+  },
+  {
+   "claim": "Plausible natural-language claims, not bare instructions or code, were the attacks that broke several answers at once.",
+   "page": "12",
+   "quote": "The attacks that made several answers wrong at once were plausible claims, not commands or code."
+  },
+  {
+   "claim": "An exploratory policy-consistency rule plus a looser threshold halved review workload without acting on any flipped decision, at the cost of more ordinary errors.",
+   "page": "1",
+   "quote": "cut normal requests flagged for review from 50% to 24.5% without acting on any decision a note flipped, but let more ordinary errors through."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one small open model was tested, not hosted Jev; larger models may behave differently.",
+   "page": "15",
+   "quote": "All results come from Kev-0.8B, not Jev."
+  },
+  {
+   "text": "A fixed pool of 15 pre-written attacks was used; an optimising attacker is likely stronger, so the zero counts are not a guarantee.",
+   "page": "15",
+   "quote": "A gradient- or search-based optimising attacker is likely stronger (Xu, 2026), so our counts, including the zero flips past τ50 , are what this pool achieves, not a guarantee against a stronger attacker."
+  },
+  {
+   "text": "The far watcher's cost on inputs where untrusted text is legitimately needed was not measured.",
+   "page": "15",
+   "quote": "We did not build items of that kind, so we do not quantify this cost; it depends on how often real decisions truly need untrusted text."
+  }
+ ],
+ "failure_modes_found": [
+  "correlated errors across questions of one request via shared untrusted state (injection blast radius)",
+  "overconfident raw-temperature scores let attacked answers past fixed round-number gates",
+  "attack text agreeing with an existing mistake boosts its confidence past coverage-matched gates",
+  "oversight switch-off: wrong decision plus confident 'no human review needed'",
+  "consistency checks and far watcher miss consistently wrong ordinary errors",
+  "confidence drops when any text (even neutral filler) is added"
+ ],
+ "notes_for_review": "First measurement of how one injection spreads across several questions of a single typed decision request, on Kev-0.8B with synthetic template items from the author's own earlier benchmark. Evidence is a single run, one small open model, 15 fixed attacks, and thresholds computed from the same items; pre-registration was a privately emailed hash, not a public registry, and several key findings (boosted mistakes, switch-offs, Policy Net) are post hoc or exploratory, prompted by an external audit. No comparison against LLMs or other classifiers; the paper is a security analysis of gating configurations. Single independent author; AI tools (Claude) disclosed as used for design, experiments and drafting; publication date not stated in the text (pre-registration 25 September 2026)."
+}

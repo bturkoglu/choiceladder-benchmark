@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2611.11480",
+ "title": "Beyond Ranking: Are Decision Models Calibrated Relevance Scorers?",
+ "authors": [
+  "Shengyao Zhuang",
+  "Xueguang Ma",
+  "Matthias Petri",
+  "Jimmy Lin"
+ ],
+ "date": "2026-11-08",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.1 (Perplexity)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "binary",
+  "ranking"
+ ],
+ "domain": "information retrieval: pointwise reranking, relevance judgment calibration, ranked-list truncation for RAG",
+ "tasks_benchmarks": [
+  "BEIR: TREC-COVID, Touché-2020, DBPedia-Entity, SciFact, Signal-1M, TREC-NEWS, Robust04, NFCorpus (BM25 top-100 reranking, nDCG@10)",
+  "TREC DL19/DL20/DL21 judged pairs (calibration, grade >= 2)",
+  "Ranked-list truncation on DL21 (mean F1)",
+  "Reproduction of Beyond Yes and No (FLAN-UL2)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's native relevance probabilities are overconfident: of DL21 pairs scored above 0.9 only 66% are relevant; a two-parameter Platt map fitted on DL19 lowers Jev's DL21 Brier score from 0.213 to 0.147.",
+  "page": "1",
+  "quote": "find them overconfident: of the DL21 pairs it scores above 0.9, only 66% are relevant."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev RG-3L ranks only slightly ahead of monoT5-3B, the strongest cross-encoder, on average across eight BEIR collections, and the lead holds on half of them.",
+   "page": "7",
+   "quote": "Its lead over monoT5-3B [24], the strongest cross-encoder here, is small (0.014) and holds on four of the eight collections"
+  },
+  {
+   "claim": "Platt calibration fitted on DL19 substantially reduces Jev's DL21 Brier score, log loss and ECE.",
+   "page": "9",
+   "quote": "for Jev on DL21, the Brier score falls from 0.213 to 0.147, log loss from 1.315 to 0.478 and ECE from 0.211 to 0.100."
+  },
+  {
+   "claim": "Jev returns exact 0 or 1 probabilities for over a third of DL21 pairs, some on the wrong side, which inflates its native log loss.",
+   "page": "9",
+   "quote": "Jev is also the only model that returns exactly 0 or 1, for 1,006 of the 2,786 pairs, 158 of them on the wrong side of the human label"
+  },
+  {
+   "claim": "The open 27B pplx-decider matches or slightly exceeds Jev after calibration on DL21, with no significant difference.",
+   "page": "9",
+   "quote": "Brier and log loss: 0.144 against Jev’s 0.147 and 0.447 against 0.478, neither difference significant."
+  },
+  {
+   "claim": "An expected-F1 truncation rule using calibrated Jev probabilities matches a DL19-tuned threshold and beats a fixed top-10 cut.",
+   "page": "13",
+   "quote": "Calibrated Jev reaches F1 0.638, level with the tuned threshold (0.630) and well above a fixed cut at k = 10 (0.506), though still below the oracle (0.778)."
+  },
+  {
+   "claim": "Question wording changes Jev's native probabilities but mostly through scale, which calibration removes.",
+   "page": "11",
+   "quote": "Jev follows the question it is given, but the difference lies mostly in the probability scale, which calibration removes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The calibrated Brier margin of Jev over the cross-encoders appears on DL21 only; on DL20 Jev and bge are indistinguishable.",
+   "page": "9",
+   "quote": "On DL20, however, bge and Jev are indistinguishable (∆Brier +0.005)"
+  },
+  {
+   "text": "Two cross-encoders were added after DL21 results of the first three models were known.",
+   "page": "9",
+   "quote": "These two cross-encoders were added after the DL21 results of the first three models were known"
+  },
+  {
+   "text": "Across BEIR domains the frozen DL19 map does not consistently improve Brier score.",
+   "page": "10",
+   "quote": "The Brier score, however, is mixed."
+  }
+ ],
+ "failure_modes_found": [
+  "native overconfidence / miscalibration against human assessors",
+  "exact 0/1 outputs causing large log loss on errors",
+  "native probabilities sensitive to question wording",
+  "calibration transfer across domains inconsistent (Brier worsens on TREC-COVID, DBPedia-Entity)",
+  "two-decimal probabilities create many ties, making results tie-breaking dependent",
+  "9B open decision model degrades on new corpus (DL21)"
+ ],
+ "notes_for_review": "Independent (non-vendor) academic evaluation that reproduces Beyond Yes and No and tests Jev plus two open-weight decision models as rerankers and calibrated relevance scorers against TREC human judgments, with held-out year/corpus and query-bootstrap CIs. Main finding is that no model, including Jev despite its vendor's calibration promise, is natively calibrated, but a simple Platt map fixes much of it, and the remaining advantage of Jev and pplx-decider is discrimination. Jev numbers are single API draws (stability checked on 300 pairs); the DL21 Brier margin over cross-encoders is one year's result, and open decision models were not run on BEIR calibration. No latency or cost measurements despite cost being part of the motivation; code release is not mentioned."
+}

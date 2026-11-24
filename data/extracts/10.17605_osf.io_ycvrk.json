@@ -1,0 +1,120 @@
+{
+ "key": "10.17605_osf.io_ycvrk",
+ "title": "Version-transfer and replication audit of a typed-decision API: do published Jev findings and fitted calibrators survive jev-1.14.0?",
+ "authors": [],
+ "date": "2026-10-18",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14.0 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "AG News topic classification (1,500 articles, two question wordings)",
+  "SST-2 sentiment (859 sentences per form, three question forms)",
+  "Replication of six headline numbers (T1 to T6) of Meng (2026)",
+  "Vendor claims V1 to V4 from TypeSafe's Jev 1.14 release post"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a pre-registration of a paired replay audit of Jev 1.13.0 versus 1.14.0 covering answer drift, version change and calibrator transfer.",
+  "page": "abstract",
+  "quote": "It measures answer drift, change between versions, and whether calibrators fitted on one version still work on the next."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study replays a published calibration audit of the Jev typed-decision API on two pinned versions.",
+   "page": "abstract",
+   "quote": "Pre-registered replay of a published calibration audit of the Jev typed-decision API on jev-1.13.0 and jev-1.14.0."
+  },
+  {
+   "claim": "The study is descriptive estimation without directional hypotheses, reported with intervals.",
+   "page": "abstract",
+   "quote": "There are no directional hypotheses. All questions are estimation questions answered with intervals."
+  },
+  {
+   "claim": "It tests whether temperature, selective-prediction and conformal calibrators fitted on one version keep their properties on the next.",
+   "page": "abstract",
+   "quote": "RQ3 Calibrator transfer: do a temperature, a selective-prediction threshold, and a split-conformal calibrator fitted on jev-1.13.0 outputs keep their stated properties on jev-1.14.0 outputs?"
+  },
+  {
+   "claim": "Most rebuilt requests matched the original study's cache exactly.",
+   "page": "abstract",
+   "quote": "5,577 of 5,616 rebuilt requests matched the published cache by exact SHA-256."
+  },
+  {
+   "claim": "An operator error sent part of the live calls before registration; the content was reported as unread.",
+   "page": "abstract",
+   "quote": "an operator error started the live replay before registration, and it was stopped. It sent 5,702 of the 12,270 planned calls (R1 2,586, R2 2,586, R3 265, R4 265), all HTTP 200, no failures, 2,081,054 input tokens, 0.087 USD."
+  },
+  {
+   "claim": "The author declares no funding and no relationship with the vendor.",
+   "page": "abstract",
+   "quote": "No funding and no relationship with TypeSafe; API costs are paid by the author."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Some existing data were observed before registration.",
+   "page": "abstract",
+   "quote": "The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions."
+  },
+  {
+   "text": "Analysis code was not written at registration time.",
+   "page": "abstract",
+   "quote": "The analysis code is not yet written. It will be tested on synthetic data and run on real responses only after this registration."
+  },
+  {
+   "text": "Some SST-2 items are excluded because their text could not be reconstructed.",
+   "page": "abstract",
+   "quote": "13 SST-2 sentences per question form (so n = 859 per SST-2 form) are excluded because their original text cannot be reconstructed"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF pre-registration of a version-drift and replication audit of a commercial decision API (Jev), not a results paper; no findings are reported. The design is careful (pinned version IDs, paired comparisons, same-day repeat subset for noise, frozen protocol hash, spend ceiling) and the author declares no vendor tie. A pre-registration deviation is disclosed: about 46% of the planned live calls were sent before registration, though their content is reported as unread. Useful as a methods reference for version drift and calibrator transfer in decision-model APIs; check for a follow-up results report.",
+ "evidence_level": "abstract_only"
+}

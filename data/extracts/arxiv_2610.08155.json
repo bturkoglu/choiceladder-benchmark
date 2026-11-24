@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2610.08155",
+ "title": "Token-Efficient Multi-Agent Collaboration via System One-Guided Computational Division of Labor",
+ "authors": [
+  "Zihan Zhou",
+  "Xinzhe Hu",
+  "Hanxu Yang",
+  "Liangjian Wen",
+  "Zhao Kang"
+ ],
+ "date": "2026-10-06",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya (Convai Innovations, frozen English decision encoder)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (multi-agent LLM orchestration: task selection, inspection target selection, stopping)",
+ "tasks_benchmarks": [
+  "MMLU",
+  "GSM8K",
+  "AQuA",
+  "MultiArith",
+  "SVAMP",
+  "HumanEval",
+  "WebSRC"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With GPT-4o workers and Laya as controller, S1-MAS reaches 93.97% macro-average accuracy over six benchmarks (DyLAN 93.12%) using about 455 input + 392 output GPT tokens per question versus 2,532-9,128 input tokens for the MAS baselines.",
+  "page": "6",
+  "quote": "accuracy reaches 93.97%, surpassing DyLAN and"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Replacing Laya's coordination decisions with GPT-4o-mini routing uses about 2.19M instead of 0.54M GPT tokens and gives lower average accuracy (83.14% vs 84.17%).",
+   "page": "8",
+   "quote": "tokens but achieves a lower average accuracy of 83.14%."
+  },
+  {
+   "claim": "In that controlled ablation, S1-MAS uses 75.5% fewer GPT tokens than the GPT-routing variant.",
+   "page": "8",
+   "quote": "S1-MAS therefore uses 75.5% fewer GPT tokens in this"
+  },
+  {
+   "claim": "Uniform random choice from the same legal menus lowers average accuracy from 84.17% to 82.34% at similar token use.",
+   "page": "8",
+   "quote": "reduces average accuracy from 84.17% to 82.34%"
+  },
+  {
+   "claim": "Across the six main benchmarks, S1-MAS cuts mean GPT tokens per question by 78.3-94.0% relative to the five MAS baselines.",
+   "page": "7",
+   "quote": "GPT tokens by 78.3–94.0% relative to the five"
+  },
+  {
+   "claim": "Mean end-to-end latency is 16.8 s per question, 58.2-91.7% lower than the five MAS baselines.",
+   "page": "7",
+   "quote": "the mean end-to-end latency by 58.2–91.7% relative"
+  },
+  {
+   "claim": "The Qwen3-0.6B evidence reader adds 1.76 points of average accuracy at the cost of 11.1% more GPT tokens.",
+   "page": "8",
+   "quote": "accuracy by 1.76 percentage points with 11.1% more"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "For code tasks, delivery relies on public interface checks that do not establish correctness on hidden tests.",
+   "page": "6",
+   "quote": "terface checks do not establish hidden-test correctness."
+  },
+  {
+   "text": "Localized evidence only points to material to examine; it does not verify correctness.",
+   "page": "4",
+   "quote": "material to examine rather than certifying its correctness;"
+  },
+  {
+   "text": "Web evaluation is limited to single-page WebSRC; multi-page retrieval is left to future work.",
+   "page": "9",
+   "quote": "Future work can extend this approach to multi-page"
+  }
+ ],
+ "failure_modes_found": [
+  "controller presentation-order sensitivity is assumed and mitigated by averaging forward and reverse menu orders, but not measured"
+ ],
+ "notes_for_review": "Uses an existing open-weights decision encoder (Laya) without training as a bounded-choice controller in a multi-agent LLM system, with a deterministic task compiler and majority-vote delivery doing much of the work. The cleanest decision-model evidence is the GPT-4o-mini routing ablation (only 3 benchmarks, 3 seeds, worker temperature 1.0), where accuracy gaps of about 1 point are within the reported seed SDs and no significance tests are given; main-table margins over DyLAN (0.85 points macro) are also within SDs. How Laya scores the options (readout, model size) is not described, latency hardware is not stated, and no code release is mentioned; the token savings are large and consistent across all comparisons."
+}

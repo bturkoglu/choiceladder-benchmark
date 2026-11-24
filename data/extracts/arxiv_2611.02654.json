@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2611.02654",
+ "title": "VerdictAD: Few-Shot Anomaly Detection via Decision-Guided Refinement",
+ "authors": [
+  "Shangquan Sun",
+  "Wenjun Luo",
+  "Yuanzhi Wang",
+  "Ruiqi Li",
+  "Ruoyu Chen",
+  "Jiachen Liu",
+  "Shijian Lu"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Clef-Flash (Cloudflare, typed decision model, Noul/binary mode)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "industrial visual anomaly detection (computer vision, manufacturing inspection)",
+ "tasks_benchmarks": [
+  "MVTec AD",
+  "VisA",
+  "MVTec LOCO AD",
+  "1/2/4-shot anomaly detection and localization",
+  "zero-shot image-level anomaly detection"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding the frozen 9B Clef-Flash decision model to AnomalyDINO raises 1-shot VisA image AUROC from 87.4% to 95.2% (+7.8 points), with smaller gains (about 0.1 to 2.7 points) when added to the stronger SubspaceAD and DINOv2-L detectors on MVTec AD and VisA.",
+  "page": "6",
+  "quote": "AnomalyDINO + Ours 98.1 ±0.2 99.3 ±0.1 97.4 ±0.1 93.6 ±0.1 95.2 ±0.1"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A frozen 9B open-weights typed decision model (Clef-Flash) is used training-free to gate image-level anomaly scores and reweight pixel-level anomaly maps of existing detectors.",
+   "page": "5",
+   "quote": "We use 9B-parameter Clef-Flash"
+  },
+  {
+   "claim": "The decision model returns logits over predefined binary answers rather than generating text.",
+   "page": "3",
+   "quote": "Clef-Flash model [13] to obtain decision logits"
+  },
+  {
+   "claim": "On their own, the combined global decisions reach 96.3/91.7/73.8 image AUROC on MVTec AD/VisA/LOCO, versus 95.5/93.7/67.1 for the DINOv2-L detector; combining both gives 98.3/96.9/76.2.",
+   "page": "7",
+   "quote": "Combined global decisions 96.3 91.7 73.8"
+  },
+  {
+   "claim": "On MVTec LOCO AD (4-shot), refinement raises PatchCore image AUROC from 67.4 to 78.0.",
+   "page": "7",
+   "quote": "PatchCore + Ours 78.0±2.4 86.5±1.5 79.9±0.3 68.7±0.4"
+  },
+  {
+   "claim": "In zero-shot transfer, reference-free decisions raise AnomalyCLIP image AUROC on VisA from 81.97 to 90.70.",
+   "page": "7",
+   "quote": "AnomalyCLIP + Ours 92.97 97.19 90.70 92.82 65.10 79.14"
+  },
+  {
+   "claim": "Box-based regional decisions (red box on the full image) help most for logical anomalies.",
+   "page": "8",
+   "quote": "Box-based decisions are particularly effective for"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The method cannot recover anomaly evidence that is absent from the base detector's output.",
+   "page": "9",
+   "quote": "our approach cannot recover anomaly evidence entirely"
+  },
+  {
+   "text": "Because the pixel-level refinement is multiplicative, it only reweights existing responses and cannot add new ones.",
+   "page": "5",
+   "quote": "meaning that LVR can only reweight existing anomaly"
+  }
+ ],
+ "failure_modes_found": [
+  "decision model alone is below the feature-based detector on VisA image AUROC (91.7 vs 93.7)",
+  "reference-free decisions are weak on logical anomalies (63.3 image AUROC on MVTec LOCO AD)",
+  "cannot add anomaly evidence that the base detector missed"
+ ],
+ "notes_for_review": "This is an application paper. It uses an existing open-weights decision model, frozen, as a plug-in verifier on top of industrial anomaly detectors. No generative-LLM or log-prob baseline is run. Each image needs 2 global plus 32 regional decision calls, yet no latency or cost is reported. Results are means and standard deviations over 3 reference-selection seeds, with no statistical tests; several ablations (Tab. 5, Fig. 6) are single-seed, and the alpha sensitivity is shown on test data. The authors say the hyperparameters were chosen on synthetic validation data. The decision-model citations are a blog post, a model card and vendor documentation, and LOCO uses standard AUPRO instead of the dataset's sPRO metric."
+}

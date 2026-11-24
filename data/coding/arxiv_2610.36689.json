@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2610.36689",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "PsyJudgeBench",
+  "DepressionEmo",
+  "ANGST",
+  "PRIMATE",
+  "BDI-Sen",
+  "IRF",
+  "LoST",
+  "LonXplain",
+  "SAD",
+  "CAMS",
+  "Thinking Traps",
+  "TherapistQA",
+  "MultiWD",
+  "CRADLE",
+  "Dreaddit"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

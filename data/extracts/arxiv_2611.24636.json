@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2611.24636",
+ "title": "Clover-35B-A3B-Preview Technical Report",
+ "authors": [
+  "Jingdi Chen",
+  "Zizhao Chen",
+  "Shengliang Deng",
+  "Xiachong Feng",
+  "Shansan Gong",
+  "Yujin Huang",
+  "Lingpeng Kong",
+  "Mukai Li",
+  "Qi Peng",
+  "Guicheng Qi",
+  "Jianhao Ruan",
+  "Zirui Wu",
+  "Jinwei Yao",
+  "Jiacheng Ye",
+  "Shiying Zhang",
+  "Zongpu Zhang",
+  "Jiatong Zhu"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Clover-Decision (Clover decision model variant)",
+   "access": "own",
+   "params": "35B total, 3B active (MoE)",
+   "base_model": "Clover-35B-A3B-Preview (adapted from Qwen3.6-35B-A3B)"
+  },
+  {
+   "name": "Jev v1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "unclear",
+ "decision_type": [
+  "multi_question",
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Multiple500 (internal, 500 groups, 2,420 questions)",
+  "4x4 Sudoku (50 boards, 364 missing cells)",
+  "JevBench (231 questions)",
+  "Decision Index 0.2.1 (full suite)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Joint prediction in one denoising pass raises question accuracy from 90.37% to 93.88% and all-correct group accuracy from 65.4% to 77.0% on an internal set of 500 groups, compared with independent calls to the same checkpoint.",
+  "page": "1",
+  "quote": "On an internal set of 500 groups, joint prediction raises question accuracy from 90.37% to 93.88% and all-correct group accuracy from 65.4% to 77.0%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The decision variant reads up to eight answers, one masked position per question, in a single denoising pass after context prefill.",
+   "page": "14",
+   "quote": "Given shared material and a set of questions, it predicts up to eight answers together in a single denoising pass after context prefill."
+  },
+  {
+   "claim": "Each answer is read over that question's candidate labels from one masked position in a fixed template.",
+   "page": "14",
+   "quote": "Each question has one masked answer position, while the surrounding format is given."
+  },
+  {
+   "claim": "Joint prediction improves complete-set accuracy by 11.6 points on Multiple500 and 54.0 points on Sudoku over independent prediction with the same checkpoint.",
+   "page": "15",
+   "quote": "Joint prediction improves complete-set accuracy by 11.6 percentage points on Multiple500 and 54.0 points on Sudoku (Table 5)."
+  },
+  {
+   "claim": "Clover-Decision scores 88.31% on JevBench and 58.23 on Decision Index 0.2.1, against 86.58% and 57.93 for the frozen Jev v1.13 API reference.",
+   "page": "15",
+   "quote": "Clover-Decision 88.31 58.23"
+  },
+  {
+   "claim": "With eight questions, joint mode has 164 ms mean group latency, against 1,243 ms for sequential and 249 ms for parallel independent calls.",
+   "page": "15",
+   "quote": "With eight questions, mean group latency is 164 ms for joint prediction, compared with 1,243 ms for sequential independent calls and 249 ms for parallel independent calls"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Internal evaluation sets were reused during development, so they are not blind tests.",
+   "page": "15",
+   "quote": "The internal sets have been used repeatedly during development, so they serve as capability checks rather than new blind tests."
+  },
+  {
+   "text": "Complete-set accuracy does not show why joint prediction helps, and it does not measure logical consistency directly.",
+   "page": "15",
+   "quote": "complete-set accuracy alone does not establish the mechanism behind the gain or directly measure logical consistency."
+  },
+  {
+   "text": "A single denoising pass does not guarantee that the joint answers satisfy all constraints.",
+   "page": "14",
+   "quote": "The mechanism supports coordinated prediction, although a single pass does not guarantee that the resulting answers satisfy every constraint."
+  }
+ ],
+ "failure_modes_found": [
+  "no guarantee of constraint satisfaction across joint answers",
+  "independent per-question prediction fails on coupled constraints (Sudoku complete-set 22.0%)",
+  "repetition in diffusion decoding (main model, needs penalties)"
+ ],
+ "notes_for_review": "The decision model is a short section (Section 5) in a technical report about a diffusion LLM. It reads several categorical answers jointly from masked slots in one block-diffusion pass. The main evidence is an ablation of joint versus independent mode on an internal set that was reused during development, plus a 4x4 Sudoku set. The comparison against Jev v1.13 on JevBench and Decision Index uses single runs with small margins (+1.73 points and +0.30), no confidence intervals and no option-order tests, and the authors evaluate their own model. The report does not describe how the decision variant was trained, and the variant is not released ('planned for a subsequent release'), although the base Clover weights and code are."
+}

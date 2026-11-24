@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2611.22432",
+ "title": "Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness",
+ "authors": [
+  "Siqi Lai",
+  "Haitao Li",
+  "Hao Liu"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev-1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents (text-based interactive environments: household tasks, grid navigation, crafting)",
+ "tasks_benchmarks": [
+  "ALFWorld (custom ID/OOD splits)",
+  "BabyAI/MiniGrid (custom ID/OOD splits)",
+  "TextCraft (custom ID/OOD splits by recipe depth)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "An LLM-developed harness raises decision-model success rates (e.g. StartLux-9B with Qwen as System-2 goes from 44.77% to 76.11% on ALFWorld OOD; StartLux-27B with DeepSeek reaches 85.82%), but the GPT-6.1 Sol LLM agent remains higher in most settings (96.26% ALFWorld OOD, 100.0% BabyAI OOD).",
+  "page": "5",
+  "quote": "from 44.77% to 76.11% on ALFWorld OOD, matching"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "With the harness, mean System-1 decision-model inference time stays at 0.08-0.58 s per step, versus 2.14-15.58 s for LLM agents.",
+   "page": "6",
+   "quote": "ence time ranges from 0.08 to 0.58 seconds across the three"
+  },
+  {
+   "claim": "On TextCraft ID, JevRSI with DeepSeek matches the GPT agent's 100% success at about $0.36 versus $5.38 evaluation cost.",
+   "page": "6",
+   "quote": "at approximately $0.36 versus $5.38"
+  },
+  {
+   "claim": "System-2 development interventions decline during training, e.g. from 22 to 3 between the first and second halves on ALFWorld.",
+   "page": "6",
+   "quote": "System-2 triggers fall from 22 to 3"
+  },
+  {
+   "claim": "The strongest standalone LLM (GPT-6.1 Sol) was a weaker harness developer in some settings, initiating only 10 development steps on BabyAI with StartLux-27B versus 67 (Qwen) and 49 (DeepSeek).",
+   "page": "6",
+   "quote": "GPT initiates only 10 development steps and"
+  },
+  {
+   "claim": "Removing state memory lowers ALFWorld ID and OOD success by 15.7 and 17.9 percentage points.",
+   "page": "6",
+   "quote": "OOD success by 15.7 and 17.9 percentage points"
+  },
+  {
+   "claim": "The confidence-based delegation baseline (JevAgentHarness) reaches only 4.00% OOD success on TextCraft.",
+   "page": "5",
+   "quote": "but only 4.00% on TextCraft"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Robustness has not been tested in real-world settings such as embodied or autonomous-driving tasks.",
+   "page": "8",
+   "quote": "remains untested in real-world settings"
+  },
+  {
+   "text": "Real-world extension would need richer harness representations for noisy observations, continuous interactions and uncertain dynamics.",
+   "page": "8",
+   "quote": "noisy observations, continuous interactions, and uncertain"
+  }
+ ],
+ "failure_modes_found": [
+  "vanilla decision models mostly below 50% success on long-horizon interactive tasks",
+  "harness sometimes lowers decision-model success (e.g. Jev/GPT BabyAI ID -9.28%, StartLux-9B/DeepSeek TextCraft OOD -14.16%)",
+  "confidence-threshold delegation to an LLM fails to prevent harmful System-1 decisions on hard tasks (4.00% TextCraft OOD)",
+  "static pre-built harness underperforms the vanilla model on BabyAI and TextCraft",
+  "stronger LLM does not imply better harness development (under-triggering of development)",
+  "utility-driven retrieval slightly reduces ALFWorld OOD success"
+ ],
+ "notes_for_review": "The decision models are used frozen as System-1 action selectors over a list of legal actions (structured choice plus confidence), with an LLM asynchronously writing procedures, state-memory programs and world-model programs into their context. Gains over the vanilla decision models are large on ALFWorld and BabyAI, but the GPT-6.1 Sol LLM agent remains better in most cells, so the honest reading is a cheaper and faster but usually less accurate option. Evidence is single-table success rates on custom splits with no seeds, confidence intervals or significance tests reported, and all decision-model calls (including locally served StartLux) are priced at the Jev API rate in the cost comparison. One author did the work during an internship at LIGHTSPEED, which is not the vendor of Jev or StartLux."
+}

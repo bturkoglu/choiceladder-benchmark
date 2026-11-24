@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2611.25361",
+ "title": "Incorporating argumentation frameworks for LLM decision-making: Task-specific design and evaluation",
+ "authors": [
+  "Bochen Han",
+  "Anshu Xiong",
+  "Mingyang Ma"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Perplexity Decider (Perplexity Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev (TypeSafe API, version not stated)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "debate outcome prediction and retrieval-based fact verification",
+ "tasks_benchmarks": [
+  "CMV",
+  "DebateArt",
+  "CEDAR",
+  "IQ2",
+  "Supreme Court",
+  "Wikipedia AfD",
+  "CONFACT",
+  "AVeriTeC",
+  "DeepFact-Bench"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On six debate datasets, Qnt-Arg (DeepSeek-V4-Flash arguments plus a Perplexity Decider prior) reaches 78.41% accuracy versus 76.99% for the direct decision model and 74.38% for the direct LLM.",
+  "page": "2",
+  "quote": "Across six debate datasets, Qnt-Arg achieves 78.41 overall accuracy, compared with 74.38% by direct LLM inference and 76.99% by the strongest direct baseline."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Removing the decision-model candidate-answer prior (neutral root 0.5) lowers Qnt-Arg overall accuracy by 3.66 pp.",
+   "page": "9",
+   "quote": "Replacing the candidate- answer prior with a neutral root strength of 0.5 reduces overall accuracy from 78.41% to 74.75%."
+  },
+  {
+   "claim": "Model-role comparisons favour the generative LLM for local argument assessment and the decision model for the candidate-answer prior.",
+   "page": "10",
+   "quote": "These comparisons favor generative models for local assessment and decision models for candidate-answer priors."
+  },
+  {
+   "claim": "Qnt-Arg helps most where the direct decision model is uncertain and slightly hurts where it is confident.",
+   "page": "11",
+   "quote": "showing that Qnt-Arg gains the most when the direct decision model is uncertain (confidence near 0.5)."
+  },
+  {
+   "claim": "For high-confidence decision-model predictions, Qnt-Arg corrects 25 errors but introduces 33.",
+   "page": "11",
+   "quote": "Qnt-Arg corrects 25 errors and introduces 33, yielding a decrease of 0.63 pp in accuracy within this group."
+  },
+  {
+   "claim": "Qlt-Arg with GE filtering beats the RAG decision model (Jev) by only 0.50 pp on AVeriTeC Top-10 and 1.00 pp on DeepFact-Bench Top-5.",
+   "page": "12",
+   "quote": "Qlt-Arg achieves the highest accuracy on AVeriTeC with Top-10 evidence (80.50%) and DeepFact-Bench with Top-5 evidence (87.50%), exceeding RAG Decision Model by 0.50 and 1.00 pp, respectively."
+  },
+  {
+   "claim": "Without retrieval, the direct decision model (Jev) is much weaker than the direct LLM on CONFACT (65.30% vs 78.56%) but stronger on AVeriTeC (72.00% vs 68.00%).",
+   "page": "12",
+   "quote": "Direct LLM 78.56 78.56 68.00 68.00 84.00 84.00 Direct Decision Model 65.30 65.30 72.00 72.00 83.00 83.00"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Experimental coverage is limited; more datasets, domains and decision tasks are needed to test generalisation.",
+   "page": "14",
+   "quote": "The current experimental coverage remains limited; evaluation on more diverse datasets, domains, and decision tasks is needed to examine"
+  },
+  {
+   "text": "Integration between LLMs and formal argumentation is simple and the performance gains are limited.",
+   "page": "15",
+   "quote": "Existing methods, including ours, also use relatively simple forms of integration between LLMs and formal argumentation, and the observed performance gains remain limited."
+  }
+ ],
+ "failure_modes_found": [
+  "argumentation pipeline introduces new errors on high-confidence decision-model predictions",
+  "direct decision model (Jev) much weaker than generative LLM on CONFACT without retrieval",
+  "grounded extension often contains all evidence (73-94% of instances), so annotations do not discriminate",
+  "GE filtering helps on AVeriTeC/DeepFact-Bench but hurts on CONFACT",
+  "existing argumentation methods (ArgLLM, ArgRAG) underperform direct baselines"
+ ],
+ "notes_for_review": "Decision models (Perplexity Decider, Jev) are used as closed-API components that supply candidate-answer priors and evidence credibility scores inside argumentation pipelines, and also serve as direct baselines; the paper does not build or train a decision model. Most gains over the direct decision-model baselines are small (0.17-1.42 pp), from apparently single runs with no confidence intervals or significance tests, on modest test sets. The GE-filtering routing rule was motivated by analysis on the same evaluation data, and no code release is mentioned. Useful mainly as evidence that a decision-model prior plus an LLM is a common hybrid design, and that the decision model alone is not uniformly better than the generative LLM across tasks."
+}

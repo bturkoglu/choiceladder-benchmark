@@ -1,0 +1,91 @@
+{
+ "key": "zenodo_23325316",
+ "title": "A Measurement Methodology for Compact-Model Decision Primitives: Calibrated Confidence, State-Size Scaling, Payload Ceilings, and Evidence-Sensitivity Ablation",
+ "authors": [],
+ "date": "2026-10-12",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unnamed compact language-model decision primitive",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numeric results are reported; the record publishes only a measurement methodology.",
+  "page": "abstract",
+  "quote": "Specific numeric results are deliberately not included; only the methodology is published."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The methodology targets a compact language-model decision primitive that outputs a typed decision plus a confidence signal.",
+   "page": "abstract",
+   "quote": "a compact language-model decision primitive that returns a typed decision with a confidence signal"
+  },
+  {
+   "claim": "Latency is attributed across three execution surfaces: in-process, local CLI, and network mount.",
+   "page": "abstract",
+   "quote": "latency attribution across in-process, local-CLI, and network-mount execution surfaces"
+  },
+  {
+   "claim": "The maximum input payload is found by bisection and reported in characters.",
+   "page": "abstract",
+   "quote": "payload-ceiling determination by bisection reported in characters"
+  },
+  {
+   "claim": "Decision stability is tested with a graded ablation of the supporting evidence.",
+   "page": "abstract",
+   "quote": "graded evidence-sensitivity ablation for decision stability"
+  },
+  {
+   "claim": "The document is a defensive publication meant to block patents on the measurement technique.",
+   "page": "abstract",
+   "quote": "Published to prevent patenting of the measurement technique itself."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No numeric results are given; only the methodology is described.",
+   "page": "abstract",
+   "quote": "Specific numeric results are deliberately not included; only the methodology is published."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a defensive publication that describes a four-part measurement protocol for a compact decision model: latency by execution surface, state-size scaling, payload ceiling by bisection, and evidence-sensitivity ablation. It reports no numbers, models, baselines or data, so it offers no empirical evidence. It is useful only as a checklist of evaluation dimensions, especially latency and stability, that other studies rarely report. The title mentions calibrated confidence, but the abstract does not say how calibration is measured. The source line says openalex/arxiv while the key is a Zenodo record, and no authors are listed."
+}

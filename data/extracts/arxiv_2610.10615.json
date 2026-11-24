@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2610.10615",
+ "title": "JevForest: Path Voting for Budgeted Feature Acquisition",
+ "authors": [
+  "Yu Yan"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13, snapshot typesafe/jev-1.13-20260917, via OpenRouter Decisions endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general text classification (news topic, question type) used as semantic feature acquisition; offline tabular particle physics without Jev",
+ "tasks_benchmarks": [
+  "AG News (48 held-out examples)",
+  "TREC question classification (24 held-out examples)",
+  "MiniBooNE particle identification (offline, no Jev)",
+  "synthetic Cube task (offline, no Jev)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With four sequential Jev questions, forest acquisition got 0.729 accuracy on AG News (vs 0.667 static, 0.583 random) but 0.667 on TREC (vs 0.750 and 0.833), and both the one-call eight-question batch and direct Jev classification were more accurate (0.771 AG News, 0.917 TREC), cheaper and faster.",
+  "page": "1",
+  "quote": "four-question forest acquisition achieves accuracy 0.729 on AG News (n = 48), compared with 0.667 for a static gain ranking and 0.583 for random ordering."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Asking four sequential questions cost more and took longer than one batched call with all eight questions, on both tasks.",
+   "page": "9",
+   "quote": "Although the forest requests only four of eight semantic features, its repeated calls cost more and take longer than acquiring all eight in a batch on both tasks."
+  },
+  {
+   "claim": "Direct zero-shot Jev classification matched batch accuracy at lower cost and with similar latency.",
+   "page": "9",
+   "quote": "Direct Jev classification attains the same accuracy as batching at lower reported cost, with similar latency."
+  },
+  {
+   "claim": "Forest path voting did not beat the simple sequential baselines on both tasks: it was better on AG News and worse on TREC.",
+   "page": "9",
+   "quote": "Thus, the online study does not reproduce a consistent advantage for the forest across tasks, even with a shared question set and downstream predictor."
+  },
+  {
+   "claim": "In the offline MiniBooNE ablation, gain weighting helped at one budget and hurt at another.",
+   "page": "7",
+   "quote": "The pattern does not support uniform dominance of gain weighting."
+  },
+  {
+   "claim": "A question budget is not the same as the number of API calls or the latency.",
+   "page": "2",
+   "quote": "A feature count is therefore not an API-call count or a latency estimate."
+  },
+  {
+   "claim": "All online calls used one pinned Jev snapshot.",
+   "page": "5",
+   "quote": "every successful experimental response identifies snapshot typesafe/jev-1.13-20260917."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The online study uses small balanced samples and only one forest seed.",
+   "page": "10",
+   "quote": "The online study adds two text tasks with matched held-out examples across methods, but uses small balanced samples and only one forest seed."
+  },
+  {
+   "text": "The vote rule and feature-subset setting were chosen after exploratory comparisons, so the results may carry configuration-selection bias.",
+   "page": "7",
+   "quote": "These results are therefore subject to configuration-selection bias and require confirmation on an independent test partition."
+  },
+  {
+   "text": "Because each method made its own live calls, variation in Jev's answers is mixed in with the acquisition-policy effects.",
+   "page": "11",
+   "quote": "Because each policy makes independent live calls, holding the downstream predictor fixed does not completely separate acquisition-policy effects from Jev variability."
+  }
+ ],
+ "failure_modes_found": [
+  "Jev answers vary across calls and with question context (batched vs single)",
+  "sequential per-question calls add cost and latency overhead",
+  "binary thresholding at 0.5 throws away the returned probability information",
+  "acquisition-policy advantage reverses across tasks"
+ ],
+ "notes_for_review": "This paper uses Jev as an answer oracle for hand-written binary semantic questions inside a tree-based feature-acquisition policy. It does not build or tune a decision model. The Jev evidence is very small: 48 and 24 test examples, one forest seed, and exploratory bootstrap intervals with no multiplicity correction. The most useful finding for the survey is about workflow: one batched call or a direct Jev classification beat sequential single-question calls on accuracy, cost and latency. There are no non-Jev baselines (such as a generative LLM or a fine-tuned classifier), the author has no vendor affiliation, and the acknowledgments say OpenAI Codex helped with the implementation, analysis and writing."
+}

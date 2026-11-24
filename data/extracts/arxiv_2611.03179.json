@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.03179",
+ "title": "Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions",
+ "authors": [
+  "S. M. Mahbub Uddin Ahmed",
+  "Abdullah Al Musaddiq"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Clef-flash (Cloudflare Workers AI)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare Workers AI, fallback judge for low-confidence profile attributes)",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "information retrieval / instruction-following document reranking",
+ "tasks_benchmarks": [
+  "InfoSearch (Audience, Keyword, Format, Language, Length, Source; original/instructed/reversed modes; WISE, SICR, p-MRR, nDCG@10)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Averaged over six InfoSearch dimensions, DMReranker reaches WISE 50.9 versus 33.5 for GPT-4o list-wise and 14.5 for RankZephyr, but its raw-score SICR is 19.2 versus 32.1 for GPT-4o.",
+  "page": "5",
+  "quote": "Averaged over the six dimensions, DMReranker reaches a WISE of 50.9. GPT-4o reaches 33.5 and RankZephyr, the strongest open reranker by WISE, reaches 14.5."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the same judge, splitting the instruction into per-clause questions raises WISE from 32.9 to 47.6 compared with one combined yes/no question (300-query subset).",
+   "page": "8",
+   "quote": "splitting the instruction raises WISE from 32.9 to 47.6 over one combined question"
+  },
+  {
+   "claim": "Removing the clause factors (relevance only) drops WISE to about zero, so the gains come from the clause factors rather than a better relevance model.",
+   "page": "5",
+   "quote": "WISE falls to about zero on every dimension (−4.0 on average), which confirms that the gains come from the clause factors"
+  },
+  {
+   "claim": "Plain relevance is roughly preserved: original-mode nDCG@10 is 82.9 against 83.8 for GPT-4o.",
+   "page": "5",
+   "quote": "In the original mode, where there is no instruction, our nDCG@10 averages 82.9, close to GPT-4o (83.8)"
+  },
+  {
+   "claim": "The low SICR is attributed to the product rule never raising a score; computing SICR from ranks gives 67.0.",
+   "page": "8",
+   "quote": "Scoring our runs by rank raises our SICR from 19.2 to 67.0"
+  },
+  {
+   "claim": "The full six-dimension run cost about $10.4 at list price, versus an estimated (not run) $486 for GPT-4o list-wise.",
+   "page": "8",
+   "quote": "Scoring all six dimensions took 695,393 Clef-flash calls and about 274 million input tokens, which comes to about $10.4 at the Workers AI list price"
+  },
+  {
+   "claim": "The recency (metadata) factor did not help and removing it would slightly raise Source WISE, while it consumed about 60% of judge calls.",
+   "page": "6",
+   "quote": "The metadata factor is the one component that does not help."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Apart from the single-question baseline, all baseline numbers are cited from the InfoSearch paper, not rerun.",
+   "page": "8",
+   "quote": "Apart from that baseline, our baseline numbers are cited from the InfoSearch paper and not reproduced."
+  },
+  {
+   "text": "Only one benchmark is used, and the attribute list was written with InfoSearch conditions in mind.",
+   "page": "9",
+   "quote": "We evaluate on a single benchmark."
+  },
+  {
+   "text": "The system depends on hosted models that a provider may change in place; latency was not measured.",
+   "page": "9",
+   "quote": "We did not measure latency."
+  }
+ ],
+ "failure_modes_found": [
+  "product rule cannot raise a matching document's score, giving low raw-score SICR",
+  "recency pairwise factor adds noise on Source and dominates cost (O(n^2) judge calls)",
+  "parser can add rules the benchmark does not grade; an invented gate could remove a relevant document",
+  "attribute taxonomy fitted to benchmark conditions (e.g. language options only English/Chinese/other)",
+  "behind GPT-4o on Keyword and Language WISE",
+  "position bias in pairwise judge questions (mitigated by asking both orders)"
+ ],
+ "notes_for_review": "Zero-shot reranker that parses an instruction into typed clauses, asks a small hosted decision model (Clef-flash) one probability-returning question per clause and per document attribute, and multiplies the answers; configuration frozen before test runs. Gains in WISE and p-MRR over published InfoSearch baselines are large, but baselines are cited rather than rerun, baseline CIs are unavailable, and only the same-judge single-question comparison (300 queries, paired bootstrap) is a controlled head-to-head. Odd points: 120 test queries (Format, Source) were used during development (WISE 43.8/67.3 without them), SICR depends on how scores are formed, and the post-hoc mean variant is reported only as metric evidence. Cost advantage over GPT-4o is an estimate, and Clef (27B) weight availability is not stated."
+}

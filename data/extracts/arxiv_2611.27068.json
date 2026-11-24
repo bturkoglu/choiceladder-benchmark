@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.27068",
+ "title": "Decision Models Are General-Purpose Process Reward Models",
+ "authors": [
+  "Jiajun Fan",
+  "Qinglong Zheng",
+  "Ziwen Wang",
+  "Bangji Yang",
+  "Neil He",
+  "Ruihan Guo",
+  "Chaoran Cheng",
+  "Ge Liu"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating (step-level credit assignment in RL post-training of language agents)",
+ "tasks_benchmarks": [
+  "ALFWorld (seen and unseen rooms)",
+  "WebShop (standard split and held-out goal split)",
+  "ProcessBench (cost/latency only)",
+  "MR-Ben (cost/latency only)",
+  "BIG-Bench Mistake (cost/latency only)",
+  "Who&When (cost/latency only)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 (main ALFWorld/WebShop rows; GRPO on WebShop 2, GraphGPO on ALFWorld 1; ablations single run)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Adding Jev 1.13 step credit to GRPO with Qwen2.5-1.5B raises success from 66.3% to 90.0% (ALFWorld seen), 63.7% to 92.9% (ALFWorld unseen) and 59.1% to 72.2% (WebShop).",
+  "page": "1",
+  "quote": "With Qwen2.5-1.5B it lifts GRPO by over twenty points on ALFWorld and over ten on WebShop, overtakes GiGPO on ALFWorld and learns in far fewer iterations"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On ALFWorld the decision-model step credit raises GRPO success by about 24 points on seen rooms and about 29 on unseen rooms.",
+   "page": "5",
+   "quote": "After 150 iterations, the credit lifts the success of GRPO by more than twenty points on seen rooms and by nearly thirty on unseen rooms"
+  },
+  {
+   "claim": "Scoring with the decision model uses no extra GPU, under 2% of training time and under $20 of API cost per ALFWorld run.",
+   "page": "8",
+   "quote": "scoring takes under 2% of the training time, and its API calls cost under $20 per run"
+  },
+  {
+   "claim": "A hand-written rule used in place of the decision model is exploited by idle actions, while the decision model is not.",
+   "page": "9",
+   "quote": "Under the rule, validation success first rises and then falls: the rule is gamed, the decision model is not."
+  },
+  {
+   "claim": "Although the decision model is told the episode outcome, step type explains more score variance than outcome.",
+   "page": "32",
+   "quote": "the kind of step explains several times more of the variance of the step scores than the outcome of the episode does (39% against 7%)"
+  },
+  {
+   "claim": "In groups where all rollouts fail, the decision model still concentrates high credit on useful steps.",
+   "page": "33",
+   "quote": "steps that go somewhere new, open or handle an object make up 21% of all steps but 93% of the tenth with the highest credit"
+  },
+  {
+   "claim": "A frontier LLM judge (Claude Sonnet 5) is much costlier and slower than the decision model on four error-location benchmarks; accuracy was not compared.",
+   "page": "32",
+   "quote": "The LLM judge is tens to hundreds of times more expensive and tens of times slower, and it returns text that has to be parsed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Closed decision model used as provided; only two agent benchmarks and one 1.5B policy model.",
+   "page": "11",
+   "quote": "The decision model is closed and used as provided, and our experiments cover two agent benchmarks with one policy model of 1.5B parameters"
+  },
+  {
+   "text": "Training depends on an external API, adding cost and delay every iteration.",
+   "page": "11",
+   "quote": "DM-PRM calls an external decision model during training, which makes a run depend on access to that service and adds an API cost and a delay to every iteration."
+  },
+  {
+   "text": "The standard WebShop split used for main results overlaps heavily with training goals; a held-out split is added only for GRPO vs DM-PRM-GRPO.",
+   "page": "21",
+   "quote": "The two index ranges are therefore not a split: 91% of the validation goals of an environment are training goals of a given training group."
+  }
+ ],
+ "failure_modes_found": [
+  "pooled baseline on WebShop teaches the agent to browse and buy less (credit baseline must be matched to environment)",
+  "weight sensitivity on WebShop (w=1 dominates update, agent buys late)",
+  "question-wording sensitivity (reworded question lower on unseen rooms)",
+  "scores not independent of outcome because the episode result is shown to the decision model",
+  "dependence on availability of an external closed API"
+ ],
+ "notes_for_review": "New use of a closed API decision model (Jev 1.13) as a zero-shot process reward model whose per-step yes/no probabilities are added to the RL advantage; it is a downstream use, not a test of the decision model's own accuracy. Main gains are large and backed by 3 runs and bootstrap paired intervals, but ablations are single runs, the WebShop baseline/weight and question wording were chosen on pilots, the main WebShop split leaks training goals, and code is only promised. The LLM-judge comparison covers cost and latency only (and the judge does a different task: naming the earliest wrong step), so there is no head-to-head accuracy comparison against an LLM judge or another decision model. Author affiliations are academic (UIUC, NYU, Yale) with no stated tie to TypeSafe AI, yet the text uses strong promotional phrasing (e.g. 'the last mile of agentic RL is now closed by decision models')."
+}

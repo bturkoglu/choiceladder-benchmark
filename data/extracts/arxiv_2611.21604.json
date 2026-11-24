@@ -1,0 +1,112 @@
+{
+ "key": "arxiv_2611.21604",
+ "title": "FaceJev: Direct Visual Decisions for Face Forgery Detection",
+ "authors": [
+  "Siran Peng",
+  "Tianshuo Zhang",
+  "Yibo Xue",
+  "Ajian Liu",
+  "Haoyuan Zhang",
+  "Weisong Zhao",
+  "Shuhuan Chen",
+  "Xiangyu Zhu",
+  "Zhen Lei"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "FaceJev (own model following the Jev / Visual Jev formulation)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "rl",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "face forgery / deepfake detection (vision, multimodal LLM)",
+ "tasks_benchmarks": [
+  "PartForensics Seen test (78,950 images, 9 manipulation methods)",
+  "PartForensics Unseen test (30,475 images, 17 methods in 6 categories)",
+  "Part ACC / Part AUC against binary anomaly targets for 8 facial parts"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "FaceJev reaches 97.53% Seen Mean BACC and 84.23% Unseen Mean BACC, 7.25 points above the strongest Unseen baseline (DiCoME, 76.98%).",
+  "page": "6",
+  "quote": "BACC of 97.53% and an Unseen Mean BACC of 84.23%,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "FaceJev asks eight independent yes/no questions about facial parts on a shared image encoding and reads anomaly probabilities from the native answer logits instead of generating text; the image is called fake if any part probability reaches 0.5.",
+   "page": "3",
+   "quote": "from the native answer logits, without generating any textual"
+  },
+  {
+   "claim": "The decision interface alone does not work without task training: zero-shot Visual Jev with the same eight questions gets 52.83% Unseen Mean BACC.",
+   "page": "7",
+   "quote": "Visual Jev at 52.83% using the same eight questions."
+  },
+  {
+   "claim": "FS-GRPO, which gives each part decision its own advantage by flipping it, beats standard shared-advantage GRPO by 1.26 points (84.23% vs 82.97%) and in all six unseen categories.",
+   "page": "7",
+   "quote": "by 1.26 points on average and in all six categories, support-"
+  },
+  {
+   "claim": "Part supervision with an OR readout helps the MLLM (+2.27 points) but lowers Unseen BACC for ConvNeXt-B and ViT-B/16 with linear heads by 3.08 and 3.30 points.",
+   "page": "7",
+   "quote": "on the backbone. It lowers Unseen BACC by 3.08 and 3.30"
+  },
+  {
+   "claim": "FaceJev processes 8.71 images/s on one A100, faster than explanation-generating MLLM detectors (2.93 and 2.39 img/s), but slower than a Binary SFT model that outputs one score.",
+   "page": "8",
+   "quote": "image detection score. It processes 8.71 images per second"
+  },
+  {
+   "claim": "The Binary SFT ablation is the fastest variant at 14.60 images/s but reaches 78.57% Unseen Mean BACC versus 84.23% for FaceJev.",
+   "page": "8",
+   "quote": "is fastest at 14.60 images per second because it returns only a"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "near-chance accuracy without task training (zero-shot Qwen3.5-4B, Visual Jev, DeepSeek-V4.1-Flash: 49-55% Unseen BACC)",
+  "below visual detectors on some unseen categories (local editing 76.88 vs GenD 87.62; face swapping 80.12 vs DiCoME 86.01)",
+  "weaker part-level accuracy on MMTT-derived methods (e.g. E4S Part ACC 77.77%) than on FaceForensics++ methods",
+  "part supervision hurts non-MLLM vision backbones",
+  "RL from the base model without SFT collapses (63.75% Unseen Mean)"
+ ],
+ "notes_for_review": "An application of the Jev/Visual Jev decision formulation to deepfake detection: eight binary part questions read from A/B answer logits, LoRA SFT on Qwen3.5-4B, then a per-decision GRPO variant (FS-GRPO); the ablations (joint vs independent questions, shared vs per-decision advantage, reward components) are informative for decision-model design. Evidence is single-run with no confidence intervals or seeds reported, all baselines were retrained by the authors on their own new dataset, and no code or data release is stated. The part targets in PartForensics were assigned by DeepSeek-V4.1-Flash using existing textual explanations, so part labels are model-generated, and the same model also appears as a zero-shot baseline. Several authors overlap with the VERITAS and VLF-FFD baselines; Visual Jev appears only as a zero-shot baseline with no stated access type."
+}

@@ -1,0 +1,115 @@
+{
+ "key": "arxiv_2611.19225",
+ "title": "Budgeted Decision-Model-Guided Joint-Action Search for Satellite Edge Computing",
+ "authors": [
+  "Ziming Liu",
+  "Minghao Sun",
+  "Ran Tao",
+  "Xiaoli Chu"
+ ],
+ "date": "2026-11-14",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "wireless networks / combinatorial optimization (satellite edge computing task offloading and power allocation)",
+ "tasks_benchmarks": [
+  "Simulated joint satellite offloading and transmit-power allocation minimizing average task-completion latency: 20 network scenarios x 3 seeds (101, 202, 303); 3 satellites, 10 IoT terminals, 4 subchannels"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev-guided BJAS cut mean total solver time by 97.16% versus a GPT-6 Luna generative baseline (428.162 s to 12.173 s) with essentially the same mean task-completion latency (618.40 vs 618.08 ms; paired difference -0.329 ms, 95% CI -2.696 to 1.876).",
+  "page": "5",
+  "quote": "time by 97.16% relative to LLM-generated offloading, from"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "BJAS reduces mean total solver time by 97.16% relative to the LLM-generated offloading baseline under each workflow's own configuration.",
+   "page": "5",
+   "quote": "time by 97.16% relative to LLM-generated offloading, from"
+  },
+  {
+   "claim": "Final allocation quality of BJAS and the LLM baseline is statistically indistinguishable: paired mean difference -0.329 ms with a bootstrap CI spanning zero, 10 wins, 2 ties, 8 losses.",
+   "page": "6",
+   "quote": "The paired mean LLM-minus-BJAS difference is −0.329"
+  },
+  {
+   "claim": "BJAS gives lower mean latency than GA and DDPG by 21.152 and 52.840 ms, with bootstrap intervals excluding zero.",
+   "page": "6",
+   "quote": "GA and DDPG, BJAS reduces mean latency by 21.152 and"
+  },
+  {
+   "claim": "Decision-model requests are much faster than full-allocation generation requests: median 0.298 s (25 per run) for Jev versus 9.100 s (50 per run) for the LLM.",
+   "page": "5",
+   "quote": "BJAS                                    60         25            0.298      0.335                62.3"
+  },
+  {
+   "claim": "Model-request time accounts for most of the solver-time gap between the two workflows.",
+   "page": "6",
+   "quote": "per run. Accumulated model-request time accounts for most"
+  },
+  {
+   "claim": "Power-inheriting joint replacements can find improvements that single-terminal updates miss: in one example the joint update lowers latency by 0.818 ms while both constituent changes raise it.",
+   "page": "6",
+   "quote": "task-completion latency by 0.818 ms, while the two constituent"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The system model assumes perfect task and channel state information at a central controller.",
+   "page": "2",
+   "quote": "state information without estimation or signaling errors."
+  },
+  {
+   "text": "Synchronization is idealized and Doppler and inter-subchannel leakage are neglected.",
+   "page": "3",
+   "quote": "compensation are ideal; residual Doppler and inter-subchannel"
+  },
+  {
+   "text": "The latency objective omits propagation, queueing and result-return delays.",
+   "page": "3",
+   "quote": "bits. The objective excludes propagation, queueing, and result-"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A closed-API decision model (Jev) is used only to pick one candidate per bounded, pre-built pool; every pick is checked by the exact numerical objective before acceptance, so the solver's quality guarantee comes from the deterministic search, not the model. The comparison is not budget-matched (25 Jev requests vs 50 GPT-6 Luna requests, different initializations), and there is no ablation replacing Jev with random or heuristic selection within pools, so the paper does not show how much the decision model itself contributes beyond being a fast selector. Evidence is a single small simulated setting (3 satellites, 10 terminals) with 20 scenarios x 3 seeds and paired bootstrap CIs; no code release and not yet peer reviewed. The 97% speedup is mainly a request-latency effect (median 0.30 s vs 9.1 s per call)."
+}

@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.27910",
+ "title": "Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search",
+ "authors": [
+  "Aadharsh Kannan",
+  "Robert Bruckner",
+  "Phil Bernstein"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Decision 1 (MD1)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "entity matching and product search (business data systems / retrieval)",
+ "tasks_benchmarks": [
+  "WDC Products (80%-corner-case variant, seen and unseen test sets)",
+  "STaRK-Amazon (281 test requests, fixed 25,919-product pool)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Used as the candidate generator of a retrieve-then-verify matcher on WDC Products, the MD1-answered question space reached F1 75.8 (seen) and 80.6 (unseen), against 75.5 and 81.2 for dense retrieval, a statistically indistinguishable difference.",
+  "page": "5",
+  "quote": "With the same verifier, the question space reaches F1 75.8 on seen and 80.6 on unseen products, against 75.5 and 81.2 for dense retrieval."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The verifier, not the candidate generator, does most of the matching work; what the question space adds is the explanation.",
+   "page": "6",
+   "quote": "The verifier does most of the matching: without it, every generator scores 27–36 F1"
+  },
+  {
+   "claim": "Under the dot product every accepted match passes the exact removal check, whereas under cosine none does.",
+   "page": "5",
+   "quote": "under cosine with evidence encoding, none does (mean error 0.088), because removal also changes the norms."
+  },
+  {
+   "claim": "Adding questions designed from retrieval failures raised STaRK MRR from 7.3 to 21.9 across two pre-registered rounds.",
+   "page": "6",
+   "quote": "Designed rounds grow MRR from 7.3 (32 questions) to 16.3 (64) and 21.9 (128); both steps are confirmatory [C]."
+  },
+  {
+   "claim": "Used alone for search, the question space trails dense and BM25 retrieval by a wide margin.",
+   "page": "7",
+   "quote": "With the literal encoder of §2, it reaches 21.9 MRR, against 52.5 for dense retrieval and 53.7 for BM25"
+  },
+  {
+   "claim": "Adding question-space scores to dense retrieval gave about +2 MRR, but the pre-registered test was not confirmed.",
+   "page": "7",
+   "quote": "The interval includes zero, so T2 is not confirmed."
+  },
+  {
+   "claim": "An MLP backfill from 5,000 teacher rows cuts the cost of a million-row corpus to about 1/199 of answering every row.",
+   "page": "8",
+   "quote": "backfilling a million-row corpus from 5,000 teacher rows costs $1.04, against $207.13 for the teacher on every row (about 1/199)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The decision model's calibration was assumed, not measured against gold labels on these tasks.",
+   "page": "10",
+   "quote": "We rely on the decision model’s calibration and did not measure it against gold labels on these tasks"
+  },
+  {
+   "text": "Only English product data were used, and STaRK was evaluated on a fixed pool rather than the full catalogue.",
+   "page": "10",
+   "quote": "Both datasets are English product data, and STaRK results use a fixed pool of candidate products rather than the full catalogue"
+  },
+  {
+   "text": "The sealed STaRK test split was reused across several sequential pre-registered studies.",
+   "page": "11",
+   "quote": "Each pre-registered study scored the STaRK test split once, but several studies used it in turn, and later studies were designed after earlier results were known"
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to irrelevant context (unrelated rows shifted answers by 0.09-0.49 on average)",
+  "binary yes/no framing biased unstated facts towards no (fixed by a not-stated outcome)",
+  "lone question vs batched question answers differ slightly (mean |Δp| 0.031)",
+  "only 78.8% agreement with an LLM judge on sampled cells; disagreement concentrated in mid-confidence answers",
+  "judgement-laden questions (size, fit, safety) contradict gold products in query encoding",
+  "MD1 throughput limited (about 22 calls/min under quota vs about 970/min for gpt-6-luna)",
+  "backfill student fails across domains (R² -0.268 STaRK→WDC)"
+ ],
+ "notes_for_review": "A Microsoft paper that uses a closed decision model (MD1) to answer yes/no/not-stated questions per record and treats the calibrated answers as an interpretable embedding for entity matching and product search; the decision model is a component, not the object of evaluation. The evidence is careful: tests were pre-registered and scored once on sealed splits, with paired bootstrap intervals. Matching parity with dense retrieval is driven mostly by the shared MD1 verifier, search alone trails dense retrieval badly, and the dense-fusion gain was not confirmed. MD1's calibration is claimed but never measured; whether MD1 is a Microsoft model is not stated (prompts mention 'Dataverse rows'), so vendor affiliation is unclear. The date is not given in the text (arXiv ID implies November 2026), no code release is stated, and BM25 is the lexical baseline."
+}

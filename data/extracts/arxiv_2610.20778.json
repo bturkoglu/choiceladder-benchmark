@@ -1,0 +1,158 @@
+{
+ "key": "arxiv_2610.20778",
+ "title": "Verdict: Encode Once, Decide Many",
+ "authors": [
+  "Avdhesh Singh Chouhan",
+  "Jack Perry"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Verdict-MQ (NLI-large init)",
+   "access": "own",
+   "params": "395M",
+   "base_model": "ModernBERT-large (tasksource NLI)"
+  },
+  {
+   "name": "Verdict-MQ (NLI-base init)",
+   "access": "own",
+   "params": "150M",
+   "base_model": "ModernBERT-base (tasksource NLI)"
+  },
+  {
+   "name": "Verdict-CE (per-question cross-encoder)",
+   "access": "own",
+   "params": "150M",
+   "base_model": "ModernBERT-base"
+  },
+  {
+   "name": "Laya typed-decisions checkpoint",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-based"
+  },
+  {
+   "name": "Jev (TypeSafe AI, via Vercel AI Gateway)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "meraGPT Decider 1 (card-reported only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "organizational automation (agent-trace observability, customer service, invoice processing, security incidents, email triage) plus reading comprehension and intent classification",
+ "tasks_benchmarks": [
+  "typed-decisions (LocalLLaMA 2026)",
+  "RACE",
+  "BoolQ",
+  "MultiRC",
+  "CLINC150",
+  "Banking77",
+  "Enron organizational email decisions (needs-reply, priority, escalation)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On typed-decisions the 395M Verdict-MQ fits the soft gold labels better than the released 421M Laya specialist on all five fresh seeds (KL 0.080 vs 0.117, Brier 0.045 vs 0.061; accuracy 0.801 vs 0.767), and the KL/Brier gaps hold after per-system temperature matching.",
+  "page": "6",
+  "quote": "Every KL and Brier difference here, raw or temperature-matched, has p ≤ 0.0002."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Answering all five questions of a case in one packed pass is 2.7x (base) to 2.8x (large) faster per case than one pass per question at batch size 8.",
+   "page": "6",
+   "quote": "the five questions of a case is 2.7× faster per case"
+  },
+  {
+   "claim": "With held-out confidence thresholds at a 90% accuracy target, the large Verdict-MQ auto-handles 62–71% of decisions against Laya's 56% (per decision, not per case).",
+   "page": "6",
+   "quote": "62–71% of decisions against Laya’s 56%"
+  },
+  {
+   "claim": "The authors read the accuracy margin over Laya as closer agreement with the benchmark's labelling teacher, because both systems sit at or past the benchmark's saturation point.",
+   "page": "5",
+   "quote": "not as evidence of better decisions."
+  },
+  {
+   "claim": "Sharing one question-independent state costs 0.9–3.5 accuracy points on RACE and MultiRC compared with question-aware copies, and nothing measurable on typed decisions.",
+   "page": "9",
+   "quote": "state’s cost: 0.9–3.5 points on RACE/MultiRC"
+  },
+  {
+   "claim": "The closed general system Jev, run zero-shot through its API, outperforms every fine-tuned encoder on RACE, BoolQ and MultiRC.",
+   "page": "8",
+   "quote": "outperforms every fine-tuned encoder (90–93%)."
+  },
+  {
+   "claim": "A per-question model trained with a fixed option order learns slot positions and collapses under permutation; Verdict-MQ removes this by construction.",
+   "page": "19",
+   "quote": "(0.586 → 0.349 under permutation); random"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The main benchmark is small, synthetic, teacher-labelled and not peer-reviewed, so high scores partly measure agreement with the teacher.",
+   "page": "9",
+   "quote": "cases), synthetic, labelled by a small teacher model"
+  },
+  {
+   "text": "BoolQ training is unstable across seeds, and Verdict-MQ loses to the matched baseline there.",
+   "page": "8",
+   "quote": "†BoolQ training is unstable (§7): the 5 seeds range 72.3–79.4%."
+  },
+  {
+   "text": "The research process was adaptive, not test-blind: test accuracy was visible during training, and p-values are not adjusted for the configurations tried.",
+   "page": "9",
+   "quote": "research process was nonetheless adaptive rather"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order / position shortcuts in per-question models (0.586 to 0.349 under permutation)",
+  "option-marker representation collapse when options attend to each other (uniform outputs that pass invariance tests trivially)",
+  "fine-tuning instability (large-model seeds stalled; BoolQ spans about 7 points across seeds)",
+  "worse raw ECE for the headline model than the 150M model; calibration advantage over Laya not established after temperature scaling",
+  "per-decision coverage overstates whole-case automation (19–27% of cases; accuracy of fully automated cases falls below target)",
+  "synthetic-corpus generalists fall below the input-ignoring prior"
+ ],
+ "notes_for_review": "The new idea is packing several typed questions about one state into a single bidirectional-encoder pass. A structured attention mask makes the result invariant to option order and question grouping by construction. Against the open Laya specialist the evidence is careful: 5 fresh seeds, case-cluster bootstrap, temperature-matched checks, and per-decision predictions released. The authors themselves read the accuracy gain as better agreement with the teacher, and attribute most of it to the NLI initialization rather than the architecture. On standard benchmarks the results are mixed (wins on MultiRC, loses on RACE and BoolQ), and zero-shot Jev beats every fine-tuned encoder. The authors work at LEC AI, which built Verdict. Their 'pre-registered' selection rules are internal and not a formal preregistration. Jev was called through an unpinned API alias, so its numbers may not be reproducible."
+}

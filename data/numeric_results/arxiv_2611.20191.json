@@ -1,0 +1,65 @@
+{
+ "key": "arxiv_2611.20191",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "Navigating the Unknown CLINC150 (ID+OOD), N = 1,500, 76-way, reconstructed partitions",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 86.0,
+   "page": "4",
+   "quote": "Navigating the Unknown 76-way 1,500 macro-F1 86.0 95.7 83.7 −9.7 CLINC150 (ID+OOD) (Sali and Toraman, 2025)"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "Navigating the Unknown BANKING77 (ID+OOD), N = 770, 39-way, reconstructed partitions",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 71.2,
+   "page": "18",
+   "quote": "Navigating the Unknown 39-way 770 macro-F1 71.2 83.2 69.4 −12.0 BANKING77 (ID+OOD) (Sali and Toraman, 2025)"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "CICC CLINC150 conformal set, N = 3,605",
+   "setting": "zero_shot",
+   "metric": "other:Single (share of requests left with one intent)",
+   "value": 0.0,
+   "page": "18",
+   "quote": "CICC CLINC150 (den Hengst et al., 2024) conformal set 3,605 Single 0.0 97.0 – −97.0"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "CICC CLINC150 setup (split not stated for top-1 accuracy)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 92.6,
+   "page": "5",
+   "quote": "so every set contains all intents and the “Single” metric is 0, although top-1 accuracy is 92.6."
+  },
+  {
+   "model": "Microsoft-Decision-1",
+   "family": "microsoft",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "CICC CLINC150 conformal set (Jev's zero-shot requests)",
+   "setting": "zero_shot",
+   "metric": "other:Single (share of single-intent conformal sets)",
+   "value": 84.9,
+   "page": "5",
+   "quote": "Microsoft-Decision-1 does not round to two decimals. It leaves one intent on 84.9% of CLINC150 items"
+  }
+ ]
+}

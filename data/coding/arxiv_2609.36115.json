@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2609.36115",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "multilingual_drop",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "MIntRec2.0",
+  "SST-2",
+  "Amazon Reviews Polarity",
+  "DBpedia",
+  "TweetTopic",
+  "Banking77",
+  "MTOP"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

@@ -1,0 +1,113 @@
+{
+ "key": "arxiv_2610.02486",
+ "results": [
+  {
+   "model": "Laya-large C (PG)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 50.3,
+   "page": "18",
+   "quote": "Laya-large C (PG) 50.3 71.8 69.3 94.0 89.5 88.0 51.3 85.6 26.6 25.0 55.7"
+  },
+  {
+   "model": "PubMedBERT C (PG)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 51.6,
+   "page": "18",
+   "quote": "PubMedBERT C (PG) 51.6 51.2 48.8 89.3 88.1 87.3 35.6 86.5 23.1 0.4 65.2"
+  },
+  {
+   "model": "S-PubMedBERT C (PG)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 47.6,
+   "page": "18",
+   "quote": "S-PubMedBERT C (PG) 47.6 55.3 49.1 91.0 88.7 88.0 35.4 86.4 24.2 5.4 68.7"
+  },
+  {
+   "model": "S-PubMedBERT C (CE)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 47.7,
+   "page": "18",
+   "quote": "S-PubMedBERT C (CE) 47.7 60.6 55.0 92.4 89.1 88.1 41.6 87.0 20.5 1.7 70.9"
+  },
+  {
+   "model": "S-PubMedBERT PFR (PG)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 44.9,
+   "page": "18",
+   "quote": "S-PubMedBERT PFR (PG) 44.9 34.9 52.9 91.5 85.8 86.9 42.8 82.7 17.0 2.5 51.3"
+  },
+  {
+   "model": "S-PubMedBERT PFR (CE)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 46.9,
+   "page": "18",
+   "quote": "S-PubMedBERT PFR (CE) 46.9 39.9 61.9 93.3 87.3 87.3 45.7 83.8 8.4 2.5 51.5"
+  },
+  {
+   "model": "MedCPT-Query PFR (PG)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 33.1,
+   "page": "18",
+   "quote": "MedCPT-Query PFR (PG) 33.1 33.8 47.9 83.5 85.5 83.2 32.6 83.4 11.4 5.4 54.0"
+  },
+  {
+   "model": "all-MPNet PFR (PG)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 39.9,
+   "page": "18",
+   "quote": "all-MPNet PFR (PG) 39.9 40.0 65.0 93.2 86.2 85.6 47.9 84.9 25.7 −0.4 48.9"
+  },
+  {
+   "model": "BioClinical-ModernBERT C (PG)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "PubMedQA",
+   "subset": "PubMedQA-L test, 500 items",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:chance_normalised_accuracy",
+   "value": 48.5,
+   "page": "18",
+   "quote": "BioClinical-ModernBERT C (PG) 48.5 66.0 64.6 93.9 88.9 88.7 48.6 86.6 19.6 13.7 62.1"
+  }
+ ]
+}

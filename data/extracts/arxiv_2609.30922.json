@@ -1,0 +1,117 @@
+{
+ "key": "arxiv_2609.30922",
+ "title": "JevSoup: System-One Routing for Training-Free LoRA Composition",
+ "authors": [
+  "Xiuying Wang",
+  "Jiahua Cheng",
+  "Shuotian Li",
+  "Yufan Cheng",
+  "Bowen Deng",
+  "Zhexuan Bai",
+  "Yichen Li"
+ ],
+ "date": "2026-09-25",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.01, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "LoRA expert routing (adapter selection for multiple-choice tasks: language understanding, QA, commonsense reasoning)",
+ "tasks_benchmarks": [
+  "PorTAL (14 tasks, 19,477 multiple-choice examples from the released validation split)",
+  "Qwen3-1.7B, Qwen3-4B, Qwen3-8B backbones with 14 PorTAL LoRA experts each"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev to pick the top two experts and then combining them with an orthogonal projection gives JevSoup macro-accuracy gains of 1.13, 1.19 and 0.21 points over the strongest baseline (Adaptive Minds Top-2) at 1.7B, 4B and 8B. The largest gains are up to 1.19% macro and 1.21% micro.",
+  "page": "1",
+  "quote": "JevSoup achieves absolute gains of up to 1.19% in task-macro"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is used as a router through a typed choice interface that returns probabilities over expert IDs, not through generated text.",
+   "page": "3",
+   "quote": "make this decision through a typed choice interface rather"
+  },
+  {
+   "claim": "Across all three model scales, JevSoup has the highest macro and micro accuracy in the main comparison.",
+   "page": "3",
+   "quote": "Among completed results in Table 1, JevSoup has the highest"
+  },
+  {
+   "claim": "JevSoup beats the strongest external method (Adaptive Minds Top-2) on macro accuracy by 1.13, 1.19 and 0.21 points at 1.7B, 4B and 8B.",
+   "page": "3",
+   "quote": "ceeds it by 1.13, 1.19, and 0.21 points, respectively."
+  },
+  {
+   "claim": "At 4B, with equal weights and no projection, Jev Top-2 routing beats random Top-2 by 2.21 macro and 1.72 micro points. It beats the LLM-text router (AM Top-2) by 0.53 macro and 1.00 micro points.",
+   "page": "4",
+   "quote": "exceeds Random Top-2 by 2.21 macro and 1.72 micro points,"
+  },
+  {
+   "claim": "At 4B, Jev Top-2 beats Jev Top-1 by 1.40 macro and 1.66 micro points.",
+   "page": "4",
+   "quote": "Top-2 also exceeds Jev Top-1 by 1.40 macro and 1.66 micro"
+  },
+  {
+   "claim": "At 4B, the orthogonal projection adds only 0.66 macro and 0.32 micro points over unprojected equal-weight Jev Top-2.",
+   "page": "4",
+   "quote": "micro (73.81%) accuracy, 0.66 and 0.32 points above the"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The baselines are the authors' own adaptations to a shared setup, not reproductions of the original papers' scores.",
+   "page": "3",
+   "quote": "are task adaptations, not replications of the original absolute"
+  },
+  {
+   "text": "The sensitivity results are point estimates on one evaluation set, and the same examples are used for the main comparison, the ablations and the sensitivity analysis.",
+   "page": "3",
+   "quote": "and sensitivity analysis use the same evaluation examples."
+  }
+ ],
+ "failure_modes_found": [
+  "Jev's routing probabilities used as mixture weights do worse than plain equal weights (the routing probabilities are not good mixture weights)",
+  "the margin over the strongest baseline shrinks to 0.21 macro points at 8B"
+ ],
+ "notes_for_review": "Jev is used as an off-the-shelf closed-API router that picks the top two of 14 LoRA experts from short text descriptions. Most of the paper's novelty is in the orthogonal-projection composition, not in the decision model. The cleanest evidence about the decision model is the 4B ablation: with the same fusion, Jev Top-2 beats an LLM-text router (Adaptive Minds on the unadapted Qwen3 backbone) by 0.53 macro and 1.00 micro points. All results come from a single seed, with no confidence intervals or significance tests, and some margins are below one point (0.21 at 8B). Card order is fixed by one seed and never varied. Latency and cost, the usual argument for System One models, are not measured, and only 4B is ablated."
+}

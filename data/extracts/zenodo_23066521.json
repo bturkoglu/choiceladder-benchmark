@@ -1,0 +1,149 @@
+{
+ "key": "zenodo_23066521",
+ "title": "Tron-1B: Fast, Calibrated Typed Decisions with a Set-Attention Option Head",
+ "authors": [
+  "Samir Sengupta"
+ ],
+ "date": "2026-09-01",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Tron-1B (own model)",
+   "access": "open_weights",
+   "params": "1.06B",
+   "base_model": "Ettin-encoder-1B"
+  },
+  {
+   "name": "TypeSafe Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "meraGPT Decider 1",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Featherless Simple Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (decisions inside LLM applications: ticket routing, intent detection, prompt-injection detection, rating urgency, agent tool choice)",
+ "tasks_benchmarks": [
+  "Banking77",
+  "AG News",
+  "DAIR Emotion",
+  "typed-decisions benchmark",
+  "XNLI (en)",
+  "IMDB",
+  "CLINC150",
+  "SST-5",
+  "BoolQ",
+  "deepset prompt-injections",
+  "MASSIVE (en)",
+  "in-distribution typed corpus sample"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Tron-1B scores 94.0% on Banking77, 93.9% on AG News, 92.9% on DAIR Emotion and 79.6% on typed-decisions (mean 90.1), against third-party zero-shot figures of 87.0, 91.0, 48.0 and 72.7 for Jev 1.13.0 (mean 74.7). Tron-1B was trained on these benchmarks' training splits.",
+  "page": "1",
+  "quote": "Tron-1B reaches 94.0% on Banking77, 93.9% on AG News,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The median latency for one decision is 16.7 ms on one GB10 device; the paper reports 236–276 ms for Jev through its hosted API, a figure that includes network time.",
+   "page": "7",
+   "quote": "1 question, p50                                                 16.7 ms"
+  },
+  {
+   "claim": "On the clean held-out XNLI set, the model scores 86.7% with an ECE of 0.062.",
+   "page": "7",
+   "quote": "XNLI (en)                      2,000     86.7    0.062            0.0%       dataset held out; many other NLI sets in training"
+  },
+  {
+   "claim": "The weakest clean held-out result is CLINC150 (151 intents): 62.8% accuracy and an ECE of 0.213.",
+   "page": "7",
+   "quote": "CLINC150                       2,500     62.8    0.213            0.9%       dataset held out; other intent sets in training"
+  },
+  {
+   "claim": "MASSIVE is contaminated through overlap with HWU64 training data, so it is excluded from the held-out claims.",
+   "page": "6",
+   "quote": "MASSIVE is genuinely contaminated: 636 of its 2,000 test"
+  },
+  {
+   "claim": "In a single-seed pilot with a 400M encoder, the set-attention option mixer raised validation macro accuracy from 48.7 to 49.9. Changing the learning rate (setting C) had a much larger effect.",
+   "page": "7",
+   "quote": "Val. macro              49.9               48.7             55.6"
+  },
+  {
+   "claim": "On the typed-decisions leaderboard, the best general zero-shot system, meraGPT Decider 1, scores 76.8, compared with 79.6 for Tron-1B.",
+   "page": "6",
+   "quote": "meraGPT Decider 1†          general, zero-shot           76.8"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev comparison relies on third-party measurements and pits a model trained on the benchmarks' training splits against a zero-shot service. It is not a controlled head-to-head comparison.",
+   "page": "8",
+   "quote": "pits a model trained on the benchmarks’ training splits against"
+  },
+  {
+   "text": "The contamination audit detects only verbatim overlap. Paraphrased or translated overlap would not be found.",
+   "page": "8",
+   "quote": "Contamination. Our audit detects verbatim overlap only;"
+  },
+  {
+   "text": "Sensitivity to option order was not measured for Tron-1B. The pilots use one seed and 600 questions, the evaluation is English only, and no confidence intervals are reported.",
+   "page": "6",
+   "quote": "ordered [21]; we have not yet measured this for Tron-1B."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration on many-option questions (CLINC150, ECE 0.213) and on typed-decisions (ECE 0.173)",
+  "weak accuracy on large label sets it has not seen",
+  "no world knowledge of recent terms when given bare labels without context (the GRPO example)",
+  "test-set contamination of MASSIVE through HWU64 and partial leakage of BoolQ and prompt-injection data",
+  "sensitivity to option order is reduced by training-time shuffling, not eliminated by construction"
+ ],
+ "notes_for_review": "This is a single-author preprint that is not peer reviewed. It presents an open 1B encoder with a permutation-equivariant set-attention option head that serves choice, score and yes/no decisions in one forward pass, with calibration fitted per question type and per option-count bucket. The head-to-head numbers against Jev are not like-for-like: Tron-1B was trained on each benchmark's training split, while the Jev figures are third-party zero-shot measurements taken with different prompts and samples. The paper is unusually open about contamination and limits its held-out claims to XNLI, IMDB, CLINC150 and SST-5. The ablations are single-seed pilots on a 400M model, and the continual-improvement loop has been tested only with a stub teacher. The source gives only the month (September 2026), so the day in the date field is a placeholder."
+}

@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2611.25135",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "reward_signal",
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "input_length_or_context"
+ ],
+ "benchmarks": [
+  "MATH500",
+  "AIME 2024",
+  "AIME 2025",
+  "ProcessBench",
+  "PPE",
+  "JudgeBench",
+  "RM-Bench",
+  "RewardBench 2",
+  "MMLU-Pro",
+  "IFEval",
+  "GPQA",
+  "MBPP+"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

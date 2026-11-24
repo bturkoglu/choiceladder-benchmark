@@ -1,0 +1,47 @@
+{
+ "key": "arxiv_2610.28522",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter",
+  "judge_evaluator",
+  "router_gate_in_agent",
+  "reranker_retrieval"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "input_length_or_context",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "DecisionPivot",
+  "AmbigQA",
+  "SelfAware",
+  "Aegis 2.0",
+  "XSTest",
+  "BIPIA",
+  "JailbreakBench",
+  "LLMBar",
+  "JudgeBench",
+  "RewardBench",
+  "RewardBench 2",
+  "ProcessBench",
+  "SQuAD 2.0",
+  "BFCL",
+  "Mind2Web",
+  "AgentRewardBench",
+  "CUAD",
+  "FOLIO",
+  "LegalBench",
+  "PrimeVul",
+  "NevIR",
+  "PAWS",
+  "BEIR"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

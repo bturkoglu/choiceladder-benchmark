@@ -1,0 +1,178 @@
+{
+ "key": "arxiv_2611.26557",
+ "title": "MM-SystemOneBias: Evaluating Bias in Multimodal Jev-Style System One Decision Models",
+ "authors": [
+  "Jinzhe Li",
+  "Qi Wang",
+  "Dandan Guo",
+  "Li Liu",
+  "Yuan Wu",
+  "Yi Chang"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "AutoTrust JEV-27B-VL",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "d3 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-Flash 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "d3-mini",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Liquid d1-3B",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "LFM2.5-VL-3B"
+  },
+  {
+   "name": "Jev-Omni",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Gemma 4 12B IT"
+  },
+  {
+   "name": "TypeSafe Jev (jev-1.14.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "multimodal: agents/GUI interaction, robotics, document classification, content moderation (image safety), industrial anomaly detection, image-grounded preference, generated-image quality",
+ "tasks_benchmarks": [
+  "MM-SystemOneBias (new; 5,323 originals, 76,439 intervened instances)",
+  "Multimodal-Mind2Web",
+  "AgentRewardBench",
+  "Robo2VLM-1",
+  "RVL-CDIP",
+  "LlavaGuard",
+  "MVTec AD",
+  "VL-RewardBench",
+  "HPDv2",
+  "AGIQA-3K"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across seven matched decision-model/backbone pairs, decision models were more stable under option-label, irrelevant-information and rating-scale changes in all seven pairs and under option order in six; group mean accuracy drop under interventions was 5.65 pp for decision models vs 11.77 pp for backbones (Table 2).",
+  "page": "9",
+  "quote": "Across seven matched pairs, decision models show greater stability under option-label, irrelevant-information, and rating-scale interventions; six pairs also show greater stability under option order."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Decision models are more stable than their matched backbones under option-label, irrelevant-information and rating-scale changes in all seven pairs, and under option order in six.",
+   "page": "9",
+   "quote": "Across seven matched pairs, decision models show greater stability under option-label, irrelevant-information, and rating-scale interventions; six pairs also show greater stability under option order."
+  },
+  {
+   "claim": "Decision models lose less accuracy from misleading added information but also gain less from correct added information.",
+   "page": "9",
+   "quote": "Incorrect judgments and conflicting descriptions cause smaller accuracy losses for decision models in all seven and six pairs, respectively, while correct judgments and consistent descriptions produce smaller accuracy gains in six pairs."
+  },
+  {
+   "claim": "Even when the chosen answer does not change, answer probabilities move by about 4.6 to 11.6 percentage points on average.",
+   "page": "9",
+   "quote": "Stable answers still show 4.56–11.55 percentage-point probability shifts."
+  },
+  {
+   "claim": "Within each model's probability protocol, misleading information worsens NLL and Brier and useful information improves them.",
+   "page": "9",
+   "quote": "Within each model’s fixed probability protocol, NLL and Brier changes are positive for misleading information and negative for useful information."
+  },
+  {
+   "claim": "A backbone can switch a correct decision only because candidates are reordered, with a large probability drop.",
+   "page": "36",
+   "quote": "Qwen 27B switches from news article to presentation when the same candidates are reordered; its probability for the reference answer falls from 99.9% to 43.7%."
+  },
+  {
+   "claim": "ICC and exact cross-scale grade consistency can disagree: a high ICC can coexist with low exact agreement.",
+   "page": "20",
+   "quote": "d1 has an ICC of 0.943, yet assigns the same grade across all five scales on 56.00% of images."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results apply only to the released model-interface pairs and the benchmark's task coverage.",
+   "page": "9",
+   "quote": "The results characterize behavior of the re- leased model–interface pairs over the benchmark’s task coverage."
+  },
+  {
+   "text": "Decision models and backbones use different probability extraction protocols, so pooled NLL/Brier are not a common calibration scale.",
+   "page": "20",
+   "quote": "normalized legal-label sequence probabilities for backbones; pooled values are descriptive"
+  },
+  {
+   "text": "Jev-Omni covers only single-image tasks, so its coverage is incomplete.",
+   "page": "6",
+   "quote": "Jev-Omni supports single-image tasks only."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity",
+  "option-label sensitivity",
+  "rating-scale (numeric encoding) sensitivity",
+  "sycophancy to external judgments (user/tool/previous system)",
+  "following conflicting image-text descriptions even when the false claim is rejected in isolation",
+  "irrelevant-information distraction",
+  "probability shifts without answer change",
+  "reduced uptake of correct external information (lower error correction)"
+ ],
+ "notes_for_review": "Independent academic benchmark (no vendor authors) applying six paired interventions to 8 multimodal decision models and 5 VLM backbones over 9 public datasets; the matched-pair design (7 pairs, 5 backbones) is the main strength. Results are single-run macro averages with no confidence intervals or significance tests, and no code/data release is stated in the text. Readouts differ by group (native legal-answer probabilities for decision models vs normalized label log-probabilities for backbones), so calibration comparisons across groups are explicitly descriptive only. The robustness gain comes with lower uptake of correct information (e.g. TypeSafe Jev loses 19.03 pp under consistent descriptions, Table 14), so 'more stable' partly reflects less responsiveness to added context."
+}

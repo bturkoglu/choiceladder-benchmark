@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2611.26509",
+ "results": [
+  {
+   "model": "GLiDE V1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 93.07,
+   "page": "7",
+   "quote": "JevBench (accuracy) 93.07 93.94 86.58"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "JevBench",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 86.58,
+   "page": "7",
+   "quote": "JevBench (accuracy) 93.07 93.94 86.58"
+  }
+ ]
+}

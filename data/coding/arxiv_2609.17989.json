@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2609.17989",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "other",
+  "judge_evaluator"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "bias_fairness",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

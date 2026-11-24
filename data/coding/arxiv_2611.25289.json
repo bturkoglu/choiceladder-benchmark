@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.25289",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "20 Newsgroups",
+  "SST-5",
+  "FEVER"
+ ],
+ "access_main": "both",
+ "mixed_type": "better_calibration_similar_accuracy"
+}

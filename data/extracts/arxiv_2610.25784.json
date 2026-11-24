@@ -1,0 +1,163 @@
+{
+ "key": "arxiv_2610.25784",
+ "title": "UniJev: Separating Accuracy from Calibration in Trimodal System One Decision Models",
+ "authors": [
+  "Jianing Wang",
+  "Youwen Jian",
+  "Derong Wang",
+  "Jinyang Yu",
+  "Qingyi Si",
+  "Chuanyu Qin",
+  "Yanghua Xiao",
+  "Hongcheng Guo"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "UniJev (own; SFT + CORA), 2B and 9B",
+   "access": "own",
+   "params": "2B; 9B",
+   "base_model": "Qwen3.5-2B; Qwen3.5-9B"
+  },
+  {
+   "name": "TypeSafe Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OneJev",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Valen",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OmniJev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya, Laya Vision, Von, Verdict, NIRNAY, Dohnuts, Open-Jev, RLCR-hotpot, OpenJev, Astro-RLCD, decider, decider-vision, NanoJev",
+   "access": "open_weights",
+   "params": "0.151B to 9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (multimodal: text, image, video multiple-choice decisions)",
+ "tasks_benchmarks": [
+  "Kev transfer-v4 text test split (764 questions: Choice, Noul, Score)",
+  "image test set from Valen-Training-General-100k source pool (1,858 questions)",
+  "video multiple-choice test set from JeV video collection (502 questions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At 2B, CORA lowers image ECE from 0.060 to 0.030 and video ECE from 0.077 to 0.052 relative to soft-label SFT, while accuracy changes by -0.1/+0.3/-0.2 points on text/image/video.",
+  "page": "7",
+  "quote": "Image ECE falls from 0.060 to 0.030 and video ECE from 0.077 to 0.052, with lower NLL in both modalities."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Supervised conversion to a decision head raises 2B accuracy over the backbone's label-logit readout on all three modalities.",
+   "page": "5",
+   "quote": "At 2B, soft-label SFT reaches 72.0/83.3/74.7% on text/image/video, compared with 66.1/68.7/67.1% for Qwen3.5-2B."
+  },
+  {
+   "claim": "The five existing RLCD continuations change accuracy only a little compared with the SFT conversion.",
+   "page": "5",
+   "quote": "These differences are small compared with the gains from the supervised conversion."
+  },
+  {
+   "claim": "Four reward-driven RLCD recipes make the model overconfident on image and video.",
+   "page": "5",
+   "quote": "increase ECE and NLL on both image and video: their confidence rises substantially while accuracy changes little, leaving them overconfident."
+  },
+  {
+   "claim": "At 9B, CORA also lowers image and video ECE with accuracy changes of at most 0.2 points.",
+   "page": "7",
+   "quote": "CORA (9B) reduces image ECE from 0.061 to 0.031 and video ECE from 0.077 to 0.063 while accuracy changes by at most 0.2 points in every modality."
+  },
+  {
+   "claim": "CORA does not beat the CtR (calibrate-then-reinforce) baseline on image ECE but is slightly better on video ECE.",
+   "page": "7",
+   "quote": "CORA has slightly higher image ECE than CtR (0.030 versus 0.025) and lower video ECE (0.052 versus 0.054)."
+  },
+  {
+   "claim": "Ablation: using one global correctness target instead of confidence bins makes calibration worse.",
+   "page": "7",
+   "quote": "Replacing confidence-conditioned bins with one global correctness target also degrades all three modalities, including an increase in image ECE from 0.030 to 0.127."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The calibration benefit is shown only for image and video on this test suite and at these model scales.",
+   "page": "8",
+   "quote": "Our evidence for CORA’s calibration benefit is limited to image and video decisions"
+  },
+  {
+   "text": "Local RLCD comparisons use one seed per recipe at 2B.",
+   "page": "8",
+   "quote": "Local RLCD comparisons use a 2B backbone and one seed per recipe"
+  },
+  {
+   "text": "ECE does not show subgroup calibration or whether confidence ranks answers well.",
+   "page": "8",
+   "quote": "ECE alone establishes neither subgroup calibration nor useful confidence ranking."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence after reward-driven RLCD (69-93% of predictions above 0.95 confidence)",
+  "underconfidence of soft-label SFT on high-confidence image questions alongside overconfidence on text",
+  "hard-label SFT overconfident in every modality at 9B",
+  "calibration updates can change selected answers",
+  "RLCD-lite and Rewarding Doubt lower image AUROC (0.934 to 0.847/0.888)",
+  "no text calibration gain from CORA"
+ ],
+ "notes_for_review": "New contribution: a trimodal (text/image/video) decision-head model on Qwen3.5, plus CORA, a supervised calibration loss that pushes each prediction's confidence toward the accuracy of its confidence bin. The comparison is broad (5 general models, about 19 released decision models, 5 local RLCD recipes from a shared initialization), but everything uses one seed, there are no confidence intervals, and the ECE differences are small (e.g. 0.030 vs 0.025). CORA does not improve text calibration, and on several cells it does not beat the best released models or CtR. Released models were run through their native interfaces, so input processing and pretraining overlap are not controlled."
+}

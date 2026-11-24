@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_23154998",
+ "title": "Institution-Specific Local AI for Network Defense: An Early Exploration of Intrusion Detection and Graduated Response with a Local Decision Model and Retrieval-Augmented Decision-Making (RAD)",
+ "authors": [
+  "Muhammed Fatih Cingil"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya (base and fine-tuned, via Ollaya runtime)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "score",
+  "categorical",
+  "binary"
+ ],
+ "domain": "cybersecurity (network intrusion detection and response)",
+ "tasks_benchmarks": [
+  "own Zeek/syslog-format traffic simulator: eval_test (SSH brute force, port scanning, oscillating attacker, VPN reconnect storm)",
+  "own simulator ood_eval: distributed low-and-slow credential stuffing",
+  "CIC-IDS2017 raw PCAP via Zeek (Tuesday SSH-Patator, Friday PortScan)",
+  "graduated response simulation (shadow mode, block strategies S1-S3)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "20 replications; 3 fine-tuning seeds",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the synthetic test set the fine-tuned Laya model with RAD reaches F1 0.89 versus 0.66 for the rule-based baseline; on real CIC-IDS2017 SSH brute force it reaches F1 0.98-0.99 with no false alarms, but fails on slow port scans.",
+  "page": "1",
+  "quote": "On the synthetic test set, the ﬁne-tuned model with RAD reaches F1 0.89, versus 0.66 for the rule-based baseline."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On an attack absent from training and the RAD store, the rule and anomaly baselines detect nothing, while the fine-tuned model with RAD detects 0.92 of attack windows.",
+   "page": "7",
+   "quote": "The rule and anomaly baselines catch no attack windows at all (recall 0.00)."
+  },
+  {
+   "claim": "Adding RAD context to the fine-tuned model reduces seed-to-seed variability of recall on the unseen attack.",
+   "page": "7",
+   "quote": "the standard deviation of recall across seeds falls from 0.080 to 0.007."
+  },
+  {
+   "claim": "For the untrained base model, RAD lowers recall on the unseen attack, an opposite-signed interaction with fine-tuning.",
+   "page": "7",
+   "quote": "In the base model, RAD hurts (recall 0.51 → 0.17)."
+  },
+  {
+   "claim": "Without retraining, SSH brute-force detection transfers from synthetic data to real CIC-IDS2017 traffic, beating the rule baseline (F1 0.76).",
+   "page": "9",
+   "quote": "The ﬁne-tuned model with RAD detects it with F1 0.98–0.99 and recall 0.95–0.98 across all three seeds."
+  },
+  {
+   "claim": "Slow port scans on real traffic do not transfer; the rule baseline has the best recall.",
+   "page": "10",
+   "quote": "The best recall comes from the rule-based baseline (0.43); the ﬁne-tuned model reaches only 0.03–0.31."
+  },
+  {
+   "claim": "Adding a few real labelled port-scan cases to the large synthetic RAD store did not change detection because they were almost never retrieved.",
+   "page": "10",
+   "quote": "the few real cases added to a store of 34071 synthetic cases were almost never retrieved among the nearest neighbours."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Main experiments use synthetic traffic from the authors' own simulator; high synthetic-test performance partly reflects in-distribution ease.",
+   "page": "13",
+   "quote": "Data: the main experiments use synthetic traﬃc"
+  },
+  {
+   "text": "The real-traffic test uses one lab dataset with a single session per attack type.",
+   "page": "13",
+   "quote": "it uses one dataset with a single session per attack type."
+  },
+  {
+   "text": "Simulator, baselines and evaluation were all written by the same team with an AI coding assistant, risking design bias.",
+   "page": "13",
+   "quote": "the simulator, baselines and evaluation were written by the same team (with an AI coding assistant)."
+  }
+ ],
+ "failure_modes_found": [
+  "no generalisation to attacks of different form (real slow port scans)",
+  "unseen attack never assigned to 'Unknown'; mapped to a known category",
+  "RAD context makes base model under-detect when no similar case exists",
+  "fine-tuning outcome sensitive to training seed (real SSH recall 0.53-0.97 without RAD)",
+  "single-indicator dependence: SSH recall drops to 0.00 without authentication events",
+  "high-risk-score false alarms lengthen adaptive-cooldown wrongful blocks",
+  "few real cases swamped in large synthetic RAD store",
+  "~925 ms per window on CPU versus ~0.001 ms for rules"
+ ],
+ "notes_for_review": "An undergraduate, non-peer-reviewed Zenodo report applying a small open-weight decision model (Laya, 421M) to intrusion detection in a 2x2 fine-tuning x retrieval design, with only rule and anomaly baselines and no comparison to generative LLMs, standard classifiers or other decision models. Evaluation hygiene is better than usual (disjoint splits, val-only tuning, leakage tests, 20 replications, Friedman/Wilcoxon, bootstrap CIs, partly pre-registered real-data conversion), but the main data are self-simulated and the real test has one session per attack. The readout mechanism of Laya is not described beyond 'probabilities and scores', and calibration is claimed without an ECE/Brier number. Code and data are not released."
+}

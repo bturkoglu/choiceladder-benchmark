@@ -1,0 +1,211 @@
+{
+ "key": "arxiv_2610.18579",
+ "title": "Reading Right, Acting Wrong: Diagnosing Decision Failures of System One Models in Agent Loops",
+ "authors": [
+  "Yubo Li",
+  "Ramayya Krishnan",
+  "Rema Padman"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JEV 1.13 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (public beta)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-27B (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "CLM-8B (Contrastive LM)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B embeddings"
+  },
+  {
+   "name": "Laya (Convai Innovations)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown (encoder)"
+  },
+  {
+   "name": "Eikos-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Perplexity Decider-27B (pplx-decider-v1.1-27b)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "SimpleJev-27B (JevAny-Qwen3.8-27B-LoRA)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Vega-27B (Decision-2.0-Vega-27B)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Torchcast-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "StartLux-Decision-27B (Qwen3.8-27B)"
+  },
+  {
+   "name": "Quyet-1.0-Large",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma-4-31B-it"
+  },
+  {
+   "name": "Cygnet (readout of a frozen LLM)",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma-4-12B-it"
+  },
+  {
+   "name": "Decider-chat-31B (readout of a frozen LLM)",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma-4-31B-it"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "ALFWorld",
+  "BabyAI-Text",
+  "TextWorld cooking games",
+  "tau2-bench airline and retail",
+  "tool selection",
+  "web navigation (Mind2Web)",
+  "AgentRM trees",
+  "coding traces from repository histories",
+  "generated composition ladder (household and customer-service rule procedures)",
+  "decision-oriented probes on ALFWorld"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "For the six most accurate systems, 73-85% of decision errors happen on states where every probed fact is answered correctly. The best System One model, Eikos-27B, reaches 0.795 accuracy, against 0.811 for the Gemma-4-31B likelihood readout and 0.884 for the GPT-6.1 reasoning reference.",
+  "page": "4",
+  "quote": "For the six most accurate systems, 73–85% of all decision errors occur on states where every measured fact is answered correctly."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The GPT-6.1 reasoning reference is 9-12 points more accurate than the top three System One models, at about 70 times JEV's cost.",
+   "page": "4",
+   "quote": "GPT-6.1 raises decision accuracy to 0.884, 7 points above Gemma and 9–12 points above the three most accurate System One models"
+  },
+  {
+   "claim": "GPT-6.1 costs $642 under batch pricing, about 73 times JEV per state.",
+   "page": "4",
+   "quote": "reaches 0.884 for $642 under batch pricing, about 73 times JEV per state."
+  },
+  {
+   "claim": "The facts-right, action-wrong errors are not random. They cluster on the same states: all 14 competent fast systems fail with every fact right on 141 shared states, where the permutation null expects none.",
+   "page": "10",
+   "quote": "All 14 systems fail with every fact right on the same 141 states, where the null expects none"
+  },
+  {
+   "claim": "On generated states where the probed facts fully determine the action, JEV and Qwen3.8-27B read the facts and decide perfectly from the facts alone. From the raw trace, however, they lose about 20 points, so the failure is in composing the facts.",
+   "page": "12",
+   "quote": "Yet from the raw trace their decision accuracy is 0.791 and 0.797, a gap of 20 points between two abilities that each work in isolation."
+  },
+  {
+   "claim": "A confidence cascade that re-asks the decision with the model's own fact answers only below 0.7 confidence keeps most of the gain for JEV.",
+   "page": "13",
+   "quote": "a cascade that re-asks only below a confidence of 0.7 reaches 0.932 for JEV with a second request on 38% of states."
+  },
+  {
+   "claim": "On real ALFWorld states, giving JEV the next sub-goal helps much more than giving it extra facts.",
+   "page": "15",
+   "quote": "Stating the next sub-goal adds 16.3 points, and facts plus sub-goal 21.3, reaching 0.929."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "On natural states the probes do not fully determine the decision, so facts-right, action-wrong outcomes mix decision failures with facts that were never probed.",
+   "page": "20",
+   "quote": "On natural states the probes are not sufficient for the decision"
+  },
+  {
+   "text": "Only single decisions on frozen traces are evaluated, not closed-loop execution.",
+   "page": "20",
+   "quote": "We evaluate single decisions on frozen traces, not closed-loop execution"
+  },
+  {
+   "text": "Hosted models can change between versions; a JEV rerun matched only 96.3% of decisions.",
+   "page": "4",
+   "quote": "a rerun of JEV’s decisions five days after the formal run matched on 96.3% of 2,783 states"
+  }
+ ],
+ "failure_modes_found": [
+  "failure to compose correctly read facts into the action (consolidating scattered evidence)",
+  "rule precedence errors",
+  "capture by true but irrelevant distractor cues",
+  "failure to choose the next sub-goal in open tasks",
+  "policy edits read correctly but not acted on (22-72%)",
+  "exploration degrades with trace length",
+  "incomplete salient summaries mislead the model",
+  "miscalibration: Gemma likelihood readout overconfident, Vega/Clef/Kev underconfident (ECE 2.6-26.6% among competent systems; up to 39.4% for Laya)",
+  "input-limit refusals and state truncation (Quyet refuses more than 10 options)",
+  "reasoning model over-cautious on tool-call states"
+ ],
+ "notes_for_review": "This is a large independent evaluation (CMU, not vendor-affiliated) of 14 System One decision models, plus three LLM likelihood readouts and a GPT-6.1 reasoning reference, on a frozen, hash-sealed benchmark of 19,663 paired agent states. It pairs each decision with factual probes and runs controlled follow-ups (generated states where the probes provably determine the action, probe-then-decide, sub-goal blocks). No System One model beats the plain Gemma-4-31B likelihood readout on overall accuracy, though several are faster and cheaper. Each system was run once, the paper is an unreviewed preprint, and code or data release is not stated beyond a project website. Note that the first author also wrote the JEV-as-a-judge paper."
+}

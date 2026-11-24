@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2610.13675",
+ "title": "Can Multimodal Decision Models Classify Breast Ultrasound Images? Benchmarking CLEF and CLEF-Flash Across Prompts and Datasets",
+ "authors": [
+  "Tran Cao Minh",
+  "Hai Tran",
+  "Ha Minh Tan"
+ ],
+ "date": "2026-10-09",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "CLEF (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "CLEF-Flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical (breast ultrasound image classification)",
+ "tasks_benchmarks": [
+  "Dataset B (binary benign/malignant, 163 images)",
+  "BUSI (normal/benign/malignant, 780 images)",
+  "BUS-BRA (binary benign/malignant, 1875 images)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "CLEF-Flash with the clinical prompt had the highest accuracy on all three datasets (74.85% Dataset B, 66.28% BUSI, 51.63% BUS-BRA), yet on BUS-BRA every configuration fell below the 67.63% accuracy of a majority-class predictor.",
+  "page": "1",
+  "quote": "CLEF-Flash with the clinical prompt achieves the highest accuracy on all three datasets: 74.85% on Dataset B, 66.28% on BUSI, and 51.63% on BUS-BRA."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The smaller CLEF-Flash was faster than CLEF in every matched model-prompt-dataset comparison.",
+   "page": "10",
+   "quote": "CLEF-Flash has lower latency than CLEF under every matched prompt on all three datasets."
+  },
+  {
+   "claim": "On BUS-BRA, always predicting benign would beat every evaluated configuration on accuracy.",
+   "page": "11",
+   "quote": "Given its 1268 benign images among 1875 images, predicting every image as benign would yield 67.63% accuracy, exceeding every evaluated configuration."
+  },
+  {
+   "claim": "The larger model did not consistently classify better than the smaller one.",
+   "page": "10",
+   "quote": "The results show that a larger model does not consistently provide better classification in this evaluation."
+  },
+  {
+   "claim": "Adding clinical sonographic criteria to the prompt lowered CLEF accuracy on every dataset, while it raised CLEF-Flash accuracy.",
+   "page": "10",
+   "quote": "For CLEF, the same change reduces accuracy on every dataset."
+  },
+  {
+   "claim": "The clinical prompt pushed CLEF toward malignant predictions, trading benign recall for malignant recall.",
+   "page": "10",
+   "quote": "The confusion matrices show that P3 shifts CLEF toward malignant predictions, increasing malignant recall at the expense of benign recall."
+  },
+  {
+   "claim": "On BUS-BRA with the clinical prompt, benign recall was very low for both models (12.93% CLEF, 32.97% CLEF-Flash) while malignant recall was high.",
+   "page": "10",
+   "quote": "while benign recall is only 12.93% and 32.97%, respectively."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No supervised model, biomedical foundation model, or radiologist baseline was run under the same protocol.",
+   "page": "11",
+   "quote": "No supervised ultrasound model, biomedical foundation model, or radiologist was evaluated under the same protocol."
+  },
+  {
+   "text": "Calibration and confidence-based selection were not evaluated.",
+   "page": "11",
+   "quote": "The aggregate evaluation also does not establish probability calibration or the reliability of confidence-based selection."
+  },
+  {
+   "text": "Results are point estimates without confidence intervals or significance tests, so small gaps are not meaningful.",
+   "page": "11",
+   "quote": "Small differences, such as the 0.51 percentage-point accuracy gap between CLEF-Flash/P3 and CLEF/P1 on BUSI, should not be interpreted as established superiority."
+  }
+ ],
+ "failure_modes_found": [
+  "systematic benign-to-malignant over-prediction (class bias)",
+  "accuracy below majority-class predictor on imbalanced BUS-BRA",
+  "model-dependent prompt sensitivity (clinical prompt helps one model, hurts the other)",
+  "dataset-dependent performance",
+  "high latency (over 2 s per image even for the fastest configuration)"
+ ],
+ "notes_for_review": "Zero-shot benchmark of Cloudflare's open-weight CLEF and CLEF-Flash decision-head models on three public breast ultrasound datasets with three prompt wordings; no task baselines other than an analytically computed majority-class reference, no generative-LLM or log-prob comparison, no calibration analysis, single point estimates with no CIs, image-level only. The useful finding for the survey is negative: structured probability outputs did not prevent strong class bias, and on BUS-BRA accuracy fell below a constant predictor, though balanced accuracy (55-62%) was above 50%. Oddities to check: the backbone is named 'Qwen3.8-27B' and reported GPU memory of 22,364 MiB for a 27B model in FP16 under Ollama is implausibly low, so architecture/serving details should be verified against the Cloudflare model card before citing. Authors are not affiliated with Cloudflare; contamination is acknowledged as undetermined."
+}

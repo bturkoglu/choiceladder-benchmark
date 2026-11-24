@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2610.21614",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "CochlScene",
+  "NSynth",
+  "NonSpeech7k",
+  "DiDiSpeech",
+  "MELD",
+  "MMAU",
+  "MMSU",
+  "MMAR",
+  "VoxCeleb1-O",
+  "Clotho-AQA",
+  "PodSarc",
+  "In-the-Wild",
+  "NISQA",
+  "BVCC/VoiceMOS"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

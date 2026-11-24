@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2611.26716",
+ "title": "Are Calibrated Decision Models Calibrated on Markets? Geolocated News, Markov Switching and a System One Model for Nasdaq-100 Allocation",
+ "authors": [
+  "Jakub Zając",
+  "Michał Dyrek"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (typesafe/jev-1.14-20261014, via OpenRouter Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "Weekly forecast: will the Nasdaq-100 close lower 4 weeks later (88 test weeks, Jan 2025 to Sep 2026)",
+  "Weekly forecast: will the Nasdaq-100 close more than 10% lower 4 weeks later",
+  "Half-Kelly weekly allocation between QQQ and T-bills",
+  "Knowledge-cut-off probe with true/false statement pairs about market events"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Raw Jev forecasts a mean 0.48 probability of a 4-week Nasdaq-100 decline against an observed 0.38 (ECE 0.10); a base-rate prior shift lowers ECE to 0.015 and raises half-Kelly return from 3.1% to 14.5% per year, versus 15.3% for buy-and-hold.",
+  "page": "1",
+  "quote": "raw Jev overestimates the probability of a decline: its mean forecast is 0.48 against an observed frequency of 0.38, and its ECE is 0.10."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A knowledge probe shows Jev knows market events up to late 2024 but not 2025, so evaluation starts in January 2025.",
+   "page": "5",
+   "quote": "The gap is 0.88 for 2022 and 0.91 for March 2023, drops to 0.21–0.45 for August to November 2024, and falls to −0.08 and 0.01 for January and April 2025, respectively."
+  },
+  {
+   "claim": "No Jev input (headlines, geo features, prices) beats climatology for the direction, and headlines add nothing over prices.",
+   "page": "11",
+   "quote": "Headlines thus add no information compared with prices alone."
+  },
+  {
+   "claim": "A prior shift to the historical base rate, using no test-period outcomes, removes Jev's miscalibration and brings its Brier score to climatology level.",
+   "page": "11",
+   "quote": "The prior shift removes the miscalibration: it reduces the ECE to 0.009–0.015 and brings the Brier score to the level of climatology"
+  },
+  {
+   "claim": "Platt scaling and isotonic regression fitted on few test-period pairs make Jev's forecasts worse than climatology.",
+   "page": "11",
+   "quote": "Platt scaling and isotonic regression, which need outcomes from the test period and learn from only 26 to 87 past pairs, make the forecasts worse than climatology"
+  },
+  {
+   "claim": "For the rare >10% decline event, raw Jev overstates the probability four to six times and is significantly worse than climatology.",
+   "page": "11",
+   "quote": "For this rare event the offset is therefore much larger than for the direction: raw Jev states four to six times the base rate and is clearly worse than climatology"
+  },
+  {
+   "claim": "Calibration on the vendor's benchmarks does not transfer to a domain with a different base rate; users should anchor to that base rate.",
+   "page": "12",
+   "quote": "a decision model’s calibration on its own benchmarks does not carry over to a domain with a different base rate"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Short test period with overlapping windows, about 22 independent outcomes, so tests have low power and allocation results are illustrative.",
+   "page": "13",
+   "quote": "First, the test period for Jev is short: 88 weeks with known outcomes and overlapping four-week windows, i.e. about 22 independent outcomes."
+  },
+  {
+   "text": "Jev is a closed, changing model; results apply to one version only.",
+   "page": "13",
+   "quote": "Third, Jev is a closed model whose versions change; all results refer to typesafe/jev-1.14-20261014, and we cache every request and response."
+  },
+  {
+   "text": "Only one index, one question and one decision model are studied.",
+   "page": "13",
+   "quote": "Finally, the study covers only one index, one question and one decision model, and positions are taken at the Friday close at which the forecast is made."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration under prevalence shift (constant upward offset of about 10 percentage points)",
+  "overestimation grows as the event gets rarer (4-6x base rate for >10% declines)",
+  "forecasts barely move week to week (0.45-0.54 with headlines)",
+  "no discrimination of market direction (AUC 0.45-0.56)",
+  "standard post-hoc recalibration fails with few outcomes"
+ ],
+ "notes_for_review": "First test of a closed decision model (Jev) against realised market outcomes, with an explicit knowledge-cut-off probe to avoid look-ahead and proper scoring rules with Diebold-Mariano tests and block bootstrap. The main baselines are climatology and a Markov-switching model, not LLMs or classifiers; no model predicts direction, so the finding is about calibration offset, which a one-parameter base-rate prior shift fixes. Evidence is weak in power (88 overlapping weeks, about 22 independent outcomes, two positive weeks for the rare event), single version, single run, not peer reviewed, and code/data only on request. Query cost is reported (USD 0.017 for 373 queries) but not compared with alternatives."
+}

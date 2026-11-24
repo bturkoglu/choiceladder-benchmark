@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2610.11901",
+ "title": "Can Decision Models Understand Stance? Evaluating Jev Against General-Purpose LLMs",
+ "authors": [
+  "Xing Li",
+  "Jinzhong Ning",
+  "Yijia Zhang",
+  "Liang Yang",
+  "Hongfei Lin"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (requested as jev-latest, Choice interface)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "stance detection (English individual texts and Chinese conversations; multilingual)",
+ "tasks_benchmarks": [
+  "VAST (3,006 official test records, seen- and unseen-target subsets)",
+  "ZS-CSD (2,584 official test records, Chinese zero-shot conversational stance, noun-phrase and claim targets)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev reaches 77.92% macro-F1 on VAST, 0.16 points below GPT-5.6 (78.08%, difference not significant), but only 58.43% on ZS-CSD, 15.19 and 13.99 points behind GPT-5.6 and Claude Sonnet 5.",
+  "page": "5",
+  "quote": "F1, only 0.16 percentage points below GPT-"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On VAST, Jev's macro-F1 is within 0.16 points of GPT-5.6 and above DeepSeek V4.1 Flash, Qwen3.8-Flash and Claude Sonnet 5.",
+   "page": "5",
+   "quote": "F1, only 0.16 percentage points below GPT-"
+  },
+  {
+   "claim": "On ZS-CSD, Jev (58.43% macro-F1) falls 15.19 points behind GPT-5.6 and 13.99 behind Claude Sonnet 5, both supported by paired bootstrap intervals.",
+   "page": "5",
+   "quote": "macro-F1, falling 15.19 and 13.99 points behind"
+  },
+  {
+   "claim": "Jev's recorded API cost on VAST was $0.0741 versus $3.9010 for GPT-5.6 at nearly identical macro-F1.",
+   "page": "5",
+   "quote": "only $0.0741, compared with $3.9010 for GPT-"
+  },
+  {
+   "claim": "Jev's ZS-CSD weakness is mainly confusing favor with against: 373 such errors versus 35 for GPT-5.6 and 101 for Claude Sonnet 5.",
+   "page": "6",
+   "quote": "compared with only 35 for GPT-5.6 and 101 for Claude Sonnet 5 (Table 5)"
+  },
+  {
+   "claim": "The gap to GPT-5.6 does not grow with conversation length; it shrinks from 22.69 points at two turns to 14.20 at six or more turns.",
+   "page": "6",
+   "quote": "Jev and GPT-5.6 decreases from 22.69 percentage"
+  },
+  {
+   "claim": "Without task-specific training, Jev beats a LoRA-tuned Qwen2.5-3B but stays below a LoRA-tuned Qwen2.5-7B on both datasets.",
+   "page": "5",
+   "quote": "Qwen2.5-3B (74.52%) but falling below Qwen2.5-"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Fine-tuned SFT references are single runs without per-instance predictions, so paired and subgroup analyses exclude them.",
+   "page": "4",
+   "quote": "† SFT results are from single runs without per-instance predictions."
+  },
+  {
+   "text": "Bootstrap intervals are not adjusted for multiple comparisons.",
+   "page": "4",
+   "quote": "centile 95% bounds without multiple-comparison"
+  },
+  {
+   "text": "One Qwen3.8-Flash VAST request was rejected by content screening and kept in the denominator.",
+   "page": "4",
+   "quote": "rejected by content screening; its effect on the score"
+  }
+ ],
+ "failure_modes_found": [
+  "favor vs against confusion in conversational stance",
+  "difficulty interpreting reply relationships between speakers",
+  "lower performance on claim targets than noun-phrase targets"
+ ],
+ "notes_for_review": "Independent academic evaluation of Jev's Choice API on two public stance benchmarks with paired target-bootstrap CIs and cost reporting. Comparisons are not fully matched: Jev got per-label written criteria and one record per request, while GPT-5.6 and Claude Sonnet 5 were batched (100 and 25 records per request) with a shorter prose instruction, and all LLMs ran with thinking disabled. Single run per system, no latency, no calibration, no prompt or option-order sensitivity tests, and no code release mentioned. The cost advantage is large, but accuracy parity holds only on English individual texts, not on Chinese conversations."
+}

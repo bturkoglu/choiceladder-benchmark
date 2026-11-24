@@ -1,0 +1,160 @@
+{
+ "key": "arxiv_2610.00831",
+ "title": "AnyJev Technical Report: Typed Decisions from One Prefill of Any Open LLM",
+ "authors": [
+  "Jiamu Zhang",
+  "Tianze Yang",
+  "Yucheng Shi",
+  "Evan Chen",
+  "Zixiang Nie",
+  "Kelly Wan",
+  "Liangjie Hong",
+  "Ninghao Liu",
+  "Liang Wu"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "AnyJev (training-free readout over frozen instruction-tuned LLMs)",
+   "access": "own",
+   "params": "1.7B to 32B (13 base models)",
+   "base_model": "Qwen3 (1.7B/4B/8B/32B/30B-A3B), Qwen2.5-7B, Llama-3.2-3B, Mistral-7B-v0.3, Granite-3.3-8B, Phi-4-mini, SmolLM2-1.7B, OLMo-2-7B, gpt-oss-20b; Qwen3.5-9B on BEV Decision Mix"
+  },
+  {
+   "name": "Bespoke-Nimble-9B (baseline)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B (LoRA adapter)"
+  },
+  {
+   "name": "Laya typed-decisions (baseline)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NanoJev (baseline)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Qwen3-Reranker-0.6B (baseline, yes/no reranking template)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general; agents/tool gating (intent routing, prompt-injection detection)",
+ "tasks_benchmarks": [
+  "banking20 (20 intents from BANKING77)",
+  "20 Newsgroups",
+  "binary prompt-injection question",
+  "18-option MASSIVE utterance routing (timing)",
+  "JevBench public subset (213 of 231 items)",
+  "BEV Decision Mix default test split (46 320 decisions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Averaging label log-probabilities over all cyclic rotations of the option list lowered the order-flip rate from 0.33 to 0.14 (banking20) and 0.33 to 0.18 (newsgroups) and raised accuracy on all 11 models on both 20-option tasks.",
+  "page": "1",
+  "quote": "On two 20-option tasks the rotations lower the order-flip rate from 0.33 to 0.14 and from 0.33 to 0.18, and raise accuracy on 11 of 11 models on both."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Rotation averaging reduced order dependence on every model on both 20-option tasks.",
+   "page": "7",
+   "quote": "The rotations lower the order-flip rate on 11 of 11 models on both 20-option tasks, from 0.328 to 0.138 on banking20 and from 0.334 to 0.183 on newsgroups (Table 1, Figure 2)."
+  },
+  {
+   "claim": "On the JevBench public subset (2-6 options), debiasing gave no measurable accuracy change.",
+   "page": "8",
+   "quote": "The debiasing does not change accuracy here by a measurable amount: no per-model interval excludes zero"
+  },
+  {
+   "claim": "Calibration improves mainly through a labelled temperature fit, not through the rotations or label prior.",
+   "page": "7",
+   "quote": "The rotations and the prior take the calibration error from 0.251 to 0.223 on banking20, and the temperature takes it to 0.088."
+  },
+  {
+   "claim": "On BEV Decision Mix the fine-tuned Nimble baseline beat the best AnyJev readout in accuracy.",
+   "page": "9",
+   "quote": "Bespoke-Nimble-9B reaches 70.57%; its 2.56-point lead over the 9B rotation average is an observed system difference, not an isolated estimate of the effect of fine-tuning."
+  },
+  {
+   "claim": "On BEV Decision Mix every label-prior correction lowered accuracy relative to rotations alone.",
+   "page": "22",
+   "quote": "Every tested prior correction lowers overall accuracy relative to rotation averaging alone on its respective base model, even where ECE improves."
+  },
+  {
+   "claim": "A label-free stopping rule reading fewer rotations raised throughput on vLLM to 2.22 times the all-rotations rate.",
+   "page": "10",
+   "quote": "Reading two per round issues 7.3 and reaches 37.2, which is 2.22 times the all-rotations rate."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "A single prefill cannot reason; hard-tier accuracy stays low.",
+   "page": "11",
+   "quote": "One prefill sets a ceiling. The readout generates nothing, so it cannot reason."
+  },
+  {
+   "text": "The 20-option results have no intervals because only aggregates were recorded.",
+   "page": "11",
+   "quote": "The 20-option results have no intervals. Those runs record aggregates rather than per-item outcomes"
+  },
+  {
+   "text": "Intervals are over items only and do not cover seeds, host, or batch effects.",
+   "page": "11",
+   "quote": "The intervals are over items, not over runs."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order / position bias",
+  "label prior bias (e.g. Yes over No, earlier letters)",
+  "chat-template misalignment giving near-zero answer mass while answers look plausible (gpt-oss harmony format)",
+  "miscalibration not fixed by one global temperature (Granite-3.3-8B)",
+  "prior correction lowers accuracy when label marginal is extreme / on BEV Decision Mix",
+  "no reasoning ability on hard items",
+  "cached question-block reuse reproduces the previous state's decision",
+  "making options exchangeable via masking drops accuracy to chance",
+  "question-agnostic linear head fails to transfer to unseen questions"
+ ],
+ "notes_for_review": "A training-free readout (restricted next-token label probabilities, log-space averaging over cyclic option rotations, optional batch prior and temperature) on 13 frozen open models; the order-flip reduction is consistent across 11 models (sign test) but the 20-option results have no per-item intervals, and accuracy gains vanish on the few-option JevBench subset. On the larger BEV Decision Mix split the fine-tuned Nimble-9B is 2.56 points more accurate while AnyJev has lower ECE; no cross-system latency was measured, and the 2.2x speed-up is only relative to reading all rotations, not to a single prefill or other systems. The prior strength alpha was tuned against gold labels and then hurt accuracy on BEV. Internal inconsistency: Section 5/Table 10 report disjoint selection and verification of the stopping threshold, while the Limitations section says this was not done ('we did not do that here'); authors are the method's developers (Nokia)."
+}

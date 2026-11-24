@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2610.37229",
+ "title": "Decision Models as Judges for Hallucination Detection",
+ "authors": [
+  "Haozheng Liu",
+  "Zhaoqian Xue",
+  "Zhongyin Wang",
+  "Junting Mu",
+  "Zihui Ma",
+  "Shuya Feng",
+  "Lingyao Li"
+ ],
+ "date": "2026-10-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1 (Liquid AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.1-27b (Perplexity, via OpenRouter)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna (OpenAI Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "LLM evaluation / hallucination detection (LLM-as-a-judge)",
+ "tasks_benchmarks": [
+  "FAVABench",
+  "HADTest",
+  "RAGTruth",
+  "ContraDoc",
+  "ROSCOE",
+  "IF-RewardBench (English)",
+  "five binary hallucination-type tasks: factual contradiction, factual fabrication, context inconsistency, logical inconsistency, instruction inconsistency (9,852 items)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The confidence cascade of three decision models reached 84.61 BAcc on factual fabrication, 2.57 points above gpt-6-sol (95% CI 0.02 to 5.14). On FC and CI it also matched or beat gpt-6-sol at 1.2-3.3% of its cost, but it stayed 3.9 and 7.1 points below gpt-6-sol on LI and II.",
+  "page": "19",
+  "quote": "FF Peak 84.61 +1.89 [0.38, 3.45] +2.57 [0.02, 5.14]"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On instruction inconsistency the best cascade stays about 7 BAcc points below the generative judge gpt-6-sol.",
+   "page": "19",
+   "quote": "II Peak 71.80 +0.72 [-0.12, 1.60] −7.07 [-9.38, -4.85] +0.00"
+  },
+  {
+   "claim": "On logical inconsistency the best cascade defers nothing, so it equals pplx alone, 3.85 points below gpt-6-sol.",
+   "page": "19",
+   "quote": "LI Peak 73.28 +0.00 [0.00, 0.00] −3.85 [-5.89, -1.84] +0.00"
+  },
+  {
+   "claim": "Over all 9,852 instances, gpt-6-sol cost about 30.80 USD with a mean latency of about 2.1 s. pplx cost 0.21 USD at about 0.3 s.",
+   "page": "16",
+   "quote": "pplx                                0.2092         306.14"
+  },
+  {
+   "claim": "jev had the lowest ECE (0.083), and 22% of its errors were made at confidence of 0.9 or higher. gpt-6-sol made 69% of its errors at that level.",
+   "page": "7",
+   "quote": "gpt-6-sol    .157  .72           69%"
+  },
+  {
+   "claim": "Choosing deferral rates by five-fold cross-fitting kept most of the cascade gain on FF, but the interval of the difference from gpt-6-sol then included zero.",
+   "page": "19",
+   "quote": "FF Cross-fitted 84.39 +1.67 [0.19, 3.18] +2.34 [-0.22, 4.76] −0.22"
+  },
+  {
+   "claim": "On FF the best cascade used 1.29 calls per item at 3.31% of gpt-6-sol's cost.",
+   "page": "19",
+   "quote": "FF Peak 19.7 49.2 0.0717 3.31 1.29 313.0"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Context and instruction inconsistency each rely on one source dataset, and hallucination type is confounded with source.",
+   "page": "9",
+   "quote": "and instruction inconsistency each rely on a single"
+  },
+  {
+   "text": "Only one prompt design per task was used, so prompt sensitivity was not tested.",
+   "page": "9",
+   "quote": "We also use one prompt design per task, leaving"
+  },
+  {
+   "text": "Peak cascade settings are chosen on the same items they are evaluated on, so they are post-hoc maxima.",
+   "page": "19",
+   "quote": "Peaks are selected and evaluated on the same items; they are post-hoc maxima, not held-out results."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy depends strongly on hallucination type (weak on logical and instruction inconsistency)",
+  "overconfidence (calibration slope below 1 for 21 of 25 model-type pairs)",
+  "high-confidence errors (gpt-6-luna makes 47% of its errors at c>=0.9)",
+  "gpt-6-luna below 0.50 accuracy on context inconsistency at all confidence levels",
+  "misses sparse or subtle errors (single spans, replaced-sentence contradictions)",
+  "weak on multi-turn instructions (47-63% BAcc)",
+  "opposite error profiles (false negatives vs false positives) hidden by similar BAcc",
+  "overlapping errors limit ensemble gains on LI and II"
+ ],
+ "notes_for_review": "This is a multi-model comparison of five API decision models against one generative judge (gpt-6-sol) on hallucination detection, split into five binary tasks built from six public datasets. The evaluation is careful: balanced accuracy, ECE, calibration slope, conf-AUROC, paired bootstrap with Holm correction, real cost and latency, and cross-fitting for the cascade rates. Several things weaken it. Each model was run once with one prompt. Type is confounded with source dataset. Cascade members and their order were chosen on the full sample. gpt-6-sol's probabilities are self-reported, so they are not directly comparable. Single decision models trail gpt-6-sol on 3 of 5 types, and only the cascade matches or beats it on FC, FF and CI. No code link is given, and the paper has not been peer reviewed."
+}

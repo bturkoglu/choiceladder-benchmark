@@ -1,0 +1,42 @@
+{
+ "key": "arxiv_2609.39111",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "guardrail_filter",
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "DecisionBench",
+  "JevBench",
+  "ImajevBench",
+  "Banking77",
+  "PAWS",
+  "SST-5",
+  "XNLI",
+  "MS MARCO",
+  "QNLI",
+  "MASSIVE",
+  "Emotion",
+  "BoolQ",
+  "TweetEval",
+  "ToxicChat",
+  "SciQ",
+  "WinoGrande",
+  "AG News",
+  "RAGTruth",
+  "JudgeBench",
+  "SocialIQA",
+  "RouterBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

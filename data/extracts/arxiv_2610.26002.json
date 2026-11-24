@@ -1,0 +1,145 @@
+{
+ "key": "arxiv_2610.26002",
+ "title": "TimesJev: Thinking Fast on Time Series with System 1 Sufficiency",
+ "authors": [
+  "Chenghao Liu",
+  "Wei Fan",
+  "Jindong Han",
+  "Dongjie Wang",
+  "Aniket Mahanti",
+  "Pengyang Wang",
+  "Hao Liu"
+ ],
+ "date": "2026-11-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "TimesJev (+ Decider-4B), own model",
+   "access": "own",
+   "params": "unknown (frozen Decider-4B backbone + trained value-token encoder)",
+   "base_model": "Decider-4B"
+  },
+  {
+   "name": "TimesJev (+ Decider-2B), own model",
+   "access": "own",
+   "params": "unknown (frozen Decider-2B backbone + 0.54M value-token MLP)",
+   "base_model": "Decider-2B"
+  },
+  {
+   "name": "Decider-4B (Jev family, Marosi 2026)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-2B (Jev family, Marosi 2026)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "time series question answering (anomaly detection in environment, AIOps, healthcare, web; human activity classification; MCQA; true/false QA)",
+ "tasks_benchmarks": [
+  "TSQA (Time-MQA): anomaly detection (Environment, AIOps, Healthcare, Web)",
+  "TSQA human activity classification (HAR)",
+  "TSQA MCQA (Healthcare, Nature, Web, Other)",
+  "TSQA True/False QA (Healthcare, Nature, Web, Other)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding the learned compact time-series representation to frozen Decider backbones raises overall TSQA accuracy from 61.77 to 89.78 (4B) and from 53.97 to 87.02 (2B); the strongest baseline, LoRA-tuned Qwen3.5-9B, reaches 86.91.",
+  "page": "7",
+  "quote": "both model sizes, from 61.77 to 89.78 on Decider-"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Both TimesJev variants beat every baseline in overall TSQA accuracy.",
+   "page": "7",
+   "quote": "ants outperform all baselines in overall accuracy."
+  },
+  {
+   "claim": "Compared with zero-shot reasoning LLMs that write long chains of thought, TimesJev cuts latency by more than 99%.",
+   "page": "7",
+   "quote": "tency by more than 99%, a speedup of 120 to 630"
+  },
+  {
+   "claim": "Jev-family models read the answer from option probabilities instead of decoding text.",
+   "page": "7",
+   "quote": "els instead read the answer from option probabil-"
+  },
+  {
+   "claim": "Using the compact feature representation in place of raw observations lowers accuracy on all four tasks.",
+   "page": "14",
+   "quote": "also lowers accuracy on all four tasks, indicating"
+  },
+  {
+   "claim": "Removing the learned value tokens causes the largest ablation drops, which shows that numbers given only as text are not enough.",
+   "page": "14",
+   "quote": "kens causes the largest drops, ranging from 37.4%"
+  },
+  {
+   "claim": "On human activity classification, TimesJev is close to four times as accurate as zero-shot Qwen3-8B (80.0% vs 21.2%).",
+   "page": "8",
+   "quote": "TimesJev reaches nearly four times its accuracy,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The framework covers only decisions over a fixed set of candidate answers. Free-form outputs such as forecasting are not covered.",
+   "page": "9",
+   "quote": "cuses on tasks that require a decision over a fixed"
+  },
+  {
+   "text": "Features come from a fixed library, and the gates are shared across all inputs instead of adapting to each instance.",
+   "page": "9",
+   "quote": "tures from a fixed library, and the stochastic gates"
+  },
+  {
+   "text": "The model answers in one pass and gives no explanations, which some applications such as healthcare may need.",
+   "page": "9",
+   "quote": "Third, TimesJev answers in a single forward pass"
+  }
+ ],
+ "failure_modes_found": [
+  "Jev-family System 1 models are weak on raw numerical input (series as text)",
+  "accuracy falls when too many features are added (sufficiency-realizability trade-off)",
+  "many true/false questions can be answered from question text alone (decisions insensitive to series values)",
+  "zero-shot reasoning LLMs apply generic rules (IQR fences, rhythm from interleaved axes) and answer wrongly",
+  "stair activities confused with walking"
+ ],
+ "notes_for_review": "The paper puts a learned feature-selection and value-embedding adapter in front of frozen open-weight Jev-family Decider models (2B/4B) and reads the answer from option probabilities in one pass. The gains over the strongest LoRA-tuned baselines are modest (89.78 vs 86.91 overall), and the paper reports one training run (seed 42) with no confidence intervals and no option-order or calibration tests, although Decider is described as a calibrated-probability model. The headline numbers do not match across sections: the abstract says 'over 62%' better with '62.9% less inference time', while the introduction says 'more than 69%' accuracy gain and '62%' latency reduction. It is an arXiv v3 preprint and has not been peer reviewed. The authors are academics who are not affiliated with TypeSafe or with Marosi."
+}

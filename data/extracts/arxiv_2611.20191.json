@@ -1,0 +1,172 @@
+{
+ "key": "arxiv_2611.20191",
+ "title": "Do We Still Need Fine-Tuned Classifiers? Swapping Typed Decision Models into 24 ACL-Venue Papers",
+ "authors": [
+  "Marek Šuppa",
+  "Jaroslav Kopčan"
+ ],
+ "date": "2026-11-15",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "GPT-6 Luna Decisions (OpenAI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "general NLP text classification across factuality, medicine, safety, science, social media, news, law, dialogue/intent, education and security",
+ "tasks_benchmarks": [
+  "TDM-Gauntlet (46 English test sets from 23 ACL/EMNLP/NAACL/EACL 2024-2026 papers)",
+  "FENICE",
+  "PiNose",
+  "SciPrompt",
+  "XSTest",
+  "FactPICO",
+  "PRP-Graph TREC-COVID",
+  "BIORC800",
+  "CICC (MTOD, HWU64, CLINC150, ACID, ATIS)",
+  "MISMATCHED",
+  "SMARTER (HateXplain, Latent Hate, Implicit Hate)",
+  "Navigating the Unknown (CLINC150, BANKING77)",
+  "ConTempo (MATRES, TB-Dense)",
+  "Scalar Constructs",
+  "INLI",
+  "Re3-Sci edit intent",
+  "LifeTox",
+  "EZ-STANCE A/B",
+  "LegalSeg",
+  "MedReadMe",
+  "MADE",
+  "TTP mapping (TRAM, Expert, Procedures+)",
+  "Entity or Relation Embeddings (Wiki-WD, NYT-FB)",
+  "DREsS"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Prompt-only Jev matched or beat the paper's method on 12 of 46 test sets; with 500 training labels plus validation, calibration and optimized questions closed a median 72% of the gap to the paper's method, against 59% for a fine-tuned encoder and 97% for LoRA on Qwen3.8-27B.",
+  "page": "7",
+  "quote": "GPU, close a median 72% of the gap (95% in-"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With a zero-shot prompt, Jev directly replaced the paper's predictor on 12 of the 46 test sets.",
+   "page": "4",
+   "quote": "the predictor on 12 of the 46 test sets (Table 2,"
+  },
+  {
+   "claim": "The most common cause of a zero-shot shortfall was an annotation convention not stated by the label name, on 18 of 34 shortfall test sets.",
+   "page": "5",
+   "quote": "18 test sets from 12 of the 17 papers, is an annota-"
+  },
+  {
+   "claim": "Prompt-only Jev replaced none of the 5 predictors with more than 300 possible labels.",
+   "page": "4",
+   "quote": "two labels and on none of the 5 with over 300 pos-"
+  },
+  {
+   "claim": "On the same 500 labels, a fine-tuned encoder closed 59% of the gap and LoRA fine-tuning 97%, versus 72% for calibration plus optimized questions.",
+   "page": "7",
+   "quote": "terval 41–97), a fine-tuned encoder 59% and LoRA"
+  },
+  {
+   "claim": "LoRA-fine-tuned Qwen3.8-27B was more accurate than Jev's seed-0 optimized questions by 3.7 points pooled.",
+   "page": "8",
+   "quote": "LoRA-Qwen is more accurate by 3.7 points (95%"
+  },
+  {
+   "claim": "Off-the-shelf GEPA, which scores the picked label rather than fitting before scoring, closed only 35% (text) to 40% (program) of the gap.",
+   "page": "6",
+   "quote": "its text search closes a median 35% of the gap"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The 24 papers were chosen by hand and oversample likely hard cases, so outcome shares hold only for this sample.",
+   "page": "9",
+   "quote": "We chose the 24 papers by hand and included more"
+  },
+  {
+   "text": "The question search was developed over several rounds on the same eight configurations, including their test splits.",
+   "page": "9",
+   "quote": "We developed the search over several rounds"
+  },
+  {
+   "text": "No model was tested for contamination, and API outputs are non-deterministic (173 of 6,324 labels changed on repeat).",
+   "page": "10",
+   "quote": "et al., 2026), and we did not test any model for con-"
+  }
+ ],
+ "failure_modes_found": [
+  "unstated annotation conventions not captured by label names",
+  "large opaque label spaces (over 300 labels)",
+  "probabilities rounded to two decimals break conformal prediction sets",
+  "ordinal-scale compression",
+  "following option name rather than attached rubric",
+  "run-to-run label changes at low confidence on commercial APIs",
+  "large shortfalls on high-stakes tasks (medical device events, legal, hate speech)"
+ ],
+ "notes_for_review": "Swaps Jev and three other Typed Decision Models into 46 test sets from 23 published ACL-venue papers under each paper's own split and metric, with bootstrap tests, Holm correction and equivalence tests; the main comparison target is published point estimates, some on reconstructed or partial test sets. Fine-tuning (especially LoRA on Qwen3.8-27B) stays ahead; prompt-only Jev wins mostly on binary or plain-label tasks and on methods not trained on the paper's labels. The question search was developed on the test splits of the 8 chosen configurations (partly mitigated by 5 rule-selected sets), LoRA used one seed, latency was not measured, and code/data are promised but not yet released. Authors state no affiliation with any evaluated vendor; Qwen3.8-27B read via option log-probabilities came within a median 1.7 points of Clef."
+}

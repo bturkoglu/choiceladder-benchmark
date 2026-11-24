@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.35868",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "MultiDoc2Dial",
+  "ConditionalQA",
+  "MTRAG",
+  "MTRAG-UN",
+  "Natural Questions",
+  "DAPR"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

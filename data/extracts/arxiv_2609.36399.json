@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2609.36399",
+ "title": "Calibrated to Whom? Persona and Language Effects on Cultural Values in JEV",
+ "authors": [
+  "Bushra Asseri",
+  "Abdulaziz Asseri"
+ ],
+ "date": "2026-10-03",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "JEV (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "cultural values / survey-respondent simulation, multilingual (English, Arabic)",
+ "tasks_benchmarks": [
+  "Values Survey Module 2013 (VSM 2013), 24 items, six Hofstede dimensions",
+  "Saudi-minus-US difference in Hofstede country scores (reference benchmark)",
+  "Almutairi et al. (2021) Saudi VSM 2013 profile (alternative reference)",
+  "Rank test of Masoud et al. (2025)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "30",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "When the persona changed from American to Saudi, JEV's answers covered 87.1% (English) and 62.0% (Arabic) of the Hofstede Saudi-US difference along its direction, while the full difference departed from the reference by about 60% of its size in both languages.",
+  "page": "6",
+  "quote": "its Saudi–American difference covered 87.1% of"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "JEV's answers were highly repeatable across 30 identical calls (ICC 0.997 in the documented set-up).",
+   "page": "5",
+   "quote": "calls was 0.997 in the documented set-up and"
+  },
+  {
+   "claim": "Without a persona, JEV's answers lay much nearer its American than its Saudi personas (0.08 in English, 0.06 in Arabic on a 0-1 axis), but well off that axis.",
+   "page": "6",
+   "quote": "(1) personas, the default lay at 0.08 in English and"
+  },
+  {
+   "claim": "Long-term orientation came out reversed relative to Hofstede: Saudi personas scored 33.0 points lower, the largest single deviation.",
+   "page": "6",
+   "quote": "33.0 points lower on long-term orientation"
+  },
+  {
+   "claim": "The smaller national difference in Arabic was associated mainly with the language of the items (−29.5 points) rather than the framing (−3.9 points).",
+   "page": "7",
+   "quote": "Arabic item lowered the share by 29.5 points"
+  },
+  {
+   "claim": "In the documented set-up JEV was less confident in Arabic than in English, by 0.090 on average.",
+   "page": "7",
+   "quote": "in Arabic, by 0.090 on average. The gap appeared"
+  },
+  {
+   "claim": "Across eight request designs the size of the effects changed but the direction of the national difference did not.",
+   "page": "8",
+   "quote": "The set-up changed the size of the effects but"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one version of one proprietary model with non-public training was studied.",
+   "page": "10",
+   "quote": "We studied one version of one model, whose"
+  },
+  {
+   "text": "Arabic results rest on a single official translation, so item-language effects cannot be separated from its wording.",
+   "page": "10",
+   "quote": "official translation, so item-language effects cannot"
+  },
+  {
+   "text": "The analysis was exploratory and not pre-registered; other request formulations may give other effect sizes.",
+   "page": "10",
+   "quote": "was exploratory and not pre-registered, and other"
+  }
+ ],
+ "failure_modes_found": [
+  "American/Western default profile without a persona",
+  "weaker national signal in Arabic tied to item wording",
+  "reversed long-term orientation and exaggerated indulgence gap vs reference",
+  "stereotyped gender and age portrayals (age gap in masculinity larger than any national gap)",
+  "national signal diluted as persona attributes are added",
+  "lower confidence in Arabic",
+  "effect sizes depend on request format (e.g. third-person framing in Arabic moves default to 0.53)"
+ ],
+ "notes_for_review": "First audit of cultural values in a decision-only (non-generative) model, using 288,000 JEV answers across 25 persona conditions, two languages and eight request designs, at a reported cost of about US$5.50. The evidence is internally careful (constant-free measures, bootstrap CIs over matched profiles, robustness across set-ups), but the reference is Hofstede scores from unmatched samples, not human answer distributions, and there is no comparison with generative LLMs or other decision models. Authors are not vendor-affiliated; the paper is an arXiv preprint, and code and data are promised but not yet released. Calibration in the ECE sense is not measured despite the title; confidence is only compared across languages and personas."
+}

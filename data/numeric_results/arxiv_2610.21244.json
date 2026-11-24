@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2610.21244",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "TextWorld version, out-of-distribution evaluation games (valid_unseen), 24 episodes, paused mode, closed-loop",
+   "setting": "zero_shot",
+   "metric": "other:success_rate",
+   "value": 46.0,
+   "page": "36",
+   "quote": "alfworld ALFWorld (Shridhar et al., 2020), TextWorld version, paused 24 50 won (1) or not 0.46 / 0.5"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "TextWorld version, out-of-distribution evaluation games (valid_unseen), 24 episodes, paused mode, closed-loop",
+   "setting": "zero_shot",
+   "metric": "other:mean_score",
+   "value": 50.0,
+   "page": "36",
+   "quote": "alfworld ALFWorld (Shridhar et al., 2020), TextWorld version, paused 24 50 won (1) or not 0.46 / 0.5"
+  }
+ ]
+}

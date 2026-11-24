@@ -1,0 +1,16 @@
+{
+ "key": "zenodo_22995594",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2610.25553",
+ "title": "Narrow Decision Models: A System-1 Architecture for Calibrated, Typed Decisions",
+ "authors": [
+  "Carlos André Antunes",
+  "Aldry Albuquerque",
+  "Gabriel de Melo Schmith",
+  "Natã Batista",
+  "Pedro Oziel Escobar da Silva",
+  "Stefano Benko Rossi",
+  "Lingrid Dietrich Lorenz da Silva",
+  "Flávia Cristina da Costa",
+  "Thiago Bertotto",
+  "Luis Fernando Fausto"
+ ],
+ "date": "2026-10-18",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "NDM-Block (ndm-base instance)",
+   "access": "own",
+   "params": "about 313M total (110.3M trained body, 196.6M frozen embeddings, 6.38M new parameters)",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "NDM-Pair (pairwise cross-encoder arm, internal comparison)",
+   "access": "own",
+   "params": "unclear",
+   "base_model": "mmBERT-base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "legal (routing of Portuguese court communications, legal document type); also multilingual intent classification",
+ "tasks_benchmarks": [
+  "MASSIVE intents (Portuguese test split, K=4 to 60 options)",
+  "Banking77 (Portuguese test split, K=4 to 77 options)",
+  "synthetic routing over fictitious organization charts never seen in training (165 communications)",
+  "synthetic contract tests of option permutation, question isolation and slicing",
+  "real legal document type classification, 28 types, 9,092 held-out documents (labels from production LLM classifier)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 seeds per arm for block vs pair; single run elsewhere",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 9,092 held-out real legal documents the first instance agrees with the production LLM classifier on 91.2% (macro-F1 0.80, ECE 0.011) versus 90.2% (macro-F1 0.61, ECE 0.053) for TF-IDF plus logistic regression.",
+  "page": "19",
+  "quote": "it agrees with the production classifier on 91.2% of them (macro-F1 0.80, NLL 0.29, ECE 0.011), against 90.2% (macro-F1 0.61, ECE 0.053) for a TF-IDF and logistic-regression baseline"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Option-permutation, question-isolation and slicing invariances hold to rounding in a trained model, while negative controls fail by a wide margin.",
+   "page": "16",
+   "quote": "Every test stays below its tolerance: the largest difference is 1.5 × 10−5 in float32 and 3.2 × 10−7 in float64, and several are exactly zero."
+  },
+  {
+   "claim": "On fictitious organization charts never seen in training, greedy descent reaches the correct final unit in 37.6% of cases versus 15.2% for BM25.",
+   "page": "17",
+   "quote": "the pre-registered greedy descent reaches the correct final unit in 0.376 of the cases [0.297, 0.448], against 0.152 for lexical retrieval"
+  },
+  {
+   "claim": "An untrained decoder scoring options by log-likelihood (Qwen3-0.6B-Base) changes its answer in 41% of questions when options are shuffled; ndm-base does not change.",
+   "page": "17",
+   "quote": "changes its answer in 41% of the questions, and single probabilities move by up to 0.48"
+  },
+  {
+   "claim": "At equal compute (8M padded tokens, three seeds), the block architecture reaches lower NLL than the pairwise cross-encoder.",
+   "page": "18",
+   "quote": "NDM-Block reaches a lower negative log-likelihood than NDM-Pair on the selection partition, 0.819 against 1.024"
+  },
+  {
+   "claim": "Temperature scaling reduces Choice ECE from 0.188 to 0.033 on the synthetic selection partition.",
+   "page": "18",
+   "quote": "For Choice, the expected calibration error falls from 0.188 [0.160, 0.223] to 0.033 [0.033, 0.078]"
+  },
+  {
+   "claim": "On real legal documents the gain over TF-IDF is concentrated in rare document types.",
+   "page": "19",
+   "quote": "on the eleven types with 1 to 50 test documents, the mean F1 is 0.75 against 0.37"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Real-data labels come from the production LLM classifier, so the result is agreement, not accuracy against human annotation.",
+   "page": "19",
+   "quote": "The labels are those of the LLM-based classifier in production, so the measure is agreement with that classifier, not accuracy against human annotation."
+  },
+  {
+   "text": "Synthetic seed material was drafted with an LLM and not reviewed by a domain expert.",
+   "page": "16",
+   "quote": "The seed material behind the synthetic data was drafted with the help of a language model and has not yet been reviewed by a domain expert."
+  },
+  {
+   "text": "Structural invariances do not cover the content of the state; robustness to context additions is untested.",
+   "page": "21",
+   "quote": "short, natural additions to the context can flip the answers of System One models [49], and nothing in the architecture prevents it."
+  }
+ ],
+ "failure_modes_found": [
+  "temperature scaling worsens Noul calibration (ECE 0.012 to 0.030) on nearly separable synthetic data",
+  "synthetic temperature does not transfer to public datasets (NLL 0.123 to 0.232 on MASSIVE K=4)",
+  "explicit abstention option has low recall (0.25); fallback-to-parent abstention is weak (AUROC 0.68)",
+  "modest absolute accuracy on unseen charts (0.376)",
+  "accuracy declines as number of options grows (0.956 at K=4 to 0.70 at K=77)",
+  "block arm slower in wall-clock time than pair arm (213 s vs 164 s) despite lower loss at equal padded tokens",
+  "baseline decoder log-likelihood scoring is option-order sensitive (41% answer changes)"
+ ],
+ "notes_for_review": "Mainly an architecture and protocol paper: an encoder with a prefix-tree block mask and shared logical positions that makes option-order invariance and question isolation structural, verified by differential tests with negative controls. Empirical evidence is small: synthetic and public data, one GPU run of 49 minutes, plus one real-data run whose labels come from the company's own LLM classifier, compared only to TF-IDF/BM25/first-option and an internal pairwise arm; no comparison against Jev, other decision models, or a prompted generative LLM. All authors are Softplan employees evaluating their own model; 'pre-registered' refers to procedures fixed in code, not a public registry; no code or data release is stated. Compute comparison is in padded tokens and per-state milliseconds, not monetary cost."
+}

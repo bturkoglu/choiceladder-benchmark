@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.23346",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "judge_evaluator",
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Quati",
+  "JurisTCU",
+  "NormasTCU",
+  "Ulysses-RFCorpus"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

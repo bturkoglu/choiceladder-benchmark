@@ -1,0 +1,39 @@
+{
+ "key": "arxiv_2610.03935",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "simulator_of_people"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "bias_fairness",
+  "other"
+ ],
+ "benchmarks": [
+  "MMLU-Pro",
+  "GPQA",
+  "MedQA",
+  "LexGLUE",
+  "CLINC150",
+  "GoEmotions",
+  "AgentHarm",
+  "JevBench",
+  "HaluEval",
+  "TruthfulQA",
+  "LongBench",
+  "HELMET",
+  "BBQ",
+  "PRISM-Alignment",
+  "BABILong",
+  "NoLiMa",
+  "tau-bench",
+  "SocioBench"
+ ],
+ "access_main": "both",
+ "mixed_type": "better_calibration_similar_accuracy"
+}

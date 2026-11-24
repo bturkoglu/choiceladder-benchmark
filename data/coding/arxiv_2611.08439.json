@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2611.08439",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "MASSIVE",
+  "RussianSuperGLUE",
+  "RuCoLA",
+  "ruMTEB",
+  "CEDR",
+  "ru-SciBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

@@ -1,0 +1,127 @@
+{
+ "key": "zenodo_22933033",
+ "title": "Audio-Laya: การเชื่อมคุณลักษณะเสียงเข้ากับโมเดลตัดสินใจที่ผ่านการฝึกล่วงหน้าด้วยชั้นแปลงมิติ",
+ "authors": [
+  "ธนบดี นามมุงคุณ"
+ ],
+ "date": "2026-09-01",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya (convaiinnovations/laya)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Audio-Laya (own; Whisper-small.en encoder + projector + Laya)",
+   "access": "own",
+   "params": "1.84M trained (A) or 28.09M trained (B); full system unknown",
+   "base_model": "Laya + openai/whisper-small.en"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "phone-call spam screening from audio; spoken banking intent; urgency detection",
+ "tasks_benchmarks": [
+  "FTC Robocall vs HarperValleyBank spam/legitimate call classification (282 test calls)",
+  "MInDS-14 en-US train split zero-shot intent classification (563 samples, 14 classes)",
+  "Urgency-tone synthetic speech dataset (40 clips) zero-shot",
+  "AppTek Call-Center Dialogues (14 legitimate calls, false-alarm check)",
+  "Audio-to-transcript retrieval Recall@k (445 held-out segments)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 282 held-out test calls, projector-only training reached Macro F1 99.6%, projector plus decision-component tuning 100.0%, and the Whisper-ASR-then-Laya text pipeline 89.2%, but source and label are fully confounded.",
+  "page": "2",
+  "quote": "บนชุดทดสอบ 282 สาย วิธี A ซึ่งฝึกเฉพาะชั้นแปลงมิติได้ Macro F1 99.6% วิธี B ซึ่งปรับส่วนตัดสินใจร่วมด้วยได้ 100.0% ส่วนวิธี C ซึ่งถอดเสียงด้วย Whisper ก่อนส่งข้อความให้ Laya ได้ 89.2%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Because all spam calls come from FTC and all legitimate calls from Harper, the model may be classifying the audio source rather than the call type.",
+   "page": "6",
+   "quote": "โมเดลจึงอาจจำแนกแหล่งที่มาของเสียง แทนที่จะจำแนกประเภทของสาย"
+  },
+  {
+   "claim": "Direct-audio inference averaged 55.3 ms per call (A) and 70.9 ms (B) versus 762.3 ms for the ASR-then-text pipeline (C), roughly 10.8-13.8 times slower.",
+   "page": "13",
+   "quote": "เวลาอนุมานเฉลี่ยในการประเมินครั้งนี้คือ 55.3 มิลลิวินาที ต่อสายสำหรับ A, 70.9 มิลลิวินาทีสำหรับ B และ 762.3 มิลลิวินาทีสำหรับ C"
+  },
+  {
+   "claim": "On zero-shot MInDS-14 intent classification the direct-audio methods are at or below the majority-class baseline (e.g. A 8.0% vs 8.5% accuracy), while ASR-then-Laya reaches 93.6%.",
+   "page": "13",
+   "quote": "บน MInDS-14 วิธีที่ใช้เสียงโดยตรงมีความแม่นยำใกล้เคียงหรือต่ำกว่าการทายคลาสที่พบบ่อยที่สุด"
+  },
+  {
+   "claim": "On the urgency clips, method B ranks well (AUROC 99.8%) but at the default threshold detects only 9 of 20 urgent clips.",
+   "page": "14",
+   "quote": "บนชุดเสียงเร่งด่วน วิธี B ได้ AUROC 99.8% แต่เมื่อใช้เกณฑ์ตัดสินเริ่มต้นกลับตรวจพบคลิปเร่งด่วนเพียง 9 จาก 20 คลิป"
+  },
+  {
+   "claim": "Contrastive audio-transcript alignment raised transcript retrieval (Recall@1 from 0.2% to 33.3% after 10 epochs) but did not make decisions on new tasks correct.",
+   "page": "14",
+   "quote": "การค้นคืนข้อความได้ดี ขึ้นจึงยังไม่พอให้โมเดลตัดสินใจในงานใหม่ได้ถูกต้อง"
+  },
+  {
+   "claim": "The adapters are small in trained parameters: 1.84M for projector-only and 28.09M when the decision component is also tuned.",
+   "page": "15",
+   "quote": "วิธี A ฝึก พารามิเตอร์ 1.84 ล้านตัว และวิธี B ฝึก 28.09 ล้านตัว"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Data source is perfectly aligned with label in the main test set (spam = FTC, legitimate = Harper).",
+   "page": "16",
+   "quote": "สาย spam ในชุดทดสอบมาจาก FTC ทั้งหมด ส่วนสาย legitimate มาจาก Harper"
+  },
+  {
+   "text": "The 3-epoch alignment variant had its epoch count chosen after seeing results on the same 40 urgency clips, so it is exploratory only.",
+   "page": "16",
+   "quote": "วิธี 3 รอบเลือกจำนวนรอบหลังเห็นผลบนคลิปชุดเดียวกัน"
+  },
+  {
+   "text": "Every method is a single run with no repeated seeds or confidence intervals.",
+   "page": "16",
+   "quote": "แต่ละวิธีมีผลจากการรันครั้งเดียว ไม่มีการทดลองซ้ำด้วย seed ต่างกันหรือช่วงความเชื่อมั่น"
+  }
+ ],
+ "failure_modes_found": [
+  "shortcut learning: source-label confound (FTC vs Harper)",
+  "zero-shot transfer collapse to near majority-class accuracy, frequent single-class prediction (cash_deposit) on MInDS-14",
+  "high AUROC but low recall at default threshold (uncalibrated scores)",
+  "test-set-based selection of training epochs"
+ ],
+ "notes_for_review": "Single-author technical report (Thai, v1.0.2, September 2026; day not given, date set to the 1st) that bolts a frozen Whisper-small.en encoder onto the open-weights Laya typed-decision model via a trained 768-to-1024 projector. Near-perfect spam-call scores are uninformative because source and label are fully confounded, and zero-shot transfer from audio fails (at or below majority class on MInDS-14) while the ASR-then-Laya text pipeline does well, so the decision model's strength stays tied to text input. Speed advantage over ASR (about 11-14x) is real but measured on one GPU, single runs, no CIs; the only baselines are majority class and the same Laya fed transcripts. The report is unusually candid about its own weaknesses, and code (Zenodo 10.5281/zenodo.22933883) and weights (Hugging Face) are released."
+}

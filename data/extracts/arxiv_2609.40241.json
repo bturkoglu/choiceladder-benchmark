@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2609.40241",
+ "title": "Decision-Oriented Recommendation Reranking: An Empirical Study of Its Promise and Limitations",
+ "authors": [
+  "Hanjia Lyu",
+  "Yinglong Xia"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (GPT-6-Luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6-Luna"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ranking",
+  "categorical"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Amazon Reviews 2023 Movies and TV (5-core leave-last-out), 954 users",
+  "Amazon Reviews 2023 Video Games (5-core leave-last-out), 1,000 users",
+  "Amazon Reviews 2023 Books (5-core leave-last-out), 626 users",
+  "Controlled hard-candidate reranking with K in {20, 50, 100, 200} (SASRec-retrieved negatives; LightGCN cross-retriever check at K = 20)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "GPT-6-Sol (listwise generation) had the highest NDCG@10 in all 12 domain/K settings; Jev was second in 11 of 12 (e.g. Books K=20: 0.406 vs 0.444) at roughly 150-290 ms median latency versus about 1.3-9.0 s for GPT-6-Sol.",
+  "page": "8",
+  "quote": "GPT-6-Sol achieves the highest NDCG@10 in all 12 settings"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Among the two decision models, Jev beat Decisions and ranked second overall in 11 of 12 settings on NDCG@10.",
+   "page": "8",
+   "quote": "Jev consistently outperforms Decisions and achieves the second-highest NDCG@10 in 11 of the 12 settings."
+  },
+  {
+   "claim": "GPT-6-Sol had higher mean NDCG@10 than both decision models in every setting; differences were significant after Holm-Bonferroni correction for Decisions in all 12 settings and for Jev in 6 of 12.",
+   "page": "18",
+   "quote": "GPT-6-Sol achieves higher average NDCG@10 than both decision-oriented models in every setting"
+  },
+  {
+   "claim": "Gains over the SASRec retriever are not guaranteed at large candidate sets: on Movies and TV, Decisions fell below SASRec at K = 100 and 200, and Jev at K = 200.",
+   "page": "8",
+   "quote": "Decisions falls below SASRec at K = 100 and K = 200"
+  },
+  {
+   "claim": "Aggregate NDCG@10 did not change significantly across candidate permutations, but individual outcomes varied substantially; at K = 20 the mean absolute per-user change was 0.138 for Jev and 0.176 for Decisions.",
+   "page": "8",
+   "quote": "Jev and Decisions exhibit mean absolute NDCG@10 changes of 0.138 and 0.176, respectively"
+  },
+  {
+   "claim": "Median per-user latency of Jev stayed low as K grew (about 152-155 ms at K = 20 to 198-293 ms at K = 200), while GPT-6-Sol rose from about 1.27-1.55 s to 6.38-9.02 s.",
+   "page": "10",
+   "quote": "of Jev ranges from approximately 152–155 ms at K = 20 to 198–293 ms at K = 200"
+  },
+  {
+   "claim": "On the restricted user set eligible under both SASRec and LightGCN retrievers, the ranking of the two decision models reversed: Decisions beat Jev in all three domains.",
+   "page": "8",
+   "quote": "Interestingly, Decisions outperforms Jev across all three domains under both retrievers"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Because the decision systems are closed, performance differences cannot be attributed to decision-oriented specialization rather than model capacity, training data or inference design.",
+   "page": "12",
+   "quote": "cannot be attributed exclusively to decision-oriented specialization, independently of model capacity, training data, or inference"
+  },
+  {
+   "text": "Latency comparisons mix hosted API latency with local GPU timing and are not hardware-normalized.",
+   "page": "12",
+   "quote": "Hosted API measurements include network communication and provider-side processing, whereas locally executed methods are evaluated on dedicated GPU hardware."
+  },
+  {
+   "text": "All three domains come from one data source (Amazon Reviews 2023) with one task formulation.",
+   "page": "12",
+   "quote": "they share a common data source and task formulation"
+  }
+ ],
+ "failure_modes_found": [
+  "candidate-order sensitivity at the individual-user level (Hit@10 flip rates 26.8% Jev, 34.9% Decisions at K = 20)",
+  "falls below the plain SASRec retriever at large candidate sets (K = 100-200, Movies and TV)",
+  "relative ranking of the two decision models flips with the evaluation population",
+  "accuracy degrades sharply as candidate-set size grows"
+ ],
+ "notes_for_review": "Independent (non-vendor) comparison of two closed decision APIs, Jev and OpenAI Decisions, as recommendation rerankers against SASRec, DCNv2, Qwen2.5 pointwise/listwise logit readout and GPT-6 listwise generation, with paired permutation tests, bootstrap CIs and an option-order test. Neither decision model beat the strongest generative LLM; the main practical finding is lower observed latency, but monetary cost was not measured and hosted vs local latency is not comparable. The evaluation population is conditioned on the target appearing in SASRec's top 200, failed API requests are excluded, and there is a single run per setting apart from a three-run repeat used to rule out stochasticity in the order test. No code release is mentioned and the paper is an arXiv preprint."
+}

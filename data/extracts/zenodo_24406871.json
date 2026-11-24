@@ -1,0 +1,119 @@
+{
+ "key": "zenodo_24406871",
+ "title": "BlinkThink: Training-Free Calibrated Dual-Process Routing for Discrete LLM Decisions",
+ "authors": [
+  "Gabor Petnehazi"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "google/gemma-4-12B-it (prefill readout, BlinkThink)",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "gemma-4-12B-it"
+  },
+  {
+   "name": "Qwen/Qwen3.5-4B (prefill readout, BlinkThink)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "MMLU (57 subjects, K=4)",
+  "BoolQ (K=2)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On gemma-4-12B-it MMLU, routing with 28.9% escalation reached 78.9% accuracy vs 79.4% for full CoT while cutting latency 66.8% (57.80 s to 19.16 s); on Qwen3.5-4B, full cyclic prefill ensembling reached 68.4% vs 43.7% for CoT.",
+  "page": "4",
+  "quote": "BlinkThink achieves 78.9% accuracy (retaining 99.4% of CoT accuracy) while reducing latency by 66.8%–66.9%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On gemma-4-12B-it MMLU, confidence-gated routing kept 99.4% of CoT accuracy with a 66.8% latency reduction.",
+   "page": "4",
+   "quote": "BlinkThink achieves 78.9% accuracy (retaining 99.4% of CoT accuracy) while reducing latency by 66.8%–66.9%"
+  },
+  {
+   "claim": "On Qwen3.5-4B, full cyclic rotation of options raised zero-token prefill accuracy on MMLU to about 67-68%, above the CoT baseline of 43.7%.",
+   "page": "2",
+   "quote": "raises prefill accuracy on MMLU to 67.3%–68.4%"
+  },
+  {
+   "claim": "Qwen3.5-4B's top prefill prediction changes under option rotation for nearly all MMLU queries.",
+   "page": "7",
+   "quote": "flip rate: 98.7% under N = 2 and 100.0% under N = 4."
+  },
+  {
+   "claim": "Predictive margin ranks System 1 errors better than max softmax probability on Qwen3.5-4B MMLU (AUROC 0.6562 vs 0.5737).",
+   "page": "6",
+   "quote": "However, on Qwen/Qwen3.5-4B (MMLU), MSP achieves an AUROC of only 0.5737, only slightly"
+  },
+  {
+   "claim": "On BoolQ with gemma-4-12B-it, averaging the two transposed option orders raised prefill accuracy from 87.4% to 89.1%; a 4.5% flip rate was observed.",
+   "page": "7",
+   "quote": "exhibits a 4.5% flip rate between"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Full cyclic rotation grows costly for large choice sets because batch size and prompt length scale with K.",
+   "page": "8",
+   "quote": "but full cyclic rotation becomes costly on larger"
+  },
+  {
+   "text": "Temperature and threshold are tuned in-domain; transfer under distribution shift is untested.",
+   "page": "8",
+   "quote": "in-domain validation split, how well calibrated thresholds"
+  },
+  {
+   "text": "Under the 512-token cap Qwen3.5-4B CoT often runs out of tokens before answering, falling back to System 1.",
+   "page": "5",
+   "quote": "Qwen3.5-4B frequently exhausts tokens inside its"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in single-pass prefill readout",
+  "miscalibration/underconfidence when temperature is fitted on biased N=1 logits and applied to ensembles (Qwen ECE up to 0.4255)",
+  "CoT truncation under token cap in small model",
+  "MSP near-random as error detector on small model"
+ ],
+ "notes_for_review": "Training-free method: cyclic option permutations in one batched prefill pass plus margin-based gating to CoT, tested on two NF4-quantized open models with small validation sets (200-250) and single runs, no CIs. The large Qwen gains over CoT partly reflect a CoT baseline handicapped by a 512-token cap, and ensembling worsens ECE on Qwen. Minor internal inconsistencies across tables (e.g. Qwen N=2 MMLU 43.6% vs 44.50%, N=4 68.4% vs 67.30%). Single-author, non-peer-reviewed Zenodo preprint with code released; no fine-tuned or other decision-model baselines."
+}

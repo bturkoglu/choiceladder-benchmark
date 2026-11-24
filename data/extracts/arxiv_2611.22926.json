@@ -1,0 +1,132 @@
+{
+ "key": "arxiv_2611.22926",
+ "title": "When Do Typed Decision Models Work in Transportation? Evidence from Travel Choice and Traffic Signal Control",
+ "authors": [
+  "Hongyang Zhang",
+  "Boyuan Deng",
+  "Siyuan Feng",
+  "Kai Chen",
+  "Junbo Zhang"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "transportation (travel-mode choice prediction, traffic signal control)",
+ "tasks_benchmarks": [
+  "Swissmetro stated-preference mode choice (GA=0, 1,791 test records)",
+  "SUMO / SUMO-RL traffic signal control: 2way",
+  "SUMO cologne1",
+  "SUMO 2x2 grid",
+  "SUMO cologne3"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Swissmetro mode choice the typed models (Jev 0.546, GPT Decisions 0.514 top-1) fall below MNL (0.688), the best chat LLM (0.635) and even the majority-class rule (0.586).",
+  "page": "10",
+  "quote": "MNL achieves the highest top-1 accuracy, 0.688, and the best tested chat LLM, DeepSeek, achieves 0.635. Jev and GPT Decisions obtain 0.546 and 0.514, respectively, compared with a majority-class baseline of 0.586."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Attribute representation changes typed-model accuracy on the same choice problem by large margins.",
+   "page": "10",
+   "quote": "Jev reaches 0.619 under raw R0 but falls to 0.432 under bucket R3; GPT Decisions reaches 0.427 under R0 but only 0.235 under structured R1 and 0.266 under bucket R3."
+  },
+  {
+   "claim": "Option-order sensitivity depends on question framing; for Jev under the observed-choice framing the range across three orders is 17.5 points.",
+   "page": "11",
+   "quote": "For Jev under R2F1, the reported range is much larger—17.5 percentage points—showing that some input configurations are more position-sensitive than others."
+  },
+  {
+   "claim": "On the simple single-intersection scenario Jev beats MaxPressure, Greedy-queue and PPO on waiting time.",
+   "page": "12",
+   "quote": "On 2way, Jev achieves a waiting-time statistic of 3.65 s, outperforming MaxPressure (6.00 s), Greedy-queue (6.03 s), and PPO (4.16 s)."
+  },
+  {
+   "claim": "Both typed models degrade on the heterogeneous multi-intersection network cologne3, with large seed-to-seed variation.",
+   "page": "12",
+   "quote": "MP and GLM both record about 0.98 s; Jev increases to 4.76 s, and GPT Decisions to 62.83 s, with large between-seed variation."
+  },
+  {
+   "claim": "A phase-oriented state description instead of raw lane data reduces typed-model waiting time by roughly two orders of magnitude.",
+   "page": "14",
+   "quote": "For Jev, the waiting-time value falls from 296.70 s with raw input to 3.65 s with S1 input. GPT Decisions shows a similar improvement, from 409.07 s to 4.37 s."
+  },
+  {
+   "claim": "Typed models are cheaper and faster per call than the tier-matched chat LLMs in signal control.",
+   "page": "14",
+   "quote": "Across 9,720 model decisions, Jev costs approximately $0.67 and GPT Decisions $0.98."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Static evaluation uses only Swissmetro and should be extended to other choice datasets and populations.",
+   "page": "15",
+   "quote": "(i) Static decision evaluation should be expanded beyond Swissmetro to additional travel choice and transportation prediction tasks with different alternatives and populations."
+  },
+  {
+   "text": "Signal-control benchmark lacks richer network information, standardized demand and explicit coordination.",
+   "page": "15",
+   "quote": "(ii) Signal-control benchmarking should include richer network information, more standardized traffic demands and explicit coordination across intersections, particularly for complex multi-intersection networks."
+  },
+  {
+   "text": "Per-call latency advantage does not settle total control-cycle latency, since multi-intersection calls are sequential.",
+   "page": "14",
+   "quote": "The measured per-call latency establishes an advantage over chat models for individual requests, while total control-cycle latency depends on the number and timing of calls."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (framing-dependent)",
+  "question-framing sensitivity",
+  "input-representation sensitivity",
+  "near or below majority-class accuracy on observed-choice prediction",
+  "degradation and high seed variance in multi-intersection control (cologne3)",
+  "very poor control with raw lane-level state"
+ ],
+ "notes_for_review": "Applied benchmark of two closed typed decision APIs (Jev 1.14, GPT-6 Luna Decisions) against MNL, rule controllers, PPO and four low-tier chat LLMs on one choice dataset and four SUMO scenarios; the typed models lose clearly on observed-choice prediction (below the majority rule under the main F1 setting) and are mixed in control, winning on small networks and failing on cologne3. Evidence is thin statistically: three traffic seeds, mean ± SD only, no tests, single-run prediction, and multi-intersection PPO is run without the shared max-green wrapper. The conclusion that Jev's 0.639 is comparable to the best chat LLM (0.635) compares the best of several framings/orders chosen on the test set (F3, a recommendation question) with the chat model under F1, which is not like-for-like; the stated '81–100 times' waiting-time reduction is about 81–94x by Table 9, and the 20.7/38.5 pp representation ranges are computed on different bases for the two models. Speed/cost: typed models are cheaper and faster per call, but less accurate on prediction and mixed on control."
+}

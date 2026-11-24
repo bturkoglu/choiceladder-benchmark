@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.35826",
+ "results": [
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "300 test questions (balanced sample, 8-10 options), averaged over eight reordered presentations",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 86.4,
+   "page": "21",
+   "quote": "Jev 1.13 and Jev 1.14 average 86.4% and 86.0% accuracy over the reordered presentations, with ranges of 3.7 and 3.3 percentage points"
+  },
+  {
+   "model": "Jev 1.14",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "300 test questions (balanced sample, 8-10 options), averaged over eight reordered presentations",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 86.0,
+   "page": "21",
+   "quote": "Jev 1.13 and Jev 1.14 average 86.4% and 86.0% accuracy over the reordered presentations, with ranges of 3.7 and 3.3 percentage points"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "300 test questions; initially correct answers lost under reordering",
+   "setting": "zero_shot",
+   "metric": "other:initial_success_loss_pct",
+   "value": 8.7,
+   "page": "21",
+   "quote": "The additional 23 and 27 failures represent 8.7% and 10.2% of initially correct answers"
+  },
+  {
+   "model": "Jev 1.14",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "300 test questions; initially correct answers lost under reordering",
+   "setting": "zero_shot",
+   "metric": "other:initial_success_loss_pct",
+   "value": 10.2,
+   "page": "21",
+   "quote": "The additional 23 and 27 failures represent 8.7% and 10.2% of initially correct answers"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "300 test questions; unanimous subset across reordered presentations (coverage 88.3%)",
+   "setting": "zero_shot",
+   "metric": "other:unanimous_subset_accuracy",
+   "value": 91.3,
+   "page": "22",
+   "quote": "They cover 88.3% and 86.0% of questions and reach 91.3% and 91.9% accuracy"
+  },
+  {
+   "model": "Jev 1.14",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "300 test questions; unanimous subset across reordered presentations (coverage 86.0%)",
+   "setting": "zero_shot",
+   "metric": "other:unanimous_subset_accuracy",
+   "value": 91.9,
+   "page": "22",
+   "quote": "They cover 88.3% and 86.0% of questions and reach 91.3% and 91.9% accuracy"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "GPQA Diamond",
+   "subset": "all 198 questions (4 options), averaged over eight presentations",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 76.6,
+   "page": "23",
+   "quote": "Jev 1.13 and Jev 1.14 average 76.6% and 72.6% accuracy"
+  },
+  {
+   "model": "Jev 1.14",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "GPQA Diamond",
+   "subset": "all 198 questions (4 options), averaged over eight presentations",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 72.6,
+   "page": "23",
+   "quote": "Jev 1.13 and Jev 1.14 average 76.6% and 72.6% accuracy"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "GPQA Diamond",
+   "subset": "all 198 questions; initial successes lost under reordering",
+   "setting": "zero_shot",
+   "metric": "other:initial_success_loss_pct",
+   "value": 16.4,
+   "page": "23",
+   "quote": "Reordering loses 16.4% and 22.1% of their initial successes, compared with 4.1% and 7.1% under original-order repetition."
+  },
+  {
+   "model": "Jev 1.14",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "GPQA Diamond",
+   "subset": "all 198 questions; initial successes lost under reordering",
+   "setting": "zero_shot",
+   "metric": "other:initial_success_loss_pct",
+   "value": 22.1,
+   "page": "23",
+   "quote": "Reordering loses 16.4% and 22.1% of their initial successes, compared with 4.1% and 7.1% under original-order repetition."
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "key": "zenodo_22866846",
+ "title": "unclear (untitled Zenodo record: Bridge360 Metatheory Model commentary on whether Jev/System One models use ontology-based operational systems like Palantir or as recommended by Frank Coyle)",
+ "authors": [
+  "unclear"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": false,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe System One model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "general (AI governance / ontology critique)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No empirical result; the document collects LLM chat answers arguing that Jev's schema-conformance guarantee says nothing about whether the developer-chosen categories are a valid map of the domain.",
+  "page": "1",
+  "quote": "Jev guarantees that its answer conforms to the predefined schema and makes its uncertainty explicit through probabilities and confidence scores; this says nothing, by itself, about whether the schema"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Type-safe output does not imply that the chosen categories are semantically or ontologically valid.",
+   "page": "3",
+   "quote": "Type safety ≠ semantic validity ≠ ontology validity."
+  },
+  {
+   "claim": "Moving from natural-language inference to typed machine inference relocates the ontology-governance problem into schemas, types and thresholds rather than removing it.",
+   "page": "5",
+   "quote": "Replacing natural-language inference with type-safe machine inference does not eliminate the ontology-governance problem."
+  },
+  {
+   "claim": "The vendor's 'can't hallucinate' claim concerns type safety, not correspondence with reality.",
+   "page": "6",
+   "quote": "The \"can't hallucinate\" claim is a type-safety claim, not a correspondence claim"
+  },
+  {
+   "claim": "A schema-constrained model can still give confident, calibrated answers over categories that misdescribe the situation.",
+   "page": "11",
+   "quote": "So Jev cannot produce malformed errors, but it is fully capable of producing well-formed wrongness: confident, calibrated probabilities over categories that misdescribe the situation"
+  },
+  {
+   "claim": "An ontology hidden in a type schema is harder to govern than a declared ontology.",
+   "page": "10",
+   "quote": "an undeclared ontology is harder to govern than a declared one."
+  },
+  {
+   "claim": "Fast, cheap structured decisions can spread schema-level errors faster rather than reduce them.",
+   "page": "12",
+   "quote": "Cheap, fast, structured error is a scaling multiplier, not a mitigation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The author notes that mathematical expressions are in informal marked-down text and not yet in standard notation.",
+   "page": "1",
+   "quote": "Mathematical expressions here are in marked-down text format; this author has to find time in the future to replace these with the necessary standard mathematical symbolisms."
+  },
+  {
+   "text": "One LLM response flags an inconsistency in the author's cited source (Frank Doyle vs Frank Coyle).",
+   "page": "6",
+   "quote": "your Berkeley essay's title says \"Frank Doyle\" while the body says \"Frank Coyle\". Worth reconciling, and confirming which Berkeley figure and source you are actually citing."
+  }
+ ],
+ "failure_modes_found": [
+  "conceptual only (not tested): well-formed but wrong answers over poorly chosen schema categories",
+  "calibration may make category errors look more credible (conceptual)",
+  "schema-embedded ontology escapes governance/audit (conceptual)",
+  "speed and scale amplify schema-level errors (conceptual)"
+ ],
+ "notes_for_review": "This is not a decision-model study: it is a transcript of prompts to commercial chatbots (ChatGPT, Perplexity) interpreting TypeSafe's Jev blog post through the author's own Bridge360 framework, with no data, experiments or metrics. Facts about Jev (non-autoregressive parallel output, RLCD training, Choice/Score/Noul primitives, 255-choice outputs, speed claims) are second-hand from the vendor blog via LLM summaries and are unverified here. The one useful point for the survey is the conceptual distinction between schema conformance and validity of the chosen categories; the LLMs' answers shift between turns (first 'no ontology', then 'tacit ontology'), so it should be cited only as grey-literature opinion."
+}

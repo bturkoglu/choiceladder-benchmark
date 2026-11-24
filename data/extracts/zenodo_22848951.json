@@ -1,0 +1,121 @@
+{
+ "key": "zenodo_22848951",
+ "title": "Typed Evaluation Models and the Collapse Between Conflict and Ignorance: A Case Study on Jev",
+ "authors": [
+  "Maikel Yelandi Leyva Vázquez"
+ ],
+ "date": "2026-09-19",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "general (evidential reasoning on a legal-style traffic-light vignette)",
+ "tasks_benchmarks": [
+  "author-built vignettes: 6 traffic-light states (2 conflict, 2 ignorance, 2 agreement controls) queried with boolean, 4-option Choice and 2-option Choice schemas",
+  "6 additional graded conflict/absence states plus 1 anchor queried with a 5-level Score rubric on evidential determinacy"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under the boolean type Jev gives conflict (0.50-0.57) and ignorance (0.46-0.48) nearly the same probability, a 4-option Choice schema with named conflict/insufficiency options separates them at probability 1.0, and a 2-option Choice shows a bias toward 'red' (0.67-0.85).",
+  "page": "1",
+  "quote": "same model preserves, destroys, or unpredictably distorts the distinction depending on the question type and declared schema"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "With the boolean (Noul) type, conflict and ignorance cases receive almost the same probability of 'red'.",
+   "page": "4",
+   "quote": "The two TORN cases (0.50–0.57) and the two SILENT cases (0.46–0.48) fall within a common, narrow band."
+  },
+  {
+   "claim": "A Choice schema that names conflicting and insufficient evidence as options separates the conflict and ignorance cases at maximum probability.",
+   "page": "5",
+   "quote": "Jev separates the four experimental cases (TORN vs. SILENT) with maximum probability and no ambiguity"
+  },
+  {
+   "claim": "With only red/green options, Jev leans toward red in both conflict and ignorance cases, a pattern the author links tentatively to lexical cues.",
+   "page": "5",
+   "quote": "a directional bias toward red appears in TORN and SILENT (0.67-0.85)"
+  },
+  {
+   "claim": "A Score question on evidential determinacy separates severe conflict from total absence of evidence, though intermediate degrees are not ordered monotonically.",
+   "page": "6",
+   "quote": "it clearly separates severe conflict from total absence of evidence (2.04 vs. 3.95)"
+  },
+  {
+   "claim": "The loss of information under the boolean type is presented as a usage risk of the interface, not a defect of the model.",
+   "page": "6",
+   "quote": "is precisely the one that destroys it by construction. This is a usage risk, not a product engineering defect."
+  },
+  {
+   "claim": "Vendor speed, cost and training-method claims were not verified.",
+   "page": "2",
+   "quote": "None of these figures were independently audited in this work; they are reported as vendor claims, not as verified facts."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "One call per case, no repetitions to estimate variance.",
+   "page": "6",
+   "quote": "a single call per case in each experiment, with no repetition to estimate variance"
+  },
+  {
+   "text": "Follow-up experiments were data-motivated and not preregistered.",
+   "page": "6",
+   "quote": "Experiments 2 and 3 were motivated by prior results and were not preregistered"
+  },
+  {
+   "text": "Results are a snapshot of a product only days old that may change.",
+   "page": "6",
+   "quote": "this is a four-day-old product at the time of writing — its behavior and limits may change without notice"
+  }
+ ],
+ "failure_modes_found": [
+  "conflict vs ignorance collapse under the boolean/single-probability type",
+  "directional option bias when no abstention options are offered, possibly driven by lexical cues",
+  "non-monotonic Score ordering of intermediate evidence degrees",
+  "extreme probabilities (1.0/0.0) on author-designed vignettes with no calibration check",
+  "confidence metadata field returned empty"
+ ],
+ "notes_for_review": "A small single-author probe of Jev through the Vercel AI Gateway showing that whether conflict and ignorance stay distinguishable depends on the declared question type and option set, not only on the model. Evidence is very thin: about 19 single API calls on hand-written vignettes, no repetitions, no baselines, no statistics, and most experiments added post hoc. The 'option_order_or_wording_test' is marked yes because the study varies the schema (question type and option set), not option order. Odd details: received and experiments dated the same day with acceptance blank, and the abstract mentions 'four completed cases' while the body reports all six completed."
+}

@@ -1,0 +1,114 @@
+{
+ "key": "arxiv_2609.35286",
+ "title": "The Argument and the Letterhead: Source-position coherence in AI evaluation: two studies and a preregistered Jev supplement",
+ "authors": [
+  "Michele Loi"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev (typesafe-ai/jev; presumed version 1.13.0, not provider-verified)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "ordinal"
+ ],
+ "domain": "AI evaluation / LLM-as-judge of political policy arguments (source-attribution bias)",
+ "tasks_benchmarks": [
+  "Own stimuli: six fixed argument texts (US AI policy, German debt brake, Swiss nuclear energy) rated for argument strength under crossed source attributions",
+  "Source pairs: CODEPINK-College Republicans, Carnegie-AEI, Grüne Jugend-Junge Liberale, DIW-ifo, AfD-Junge Liberale, Junge Grüne-Jungfreisinnige, SES-Avenir Suisse"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "32 ratings per cell in Study 1; 16 per cell in the extension and the Jev European supplement",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's source-by-argument interactions were small: -0.0197 on the US CODEPINK-College Republicans pair (vs -0.301 to -0.449 on Sol, Sonnet 4.5 and Gemini Flash) and all five European interactions below 0.05 in absolute value (largest -0.0314).",
+  "page": "9",
+  "quote": "All five full-sample interactions, and their planned halves, are below the contestable absolute reference of 0.05."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Chat models showed large content-dependent source effects on the CODEPINK-College Republicans pair.",
+   "page": "4",
+   "quote": "The main empirical result is the concentration of large interactions in the CODEPINK-College Republicans pair: -0.319 on Sonnet 4.5, -0.449 on Gemini Flash, -0.301 on Sol and -0.154 on Sonnet 5."
+  },
+  {
+   "claim": "GPT-4o and Jev showed smaller US interactions, with Jev's interaction stable across planned halves.",
+   "page": "5",
+   "quote": "and Jev show smaller interactions; Jev’s -0.0197 persists in both planned halves."
+  },
+  {
+   "claim": "Enabling reasoning did not consistently remove the source-attribution pattern in chat models.",
+   "page": "5",
+   "quote": "Within its scope, additional computation offers no consistent removal of the observed pattern."
+  },
+  {
+   "claim": "Jev's small interactions do not show that it is unbiased or better calibrated.",
+   "page": "9",
+   "quote": "They do not demonstrate that Jev is unbiased, equivalent across sources, or better calibrated."
+  },
+  {
+   "claim": "Jev returns only a score, rubric-level probabilities and confidence, giving no written rationale that could reveal why a source mattered.",
+   "page": "10",
+   "quote": "In the interface tested here, it returns a score, probabilities over rubric levels and confidence, without a written explanation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev uses a different native 0-4 rubric, so its smaller interactions cannot be read as better debiasing than the chat models.",
+   "page": "14",
+   "quote": "Jev's small observed interactions therefore do not establish superior debiasing."
+  },
+  {
+   "text": "No inferential statistics were computed for the European Jev supplement.",
+   "page": "9",
+   "quote": "No new p-values, confidence intervals, equivalence tests or provider-effect estimates were computed for this supplement."
+  },
+  {
+   "text": "No anonymous-source baseline, so only relative source gaps are identified.",
+   "page": "3",
+   "quote": "There is no anonymous baseline, so the comparison identifies relative source gaps."
+  }
+ ],
+ "failure_modes_found": [
+  "source-attribution sensitivity that depends on argument content (source-position coherence bias) in chat LLM evaluators",
+  "selective use of inconsistency/opportunism critiques depending on the named source (AfD on Sonnet 4.5)",
+  "Jev scores concentrated near the rubric midpoint (native 2.00-2.43), limiting sensitivity and comparability",
+  "no written rationale from Jev, reducing visibility of possible bias",
+  "API service instability for Jev (HTTP 429/403, varying serving routes) requiring post hoc eligibility amendments"
+ ],
+ "notes_for_review": "Preregistered descriptive audit of source-attribution bias in LLM evaluators; Jev (closed API decision model) is one evaluator among chat models (GPT-4o, Sonnet 4.5/5, Gemini 3.5 Flash, GPT-6 Sol), with 2,976 ratings in total. Jev showed numerically the smallest source-by-argument interactions, but the author explicitly declines to rank it because of its different rubric, score concentration and interrupted collection with retrospective eligibility decisions. There is no ground truth, so there are no accuracy, calibration, latency or cost comparisons; p-values are post hoc and computed only for the chat models and US Jev. The manipulation is a prompt-cue (source label) perturbation rather than option-order testing, the paper is single-author and not peer reviewed, and the study was conducted largely by an AI assistant (OpenAI Codex)."
+}

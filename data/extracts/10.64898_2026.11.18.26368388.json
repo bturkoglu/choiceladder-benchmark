@@ -1,0 +1,139 @@
+{
+ "key": "10.64898_2026.11.18.26368388",
+ "title": "Fine-tuned encoders, generative large language models and typed decisions for classifying findings in chest CT reports: paired English-Japanese internal testing and external testing on naturally written Japanese reports",
+ "authors": [
+  "Yusuke Fukui",
+  "Sou Higashiyama",
+  "Yuhei Kawata",
+  "Yukihiro Nagatani",
+  "Harumi Iguchi",
+  "Yoshiyuki Watanabe"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0 (jev-1.14.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  },
+  {
+   "name": "Qwen typed decision (first Yes/No token probability)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "clinical (radiology report finding classification, English and Japanese)",
+ "tasks_benchmarks": [
+  "CT-RATE (18 findings, 150-report internal test)",
+  "CT-RATE-JPN (machine-translated, resident-revised, radiologist-checked Japanese)",
+  "RR-Findings (243 naturally written Japanese reports, external test)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the external Japanese test, Jev (micro-F1 0.8844) fell within the fine-tuned encoder seed range (0.8656-0.9144) and exceeded the best generative LLM (0.8564) and the Decisions API (0.8177), but encoders were clearly best internally (0.9853 English).",
+  "page": "5",
+  "quote": "Jev (0.8844, range 0.8799–0.8903) lay within the encoder seed range (mean 0.8927, range 0.8656–0.9144) and exceeded the best generative condition (0.8564, range 0.8509–0.8624) and the Decisions API (0.8177)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Fine-tuned encoders beat Jev on the internal test in both English and radiologist-checked Japanese, with CIs excluding zero.",
+   "page": "5",
+   "quote": "ModernBERT-large exceeded Jev in English (difference 0.0367, 95% CI 0.0258–0.0484), and the Japanese encoder exceeded Jev on the radiologist-checked version (0.0336, 0.0215–0.0464)."
+  },
+  {
+   "claim": "Typed (decision) versus generated output from the same model did not give a consistent advantage; the sign changed across models and test sets.",
+   "page": "6",
+   "quote": "The difference between typed and generated outputs reversed direction across models and test sets"
+  },
+  {
+   "claim": "Jev's accuracy depended strongly on per-finding thresholds fitted on development data, unlike the encoders.",
+   "page": "7",
+   "quote": "at 0.5, Jev fell by 0.0399 internally in English and by 0.1090 externally, whereas encoders changed by 0.0044 or less"
+  },
+  {
+   "claim": "Encoders were better calibrated than Jev on the external test.",
+   "page": "7",
+   "quote": "Expected calibration error was lower for encoders (external 0.0183) than for Jev (0.0968)"
+  },
+  {
+   "claim": "Jev was much faster per report than generative LLM conditions.",
+   "page": "7",
+   "quote": "Jev took about 0.17 s per report, compared with 2.0–5.7 s for Luna generation through the same type of API and 7.6–89.0 s for locally run generation"
+  },
+  {
+   "claim": "The authors attribute the benefit of typed decisions to graded probabilities that preserve ranking under shift, not to the format itself.",
+   "page": "9",
+   "quote": "Typed decisions are beneficial only when the model behind them produces graded probabilities that keep their ranking across populations."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Internal reference labels came from an automatic labeler, so internal results measure agreement with that labeler rather than clinical accuracy.",
+   "page": "10",
+   "quote": "First, internal labels were automatic, so internal results measure agreement with a labeler, not clinical accuracy."
+  },
+  {
+   "text": "The external set comes from only 27 cases without a row-to-case mapping, so external comparisons have no CIs and cannot show equivalence.",
+   "page": "10",
+   "quote": "the external set derives from 27 lung cancer cases without a row-to-case mapping, so external comparisons lack CIs and cannot establish equivalence between Jev and the encoder."
+  },
+  {
+   "text": "Public test reports may be in model pretraining data; this was not tested.",
+   "page": "10",
+   "quote": "the public test reports may have been in the models' pretraining data, which was not tested"
+  }
+ ],
+ "failure_modes_found": [
+  "strong threshold dependence of typed-decision services (Jev drops from 0.8844 to 0.7753 externally at threshold 0.5)",
+  "miscalibration under distribution shift (Jev external ECE 0.0968)",
+  "shift toward positive calls (low precision) under lower external prevalence for all non-trained conditions",
+  "Decisions API returned near-binary 0/1 probabilities and lost discrimination",
+  "Decisions API refusal on one item",
+  "run-to-run nondeterminism (0.04-2.31% of decisions changed between runs)",
+  "encoder seed instability and missed positives on sparse findings under shift"
+ ],
+ "notes_for_review": "Careful head-to-head of Jev, the OpenAI Decisions API and a Qwen log-prob readout against fine-tuned ModernBERT encoders and generative LLMs, with frozen thresholds, 3 runs/seeds, paired bootstrap CIs for 11 internal comparisons, and released code. Fine-tuned encoders win internally with ample labels; Jev's external advantage over generative LLMs relies on thresholds fitted on 450 labeled reports, and external comparisons rest on 243 reports from 27 cases with no CIs, so equivalence to the encoder is not shown. The same typed format behaved differently across services, so the result is about Jev's probability quality, not decision models in general; Jev's base model is undisclosed and pretraining contamination was acknowledged but not tested. Small single-domain study; not peer reviewed; no vendor authors; manuscript drafted with Claude assistance."
+}

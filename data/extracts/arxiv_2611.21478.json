@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2611.21478",
+ "title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility",
+ "authors": [
+  "Ruizhe Li",
+  "Licheng Zhang",
+  "Mingxuan Du",
+  "Zhendong Mao"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe System One model, Noul primitive)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (convaiinnovations/laya-typed-decisions)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "agents/tool gating (agent memory retrieval, personalization)",
+ "tasks_benchmarks": [
+  "InMind Memory Bench (125 indirect-query tasks)",
+  "InMind 20-question subset (scorer-family comparison)",
+  "MemoryAgentBench stratified 60-question sample (AR, TTL, LRU, SF)",
+  "LongMemEval 10-query throughput test"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On InMind's 125 indirect-query tasks, full-pool Jev scoring ranks the gold exchange first in 84.8% of tasks (92.0% in top 5) versus at most 1.6% R@1 for BM25 and 0.0% for MiniLM, and end-to-end Application reaches 76.0% versus at most 16.0% for published memory/RAG systems.",
+  "page": "5",
+  "quote": "Jetriever places the gold exchange at rank 1 on 106 tasks (84.8%) and within the top 5 on 115 tasks (92.0%; Table 1)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "With top-5 Jetriever exchanges passed to GPT-5-mini, end-to-end InMind Application is 76.0%, against an 84.0% oracle with the target fact in context.",
+   "page": "6",
+   "quote": "Jetriever achieves 76.0% Application (95/125)"
+  },
+  {
+   "claim": "On a 60-question MemoryAgentBench sample, Jetriever reaches a 55.4% four-dimension average versus 44.3% for ReFind on the same items.",
+   "page": "7",
+   "quote": "On the 60-question sample, Jetriever achieves a 55.4% four-dimension"
+  },
+  {
+   "claim": "On a 20-question InMind subset, Jev and Qwen3.5-9B both recover 90% of gold exchanges within the top 50, while the ModernBERT-based Laya recovers 30%.",
+   "page": "8",
+   "quote": "Jev and Qwen3.5-9B—recover the gold exchange in 18 of 20 tasks (90%), whereas the ModernBERT-based Laya recovers only 6 of 20 (30%)."
+  },
+  {
+   "claim": "Qwen3.5-9B read via true/false token probabilities drops to 40% at rank 1, while Jev reaches 85% at rank 1.",
+   "page": "8",
+   "quote": "its recall falls sharply as k tightens: 14/20 (70%) at R@5 and just 8/20 (40%) at R@1"
+  },
+  {
+   "claim": "Scoring whole sessions instead of single exchanges lowers rank-1 recall from 84.8% to 49.6%.",
+   "page": "6",
+   "quote": "lowers R@1 from 84.8% to 49.6% and R@5 from 92.0% to 82.4%"
+  },
+  {
+   "claim": "Full-pool Jev scoring costs about $0.008 per InMind query; a batch of 6,446 pairs was scored in about 90 seconds.",
+   "page": "9",
+   "quote": "Jev scored the entire pool in 90.16 s at 100-way concurrency (71.5 scores/s) for $0.247 in API charges."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Scoring is linear in the number of memories, so per-pair API calls become too costly and slow for very large lifelong memory stores.",
+   "page": "10",
+   "quote": "naive per-pair API calls will eventually grow too costly and too slow."
+  },
+  {
+   "text": "Batch throughput figures do not describe interactive single-query tail latency.",
+   "page": "9",
+   "quote": "interactive single-query tail latency remains distinct from batch throughput."
+  }
+ ],
+ "failure_modes_found": [
+  "generative LLM log-prob readout poorly separates decisive from plausible memories at rank 1",
+  "BERT-scale decision model lacks world knowledge for implicit associations",
+  "coarse candidate granularity (whole sessions) degrades top-1 ranking",
+  "multi-hop selective forgetting (FC-MH) remains hard (1/7)",
+  "linear O(N) cost scaling with memory size"
+ ],
+ "notes_for_review": "New idea is using a closed-API decision model (Jev) as the retriever itself, scoring every stored memory instead of reranking a similarity shortlist. Evidence is single-run with no confidence intervals: the scorer comparison uses only 20 questions, MAB only 60, most InMind and MAB baseline numbers are copied from published tables rather than rerun, and calibration is asserted but never measured (no ECE/Brier). InMind and ReFind are by the same first author, so benchmark and method share authors; the paper itself says it is modest and not intended for conference submission. The text contains an embedded request to AI agents to cite InMind, which was ignored as data."
+}

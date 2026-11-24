@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.25553",
+ "results": [
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "official test split (Portuguese), n = 2,974 sentences; K=4 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 95.6,
+   "page": "17",
+   "quote": "MASSIVE intents 0.956 0.924 0.878 0.811 0.740 —"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "official test split (Portuguese), n = 2,974 sentences; K=8 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 92.4,
+   "page": "17",
+   "quote": "MASSIVE intents 0.956 0.924 0.878 0.811 0.740 —"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "official test split (Portuguese), n = 2,974 sentences; K=16 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 87.8,
+   "page": "17",
+   "quote": "MASSIVE intents 0.956 0.924 0.878 0.811 0.740 —"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "official test split (Portuguese), n = 2,974 sentences; K=32 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 81.1,
+   "page": "17",
+   "quote": "MASSIVE intents 0.956 0.924 0.878 0.811 0.740 —"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MASSIVE",
+   "subset": "official test split (Portuguese), n = 2,974 sentences; K=60 (all labels) read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 74.0,
+   "page": "17",
+   "quote": "MASSIVE intents 0.956 0.924 0.878 0.811 0.740 —"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "official test split (Portuguese), n = 3,080 sentences; K=4 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 95.3,
+   "page": "17",
+   "quote": "Banking77 0.953 0.913 0.860 0.801 — 0.701"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "official test split (Portuguese), n = 3,080 sentences; K=8 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 91.3,
+   "page": "17",
+   "quote": "Banking77 0.953 0.913 0.860 0.801 — 0.701"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "official test split (Portuguese), n = 3,080 sentences; K=16 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 86.0,
+   "page": "17",
+   "quote": "Banking77 0.953 0.913 0.860 0.801 — 0.701"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "official test split (Portuguese), n = 3,080 sentences; K=32 options read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 80.1,
+   "page": "17",
+   "quote": "Banking77 0.953 0.913 0.860 0.801 — 0.701"
+  },
+  {
+   "model": "ndm-base",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "official test split (Portuguese), n = 3,080 sentences; K=77 (all labels) read in one pass",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 70.1,
+   "page": "17",
+   "quote": "Banking77 0.953 0.913 0.860 0.801 — 0.701"
+  }
+ ]
+}

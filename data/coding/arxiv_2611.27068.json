@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.27068",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "reward_signal"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "ALFWorld",
+  "WebShop",
+  "ProcessBench",
+  "MR-Ben",
+  "BIG-Bench Mistake",
+  "Who&When"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

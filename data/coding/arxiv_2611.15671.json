@@ -1,0 +1,28 @@
+{
+ "key": "arxiv_2611.15671",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "ANLI",
+  "ContractNLI",
+  "MMLU",
+  "ARC-Challenge",
+  "BoolQ",
+  "RAGTruth",
+  "When2Call",
+  "SST-5"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

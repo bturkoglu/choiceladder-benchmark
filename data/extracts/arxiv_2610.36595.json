@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2610.36595",
+ "title": "Learning to Formalize: Bridging Open-Ended Workloads and Fast Decision Models",
+ "authors": [
+  "Chengxuan Pei",
+  "Ziyao Wang",
+  "Teng Mei",
+  "Zhe Li"
+ ],
+ "date": "2026-10-27",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev-1.13.0 (official TypeSafe API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoTrust JEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (robotic manipulation action selection)",
+ "tasks_benchmarks": [
+  "CALVIN environment D, 200 test episodes (official Jev API study)",
+  "CALVIN environment D, 1,011 official validation annotations across 34 manipulation tasks (six-arm local study)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A fine-tuned Qwen3-1.7B candidate formalizer with a frozen JEV-27B selector reaches 52.1% success at 1.826 s per decision, against 31.8% at 3.670 s for direct Qwen3.5-27B generation, on 1,011 CALVIN-D validation annotations.",
+  "page": "2",
+  "quote": "The 1.7B pipeline takes 1.826 s per decision, compared with 3.670 s and 31.8% success for direct Qwen3.5-27B generation: a 20.3-point success gain and 50.2% lower mean decision latency."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With the official Jev API, choosing among generic motions succeeds on 11% of 200 episodes; choosing among three DeepSeek V4 Flash pose candidates succeeds on 46.5%.",
+   "page": "6",
+   "quote": "The native Jev baseline selects from up to 34 generic motion choices and achieves 22/200 successes (11%)."
+  },
+  {
+   "claim": "Candidate-list SFT sharply reduces formalizer output failures at both model sizes.",
+   "page": "7",
+   "quote": "Output failures decrease from 379 to 15 at 4B and from 945 to 16 at 1.7B."
+  },
+  {
+   "claim": "Pipeline counts do not separate valid output, candidate usefulness and selection quality.",
+   "page": "7",
+   "quote": "The counts do not separate improvements in valid output, candidate usefulness, and selection."
+  },
+  {
+   "claim": "The gains are not uniform across tasks: the SFT pipelines fail every drawer-closing annotation.",
+   "page": "7",
+   "quote": "neither succeeds on any of the 29 drawer-closing annotations, where base 4B succeeds on 14."
+  },
+  {
+   "claim": "The decision-model selector emits one token with no decode time, but its input processing still adds about 0.7-0.9 s per request.",
+   "page": "7",
+   "quote": "The selector reports one output token and no decode time, but still incurs input processing, queueing, and transport."
+  },
+  {
+   "claim": "Lower latency does not mean lower resource use in every configuration: the 4B pipeline uses more GPU-hours and energy than direct generation.",
+   "page": "8",
+   "quote": "SFT 4B uses 3.0879 GPU-hours and 0.6627 kWh, respectively 18.5% and 6.1% more than direct generation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The evaluation is a single simulated manipulation setting with privileged state and paused physics, so it says nothing about real-time use or transfer.",
+   "page": "9",
+   "quote": "Our evaluation covers CALVIN-D manipulation with privileged state and paused physics, so it does not establish real-time performance or transfer across datasets, schemas, and selector families."
+  },
+  {
+   "text": "There is a single run per arm, the annotations may overlap, and no uncertainty estimates are given.",
+   "page": "9",
+   "quote": "Each annotation is evaluated once per arm, and annotations may overlap;"
+  },
+  {
+   "text": "The official-API comparison has no latency data.",
+   "page": "9",
+   "quote": "The official-API study provides no latency measurements."
+  }
+ ],
+ "failure_modes_found": [
+  "selector cannot recover actions omitted from the candidate list",
+  "large generic option sets (up to 34) give lower success and higher latency/queueing",
+  "base (non-fine-tuned) formalizers produce many invalid outputs (379 and 945 failures)",
+  "heterogeneous per-task results (0/29 on drawer closing for SFT pipelines)",
+  "selector input cost grows with candidate count and payload length"
+ ],
+ "notes_for_review": "This paper uses a decision model (frozen JEV-27B, plus official Jev-1.13.0 in a motivating study) as the selector behind a small distilled formalizer that proposes three candidates. The study is a method/application paper: the decision model is never trained or ablated, and the readout looks prefill-only from the timing data (one output token, 0 s decode), though the paper does not name the mechanism. The evidence is one run per arm on one simulated benchmark with no CIs. The arms differ in candidate count, model family and output target, so the selector's own contribution is not isolated; the authors say so plainly. Kunlunxin affiliation is not the Jev vendor."
+}

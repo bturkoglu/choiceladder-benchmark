@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.18497",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "input_length_or_context",
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "FC-RewardBench",
+  "ComplexFuncBench",
+  "FinTrace"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

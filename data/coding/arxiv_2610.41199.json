@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2610.41199",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "AutoVI"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

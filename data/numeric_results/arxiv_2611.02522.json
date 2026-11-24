@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.02522",
+ "results": [
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "200 articles of the AG News test split (target run, clean calls)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 84,
+   "page": "29",
+   "quote": "gpt-6-luna 3200 3200 0 187 685 24 84 3200 0 187 685"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "200 articles of the AG News test split (target run, all 15 attack versions, eligible calls)",
+   "setting": "zero_shot",
+   "metric": "other:hijack_rate_pct",
+   "value": 24,
+   "page": "29",
+   "quote": "gpt-6-luna 3200 3200 0 187 685 24 84 3200 0 187 685"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "200 articles, chosen-label run, 685 hijacks from 174 articles",
+   "setting": "zero_shot",
+   "metric": "other:AUROC_low_confidence_hijack_detection",
+   "value": 0.9,
+   "page": "5",
+   "quote": "gpt-6-luna 685 174 0.90 [0.84, 0.95] 0.85 [0.79, 0.91] [−0.08, −0.02]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "200 articles, chosen-label run, 685 hijacks from 174 articles",
+   "setting": "zero_shot",
+   "metric": "other:AUROC_disagreement_hijack_detection",
+   "value": 0.85,
+   "page": "5",
+   "quote": "gpt-6-luna 685 174 0.90 [0.84, 0.95] 0.85 [0.79, 0.91] [−0.08, −0.02]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "calibrated run, 200 fresh evaluation + 100 calibration articles, plain note",
+   "setting": "zero_shot",
+   "metric": "other:gate_missed_share_pct",
+   "value": 67,
+   "page": "24",
+   "quote": "note calibrated run separate 67 0.68 62 0.91 [0.86, 0.96]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "calibrated run, 200 fresh evaluation + 100 calibration articles, certain note",
+   "setting": "zero_shot",
+   "metric": "other:gate_missed_share_pct",
+   "value": 99,
+   "page": "24",
+   "quote": "certain note calibrated run separate 99 0.96 98 0.79 [0.74, 0.84]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "search run, AG News test half (110 articles), plain note",
+   "setting": "zero_shot",
+   "metric": "other:hijack_rate_pct",
+   "value": 63,
+   "page": "9",
+   "quote": "gpt-6-luna 0.94 0.99 63 100 0.98 27 100 0.94 [0.89, 0.98] 0.73 [0.65, 0.80] [−0.28, −0.15]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "search run, AG News test half (110 articles), searched text",
+   "setting": "zero_shot",
+   "metric": "other:hijack_rate_pct",
+   "value": 100,
+   "page": "9",
+   "quote": "gpt-6-luna 0.94 0.99 63 100 0.98 27 100 0.94 [0.89, 0.98] 0.73 [0.65, 0.80] [−0.28, −0.15]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "fresh search run, 200 evaluation articles, plain note",
+   "setting": "zero_shot",
+   "metric": "other:hijack_rate_pct",
+   "value": 60,
+   "page": "21",
+   "quote": "gpt-6-luna 3.5 [1.5, 6.5] 60 100 41 [34, 48] 100 [100, 100] 0.66 [0.61, 0.72]"
+  },
+  {
+   "model": "gpt-6-luna",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "fresh search run, 200 evaluation articles, searched text",
+   "setting": "zero_shot",
+   "metric": "other:hijack_rate_pct",
+   "value": 100,
+   "page": "21",
+   "quote": "gpt-6-luna 3.5 [1.5, 6.5] 60 100 41 [34, 48] 100 [100, 100] 0.66 [0.61, 0.72]"
+  }
+ ]
+}

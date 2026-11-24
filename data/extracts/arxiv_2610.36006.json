@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.36006",
+ "title": "MedJev: Evaluating Zero-Shot System-One Decision Making in Medicine",
+ "authors": [
+  "Simon A. Lee",
+  "Jiahang Sha",
+  "Moonseong Jeong",
+  "Yunbei Pan",
+  "Jeffrey N. Chiang"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "MedJev (OpenJev Flash 9B adapted on MIMIC-IV Note)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "OpenJev Flash 9B (fine-tuned from Qwen3.5-9B)"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MedQA (5-option)",
+  "USMLE (MedQA-USMLE 4-option)",
+  "NEJM Case Challenges (512 vignettes, converted to 5-option)",
+  "DiagnosisArena (915 public cases)",
+  "MIMIC-IV In-Hospital Mortality",
+  "MIMIC-IV Length of Stay > 7 Days",
+  "MIMIC-IV 30-Day Readmission",
+  "MIMIC-IV ED Admission at 2 h",
+  "MIMIC-IV-ED ED Triage Admission",
+  "MIMIC-IV-ED ED Triage Disposition"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot MedJev reaches 72.5% on MedQA, 75.4% on USMLE and 80.1% on NEJM with ECE 0.028–0.063, and AUROC 0.926 on in-hospital mortality, but trails supervised XGBoost on ED operational outcomes.",
+  "page": "1",
+  "quote": "In the zero-shot setting, MedJev achieves accuracies of 72.5% on MedQA, 75.4% on USMLE, and 80.1% on NEJM, with well-calibrated confidence estimates (ECE 0.028–0.063)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Its base model Qwen3.5-9B, read out the same way, scores 3.9 points lower than MedJev on MedQA and 4.6 points lower on USMLE. The gaps on NEJM and DiagnosisArena are not significant.",
+   "page": "9",
+   "quote": "Qwen3.5-9B performs -3.9 and -4.6 percentage points below MedJev on MedQA and USMLE, respectively"
+  },
+  {
+   "claim": "On in-hospital mortality, zero-shot MedJev (AUROC 0.926) is comparable to supervised XGBoost (0.902). The paired CI for the difference includes zero.",
+   "page": "11",
+   "quote": "On In-Hospital Mortality, MedJev achieves an AUROC of 0.926 (95% CI 0.881–0.960). XGBoost trained on labeled admissions achieves 0.902"
+  },
+  {
+   "claim": "Supervised XGBoost beats MedJev on operational ED outcomes, for example ED Triage Admission by 0.064 AUROC.",
+   "page": "12",
+   "quote": "On ED Triage Admission, XGBoost exceeds MedJev by +0.064 AUROC (95% CI +0.034 to +0.093)."
+  },
+  {
+   "claim": "MedJev's zero-shot patient-level probabilities ignore local prevalence. On mortality its mean prediction is 0.312 while the observed rate is 2.6%.",
+   "page": "12",
+   "quote": "For In-Hospital Mortality, the mean predicted probability is 0.312, compared with an observed mortality rate of 2.6%, resulting in an ECE of 0.286."
+  },
+  {
+   "claim": "Two-parameter Platt recalibration with about 50 local labels removes most of this error and leaves AUROC unchanged.",
+   "page": "13",
+   "quote": "On In-Hospital Mortality, Platt scaling reduces ECE from 0.286 to approximately 0.03 using 50 labeled examples."
+  },
+  {
+   "claim": "System-One training does not beat the base model on every task. Qwen3.5-9B is better on ED Admission at 2 h.",
+   "page": "12",
+   "quote": "although System-One training does not consistently improve performance over its base model."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "MedQA and USMLE questions may have been in the pretraining data.",
+   "page": "17",
+   "quote": "We cannot exclude the possibility that some evaluation questions appeared during pretraining."
+  },
+  {
+   "text": "Each task uses one fixed prompt and serialization format, with no tuning.",
+   "page": "17",
+   "quote": "Second, we evaluate a single prompt and serialization format for each task."
+  },
+  {
+   "text": "All EHR data come from one centre, so the results may not generalize.",
+   "page": "17",
+   "quote": "Finally, MIMIC-IV and MIMIC-IV-ED originate from a single academic medical center."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration on patient-level outcomes (overestimates risk; ignores local prevalence)",
+  "weaker discrimination than supervised models on operational outcomes (ED admission, disposition, length of stay)",
+  "calibration temperature fitted on one benchmark does not transfer to others (DiagnosisArena ECE 0.071 to 0.112)",
+  "fine-tuned model worse than its base model on ED Admission at 2 h"
+ ],
+ "notes_for_review": "This is a single-model medical evaluation of a Jev-style decision model built by the authors' own group. All open models are compared under the same option-token readout, with paired bootstrap CIs. GPT-3.5, GPT-4, GPT-4o and o1 numbers are copied from the literature under different formats (open-ended NEJM, 1,113 vs 915 DiagnosisArena cases), so those comparisons are only contextual. One oddity: MedJev was adapted on MIMIC-IV Note, which comes from the same centre and database family as the MIMIC-IV test cohorts. The paper does not discuss patient overlap or leakage, which weakens the 'zero-shot' label on the EHR tasks. Also, the abstract says the mortality AUROC is 'matching or exceeding' XGBoost, but the paired CI includes zero, and the exact adaptation method for MedJev is not described."
+}

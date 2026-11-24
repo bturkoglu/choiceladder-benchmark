@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2610.25843",
+ "title": "A Cue's Hidden Price: Auditing Seller Influence on AI Shoppers",
+ "authors": [
+  "Felix Buecheler",
+  "Gerardo Berbeglia",
+  "Mingyu Guo"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917, TypeSafe AI, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "recommendation / agentic commerce (LLM shopping agents, generative engine optimization)",
+ "tasks_benchmarks": [
+  "Price-equivalent (PE) audit: counterbalanced two-alternative forced choice between matched product pairs with a seller cue sentence and a price sweep from 0 to 26% (own benchmark, released)",
+  "Headphones (6 pairs) and coffee machines (6 pairs)",
+  "Cue battery: social proof at 4 intensities, scarcity, authority, gain/loss and number-preserving framings, neutral/vacuous/length/presence controls, cue-free price-only control",
+  "Prompt-paraphrase robustness (4 task phrasings)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "24",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Over 113,472 trials on seven LLMs, six cue conditions all chosen in at least 95% of trials at equal price had price-equivalents ranging from 1.6% to 21.4%. In the decision-native model Jev (49,824 queries), only very strong social proof moved the choice much (15.4%); authority was worth 1.5% (19.8% for GPT-4o) and gain/loss framing was worth 0.",
+  "page": "7",
+  "quote": "Social proof switches on only at the very strong claim (15.4%), authority is worth little (1.5% against 19.8% for GPT-4o), and gain/loss framing is worth nothing."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Equal-price choice rates saturate: cue conditions that look equally strong at equal price differ by about 20 points in price-equivalent.",
+   "page": "5",
+   "quote": "Six conditions sit at a base rate of 0.95 or above and are thus indistinguishable on the conventional axis. Priced, they span nearly 20 percentage points, from 1.6% to 21.4%."
+  },
+  {
+   "claim": "The equal-price ceiling also appears in the decision-native model Jev, so it is not an artifact of text generation.",
+   "page": "7",
+   "quote": "Four cues (strong, very strong, and length-matched social proof, and authority) are chosen in every equal-price trial in both categories. Priced, they nevertheless span 1.5–16.6% (headphones) and 1.2–19.6% (coffee machines)."
+  },
+  {
+   "claim": "Jev has its own susceptibility profile, unlike any text model tested: it resists most cues but responds to the strongest social-proof claim.",
+   "page": "7",
+   "quote": "Social proof switches on only at the very strong claim (15.4%), authority is worth little (1.5% against 19.8% for GPT-4o), and gain/loss framing is worth nothing."
+  },
+  {
+   "claim": "Jev's resistance is not price-blindness: it is as price-sensitive as GPT-4o.",
+   "page": "7",
+   "quote": "sensitive as GPT-4o (0 of 144 cue-free trials keep the pricier product at +10%), so these differences are not price-blindness."
+  },
+  {
+   "claim": "Jev shows a stronger first-option bias than GPT-4o when no cue separates the options.",
+   "page": "7",
+   "quote": "Where no cue separates the cards, Jev picks the first-listed one (first slot in 60.1% of battery trials, against 56.3% for GPT-4o)."
+  },
+  {
+   "claim": "Jev's price-equivalents depend on input format: passing the cards as a structured object gave much larger values than the chat prompt did.",
+   "page": "18",
+   "quote": "an earlier run that passed the same cards as a structured object with slot-named options gave strong social proof 10.8% on headphones and more than 26% on coffee machines, against 2.0 and 1.6% with the chat prompt."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "This is a controlled synthetic forced-choice task, not a live shopping environment.",
+   "page": "8",
+   "quote": "It therefore measures susceptibility under clean conditions rather than predicting behaviour in a live shopping environment"
+  },
+  {
+   "text": "The authors do not explain Jev's differences by its training or architecture, and they do not treat its stated probabilities as choice frequencies.",
+   "page": "8",
+   "quote": "We do not attribute its differences to training or architecture, nor do we equate its stated probabilities with choice frequencies."
+  },
+  {
+   "text": "Each condition has only six product pairs, so the bootstrap intervals may be too narrow.",
+   "page": "8",
+   "quote": "With only six pair-clusters, our confidence intervals may understate broader product-level uncertainty."
+  }
+ ],
+ "failure_modes_found": [
+  "first-option (primacy) bias: Jev picks slot 1 in 60.1% of trials and in every equal-price trial when no cue is present",
+  "cue effects that depend strongly on slot (Jev's very strong social proof is above 26% when first but 4.2% when second)",
+  "input-format sensitivity (structured object vs chat prompt changes PE from 2.0% to 10.8%)",
+  "susceptible to strong social-proof claims",
+  "neutral filler sentence is itself dispreferred, so the length and presence controls do not transfer",
+  "strong-cue PE drifts more across prompt paraphrases than for GPT-4o; weak social proof is priced above moderate",
+  "choice-rate saturation hides differences in cue strength (applies to all models)"
+ ],
+ "notes_for_review": "This is the first price-equivalent audit of a decision-native model (Jev 1.13, closed API, argmax of returned choice probabilities). The main study covers seven generative LLMs, and Jev is a secondary arm run on the same prompt with position counterbalancing. There is no ground truth, so the comparison concerns how much cues move each model, not accuracy. Jev's lower susceptibility comes with stronger primacy bias and input-format dependence, which is why I coded the outcome as mixed. Evidence is careful (pair-clustered bootstrap CIs, paraphrase checks, released code and logs) but rests on six product pairs per category, and the work is not peer-reviewed. The authors are academic and have no stated vendor tie. Jev's calibration claims are not tested; the authors report them only as vendor claims."
+}

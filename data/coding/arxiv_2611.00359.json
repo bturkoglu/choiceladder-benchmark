@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.00359",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "adversarial_attack",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "AIHB",
+  "GoHumanize"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

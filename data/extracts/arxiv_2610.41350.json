@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2610.41350",
+ "title": "Operon-S1: a fast decision controller for long-horizon biomedical agents",
+ "authors": [
+  "Yuejie Hou",
+  "Yueyuxiao Yang",
+  "Weiting Tang",
+  "Meng Yang"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "LAYA version 0 (public laya-multilingual checkpoint, zero-shot)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "laya-multilingual (encoder)"
+  },
+  {
+   "name": "LAYA trained versions rsi-v2, rsi-v5, rsi-v6, laya-proto",
+   "access": "own",
+   "params": "322M",
+   "base_model": "laya-multilingual public checkpoint"
+  },
+  {
+   "name": "Jev 1.14.0 (hosted comparator)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating; science (biomedical analysis, wet-lab protocol troubleshooting, probe-panel design)",
+ "tasks_benchmarks": [
+  "LAB-Bench SeqQA",
+  "LAB-Bench 2 seqqa2",
+  "LAB-Bench 2 protocolqa2",
+  "BixBench-Verified-50",
+  "SciAgentArena",
+  "BiomniBench-DA",
+  "OmicsBench (public, baseline only)",
+  "synthetic bioinformatics curriculum gate split (1,517 tasks)",
+  "150 held-out probe keep-or-redesign decisions",
+  "germline target enrichment panel design"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "baseline R=1-5 rounds per benchmark; controller arms mostly single round",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "With the public LAYA checkpoint as judge, single in-loop decisions took about 0.6 s median on CPU at no request cost, cost on SeqQA fell 5.8%, and there was no measurable score change on five of six benchmarks; however, no arm met the pre-stated efficiency-plus-non-inferiority hypothesis H1, and all acting controllers lowered the seqqa2 score.",
+  "page": "1",
+  "quote": "a local decision model took over these judgements in 0.6 s at the median for an in-loop request on CPU at no request cost, with no measurable change in the agent’s score on five of six benchmarks"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The harness poses the agent's judgements as closed questions at 13 fixed points and acts only through prewritten messages that contain no answer, so the decision model can be swapped.",
+   "page": "1",
+   "quote": "poses the agent’s recurring judgements as closed questions at 13 decision points and acts only through fixed messages that never contain an answer"
+  },
+  {
+   "claim": "The pre-stated hypothesis H1 (efficiency gain on at least four of five benchmarks plus non-inferiority) held for no controller arm.",
+   "page": "7",
+   "quote": "at the data cutoff it holds for no arm: the efficiency condition held on at most two benchmarks."
+  },
+  {
+   "claim": "On seqqa2 every acting controller lost answers significantly after Holm correction, including LAYA v0 (0 gained, 10 lost).",
+   "page": "10",
+   "quote": "after Holm correction the seqqa2 losses of the rule-based controller (0 gained, 12 lost, P = 0.002)"
+  },
+  {
+   "claim": "LAYA v0 used little of the run's time and had no per-request cost.",
+   "page": "8",
+   "quote": "LAYA version 0 accounted for 0.8% to 5.2% of wall-clock time and no request cost."
+  },
+  {
+   "claim": "Retraining on labels from construction, verifiers or execution raised decision accuracy on the agent's own held-out states.",
+   "page": "13",
+   "quote": "rsi-v6 raised analysis-family accuracy on seqqa2 from 0.056 to 1.000 (+0.944 [+0.908, +0.974]; calibration error from 0.449 to 0.015; one label value)"
+  },
+  {
+   "claim": "The public checkpoint was highly option-order sensitive, and training reduced this from 37% to 6% changed answers.",
+   "page": "13",
+   "quote": "re-asked with the options in another order, the public checkpoint changed 37% [34%, 40%] of its answers"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one slow-system (agent) family was evaluated.",
+   "page": "18",
+   "quote": "The evaluation covers one slow-system family, its computational work and protocol troubleshooting."
+  },
+  {
+   "text": "The skill release was developed on seqqa2's development half, so the seqqa2 baseline may be inflated.",
+   "page": "30",
+   "quote": "r04b was developed on the seqqa2 development half, so the seqqa2 baseline of the main run may be optimistic."
+  },
+  {
+   "text": "The protocol profile was designed after seeing the main results and tuned on protocolqa2, so it is exploratory.",
+   "page": "14",
+   "quote": "The profile was designed after the protocolqa2 results of the main run were seen, and it was tuned on a development half of protocolqa2."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of the zero-shot open-weight checkpoint (37% of answers changed)",
+  "zero-shot checkpoint below the majority class and below chance on imbalanced decision labels (e.g. error class 0.164, analysis family 0.087 on benchmark states)",
+  "all acting controllers lowered seqqa2 score (synonymous-mutation and molecular-weight families)",
+  "JEV miscalibrated/weak on answer format (0.680 vs rule 0.996)",
+  "zero-shot LAYA answered protocol answer-quality questions in the wrong direction",
+  "first gate version could promote a candidate that learned only the label prior",
+  "decision-accuracy gains not shown to translate into task-score gains (trained versions not run end-to-end)"
+ ],
+ "notes_for_review": "This is a vendor paper (all authors are Genoria AI employees). It wraps a biomedical agent in a closed-question decision harness with a no-op control, six interchangeable controllers (rules, self-verification, Jev, LAYA, general LLM) and a promotion gate that requires beating a majority-class baseline, which is unusually careful work. Task-level results use only the zero-shot LAYA checkpoint: no arm met H1, all arms lost on seqqa2, H2 was not supported for Jev, and the gains from trained versions (rsi-v2/v5/v6) are shown only as decision accuracy on generated or held-out states, not as end-to-end task scores. Most controller arms ran one round, there were many logged deviations during the run (disk full, host overload, budget changes), and code and data are only 'available from Genoria AI'."
+}

@@ -1,0 +1,77 @@
+{
+ "key": "arxiv_2610.22066",
+ "results": [
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "Banking20: 300 test messages over 20 intents of a banking intent dataset [6]",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 87.0,
+   "page": "6",
+   "quote": "Jev 1.13§ 87.0 4.0 1.6 3.3 75.3 3.7 2.8 8.0 76.4 6.3 3.2 13.9 72.8 8.0 5.1 22.0 88.5 1.4 1.6 7.2 80.0 77.9 4.7 2.9 10.9"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "JevBench",
+   "subset": "139 public choice tasks (3–6 options)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 88.5,
+   "page": "6",
+   "quote": "Jev 1.13§ 87.0 4.0 1.6 3.3 75.3 3.7 2.8 8.0 76.4 6.3 3.2 13.9 72.8 8.0 5.1 22.0 88.5 1.4 1.6 7.2 80.0 77.9 4.7 2.9 10.9"
+  },
+  {
+   "model": "Prism-1 (Gemma 4 12B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "Banking20: 300 test messages over 20 intents of a banking intent dataset [6]",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.0,
+   "page": "6",
+   "quote": "Prism-1 93.0 0.0 0.0 0.0 73.4 0.0 0.0 0.0 77.2 0.0 0.0 0.0 72.4 0.0 0.0 0.0 81.3 0.0 0.0 0.0 79.5 79.5 0.0 0.0 0.0"
+  },
+  {
+   "model": "Prism-1 (Gemma 4 12B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "139 public choice tasks (3–6 options); held-out task, no JevBench training data",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 81.3,
+   "page": "6",
+   "quote": "Prism-1 93.0 0.0 0.0 0.0 73.4 0.0 0.0 0.0 77.2 0.0 0.0 0.0 72.4 0.0 0.0 0.0 81.3 0.0 0.0 0.0 79.5 79.5 0.0 0.0 0.0"
+  },
+  {
+   "model": "Prism-1 (Qwen3-8B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "Banking20: 300 test messages over 20 intents of a banking intent dataset [6]",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 93.0,
+   "page": "6",
+   "quote": "Prism-1 93.0 0.0 0.0 0.0 74.9 0.0 0.0 0.0 73.9 0.0 0.0 0.0 74.3 0.0 0.0 0.0 73.9 0.0 0.0 0.0 78.0 78.0 0.0 0.0 0.0"
+  },
+  {
+   "model": "Prism-1 (Qwen3-8B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "139 public choice tasks (3–6 options); held-out task, no JevBench training data",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 73.9,
+   "page": "6",
+   "quote": "Prism-1 93.0 0.0 0.0 0.0 74.9 0.0 0.0 0.0 73.9 0.0 0.0 0.0 74.3 0.0 0.0 0.0 73.9 0.0 0.0 0.0 78.0 78.0 0.0 0.0 0.0"
+  }
+ ]
+}

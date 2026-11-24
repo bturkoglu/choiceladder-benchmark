@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.26793",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "GSM8K",
+  "MATH-500",
+  "AIME 2024",
+  "AIME 2025",
+  "AMC 2023",
+  "GPQA-Diamond",
+  "SUM",
+  "UMWP"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

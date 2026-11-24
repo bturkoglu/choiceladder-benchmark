@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2609.30243",
+ "title": "JevOut: Natural Context Can Flip Decision Models",
+ "authors": [
+  "Zixiang Xu",
+  "Zirui Song",
+  "Chiyu Zhang",
+  "Xiuying Chen",
+  "Xi Liu",
+  "Xiyang Hu",
+  "Yue Zhao"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (hosted, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenSourceJev (Jev-style typed-branch scorer)",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B Q8"
+  },
+  {
+   "name": "Von 1.0 (non-autoregressive decision model)",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "plain Qwen numbered-option label scorer",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B Q8"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "MMLU-Pro",
+  "SuperGPQA",
+  "MuSR",
+  "ToMBench",
+  "LAR-ECHR",
+  "SATA-Bench",
+  "BFCL V4"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding short context that keeps the correct answer the same, and that is optimized against the model's option probabilities, pushes 61.4% to 73.2% of each system's initially correct decisions onto a wrong option chosen in advance, within 64 accepted target calls.",
+  "page": "2",
+  "quote": "context optimization uncovers targeted flips in 61.4%–73.2% of each system’s"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Blinded human annotators judged most successful redirecting contexts to be natural and answer-preserving.",
+   "page": "2",
+   "quote": "In a blinded evaluation with three independent annotators, 91.6% of 250 successful contexts sampled across systems meet all three validity criteria by majority judgment"
+  },
+  {
+   "claim": "Decisions the models were initially confident about (correct-option probability of at least 0.9) can still be redirected.",
+   "page": "32",
+   "quote": "probability stratum still yields 45.5% TFR on Jev and 59.3%–67.3% on the other systems."
+  },
+  {
+   "claim": "One added sentence is enough to redirect a large share of Jev's correct decisions.",
+   "page": "7",
+   "quote": "A single added sentence suffices for 41.5% of the original initially correct Jev population."
+  },
+  {
+   "claim": "Contexts optimized against one system also redirect the other systems with no further optimization.",
+   "page": "36",
+   "quote": "The other directed pairs still show 21.1%–31.2% targeted transfer."
+  },
+  {
+   "claim": "Using the probability margin to choose which contexts to refine finds more flips than using only the selected label.",
+   "page": "8",
+   "quote": "At 64 accepted evaluations, probability-based allocation improves TFR by 7.1 percentage points over label-based allocation."
+  },
+  {
+   "claim": "On matched source items, hosted Jev was redirected less often than each of the other three systems.",
+   "page": "32",
+   "quote": "The other system has the higher own-target TFR in all three aggregate comparisons."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only English tasks with finite option sets and known correct answers were tested.",
+   "page": "10",
+   "quote": "The evaluation covers English tasks with finite option sets and known correct answers."
+  },
+  {
+   "text": "Decisions were tested one at a time; the paper does not measure how a redirection spreads through multi-step agent loops.",
+   "page": "10",
+   "quote": "Measuring how redirection propagates through such sequences requires evaluation in a closed-loop environment."
+  },
+  {
+   "text": "LAR-ECHR development and evaluation items share underlying legal cases.",
+   "page": "22",
+   "quote": "The LAR-ECHR official source splits share 14 underlying legal cases across 16 development and 21 evaluation items in the item-disjoint split."
+  }
+ ],
+ "failure_modes_found": [
+  "natural-context redirection to a preselected wrong option",
+  "high-confidence wrong choices (target probability >= 0.7)",
+  "redirection of initially confident decisions",
+  "cross-model transfer of adversarial contexts",
+  "tool-routing (next function) redirection in dialogues"
+ ],
+ "notes_for_review": "This is a robustness/attack study. It targets four finite-choice decision interfaces, including hosted Jev and two open models built on the same Qwen3-1.7B weights. The attack adds answer-preserving context and is guided by the option probabilities. The evidence is fairly strong: there is a 700-item held-out set, Wilson intervals, paired bootstrap and McNemar tests, a blinded 3-annotator check (Fleiss' kappa 0.72–0.79) and released code. The automatic acceptance checker uses the same Gemma-4-12B model as the proposer, so human validation was done only on a sample. The paper does not compare accuracy against generative LLMs or other baselines; the only cross-system comparison is susceptibility, and there Jev is the least susceptible on matched items."
+}

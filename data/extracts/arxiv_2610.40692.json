@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2610.40692",
+ "title": "CausalGrade: Evidence-Guided Causal Graph Scoring with Jev",
+ "authors": [
+  "Jiangming Zhong",
+  "Jiawei Zhu",
+  "Guanting Wu",
+  "Qiaoxi Cai",
+  "Wanyi Chen",
+  "Jiale Li"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe, via Noul probability interface)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "science (causal discovery / causal graph evaluation)",
+ "tasks_benchmarks": [
+  "Score-vs-SHD2 correlation on 300 synthetic datasets (PC, GES, DirectLiNGAM, NOTEARS outputs; 5 variable counts, 4 sample sizes, 15 mechanisms)",
+  "Candidate graph selection on 500 synthetic datasets (10 variables, 1000 samples, 6 graph families)",
+  "Graph selection on Light (causal chambers light tunnel, 400 subsamples)",
+  "Graph selection on Sachs cell-signaling data (200 subsamples)",
+  "Input ablation (without statistical report / without CDFM probabilities)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 500 synthetic graph-selection tasks, the Jev-based score picks the best candidate 54.4% of the time, against 19.6% for CDFM edge probabilities and 48.4% for the Self-Compatibility metric κG.",
+  "page": "5",
+  "quote": "Across the 500 synthetic tasks, CausalGrade records 272 hits, achieving a hit rate of 54.4%. This exceeds the 19.6% achieved by CDFM and the 48.4% achieved by κG by 34.8 and 6.0 percentage points, respectively."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The Jev-based score correlates more strongly with structural error than the CDFM score for all four discovery algorithms.",
+   "page": "5",
+   "quote": "The correlations for PC, GES, DirectLiNGAM, and NOTEARS are −0.763, −0.704, −0.523, and −0.762, respectively, all stronger than those of CDFM."
+  },
+  {
+   "claim": "Stratified by algorithm and variable count, the Jev-based score beats CDFM in 14 of 20 combinations.",
+   "page": "5",
+   "quote": "with stronger correlations than CDFM in 14 combinations."
+  },
+  {
+   "claim": "On the Light real-world system the score selects the best candidate in 96.75% of tasks, against 0% for CDFM and 78.0% for κG.",
+   "page": "5",
+   "quote": "the 400 Light tasks, achieving a hit rate of 96.75%, compared with 0% for CDFM and 78.0% for κG"
+  },
+  {
+   "claim": "On Sachs the margin over κG is small: 66.5% against 63.5%.",
+   "page": "5",
+   "quote": "Sachs tasks, CausalGrade records 133 hits, achieving 66.5%, compared with 1.0% for CDFM and 63.5% for κG"
+  },
+  {
+   "claim": "Most of the gain comes from the hand-built statistical report: without it the hit rate falls to 18.8%, while removing the CDFM probabilities barely changes it.",
+   "page": "5",
+   "quote": "Removing the statistical report gives 6.140 and 18.8%, respectively; removing the CDFM probabilities gives 2.102 and 53.8%."
+  },
+  {
+   "claim": "Bootstrap 95% intervals for the two ablation loss reductions exclude zero.",
+   "page": "5",
+   "quote": "the 95% intervals for these loss reductions are [3.778,4.936] and [0.108,0.538], respectively."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Candidates come from thresholding one CDFM output, so the selection results mix sparsity selection with real structural discrimination.",
+   "page": "4",
+   "quote": "The selection results therefore do not yet separate the contribution of sparsity selection from that of discriminating specific connections and directions."
+  },
+  {
+   "text": "The ablations cannot show which diagnostics matter or whether the gain comes from the information itself or from how Jev uses the input layout.",
+   "page": "5",
+   "quote": "the current ablations cannot determine which diagnostics play the main role, nor can they distinguish whether the gains arise from the additional diagnostic information or from how Jev uses the organization of its inputs."
+  },
+  {
+   "text": "The score favours sparse graphs, so true edges may be dropped and part of the improvement may come from sparsification.",
+   "page": "6",
+   "quote": "may therefore lead to the removal of true edges, with part of the improvement in structural error arising from sparsification."
+  }
+ ],
+ "failure_modes_found": [
+  "bias toward sparse graphs (an edge is removed whenever Q < 0.5)",
+  "heavy dependence on the hand-built statistical report (hit rate 18.8% without it, below κG)",
+  "possible confound between sparsity and structural discrimination in candidate design"
+ ],
+ "notes_for_review": "This paper uses Jev as a black-box yes/no probability judge for 'Is Xi a direct cause of Xj?' questions, given a statistical report and CDFM edge probabilities. It then scores graphs by their expected agreement with those judgments. The results are consistently better than CDFM and somewhat better than κG, but no other LLM, log-prob readout or simple non-LLM fusion of the same statistics is tested as a baseline, so the specific value of Jev is not isolated. Each dataset gets one Jev run, there are no seed or wording-robustness checks, and contamination is not considered even though Sachs is a well-known dataset. The authors are not affiliated with the vendor, but the paper has not been peer reviewed and no code is released."
+}

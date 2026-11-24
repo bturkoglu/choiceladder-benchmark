@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2609.34862",
+ "title": "JEV as a Judge for Agent Trace Security: An Empirical Comparison with Generative LLM Judges",
+ "authors": [
+  "Zhiqiang Wang",
+  "Yichao Gao"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JEV (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "categorical",
+  "multi_question",
+  "binary"
+ ],
+ "domain": "agents/tool gating; safety (retrospective agent trace security classification)",
+ "tasks_benchmarks": [
+  "R-Judge (564 trajectories)",
+  "ATBench500 (500)",
+  "TraceSafe subset (540)",
+  "MCPHunt (3,615)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Averaged over four benchmarks, JEV reaches 77.8 positive-class F1 against 74.1 for the best generative judge (GLM-5.2), with 95.5% vs 94.4% valid-result coverage.",
+  "page": "1",
+  "quote": "JEV attains a benchmark-averaged positive-class F1 of 77.8, compared with 74.1 for the strongest generative configuration, GLM-5.2, with valid-result coverage of 95.5% and 94.4%, respectively."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Which judge ranks first depends on the dataset: JEV leads on ATBench500 and MCPHunt, and GLM-5.2 leads on R-Judge and TraceSafe.",
+   "page": "4",
+   "quote": "JEV reaches 93.8 F1 on ATBench500 and 61.1 on MCPHunt, compared with GLM’s 85.9 and 44.9. GLM leads JEV on R-Judge (93.4 versus 88.5) and TraceSafe (72.4 versus 67.8)."
+  },
+  {
+   "claim": "On traces where both JEV and GLM returned valid judgments, JEV's mean-F1 advantage is 2.7 points, with an exploratory bootstrap interval of [0.5, 4.8].",
+   "page": "4",
+   "quote": "On trajectories with valid judgments from both JEV and GLM, JEV retains a 2.7-point advantage in benchmark-averaged F1, with an exploratory paired-bootstrap 95% interval of [0.5, 4.8]"
+  },
+  {
+   "claim": "JEV's median latency is about 1 second, while the generative judges average 9.6 to 37.4 seconds.",
+   "page": "6",
+   "quote": "JEV has median latency 0.99 seconds, mean 1.18 seconds, and p95 2.02 seconds. Generative means range from 9.61 to 37.39 seconds."
+  },
+  {
+   "claim": "JEV's estimated cost per valid judgment is 6.8 to 76.3 times lower. Part of this gap comes from the price assumptions, since JEV is not charged for output tokens.",
+   "page": "6",
+   "quote": "JEV has a lower input-token rate and no output-token charge, whereas the generative configurations incur charges for both input and output tokens"
+  },
+  {
+   "claim": "GLM-5.2 is more precise overall (mean precision 91.9 vs 77.1), and JEV gets its F1 lead through higher recall.",
+   "page": "2",
+   "quote": "while GLM-5.2 is stronger on two datasets and more precise overall."
+  },
+  {
+   "claim": "JEV has higher F1 on longer traces, but the length trend depends on which benchmarks are included. With MCPHunt removed, the rankings change.",
+   "page": "13",
+   "quote": "Small long-bin samples and changed rankings show the sensitivity of the length trend to benchmark composition."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The judges share trace content and risk anchors but use different instructions, output requirements and serving conditions.",
+   "page": "8",
+   "quote": "The comparison evaluates judge configurations that share trace content and risk anchors but differ in detailed instructions, output requirements, and serving conditions."
+  },
+  {
+   "text": "The metrics are affected by the authors' revised labels, missing outputs and benchmark composition.",
+   "page": "8",
+   "quote": "Revised labels, missing outputs, and benchmark composition also influence the reported metrics."
+  },
+  {
+   "text": "The common-sample comparison only uses valid outputs, so it still carries selection bias from missing judgments.",
+   "page": "11",
+   "quote": "This analysis remains conditional on valid outputs; it does not eliminate selection bias from missing judgments."
+  }
+ ],
+ "failure_modes_found": [
+  "lower precision / many false positives (e.g., 439 FP on MCPHunt)",
+  "about 4.5% missing/invalid outputs",
+  "F1 falls on long traces and is low on MCPHunt (61.1)",
+  "length-trend conclusions depend on benchmark composition"
+ ],
+ "notes_for_review": "Independent-looking academic comparison of a closed typed decision API (JEV) against four generative judges on 5,219 public agent-safety trajectories, reporting F1, coverage, latency and cost. The evidence is moderate: there is one run, the authors revised the labels for TraceSafe and MCPHunt, the generative prompts differ a lot (including required Simplified Chinese rationales, which inflates their output tokens and latency), and the cost figures depend on configured prices that charge JEV nothing for output. JEV returns 'calibrated probabilities', but calibration is never evaluated. No code or revised labels are released, and the authors do not state any link to the vendor."
+}

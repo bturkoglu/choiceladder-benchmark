@@ -1,0 +1,22 @@
+{
+ "key": "https:__openalex.org_W7214565461",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "SST-2",
+  "AG News"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

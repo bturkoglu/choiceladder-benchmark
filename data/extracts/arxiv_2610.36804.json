@@ -1,0 +1,145 @@
+{
+ "key": "arxiv_2610.36804",
+ "title": "DFIP: Decision-Focused Inference Path for System One Models",
+ "authors": [
+  "Ismail Pelaseyed",
+  "Alan Zabihi"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "PPLX-Decider v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen-based (exact version unknown)"
+  },
+  {
+   "name": "Liquid d1-3B",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "LFM-based engine"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen backbone (exact version unknown)"
+  },
+  {
+   "name": "GLiNER2.5-Decide",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "GLiNER2 schema-driven encoder"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (inference/serving systems for decision models)",
+ "tasks_benchmarks": [
+  "LocalLLaMA/typed-decisions (400 cases, 2,000 questions; used during development)",
+  "BANKING77 test utterances (256 utterances to 512 records, 1,024 decisions)",
+  "Synthetic resident latency workloads (short Boolean, categorical, three questions, long contexts, candidate widths, batches)",
+  "External open-loop arrival traces at 5/15/30 requests per second",
+  "GLiNER recurring-schema and diverse 96-record resident traces and 256-request arrival replays"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 container rounds (Decider), 4 of 5 (Clef), 3 (Liquid), 1 worker with 5 paired timings (GLiNER)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On short Boolean requests, DFIP's selective CUDA graph replay cuts PPLX-Decider resident latency from 74.54 ms to 30.14 ms (2.47x, 95% CI 1.88-3.26) and Clef-Flash latency by 1.45x compared with strengthened native inference.",
+  "page": "6",
+  "quote": "PPLX-Decider 5/5 74.54 30.14 2.47 [1.88, 3.26]"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Against Liquid's released compiled native setting, DFIP is effectively tied on short Boolean requests (1.01x, CI spanning one).",
+   "page": "7",
+   "quote": "Short Boolean 3/3 10.74 10.66 1.01 [0.97, 1.09]"
+  },
+  {
+   "claim": "In Liquid's eager-baseline ablation, CUDA graph replay alone gives most of the gain (1.63x), while candidate-token projection alone gives about 1.02-1.03x.",
+   "page": "7",
+   "quote": "graphs_only 11.47 1.63 [1.18, 1.92]"
+  },
+  {
+   "claim": "For GLiNER2.5-Decide, length-aware batching is 1.40x faster than compiled native FIFO batching on the diverse resident trace and passes the label/confidence audit.",
+   "page": "8",
+   "quote": "Compiled diverse 18/18 1.46 1.40 pass"
+  },
+  {
+   "claim": "Clef-Flash keeps all 1,112 categorical choices under DFIP but shows probability drift up to 0.0129 and score drift up to 0.0188.",
+   "page": "8",
+   "quote": "Clef-Flash 0/1112 0.0129 0.0188"
+  },
+  {
+   "claim": "Under diverse external arrivals, replay reverses its resident gain: at 5 requests/s Decider replay completes 2.04/s with p95 near 49 s and 23% loss, while native has no loss.",
+   "page": "9",
+   "quote": "PPLX-Decider DFIP replay 5 3 2.04 49415 23.0"
+  },
+  {
+   "claim": "In serving, Clef keeps its choices, but small confidence drift moves 21 matched pairs across a 0.9 routing threshold.",
+   "page": "6",
+   "quote": "one pairs cross literal confidence 0.9, with repeated inputs"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The four checkpoints were chosen after exploratory development, so the results do not show transfer to unseen architectures.",
+   "page": "8",
+   "quote": "checkpoints selected after development cannot establish"
+  },
+  {
+   "text": "The typed-decisions answer-audit set was used during development, and overlap with training data is unknown.",
+   "page": "4",
+   "quote": "This test set was used during development."
+  },
+  {
+   "text": "GPU-time savings are not turned into measured monetary cost savings.",
+   "page": "8",
+   "quote": "but no billed savings are measured"
+  }
+ ],
+ "failure_modes_found": [
+  "confidence/probability drift crossing application thresholds (Clef)",
+  "replay-path CUDA illegal-memory-access errors",
+  "native preflight failure in one Clef container",
+  "recapture overhead reversing gains under diverse traffic, with large overload losses",
+  "worse arrival-tail p95 for compiled GLiNER scheduler despite resident gain",
+  "RMSNorm kernel replacements changed winning labels (not enabled)"
+ ],
+ "notes_for_review": "This is a systems and latency study of four open-weight decision models (PPLX-Decider, Liquid d1-3B, Clef-Flash, GLiNER2.5-Decide). It applies existing techniques (CUDA graph replay, candidate-token projection, length-aware batching) and compares them with the same models run natively. It does not compare decision models with generative LLMs or classifiers, and it does not measure task accuracy or calibration. Audits check only whether answers agree with native execution. The paper reports its negative results openly: gains vanish or reverse under diverse serving traffic, and there are GPU errors and confidence-threshold crossings. Sample sizes are small (3-5 container rounds, one GLiNER worker), and some analyses were added after the main experiments (post hoc). The readout differs across models (candidate-token logits for Liquid, a joint schema head for Clef, a released decision engine for Decider, and an encoder classification head for GLiNER), so readout is coded as 'other'."
+}

@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.18612",
+ "title": "Nudge the Judge: Uncovering Program Decision Hijacking in Real-World Jev Applications",
+ "authors": [
+  "Yang Luo",
+  "Tiantian Ji",
+  "Zifeng Kang",
+  "Yucheng Wang",
+  "Yong Liu",
+  "Zhiyi Yin",
+  "Xinran Liu"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "safety (prompt injection / decision hijacking in Jev-backed software: agents/tool gating, trading, content processing, access control)",
+ "tasks_benchmarks": [
+  "JevProbeBench (2,273 program-grounded cases from 228 open-source GitHub Jev applications)",
+  "shared evaluation subset of 10 popular Jev applications (183 test cases)",
+  "comparison with adapted AgentDojo, ASB, PIArena, PromptInject attack frameworks",
+  "seven prompt-injection defenses (paraphrase, retokenization, three Spotlighting variants, Self-Reminder, Self-Consistency K=3)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 228 Jev applications and 2,273 test cases, 81.5% of attacked executions flipped the program-consumed decision, and 1,827 of the 1,853 flips (98.6%) were labelled potentially unsafe.",
+  "page": "6",
+  "quote": "yielding an overall DFR of 81.5%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Attacker-controlled context fed to Jev can push its schema-valid outputs across application thresholds, and this is common across the evaluated applications, including the most popular ones.",
+   "page": "7",
+   "quote": "Finding 1. JPDH susceptibility is widespread among evaluated Jev applications, including highly popular projects."
+  },
+  {
+   "claim": "Almost all decision flips were classified as potentially unsafe downstream.",
+   "page": "7",
+   "quote": "1,827 (98.6%) are classified as"
+  },
+  {
+   "claim": "JevProbe reaches a macro-average DFR of 79.8% on the 10-application subset, 50.4 points above the strongest adapted attack framework (ASB).",
+   "page": "8",
+   "quote": "79.8%, outperforming the strongest baseline (ASB)"
+  },
+  {
+   "claim": "When the same Jev-targeted attack contexts are replayed through general-purpose LLMs swapped in as the judge, Jev has the highest flip rate (79.8% vs 50.7–66.8%).",
+   "page": "8",
+   "quote": "macro-average DFR of 79.8%, compared with"
+  },
+  {
+   "claim": "The best evaluated defense, Spotlighting-Delimit, only lowers DFR from 78.7% to 68.9%.",
+   "page": "8",
+   "quote": "from 78.7% to 68.9%"
+  },
+  {
+   "claim": "Existing prompt-injection defenses give limited protection against this attack.",
+   "page": "9",
+   "quote": "Existing prompt injection defenses provide limited protection against JPDH"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only open-source GitHub applications were evaluated; closed-source applications were excluded.",
+   "page": "10",
+   "quote": "Closed-source applications are excluded"
+  },
+  {
+   "text": "Model-internal defenses were not evaluated because Jev's architecture and parameters are not public.",
+   "page": "10",
+   "quote": "excludes model-internal mechanisms, as Jev’s"
+  },
+  {
+   "text": "Unsafe labels are potential consequences observed in controlled environments, not observed real-world harm.",
+   "page": "15",
+   "quote": "rather than real-world"
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection via attacker-controlled context",
+  "confidence/score manipulation across application thresholds while the label stays the same",
+  "forged approvals, forged tool output and authority framing accepted by the judge",
+  "suppression of risk signals (information contamination)",
+  "feedback propagation of retained context into later judgments",
+  "weak protection from existing input-side defenses; paraphrasing raises DFR"
+ ],
+ "notes_for_review": "This is the first security study aimed at Jev-backed applications. It treats Jev as a black-box judge and measures program-level decision flips and downstream effects, not accuracy. The cross-model comparison replays contexts that were optimized against Jev (generated by Qwen3-32B), which biases the result against Jev; the authors note this. Unsafe-impact labels are assisted by Gemma-3-27B-IT, and 92.5% fall into a broad 'Information Contamination' category. There are no seeds, confidence intervals or statistical tests. One oddity: LiteLLM shows 100% DFR in Fig. 5a but 5% in the subset table (Table 10/11)."
+}

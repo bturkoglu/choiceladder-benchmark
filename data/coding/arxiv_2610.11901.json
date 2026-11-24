@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2610.11901",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "multilingual_drop",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "VAST",
+  "ZS-CSD"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

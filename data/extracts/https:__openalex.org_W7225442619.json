@@ -1,0 +1,131 @@
+{
+ "key": "https:__openalex.org_W7225442619",
+ "title": "Propose, then judge: a small calibrated decision model versus large language model judges for multilingual slot filling",
+ "authors": [
+  "Christophe Cruz",
+  "Hussam Ghanem",
+  "Hocine Cherifi"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya multilingual checkpoint (zero-shot, C1)",
+   "access": "open_weights",
+   "params": "0.32B encoder (under 0.5B total)",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Laya fine-tuned with log score (C2) and with option-list augmentation (C3 v1/v2)",
+   "access": "own",
+   "params": "0.32B encoder (under 0.5B total)",
+   "base_model": "Laya multilingual (mmBERT-base)"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "task-oriented dialogue slot filling (multilingual, English and French)",
+ "tasks_benchmarks": [
+  "MultiATIS++ (EN, FR)",
+  "MTOP (EN, FR)",
+  "Multi3WOZ (EN, FR)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 seeds (C0, C1, C2, LLM judges), 5 seeds (C3); paired tests on seed 13 only",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With oracle candidates the fine-tuned Laya judge reaches test slot F1 0.92–0.95 versus 0.38–0.84 for the best open-weight LLM judge (27–180B), and all 72 paired F1 and false-positive comparisons favour it.",
+  "page": "3",
+  "quote": "With oracle candidates, the fine-tuned judge reaches a test slot F1 of 0.92–0.95, against 0.38–0.84 for the best large model, and all 72 paired comparisons of F1 and false positives favour it."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Most of the accuracy gap comes from abstention: LLM judges fill 15–21% of unexpressed slots on MultiATIS++ versus 0.4–0.5% for the fine-tuned judge.",
+   "page": "3",
+   "quote": "large models fill 15–21% of the slots that the user did not express on MultiATIS++, against 0.4–0.5% for the fine-tuned judge."
+  },
+  {
+   "claim": "The fine-tuned judge is 3 to 6 times faster per request and needs only a fraction of one GPU.",
+   "page": "3",
+   "quote": "Per request, it is 3 to 6 times faster, on a fraction of one GPU."
+  },
+  {
+   "claim": "After temperature scaling the small judge has 3 to 40 times lower AURC and decides 39–100% of requests at a 5% risk target.",
+   "page": "3",
+   "quote": "its confidences rank its errors far better, with an area under the risk–coverage curve 3 to 40 times lower; at a 5% risk it decides 39–100% of the requests without asking"
+  },
+  {
+   "claim": "A fine-tuned BIO tagger alone beats the whole proposer–judge pipeline when slot values are literal spans of the utterance.",
+   "page": "3",
+   "quote": "when slot values are literal spans of the utterance, the tagger alone outperforms the whole pipeline with our proposers (F1 0.83–0.95 against 0.63–0.83)"
+  },
+  {
+   "claim": "Zero-shot Laya is not usable as a slot judge; fine-tuning is required.",
+   "page": "14",
+   "quote": "Zero-shot, Laya is not a usable slot judge: its F1 is 0.025 in the grid setting and 0.275 with real candidates"
+  },
+  {
+   "claim": "Option-list augmentation improves robustness only when it mimics the confusions of real proposers; generic augmentation hurts on real lists.",
+   "page": "20",
+   "quote": "Random augmentation of the option lists makes the judge robust to changes of context only if it reproduces the confusions of real proposers (values of other slots, short lists)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "LLM judges were evaluated zero-shot only with a single prompt and only two model families; few-shot or fine-tuned LLMs might do better.",
+   "page": "23",
+   "quote": "Three LLMs from two families were evaluated, zero-shot only, with one prompt; a third family (Mistral-Small-4) could not be served with our vLLM version."
+  },
+  {
+   "text": "Requests use the gold intent/domain, so intent detection errors are excluded.",
+   "page": "22",
+   "quote": "Requests use the gold intent (or the gold domain on Multi3WOZ), which isolates slot filling from intent detection."
+  },
+  {
+   "text": "The MultiATIS++ English test split was opened several times early in development.",
+   "page": "23",
+   "quote": "The MultiATIS++ English test split was opened several times during early development; results from these runs are labelled exploratory and none is used for the main claims"
+  }
+ ],
+ "failure_modes_found": [
+  "LLM judges answer when no value was expressed (false positives despite explicit 'not specified' option)",
+  "LLM judges strongly over-confident (temperature up to 16.3); confident answers often wrong, high AURC after scaling",
+  "position bias in both Laya and LLM judges (mitigated by seeded shuffling, not tested directly)",
+  "zero-shot Laya prefers boundary-variant n-grams and fills 83% of unexpressed slots",
+  "confusion between values of other slots in the same utterance on real candidate lists",
+  "bilingual training unstable with real candidates (excess wrong abstentions)",
+  "generic option-list augmentation hurts on real lists",
+  "development-set thresholds transfer imperfectly (realised risk 6.2–7.0% vs 5% target on MultiATIS++)",
+  "checkpoint selection on dev loss distorted by over-confidence"
+ ],
+ "notes_for_review": "One of the few independent (non-vendor) evaluations of a public decision model (Laya), comparing it fine-tuned against 27–180B open-weight LLM judges read via first-token log-probabilities on identical option lists, with a frozen protocol, cluster bootstrap, Holm-corrected permutation tests and released code. The comparison is asymmetric in supervision: Laya is fine-tuned in-domain while the LLMs are zero-shot with one prompt, and zero-shot Laya performs very poorly, so the gain is from task-specific fine-tuning rather than the off-the-shelf decision model. A fine-tuned mDeBERTa tagger beats the pipeline on the two single-turn datasets, so the outcome versus the strongest baseline is mixed; the pipeline wins only on multi-turn Multi3WOZ. Preprint (HAL), not peer-reviewed; the protocol was frozen in the repository but not formally preregistered; paired tests use only seed 13."
+}

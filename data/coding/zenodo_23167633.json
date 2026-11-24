@@ -1,0 +1,13 @@
+{
+ "key": "zenodo_23167633",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "human",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

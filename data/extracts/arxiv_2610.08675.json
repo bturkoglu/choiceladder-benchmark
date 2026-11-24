@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2610.08675",
+ "title": "Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge",
+ "authors": [
+  "Chuhong Xu",
+  "Bo Su",
+  "Ziyao Chen",
+  "Ruiyang Xu",
+  "Shimeng Dai",
+  "Xinyu Qiu"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917, Choice and binary Noul events)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "FinQA test split, 96 single-operation questions with 192 GPT-4.1-mini calculation traces (source-support verification)",
+  "FinQA-derived five-candidate numerical answer selection (Choice) with confidence-gated fallback",
+  "Same-number citation swap contrasts (15 contrasts over 14 questions)",
+  "Explicit column-header rendering intervention (7 column-only contrasts)",
+  "Fresh-source follow-up: 36 constructed contrasts from the FinQA train split, labeled by one non-author reviewer"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2 trace draws; 2 technical repeats per arm in the swap and rendering studies",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 190 natural records Jev's source-support probabilities reach Brier 0.03378 and AUROC 0.98587, but on same-number citation swaps four of six clear wrong-role citations are still accepted at the 0.8 cutoff.",
+  "page": "3",
+  "quote": "On the 190 binary labels, the source probabilities have Brier score 0.03378 and AUROC 0.98587."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A deterministic signed-number-at-pointer rule explains most of the recovery over exact quotation checks.",
+   "page": "1",
+   "quote": "A signed-number-at-pointer baseline explains most recovery over exact quotation checks."
+  },
+  {
+   "claim": "At the 0.8 cutoff Jev accepts fewer records than the relaxed pointer rule and gains only one joint pass.",
+   "page": "3",
+   "quote": "At 0.8, Jev accepts 146 records with 142 joint passes, compared with 154 accepted and 141 joint passes for the relaxed rule."
+  },
+  {
+   "claim": "The one-pass advantage over the numerical rule comes from a single question; removing it reverses the comparison.",
+   "page": "3",
+   "quote": "Removing both question-218 traces leaves 190 records: Jev has 140 joint passes versus 141 for the numerical rule."
+  },
+  {
+   "claim": "In same-number swaps Jev still accepts most clear wrong-role citations, including wrong-period and wrong-status ones.",
+   "page": "5",
+   "quote": "Two clear wrong-role B means fall below 0.8; four remain accepted, including wrong-period and wrong-status citations near 0.95."
+  },
+  {
+   "claim": "Repeating the column header explicitly flips selected wrong-role citations from accepted to withheld.",
+   "page": "5",
+   "quote": "For the four selected wrong-role contrasts, all eight B calls are accepted under the original rendering and withheld under the explicit rendering at 0.8."
+  },
+  {
+   "claim": "On fresh pages, explicit columns remove wrong-role acceptances but withhold slightly more valid citations.",
+   "page": "7",
+   "quote": "Explicit columns remove the two unsupported-B acceptances, but supported-A withholding rises from five to six; paired separation increases by one contrast."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Natural-record labels come from unblinded assistant review.",
+   "page": "9",
+   "quote": "Historical labels come from unblinded assistant review."
+  },
+  {
+   "text": "The fresh-source follow-up relies on one reviewer without inter-rater reliability or adjudication.",
+   "page": "9",
+   "quote": "this is a single-reviewer assessment without inter-human reliability estimates or consensus adjudication."
+  },
+  {
+   "text": "The verifier experiments are exploratory and were designed after inspecting the records.",
+   "page": "9",
+   "quote": "The historical extensions are exploratory: the source verifier was specified after inspecting natural records"
+  }
+ ],
+ "failure_modes_found": [
+  "accepts wrong-period and wrong-status citations when the cited number matches",
+  "withholds valid equivalent-fact citations",
+  "sensitivity to input representation (explicit column header changes decisions)",
+  "near-threshold instability across identical repeated calls (range up to 0.18)",
+  "confidence gate offered no correction opportunity in answer selection"
+ ],
+ "notes_for_review": "Careful black-box audit of Jev 1.13 as a binary source-support verifier on FinQA calculation traces, with a strong deterministic baseline (relaxed signed-number-at-pointer rule) that nearly matches Jev; the only net gain traces to one question. Same-number swaps and equivalent-fact controls show a tradeoff between catching role errors and retaining valid citations, but the constructed sets are small (15, 7 and 36 contrasts) and labels come from an unblinded assistant or a single reviewer. Most analyses are post hoc, artifacts are private, and the paper is a non-peer-reviewed arXiv preprint; the separate answer-selection gate (Jev 95/96 correct) showed no release benefit."
+}

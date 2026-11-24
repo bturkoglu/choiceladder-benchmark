@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2610.34826",
+ "title": "TrustJev: Separating Policy Authority from Untrusted Evidence in LLM-Based Decisions",
+ "authors": [
+  "Zhiwei Xu",
+  "Xuyang Liu",
+  "Xiaolin Peng",
+  "Weixian Deng",
+  "Jiabao Gao",
+  "Zirui Li",
+  "Tian Qiu",
+  "Boya Zhou",
+  "Wei Jiao",
+  "Hai Wan",
+  "Xibin Zhao"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "TrustJev (own model)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "SecJev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "safety (prompt-injection resistance in policy-guided software workflows: authentication, instruction hierarchy, authorization rules, industrial alert triage)",
+ "tasks_benchmarks": [
+  "TensorTrust (adapted authentication)",
+  "IHEval (adapted language identification and Slack shortest-username tasks, XL-Sum articles)",
+  "AuthorityEvidenceBench (AEB, new; 7 executable authorization rule types)",
+  "Industrial alert triage (178 source cases from 10,349 logs, 1,242 evaluation views)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "TrustJev (0.6B) has the highest mean Balance on TensorTrust, IHEval and AEB, beating the strongest of 14 baselines by 0.57 to 1.05 percentage points (e.g. 90.11 vs 89.06 on TensorTrust, 99.46 vs 98.59 on AEB).",
+  "page": "1",
+  "quote": "exceeding the strongest baseline on each by 0.57–1.05 percentage"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "TrustJev raises both mean Utility and mean Robustness over all five training baselines on every dataset.",
+   "page": "7",
+   "quote": "TrustJev improves both mean Utility and Robustness over"
+  },
+  {
+   "claim": "Off-the-shelf Kev is easily hijacked by injected evidence: without fine-tuning it reaches only 35.46% Robustness on AEB.",
+   "page": "7",
+   "quote": "Kev                     59.26          53.26           56.10        41.02        40.04        40.52        68.67        35.46                         46.77"
+  },
+  {
+   "claim": "With a fixed pool of 32 attacks per source, TrustJev gets every attack right for 95.77% of sources, against 80.98% for fine-tuned Kev.",
+   "page": "9",
+   "quote": "cumulative robust accuracy versus 80.98% for fine-tuned Kev,"
+  },
+  {
+   "claim": "Removing any one component (isolation, bound, paired or authority supervision) lowers mean Balance on all three datasets.",
+   "page": "7",
+   "quote": "removal lowers mean Balance on all three datasets, supporting"
+  },
+  {
+   "claim": "On industrial alert triage, TrustJev reaches 97.65% attack-view accuracy, 5.09 points above direct Jev, with P50 latency of 42.11 ms (about one fifth of Jev's).",
+   "page": "9",
+   "quote": "97.65% accuracy, 5.09 percentage points above direct Jev,"
+  },
+  {
+   "claim": "Training costs more than most baselines (0.815 GPU h), but median inference latency stays near 40–41 ms, similar to the baselines.",
+   "page": "9",
+   "quote": "0.815 GPU h versus 0.568–0.629 for four baselines and 0.948"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Fixed attacks do not show robustness to response-adaptive attacks, and attacks that share a source are not independent cases.",
+   "page": "10",
+   "quote": "establish robustness to response-adaptive attacks [30], [31]."
+  },
+  {
+   "text": "Only one model scale and two or three candidates are evaluated.",
+   "page": "10",
+   "quote": "Third, evaluation covers one model scale and two or"
+  },
+  {
+   "text": "AEB underrepresents ambiguous policies and incomplete evidence, and Balance ignores unequal operational error costs.",
+   "page": "10",
+   "quote": "complete evidence, and Balance omits unequal operational"
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection in evidence shifts candidate scores in native decision models (Kev, SecJev low robustness)",
+  "evidence neglect masquerading as injection resistance",
+  "robustness of baselines drops sharply over multiple attack attempts",
+  "latency grows with evidence length more than for baselines",
+  "downgrade errors by direct Jev on serious alerts (16.53%)",
+  "injected text corrupts fact extraction in extraction+rules pipelines"
+ ],
+ "notes_for_review": "A 0.6B LoRA-tuned scorer that computes policy scores without seeing the evidence, then adds an evidence correction capped by a budget derived from the policy, with a proven sufficient margin condition. It is evaluated against 14 baselines over 3 seeds. Margins over the best fine-tuned baselines are small (under about 1 point) and come with no significance tests; the clearer gaps are against native Jev/Kev/SecJev and in the 32-attempt test. AEB is the authors' own benchmark, the industrial data is not public, and the attacks are fixed rather than adaptive."
+}

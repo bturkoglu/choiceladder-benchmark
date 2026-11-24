@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2609.24395",
+ "title": "JEVQA — Video Quality from Metadata, Bitstream, and Pixel Features with a General-Purpose Decision Model",
+ "authors": [
+  "Werner Robitza"
+ ],
+ "date": "2026-09-21",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (via OpenRouter Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "ranking"
+ ],
+ "domain": "video quality assessment (multimedia streaming)",
+ "tasks_benchmarks": [
+  "AOM CTC class A2 CRF ladders: 1,936 AV1/H.264/HEVC/VP9 encodes of 22 sources scored against VMAF v1.0.16",
+  "AVT-VQDB-UHD-1 tests 1-3: 562 H.264/HEVC/VP9 encodes scored against MOS",
+  "Pairwise adjacent-encode comparison within ladders (288 pairs Study A, 371 pairs Study B)",
+  "Frame-level prediction on every eighth frame of 352 PVS"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With metadata only, JEVQA reached PLCC 0.737 against VMAF on 1,936 encodes (P.1204.1: 0.733) and PLCC 0.879 against MOS on AVT-VQDB-UHD-1 (P.1204.1: 0.898), while trained models on the same features stayed clearly ahead.",
+  "page": "3",
+  "quote": "JEVQA reaches a PLCC of 0.737 and an SROCC"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The metadata-only JEVQA model is marginally ahead of ITU-T P.1204.1 Mode 0 against VMAF, but the difference is small and per-codec results split.",
+   "page": "4",
+   "quote": "three metrics, but the difference is small (PLCC 0.737 vs."
+  },
+  {
+   "claim": "Sending raw codec-specific quantizer values made the model misread VP9/AV1 quantizers as H.264 QP; mapping them to one 0-51 scale fixed this, and input-state design mattered more than information level.",
+   "page": "4",
+   "quote": "only 0.30 for AV1 and 0.19 for VP9: the model read a VP9"
+  },
+  {
+   "claim": "A trained ExtraTrees model on the same bitstream features reached PLCC 0.957, far above JEVQA's zero-shot 0.797, so the model extracts only part of the available signal.",
+   "page": "4",
+   "quote": "bitstream tables contain substantially more information than"
+  },
+  {
+   "claim": "Against MOS, metadata-only JEVQA reached PLCC 0.879, close to P.1204.1, which was trained on this database.",
+   "page": "4",
+   "quote": "reaches a remarkable PLCC of 0.879 and an SROCC of 0.877"
+  },
+  {
+   "claim": "Adding bitstream statistics hurt in Study B because the model misplaced resolutions relative to one another on bitrate-controlled encodes.",
+   "page": "5",
+   "quote": "degraded performance in Study B: PLCC drops to 0.787 with"
+  },
+  {
+   "claim": "All Jev requests across both studies cost about $4 and the Mode 0 run on 1,936 PVS took 39 s.",
+   "page": "6",
+   "quote": "pairwise run, cost about $4; the Mode 0 run over all 1,936 PVS"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Study A used VMAF rather than subjective MOS as ground truth.",
+   "page": "6",
+   "quote": "First, Study A used VMAF rather than MOS as ground truth,"
+  },
+  {
+   "text": "Study B compared against P.1204 references partly trained on the same database; a fair comparison needs data unseen by both.",
+   "page": "6",
+   "quote": "sample references; a fair comparison would need a database"
+  },
+  {
+   "text": "Jev is a closed-weight commercial service; later releases may behave differently.",
+   "page": "6",
+   "quote": "Jev is a commercial service with closed weights; later releases"
+  }
+ ],
+ "failure_modes_found": [
+  "misreading of feature scales (VP9/AV1 quantizer read as H.264 QP)",
+  "pixel-only input inverted the quality ranking (wrong choice in 78% of pairs)",
+  "compressed prediction range (rarely above 88 when VMAF reaches 100)",
+  "miscalibration across resolutions with bitstream input on bitrate-controlled encodes",
+  "no tracking of within-clip frame-level quality (median within-PVS SROCC 0.16)",
+  "strong sensitivity to input-state design"
+ ],
+ "notes_for_review": "A single-author application study that uses Jev zero-shot as a video quality predictor, with hand-designed JSON input states and an expected value over ten ordered bins. The comparison with standardized and trained baselines is fair and openly reported: trained models (ExtraTrees PLCC 0.957 / 0.951) and P.1204.3 clearly beat Jev, and Mode 0 only ties P.1204.1. Weak points: single runs with no CIs or seeds, five state versions tuned iteratively on the same Study A data, and contamination discussed only for the P.1204 baselines, not for Jev. The latency and cost advantage over text LLMs is asserted from cited work, not measured side by side; speed relative to the trained baselines is not reported."
+}

@@ -1,0 +1,177 @@
+{
+ "key": "arxiv_2610.33389",
+ "title": "OneCodeReviewBench: Typed Decisions for Code Review and Search",
+ "authors": [
+  "Mohamad Mohebifar",
+  "Alex Bit"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Azure Decision-1 (microsoft-decision-1)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev (SemIf)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Laya (SDK 0.3.6)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Von (von-1.1.0 checkpoint, SDK 1.1.1)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B (v1.0)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen-based (unspecified)"
+  },
+  {
+   "name": "Kev-4B (v1.0)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen-based (unspecified)"
+  },
+  {
+   "name": "Kev-9B (v1.0)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen-based (unspecified)"
+  },
+  {
+   "name": "Kev-27B (v2)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen-based (unspecified)"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "software engineering: code review and code search",
+ "tasks_benchmarks": [
+  "OneCodeReviewBench (1,968 synthetic cases: 728 Boolean, 680 Choice, 560 Score; 12 languages + YAML)",
+  "24 AST-checked easy Python controls",
+  "raw-symbol-search subset (586 cases)",
+  "Python-import-resolver subset (40 cases)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,968 synthetic code-review cases, OpenAI Decisions has the highest Boolean balanced accuracy (81.3%), and Kev-27B has the highest Choice accuracy (76.8%) and the lowest Score MAE (0.367).",
+  "page": "1",
+  "quote": "OpenAI Decisions reaches 81.3% Boolean balanced accuracy;"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Which system leads depends on the answer type: OpenAI Decisions is best on Boolean, Kev-27B on Choice and Score.",
+   "page": "3",
+   "quote": "OpenAI Decisions has the highest observed Boolean BA;"
+  },
+  {
+   "claim": "Kev-27B beats Jev on Choice by 5.15 points with a bootstrap interval that excludes zero; other top-pair differences have intervals that include zero.",
+   "page": "3",
+   "quote": "Choice by 5.15 points (95% interval: 1.91–8.53)"
+  },
+  {
+   "claim": "Shuffling the insertion order of the criteria changed about half of Von's Choice answers, so option order affects results.",
+   "page": "4",
+   "quote": "Option order therefore affects this model–adapter evaluation;"
+  },
+  {
+   "claim": "Small or local decision models (Von, Kev-0.8B) failed half of the trivial Boolean controls.",
+   "page": "4",
+   "quote": "valid typed outputs, but Von and Kev-0.8B answered only"
+  },
+  {
+   "claim": "A bounded Python import resolver matched all 40 references in its profile and beat every decision model on that subset.",
+   "page": "4",
+   "quote": "all match the references."
+  },
+  {
+   "claim": "Removing the two contract families with missing rules leaves the leaders unchanged.",
+   "page": "5",
+   "quote": "Excluding both families leaves 1,932 cases and preserves"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Repository-scale transfer and matched latency/cost evaluation were not done.",
+   "page": "1",
+   "quote": "repository-scale transfer and matched latency/cost"
+  },
+  {
+   "text": "The same provider (OpenAI) built the generator and one of the evaluated services, which could bias results.",
+   "page": "5",
+   "quote": "from OpenAI; provider overlap may affect results, but the"
+  },
+  {
+   "text": "The human review is a partial quota sample with unresolved cases, so it gives no population label-error estimate.",
+   "page": "3",
+   "quote": "quota sample and unresolved cases do not support a population"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (Von changed 49.4–52.5% of Choice answers when criteria were shuffled)",
+  "near-chance performance of several local decision models (Laya, Von, Kev-0.8B, SemIf)",
+  "errors on trivial easy controls (Von, Kev-0.8B Boolean; Laya/Von Score)",
+  "incomplete benchmark contracts (36 inputs in two families missing rules)",
+  "adapters serialize the same inputs differently; truncation not ruled out"
+ ],
+ "notes_for_review": "This is a synthetic benchmark of typed code-review decisions. GPT-6-Sol generated the cases, and the paper compares ten decision-model systems (three hosted APIs, seven local checkpoints) with no generative-LLM baseline. The evidence is a single run per system on generated references; only 150 cases had human review, with 85 of 100 double-reviewed answers agreeing, plus bootstrap intervals over template clusters. Simple static tools match or beat the models on the inventory subsets they can answer, and latency and cost, the reason to use decision models here, were not measured. The authors are from Codemod Inc., not a model vendor, but the case generator and one evaluated service both come from OpenAI."
+}

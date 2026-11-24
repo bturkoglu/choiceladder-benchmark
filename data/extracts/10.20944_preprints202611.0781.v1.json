@@ -1,0 +1,176 @@
+{
+ "key": "10.20944_preprints202611.0781.v1",
+ "title": "From Laya to Vega: Open Non-Autoregressive Decision Models with Calibrated Probabilities",
+ "authors": [
+  "Nandakishor M",
+  "Anjali M"
+ ],
+ "date": "2026-11-09",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Laya (English checkpoint)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "laya-multilingual",
+   "access": "own",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "laya-typed-decisions (fine-tune)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Vega 1 (0.8B and 4B two-size release, decision engine on frozen reader)",
+   "access": "own",
+   "params": "14M-31M engine plus frozen reader",
+   "base_model": "Qwen3.5-0.8B / Qwen3.5-4B / gemma-3-1b (frozen readers)"
+  },
+  {
+   "name": "vega-U",
+   "access": "own",
+   "params": "14.3M engine plus frozen reader",
+   "base_model": "Qwen3.5-0.8B and gemma-3-1b-it (joint); Qwen3.5-4B and Qwen3.8-27B (attached cold)"
+  },
+  {
+   "name": "Jev 1.13.0 / 1.14.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "general (intent routing, content moderation, jailbreak guarding, phishing/spam, NLI, multilingual, document images)",
+ "tasks_benchmarks": [
+  "community typed-decisions split",
+  "JevBench (231 public decision items)",
+  "AG News",
+  "DAIR Emotion",
+  "banking77",
+  "CLINC150",
+  "MASSIVE (51 languages)",
+  "XNLI",
+  "SST-5",
+  "ToxicChat",
+  "three balanced jailbreak corpora",
+  "deepset prompt-injection set",
+  "43-task public menu",
+  "decision benchmark with soft gold distributions",
+  "phishing screening (800 held-out emails)",
+  "tool-retrieval ranking",
+  "RVL-CDIP-N",
+  "MMMU-Pro",
+  "seven application workflows (spam, phishing, jailbreak, moderation, RAG relevance, triage, domain routing)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the typed-decisions test split Vega 1 with a gated adapter scores 0.784 accuracy (ECE 0.026) against live Jev at 0.742 (ECE 0.050), but on JevBench it loses 0.645 to 0.866 and on a 43-task menu 0.717 to 0.836.",
+  "page": "18",
+  "quote": "On the community typed-decisions test split, Vega 1 with its gated adapter scores 0.784 (ECE 0.026) against live Jev’s 0.742 (ECE 0.050)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Laya answers typed questions in a single forward pass of about 33 ms on a T4 GPU.",
+   "page": "2",
+   "quote": "Laya is a 421M parameter bidirectional decision model that answers typed questions (choice, score, boolean) about a state in one forward pass of roughly 33 ms on a Tesla T4"
+  },
+  {
+   "claim": "In an ablation on single-step questions, supervised soft cross-entropy matched or slightly beat the RL (RLCD) proper-scoring objective.",
+   "page": "13",
+   "quote": "From the base checkpoint (0.36), the RLCD loss reaches 0.7715 (ECE 0.150) and plain supervised soft cross-entropy reaches 0.790 (ECE 0.157)"
+  },
+  {
+   "claim": "On JevBench, Vega with adapter clearly loses to the hosted Jev model.",
+   "page": "18",
+   "quote": "On the same JevBench board, Vega with adapter scores 0.645 against live Jev’s 0.866, a clear loss"
+  },
+  {
+   "claim": "The engine adds little raw accuracy over prompting its own frozen reader; its value is typed outputs, calibration, abstention and speed.",
+   "page": "18",
+   "quote": "As a control, the frozen 4B backbone prompted directly, with no engine, scores 0.700 on the menu, so the engine’s contribution to raw accuracy over its own reader is modest (0.717)"
+  },
+  {
+   "claim": "Readers attached cold to the shared vega-U engine, never seen in joint training, score highest.",
+   "page": "20",
+   "quote": "The result I consider most notable is that the two readers attached cold (Qwen3.5-4B and Qwen3.8-27B, the latter from the newer 3.8 series), never seen in joint training, score highest"
+  },
+  {
+   "claim": "Guard evaluation on balanced corpora is misleading; the natural base rate decides usability, and on real traffic Jev beat a fitted Vega head.",
+   "page": "21",
+   "quote": "A guard’s catch rate means nothing without its refusal rate, and balanced corpora flatter both, because the base rate is what decides usability."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Many numbers come from one machine and one seed.",
+   "page": "23",
+   "quote": "This is a first-person account of a fast-moving project, and several numbers in it come from one machine and one seed"
+  },
+  {
+   "text": "Laya-era comparisons with Jev use vendor-published figures, not paired measurements.",
+   "page": "23",
+   "quote": "All cross-vendor comparisons in the Laya sections use the vendor’s published figures rather than paired measurements and should be read accordingly"
+  },
+  {
+   "text": "Zero-shot benchmarks predate the models and may be in pretraining data.",
+   "page": "23",
+   "quote": "they were held out from fitting but not from pretraining, which inflates every zero-shot row in the field, including mine"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (flip rate 0.15-0.23 on 20 options before fine-tuning)",
+  "confident collapse outside English (Khmer 0.000 accuracy at 0.952 mean confidence)",
+  "boolean wording collapsing to a constant answer at confidence 1.0",
+  "prompt injection in state moves answers, returned at high confidence",
+  "act/escalate head degenerates to always acting (AUROC 0.30)",
+  "miscalibration off training distribution (hard-tier JevBench ECE 0.24-0.32)",
+  "option token budget ceiling on many-label tasks (banking77 0.425)",
+  "weak ordinal score primitive",
+  "copied/unfitted temperature tables shipped in checkpoints",
+  "moderation near chance on held-out real traffic",
+  "int8 quantization shifts confidences by up to 0.265"
+ ],
+ "notes_for_review": "Builders' account of two open decision-model lines: Laya (encoder plus decision head trained with policy-gradient RL on a strictly proper scoring-rule reward) and Vega/vega-U (a small energy-landscape engine trained supervised on hidden states of a frozen LLM reader, with conformal sets and abstention). Construction is mixed: Laya uses RL fine-tuning, while the larger Vega share uses supervised training of a new engine on a frozen reader. Evidence is extensive and unusually candid about losses (Jev leads on most paired benchmarks), with McNemar tests on live item-paired comparisons, but it is single-seed, not peer-reviewed, and written by the developers of the evaluated open models whose company builds on Vega; Laya-era Jev numbers are third-party published figures. Odd points: the paper has two listed authors but is written in the first-person singular, and community adoption figures (stars, downloads, ports) are cited without independent verification."
+}

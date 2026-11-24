@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.15671",
+ "title": "The Noise Floor of a Quantization Comparison: Engine, restart, batch and kernel drift, measured against 8-bit and 4-bit effects in two decision models",
+ "authors": [
+  "Aleks Blagojevich",
+  "Trevor Sunderland"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Clef-flash (Cloudflare), BF16 plus FP8, NVFP4, GGUF BF16, Q8_0 and Q4_K_M builds",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5 hybrid architecture (Gated DeltaNet + full attention)"
+  },
+  {
+   "name": "Clef (Cloudflare), BF16 plus FP8, NVFP4, GGUF BF16, Q8_0 and Q4_K_M builds",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5 hybrid architecture (Gated DeltaNet + full attention)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (intent classification, NLI, knowledge QA, RAG grounding, agents/tool gating, sentiment); topic is quantization and serving reproducibility",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150 (with out-of-scope)",
+  "ANLI R1",
+  "ANLI R2",
+  "ANLI R3",
+  "ContractNLI",
+  "MMLU",
+  "ARC-Challenge",
+  "BoolQ",
+  "RAGTruth",
+  "When2Call",
+  "SST-5",
+  "authors' private operational data (4 sets, aggregate only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2 server instances per build for restart floors (3 for Clef FP8 and NVFP4); otherwise single run per configuration; 2,000 paired bootstrap resamples",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Within one engine, quantization flips 0.88%/1.04% of decisions at Q8_0, 2.12%/1.62% at FP8, 5.79%/3.50% at Q4_K_M and 5.79%/5.67% at NVFP4 (Clef-flash/Clef), against non-quantization sources of 0 to 0.92%.",
+  "page": "1",
+  "quote": "Quantization inside one engine moves more: for Clef-flash and Clef, 0.88% and 1.04% at Q8_0, 2.12% and 1.62% at FP8, 5.79% and 3.50% at Q4_K_M, and 5.79% and 5.67% at NVFP4."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Sources other than quantization (restarts, engine, batch size, kernel selection) change between 0 and 0.92% of decisions.",
+   "page": "1",
+   "quote": "Sources that are not quantization move between 0 and 0.92% of decisions."
+  },
+  {
+   "claim": "llama.cpp server restarts reproduce every record exactly on both models.",
+   "page": "1",
+   "quote": "llama.cpp restarts are bit-identical on every record for both models."
+  },
+  {
+   "claim": "Every 4-bit quantization effect is statistically larger than every non-quantization source on both models.",
+   "page": "1",
+   "quote": "On both models, every 4-bit interval excludes every non-quantization source."
+  },
+  {
+   "claim": "Net accuracy change hides many decisions that got worse; Clef Q4_K_M changes accuracy by six questions while 436 decisions get worse.",
+   "page": "11",
+   "quote": "On Clef, Q4_K_M's net change of six questions hid 436 that got worse."
+  },
+  {
+   "claim": "Quantization flips concentrate on questions where the BF16 reference is unsure (top probability below 0.7).",
+   "page": "12",
+   "quote": "questions where the reference's top probability is below 0.7 make up 16.3% of the set. They hold 86% of NVFP4's flips, 90% of Q4_K_M's, 98% of FP8's and 100% of Q8_0's."
+  },
+  {
+   "claim": "Two of five pre-registered predictions failed: FP8 exceeds restart noise, and engine changes move fewer decisions than 8-bit quantization.",
+   "page": "1",
+   "quote": "Two of our five pre-registered predictions failed, and the same two fail when the tests are rerun on the 27B"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two models from one family; the vLLM restart pattern differed between them and a third model could change it.",
+   "page": "13",
+   "quote": "The vLLM restart pattern did not, and a third model could move it again."
+  },
+  {
+   "text": "All floors measured on a single GB10 device with young FP8/NVFP4 kernels.",
+   "page": "13",
+   "quote": "Every floor in this report was measured on one GB10, whose FP8 and NVFP4 kernels are young."
+  },
+  {
+   "text": "Few restart replicates make the floor the least certain term.",
+   "page": "13",
+   "quote": "Each vLLM floor rests on one restart pair per build, with a third instance only for Clef's FP8 and NVFP4 builds."
+  }
+ ],
+ "failure_modes_found": [
+  "serving nondeterminism across vLLM restarts with identical flags (up to 22 of 2,400 flips)",
+  "batch-size non-invariance",
+  "silent kernel selection depending on which packages import",
+  "quantization flips concentrated at low reference confidence",
+  "net accuracy masking many worsened decisions",
+  "NVFP4 accuracy loss (0.95 and 0.65 points)",
+  "out-of-scope items flip more than in-scope under 4-bit",
+  "drift grows with input length for FP8 and 4-bit builds"
+ ],
+ "notes_for_review": "Measurement study of two open-weight decision models with a decision head (Cloudflare Clef 9B and 27B), comparing quantized builds with BF16 against a measured noise floor of restarts, engine, batch and kernel changes on 2,400 paired records plus 31,275 full-set questions. Evidence is careful: pre-registered predictions (two failed and are reported), paired bootstrap CIs, per-record outputs and code released, but one device, one model family and few restart replicates. It does not compare decision models with generative LLMs or classifiers; the only cross-model comparison is 27B vs 9B (27B +1.47 points at BF16). Generative AI (Claude Code) wrote code, ran the sweep and drafted the text, which the authors disclose."
+}

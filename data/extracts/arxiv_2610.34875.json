@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2610.34875",
+ "title": "RubriX: A Fast, Fine-Tunable Non-Autoregressive Rubric Judge",
+ "authors": [
+  "Balamurugan Paramasivam",
+  "Sudalai Rajkumar"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "RubriX-8B (own model)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "ordinal",
+  "binary",
+  "score"
+ ],
+ "domain": "LLM output evaluation / rubric judging (health, legal, essays, summarisation, general instruction following)",
+ "tasks_benchmarks": [
+  "held-out rubric test set (Feedback Collection, proprietary dataset, HelpSteer3 principles, HelpSteer, HelpSteer2; 6,749 judgments)",
+  "HealthBench",
+  "BiGGen Bench",
+  "ELLIPSE",
+  "SummEval",
+  "JudgmentBench binary",
+  "JudgmentBench multi-level",
+  "QAGS-CNN",
+  "QAGS-XSUM",
+  "latency vs number of levels and level length"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On held-out rubrics, RubriX reaches 75.4% exact accuracy against 57.1% for Jev and 49.8% for a Qwen3-8B judge, but on human-labelled benchmarks Jev has the highest exact accuracy on six of eight sets.",
+  "page": "1",
+  "quote": "RubriX reaches 75.4% exact accuracy on held-out rubrics, against 57.1% for TypeSafe’s Jev and 49.8% for a Qwen3-8B judge."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Once level embeddings are cached, RubriX's latency stays at about 28 ms per judgment whatever the size of the rubric.",
+   "page": "8",
+   "quote": "With its level embeddings cached, RubriX takes 27.5–28.3 ms per judgment in every setting, up to a 100-level rubric of 150,000 tokens."
+  },
+  {
+   "claim": "On a new rubric (cache miss), RubriX is about as slow as the Qwen3-8B judge.",
+   "page": "8",
+   "quote": "A cache miss, when RubriX meets a new rubric and embeds its levels in the same request, costs about as much as the Qwen3-8B judge"
+  },
+  {
+   "claim": "On the human-labelled benchmarks, Jev is more accurate than RubriX on most sets.",
+   "page": "7",
+   "quote": "Jev has the highest exact accuracy on six of the eight sets (HealthBench, BiGGen, SummEval, JudgmentBench binary and both QAGS subsets)"
+  },
+  {
+   "claim": "Jev also ranks responses closest to human order on most benchmarks.",
+   "page": "8",
+   "quote": "Jev has the highest average correlation on five of the six benchmarks; on BiGGen the Qwen3-8B judge is level with it (0.527 against 0.526 in ρ)."
+  },
+  {
+   "claim": "RubriX beats the published G-Eval with GPT-3.5 results on SummEval and QAGS.",
+   "page": "8",
+   "quote": "RubriX is above G-Eval-3.5 in every SummEval dimension and both QAGS subsets, in both ρ and τ"
+  },
+  {
+   "claim": "No judge ranks legal answers reliably on JudgmentBench.",
+   "page": "8",
+   "quote": "On JudgmentBench, every judge is close to zero (ρ ≤ 0.068 on average)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Input and level descriptions are encoded separately, so verdicts that need checking a specific fact against the rubric are limited.",
+   "page": "9",
+   "quote": "The input and the level descriptions are encoded separately and meet only at the final similarity, so the model never reads a response alongside a level description."
+  },
+  {
+   "text": "Model capacity may limit generalisation; larger encoders were not tested.",
+   "page": "9",
+   "quote": "we have not trained larger encoders to test this."
+  },
+  {
+   "text": "Without fine-tuning data like the target rubrics, a general-purpose judge such as Jev is stronger.",
+   "page": "11",
+   "quote": "on unfamiliar rubric styles, without such data, a general-purpose judge such as Jev is stronger."
+  }
+ ],
+ "failure_modes_found": [
+  "weaker generalisation to unfamiliar rubric formats (trails Jev on most human-labelled sets)",
+  "near-zero ranking correlation on legal JudgmentBench for all judges",
+  "weaker on abstractive one-sentence summaries (QAGS-XSUM)",
+  "low correlation on HealthBench hedging and complex-response categories",
+  "cache-miss latency comparable to a generative judge"
+ ],
+ "notes_for_review": "This is an open-weights bi-encoder rubric judge: a LoRA-tuned Qwen3-8B with contrastive heads and an ordinal (RPS) loss, so it needs no generation and scores every level. Its big win (75.4% vs 57.1%) is on held-out criteria that come from the same sources as the training data. On eight external human-labelled sets the closed Jev model is ahead on most accuracy and ranking measures. All results are from single runs with no confidence intervals and no option-order tests. Generic level descriptions were added for several benchmarks, G-Eval numbers are copied from its paper, and Jev's latency is reported after subtracting an estimated 232.6 ms of network time. The authors are vendor-affiliated (CobuildX), and part of the training data is proprietary."
+}

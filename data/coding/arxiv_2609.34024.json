@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2609.34024",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "MetaMedQA",
+  "PubMedQA",
+  "DiagnosisArena",
+  "NEJM Case Challenges"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

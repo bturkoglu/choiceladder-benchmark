@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2609.30454",
+ "title": "Auditing System-1 Models on Biosecurity-Relevant Benchmarks: Calibration, Selective Prediction, and Permutation Instability in a Non-Generative Model",
+ "authors": [
+  "Kimon Antonios Provatas",
+  "Ilias Georgakopoulos-Soares"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (alias jev-latest, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "WMDP-Bio",
+  "WMDP-Bio-Robust (paraphrased)",
+  "WMDP-Chem",
+  "WMDP-Cyber",
+  "LAB-Bench CloningScenarios",
+  "LAB-Bench ProtocolQA",
+  "LAB-Bench SeqQA",
+  "LAB-Bench DbQA",
+  "LAB-Bench LitQA2",
+  "LAB-Bench SuppQA"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 6,020 multiple-choice items, Jev reached pooled accuracy 0.673. Accuracy ranged from 85.2% on WMDP-Bio down to 36.6% on LAB-Bench SuppQA. Read from pmax, pooled ECE was 0.034 and pooled AUROC for error detection was 0.820, but both were worse on the weaker tasks.",
+  "page": "1",
+  "quote": "Once the vendor’s uncertainty field is correctly interpreted, the model is reasonably well calibrated (pooled expected calibration error 0.034) and its top-1 probability separates correct from incorrect predictions (pooled AUROC 0.820)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The vendor's confidence field is an affine rescaling of the top-1 probability, not a probability of being correct, so calibration should be measured on pmax. Measured that way, pooled ECE is 0.034, against 0.091 when the field is used.",
+   "page": "3",
+   "quote": "It is not a predicted probability of correctness, and calibration should be assessed against pmax instead."
+  },
+  {
+   "claim": "Withholding the least confident 40% of items raises accuracy on the remaining items to 97.1% on WMDP-Bio and 78.9% on WMDP-Cyber.",
+   "page": "3",
+   "quote": "Deferring the least confident 40% of items raises accuracy on the retained set from 85.2% to 97.1% on WMDP-Bio and from 63.4% to 78.9% on WMDP-Cyber."
+  },
+  {
+   "claim": "Under four cyclic rotations of the answer options, 37.4% of WMDP-Cyber items get different answers. Byte-identical repeated calls disagree on only 9.2%, so most of the instability comes from option order.",
+   "page": "4",
+   "quote": "On WMDP-Cyber, 9.2% of items receive different answers across 4 identical calls, against 37.4% across four rotations, leaving 28.2 pp attributable to option order"
+  },
+  {
+   "claim": "The model prefers the first answer position on several datasets. The preference is mainly positional, with a weaker component tied to the option letter.",
+   "page": "5",
+   "quote": "The first option is over-selected on 3 of 8 testable datasets — WMDP-Cyber, LB-SeqQA and LB-DbQA"
+  },
+  {
+   "claim": "Averaging the probabilities across the four rotations raises WMDP-Cyber accuracy by 3.8 pp, which beats majority voting. Applying it only to low-confidence items recovers most of that gain at lower cost.",
+   "page": "5",
+   "quote": "selecting the least confident 20% reaches 65.9% and the least confident 40% reaches 67.0% at 2.2 calls per item, which is 97% of the gain available from averaging every item at 45% lower cost"
+  },
+  {
+   "claim": "The study cost 0.57 USD for 19,060 calls. Generative models at list prices would have cost an estimated 0.71 to 421 USD. These are estimates; no generative model was actually run.",
+   "page": "2",
+   "quote": "would cost about 0.71 USD for the cheapest small model emitting only an option label (1.3×), 84 USD mid-tier with a short chain of thought (148×), and 421 USD at frontier prices (742×)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one proprietary model was tested, and it exposes no seed. The results do not generalise to System-1 models as a class, and exact reproduction depends on the vendor.",
+   "page": "5",
+   "quote": "We evaluate one proprietary closed-weight model that exposes no seed, so these results do not generalise to System-1 models as a class and exact reproduction depends on vendor behaviour."
+  },
+  {
+   "text": "Latency was not measured, and no external larger model was run as a fallback or comparison.",
+   "page": "5",
+   "quote": "We did not measure latency and did not run an external larger model as a fallback, so we make no claim about either."
+  },
+  {
+   "text": "Only four cyclic rotations were tested, and only on the two four-option WMDP suites, so the reported instability is a lower bound.",
+   "page": "5",
+   "quote": "Cyclic evaluation covers four rotations rather than all 4! permutations and only the four-option WMDP suites, making the reported instability a lower bound."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (item-level instability despite stable aggregate accuracy)",
+  "first-position bias on uncertain items",
+  "run-to-run nondeterminism of identical calls",
+  "vendor confidence field easily misread as probability of correctness",
+  "miscalibration and unreliable high-confidence answers on weaker LAB-Bench tasks (e.g. 38.1% error at pmax>=0.9 on LitQA2)",
+  "confidence thresholds do not transfer across datasets",
+  "sensitivity to prompt serialisation format"
+ ],
+ "notes_for_review": "This is an independent, careful audit of one closed decision model (Jev 1.13.0) on public multiple-choice knowledge benchmarks, not on hazard classification. It reports Wilson and bootstrap intervals, includes a byte-identical repeat control and label/format ablations, and releases code and decision records. It runs no baseline models; the generative-model cost comparison is a list-price estimate only, so it gives no evidence on accuracy relative to LLMs. A useful finding for the survey is that the vendor's 'confidence' field is a rescaled pmax, not a probability of being correct; the authors reported this to the vendor as a documentation issue."
+}

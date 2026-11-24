@@ -1,0 +1,143 @@
+{
+ "key": "arxiv_2610.38620",
+ "title": "Think Before You Act: Decision Gate for LLM Agents",
+ "authors": [
+  "Iftach Shoham",
+  "Yuval David",
+  "Offer Akrabi",
+  "Erez Bilgory",
+  "Ido Levy",
+  "Sami Marreed",
+  "Sergey Zeltyn",
+  "Segev Shlomov"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Kev-27B (open-source Jev-like decision model)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "prefill_only",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "tau2-bench Airline (50 tasks)",
+  "tau2-bench Telecom (114-task base split)",
+  "BFCL multi-turn (800 entries)",
+  "offline replay of 609 Telecom hand-off states",
+  "offline 260 labeled Airline write calls"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On tau2-Telecom all eight agents improved with the JevAct gate, with mean gains of 16.0 points in pass@3 and 16.9 points in pass^3 over same-model ReAct; Airline and BFCL gains were smaller and mixed.",
+  "page": "7",
+  "quote": "Averaged across agents, pass@3 rises by 16.0 percentage points and passˆ3 by 16.9 points."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "As a judge, Kev costs far less per task than open-weight or API generative LLM judges, and its task success is about the same.",
+   "page": "8",
+   "quote": "Its estimated judge cost ranges from $0.0003 to $0.0017 per task, compared with $0.0020–$0.0040 for open-weight LLM judges and $0.0127–$0.0231 for API judges."
+  },
+  {
+   "claim": "On Airline, the executable code checks account for most of the gain. Kev questions alone add much less.",
+   "page": "8",
+   "quote": "In contrast, Kev-27B questions alone reach 57.1%, suggesting that programmatic verification accounts for much of the improvement in this setting."
+  },
+  {
+   "claim": "Whether the judge's verdicts matter beyond the chance to revise depends on the agent. For gpt-oss-120b, a placebo re-check or random flags gave the same gain as the full gate.",
+   "page": "8",
+   "quote": "for gpt-oss-120b as the agent, the same re-check, or random flags at the gate’s rate, raise passˆ3 as much as the full gate (32.0% to 42.0%)"
+  },
+  {
+   "claim": "A larger Kev judge did not consistently give better task success. On Telecom, smaller judges often matched or beat Kev-27B.",
+   "page": "9",
+   "quote": "Surprisingly, larger judges do not consistently yield better downstream task performance."
+  },
+  {
+   "claim": "Smaller Kev models degrade badly on inputs longer than their validated 8,192-token context.",
+   "page": "17",
+   "quote": "On long inputs, Kev-9B catches 2 of 32 bad calls at either threshold, versus 11 for Kev-27B; its AUROC is 0.61 versus 0.85."
+  },
+  {
+   "claim": "On BFCL, three-run success improved for all nine agents, but at-least-once success fell for five of them.",
+   "page": "7",
+   "quote": "On BFCL, passˆ3 increases for all nine agents, by 0.1 to 9.6 points. Pass@3 improves for four agents and declines for five, by 0.2 to 3.6 points."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The comparisons evaluate the whole harness, not the decision-model judge in isolation.",
+   "page": "2",
+   "quote": "Because JevAct adds compiled checks and revision opportunities, these comparisons evaluate the full harness, not the judge in isolation."
+  },
+  {
+   "text": "With a different user simulator (gpt-oss-120b), the Telecom gain disappears.",
+   "page": "10",
+   "quote": "with a gpt-oss-120b user simulator the Telecom gain does not appear (passˆ3 changes by −1.8 points, 95% CI −7.9 to +4.4)"
+  },
+  {
+   "text": "Many incorrect write calls break no compiled question, because the questions encode the policy rather than the user's request.",
+   "page": "10",
+   "quote": "on 260 labelled development write calls 42 of the 101 incorrect calls break no compiled question, because the questions encode the policy rather than the user’s request."
+  }
+ ],
+ "failure_modes_found": [
+  "smaller judges degrade on inputs beyond their validated context length",
+  "thresholds set on Kev-27B are miscalibrated for smaller judges",
+  "compiled questions miss user-intent errors (42 of 101 bad calls)",
+  "gain depends on the user simulator",
+  "hand-off check over-flags on Airline (26% of hand-offs in solved episodes)",
+  "for some agents, the judge's verdicts add nothing beyond a placebo re-check"
+ ],
+ "notes_for_review": "An IBM preprint that puts an open-weights prefill-only decision model (Kev, a Jev-like model) together with compiled code checks as a pre-execution gate for tool-using agents. It compares 11 agents on tau2-bench and BFCL over 3 runs, with placebo, component and judge ablations. The judge-versus-generative-LLM comparison shows similar success at about 10x lower estimated judge cost, but code checks drive much of the Airline gain and the placebo result is agent-dependent. Odd points: the Telecom checklist was revised after a results review (p. 16), the Telecom gain vanishes with another user simulator, and smaller judges scoring higher online is left unexplained."
+}

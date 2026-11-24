@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.07934",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other",
+ "failure_cats": [
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "LunarLander-v3",
+  "MountainCarContinuous-v0",
+  "highway-fast-v0",
+  "parking-v0",
+  "MiniGrid-MultiRoom-N4-S5-v1",
+  "MiniGrid-MultiRoom-N6-v0",
+  "ALE/Skiing-v5"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

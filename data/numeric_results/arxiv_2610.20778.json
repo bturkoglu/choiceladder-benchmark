@@ -1,0 +1,161 @@
+{
+ "key": "arxiv_2610.20778",
+ "results": [
+  {
+   "model": "Verdict-MQ",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "val (mean ± sd over 5 seeds)",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 76.2,
+   "page": "8",
+   "quote": "BoolQ (val)† 76.2±3.1 81.0±0.6 0.0002–0.025 76.0 91.3"
+  },
+  {
+   "model": "Laya general checkpoint",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "BoolQ",
+   "subset": "val",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 76.0,
+   "page": "8",
+   "quote": "BoolQ (val)† 76.2±3.1 81.0±0.6 0.0002–0.025 76.0 91.3"
+  },
+  {
+   "model": "Jev (typesafe-ai/jev, unpinned alias)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BoolQ",
+   "subset": "val; 70 of 3,270 items dropped to API errors",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.3,
+   "page": "8",
+   "quote": "BoolQ (val)† 76.2±3.1 81.0±0.6 0.0002–0.025 76.0 91.3"
+  },
+  {
+   "model": "Verdict-MQ (mask, k=0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "test, seed 0",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 66.3,
+   "page": "18",
+   "quote": "mask, k=0 64.8 66.3 8.3 77.2 77.9 20.2 76.6 76.1 12.0"
+  },
+  {
+   "model": "Verdict-MQ (mask, k=4)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "test, seed 0",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 82.3,
+   "page": "18",
+   "quote": "mask, k=4 78.2 82.3 8.5 77.4 77.1 23.9 – – –"
+  },
+  {
+   "model": "Verdict-MQ (mask, k=22)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "test, seed 0",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 82.7,
+   "page": "18",
+   "quote": "mask, k=22 79.7 82.7 8.2 79.2 79.2 50.7 78.8 77.3 16.0"
+  },
+  {
+   "model": "Verdict-MQ (cls, k=0)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "test, seed 0",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 79.1,
+   "page": "18",
+   "quote": "cls, k=0 74.1 79.1 8.5 79.3 79.2 20.6 76.6 76.3 12.1"
+  },
+  {
+   "model": "Verdict-MQ (cls, k=4)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "test, seed 0",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 68.9,
+   "page": "18",
+   "quote": "cls, k=4 66.0 68.9 8.9 79.1 78.6 23.2 – – –"
+  },
+  {
+   "model": "Verdict-MQ (cls, k=22, chosen)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BoolQ",
+   "subset": "test, seed 0",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 82.0,
+   "page": "18",
+   "quote": "cls, k=22 (chosen) 79.3 82.0 8.2 81.0 80.1 50.9 78.9 77.8 17.2"
+  },
+  {
+   "model": "Verdict-MQ",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "full",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 90.1,
+   "page": "14",
+   "quote": "Verdict-MQ ties a standard classifier head on both (CLINC150 90.1% vs 89.4%, p = 0.07; Banking77 92.0% vs 91.8%, p = 0.77)"
+  },
+  {
+   "model": "Verdict-MQ",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "full",
+   "setting": "fine_tuned_on_task",
+   "metric": "accuracy",
+   "value": 92.0,
+   "page": "14",
+   "quote": "Verdict-MQ ties a standard classifier head on both (CLINC150 90.1% vs 89.4%, p = 0.07; Banking77 92.0% vs 91.8%, p = 0.77)"
+  },
+  {
+   "model": "Verdict-MQ",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "CLINC150",
+   "subset": "full",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:ECE",
+   "value": 0.082,
+   "page": "14",
+   "quote": "its ECE is worse (0.082 vs 0.015 on CLINC150, 0.054 vs 0.017 on Banking77)"
+  },
+  {
+   "model": "Verdict-MQ",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BANKING77",
+   "subset": "full",
+   "setting": "fine_tuned_on_task",
+   "metric": "other:ECE",
+   "value": 0.054,
+   "page": "14",
+   "quote": "its ECE is worse (0.082 vs 0.015 on CLINC150, 0.054 vs 0.017 on Banking77)"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2609.26550",
+ "results": [
+  {
+   "model": "JEV (served as jev-1.13.0)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "PPE correctness MMLU-Pro held-out pairs, n=80 (pairwise judging of correct vs incorrect answers)",
+   "setting": "zero_shot",
+   "metric": "other:pairwise_judge_accuracy_two_order",
+   "value": 90.0,
+   "page": "52",
+   "quote": "PPE MMLU-Pro 80 90.0 88.8 0.69 91.2 46 0.50 +1.2 36"
+  },
+  {
+   "model": "JEV (served as jev-1.13.0)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "JudgeBench Claude-3.5-Sonnet split, MMLU-Pro held-out pairs, n=97 (pairwise judging)",
+   "setting": "zero_shot",
+   "metric": "other:pairwise_judge_accuracy_two_order",
+   "value": 77.3,
+   "page": "52",
+   "quote": "JudgeBench MMLU-Pro 97 77.3 91.8 0.83 91.8 88 0.90 −1.0 55"
+  }
+ ]
+}

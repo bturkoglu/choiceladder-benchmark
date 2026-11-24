@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2610.16655",
+ "results": [
+  {
+   "model": "jev-1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "1,000 test items, excluding the pilot rows; selection run, full label set, two random orderings",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 82.0,
+   "page": "3",
+   "quote": "Selection-run accuracy was 0.82 / 0.91 / 0.87."
+  },
+  {
+   "model": "jev-1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "1,000 items, out-of-scope removed; selection run, full label set, two random orderings",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.0,
+   "page": "3",
+   "quote": "Selection-run accuracy was 0.82 / 0.91 / 0.87."
+  },
+  {
+   "model": "jev-1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "500 items (control); selection run, full label set, two random orderings",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 87.0,
+   "page": "3",
+   "quote": "Selection-run accuracy was 0.82 / 0.91 / 0.87."
+  }
+ ]
+}

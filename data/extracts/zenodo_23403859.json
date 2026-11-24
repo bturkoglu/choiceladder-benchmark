@@ -1,0 +1,192 @@
+{
+ "key": "zenodo_23403859",
+ "title": "Trutina: Typed Decision Probabilities from a 4B Language Model with Letter Readout and Trainable Early Exits",
+ "authors": [
+  "Xinyuan Weng"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Trutina 4B (v2, v2.1, v3)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B (post-trained)"
+  },
+  {
+   "name": "Plumb-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5 v0.3",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-4b",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Sieve-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "spark-s1",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13.0 (published figures only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity pplx-decider-v1-27b (published figures only)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid AI d1 (dataset-card figure only)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (business workflows such as agent-trace monitoring, support, invoices and security incidents; legal; answer judging; intent classification; tool calling; images/web agents)",
+ "tasks_benchmarks": [
+  "JevBench v1.5 public set (231 tasks)",
+  "LocalLLaMA typed-decisions",
+  "DecisionBench (medium, hard)",
+  "this-that",
+  "JudgeBench",
+  "fast-decisions",
+  "MASSIVE",
+  "Decision Index 0.3",
+  "FinancialPhraseBank",
+  "RAGTruth",
+  "TabFact",
+  "ContractNLI",
+  "Belebele",
+  "WinoGrande",
+  "BBH",
+  "TruthfulQA (binary)",
+  "BFCL",
+  "CLINC150",
+  "BANKING77",
+  "API-Bank",
+  "HellaSwag",
+  "Mind2Web",
+  "A-OKVQA",
+  "ScienceQA"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "At full depth Trutina 4B v3 reaches 87.4% on the 231 JevBench public tasks and 74.65% accuracy (KL 0.156) on the zero-shot LocalLLaMA typed-decisions test set.",
+  "page": "1",
+  "quote": "At full depth the model reaches 87.4% on the 231 JevBench public tasks and 74.65% accuracy (KL 0.156) on the zero-shot LocalLLaMA typed-decisions test set."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A newly trained decision head on hidden states scored below the untrained backbone's letter readout on JevBench, so the head was abandoned.",
+   "page": "1",
+   "quote": "a decision head newly trained on hidden states scored 74.0% on the JevBench public set, below the 79.7% of the untrained backbone’s letter readout"
+  },
+  {
+   "claim": "Showing the question before and after the input (sandwich prompt) was the largest single gain.",
+   "page": "3",
+   "quote": "The sandwich raised JevBench by 3 to 4 points on both backbones and validation accuracy of the Base model by 7 points, the largest gain from any single change."
+  },
+  {
+   "claim": "On MASSIVE (59 intents), the two-round tournament readout beat two-letter labels by about 20 points top-1 in a zero-shot test.",
+   "page": "4",
+   "quote": "a zero-shot comparison gives 59.4% top-1 accuracy for two-letter labels (top-5 88.3%) and 79.3% for the two-round tournament (top-5 95.2%)"
+  },
+  {
+   "claim": "Trained early exits let the model use about two-thirds of its layers on average with a small accuracy loss and low latency.",
+   "page": "1",
+   "quote": "The adaptive mode uses 21.6 of 32 layers on average at 86.6%, with a median latency of 14.0 ms on one RTX PRO 6000."
+  },
+  {
+   "claim": "Among six open 4B decision models under one protocol, Trutina (v2.1) was best on three evaluations and fastest, but weaker on JevBench and DecisionBench hard.",
+   "page": "8",
+   "quote": "Trutina has the highest accuracy on LocalLLaMA, this-that and DecisionBench medium, and the lowest median latency; it is the only system of the six that accepts images."
+  },
+  {
+   "claim": "Continued training forgot earlier skills with a high learning rate and little replay, but not with a lower rate and mostly replay.",
+   "page": "7",
+   "quote": "A higher learning rate with little replay forgot; a lower rate with mostly replay did not."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Multi-step date and number arithmetic in a single forward pass stays weak, and hard multi-step judgements lag Plumb-4B by 12 points.",
+   "page": "13",
+   "quote": "Multi-step date and number arithmetic within one forward pass remains weak"
+  },
+  {
+   "text": "LocalLLaMA and JevBench were used for drift monitoring and prompt-format choice, so they are not fully blind evaluations.",
+   "page": "13",
+   "quote": "LocalLLaMA and the JevBench public set were used to monitor drift, and JevBench was used to choose the prompt format, so neither is a fully blind evaluation."
+  },
+  {
+   "text": "Training data is almost entirely English.",
+   "page": "13",
+   "quote": "The training data is almost entirely English."
+  }
+ ],
+ "failure_modes_found": [
+  "weak multi-step reasoning within documents (elapsed time, tracing variables, inverted scales)",
+  "multi-step arithmetic in one forward pass",
+  "confident errors (45 of 126 DecisionBench-hard errors with confidence above 0.8)",
+  "calibration worsening on external sets from v2.1 to v3",
+  "soft-label probabilities penalised by the JevBench abstention band",
+  "high latency for more than 26 options (tournament, about 1.2 s median)",
+  "near-zero scores on tasks needing specialist knowledge (Decision Index)"
+ ],
+ "notes_for_review": "This is a single-author preprint for an open 4B decision model that reads option-letter logits from a LoRA-tuned Qwen3.5-4B. It adds a sandwich prompt, a tournament readout for up to 255 options, and distilled early exits. The evidence is fairly careful: paired bootstrap CIs, a contamination scan, negative results, and one protocol across six open 4B models. Caveats: there is one training run per configuration, JevBench scores are the author's own scoring rather than official results, the 27B comparison uses published figures under unknown prompts, Plumb-4B's training questions appear in Trutina's v2 data, JevBench guided the prompt choice, and v3 was released as the default even though the author's own evaluation recommended v2.1."
+}

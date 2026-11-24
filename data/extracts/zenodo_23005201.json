@@ -1,0 +1,107 @@
+{
+ "key": "zenodo_23005201",
+ "title": "Reflex-1: frontier-LLM accuracy at Jev speed with a 4B open model",
+ "authors": [],
+ "date": "2026-09-28",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Reflex-1",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Gemma 4 E4B"
+  },
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating, safety, general",
+ "tasks_benchmarks": [
+  "five public classification benchmarks (not named in abstract)",
+  "image classification (not specified)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In instant mode Reflex-1 matches the accuracy band of GPT-5.6, Gemini 3.8 and Jev on five public classification benchmarks at 0.10 s median latency on one GPU.",
+  "page": "abstract",
+  "quote": "matches the accuracy band of frontier LLMs (GPT-5.6, Gemini 3.8) and the dedicated judgment API Jev on five public classification benchmarks, at 0.10 s median latency on one GPU"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Reflex-1 is a 4B open decision model built on Gemma 4 E4B for routing, guardrails and classification.",
+   "page": "abstract",
+   "quote": "Reflex-1 is a 4B open decision model built on Google Gemma 4 E4B for routing, guardrails and classification."
+  },
+  {
+   "claim": "It outputs a choice with probabilities rather than generated text.",
+   "page": "abstract",
+   "quote": "It returns a choice with probabilities instead of generated text."
+  },
+  {
+   "claim": "Instant mode reads option probabilities in one forward pass and reaches the accuracy band of frontier LLMs and Jev at 0.10 s median latency.",
+   "page": "abstract",
+   "quote": "In instant mode it reads option probabilities in a single forward pass and matches the accuracy band of frontier LLMs (GPT-5.6, Gemini 3.8) and the dedicated judgment API Jev"
+  },
+  {
+   "claim": "The model also classifies images.",
+   "page": "abstract",
+   "quote": "it also classifies images"
+  },
+  {
+   "claim": "Deep mode, trained per judgment, uses latent reasoning with each latent step supervised through the shared LM head so it can be decoded to words.",
+   "page": "abstract",
+   "quote": "with each latent step supervised through the model's shared LM head so that it can be decoded back into words"
+  },
+  {
+   "claim": "Deep mode reaches frontier-level accuracy at about one second per question, but only on tasks it was trained on.",
+   "page": "abstract",
+   "quote": "reaching frontier-level accuracy at about one second per question on trained tasks"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Deep mode requires per-judgment training and its accuracy claim is restricted to trained tasks.",
+   "page": "abstract",
+   "quote": "In deep mode, trained per judgment, it solves decisions that require reasoning through latent reasoning"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A 4B open-weights decision model on Gemma 4 E4B with two readouts: a single-pass option-probability readout (instant) and a per-task trained latent-reasoning mode (deep). Evidence here is abstract-only: the five benchmarks, the meaning of 'accuracy band', run counts, calibration and statistical tests are not given, so 'tied' with frontier LLMs and Jev cannot be checked. Baseline latencies and costs are not stated in the abstract, so the speed advantage implied by the title ('at Jev speed') is not quantified; deep-mode results apply only to trained tasks. 'Open' is taken as open weights; release location and author affiliation are not stated."
+}

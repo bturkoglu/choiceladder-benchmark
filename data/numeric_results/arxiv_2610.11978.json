@@ -1,0 +1,65 @@
+{
+ "key": "arxiv_2610.11978",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "standard evaluation split",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 82.3,
+   "page": "4",
+   "quote": "Jev 82.3 95.0 91.3 74.2 85.3 89.3 91.8 87.5 97.6 75.0 83.1 83.2 85.0"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "14,042 items",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.3,
+   "page": "4",
+   "quote": "Jev 82.3 95.0 91.3 74.2 85.3 89.3 91.8 87.5 97.6 75.0 83.1 83.2 85.0"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "GPQA Diamond",
+   "subset": "198 items",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 74.2,
+   "page": "4",
+   "quote": "Jev 82.3 95.0 91.3 74.2 85.3 89.3 91.8 87.5 97.6 75.0 83.1 83.2 85.0"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ARC-Challenge",
+   "subset": "1,172 items",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 97.6,
+   "page": "4",
+   "quote": "Jev 82.3 95.0 91.3 74.2 85.3 89.3 91.8 87.5 97.6 75.0 83.1 83.2 85.0"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "14,042 items; score reported by Deußer et al. (2026), cited not evaluated here",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 91.8,
+   "page": "5",
+   "quote": "MMLU 91.3 91.8 14,042"
+  }
+ ]
+}

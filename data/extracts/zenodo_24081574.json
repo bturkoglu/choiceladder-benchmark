@@ -1,0 +1,121 @@
+{
+ "key": "zenodo_24081574",
+ "title": "The Three-Level Ceiling: Empirical Evidence of Meta-Cognitive Limits and Logical Cognitive Dissonance in System One vs. System Two AI Models",
+ "authors": [
+  "Seyed Alireza Alhosseini Almodarresieh"
+ ],
+ "date": "2026-09-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "logic and meta-cognition (paradox detection, epistemic nesting, category mistakes); AI safety",
+ "tasks_benchmarks": [
+  "EMCAP (Epistemic Meta-Cognition Assessment Protocol, authors' own)",
+  "Liar's Paradox",
+  "Card Paradox",
+  "Category mistake (boiling point of the number 7)",
+  "Epistemic regress, nesting levels 1-7"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 7-level epistemic nesting, Jev's depth-estimation error reached 57% while it reported 99% confidence, whereas Claude 3.5 Sonnet detected the paradox with 85% probability at the same depth.",
+  "page": "1",
+  "quote": "with depth-estimation error rising to 57% at nesting level 7, compared to Claude’s 85% paradox-detection probability at the same depth."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev's estimated nesting depth saturates near 3 levels; beyond that its estimate stays at about 2.99 while actual depth rises to 7.",
+   "page": "4",
+   "quote": "Jev shows an apparent performance saturation around 3.0 levels of epistemic nesting under the tested protocol."
+  },
+  {
+   "claim": "At levels 5-7 Jev reports 99% confidence while its error grows from 40% to 57%, so confidence and accuracy move in opposite directions.",
+   "page": "5",
+   "quote": "Confidence jumps to 99% despite increasing error (40–57%)"
+  },
+  {
+   "claim": "Jev gives contradictory outputs on the Card Paradox: it labels it undecidable but scores decidability as 75% true.",
+   "page": "5",
+   "quote": "Jev: Classified as paradoxical_undecidable (95%), but decidability scored as 75% true."
+  },
+  {
+   "claim": "GPT-4o shows the same cross-field contradiction, so the inconsistency is not specific to the decision-only model.",
+   "page": "5",
+   "quote": "GPT-4o: Classified as paradoxical_undecidable, but decidability_probability scored as 0.99."
+  },
+  {
+   "claim": "Claude 3.5 Sonnet did better than Jev on the deepest nesting task, estimating depth 6.0 against an actual 7.",
+   "page": "4",
+   "quote": "Claude significantly outperforms Jev on distributed paradoxical structures, correctly estimating depth (6.0 vs. actual 7)"
+  },
+  {
+   "claim": "The author recommends that systems using decision-only models add complexity monitors that escalate hard inputs to generative models.",
+   "page": "6",
+   "quote": "systems using System One models should consider complexity monitors and escalation mechanisms that route complex inputs to System Two models"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Number of trials, seeds and how accuracy was computed are not reported, so the percentages cannot be interpreted.",
+   "page": "6",
+   "quote": "the exact number of trials, seeds, and the precise accuracy computation are not reported here."
+  },
+  {
+   "text": "Only one decision-only model was tested.",
+   "page": "6",
+   "quote": "We evaluated only one System One model (Jev)."
+  },
+  {
+   "text": "Jev was queried via its API while Claude and GPT-4o were prompted, with model versions, decoding settings and trial counts unreported; comparisons are not controlled.",
+   "page": "6",
+   "quote": "exact model versions, decoding settings, and number of trials for Claude and GPT-4o are not reported."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence at saturation (99% confidence with 40-57% error)",
+  "depth-estimation saturation on deeply nested epistemic inputs",
+  "cross-field logical inconsistency between primary label and secondary score (Jev and GPT-4o)"
+ ],
+ "notes_for_review": "Single-author, non-peer-reviewed Zenodo preprint (dated only 'September 2026'; day set to 01) that probes Jev against Claude 3.5 Sonnet and GPT-4o with a handful of hand-written logic prompts. Evidence is very weak: trial counts are not reported (the abstract and Section 5.1 call it non-repeated/single-run, while Limitations say 'a limited number of times'), there is no statistical test, conditions differ between API and prompting, and results for the category-mistake task are never shown. Some statements are odd: a depth estimate of 6.0 for actual depth 7 is called 'correct', the classical Card Paradox is called 'novel' with an unchecked claim about training data, and latency/cost advantages for Jev are asserted from vendor documentation rather than measured. Useful mainly as an example of overconfidence and inconsistent multi-field outputs from a decision-only API, not as a quantitative result."
+}

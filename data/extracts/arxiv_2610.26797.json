@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2610.26797",
+ "title": "Teacher Supervision, Fixed Representations and Calibration: Exact Risk Calculations for Candidate-Scoring Decision Models",
+ "authors": [
+  "Agus Sudjianto",
+  "Denis Burakov"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "theory",
+ "decision_models": [
+  {
+   "name": "JevAny-style candidate-scoring students (own; trained on outcomes and on teacher probabilities)",
+   "access": "own",
+   "params": "494M backbone (4.4M LoRA trained)",
+   "base_model": "Qwen2.5-0.5B"
+  },
+  {
+   "name": "Local Jev letter reading, as published (García 2026)",
+   "access": "open_weights",
+   "params": "0.5B",
+   "base_model": "Qwen2.5-0.5B-Instruct"
+  },
+  {
+   "name": "Qwen3-30B-A3B-Instruct zero-shot letter reading",
+   "access": "open_weights",
+   "params": "30B",
+   "base_model": "Qwen3-30B-A3B-Instruct"
+  },
+  {
+   "name": "Jev (TypeSafe), analyzed via public documentation only, not evaluated",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "finance (credit card consumer complaints, monetary-relief triage)",
+ "tasks_benchmarks": [
+  "Gaussian random-design least squares Monte Carlo",
+  "Gaussian-probit calibration simulations",
+  "CFPB Consumer Complaint Database credit card complaints: predicting monetary relief (10,000 test complaints, 2025-2026)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On credit card complaints, a LoRA student trained on a logistic teacher's probabilities matched the teacher's decision cost, while a student trained on outcomes reached 8% lower decision cost (82.7 vs 90.0 per 1,000 at c=0.2).",
+  "page": "1",
+  "quote": "a student trained on a logistic teacher’s probabilities ends at the teacher’s decision cost while a student trained on outcomes goes 8% below it"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A student trained on teacher targets inherits the teacher's bias; more student data does not remove it and agreement with the teacher does not reveal it.",
+   "page": "1",
+   "quote": "A student trained on teacher targets inherits the teacher’s bias, which more student data does not remove and agreement with the teacher does not reveal."
+  },
+  {
+   "claim": "Under a probit model, exact recalibration is temperature scaling, and it removes excess risk only if the teacher's coefficient direction is correct.",
+   "page": "1",
+   "quote": "In a probit model the exact recalibration map is a temperature scaling."
+  },
+  {
+   "claim": "Recalibrating zero-shot Qwen3-30B fixed its Brier score but left it worse than the logistic teacher.",
+   "page": "14",
+   "quote": "Recalibration lowers its Brier score from 0.364 to 0.137 and leaves its AUC unchanged, and the recalibrated model remains worse than the teacher by 0.0133 in Brier score"
+  },
+  {
+   "claim": "Turing's calibration check accepted a constant forecast and rejected the best model.",
+   "page": "14",
+   "quote": "The check measures calibration only, and a validator who relied on it would accept the constant forecast and reject the best model."
+  },
+  {
+   "claim": "A model reading all candidates in one context was strongly incoherent across candidate-set refinements.",
+   "page": "14",
+   "quote": "Qwen3-30B, which reads all candidates in one context, departs from (23) by 17.5 decibans on average"
+  },
+  {
+   "claim": "The training target mattered more than LoRA adaptation of the backbone.",
+   "page": "14",
+   "quote": "The training target matters more than the backbone here"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The application uses one training run per student and one training size, so the crossover sample size was not located.",
+   "page": "15",
+   "quote": "That application uses one training run per student and one training size, so the crossover sample size was not located"
+  },
+  {
+   "text": "LoRA adaptation, as used in JevAny, falls outside the exact fixed-representation results.",
+   "page": "15",
+   "quote": "Training LoRA adapters, as in the JevAny models, makes the representation depend on the labels and is not covered."
+  },
+  {
+   "text": "Jev itself is not modeled because its full objective is not public.",
+   "page": "2",
+   "quote": "Because the full Jev objective is not public, we do not model Jev."
+  }
+ ],
+ "failure_modes_found": [
+  "inherited teacher bias that agreement with the teacher does not reveal",
+  "miscalibration of zero-shot LLM reading (calibration slope 0.128, log-odds about eight times too extreme)",
+  "incoherence across candidate-set refinements (17.5 decibans for Qwen3-30B)",
+  "option-order sensitivity in the published letter reading (answer moves 0.40 when order is reversed)",
+  "published 0.5B letter reading ranks at chance (AUC 0.48)",
+  "calibration diagnostics blind to ranking/direction errors",
+  "Gaussian formulas understate risk under heavy-tailed design at small n (up to 35%)"
+ ],
+ "notes_for_review": "Mostly a theory paper. It gives exact finite-sample risk formulas for three ingredients documented for Jev/JevAny-type models (teacher soft targets, a frozen backbone, temperature calibration) and a log-sum-exp coherence condition under Luce's choice axiom. The CFPB application uses a temporal split, paired bootstrap CIs and order/candidate-set perturbations, but there is one training run per student and the outcome-vs-teacher student difference has an interval that crosses zero. Jev itself is not evaluated; only a community 'local Jev' recipe on a 0.5B model is, and it performs at chance. Performance is reported as Brier, AUC and decision cost rather than accuracy/F1."
+}

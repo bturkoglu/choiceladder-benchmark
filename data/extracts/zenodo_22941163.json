@@ -1,0 +1,161 @@
+{
+ "key": "zenodo_22941163",
+ "title": "wev: Distilling LLM Browser Agents into Open, Local System-One Decision Models",
+ "authors": [
+  "Jun Huang",
+  "Xin Ren"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "WEV-1.7b (own model)",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B-Base"
+  },
+  {
+   "name": "WEV-4b (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B-Base"
+  },
+  {
+   "name": "WEV-8b (own model)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-8B-Base"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (typed-decisions specialist)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (browser agents)",
+ "tasks_benchmarks": [
+  "Mind2Web test split converted to typed requests (873 requests, unseen websites)",
+  "NNetNav test split with judge-audited stopping labels (1,150 steps)",
+  "Kev decision-v7 (1,176 test requests)",
+  "Kev transfer-v4 (764, out of domain)",
+  "typed-decisions (400 cases, five questions each)",
+  "153 held-out live-website tasks with jev-ultrafast (NNetNav goals, Wikipedia, Google Flights)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "WEV-4b gets 75.9% step success on Mind2Web steps from unseen websites, against 21.2% for Kev-4B and 19.0% for Kev-8B, while trailing Kev on Kev's own general benchmarks.",
+  "page": "1",
+  "quote": "WEV-4b answers 76% of browser steps on unseen websites correctly and stays competitive on general decision benchmarks."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A general open decision model (Kev-8B) picks the right browser operation less often than a constant always-CLICK rule.",
+   "page": "6",
+   "quote": "Kev-8B chooses the right operation on 73% of steps, below the 79% of always"
+  },
+  {
+   "claim": "An LLM judge audit of NNetNav overturns 31% of its DONE labels and finds 23% of other steps already finished.",
+   "page": "5",
+   "quote": "split the judge rejects 592 of 1,898 DONE labels (31%) and finds the goal already achieved at 2,281 of the 10,102 other steps (23%)."
+  },
+  {
+   "claim": "As the agent's System One on 153 held-out live tasks, WEV matches its prompted qwen3-max teacher (30 and 28 successes vs 27).",
+   "page": "6",
+   "quote": "With WEV as its System One, jev-ultrafast completes as many held-out tasks as with its teacher (Table 6)."
+  },
+  {
+   "claim": "Kev still beats WEV on Kev's own general decision suites.",
+   "page": "6",
+   "quote": "Kev leads on its own suites: by six to eight points on decision-v7"
+  },
+  {
+   "claim": "Thresholding the DONE probability trades stopping recall against premature stops in a smooth way.",
+   "page": "6",
+   "quote": "At a threshold of 0.5, WEV-4b recalls 82% of DONE steps and stops early on 8.5% of the others; at 0.8 the premature rate falls to 3.8% while recall falls to 67%."
+  },
+  {
+   "claim": "Adding the second teacher collection improved WEV-4b live successes from 21 to 30 with a paired test.",
+   "page": "7",
+   "quote": "10 tasks were gained and 1 was lost, an asymmetry unlikely under run-to-run noise (exact McNemar test, p = 0.012)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Live evaluation is small (153 tasks) on changing websites, giving wide intervals.",
+   "page": "8",
+   "quote": "Our live evaluation has 153 tasks on websites that change between runs, which gives wide intervals"
+  },
+  {
+   "text": "Model selection for WEV-8b used test-set results.",
+   "page": "8",
+   "quote": "Two test reads informed the choice of WEV-8b."
+  },
+  {
+   "text": "English only; no comparison with the hosted Jev model.",
+   "page": "8",
+   "quote": "We cover English only and could not compare with the hosted Jev model."
+  }
+ ],
+ "failure_modes_found": [
+  "rare operations almost never predicted (BLOCKED recall 3%, scrolling at most 4%)",
+  "premature DONE / stopping errors",
+  "weaker target choice on long noisy element lists (NNetNav 58-61%)",
+  "general decision models fail to ground element choice in page; short-context models see only page start",
+  "teacher LLM's own DONE claims unreliable (judge rejected 36%)",
+  "judge can accept a stop on a page that only resembles the answer"
+ ],
+ "notes_for_review": "New element: 'interface distillation', logging a prompted LLM (qwen3-max) behind the typed decision interface on live sites and filtering episodes with an LLM judge, plus an LLM-judge relabelling of NNetNav stopping labels applied to train and test alike. Step-level gains over general decision models are large, but the NNetNav test labels were rewritten by the same judge family used for training filtering, WEV-8b was chosen after two test reads, and main results are single runs. End-to-end parity with the teacher (27/30/28 of 153) is within stated run-to-run noise; WEV latency is reported (10-322 ms on an RTX 5090) but teacher latency and cost are not measured, so the speed advantage is not directly quantified. Question-order invariance is asserted by construction and tested, but option-order or wording sensitivity is not tested."
+}

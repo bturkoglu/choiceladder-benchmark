@@ -1,0 +1,129 @@
+{
+ "key": "10.17605_osf.io_ga9cx",
+ "title": "A fine-tuned small decision model reading serialised state as a SAC reward on held-out Meta-World tasks",
+ "authors": [],
+ "date": "2026-10-11",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "A5: Unsloth LoRA fine-tune of Qwen3.5-0.8B with Clef head (instances FT-1 to FT-3)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "A3: zero-shot LAYA (E5 build, fp32)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "A3-FT: LAYA fine-tuned with the A5 recipe (offline only)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "ordinal"
+ ],
+ "domain": "robotics / RL reward modelling",
+ "tasks_benchmarks": [
+  "Meta-World v2 (CARD fork): 33 training tasks, 17 held-out tasks in 6 families (coffee, door, drawer, faucet, plate, window); 12 evaluation tasks; RL task set T of 10 tasks",
+  "SB3 SAC, 1M steps, card30 harness"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5 RL runs per task per arm (A1: 5 existing + 5 new)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a preregistration; no E6 results exist yet, so there is no headline result for the fine-tuned decision model.",
+  "page": "abstract",
+  "quote": "No E6 data exist: no training or test state, label, fine-tune, classifier, score or E6 RL run."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Privileged state makes task success easy to decode, so simple comparators are a strong threat to any language-model reward.",
+   "page": "abstract",
+   "quote": "Privileged state makes success easy to decode."
+  },
+  {
+   "claim": "In a planning leakage probe, a single observation coordinate separated success almost perfectly on two tasks.",
+   "page": "abstract",
+   "quote": "one observation coordinate separated success with AUROC 1.00 on drawer-open and 0.926 on door-unlock (§3.1)"
+  },
+  {
+   "claim": "The fine-tuned model must beat a classical learner and a distance model on the same labels before claiming value as a language model.",
+   "page": "abstract",
+   "quote": "The fine-tune must therefore beat the two simple comparators before it can claim value as a language model."
+  },
+  {
+   "claim": "Decision-model value requires both headline contrasts to be superior; simulated power for this with 10 tasks and a true effect of 0.20 is 0.64.",
+   "page": "abstract",
+   "quote": "Decision-model value needs S1 and S2 both superior (§5.4). With 10 tasks and a true Δ of 0.20 on every contrast, the simulated chance of that is 0.64 (§3.3)."
+  },
+  {
+   "claim": "In the prior E5 test, zero-shot LAYA on the same JSON state record was close to chance.",
+   "page": "abstract",
+   "quote": "On TEST (5,020 states, 5 tasks), A3's configuration, LAYA states-none-json-P4, gave a pooled AUROC of 0.550 [0.529, 0.573]"
+  },
+  {
+   "claim": "In the prior E7 study, Clef's code-only margin did not track true reward quality.",
+   "page": "abstract",
+   "quote": "Clef's code-only margin (A4) against the truth on the 59 card30 final rewards gave a pooled Spearman ρ of −0.086, 95% CI [−0.361, 0.198]"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Existing expert runs were used to select the task set, so their means are biased upward and cannot serve as an unbiased comparator.",
+   "page": "abstract",
+   "quote": "Because T is selected on them, their means on T are biased upward, and a comparison against them would be biased against A5."
+  },
+  {
+   "text": "The primary contrast confounds fine-tuning with backbone, head and record format; only the offline F1 comparison isolates fine-tuning.",
+   "page": "abstract",
+   "quote": "P1 therefore contrasts a fine-tuned Qwen with zero-shot LAYA, not fine-tuning alone."
+  },
+  {
+   "text": "Drawer-open is a weak testbed because two expert seeds were near zero.",
+   "page": "abstract",
+   "quote": "With two seeds near zero, drawer-open is a weak testbed in any case."
+  }
+ ],
+ "failure_modes_found": [
+  "privileged-state leakage making success trivially decodable by one coordinate",
+  "zero-shot LAYA near chance on serialised JSON state (prior E5), with per-task AUROC below 0.5 on button-press",
+  "LLM-judged reward code (Clef margin) uncorrelated with true RL outcome (prior E7)",
+  "reward hacking risk (planned S5 check)"
+ ],
+ "notes_for_review": "This is a detailed OSF preregistration, not a results paper: it plans to test whether a LoRA-fine-tuned Qwen3.5-0.8B decision model, read in one pass as P(success) plus progress, gives a better SAC reward on held-out Meta-World families than zero-shot LAYA, a classical learner and a 6-parameter distance model. The design is unusually careful (Holm-corrected one-sided tests, SESOI 0.20, freezes, sealed outcomes) and openly states that simple state-based comparators may match it. The authors disclose that they had seen prior results (E5, E7) showing zero-shot decision models near chance on this input. Authors and the Clef models' access type are not given in the text; Clef-flash and Clef-27B appear only as exploratory offline arms."
+}

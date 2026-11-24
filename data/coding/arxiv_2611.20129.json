@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.20129",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "ordinal_or_score_collapse",
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

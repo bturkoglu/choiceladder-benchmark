@@ -1,0 +1,8 @@
+*.pdf
+!figures/*.pdf
+__pycache__/
+.venv/
+lit/pdfs/
+lit/pages/
+lit/abstracts/
+.DS_Store

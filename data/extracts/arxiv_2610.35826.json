@@ -1,0 +1,202 @@
+{
+ "key": "arxiv_2610.35826",
+ "title": "Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?",
+ "authors": [
+  "Mingyang Song",
+  "Mao Zheng",
+  "Zhiyuan Ma",
+  "Xinpeng Zhou"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoTrust-JEV-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoTrust-JEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoTrust-JEV-35B",
+   "access": "open_weights",
+   "params": "35B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoTrust-JEV-27B-v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "AutoTrust-JEV-Gemma4-26B-A4B",
+   "access": "open_weights",
+   "params": "26B (A4B)",
+   "base_model": "Gemma 4 (per name)"
+  },
+  {
+   "name": "StartLux-Decision-v1-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-v1-35B-A3B",
+   "access": "open_weights",
+   "params": "35B (A3B)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.1-27b",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (graduate-level knowledge QA and legal exams)",
+ "tasks_benchmarks": [
+  "SuperGPQA (1,200 questions)",
+  "LEXam (500 questions)",
+  "MMLU-Pro (300 questions)",
+  "GPQA Diamond (198 questions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "8 presentations per question (original, reversal, 6 permutations) plus 8 fixed-order repeats",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 1,700 SuperGPQA and LEXam questions, Jev's accuracy changed by less than 2 points under reordering, but the set of questions it failed grew by 27.3–28.5%. Four of the six generative LLMs kept more of their initially correct answers.",
+  "page": "1",
+  "quote": "Jev’s accuracy varies by less than two percentage points, yet its cumulative failure set expands by 27.3–28.5% relative to the original order"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On the 487 questions every model first answered correctly, GPT-6.1-sol kept about 13–14 points more of them than Jev, with bootstrap intervals that exclude zero.",
+   "page": "8",
+   "quote": "GPT-6.1-sol has paired advantages of 13.3 percentage points over Jev 1.13 (95% interval 9.9–16.6) and 14.0 over Jev 1.14 (10.5–17.2)."
+  },
+  {
+   "claim": "With the option order held fixed, Jev repeats its choices more often than all six LLMs.",
+   "page": "9",
+   "quote": "Jev 1.13 and Jev 1.14 achieve 84.9% and 83.6% same-candidate agreement, exceeding all six LLMs."
+  },
+  {
+   "claim": "The twelve Jev reproductions are almost perfectly repeatable in a fixed order but lose many correct answers when the options are reordered.",
+   "page": "10",
+   "quote": "For the Jev reproductions, the repetition reference makes the contrast sharper: they lose only 0–1.3% of initial successes under repetition, compared with 23.2–64.2%"
+  },
+  {
+   "claim": "Plurality voting over eight reordered answers improves Jev's accuracy by only about one point.",
+   "page": "20",
+   "quote": "Combining eight reordered answers gives Jev only a modest accuracy gain: 0.96 percentage points for version 1.13 (95% interval 0.32–1.64) and 1.01 for version 1.14 (0.34–1.70)."
+  },
+  {
+   "claim": "More than a third of the answers Jev gives identically across all eight orders are wrong.",
+   "page": "21",
+   "quote": "Thus, 36.7–37.9% of unanimous answers are wrong."
+  },
+  {
+   "claim": "The gap between repeatability and keeping correct answers also appears on four-option GPQA Diamond questions.",
+   "page": "23",
+   "quote": "All twelve Jev reproductions repeat their original choices perfectly but lose 23.7–66.7% of initial successes after reordering."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Models differ in training, inference and interface, so the study cannot make a causal claim about decision heads versus generation.",
+   "page": "24",
+   "quote": "Training, inference, and interface also differ across models, precluding a causal claim about decision heads or generation."
+  },
+  {
+   "text": "Task factors are confounded with each other, and subgroup intervals are exploratory and not corrected for multiple comparisons.",
+   "page": "24",
+   "quote": "Domain, language, difficulty, and candidate count vary together, while subgroup intervals are exploratory and do not adjust for multiple comparisons."
+  },
+  {
+   "text": "Option identifiers move with their content, so identifier effects and position effects are not separated.",
+   "page": "24",
+   "quote": "our experiment neither separates these components nor establishes how a proprietary interface represents them."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity hidden by stable aggregate accuracy",
+  "highly repeatable but consistently wrong answers",
+  "selection of several different distractors on the same question across orders",
+  "larger loss of correct answers on hard questions and long menus (16-32 options)",
+  "unanimity across orders does not guarantee correctness",
+  "voting gives little correction"
+ ],
+ "notes_for_review": "This is an independent audit by Tencent authors. It tests 2 closed Jev versions, 12 open Jev-style reproductions and 6 generative LLMs on 4 public multiple-choice benchmarks, with 8 option orders compared against 8 fixed-order repeats. The evidence is strong for this design: paired source-group bootstrap intervals, a check restricted to questions every model first answered correctly, and robustness checks on MMLU-Pro and GPQA Diamond. Calibration, latency and cost are not measured. The LLMs ran with low reasoning effort through different interfaces, so the comparison is between deployed systems, not mechanisms. Appendices A–I are a survey of Jev-style model designs; the source text was cut off partway through Appendix E (page 44), so the survey part was not fully read."
+}

@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2610.28827",
+ "title": "WorldStream: Streaming Interactive 3D Worlds with Hierarchical Planning and Persistent State",
+ "authors": [
+  "Xiaoxiao Ma",
+  "Weiyang Jin",
+  "Yanwen Ma",
+  "Haoran Li",
+  "Zhixiang Wei",
+  "Songchun Zhang",
+  "Yaowei Li",
+  "Junhao Zhuang",
+  "Zeyue Xue",
+  "Yuming Li",
+  "Zheming Fu",
+  "Haoyang Huang",
+  "Nan Duan",
+  "Feng Zhao"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (version not stated)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "interactive 3D world generation (hierarchical spatial planning) and agents/tool gating (language-to-action selection)",
+ "tasks_benchmarks": [
+  "Hierarchical planning ablation on one four-Macro city-to-rural request (roads, buildings, facilities, boundary jump)",
+  "Joint vs independent resolution over 100 retained model-produced probability distributions (per-constraint success)",
+  "Prefetch ablation over 100 route replays on a 4 km route (arrival coverage, waiting time)",
+  "80 bilingual free-form requests mapped to intended world operation or safe non-execution",
+  "Local compilation wall-clock time across representative tile contents"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Using the same decision-model probabilities, joint constrained resolution made 100/100 plans executable versus 37% for independent argmax selection, and the language interface chose the intended operation in 76 of 80 requests (95.0%).",
+  "page": "12",
+  "quote": "Independent selection leaves 63% of plans invalid even though every field comes from the same model output. Joint resolution makes all 100 plans executable without changing those probabilities."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The decision model Jev is used at both planning scales and returns, for each typed field, a preferred value and a distribution over allowed alternatives.",
+   "page": "2",
+   "quote": "At both scales, Jev produces decisions under a typed schema in which every field returns a preferred value together with a distribution over the permitted alternatives [33]."
+  },
+  {
+   "claim": "Taking the per-field maximum-probability label leaves most plans infeasible, while a joint solver over the same probabilities makes all 100 executable.",
+   "page": "12",
+   "quote": "Independent selection leaves 63% of plans invalid even though every field comes from the same model output. Joint resolution makes all 100 plans executable without changing those probabilities."
+  },
+  {
+   "claim": "Open-ended language requests were mapped to the intended world operation in 95% of an 80-item in-house benchmark.",
+   "page": "13",
+   "quote": "The intended operation is recovered in 76 of 80 requests (95.0%)."
+  },
+  {
+   "claim": "No-action and unavailable-target requests were all handled correctly without substituting another operation.",
+   "page": "13",
+   "quote": "no-action requests and unavailable targets or capabilities are handled perfectly, without substituting a different entity or operation."
+  },
+  {
+   "claim": "Directional prefetch prevents most streaming stalls on the 4 km route.",
+   "page": "13",
+   "quote": "Directional prefetch is the mechanism that prevents most stalls: it brings almost the full neighborhood into the ready set before arrival and reduces total route waiting to 3.52 s."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Planning ablations are single runs and do not estimate model-sampling variance.",
+   "page": "11",
+   "quote": "Planning ablations report one complete run per variant: they control the spatial input and the execution path, and do not estimate model-sampling variance."
+  },
+  {
+   "text": "The interaction benchmark uses fixed world facts and does not test a full edit-evict-revisit cycle.",
+   "page": "11",
+   "quote": "The interaction benchmark measures interpretation against fixed world facts, and does not isolate a complete edit–evict–revisit cycle."
+  },
+  {
+   "text": "Interaction errors cluster on temporal/spatial scope, especially future-world versus current edits.",
+   "page": "13",
+   "quote": "The remaining errors concentrate on scope—especially distinguishing a future-world instruction from a current edit"
+  }
+ ],
+ "failure_modes_found": [
+  "independent per-field argmax of decision-model distributions violates spatial hard constraints in 63% of cases",
+  "scope confusion between future-region intent and current-region edit in language actions"
+ ],
+ "notes_for_review": "A 3D world-generation system that uses Jev as a typed planner and as a language-to-action selector; the decision model itself is not compared with any other model or generative LLM. The strongest evidence is internal: per-field distributions are only usable after a deterministic joint constraint solver (37% to 100% feasibility). The 80-request interaction benchmark is small, in-house, single-run, with no CI. The Jev version, size and access mode are not stated beyond a documentation link, and no author is shown to be affiliated with the vendor."
+}

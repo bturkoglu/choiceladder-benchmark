@@ -1,0 +1,143 @@
+{
+ "key": "10.21203_rs.3.rs-11163029_v1",
+ "title": "A Compact Open Encoder Model for Calibrated Typed Decisions on Unseen Tasks",
+ "authors": [
+  "Md. Minaruzzaman Shovon"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "typic-bert (400M, final)",
+   "access": "open_weights",
+   "params": "396M",
+   "base_model": "Ettin 400M encoder"
+  },
+  {
+   "name": "typic-bert (150M variant)",
+   "access": "own",
+   "params": "150M",
+   "base_model": "Ettin 150M encoder"
+  },
+  {
+   "name": "Laya English",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Banking77 (5-20 of 77 intents shown)",
+  "CommonsenseQA",
+  "COPA",
+  "OpenBookQA",
+  "long-context routing stress test (20 support requests after 0-7,000 filler tokens)",
+  "validation split of 25 public training datasets (e.g. DBpedia, SMS Spam, CLINC150, BoolQ, STS-B, HelpSteer2)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 2,000 questions from four tasks excluded from training, typic-bert (396M) reaches 69.9% accuracy versus 56.7% for Laya (421M) on the same inputs, at 29 ms per question.",
+  "page": "2",
+  "quote": "(2,000 questions), typic-bert achieves 69.9% accuracy, compared"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The whole model trains in about 46 minutes on one free Kaggle T4 GPU.",
+   "page": "2",
+   "quote": "Training takes 46 minutes on one"
+  },
+  {
+   "claim": "typic-bert keeps 85-90% routing accuracy when up to 7,000 unrelated tokens precede the request, while both Laya checkpoints drop to 25-30%.",
+   "page": "2",
+   "quote": "29 ms per question. It also retains 85-90% accuracy when the"
+  },
+  {
+   "claim": "After temperature scaling the two models are equally calibrated (ECE 0.072 vs 0.069), but Laya is better calibrated without scaling.",
+   "page": "4",
+   "quote": "After temperature scaling, the two models are equally well"
+  },
+  {
+   "claim": "Going from the 150M to the 400M encoder raised held-out accuracy by 11.6 points with similar latency.",
+   "page": "4",
+   "quote": "held-out accuracy by 11.6 points, with the largest gains on"
+  },
+  {
+   "claim": "On score tasks, ranking quality is good for STS-B and Yelp but weak for HelpSteer2 quality ratings (Spearman 0.29).",
+   "page": "5",
+   "quote": "and 0.87 for Yelp but only 0.29 for HelpSteer2."
+  },
+  {
+   "claim": "The author reports that Laya's model card shows base checkpoints near chance zero-shot on its own typed-decisions benchmark.",
+   "page": "2",
+   "quote": "that the base checkpoints are close to chance on the typed-"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The author chose both test sets, and training includes reasoning tasks similar in style to three of the four held-out tasks, which likely favours typic-bert; Laya's own benchmark was not run.",
+   "page": "5",
+   "quote": "Evaluation-set selection: We chose both test sets."
+  },
+  {
+   "text": "No check for textual overlap between training and held-out data.",
+   "page": "5",
+   "quote": "We did not check for textual overlap"
+  },
+  {
+   "text": "Each configuration trained once; per-task results carry about ±2 points and long-context rows about ±10 points of sampling error.",
+   "page": "5",
+   "quote": "Single seed and small samples: Each configuration was"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (stated, not quantified)",
+  "miscalibration before temperature scaling (raw ECE 0.147)",
+  "growing overconfidence with longer training (held-out loss rises while accuracy stays flat)",
+  "weak exact-level accuracy and ranking on answer-quality ratings (HelpSteer2)",
+  "long-context degradation in Laya baselines",
+  "reading-comprehension loss from 384-token truncation (RACE)"
+ ],
+ "notes_for_review": "Single-author preprint (Research Square, not peer reviewed) releasing an open 396M option-marker encoder trained with plain cross-entropy plus temperature scaling, compared only against Laya on four self-selected held-out tasks. The 13.2-point gap is large relative to the stated ~1-point standard error, but held-out tasks resemble training reasoning tasks, there is one seed, no contamination check, Banking77 uses restricted label sets, and no generative-LLM or fine-tuned-classifier baseline is included. The long-context result rests on 20 requests per point. Notably it documents that Laya base checkpoints are near chance zero-shot, which is useful context for other Laya claims."
+}

@@ -1,0 +1,31 @@
+{
+ "key": "arxiv_2610.32318",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "input_length_or_context",
+  "ordinal_or_score_collapse",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "TREC DL 2019",
+  "TREC DL 2020",
+  "TREC DL 2021",
+  "TREC DL 2022",
+  "TREC DL 2023",
+  "MS MARCO",
+  "BEIR TREC-COVID",
+  "BEIR NFCorpus",
+  "BEIR SciFact",
+  "BEIR Touché",
+  "BEIR DBPedia"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

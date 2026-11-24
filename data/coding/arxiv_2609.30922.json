@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2609.30922",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "PorTAL"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

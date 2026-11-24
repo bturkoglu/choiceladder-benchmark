@@ -1,0 +1,134 @@
+{
+ "key": "arxiv_2611.23917",
+ "title": "Vanguard: Knowing When to Trust the Draft in Speculative Vision-Language Agents",
+ "authors": [
+  "Hanqi Mao",
+  "Jiajun Fan",
+  "Ruihan Guo",
+  "Shuaike Shen",
+  "Ziwen Wang",
+  "Hui Ren",
+  "Xianrui Zhong",
+  "Ge Liu"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (release jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating (step-level speculative decoding judge for web, mobile and embodied vision-language agents); also mathematical reasoning",
+ "tasks_benchmarks": [
+  "Multimodal-Mind2Web (test_task, test_website)",
+  "AndroidControl",
+  "EB-ALFRED (EmbodiedBench)",
+  "BabyAI GoToLocal (closed loop)",
+  "BabyAI PickupLoc (closed loop)",
+  "AndroidWorld",
+  "MathVista",
+  "MATH-500",
+  "ProcessBench"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single seed for main results; 3 draft-sampling seeds in a robustness check",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as the judge, a 2B draft with 8B fallback reaches 66.5% and 66.8% step success on the two held-out Mind2Web sets, against 64.4% and 63.3% for the 8B alone, while the 8B writes 26% and 23% of the steps. It is also significantly above the 8B on EB-ALFRED (77.4 vs 74.2%).",
+  "page": "1",
+  "quote": "a 2B draft judged by Vanguard is at least as accurate as its 8B target and significantly more accurate on Mind2Web and EB-ALFRED, while the target writes only a minority of the steps"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jev's yes-probabilities are better calibrated than those of the target asked the same question or the VL process reward model (ECE 0.106 vs 0.282 and 0.272 on Mind2Web).",
+   "page": "12",
+   "quote": "Vanguard’s probabilities are far better calibrated than those of the target asked the same question or of the vision-language process reward model."
+  },
+  {
+   "claim": "The target LLM read through its P(yes) puts almost all mass near 0 or 1, so thresholding it is nearly all-or-nothing.",
+   "page": "10",
+   "quote": "Asked the same question, the 8B puts almost all of its probability near zero or one, so a threshold on it accepts or rejects nearly everything"
+  },
+  {
+   "claim": "The judge depends on the screenshot: without it, or with another task's screenshot, accuracy falls to or below the target alone.",
+   "page": "12",
+   "quote": "on both tasks Vanguard falls to or below the level of the target model without the screenshot, and with a screenshot from another task it falls significantly below it."
+  },
+  {
+   "claim": "Showing the decision model the draft's reasoning makes the judge significantly worse.",
+   "page": "49",
+   "quote": "Showing the decision model the draft’s reasoning as well as its action makes it significantly worse (62.5% against 66.6%)"
+  },
+  {
+   "claim": "Across sixteen draft/target/task triples, the gain over the target tracks the draft's pass@4 headroom.",
+   "page": "42",
+   "quote": "the Pearson correlation is r = 0.95 and the Spearman correlation ρ = 0.85"
+  },
+  {
+   "claim": "With a cross-family Gemma-3-27B target, the pipeline is faster end to end and more accurate than the 27B alone.",
+   "page": "38",
+   "quote": "Vanguard is 1.34×, 1.33× and 1.36× faster than the 27B alone on the first 300, 200 and 300 test steps of Mind2Web, AndroidControl and EB-ALFRED"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Selection cannot fix a step where all drafted candidates are wrong, so gains are bounded by the draft's headroom.",
+   "page": "11",
+   "quote": "still, a step that all four candidates get wrong cannot be repaired, and selection alone stays below the target model"
+  },
+  {
+   "text": "Measured API latency of the decision model was well above its nominal latency.",
+   "page": "25",
+   "quote": "its latency (0.4–0.6 s per step during the agent runs, against a nominal 0.16 s) is included in every measured speedup"
+  },
+  {
+   "text": "Main-text results use a single sampling seed. The other seeds were drawn afterwards.",
+   "page": "47",
+   "quote": "Every result of the main text uses seed 0, the first draw; seeds 1 and 2 were drawn afterwards."
+  }
+ ],
+ "failure_modes_found": [
+  "decision-model judge misled by fluent draft reasoning",
+  "question-polarity sensitivity (negated question significantly worse)",
+  "judge accuracy collapses without the correct image or history",
+  "API latency well above nominal",
+  "baseline LLM-as-judge and GUI-Critic-R1 overconfident (scores near 0/1)",
+  "gain vanishes when draft pass@4 headroom is small"
+ ],
+ "notes_for_review": "This is a clear applied use of a closed-API decision model (Jev) as a calibrated yes/no gate in step-level speculation, compared against many judge types under matched fallback rates with exact McNemar tests. The evidence is fairly strong for agent tasks, but the margin over the strongest judges is small: it ties Qwen3-VL-32B on Mind2Web, is 51.0 vs 49.0 on AndroidControl, and is on par with a trained PRM on MathVista. The AndroidWorld result is only a match (12/11 tasks). The one-forward-pass readout is the vendor's claim and is not verified, no code release is stated, and the reference list has heavy self-citation by two authors."
+}

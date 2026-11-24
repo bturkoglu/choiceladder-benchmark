@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.15029",
+ "title": "Is a 9B Decision Foundation Model Needed for Symptom-to-Disease Classification? Fine-Tuning Clef-Flash against TF-IDF Baselines",
+ "authors": [
+  "S. M. Mahbub Uddin Ahmed"
+ ],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Clef-Flash (zero-shot, local 4-bit and Cloudflare Workers AI API)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Clef (zero-shot API)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Fine-tuned Clef-Flash (QLoRA r=16 on attention + trainable JointSchemaHead)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Clef-Flash (Qwen3.5-9B)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "Symptom2Disease (24 classes, 1,200 narratives; stratified 960/240 split)",
+  "Leave-One-Symptom-Out clause ablation on 4 author-written narratives"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Fine-tuned Clef-Flash reaches 95.42% accuracy (macro F1 0.9551) on 240 test cases, below TF-IDF linear SVM and logistic regression at 98.75% on the same split.",
+  "page": "6",
+  "quote": "The fine-tuned Clef-Flash model achieves 95.42% accuracy (229 of 240 test cases; Wilson 95% CI 91.98–97.42%) with a macro F1 score of 0.9551."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "TF-IDF linear SVM and logistic regression trained on the same split are more accurate than the fine-tuned decision model.",
+   "page": "6",
+   "quote": "A linear SVM and a logistic regression classifier over unigram and bigram TF-IDF features both reach 98.75% (237 of 240; macro F1 0.9876), and a TF-IDF random forest reaches 96.67%"
+  },
+  {
+   "claim": "On this benchmark the fine-tuned decision model has no accuracy or cost advantage over a linear classifier.",
+   "page": "6",
+   "quote": "On this benchmark, therefore, the fine-tuned decision model offers no accuracy or cost advantage"
+  },
+  {
+   "claim": "QLoRA fine-tuning raises accuracy by about 30 points over the unadapted model.",
+   "page": "6",
+   "quote": "This is a 30.42 percentage point gain over the same unadapted weights evaluated locally (65.00%) and a 32.50 point gain over the zero-shot Cloudflare Workers AI endpoint (62.92%)."
+  },
+  {
+   "claim": "Adding MedlinePlus criteria to the zero-shot prompt did not consistently help, and the 27B Clef model reached under 68%.",
+   "page": "6",
+   "quote": "zero-shot API accuracy was 61.67% for Clef-Flash and 67.92% for the 27B Clef model, so the criteria did not consistently help."
+  },
+  {
+   "claim": "In illustrative narratives, removing one distinguishing clause collapses the predicted probability and flips the class.",
+   "page": "10",
+   "quote": "Removing the hallmark clause lowers the predicted probability by 99.88 percentage points in the psoriasis narrative (from above 99.99% to 0.12%)"
+  },
+  {
+   "claim": "Errors concentrate on dengue, which the model over-predicts for non-specific fever and rash descriptions.",
+   "page": "8",
+   "quote": "This is consistent with the model over-weighting non-specific fever, rash, and body-ache descriptions toward dengue, which has the lowest precision of any class (0.667)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Checkpoint was selected on the test set; no validation split; single run.",
+   "page": "4",
+   "quote": "No separate validation set was held out: the test split was evaluated after each epoch, and the checkpoint with the highest test accuracy (epoch 4) was retained."
+  },
+  {
+   "text": "No paired significance test against baselines because per-case predictions were not saved.",
+   "page": "12",
+   "quote": "Per-case predictions of the fine-tuned model were not retained, so no paired significance test against the baselines was possible."
+  },
+  {
+   "text": "The clause-ablation analysis uses four author-written narratives with unvalidated clause labels.",
+   "page": "11",
+   "quote": "Because the narratives were written and selected by the author and the clause categories were not validated by clinicians, this is suggestive rather than conclusive."
+  }
+ ],
+ "failure_modes_found": [
+  "over-prediction of dengue for non-specific fever/rash narratives",
+  "very high confidence on non-specific residual text after ablation (impetigo 99.59%)",
+  "clinically unexplained errors (hypertension as drug reaction, allergy as dengue)",
+  "low zero-shot accuracy of off-the-shelf decision models (62.92-66.25%)",
+  "probabilities not evaluated for calibration"
+ ],
+ "notes_for_review": "A rare negative result: a single-author arXiv study that fine-tunes an open-weights decision model (Clef-Flash) and finds same-split TF-IDF linear classifiers more accurate (98.75% vs 95.42%) and far cheaper. Evidence is weak on rigor: test-set checkpoint selection, a single seed, no paired test, no local latency measurement for the fine-tuned model, and a short lexically easy benchmark. The zero-shot numbers for Clef and Clef-Flash are a useful independent check of vendor decision models on a clinical task. The ablation case studies are illustrative only."
+}

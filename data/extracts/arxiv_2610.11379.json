@@ -1,0 +1,143 @@
+{
+ "key": "arxiv_2610.11379",
+ "title": "FastJEV: Understanding Redundancy for Compact JEV Inference",
+ "authors": [
+  "Jie Ma",
+  "Jie Gao",
+  "Yihang Liu",
+  "Zhike Qiu",
+  "Junle Li",
+  "Chongyi Zhuang",
+  "Jiayi Ji",
+  "Xiaoshuai Sun"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "OmniJev v1.1 0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5 (hybrid full attention + Gated DeltaNet)"
+  },
+  {
+   "name": "OmniJev v1.1 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5 (hybrid full attention + Gated DeltaNet)"
+  },
+  {
+   "name": "OmniJev v1.1 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5 (hybrid full attention + Gated DeltaNet)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multimodal visual question answering and embodied robot-state questions (inference efficiency)",
+ "tasks_benchmarks": [
+  "AI2D test",
+  "ScienceQA-IMG test",
+  "POPE",
+  "BLINK validation",
+  "ERQA",
+  "reconstructed LIBERO-10 offline QA (1,504 questions, built by the authors)",
+  "OK-VQA (32 unlabeled calibration inputs)",
+  "96 artificial candidate workloads (cost only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (accuracy); 3 independent timing processes; 3 random-mask seeds for the layer-selection baseline",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Training-free candidate-side pruning plus state and prefix sharing cuts 43.75%-45.83% of candidate layers in OmniJev while keeping 93.66%-97.52% of the original accuracy on average over six evaluation sets.",
+  "page": "2",
+  "quote": "At the selected pruning budgets, the complete method reduces candidate depth by 43.75% to 45.83%. These configurations retain 93.66% to 97.52% of the original task scores on average across the six evaluation sets."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "At the default six-block budget, mean accuracy retention is about 100% at all three model sizes.",
+   "page": "7",
+   "quote": "At six skipped blocks, mean retention is 100.97%, 98.98%, and 100.21% for 0.8B, 2B, and 4B, respectively."
+  },
+  {
+   "claim": "The full method (with prefix-tree sharing) is slower than the original model on five of six datasets.",
+   "page": "8",
+   "quote": "It is faster than Original on POPE at all three model scales and slower on the other five datasets."
+  },
+  {
+   "claim": "The variant without prefix-tree sharing (shared context anchoring + pruning) is modestly faster than the original.",
+   "page": "2",
+   "quote": "shared context anchoring and pruning achieve speedups of 1.053× to 1.258× at the default six-layer pruning budget on one NVIDIA L20 GPU."
+  },
+  {
+   "claim": "Sharing more of the candidate prefix can increase latency even though it removes repeated computation.",
+   "page": "12",
+   "quote": "However, our OmniJev experiments show that this extension can increase inference latency."
+  },
+  {
+   "claim": "Sharing initial recurrent states and dropping leaf caches roughly halves live state storage without changing decisions.",
+   "page": "10",
+   "quote": "falls from 544.1 MiB with Copy/Keep to 253.7 MiB. All 16 runs produce the same candidate choices and probabilities as the complete method on their corresponding input."
+  },
+  {
+   "claim": "The pruned layer set is stable across calibration set sizes and draws.",
+   "page": "18",
+   "quote": "For each model, the selected set remains unchanged across all five sizes and all three draws."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Trie execution adds scheduling overhead, and only one decision model family was tested.",
+   "page": "21",
+   "quote": "The current implementation introduces scheduling overhead when shared paths are split into short segments. Our analysis is based on OmniJev v1.1."
+  },
+  {
+   "text": "The LIBERO question set was rebuilt by the authors because the original pool is not available.",
+   "page": "7",
+   "quote": "The original question pool is unavailable, so LIBERO results measure offline question answering accuracy on this reconstructed set."
+  },
+  {
+   "text": "Pruning budgets were selected using scores on the evaluation sets themselves.",
+   "page": "11",
+   "quote": "This analysis uses the evaluation sets to characterize compression limits."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy collapse beyond ~56% candidate-layer pruning (mean retention 73.81%-78.76%)",
+  "task-dependent pruning sensitivity (ERQA and LIBERO degrade earlier than POPE and BLINK)",
+  "prefix-tree sharing raises latency through segmentation and kernel-launch overhead",
+  "statistically significant LIBERO accuracy drop at the default budget for 2B and 4B (bootstrap CIs exclude 0)"
+ ],
+ "notes_for_review": "An inference-efficiency method for the OmniJev decision-head models that keeps full context encoding and prunes layers only on the candidate side, with no retraining. The paper reports honestly that the full method usually runs slower than the original model. Only the variant without the prefix tree gives speedups, and those are small (1.05-1.26x). The only comparison is the original OmniJev, with no generative or classifier baselines. Accuracy comes from single deterministic runs. Bootstrap CIs are given only for LIBERO, a benchmark the authors rebuilt themselves, and the larger pruning budgets were chosen on the test sets. The paper reports GPU memory but no monetary cost."
+}

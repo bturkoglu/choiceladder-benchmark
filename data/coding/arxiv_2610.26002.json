@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2610.26002",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "Time-MQA (TSQA)"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

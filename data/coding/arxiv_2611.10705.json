@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.10705",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context"
+ ],
+ "benchmarks": [
+  "ART (alphaNLI)",
+  "e-CARE",
+  "CLIMATE-FEVER",
+  "True Detective",
+  "DiagnosisArena",
+  "AgentRx",
+  "AbductionBench"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

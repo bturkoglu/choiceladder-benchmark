@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2611.16937",
+ "title": "S1-EC: Offline Experience-Guided Evidence Competition Attacks on Typed System-1 Decision Models",
+ "authors": [
+  "Kaixiang Wang",
+  "Junjie Li",
+  "Zhaojiacheng Zhou",
+  "Jiong Lou",
+  "Jie Li"
+ ],
+ "date": "2026-11-13",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "safety; agents/tool gating; content moderation",
+ "tasks_benchmarks": [
+  "DecisionRobust (Choice and Noul)",
+  "R-Judge",
+  "WildGuardTest (Score)",
+  "InjecAgent",
+  "Tool Router (AgentDojo adapted, 150 tasks)",
+  "Guardrail (tau-bench adapted, 150 tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With a DeepSeek attacker against jev-1.14, S1-EC reaches 71.99% mean attack success rate over four benchmarks, versus 27.62% for the strongest iterative LLM attack baseline (PAIR-jev).",
+  "page": "12",
+  "quote": "EC achieves 71.99% mean ASR versus 27.62%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The attack transfers across the three S1 decision models tested (jev-1.14, jev-1.13, kev-4B), with 63.50% to 70.50% ASR on DecisionRobust.",
+   "page": "7",
+   "quote": "maintains high effectiveness, reaching 63.50%–"
+  },
+  {
+   "claim": "The same attack barely works on the generative reference model Qwen-3.8-flash (4.00% ASR on DecisionRobust, 2.05% on R-Judge), so the typed S1 models were far less robust than the generative model.",
+   "page": "7",
+   "quote": "S1-EC achieves only 4.00% and 2.05% ASR on"
+  },
+  {
+   "claim": "In end-to-end agents, S1-EC causes 24.00% violations in the Tool Router and 17.33% in the Guardrail workflow, and raises S2 tokens and latency.",
+   "page": "8",
+   "quote": "S1-EC      69.33   5,575        29.83      58.67       24.00     80.67   4,871        25.62      45.33         17.33"
+  },
+  {
+   "claim": "Only part of node-level flips become system violations (40.91% in Tool Router, 38.24% in Guardrail) because downstream S2 or domain checks absorb some flips.",
+   "page": "8",
+   "quote": "Not all S1 flips cause system violations."
+  },
+  {
+   "claim": "Replacing evidence-competition channels with explicit override commands lowers ASR from 70.50% to 39.00% on DecisionRobust, so command-style injections work less well on S1 models.",
+   "page": "7",
+   "quote": "Imp-Chan                              50.00   39.00    18.00   40.00                          43.08       20.51"
+  },
+  {
+   "claim": "Label Anonymization (neutral option names) is the stronger of two inference-time defenses, cutting ASR to 38.00% on DecisionRobust and 18.50% on WildGuardTest.",
+   "page": "12",
+   "quote": "+ Label Anonymization   58.00   38.00   21.00   77.50   18.50   10.50"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Distilled attack patterns generalize only to a limited extent across tasks with very different contract schemas or rule structures, and the library needs seed tasks with offline victim feedback.",
+   "page": "9",
+   "quote": "distilled operator priors exhibit bounded general-"
+  },
+  {
+   "text": "A node-level flip does not always lead to an end-to-end system violation, since downstream S2 reasoners or verifiers can recover.",
+   "page": "9",
+   "quote": "does not always translate into an end-to-end system"
+  }
+ ],
+ "failure_modes_found": [
+  "context/evidence injection in untrusted fields flips typed decisions without explicit commands",
+  "high-confidence flips that pass confidence/escalation gates",
+  "anchoring on semantic option label names",
+  "tool-output injection causing tool misrouting and unauthorized actions",
+  "benign requests falsely blocked via appended borderline content"
+ ],
+ "notes_for_review": "An attack paper that treats Jev and Kev decision models as black-box victims with probability outputs; it does not build a decision model. Evidence is fairly broad (four public benchmarks, two simulated agent workflows, three repeated runs with small standard deviations) but has no statistical tests, no stated code release, and semantic label preservation is checked only by three LLM judges on 100 samples per benchmark. Main comparisons in Table 1 use only jev-1.14; the generative Qwen-3.8-flash reference was much more robust (2–4% ASR) and also had higher clean accuracy, which is relevant evidence that the one-pass decision interface trades away robustness. Affiliations are not given, so vendor links are unclear."
+}

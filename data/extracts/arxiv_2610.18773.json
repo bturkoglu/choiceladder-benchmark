@@ -1,0 +1,175 @@
+{
+ "key": "arxiv_2610.18773",
+ "title": "Jeva: System One Models from First Principles",
+ "authors": [
+  "Qi Li",
+  "Xinchao Wang"
+ ],
+ "date": "2026-10-18",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Jeva-4B (own model)",
+   "access": "own",
+   "params": "4B backbone + 13.37M head/projections",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "InternDecision-4B / 2B / 0.8B",
+   "access": "open_weights",
+   "params": "4B, 2B, 0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Re·Flex-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemiF-4B (SemIf)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "CLM-8B (Contrastive Language Models)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Valen-Preview-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya-English",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "ranking"
+ ],
+ "domain": "general (intent selection, tool retrieval/agents tool gating, web-agent element selection, document retrieval)",
+ "tasks_benchmarks": [
+  "Typed Decisions (LocalLLaMA HF dataset; 600 Choice, 600 Noul, 800 Score)",
+  "BANKING77 (K=8,16, incl. answer-absent)",
+  "MASSIVE (K=8,16)",
+  "Mind2Web cross-task / cross-website / cross-domain (K=16)",
+  "ToolRet-based diagnostic (K=32 to 2048, 500 requests)",
+  "MLDR (cache/latency)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On BANKING77 with 16 candidates, Jeva reaches 98.66% null-detection AUROC against 93.61% (KEV-BF16), 84.27% (InternDecision-4B) and 79.44% (JevK5), with zero decision flips under candidate reordering.",
+  "page": "8",
+  "quote": "Jeva achieves 98.66% null-detection AUROC, versus 93.61% for KEV-BF16, 84.27% for InternDecision-4B, and 79.44% for JevK5."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jeva has the highest full-coverage accuracy on seven of eight general-suite slices and exceeds 90% on BANKING77 and MASSIVE.",
+   "page": "7",
+   "quote": "Table 1 shows that Jeva leads seven of eight slices in full-coverage accuracy, exceeding 90% on BANKING77 and MASSIVE at both"
+  },
+  {
+   "claim": "On the Typed Decisions test, Jeva is slightly below InternDecision-4B.",
+   "page": "7",
+   "quote": "On Typed Decisions, Jeva reaches 78.30%, compared with InternDecision-4B’s 78.70%."
+  },
+  {
+   "claim": "Jeva has the lowest Noul Brier score and MAE.",
+   "page": "7",
+   "quote": "Jeva achieves the lowest Noul Brier (0.0184) and MAE (0.0939) against soft probability targets"
+  },
+  {
+   "claim": "Baseline decision models change their decision under candidate reordering in 17% to 26% of Choice examples. Jeva records zero flips.",
+   "page": "8",
+   "quote": "Jev-1.13.0, InternDecision-4B, and JevK5 exhibit flip rates of 17.00%, 22.67%, and 26.17%"
+  },
+  {
+   "claim": "On the ToolRet diagnostic with 32 to 2,048 candidates, Jeva covers all requests and is more accurate than recursive JevK5.",
+   "page": "8",
+   "quote": "Jeva covers all requests with 78.40% aggregate accuracy, versus 64.00% for recursive JevK5"
+  },
+  {
+   "claim": "Reusing cached option computations cuts median latency about 28-fold when all options are reused.",
+   "page": "9",
+   "quote": "At full reuse, p50 falls from 2,102.0 to 75.1 ms; the median paired speedup is 27.86×."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The permutation and cache-equivalence proofs assume exact arithmetic. Floating-point and batching effects can perturb nearly tied scores.",
+   "page": "14",
+   "quote": "The proofs assume exact arithmetic: floating-point reductions and batching changes can perturb nearly tied scores."
+  },
+  {
+   "text": "The linear-in-K cost result is a computation bound and does not predict accuracy at larger candidate counts.",
+   "page": "12",
+   "quote": "This is a computation bound, not an accuracy extrapolation claim."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in token-logit and pointer-head decision models (17-85% flip rates)",
+  "fixed answer-symbol interfaces cannot handle large candidate sets (InternDecision, ReFlex, SemiF unsupported at K>=32 or above)",
+  "poor null detection from softmax over supplied candidates / appended None candidate",
+  "plain label-logprob readout of Qwen3.5 is weak and highly order-sensitive",
+  "small floating-point probability differences under caching (max 0.00736) in Jeva"
+ ],
+ "notes_for_review": "This paper proposes a new architecture. The request and each option are encoded independently by a shared backbone (Qwen3.5-4B, LoRA). A single decision block refines the request state against cached option vectors, and a separate coverage gate gives an explicit null output. Permutation invariance and exact cache reuse follow from the design and are proved, not just measured. Evaluation covers many open decision models plus Jev 1.13.0, but every result comes from a single run with no CIs or significance tests. The ToolRet large-K set is an author-built diagnostic, latency is compared across each model's native runtime, and no code release is stated. Some details look odd. The training curriculum includes typed decisions and teacher-probability distillation, and possible overlap with the Typed Decisions test set is not discussed. The Figure 9 caption reports 50 novel-set requests per reuse level, while Appendix C.5 reports 46."
+}

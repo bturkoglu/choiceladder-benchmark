@@ -1,0 +1,26 @@
+{
+ "key": "zenodo_23448302",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "MASSIVE",
+  "BANKING77-OOS",
+  "MultiDoGO"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

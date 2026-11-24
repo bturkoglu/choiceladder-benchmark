@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.14112",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "multilingual_drop",
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "NusaX-senti",
+  "NusaTranslation"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

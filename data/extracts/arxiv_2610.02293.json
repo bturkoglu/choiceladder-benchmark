@@ -1,0 +1,164 @@
+{
+ "key": "arxiv_2610.02293",
+ "title": "HakemBench: A Turkish Benchmark of Typed Decisions",
+ "authors": [
+  "Sait Furkan Teke"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "ufakzeka-karar (own model)",
+   "access": "own",
+   "params": "unknown (backbone ufakzeka-1 is 151M)",
+   "base_model": "ufakzeka-1"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-2b",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya and Laya multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-jev (DeBERTa-v3-large)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-large"
+  },
+  {
+   "name": "Qwen3.5-4B via open decision server",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "multilingual (Turkish): fact-check triage, education, guardrails, legal routing, content moderation, spam and phishing, customer support",
+ "tasks_benchmarks": [
+  "HakemBench v1.0 (7 tracks, 2,346 items, 4,275 questions)",
+  "MMLU-Pro-TR (own model only)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On a 16-row board the leader (Gemini 3.8 Flash) scores a composite of 0.888; the decision API Jev 1.13 is 4th at 0.825 and the author's own decision model is 7th at 0.660.",
+  "page": "1",
+  "quote": "On a board of 16 rows the leader scores a composite of 0.888 and the lab’s own model is 7th at 0.660."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Three hosted chat models and the Jev 1.13 decision API clearly lead the board with composites from 0.825 to 0.888.",
+   "page": "5",
+   "quote": "Three hosted chat models (Gemini 3.8 Flash, GPT-5.6 Sol, GLM 5.3) and the decision API Jev 1.13 lead clearly (0.825 to 0.888)."
+  },
+  {
+   "claim": "Open decision encoders (Laya, open-jev) score near or below a surface-cue baseline that does not read for meaning.",
+   "page": "5",
+   "quote": "The open decision encoders (Laya and open-jev) stay near or below the surface-cue baseline."
+  },
+  {
+   "claim": "DeepSeek V4 Pro's low calibration reflects the label log-probability elicitation route as well as the model.",
+   "page": "5",
+   "quote": "its probabilities came from label log-probabilities, so that axis (post-hoc temperature 4.74) reflects the elicitation route as well as the model."
+  },
+  {
+   "claim": "Fact-check triage is the hardest track; even the leader reaches only 0.768 macro F1 there.",
+   "page": "5",
+   "quote": "fact-check triage is the hardest for each of the nine highest rows: the leader reaches 0.768 there"
+  },
+  {
+   "claim": "The own model's zero order sensitivity is a design property, not a measured result.",
+   "page": "6",
+   "quote": "ufakzeka-karar scores options blind to each other, so its order sensitivity is zero by construction, not a measured result."
+  },
+  {
+   "claim": "Because test results shaped its training data, the own model is also scored on the four unaffected tracks only, where it ranks 6th.",
+   "page": "1",
+   "quote": "with every model scored on the other four tracks only, its composite is 0.678, 6th of 16."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Gold labels are mostly AI-made, with disputes mostly settled by the same model family; not human-verified.",
+   "page": "7",
+   "quote": "Most gold is AI-made, by one model family checked against a panel of LLMs from other model families, with most disputes settled by that family"
+  },
+  {
+   "text": "All human answers come from a single person, the author.",
+   "page": "7",
+   "quote": "All human answers come from one person, so there is no inter-annotator agreement."
+  },
+  {
+   "text": "Bootstrap intervals on model-written tracks are likely too narrow because items from one generation request are correlated.",
+   "page": "7",
+   "quote": "Items a model wrote in one generation request are correlated, so written-track intervals are likely too narrow"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (Laya 0.52-0.59, Qwen3.5-4B 0.139, decider-2b 0.147)",
+  "miscalibration under label log-probability readout (DeepSeek V4 Pro, T = 4.74)",
+  "surface-cue shortcuts in six options exploitable by a non-reading baseline",
+  "possible contamination signal (Jev 1.13 slot signal 0.059, not proven)",
+  "input truncation and missing option descriptions in open-jev format",
+  "large drop in English for a Turkish-only model",
+  "test-set-informed training of the author's own model (non-blind numbers)"
+ ],
+ "notes_for_review": "First Turkish benchmark for typed decisions that scores macro F1, calibration (normalised Brier) and selective automation (AUGRC) together, with bootstrap intervals and order, paraphrase, translation and name-swap probes. Gold is largely AI-made with a single human checker, and hosted chat models were not probed, so robustness comparisons cover only open/decision models. The author's lab also built a ranked model whose numbers are openly flagged as shaped by test results; the paper is unusually explicit about this. Latency is reported but on different hardware per model, so speed comparisons (e.g. Jev 135 ms vs Gemini 1,294 ms) are indicative only, and per-model cost is not reported."
+}

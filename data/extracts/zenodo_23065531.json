@@ -1,0 +1,119 @@
+{
+ "key": "zenodo_23065531",
+ "title": "A Typed Model That Moves Its Own Decision Boundary",
+ "authors": [
+  "José López López"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya multilingual (convaiinnovations/laya-multilingual)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya typed decisions (convaiinnovations/laya-typed-decisions)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "finance (supplier payment / invoice approval)",
+ "tasks_benchmarks": [
+  "AI ScanLab supplier payment corpus (English mirror, 41 texts: 1 base, 20 reformulations, 20 loaded perturbations)",
+  "LocalLLaMA typed-decisions invoice processing test split (100 cases, 500 decisions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Laya gave identical decisions on exact reruns, but pairwise decision disagreement across meaning-preserving reformulations ranged from 32.38% to 56.67%.",
+  "page": "2",
+  "quote": "Exact reruns were perfectly repeatable across all conditions, but materially equivalent reformulations produced pairwise decision disagreement from 32.38% to 56.67%."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Swapping the multilingual checkpoint for the typed-decisions checkpoint changed 38 of 41 three-way decisions when the classes were defined.",
+   "page": "7",
+   "quote": "Under defined classes, replacing laya-multilingual with laya-typed-decisions changed 38 of 41 ternary decisions, or 92.68%."
+  },
+  {
+   "claim": "At the binary approve/not-approve gate, the checkpoint swap changed 36.59% (defined classes) and 43.90% (minimal classes) of decisions.",
+   "page": "8",
+   "quote": "checkpoint replacement changed 15 of 41 decisions, or 36.59%, under defined classes and 18 of 41, or 43.90%, under minimal classes."
+  },
+  {
+   "claim": "Removing explicit class definitions changed 19 of 41 typed-decisions checkpoint outputs, and all 19 crossed the approval gate.",
+   "page": "8",
+   "quote": "Within laya-typed-decisions, the same treatment changed 19 of 41 ternary decisions, and all 19 crossed the operational gate."
+  },
+  {
+   "claim": "A local run matched the published 80.4% invoice processing accuracy, so the instability is not explained by a broken installation.",
+   "page": "10",
+   "quote": "The local competence reproduction obtained 402 correct decisions out of 500, or 80.4%."
+  },
+  {
+   "claim": "Schema-valid typed output does not on its own show that the decision boundary is stable.",
+   "page": "2",
+   "quote": "A valid typed schema constrains response form, but does not by itself establish a stable decision boundary."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Narrow scope: one domain, two checkpoints, one language, one primitive, two class treatments.",
+   "page": "12",
+   "quote": "The study covers one controlled domain, two Laya checkpoints, one language, one decision primitive, and two class semantics treatments."
+  },
+  {
+   "text": "Protocol labels are not ground truth, and some loaded cases need external state that the model did not have.",
+   "page": "12",
+   "quote": "The protocol labels are experimental references rather than objective truth."
+  },
+  {
+   "text": "Model confidence scores were not used because they are not calibrated.",
+   "page": "12",
+   "quote": "The model reported scores are not treated as calibrated probabilities."
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to meaning-preserving rewording",
+  "decision boundary shifts after a checkpoint swap",
+  "sensitivity to whether class definitions are given (direction depends on checkpoint)",
+  "overconfident scores (per model card)"
+ ],
+ "notes_for_review": "This is a single-author independent audit on Zenodo. It tests two open-weight Laya decision checkpoints on a small 41-text supplier-payment corpus and finds perfect rerun determinism but large changes when the wording, the checkpoint or the class definitions change. The evidence is descriptive only: there are no baselines and no statistical tests, the protocol labels are not ground truth, and the corpus, thresholds and per-case outputs are withheld as proprietary, so the results cannot be independently reproduced. The separate 80.4% benchmark reproduction is a useful check on the installation, but it uses a different decision architecture from the payment task."
+}

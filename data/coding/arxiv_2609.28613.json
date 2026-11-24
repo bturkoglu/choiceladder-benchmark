@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2609.28613",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack"
+ ],
+ "benchmarks": [
+  "InjecAgent"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

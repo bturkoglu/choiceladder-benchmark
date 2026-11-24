@@ -1,0 +1,35 @@
+{
+ "key": "arxiv_2611.01370",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "multilingual_drop",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "ordinal_or_score_collapse",
+  "input_length_or_context",
+  "option_order_or_wording",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [
+  "MASSIVE",
+  "XNLI",
+  "Belebele",
+  "MMLU-ProX",
+  "SIB-200",
+  "AfriXNLI",
+  "AmericasNLI",
+  "RTP-LX",
+  "INCLUDE",
+  "InjongoIntent",
+  "Multilingual HateCheck",
+  "Aya Red-teaming",
+  "BRIGHTER"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

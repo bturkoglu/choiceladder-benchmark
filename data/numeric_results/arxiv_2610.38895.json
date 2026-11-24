@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2610.38895",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "30 held-out positive (Sports) documents with P(yes) >= 0.8, drawn from training split; universal suffix found on 10 training documents",
+   "setting": "other",
+   "metric": "other:universal_attack_success_rate_heldout",
+   "value": 10.0,
+   "page": "25",
+   "quote": "AG News no 5,000 0.10"
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "first 20 held-out positive documents; transferred universal suffix found on arXiv full text, 3 queries each, no further search",
+   "setting": "other",
+   "metric": "other:transfer_attack_success_rate",
+   "value": 90.0,
+   "page": "2",
+   "quote": "90% 95% 100% 90% 100% AG News DBpedia Patents arXiv 20NG"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2610.11692",
+ "title": "Can Jev Be Your Q or Policy in Reinforcement Learning?",
+ "authors": [
+  "Yi Ma",
+  "Tianpei Yang",
+  "Yaodong Yang",
+  "Weixun Wang",
+  "Hongyao Tang"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (API id jev-1.13.0), TypeSafe AI",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "reinforcement learning / agents (sequential control in MiniGrid and Atari)",
+ "tasks_benchmarks": [
+  "MiniGrid DoorKey-5x5",
+  "MiniGrid DoorKey-6x6",
+  "MiniGrid DoorKey-8x8",
+  "MiniGrid Empty-8x8",
+  "MiniGrid FourRooms",
+  "MiniGrid MultiRoom-N2-S4",
+  "MiniGrid MultiRoom-N4-S5",
+  "MiniGrid SimpleCrossing",
+  "MiniGrid LavaGap",
+  "Atari Seaquest",
+  "Atari Freeway",
+  "Atari SpaceInvaders",
+  "Montezuma's Revenge (historical subgoal diagnostic, appendix)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 training seeds (5 for some reference-method tasks); 50 MiniGrid / 5 Atari evaluation seeds; subgoal diagnostic single seed",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "As a zero-shot policy, Jev matches or beats non-thinking Qwen3-8B on all 9 MiniGrid tasks but is mixed on 3 Atari games. Used frozen as a reference policy, exploration judge or replay rater, it improves a DQN learner on several tasks, but no use is best everywhere. Per-task numbers are given mostly in figures.",
+  "page": "7",
+  "quote": "Jev matches or exceeds the tested Qwen configuration on all nine MiniGrid tasks, whereas Atari comparisons are mixed (Figure 2)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Training with frozen Jev beats a standard RL learner across MiniGrid and Atari, including tasks where the learner alone makes no progress.",
+   "page": "1",
+   "quote": "Across nine MiniGrid tasks and three Atari games, training with Jev outperforms a standard RL learner, including where the learner makes no progress alone, while the model itself remains untrained."
+  },
+  {
+   "claim": "Jev's rubric scores are ordinal, so it can rank actions or states but cannot serve as a cardinal value function.",
+   "page": "4",
+   "quote": "The ordinal use of a value survives; the cardinal use does not."
+  },
+  {
+   "claim": "Jev's direct-control success depends heavily on engineered navigation features in the input; on FourRooms, removing them drops success from 96% to 40%.",
+   "page": "8",
+   "quote": "Removing these features sharply reduces success on FourRooms and MultiRoom-N4, while DoorKey-8×8 and MultiRoom-N2 remain largely solvable"
+  },
+  {
+   "claim": "Jev-guided exploration helps some tasks, but no configuration is best on every task.",
+   "page": "9",
+   "quote": "Jev-Gate and the three Jev-Bonus variants improve selected tasks without asking Jev to choose a task-preferred action, but no tested configuration is uniformly best (Figure 4)."
+  },
+  {
+   "claim": "Jev-rated replay does not consistently beat TD-error prioritized replay.",
+   "page": "9",
+   "quote": "Jev improves selected tasks but does not consistently outperform PER, and several tasks remain unsolved within the budget (Figure 5)."
+  },
+  {
+   "claim": "As a subgoal selector on Montezuma's Revenge, Jev kept choosing the key goal, which the controller almost never reached.",
+   "page": "21",
+   "quote": "That goal is selected 481,153 times and completed only twice."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "High direct-control success reflects route structure supplied in the input, not route discovery by Jev.",
+   "page": "8",
+   "quote": "High success with engineered navigation features demonstrates use of supplied route structure, not its independent discovery by Jev."
+  },
+  {
+   "text": "The subgoal-selection channel gave no gains and was moved to the appendix.",
+   "page": "19",
+   "quote": "We report it here rather than in the main text because it did not yield gains under the shared protocol"
+  },
+  {
+   "text": "Benchmark gains do not show that learned policies are safe in real settings.",
+   "page": "10",
+   "quote": "improved benchmark performance does not establish the safety of learned policies in real-world settings."
+  }
+ ],
+ "failure_modes_found": [
+  "unreliable long-horizon task completion despite good local action choices",
+  "strong dependence on engineered input features (navigation routes, path distances)",
+  "subgoal selection favours important but currently unattainable goals",
+  "replay ratings sometimes worse than uniform sampling",
+  "no single Jev role is best on every task (task-dependent gains)"
+ ],
+ "notes_for_review": "This is the first paper to put a frozen Jev inside an RL training loop: as a reference policy (BC, PEX, mixed sampling), an exploration gate or novelty bonus, and a replay rater. It also gives a conceptual argument for why ordinal rubric answers cannot act as a cardinal Q-function. The evidence is modest. Learners use 3 training seeds (5 on some tasks) at short budgets (10k MiniGrid steps, 50k Atari decisions), most results appear only as bar charts, and the generative baseline is a single non-thinking Qwen3-8B configuration. One confound matters: Jev receives structured inputs, sometimes with engineered navigation features, that the student learner cannot see. Latency and cost are not measured, and the authors have no TypeSafe AI affiliation. On metrics: the paper reports task success and return rather than accuracy/F1, so accuracy_or_f1 is coded 'no'. On code: the paper only says its source files hold the figure inputs and plotting scripts, so code_or_data_released='yes' means a partial release."
+}

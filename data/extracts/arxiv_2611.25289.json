@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2611.25289",
+ "title": "LLMs Are Already Confidence-Aware Zero-Shot Classifiers",
+ "authors": [
+  "Owen Cook",
+  "Xingyi Song"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemma 4 31B read as label-logit classifier (trie-constrained scoring)",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Qwen 3.5 9B read as label-logit classifier (trie-constrained scoring)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen 3.5 9B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (intent detection, topic classification, sentiment, fact-checking)",
+ "tasks_benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "20 Newsgroups",
+  "SST-5",
+  "FEVER"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The best open-weight configurations match the Jev 1.13.0 API decision model: Gemma 4 31B reaches accuracy 0.803 vs Jev 0.788, Qwen 3.5 9B reaches AUROC 0.802 vs Jev 0.801, while Jev keeps the best top-label Brier score (0.134).",
+  "page": "1",
+  "quote": "The best open-weight model-method configurations (Gemma 4 31B and Qwen 3.5 9B) are competitive with the commercial Jev 1.13.0 classifier."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Zero-shot open-weight LLMs read through label log-probabilities discriminate correct from incorrect answers fairly well, with mean AUROC up to 0.802.",
+   "page": "2",
+   "quote": "can discriminate relatively well, achieving a mean AUROC of up to 0.802"
+  },
+  {
+   "claim": "The choice of confidence or decoding method rarely changes accuracy in a statistically significant way.",
+   "page": "2",
+   "quote": "and the choice of scoring methods rarely statistically significantly impact the accuracy of zero-shot LLM classifiers."
+  },
+  {
+   "claim": "Likert-scale verbalised confidence gives the best calibration but clearly worse discrimination than logit-based scoring.",
+   "page": "2",
+   "quote": "achieves the highest calibration overall but is significantly worse in terms of discrimination"
+  },
+  {
+   "claim": "Replacing full labels with single-token identifiers keeps discrimination but lowers accuracy by 3 to 6 points on average.",
+   "page": "1",
+   "quote": "Replacing labels with single-token identifiers preserves discrimination but costs 3–6 accuracy points"
+  },
+  {
+   "claim": "Scoring only the decision tokens in the label trie cuts decode steps by 88-96% on the three largest label sets with results comparable to full-label scoring.",
+   "page": "1",
+   "quote": "It reduces decode steps by 88–96% on the three largest"
+  },
+  {
+   "claim": "Against the best open-weight configurations, Jev 1.13.0 is best only on top-label Brier, but no single open-weight configuration beats it on accuracy and AUROC together.",
+   "page": "8",
+   "quote": "Jev 1.13.0 only wins on the top-label Brier score"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's training data is undocumented, so it may have been trained on the public benchmarks used; the same holds for the open-weight models.",
+   "page": "9",
+   "quote": "Jev’s architecture and training data are not publicly documented, so we cannot be sure whether or not it was trained on the public datasets we have used."
+  },
+  {
+   "text": "One prompt per method-dataset pair, so prompt variability is untested; all data and prompts are English.",
+   "page": "9",
+   "quote": "Our experiments use a single prompt per method"
+  },
+  {
+   "text": "Temperature scaling was not applied to logit-based methods, so their calibration may be understated.",
+   "page": "9",
+   "quote": "In this study, we do not investigate the impact of temperature scaling on the calibration of our"
+  }
+ ],
+ "failure_modes_found": [
+  "constrained decoding can distort the output distribution and lower accuracy for some models (e.g. Gemma 4 E4B constrained JSON length norm accuracy 0.508)",
+  "single-token (ABC) label identifiers reduce accuracy and calibration",
+  "verbalised confidence has poor discrimination (AUROC 0.59-0.66)",
+  "sampling-based confidence discriminates poorly (AUROC 0.569)",
+  "raw miscalibration of logit-based scores without temperature scaling",
+  "length-normalisation choice sensitive per model (large ECE swings)",
+  "small models produce more generation/format errors"
+ ],
+ "notes_for_review": "A careful comparison of black-box (verbal, sampling) and white-box (P(True), trie-constrained label scoring) confidence methods on 11 open-weight LLMs and 5 public classification sets, with Wilcoxon tests and Holm correction over model-dataset pairs; the new piece is decision-only trie scoring, reported as decode-step reduction rather than measured latency. Jev 1.13.0 is used as a closed-API reference, compared only on dataset-mean scores in Table 2 without significance tests, and contamination of Jev cannot be ruled out. Readout is label log-probabilities via a constrained trie, which needs several decode steps unless labels are single tokens. Results come from greedy single runs with one prompt per method, so wording sensitivity is untested."
+}

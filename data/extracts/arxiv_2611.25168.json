@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2611.25168",
+ "title": "What a Calibrated Probability Hides: Belief-Level Post-Training for Decision Models",
+ "authors": [
+  "Xinye Li",
+  "Zirui Song",
+  "Huaxing Liu",
+  "Xiang Wang",
+  "Shuai Li",
+  "Zixiang Xu",
+  "Yinjun Liu",
+  "Zhewen Zhang",
+  "Xiaojun Chang",
+  "Xiuying Chen"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "BGPO-trained policy (own model)",
+   "access": "own",
+   "params": "2B and 4B",
+   "base_model": "Qwen3.5-2B and Qwen3.5-4B"
+  },
+  {
+   "name": "Jev (zero-shot, external reference)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "rl",
+ "decision_type": [
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "pluralistic alignment / predicting annotator choice distributions (survey opinions, conversation safety, art emotion, photo aesthetics)",
+ "tasks_benchmarks": [
+  "OpinionQA",
+  "GlobalOpinionQA",
+  "DICES-990",
+  "ArtELingo",
+  "PARA",
+  "CLEVR-Belief (synthetic, introduced here)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Across five text and image benchmarks and both Qwen3.5 initializations, BGPO has the lowest conditional, worst-group and overall Jensen-Shannon divergence, cutting conditional JSD by up to 44% (text) and up to 12% (images) versus the strongest baseline.",
+  "page": "2",
+  "quote": "BGPO achieves the lowest conditional, worst-group, and overall Jensen–Shannon divergence, reducing conditional divergence by up to 44% relative to the strongest baseline"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Standard post-training (SFT, RLVR, PRDO) learns only the pooled choice distribution and cannot separate disagreement between people from uncertainty within people.",
+   "page": "1",
+   "quote": "Standard post-training scores a single prediction against one observed choice at a time, learning the pooled distribution without distinguishing these two sources of uncertainty."
+  },
+  {
+   "claim": "Adding annotator labels to the baselines barely improves their divergence.",
+   "page": "10",
+   "quote": "Conditioning on annotator labels yields little improvement in JSD for the baselines."
+  },
+  {
+   "claim": "Gains on image benchmarks are smaller than on text, at most a 12% reduction in conditional JSD.",
+   "page": "10",
+   "quote": "The gains are smaller than on the text benchmarks, with conditional JSD falling by up to 12% relative to the strongest baseline."
+  },
+  {
+   "claim": "On the synthetic CLEVR-Belief task, BGPO recovers the true rater groups better than label-conditioned baselines (ARI 0.9982 vs 0.3730 in Table 3).",
+   "page": "2",
+   "quote": "On CLEVR-Belief, BGPO recovers the underlying belief groups more accurately than label-conditioned baselines, as measured by the adjusted Rand index."
+  },
+  {
+   "claim": "Removing Bayes-rule responsibility credit is the most damaging ablation.",
+   "page": "11",
+   "quote": "On CLEVR-Belief, this more than doubles conditional JSD and reduces the recovery rate to zero, a larger loss than removing posterior lists."
+  },
+  {
+   "claim": "GRPO with an exact-match reward is worse than the untrained zero-shot model.",
+   "page": "10",
+   "quote": "GRPO is the only trained method with higher conditional JSD than the zero-shot model."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "BGPO training costs about three times more generated tokens per question and step than the baselines.",
+   "page": "9",
+   "quote": "Per question per training step, BGPO generates up to approximately 13.6k tokens, compared with approximately 4.1k for each baseline using a group of eight responses."
+  },
+  {
+   "text": "Case studies show sizable mismatches between predicted and observed group choices.",
+   "page": "11",
+   "quote": "BGPO predicts that 41% of Arabic-language annotators would choose awe, compared with 80% in the observed annotations."
+  },
+  {
+   "text": "Method is limited to fixed option sets; open-ended answers are not handled.",
+   "page": "11",
+   "quote": "Future work will extend BGPO to open-ended answers, where beliefs cannot be scored against a fixed option set."
+  }
+ ],
+ "failure_modes_found": [
+  "hallucinated belief: 37% prevalence assigned to a sadness belief no annotator chose",
+  "GRPO/exact-match reward collapses to the majority answer (negative recovery rate)",
+  "Jev zero-shot worse than zero-shot Qwen3.5 on the text benchmarks and degrades sharply without the image",
+  "modest recovery rates on image benchmarks; noisy per-language references on ArtELingo"
+ ],
+ "notes_for_review": "A post-training method (RL with LoRA on Qwen3.5-2B/4B) that makes a decision model state a mixture of named beliefs with shares and per-belief answer distributions, instead of one pooled distribution; the readout is a stated percentage distribution in text, not label logits. Evidence is consistent across five benchmarks plus a synthetic task with known beliefs and two ablations, but uses three seeds, no confidence intervals, no code release, and JSD rather than ECE/Brier. Jev serves only as an external zero-shot reference and scores worse than the untrained Qwen base, so the paper says little about Jev beyond that. Several authors are at Alibaba, which makes the Qwen base models; BGPO also costs about 3x the training tokens of the baselines, and inference cost was not reported."
+}

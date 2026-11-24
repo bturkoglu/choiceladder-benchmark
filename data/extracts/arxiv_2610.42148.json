@@ -1,0 +1,158 @@
+{
+ "key": "arxiv_2610.42148",
+ "title": "Flide: Accelerating Decision Inference with Exact State Forking",
+ "authors": [
+  "Bobo Li",
+  "Jiajia Song",
+  "Hao Fei",
+  "Wynne Hsu",
+  "Mong Li Lee"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Open-Jev-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "Open-Jev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OneJev1.5-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Qwen3.5 instruct models read as decision models via label tokens",
+   "access": "open_weights",
+   "params": "0.8B to 27B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "Gemma 4 instruct models read as decision models via label tokens",
+   "access": "open_weights",
+   "params": "E2B to 31B",
+   "base_model": "Gemma 4"
+  },
+  {
+   "name": "Other released decision models in Table 18 (e.g. elephant 9B, mammoth 27B, StartLux 4B, Intern-Decision 4B)",
+   "access": "open_weights",
+   "params": "4B to 31B",
+   "base_model": "Qwen3.5 or Gemma 4"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating; inference serving for decision models (general)",
+ "tasks_benchmarks": [
+  "RACE-M test",
+  "QuALITY validation",
+  "MultiRC validation",
+  "Decision Index (Jev decision index)",
+  "SWE-agent trajectories (Nebius)",
+  "GQA test-dev balanced (images)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Flide serves decision queries up to 9.5 times faster than vLLM and SGLang while its output distributions stay closest to a float32 reference in total variation distance.",
+  "page": "1",
+  "quote": "Flide answers queries up to 9.5 times faster than vLLM and SGLang while staying closest to a float32 reference in total variation distance."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "SGLang's delimiter-based multi-item scoring flips up to 29 percent of thresholded decisions relative to float32, against at most 2.3 percent for Flide.",
+   "page": "10",
+   "quote": "Across all sizes and workloads, the delimiter method flips up to 29 percent of categorical decisions, compared to a maximum of 2.3 percent for Flide"
+  },
+  {
+   "claim": "On Qwen3.5, Flide's task accuracy stays within 1.2 points of vLLM in every cell.",
+   "page": "8",
+   "quote": "Flide’s accuracy stays within 1.2 points of vLLM’s in every cell, so it gains its speed at the same accuracy"
+  },
+  {
+   "claim": "Batching alone changes some decisions between 1 and 64 clients in every engine: up to 3.2 percent for vLLM, 1.7 for SGLang, 0.2 for Flide.",
+   "page": "8",
+   "quote": "every engine changes some answers between one and 64 clients, Flide at most 0.2 percent, SGLang up to 1.7 and vLLM up to 3.2 percent."
+  },
+  {
+   "claim": "On the dedicated Open-Jev models, Flide is about 3x faster than vllm-jev on short inputs and up to 1.7x on long prompts, with matching accuracy.",
+   "page": "10",
+   "quote": "achieving roughly threefold speedups on short inputs and maintaining an advantage of up to 1.7 times on long prompts where the forward pass dominates execution time."
+  },
+  {
+   "claim": "On growing SWE-agent histories, Flide completes 4.4 to 7.2 times the steps per second of the strongest baseline.",
+   "page": "11",
+   "quote": "Flide ultimately completes 4.4 to 7.2 times the steps per second of the strongest baseline."
+  },
+  {
+   "claim": "With one question per state and high load, Flide only matches the best baseline because model computation dominates.",
+   "page": "7",
+   "quote": "Under load, where model computation dominates, Flide matches the best baseline."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The bitwise batch-invariant mode reduces throughput.",
+   "page": "17",
+   "quote": "The invariant mode costs at most 10 percent of the throughput at 64 clients"
+  },
+  {
+   "text": "Bitwise identity is guaranteed only on the same hardware and software.",
+   "page": "7",
+   "quote": "keeps the bits of the question asked alone under any load on the same hardware and software."
+  },
+  {
+   "text": "Decision models that read each question's prompt bidirectionally cannot share a forked state; each question runs as its own sequence.",
+   "page": "20",
+   "quote": "Jeffan, StartLux and Lychee read the whole prompt of each question both ways, so every question runs as a sequence of its own in the stream"
+  }
+ ],
+ "failure_modes_found": [
+  "delimiter tokens in multi-item scoring shift label probabilities and flip decisions",
+  "batch-dependent floating-point reduction order changes decisions under varying server load",
+  "prefix-cache recomputation on hybrid (Gated DeltaNet) models at block boundaries",
+  "engine-specific prompt templates change answers (SGLang wording on MultiRC)"
+ ],
+ "notes_for_review": "A serving-systems paper: it does not build or compare decision models against other decision approaches, but measures how inference engines change speed and output fidelity of existing decision/chat models read via label probabilities. Evidence is one H200, no confidence intervals, and fidelity (TV, flips, accuracy) is reported only for Qwen3.5; Table 18 speedups for third-party decision models use only the first 32 requests per workload. Useful for the survey as evidence that the serving stack itself (delimiters, batching) can flip thresholded decisions by several percent. The Flide code is hosted under the OmniJev GitHub organisation, which also hosts OneJev used in its correctness tests, so vendor affiliation is possible but not stated."
+}

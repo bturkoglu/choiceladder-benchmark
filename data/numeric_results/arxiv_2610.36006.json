@@ -1,0 +1,89 @@
+{
+ "key": "arxiv_2610.36006",
+ "results": [
+  {
+   "model": "MedJev (zero-shot)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "five-option BigBio release, test 1,273 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 72.5,
+   "page": "9",
+   "quote": "MedJev achieves zero-shot accuracies of 72.5% on MedQA (95% CI 69.8–75.3), 75.4% on USMLE (73.0–77.6)"
+  },
+  {
+   "model": "MedJev (zero-shot)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "USMLE: four-option MedQA-USMLE release, test 1,273 questions",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 75.4,
+   "page": "9",
+   "quote": "MedJev achieves zero-shot accuracies of 72.5% on MedQA (95% CI 69.8–75.3), 75.4% on USMLE (73.0–77.6)"
+  },
+  {
+   "model": "MedJev + local recalibration",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "five-option BigBio release, test 1,273 questions",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 72.5,
+   "page": "9",
+   "quote": "+ local recalibration 72.5 (0.05) 75.4 (0.04) 80.1 (0.06) 55.5 (0.11) 62.6 (0.08)"
+  },
+  {
+   "model": "MedJev + local recalibration",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "USMLE: four-option MedQA-USMLE release, test 1,273 questions",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 75.4,
+   "page": "9",
+   "quote": "+ local recalibration 72.5 (0.05) 75.4 (0.04) 80.1 (0.06) 55.5 (0.11) 62.6 (0.08)"
+  },
+  {
+   "model": "MedJev (zero-shot)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "five-option BigBio release, test 1,273 questions",
+   "setting": "zero_shot",
+   "metric": "other:ece",
+   "value": 0.039,
+   "page": "12",
+   "quote": "MedJev is well calibrated on medical knowledge benchmarks, with ECE values of 0.039 on MedQA, 0.028 on USMLE, and 0.063 on NEJM."
+  },
+  {
+   "model": "MedJev (zero-shot)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "USMLE: four-option MedQA-USMLE release, test 1,273 questions",
+   "setting": "zero_shot",
+   "metric": "other:ece",
+   "value": 0.028,
+   "page": "12",
+   "quote": "MedJev is well calibrated on medical knowledge benchmarks, with ECE values of 0.039 on MedQA, 0.028 on USMLE, and 0.063 on NEJM."
+  },
+  {
+   "model": "MedJev + temperature fitted on MedQA training questions",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MedQA",
+   "subset": "USMLE: four-option MedQA-USMLE release, test 1,273 questions",
+   "setting": "other",
+   "metric": "other:ece",
+   "value": 0.038,
+   "page": "13",
+   "quote": "Applying a temperature fitted on MedQA training questions changes ECE from 0.028 to 0.038 on USMLE and from 0.063 to 0.061 on NEJM."
+  }
+ ]
+}

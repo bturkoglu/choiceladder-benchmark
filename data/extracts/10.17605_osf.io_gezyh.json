@@ -1,0 +1,90 @@
+{
+ "key": "10.17605_osf.io_gezyh",
+ "title": "Calibrated decision models for systematic-review screening with Jev",
+ "authors": [],
+ "date": "2026-10-04",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "multi_question"
+ ],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "title/abstract screening across multiple medical and non-medical systematic reviews (datasets not named in the given text)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; the record is a pre-registration filed before any data analysis.",
+  "page": "abstract",
+  "quote": "This registration is a pre-registration of a research study, filed before any data analysis has been conducted."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "LLM confidence in title/abstract screening is rarely trustworthy, which blocks principled thresholds, stopping and recall guarantees.",
+   "page": "abstract",
+   "quote": "LLMs can screen titles/abstracts but their confidence is rarely trustworthy, which blocks principled thresholds, stopping, and recall guarantees."
+  },
+  {
+   "claim": "Jev gives typed probabilities without generating text, but its calibration on evidence-synthesis tasks has not been measured.",
+   "page": "abstract",
+   "quote": "Jev returns typed probabilities cheaply without text generation; its calibration on evidence-synthesis tasks is unknown."
+  },
+  {
+   "claim": "The study asks whether a cheap calibrated decision model can reach certified recall of at least 0.95 with workload savings across medical and non-medical reviews.",
+   "page": "abstract",
+   "quote": "whether a cheap, calibrated decision model can deliver certified-recall screening decisions (recall ≥ 0.95, with statistical confidence) and measurable workload savings across medical and non-medical systematic reviews"
+  },
+  {
+   "claim": "The analysis plan fixes paired tests, random-effects pooling, non-inferiority/equivalence tests and FDR control in advance.",
+   "page": "abstract",
+   "quote": "paired Wilcoxon tests, random-effects pooling, non-inferiority and equivalence tests, and Benjamini–Hochberg FDR control"
+  },
+  {
+   "claim": "The authors do not claim the first Jev screening evaluation, only the first pre-registered, multi-benchmark, guarantee-focused one.",
+   "page": "abstract",
+   "quote": "We do not claim the first Jev screening evaluation; we claim the first pre-registered, multi-benchmark, guarantee-focused one."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a protocol only (OSF pre-registration of a Jev 1.13 screening evaluation); it contains no results and cannot support any performance claim. The design is unusually strong on paper: frozen hypotheses, fixed primary/development split, multiplicity control, and a public deviations log, with baselines spanning generative LLMs, log-probability readouts, fine-tuned encoders and ASReview active learning. Authors and affiliations are not listed in the record, so vendor affiliation cannot be judged; it explicitly acknowledges an earlier Jev screening evaluation exists, which should be located and cited alongside it."
+}

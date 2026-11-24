@@ -1,0 +1,92 @@
+{
+ "key": "zenodo_24243790",
+ "title": "Mixed-language option sets and model outputs for: Do typed decision models read English options better?",
+ "authors": [],
+ "date": "2026-11-15",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "48 open-weight models (not named in the record)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "Belebele",
+  "XCOPA",
+  "XNLI",
+  "XStoryCloze"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a data deposit with no results reported. It contains condition datasets built from public multilingual benchmarks and raw per-model probabilities for 48 open-weight models (13.8M rows).",
+  "page": "abstract",
+  "quote": "raw per-model probabilities (13.8M rows, 48 open-weight models)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The bundle contains constructed condition datasets built from public multilingual benchmarks.",
+   "page": "abstract",
+   "quote": "constructed condition datasets (EN, L-ALL, OPT-L, GOLD-L, DIS-L, ONE-DIS-L, PARA-EN, BT-EN, PERM, KEY-L, DESC-L) built from Belebele, XCOPA, XNLI and other public benchmarks"
+  },
+  {
+   "claim": "Raw per-model probabilities are released for 48 open-weight models.",
+   "page": "abstract",
+   "quote": "raw per-model probabilities (13.8M rows, 48 open-weight models) and the pinned dataset configuration"
+  },
+  {
+   "claim": "Mechanism-probe arrays are released for six models and four languages.",
+   "page": "abstract",
+   "quote": "raw mechanism-probe arrays (hidden states, logit lens, activation patching, attention) for six models and four languages"
+  },
+  {
+   "claim": "Some of the conditions were built with machine translation, back-translation and LLM paraphrasing.",
+   "page": "abstract",
+   "quote": "Machine-generated steps (NLLB-200 translation of templates, back-translation, Qwen3-8B paraphrases) are described in DATASET_CARD.md"
+  },
+  {
+   "claim": "File checksums are provided for integrity checking.",
+   "page": "abstract",
+   "quote": "SHA256SUMS.txt lists checksums."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo data record that accompanies a paper on whether typed decision models read English answer options better than options in other languages. It is not a paper in its own right. The record reports no results, metrics, baselines or model names. Its value for the survey is as evidence of released data (13.8M probability rows across 48 open-weight models, plus mechanism probes). Condition names such as PERM, PARA-EN and BT-EN suggest option-order and wording controls, but the record does not describe them, so the companion paper must be read before coding hygiene or outcome fields."
+}

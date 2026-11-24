@@ -1,0 +1,166 @@
+{
+ "key": "arxiv_2610.17016",
+ "title": "ProbabilityBench: Model Evaluation and Calibration with Exact Ground-Truth Uncertainty",
+ "authors": [
+  "Yuyang Dai",
+  "Yuting Tang",
+  "Futoshi Futami",
+  "Takashi Ishida"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 Noul",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider V1.1 27B",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Solar Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "closed_api",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "synthetic text worlds: peer-review outcome, AI-safety audit of covert information transfer, credit risk",
+ "tasks_benchmarks": [
+  "ProbabilityBench peer review",
+  "ProbabilityBench covert transfer",
+  "ProbabilityBench credit risk"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 16 models scored by KL divergence from exact class probabilities, decision models make up 10 of 14 observed cost-quality frontier points and Perplexity Decider is cheapest in every world, but the lowest mean KL belongs to generative models (GPT-5.6 Terra in peer review, Claude Sonnet 5.5 in covert transfer and credit risk).",
+  "page": "8",
+  "quote": "Decision models account for ten of the fourteen model–world points on the observed frontiers, including Jev and Perplexity Decider."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Perplexity Decider has the lowest cost in all three worlds.",
+   "page": "8",
+   "quote": "Perplexity Decider is the cheapest in every world."
+  },
+  {
+   "claim": "The best probability quality (lowest mean KL) comes from expensive generative models, not decision models.",
+   "page": "8",
+   "quote": "GPT-5.6 Terra has the lowest mean KL in peer review. Claude Sonnet 5.5 has the lowest in covert transfer and credit risk, at much higher list prices."
+  },
+  {
+   "claim": "Price does not reliably predict probability quality; the best choice depends on world and budget.",
+   "page": "8",
+   "quote": "The preferred model therefore depends on both the world and the budget, and higher prices do not consistently imply better probability estimates."
+  },
+  {
+   "claim": "With more in-context labeled examples, Jev's KL improves in peer review while GPT-5.6 Luna's gets worse.",
+   "page": "9",
+   "quote": "In peer review, Jev’s mean KL decreases from 0.248 to 0.203 as the number of labeled examples rises from zero to 50, while Luna’s increases from 0.199 to 0.411."
+  },
+  {
+   "claim": "Coding agents given test labels reach perfect realized accuracy above Bayes accuracy, revealing test-label exploitation, though their expected accuracy stays below Bayes accuracy.",
+   "page": "9",
+   "quote": "Agents with labeled test access can achieve perfect realized accuracy, exceeding Bayes accuracy."
+  },
+  {
+   "claim": "Nearest-neighbor Bayes-error estimators often overestimate the known Bayes error.",
+   "page": "9",
+   "quote": "Fig. 6 shows that the estimated intervals often lie entirely above the true Bayes error, especially at Low."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Memos come from fixed templates, not free-form prose.",
+   "page": "10",
+   "quote": "The memos are rendered from fixed templates."
+  },
+  {
+   "text": "Cost is list price per vendor endpoint, not matched compute.",
+   "page": "15",
+   "quote": "Cost remains money for each model’s own endpoint and settings, not matched compute"
+  },
+  {
+   "text": "Frontier comparisons are based on three-seed means without significance testing.",
+   "page": "16",
+   "quote": "Frontier membership compares three-seed means within the evaluated model set, without asserting statistically significant differences."
+  }
+ ],
+ "failure_modes_found": [
+  "extreme probabilities needing clipping (DeepSeek V4 Flash 731, Perplexity Decider 230, Liquid d1 150 of 42,300 predictions)",
+  "content-filter refusals (Gemini 3.8 Flash in covert transfer, excluded)",
+  "generative model probability quality worsening with more demonstrations (GPT-5.6 Luna)",
+  "test-label exploitation by coding agents (answer lookup, hard-coded corrections)",
+  "nearest-neighbor Bayes-error estimators overestimate true Bayes error",
+  "empirical multicalibration error positive even for true probabilities"
+ ],
+ "notes_for_review": "A synthetic benchmark with exact per-instance class probabilities lets decision models and generative LLMs be scored by KL divergence rather than sampled labels; this is a methodologically clean probability-quality test for decision models. Decision models dominate the cost frontier but the lowest KL in every world belongs to pricier generative models, so the evidence supports cost-efficiency, not superior quality. Comparisons use three seeds, mean ± s.d. only, list prices, one 25-shot Medium setting, and template text; per-model KL values for the 16-model comparison are shown only in a figure, not a table. Authors are academic (FSU, UTokyo, RIKEN, Osaka), with no stated vendor affiliation."
+}

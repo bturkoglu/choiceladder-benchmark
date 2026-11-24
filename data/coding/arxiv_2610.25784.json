@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2610.25784",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "Kev transfer-v4"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "better_calibration_similar_accuracy"
+}

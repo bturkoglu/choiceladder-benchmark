@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2610.07327",
+ "title": "SharedKV-BT: Node-Local Typed Decisions for Behavior-Tree Agents",
+ "authors": [
+  "Naoki Wake",
+  "Justin Wagle"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "SharedKV-BT (own Jev-style typed-decision scoring via Shared-KV complete-candidate log-likelihood) on Qwen2.5-3B-Instruct",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "Qwen2.5-3B-Instruct"
+  },
+  {
+   "name": "SharedKV-BT robustness check on Qwen3-4B (non-thinking mode)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (robot manipulation, mobile navigation, computer-use agents)",
+ "tasks_benchmarks": [
+  "Robosuite Stack",
+  "Robosuite full PickPlace",
+  "Robosuite NutAssemblySquare",
+  "Robosuite Door",
+  "Adaptive PickPlace (own variant of full PickPlace)",
+  "RoboCasa NavigateKitchen",
+  "WindowsAgentArena Clock, Notepad, File Explorer",
+  "WindowsAgentArena-derived first-token-collision candidate sets (28 labels)",
+  "60 held-out ABSTAIN cases"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "10 measured latency trials; 10 seeds (Stack/NavigateKitchen), 30 episodes per manipulation task, 4 runs per WindowsAgentArena task",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Shared-KV typed decisions were 2.36–4.15× faster than prompt-matched constrained autoregressive decoding, and node-local interfaces raised correct joint decisions from 90/120 to 113/120 on Adaptive PickPlace.",
+  "page": "1",
+  "quote": "made typed decisions 2.36–4.15× faster than prompt-matched"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With candidate batches held fixed, prefix KV reuse alone gave 2.09×, 1.75× and 1.29× speedups on Stack, NavigateKitchen and Clock.",
+   "page": "4",
+   "quote": "The resulting cache-reuse-only speedups were 2.09, 1.75, and"
+  },
+  {
+   "claim": "On saved Adaptive PickPlace states, node-local Shared-KV got 113/120 joint typed decisions right, against 90/120 for the global interface and 68/120 for node-local constrained AR.",
+   "page": "4",
+   "quote": "produced correct joint typed skill–object decisions in 113/120"
+  },
+  {
+   "claim": "In closed loop, node-local Shared-KV completed 18/30 four-object episodes, while the global interface and constrained AR completed 0/30.",
+   "page": "5",
+   "quote": "KV completed 18/30 four-object episodes and averaged 2.97/4"
+  },
+  {
+   "claim": "In a fixed-score replay, removing stage gating led to an out-of-order DONE in 10/15 saved states, while full BT control produced no errors.",
+   "page": "5",
+   "quote": "contains actions from all stages, selected DONE before grasping"
+  },
+  {
+   "claim": "Across the broader manipulation suite, SharedKV-BT completed 102/120 episodes, and no failure came from an invalid model output.",
+   "page": "6",
+   "quote": "NutAssemblySquare, and 25/30 Door episodes, for 102/120"
+  },
+  {
+   "claim": "With an explicit ABSTAIN candidate, Shared-KV rejected 28/30 no-valid cases but was worse overall than autoregressive generation (45/60 vs 51/60).",
+   "page": "6",
+   "quote": "correct decisions, compared with 45/60 for Shared-KV with"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Experiments are in simulated robot domains and three fixed computer-use tasks, so they do not show generalization to unseen tasks, hardware or real perception.",
+   "page": "7",
+   "quote": "to unseen tasks, physical hardware, or real-world perception."
+  },
+  {
+   "text": "Closed-loop robustness to candidate order was not tested; the 18/30 vs 0/30 result uses only the published order.",
+   "page": "7",
+   "quote": "but closed-loop robustness to order was not tested; the 18/30"
+  },
+  {
+   "text": "Some postconditions and inputs rely on internal simulator state that a real robot would not have.",
+   "page": "7",
+   "quote": "conditions and inputs use internal simulator state that would"
+  }
+ ],
+ "failure_modes_found": [
+  "candidate-order sensitivity (Acquire predictions changed in 46/120 node-local and 120/120 global states)",
+  "unreliable abstention when no candidate is valid (only 17/30 valid cases correct with ABSTAIN)",
+  "candidate scores not usable as confidence values",
+  "global interface picks stage-inappropriate skills",
+  "greedy constrained AR picks different valid candidates than complete-sequence scoring",
+  "Shared-KV slower than full-prefix scoring with only two candidates (0.51×)",
+  "independent fieldwise argmax does not guarantee cross-field compatibility"
+ ],
+ "notes_for_review": "The paper adds behavior-tree control around Jev-style typed decisions, scored as mean complete-candidate log-likelihood over a shared KV-cached prefix, on an off-the-shelf Qwen2.5-3B with no fine-tuning. The speed evidence is careful: a matched-batch comparison separates the gain from cache reuse alone, with 95% CIs. The accuracy and closed-loop counts are small and partly descriptive, because states repeat across seeds. The ABSTAIN result is a useful negative finding for the survey: the decision readout was less accurate than free autoregressive generation (45/60 vs 51/60) and could not reject safely. Both authors are at Microsoft, and one co-authored the related LLM2Jev paper. The models evaluated are Qwen open weights, not a vendor product."
+}

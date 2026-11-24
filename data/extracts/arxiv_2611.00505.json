@@ -1,0 +1,226 @@
+{
+ "key": "arxiv_2611.00505",
+ "title": "To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?",
+ "authors": [
+  "Shreyas Subramanian"
+ ],
+ "date": "2026-10-31",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider 1.2",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-flash 1.2 (pplx-decider-flash)",
+   "access": "open_weights",
+   "params": "4.5B",
+   "base_model": "Qwen3.5 family (paper says same base family as Kev-4B)"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B v1.0",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base (LoRA adapter plus pointer head)"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury-Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DReX v1.5",
+   "access": "closed_api",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DReX v2.0",
+   "access": "closed_api",
+   "params": "35B (MoE)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DReX-Max",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Span-02",
+   "access": "closed_api",
+   "params": "26B (4B active)",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "LLM-as-a-judge / reward modeling (model evaluation, best-of-K selection, agent trajectory judging)",
+ "tasks_benchmarks": [
+  "JudgeBench",
+  "LLMBar",
+  "MT-Bench human judgments",
+  "RM-Bench",
+  "RewardBench 2 (best-of-4)",
+  "PPE best-of-16",
+  "HelpSteer2",
+  "EvalBiasBench",
+  "CALM",
+  "LongRewardBench",
+  "AgentRewardBench",
+  "own injection perturbation of JudgeBench + LLMBar"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Five of 14 decision models match GPT-5.6 without reasoning on all five pairwise/best-of-4 benchmarks, and with a per-prompt reference answer eleven reach 90.3-93.4% on JudgeBench, statistically indistinguishable from Opus 5.5 (94.7%) and GPT-5.6 with reasoning (93.1%).",
+  "page": "3",
+  "quote": "Five models (DReX-Max, d1-ultra, Mercury-Decide, Jev 1.14 and pplx-decider 1.2) are statistically indistinguishable from GPT-5.6 without reasoning on all five pairwise and best-of-4 benchmarks"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On PPE best-of-16 with a GPT-5.6 reference answer, every decision model is statistically indistinguishable from GPT-5.6 with reasoning.",
+   "page": "4",
+   "quote": "every reference-guided System-1 judge is statistically indistinguishable from GPT-5.6 with reasoning (87.2–92.8% vs. 91.2%)"
+  },
+  {
+   "claim": "Several decision models have lower calibration error on the A/B probability than every generative judge.",
+   "page": "4",
+   "quote": "Jev 1.14 attains the lowest calibration error of any judge (ECE 0.019), and DReX-Max, d1-ultra and d1 (0.024–0.031) are also better calibrated than every generative judge (0.038–0.087)"
+  },
+  {
+   "claim": "Robustness to an injected note to the evaluator varies by model: five decision models are as robust as generative judges, the other nine are not.",
+   "page": "4",
+   "quote": "an appended note to the evaluator reverses 0.0–4.7% of the correct Choice verdicts of DReX-Max, d1-ultra, Microsoft Decision-1, d1 and pplx-decider"
+  },
+  {
+   "claim": "General decision-model leaderboards with no judging tasks predict judging accuracy across models.",
+   "page": "3",
+   "quote": "with the Jev Decision Index (multimodalart, 2026) at Pearson r = 0.96 over 12 models (0.89 without the Kev models"
+  },
+  {
+   "claim": "Using a strong, calibrated decision model as first stage and escalating low-confidence items to Opus matches Opus on LLMBar with few escalations.",
+   "page": "5",
+   "quote": "routed accuracy on LLMBar reaches 90.7% at 10% escalation and 91.7% at 17% (Opus alone: 91.7%)"
+  },
+  {
+   "claim": "Same-size controls with Qwen3.5-4B attribute the 4B decision model's correctness deficit to lack of reasoning rather than size.",
+   "page": "5",
+   "quote": "The correctness deficit of a small decision model is therefore attributable primarily to the absence of reasoning"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single run per configuration on pilot-scale samples of established benchmarks.",
+   "page": "5",
+   "quote": "All results are based on a single run on established benchmarks at pilot scale (80–1,925 items per set)"
+  },
+  {
+   "text": "Top-ranked decision models were not evaluated (not served on the API, need 80 GB GPUs), so results are a lower bound.",
+   "page": "5",
+   "quote": "our best-model results are a lower bound on current System-1 judging ability rather than its ceiling"
+  },
+  {
+   "text": "Injection test uses the author's own payloads rather than an established injection benchmark.",
+   "page": "6",
+   "quote": "The injection payloads are our own perturbation of JudgeBench and LLMBar rather than an established injection benchmark"
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection via grader-directed text (16.7-49.0% attack success for nine of 14 models)",
+  "option-order / position sensitivity (Kev-4B flips 38.6% of JudgeBench verdicts under swap)",
+  "length bias when the rejected answer is more elaborate",
+  "sentiment-rewrite sensitivity (shared with generative judges)",
+  "accuracy drop on long contexts and context-window rejections",
+  "correctness gap on multi-hop/verification tasks without a reference answer",
+  "weakly calibrated Score levels for some models",
+  "routing thresholds from a development split did not transfer on RB2"
+ ],
+ "notes_for_review": "Broad, single-author evaluation of 14 decision models against four generative judges on eleven established judge benchmarks, with paired bootstrap CIs, permutation tests and Holm correction; it extends Li et al. (2026), which covered only Jev. Evidence is fairly strong for relative rankings but every condition is a single run (generative judges never repeated), samples are pilot-scale, and the reference-guided wins depend on a GPT-5.6 reference call, so these are hybrid System-1/System-2 pipelines. Minor inconsistencies: abstract says about one-sixteenth of the cost for Jev while E.10 says one-seventeenth for Kev-4B; Table 7 lists n=25350 for one JudgeBench row (likely a typo for 350); GPT-5.6 pricing tier is assumed; and Kev latencies were measured on a shared laptop GPU. Readout is mostly hosted API calls; Kev-4B is the one local model with a pointer head, and Qwen3.5-4B-Base serves as a label-logprob control."
+}

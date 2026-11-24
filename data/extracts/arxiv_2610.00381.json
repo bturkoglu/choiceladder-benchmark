@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2610.00381",
+ "title": "OmniMed-Jev: Calibrating LVLM Confidence for Trustworthy Medical Multimodal Decisions via System One",
+ "authors": [
+  "Luyao Tang",
+  "Cheng Chen"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "OmniMed-Jev (own model, inspired by Jev)",
+   "access": "own",
+   "params": "4B backbone (2,529,778,162 counted; 39.6M trainable incl. 1.06M decision head)",
+   "base_model": "MedGemma-1.5-4B-it"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "clinical (medical imaging: histology, pathology, CT, haematology, dermatology, ophthalmology, chest radiography, ultrasound, fundus)",
+ "tasks_benchmarks": [
+  "Pooled MedMNIST classification (TissueMNIST, PathMNIST, OCTMNIST, OrganA/S/CMNIST, BloodMNIST, DermaMNIST, PneumoniaMNIST, BreastMNIST)",
+  "Multi-label chest findings (ChestMNIST, ChestX-Det)",
+  "Blood-cell counting (TXL-PBC)",
+  "Regression: LV ejection fraction (CAMUS) and retinal score (RetinaMNIST)",
+  "Authors' own held-out split: 726 test states, 23,558 training states"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Compared with a generative SFT baseline trained the same way on the same backbone, ECE fell from 0.26/0.30/0.42/0.13 to 0.08/0.01/0.04/0.09 in classification, multi-label, counting and regression. Point accuracy was comparable, and counting MAE was worse (2.52 vs 2.14).",
+  "page": "8",
+  "quote": "OmniMed-Jev cuts the error to 0.08, 0.01, 0.04 and 0.09 in the same four families"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Task accuracy does not differ reliably between the decision model and the matched generative baseline.",
+   "page": "7",
+   "quote": "The point-prediction comparison therefore establishes no advantage for either representation"
+  },
+  {
+   "claim": "In multi-label chest findings, reliability error fell 126-fold and AURC 20-fold compared with the reconstructed generative baseline.",
+   "page": "9",
+   "quote": "reliability error falls from 0.1294 to 0.0010, a factor of 126, and the area under the selective risk curve from 0.2474 to 0.0126, a factor of 20."
+  },
+  {
+   "claim": "The only task-level difference significant at 95% is counting MAE, and it favours the generative baseline.",
+   "page": "25",
+   "quote": "This is the only task-level difference that is distinguishable from zero at 95%, and it favours the generative baseline."
+  },
+  {
+   "claim": "Permuting candidates barely changes classification answers but changes counting and regression answers substantially.",
+   "page": "10",
+   "quote": "permuting the candidate order leaves classification answers almost unchanged (top-1 agreement 0.90) while counting and regression answers change substantially (0.42 and 0.67)"
+  },
+  {
+   "claim": "Asking the generative baseline to verbalize a probability distribution failed completely, so its confidence had to be reconstructed from log-likelihoods.",
+   "page": "26",
+   "quote": "0 of 726 rows parsed a confidence."
+  },
+  {
+   "claim": "An added 'none' candidate does not flag errors and points the wrong way.",
+   "page": "21",
+   "quote": "The resulting AUC of p(none) as a predictor of error is 0.1335 at step 2424 and 0.1319 at step 1616, i.e. reversed relative to the intended direction."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The interface effect is confounded with denser factorized supervision and the extra decision head.",
+   "page": "10",
+   "quote": "The comparison cannot separate the interface from the denser supervision and the additional decision head that come with it"
+  },
+  {
+   "text": "Evaluation is retrospective, on the same sources as training. Subgroup and OOD behaviour was not measured.",
+   "page": "10",
+   "quote": "per-class, per-source and out-of-distribution behaviour is not measured."
+  },
+  {
+   "text": "The test set is small, and the results say nothing about clinical utility.",
+   "page": "30",
+   "quote": "Four families, 726 held-out states and three decision types are enough to test whether the interface effect is general, and not enough to establish clinical utility."
+  }
+ ],
+ "failure_modes_found": [
+  "counting accuracy loss from expectation folding over an ordered grid (shrinks extremes toward the centre)",
+  "candidate-order sensitivity in Score families (top-1 agreement 0.42 counting, 0.67 regression)",
+  "explicit 'none' candidate reversed as error signal (AUC 0.13)",
+  "detection span head collapsed to a constant box",
+  "calibration degrades at later checkpoints (ECE worst at final step)",
+  "baseline log-likelihood reconstruction fails on 33-way count grid (0/126 top-1)",
+  "results checkpoint-dependent; multi-label ordering reverses under micro-averaging"
+ ],
+ "notes_for_review": "The paper's own controlled comparison: a decision-head model and a generative SFT baseline on the same MedGemma-1.5-4B backbone, LoRA config, data, seed and steps. Decision-head probabilities are much better calibrated, accuracy is basically tied, and counting is worse. The evidence is one seed, 726 test states on the authors' own splits, and a baseline whose probabilities are reconstructed after the fact rather than trained. The comparison checkpoint (step 2424) is OmniMed-Jev's best-validation step, which may favour it. Some internal inconsistencies: Table 8 says the training setups are identical, but F.3(ii) says the baseline got extra instruction tuning. A prompt header labels counting as Choice while the text treats it as Score. Figure 1 claims '30/36 probability metrics improved', which the main text does not support."
+}

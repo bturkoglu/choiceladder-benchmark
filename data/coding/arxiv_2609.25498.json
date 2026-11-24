@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2609.25498",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

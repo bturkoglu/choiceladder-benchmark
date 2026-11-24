@@ -1,0 +1,103 @@
+{
+ "key": "zenodo_23604730",
+ "title": "OneCodeReviewBench: Typed Decisions for Code Review and Search — dataset and reproduction artifact",
+ "authors": [],
+ "date": "2026-10-23",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "ten unnamed model–adapter systems",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "software engineering (code review and source search)",
+ "tasks_benchmarks": [
+  "OneCodeReviewBench (1,968 synthetic code-review and source-search cases, 12 programming languages and YAML)",
+  "24 easy AST-checked controls"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The release provides 1,968 synthetic code-review and source-search cases with Boolean, categorical and four-level ordered answer contracts, plus saved predictions for ten model–adapter systems; no performance numbers are given in the abstract.",
+  "page": "abstract",
+  "quote": "OneCodeReviewBench contains 1,968 synthetic code-review and source-search cases across 12 programming languages and YAML, with explicit Boolean, categorical and four-level ordered-answer contracts."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The benchmark uses typed answer contracts: Boolean, categorical and four-level ordered answers.",
+   "page": "abstract",
+   "quote": "with explicit Boolean, categorical and four-level ordered-answer contracts"
+  },
+  {
+   "claim": "The release ships saved predictions for ten model–adapter systems, source-tool comparators and AST-checked controls.",
+   "page": "abstract",
+   "quote": "saved predictions for ten model–adapter systems, source-tool comparators, 24 easy AST-checked controls for nine systems"
+  },
+  {
+   "claim": "Human reference review covered a subset: one author reviewed 150 cases and two paid engineers reviewed 100 of them.",
+   "page": "abstract",
+   "quote": "One author reviewed 150 cases; two additional paid engineers reviewed 100 of those cases."
+  },
+  {
+   "claim": "Results are reproducible offline from saved runs without model calls or network access.",
+   "page": "abstract",
+   "quote": "No model calls, credentials, network access or third-party packages are required."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Part of the review queue and repaired inputs are not yet validated.",
+   "page": "abstract",
+   "quote": "The 65-case review queue and 36 repaired inputs remain pending further validation."
+  },
+  {
+   "text": "The authors do not claim complete reference validation, repository-scale transfer or a matched efficiency advantage.",
+   "page": "abstract",
+   "quote": "does not claim complete reference validation, repository-scale transfer or a matched efficiency advantage"
+  },
+  {
+   "text": "Consent, engineer affiliations and ethics-review status are not documented.",
+   "page": "abstract",
+   "quote": "The available records do not document participant consent, the additional engineers’ affiliations or formal ethics-review status; no ethics approval or exemption is claimed."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A dataset and reproduction artifact for typed (Boolean, categorical, ordinal) decisions in code review and source search, with saved predictions from ten unnamed model–adapter systems. The abstract reports no accuracy, calibration or speed numbers, and the cases are synthetic with only partial human reference validation (150 of 1,968 cases, 100 double-checked by paid engineers). Codemod Inc. is named as licensor, but author affiliations and whether any evaluated system is the company's own are not stated. Useful as an example of explicit answer contracts for decision-model evaluation; weak as evidence of model performance."
+}

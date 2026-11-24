@@ -1,0 +1,15 @@
+{
+ "key": "zenodo_23621485",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [],
+ "benchmarks": [
+  "TDIssue-bench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

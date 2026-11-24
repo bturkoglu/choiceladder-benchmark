@@ -1,0 +1,115 @@
+{
+ "key": "zenodo_23048159",
+ "title": "Decision Theory and Artificial Intelligence",
+ "authors": [
+  "Miquel Noguer i Alonso"
+ ],
+ "date": "2026-09-29",
+ "is_decision_model_study": false,
+ "doc_type": "theory",
+ "decision_models": [
+  {
+   "name": "JEV (TypeSafe; Choice / Noul / Score interfaces) - discussed conceptually only, not run",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "general (decision theory; LLM cascade routing; illustrative finance, clinical and operations rewards)",
+ "tasks_benchmarks": [
+  "Synthetic Gaussian escalation model (2,000,000 simulated cases)",
+  "RouterBench zero-shot release: 57 MMLU subjects, HellaSwag, ARC-Challenge, Winogrande, MBPP (27,241 cases, 61 tasks), gpt-3.5-turbo-1106 -> gpt-4-1106-preview replacement routing"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In RouterBench replacement routing, a ridge-learned advantage router captured 32.6-38.5% of the hindsight improvement versus 26.8-33.0% for a fast-error router, but no nine-way finite-sample bound was positive and task-withheld transfer reversed several comparisons.",
+  "page": "39",
+  "quote": "Learned advantage captures 32.6–38.5% of the recorded-outcome improvement, versus 26.8–33.0% for fast error."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "JEV is treated as a typed output contract that gives probabilities over defined categories, propositions or rubric levels. These are inputs to a reward calculation, not actions in themselves.",
+   "page": "1",
+   "quote": "JEV supplies probabilities over specified categories, propositions, or rubric levels."
+  },
+  {
+   "claim": "Typed marginal outputs restrict what can be decided. For example, several Noul outputs do not give probabilities of conjunctions.",
+   "page": "10",
+   "quote": "Multiple Noul outputs likewise do not identify probabilities of conjunctions without a joint model."
+  },
+  {
+   "claim": "A calibrated first-stage probability can be enough for the terminal decision and still not be enough to decide when to escalate.",
+   "page": "19",
+   "quote": "A perfectly calibrated first-source probability can therefore be insufficient for routing"
+  },
+  {
+   "claim": "On RouterBench, the simultaneous finite-sample screen does not support a claim that learned-advantage routing is better.",
+   "page": "36",
+   "quote": "None of the nine-way Bernstein bounds is positive."
+  },
+  {
+   "claim": "When whole tasks are withheld from training, the within-mixture gain does not transfer uniformly. Learned advantage loses in four of five folds at 30% capacity.",
+   "page": "40",
+   "quote": "These findings rule out interpreting the original comparison as uniform superiority across tasks."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The recorded-response study makes no API calls and does not measure current model quality, prices or latency.",
+   "page": "34",
+   "quote": "The experiment makes no API calls and does not measure their present-day quality, prices, or latency."
+  },
+  {
+   "text": "Costs are historical, the utility exchange rate is chosen by the author, and delay, queueing and new domains are not measured.",
+   "page": "43",
+   "quote": "Costs are historical estimates, the utility exchange rate is chosen, and delay, queueing, current API behavior, new domains, and human decisions remain unmeasured."
+  },
+  {
+   "text": "The paper does not replicate JEV or measure its latency. The JEV latency figures are external and are used only to set up a synthetic scenario.",
+   "page": "44",
+   "quote": "No new provider calls or latency measurements were made here."
+  }
+ ],
+ "failure_modes_found": [
+  "confidence-based or uncertainty-based routing can misrank the value of acquiring another source",
+  "calibrated terminal probabilities can be insufficient for escalation decisions",
+  "task-transfer reversal of router gains (HellaSwag-driven aggregate)",
+  "selection optimism when choosing among many gates on the same data"
+ ],
+ "notes_for_review": "This is a decision-theory framework paper by a single author, released as a working paper on Zenodo and not peer reviewed. It places typed decision models such as JEV inside a reward/action/acquisition calculus and proves output-contract and routing results. JEV is never run. The empirical part routes between recorded GPT-3.5 and GPT-4 outputs on RouterBench with TF-IDF ridge/logistic routers, so it is not a decision-model evaluation. The paper reports its own negative findings unusually openly: no nine-way bound is positive, transfer reverses, and the robustness checks were specified post hoc. It is useful as a theory reference for why decision-model probabilities need explicit reward mappings and separate acquisition contracts."
+}

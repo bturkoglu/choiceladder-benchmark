@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2610.09188",
+ "title": "From Probabilities to Decisions: Search and Multi-Teacher Distillation with Jev",
+ "authors": [
+  "Mohamad Yazan Sadoun",
+  "Sarah Sharif",
+  "Yaser Mike Banad"
+ ],
+ "date": "2026-10-06",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe System One)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DiffusionGemma-26B-A4B served via djev choice endpoint",
+   "access": "open_weights",
+   "params": "26B (A4B)",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ranking"
+ ],
+ "domain": "game playing (bullet chess, Othello, Connect-4, Breakthrough) and passage reranking (information retrieval)",
+ "tasks_benchmarks": [
+  "Lichess bullet play against other bots (1 min per side)",
+  "Controlled Stockfish 17.1 engine matches with distilled 443-weight evaluators",
+  "12,280 held-out Stockfish-labelled move pairs",
+  "1,285 quiet chess positions (move accuracy)",
+  "Othello, Connect-4, Breakthrough transfer tests",
+  "TREC Deep Learning 2019 human-graded passage pairs (500)",
+  "MS MARCO training pairs (80,000) for MiniLM reranker",
+  "TREC DL 2019+2020 reranking, NDCG@10 (97 queries)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In chess, an evaluator distilled from averaged Jev and Qwen3-32B labels beats a Qwen-only evaluator given the same response budget by +9.6 Elo (95% interval 4.3 to 14.9) over 4,000 games.",
+  "page": "3",
+  "quote": "Pooling two full-data matches against Qwen on twice the pairs gives +9.6 Elo [4.3, 14.9] over 4,000 games;"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Live Jev calls are too slow to use inside game-tree search, and even using them only to break ties lowers playing strength.",
+   "page": "2",
+   "quote": "even querying Jev only to break exact ties among the search’s best moves reduces strength by 28.7 Elo"
+  },
+  {
+   "claim": "At the label level, all four judges agree with Stockfish only slightly above chance on held-out move pairs.",
+   "page": "4",
+   "quote": "agreement is similar across judges: 54.5% for Jev, 52.9% for Qwen, 53.4% for OLMo, and 54.4% for DiffusionGemma."
+  },
+  {
+   "claim": "Repeated answers from a single judge do not replace the second judge in the chess partnership.",
+   "page": "4",
+   "quote": "Averaging two Jev answers, which agree on 92.1% of pairs, or two Qwen answers still produces a weaker evaluator than Jev+Qwen."
+  },
+  {
+   "claim": "In passage reranking, a reranker trained on Jev labels scores about the same NDCG@10 as one trained on Qwen labels (0.637 vs 0.630).",
+   "page": "5",
+   "quote": "the two judges finish within 0.008 of each other."
+  },
+  {
+   "claim": "Jev-trained evaluation transfers poorly to some games; in Othello it avoids corner moves and badly weakens play.",
+   "page": "9",
+   "quote": "Jev’s low preference for corner moves accompanies a loss of 619.4 Elo over 400 games when its trained score is added to the baseline."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The chess partnership gain over Qwen shrinks to a non-significant value when the regularization setting is re-selected per training subset.",
+   "page": "4",
+   "quote": "Under that rule, Jev+Qwen’s advantage over Qwen on twice the pairs is +2.2 Elo [−2.4, 6.8]."
+  },
+  {
+   "text": "Against a stricter shuffle control, the lead attributed to Jev's position-specific information is not significant.",
+   "page": "4",
+   "quote": "The combination’s lead over this stricter substitute is +5.3 Elo [−0.5, 11.0]."
+  },
+  {
+   "text": "Usefulness of the judgments depends on the task; labels must contain task-suitable knowledge.",
+   "page": "5",
+   "quote": "The labels need to contain knowledge suited to the task."
+  }
+ ],
+ "failure_modes_found": [
+  "live-call latency too high for use inside search",
+  "negative transfer in Othello and Connect-4 (corner-move aversion in Othello)",
+  "presentation-order inconsistency (Jev 86.7%, Qwen 72.0% same answer across orders on 80,000 training pairs)",
+  "label-level accuracy near chance and not predictive of downstream playing strength"
+ ],
+ "notes_for_review": "Uses Jev as an offline pairwise labeler and distills its probabilities into a 443-weight chess evaluator and a MiniLM reranker, so the decision model is never called at decision time. Chess evaluation is careful (equal response budgets, shuffle and constant-0.5 controls, bootstrap CIs, fresh-opening replicates), but effects are small (single-digit to tens of Elo) and some lose significance under alternative settings. In reranking, Jev labels match Qwen3-32B labels at much lower labeling cost (about 21 min API vs 5.1 GPU-hours), yet the resulting reranker (0.637) stays below a public MS MARCO cross-encoder (0.708). No code release is stated, the paper is an arXiv preprint, and Jev's agreement with Stockfish on raw move pairs is only 54.5%; Jev did have the lowest ECE (0.081) of the four judges."
+}

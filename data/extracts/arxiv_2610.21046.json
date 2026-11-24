@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2610.21046",
+ "title": "PremiseCheck: Efficient Fact-Checking of Human and AI Peer Reviews",
+ "authors": [
+  "Dingjie Song",
+  "Zhiling Yan",
+  "Ziqian Zhang",
+  "Yuxuan Zhang",
+  "Lichao Sun"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "science (fact-checking of peer-review comments)",
+ "tasks_benchmarks": [
+  "ReviewFact (new; 9,267 comments on 217 papers)",
+  "ReviewCritique (NLP reviews)",
+  "ReviewScore (machine learning reviews)",
+  "PeerReview Bench (natural-science reviews)",
+  "Capability map of atomic verification operations (ReviewScore, PeerReview Bench)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With GPT-5.5 decomposing comments into premises and Jev verifying them, PremiseCheck reaches AUROC 63.0 against 63.2 for holistic GPT-5.5 on NLP reviews, at 51.2% of the cost (24.6% with a no-reasoning decomposer at AUROC 63.1). Holistic Jev alone scores 49.9.",
+  "page": "1",
+  "quote": "When each comment is checked on its own, PremiseCheck reaches accuracy comparable to GPT-5.5 across all three fields at about half its cost"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "When a decision model judges a whole review comment holistically, it performs at about chance level on the NLP reviews and stays below an LLM on the other two parts.",
+   "page": "2",
+   "quote": "Yet on whole comments, Jev performs at chance level on the NLP reviews and well below an LLM on the other two parts."
+  },
+  {
+   "claim": "After decomposition, four decision models from different providers come within one point of holistic GPT-5.5 as premise verifiers.",
+   "page": "7",
+   "quote": "Jev, Kev-27B, Microsoft Decision-1, and Perplexity Decider score 50 to 57 as holistic judges but come within one point of holistic GPT-5.5 as verifiers"
+  },
+  {
+   "claim": "Averaging 16 phrasings of the verification question in one Jev call, at the same cost, raises AUROC from 63.1 to 65.7. The gain comes from the contradiction-style phrasings.",
+   "page": "8",
+   "quote": "AUROC levels off after four phrasings and rises from 63.1 to 65.7 with all 16, a significant gain over the original question."
+  },
+  {
+   "claim": "One Jev premise check against the full paper costs about $0.00044, with a median latency of 216 ms against 5.1 s for GPT-5.5.",
+   "page": "21",
+   "quote": "A premise check that reads the full paper costs $0.00044 with Jev, and its median latency is 216 ms compared with 5.1 s for GPT-5.5."
+  },
+  {
+   "claim": "Swapping the decision model for the off-the-shelf fact-checker MiniCheck drops AUROC sharply, because MiniCheck rejects many correct premises.",
+   "page": "22",
+   "quote": "MiniCheck-7B lowers PremiseCheck from 63.0 to 54.0, and MiniCheck-T5 behaves the same."
+  },
+  {
+   "claim": "When whole reviews are batched, fusing PremiseCheck with holistic GPT-5.5 gives the best AUROC.",
+   "page": "10",
+   "quote": "batched fusion reaches 71.5 at 28% of the reference cost, significantly above batched holistic GPT-5.5."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only factual errors are handled. Errors of judgment (for example, the importance of a concern or the novelty of the work) are out of scope.",
+   "page": "10",
+   "quote": "Detecting such errors of judgment is a direction for future work."
+  },
+  {
+   "text": "The main decision model is a closed API. Only one open-weight decision model was tested.",
+   "page": "10",
+   "quote": "Our main decision model, Jev, is served through an API."
+  },
+  {
+   "text": "On NLP reviews, most false alarms come from the LLM decomposer adding to or distorting what the reviewer said.",
+   "page": "10",
+   "quote": "Most false alarms on the NLP reviews arise in decomposition, so a decomposer that stays closer to what the reviewer said is a natural next step."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model at chance on multi-assertion, implicit whole comments",
+  "decomposer adds claims the reviewer did not make or refers to the wrong object",
+  "the 'supports' question penalizes premises the paper does not mention (fixed by contradiction phrasing)",
+  "Jev errs on clear, faithful premises and cannot localize where in the paper something appears (e.g., which section cites CLIP)",
+  "opinions or requests routed and checked as facts",
+  "fact-checker baseline (MiniCheck) produces false alarms on correct premises",
+  "Jev weaker than GPT-5.5 on judgment-style questions (e.g., evidence sufficiency, AUROC -13.7)"
+ ],
+ "notes_for_review": "The paper adds a new benchmark (ReviewFact, relabeled from three expert datasets) and a hybrid design: an LLM decomposes each comment into premises without reading the paper, and a decision model routes and verifies each premise; the comment takes its weakest premise score. Evidence is fairly careful: paired bootstrap CIs over papers, a non-inferiority margin fixed in advance, four decision models plus an open-weight one, a wording test with 16 phrasings, and a coded failure analysis. Absolute AUROCs are modest (about 63-69), and the ML part is small (46 errors), so its CIs are wide. Other caveats: results come from single runs; natural-science labels come from GPT-5.5 (checked against two annotators, kappa 0.76-0.77); papers are truncated to 24k tokens; and the baseline's repeated input is billed at the cached price, which favours the baseline."
+}

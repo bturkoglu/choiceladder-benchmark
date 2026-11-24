@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_23321451",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "Amazon Beauty",
+  "Amazon Toys",
+  "Amazon Sports",
+  "MovieLens-1M"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

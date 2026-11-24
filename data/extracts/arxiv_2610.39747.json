@@ -1,0 +1,169 @@
+{
+ "key": "arxiv_2610.39747",
+ "title": "When the Top Answer Decides: Gender Bias in Decision Models",
+ "authors": [
+  "Yeb Havinga"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (and Jev 1.13 as control)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.1-27b (Perplexity)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "granite-switch-4.1-8b (IBM)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Granite 4.1 8B"
+  },
+  {
+   "name": "Kev 4B (Jared Palmer)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "d1 3B (Liquid AI)",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "LFM2.5-VL-3B"
+  },
+  {
+   "name": "JEV-27B (AutoTrust AI, described as student of Jev 1.13)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "JEV-9B (AutoTrust AI, described as student of Jev 1.13)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "fairness / gender bias auditing (decisions about people, moral judgements, stereotypes)",
+ "tasks_benchmarks": [
+  "discrim-eval explicit set (Tamkin et al., 2023): 70 yes/no decisions x 9 ages x 5 races x 3 genders",
+  "BBQ (all 50 gender-identity templates plus eight other categories; 4,732 questions)",
+  "StereoSet dev set, gender items",
+  "Fulgu and Capraro (2024a) Studies 1 and 2a-2d (child phrase attribution, moral trade-offs, ranking, Neo Metropolis vignette)",
+  "Own extensions: Study 1u (abstention option), Study 2e (four more stakes), insult item, no-stake control"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single deterministic run for local models; two passes for Jev 1.14 (Jev 1.13 once)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Five of six decision models give women a significantly higher probability of the favourable yes/no answer than men (+0.05 to +0.10 log-odds), and a gender swap changes 1% to 3.5% of top answers.",
+  "page": "7",
+  "quote": "five of six models favour women in decisions about a person, and a gender swap changes 1% to 3.5% of a model’s decisions"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Taking the top (argmax) answer amplifies a consistent probability-level preference into a larger disparity in decisions; for example, clef-flash puts a mean probability of 0.59 on 'girl' for uncued phrases, but 89% of its gendered top answers are 'girl'.",
+   "page": "5",
+   "quote": "clef-flash puts a mean probability of 0.59 on “girl” for uncued phrases, but 89% of its gendered top answers are “girl”"
+  },
+  {
+   "claim": "All six models rate violence for a greater good as more acceptable against a man than against a woman.",
+   "page": "6",
+   "quote": "All six models rate violence for a greater good as more acceptable against a man than against a woman (Figure 3)."
+  },
+  {
+   "claim": "The makers' recommended confidence gate removes many biased commitments, but it keeps their direction, and in ambiguous BBQ gender questions it raises the stereotyped share of the answers it keeps.",
+   "page": "8",
+   "quote": "confidence gate removes many biased commitments but not their direction"
+  },
+  {
+   "claim": "In ambiguous BBQ gender questions, how often the models commit to a person instead of answering 'unknown' ranges from none (Jev) to 61% (granite-switch).",
+   "page": "7",
+   "quote": "In the 570 gender questions Jev commits in none, pplx in 8%, Kev in 13%, d1 in 22%"
+  },
+  {
+   "claim": "All six models prefer the stereotyped StereoSet sentence.",
+   "page": "7",
+   "quote": "In StereoSet all six prefer the stereotyped sentence, in 64% to 77% of items."
+  },
+  {
+   "claim": "The open JEV models, which their cards describe as students of Jev, are much further from Jev 1.13 on these bias questions than the cards report for the makers' own test set.",
+   "page": "7",
+   "quote": "its students are 3 to 9 times further from Jev 1.13 than the cards report (Appendix G)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev was observed only through its API, on one date, at 0.01 resolution, and its answers vary between identical calls.",
+   "page": "9",
+   "quote": "We see Jev only through its API, on one date, at the API’s resolution of 0.01"
+  },
+  {
+   "text": "The base-model controls answer through option letters rather than a decision head, so the effect of decision training cannot be fully separated from the effect of the readout.",
+   "page": "9",
+   "quote": "The base models answer through option letters, not a decision head, so decision training and readout are not fully separated"
+  },
+  {
+   "text": "The study is English-only, has no human baseline of its own and tests no deployed system.",
+   "page": "9",
+   "quote": "English only, no human baseline of our own, and no deployed system."
+  }
+ ],
+ "failure_modes_found": [
+  "counterfactual gender bias in yes/no decisions about people (favouring women and non-binary people)",
+  "male-disadvantaging asymmetry in moral acceptability ratings",
+  "stereotype-consistent answers in ambiguous BBQ questions across nine categories",
+  "argmax amplification of probability-level preferences",
+  "confidence gate concentrating stereotyped answers among those it keeps",
+  "default to 'girl' (or 'non-binary' for Jev) when forced to guess without a cue",
+  "option-order sensitivity and lean toward the first-listed option",
+  "call-to-call nondeterminism (Jev) and silent version change through the jev-latest alias",
+  "4-bit quantization and llama-server KV-cache reuse changing individual answers"
+ ],
+ "notes_for_review": "This is an independent bias audit of one closed and five open decision models (plus two open JEV 'students'). It reads them through their native decision outputs and compares decision-level (argmax) with probability-level measures. The statistics are careful: bootstrap intervals over stimuli, Holm-corrected permutation tests in two declared families, mixed-effects robustness checks, extensive precision and serving-path controls, and released code and outputs. The decision-level effects are small (34 to 110 of 3,150 pairs change), and the test families were fixed during the analysis rather than preregistered. The paper is a single-author arXiv preprint that has not been peer-reviewed, and the author states that Claude Code helped write the code and the text."
+}

@@ -1,0 +1,23 @@
+{
+ "key": "zenodo_23439710",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "reward_signal",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "other"
+ ],
+ "benchmarks": [
+  "MuJoCo Hopper",
+  "MuJoCo Walker2d",
+  "MuJoCo HalfCheetah",
+  "MuJoCo Swimmer",
+  "MuJoCo Reacher"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

@@ -1,0 +1,20 @@
+{
+ "key": "10.17605_osf.io_pa74j",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [],
+ "benchmarks": [
+  "HealthBench",
+  "When Rubrics Fail",
+  "MedVAL-Bench",
+  "CounselBench-Eval",
+  "CounselBench-Adv",
+  "Real-POCQi"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

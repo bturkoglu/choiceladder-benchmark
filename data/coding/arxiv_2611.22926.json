@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.22926",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "standalone_classifier",
+  "simulator_of_people",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Swissmetro",
+  "SUMO-RL"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

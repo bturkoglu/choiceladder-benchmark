@@ -1,0 +1,77 @@
+{
+ "key": "arxiv_2611.08162",
+ "results": [
+  {
+   "model": "Kev-0.8B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "test split, 900 items (Table 9); direct decision scoring rho=1, routing over 13 candidate LLMs",
+   "setting": "other",
+   "metric": "other:routed_task_score",
+   "value": 82.33,
+   "page": "28",
+   "quote": "Kev-0.8B 61.11 69.03 73.33 8.80 59.94 54.05 82.33 43.76 20.67 45.24"
+  },
+  {
+   "model": "OpenJev-mjdileep-0.8B",
+   "family": "openjev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "test split, 900 items (Table 9); direct decision scoring rho=1, routing over 13 candidate LLMs",
+   "setting": "other",
+   "metric": "other:routed_task_score",
+   "value": 82.67,
+   "page": "28",
+   "quote": "OpenJev-mjdileep-0.8B 55.56 69.03 66.67 12.35 56.15 62.16 82.67 34.05 16.67 19.05"
+  },
+  {
+   "model": "Open-Jev-2B",
+   "family": "openjev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "test split, 900 items (Table 9); direct decision scoring rho=1, routing over 13 candidate LLMs",
+   "setting": "other",
+   "metric": "other:routed_task_score",
+   "value": 81.67,
+   "page": "28",
+   "quote": "Open-Jev-2B 55.56 67.92 63.33 8.18 59.94 62.16 81.67 44.30 15.33 30.95"
+  },
+  {
+   "model": "Kev-4B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "test split, 900 items (Table 9); direct decision scoring rho=1, routing over 13 candidate LLMs",
+   "setting": "other",
+   "metric": "other:routed_task_score",
+   "value": 83.22,
+   "page": "28",
+   "quote": "Kev-4B 83.33 73.89 81.67 13.89 77.29 64.86 83.22 49.08 34.67 52.38"
+  },
+  {
+   "model": "Open-Jev-9B",
+   "family": "openjev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "test split, 900 items (Table 9); direct decision scoring rho=1, routing over 13 candidate LLMs",
+   "setting": "other",
+   "metric": "other:routed_task_score",
+   "value": 83.22,
+   "page": "28",
+   "quote": "Open-Jev-9B 55.56 72.79 75.00 9.26 53.63 70.27 83.22 36.44 24.67 53.57"
+  },
+  {
+   "model": "Kev-9B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "test split, 900 items (Table 9); direct decision scoring rho=1, routing over 13 candidate LLMs",
+   "setting": "other",
+   "metric": "other:routed_task_score",
+   "value": 83.22,
+   "page": "28",
+   "quote": "Kev-9B 72.22 74.12 85.00 15.28 76.03 70.27 83.22 52.70 27.33 48.81"
+  }
+ ]
+}

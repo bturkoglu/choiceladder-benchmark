@@ -1,0 +1,112 @@
+{
+ "key": "arxiv_2611.23683",
+ "title": "JEV vs. LLMs: A Comparative Analysis for Phishing Email Detection",
+ "authors": [
+  "Muhammad Mahir Malik",
+  "Muhammad Moiz Khalid",
+  "Hussain Ahmad",
+  "Faheem Ullah"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "cybersecurity (phishing email detection)",
+ "tasks_benchmarks": [
+  "Phishing Email Detection 2026 dataset (Kaggle, prince7489), 1500 labelled emails as metadata fields, 740 phishing / 760 legitimate"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1500 Kaggle emails, Jev 1.13 had the highest accuracy (79.67%), precision (71.43%), recall (97.97%) and F1 (82.62%) of the four systems, ahead of Nemotron 3 Ultra at 78.93% accuracy and 81.07% F1.",
+  "page": "1",
+  "quote": "Jev achieves the highest accuracy (79.67%), precision"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jev 1.13 scored highest on accuracy, precision, recall and F1. Its margin over the closest LLM (Nemotron 3 Ultra) was under one point on accuracy.",
+   "page": "6",
+   "quote": "highest value for all four measures, with 79.67% accuracy,"
+  },
+  {
+   "claim": "Jev processed the 1500 emails in 173.88 s, against 246.80 to 285.64 s for the three LLMs. This was measured over a standard internet connection.",
+   "page": "6",
+   "quote": "Total batch time (s)         173.88     246.80     259.38     285.64"
+  },
+  {
+   "claim": "Jev cost USD 0.015103 per 1000 decisions, against 0.032481 to 0.101600 for the LLMs. Jev was billed only for input tokens.",
+   "page": "6",
+   "quote": "Cost per 1000 (USD)        0.015103   0.032481   0.092613   0.101600"
+  },
+  {
+   "claim": "Jev had the lowest Brier score (0.1698) and ECE (0.1594). Nemotron 3 Ultra was close behind (0.1762 and 0.1618).",
+   "page": "7",
+   "quote": "Brier score (lower is better) 0.1698   0.2013     0.1762 0.2318"
+  },
+  {
+   "claim": "Precision was below recall for every system, so the authors support Jev for triage, not for automatic blocking.",
+   "page": "6",
+   "quote": "We therefore interpret the result as support for triage rather"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Each model was run once, and no run-to-run variance was computed.",
+   "page": "8",
+   "quote": "We report one evaluation pass per model and do not calculate"
+  },
+  {
+   "text": "The models received a fixed set of metadata fields from one Kaggle dataset, not full message bodies. The dataset's labelling is undocumented.",
+   "page": "8",
+   "quote": "and the models receive a fixed set of metadata fields rather"
+  },
+  {
+   "text": "LLM confidences were verbalized and parsed with fixed rules, while Jev's confidence comes from a different mechanism. The calibration comparison is therefore of reported confidence, not of a common quantity.",
+   "page": "8",
+   "quote": "The LLM confidence values are verbalized in the generated"
+  }
+ ],
+ "failure_modes_found": [
+  "low precision / many false positives for all systems (64.72-71.43%)",
+  "moderate miscalibration for all systems (ECE 0.16-0.22)"
+ ],
+ "notes_for_review": "This is an independent single-run comparison of Jev 1.13 with three generic-prompt LLMs on a small, near-balanced Kaggle dataset of email metadata features, not full email text. The gaps are small (0.7 accuracy points and 0.0024 ECE over Nemotron), and there are no CIs, no repeated runs, no non-LLM classifier baselines and no logprob readout for the LLMs. The LLM confidences were verbalized, so the calibration comparison is not like-for-like. Odd points: the Nemotron endpoint is labelled ':free' yet has the highest reported cost, and Jev's price is taken from a news article (InfoQ) with input-only billing."
+}

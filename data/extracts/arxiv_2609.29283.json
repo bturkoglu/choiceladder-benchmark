@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2609.29283",
+ "title": "From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model",
+ "authors": [
+  "Xunlan Zhou",
+  "Xianliang Yang",
+  "Li Zhao"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "PixelJev (own, 2B + language-side LoRA)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "PixelJev frozen interface (Qwen3.5-2B and Qwen3.5-4B, no fitting)",
+   "access": "open_weights",
+   "params": "2B and 4B",
+   "base_model": "Qwen3.5-2B / Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "vision: image recognition and multiple-choice visual question answering (general)",
+ "tasks_benchmarks": [
+  "Oxford-IIIT Pets (37 classes)",
+  "CIFAR-10",
+  "EuroSAT",
+  "CIFAR-10.1 v6",
+  "DTD partition 1 (47 texture labels)",
+  "A-OKVQA public validation (multiple choice)",
+  "ScienceQA image-test (multiple choice)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "64-shot LoRA adaptation of the 2B model raises Pets accuracy from 60.13% (frozen) to 92.40 ± 0.26% over three seeds, but a DINOv2 probe (95.67%) stays stronger on source tasks and frozen 4B stays stronger on DTD and ScienceQA.",
+  "page": "1",
+  "quote": "64-shot source adaptation raises Pets accuracy from 60.13% to 92.40 ± 0.26% across optimization seeds"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A 64-shot DINOv2 linear probe beats the adapted decision model on all three source recognition tasks.",
+   "page": "5",
+   "quote": "DINOv2’s 64-shot probe has the highest point estimate on all three source tasks: 95.67%, 97.62%, and 92.13%, respectively."
+  },
+  {
+   "claim": "On DTD (new texture labels), the adapted 2B model beats frozen 2B but stays below frozen 4B for every seed (58.28% vs 45.85% vs 64.79%).",
+   "page": "6",
+   "quote": "Every seed improves over the smaller frozen base and remains below the larger frozen model, with the respective paired intervals excluding zero."
+  },
+  {
+   "claim": "The frozen candidate-logit interface already handles per-question VQA choices without any VQA fitting, and frozen 4B is the best variant.",
+   "page": "6",
+   "quote": "Frozen 2B achieves 80.61% on A-OKVQA and 81.51% on ScienceQA; frozen 4B achieves 85.07% and 89.34%."
+  },
+  {
+   "claim": "In the matched prompt-only test, direct readout beats generation on adapted ScienceQA (+1.88 pp) only because the adapted generator emits invalid answers; valid generated choices agree with readout.",
+   "page": "6",
+   "quote": "This is evidence for enforcing the supplied decision space, not improved visual reasoning from a new head."
+  },
+  {
+   "claim": "Ordinary generation is 1.32–1.44 times slower than direct readout per warm request, but a constrained one-token generation is nearly as fast, so the saving comes from avoiding decoding/termination rather than a cheaper decision computation.",
+   "page": "6",
+   "quote": "Ordinary generation takes 1.32–1.44 times the mean warm direct-request time across these four cells"
+  },
+  {
+   "claim": "Accuracy gains from adaptation do not carry calibration with them on transfer: on DTD raw ECE rises from 0.1905 to 0.2040 while NLL falls.",
+   "page": "6",
+   "quote": "Thus target accuracy gains do not imply automatically calibrated target probabilities."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Overlap with foundation-model pretraining data is unknown.",
+   "page": "7",
+   "quote": "Foundation-model pretraining overlap is unknown."
+  },
+  {
+   "text": "The system has no learned reject option; probabilities are conditional on the supplied candidate set.",
+   "page": "3",
+   "quote": "There is no learned reject option in the current system."
+  },
+  {
+   "text": "Calibration metrics alone do not establish deployment reliability.",
+   "page": "8",
+   "quote": "Low ECE alone is insufficient, and detecting missing visual evidence is not equivalent to predicting answer error."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity: candidate reversal keeps aggregate accuracy but changes some decisions (97.30% agreement on 74 Pets dev images)",
+  "adapted model emits invalid/out-of-range letters under free generation on ScienceQA (55 of 2,017)",
+  "miscalibration under transfer: DTD ECE worsens after adaptation despite better accuracy and NLL",
+  "temperature scaling worsens ECE in some cells (frozen CIFAR-10, adapted EuroSAT, DINOv2 Pets)",
+  "small-model adaptation does not substitute for frozen scale (4B better on DTD and ScienceQA)"
+ ],
+ "notes_for_review": "Applies Jev-style candidate-logit readout to images with Qwen3.5-2B/4B, adds a shared 64-shot LoRA, and tests transfer to CIFAR-10.1, DTD and two MC-VQA sets; the authors say plainly that the readout is ordinary multiple-choice VLM inference, not a new architecture. Evidence is careful for a preprint: full test sets, three seeds, image-group paired bootstrap CIs, hash-based overlap control, a matched generation-vs-readout factorial and warm timing, though no code release is stated and baselines differ in supervision and compute. Results are mixed against the strongest baselines (DINOv2 probe on source tasks, frozen 4B on DTD/ScienceQA), and the readout's accuracy edge over generation is only an output-validity effect. Odd: the page-1 title ('From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model') differs from the running header and text ('PixelJev: Towards General-Purpose Visual Decision Models'); first author is a Microsoft Research Asia intern, but the evaluated models are Qwen, so not vendor-affiliated."
+}

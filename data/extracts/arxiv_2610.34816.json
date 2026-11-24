@@ -1,0 +1,197 @@
+{
+ "key": "arxiv_2610.34816",
+ "title": "Can System-1-Style Decision Models Replace Dedicated Rerankers in RAG? A Systems Evaluation",
+ "authors": [
+  "Qiaomu Li",
+  "Ying Xie"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "PPLX Decider v1.1 (revision 14c9d90)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Winnow-12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex-v2",
+   "access": "open_weights",
+   "params": "35B (MoE, 3B active)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex-DLM",
+   "access": "open_weights",
+   "params": "8.2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1-3B",
+   "access": "open_weights",
+   "params": "3.1B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Bespoke Nimble-9B-v2",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "9.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-4B",
+   "access": "open_weights",
+   "params": "4.7B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Amos 1 Small",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "0.42B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ranking",
+  "score"
+ ],
+ "domain": "RAG reranking / retrieval",
+ "tasks_benchmarks": [
+  "BRIGHT",
+  "SciFact",
+  "QASPER",
+  "HotpotQA",
+  "MuSiQue",
+  "2WikiMultihopQA",
+  "MultiHop-RAG",
+  "GaRAGe",
+  "EnterpriseRAG-Bench",
+  "FinanceBench",
+  "CRAG",
+  "CQADupStack (BEIR)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single scoring run per policy; six candidate orders (reversed + five seeded shuffles); latency 2 sessions x 2 passes",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On BRIGHT, single-call PPLX Decider with candidate text truncated to 4,096 tokens returned a valid Top-5 for 99.2% of requests with nDCG@5 0.1875, against 0.1844 for full-text Jina v3.5, at 0.91 times Jina's p95 latency. It used about 50 GiB of GPU memory against Jina's 4.3 GiB.",
+  "page": "7",
+  "quote": "tokens it returns 99.2% valid Top-5s, scores nDCG@5 0.1875"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Default PPLX Decider fails on long candidate sets and returns a valid Top-5 for only 44.1% of BRIGHT queries.",
+   "page": "5",
+   "quote": "candidate sets: it returns a valid Top-5 for only 44.1%"
+  },
+  {
+   "claim": "Scoring only completed requests produces a misleading ranking; the authors call this bias the valid-only trap.",
+   "page": "4",
+   "quote": "bias from excluding failed requests the valid-only trap; it can"
+  },
+  {
+   "claim": "PPLX scores depend on candidate order, while Jina's barely change when the same candidates are shuffled.",
+   "page": "6",
+   "quote": "average score barely moves (−0.0004), but PPLX scores 0.013"
+  },
+  {
+   "claim": "PPLX needs far more GPU memory than the dedicated reranker.",
+   "page": "7",
+   "quote": "PPLX occupies about 50 GiB at peak"
+  },
+  {
+   "claim": "In the transfer checks, the BRIGHT quality pass holds only on EnterpriseRAG-Bench, and the latency pass holds on neither benchmark; PPLX was 3.6 and 5.6 times slower than Jina there.",
+   "page": "8",
+   "quote": "PPLX does not. The BRIGHT passes carry over on quality for"
+  },
+  {
+   "claim": "Which model ranks better depends on the workload, and a tuned dedicated reranker stays faster and uses much less GPU memory.",
+   "page": "1",
+   "quote": "which model ranks better changes, and a tuned reranker remains"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The controlled study rests on one pair of models, chosen after seeing earlier results, whose sizes differ 45-fold.",
+   "page": "9",
+   "quote": "outcome-selected pair whose sizes differ 45-fold (Section III-B)."
+  },
+  {
+   "text": "The thresholds are illustrative, and the margin and fallback were chosen after earlier results.",
+   "page": "9",
+   "quote": "cost; our thresholds are illustrative, and the margin and fallback"
+  },
+  {
+   "text": "Default Winnow-12B with fallback scored higher on BRIGHT than truncated PPLX, but it was not carried forward and the records do not say why.",
+   "page": "2",
+   "quote": "0.1928), and our records do not document why it was not"
+  }
+ ],
+ "failure_modes_found": [
+  "context overflow and invalid outputs on long candidate sets",
+  "candidate-order sensitivity",
+  "valid-only scoring bias",
+  "higher p95 latency than a 0.6B reranker",
+  "very large GPU memory footprint",
+  "results not stable across workloads"
+ ],
+ "notes_for_review": "This is a systems evaluation of open-weight decision models used as RAG rerankers against a dedicated reranker (Jina v3.5, 0.6B). It scores every request, including failures, uses whole-domain bootstrap with Holm-adjusted tests, and runs order and matched-text controls. A frozen CQADupStack test, with a protocol SHA-256 hash recorded before any model output (not a public preregistration), supports the 4,096-token setting. The 21-model screen mixes protocols, and the main pair, the margin and the budgets were chosen after results; the authors say this openly. PPLX is the only decision model studied in depth, and no code release is stated."
+}

@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2609.34024",
+ "results": [
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "PubMedQA",
+   "subset": "expert-annotated official test split, 500 items (conclusions removed)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 78.4,
+   "page": "5",
+   "quote": "On PubMedQA, Jev’s accuracy (78.4%) was similar to that of GPT-6 Sol with medium reasoning (78.2%; difference 0.2 percentage points, 95% CI −2.2 to 2.6)"
+  },
+  {
+   "model": "Jev 1.13",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "PubMedQA",
+   "subset": "expert-annotated official test split, 500 items (conclusions removed)",
+   "setting": "zero_shot",
+   "metric": "macro_f1",
+   "value": 65.4,
+   "page": "6",
+   "quote": "Jev’s recall of maybe was 27.3% (15/55), compared with 85.1% for yes and 84.0% for no, so its macro-F1 (0.654) was below the single-annotator value"
+  }
+ ]
+}

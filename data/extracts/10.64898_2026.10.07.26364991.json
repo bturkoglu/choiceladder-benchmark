@@ -1,0 +1,166 @@
+{
+ "key": "10.64898_2026.10.07.26364991",
+ "title": "RadKev: An Open-Weight Decision Model for Radiology",
+ "authors": [
+  "Udbhav Ram",
+  "Ran Zhang"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "RadKev-27B (own)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Kev-27B on Qwen3.8-27B"
+  },
+  {
+   "name": "RadKev-9B (own)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Kev-9B on Qwen3.5-9B-Base"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "Jev 1.13.0 (jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical (radiology)",
+ "tasks_benchmarks": [
+  "IU/Open-i (finding present, normal study, which finding)",
+  "ReXErr report error detection",
+  "Eurorad diagnosis and subspecialty classification",
+  "RSNA-RadioQA",
+  "RadCases ACR panel and topic",
+  "MedMCQA (radiology and other subjects, radiology-filtered)",
+  "MedQA (radiology-filtered)",
+  "MedXpertQA (radiology-filtered)",
+  "MMLU medical subjects (radiology-filtered)",
+  "PubMedQA expert subset (radiology-filtered)",
+  "RadGraph-XL external test (finding status)",
+  "CT-RATE classifier-label agreement (not in benchmark)",
+  "Kev out-of-domain transfer suite (656 questions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Fine-tuning Kev-27B on public radiology data raised task-averaged accuracy over 15 tasks from 75.9% to 80.8% (+4.9 points, 95% CI 3.8 to 6.2), with the largest gain in report error detection (+22.6 points).",
+  "page": "1",
+  "quote": "RadKev-27B exceeded Kev-27B by 4.9 percentage points (95% CI 3.8 to 6.2), with the largest gain in report error detection (22.6 points)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The specialized 27B model was more accurate than the hosted decision models Jev and OpenAI Decisions on the radiology benchmark.",
+   "page": "1",
+   "quote": "RadKev-27B was more accurate than the hosted decision models Jev (3.0 points, 1.7 to 4.4) and OpenAI Decisions (4.8, 3.2 to 6.4)"
+  },
+  {
+   "claim": "Per question, RadKev-27B took 128 ms versus 145 ms for the same backbone read by letter logits, 234 ms with a generated letter, and 16.9 s with reasoning.",
+   "page": "13",
+   "quote": "the median latency per question was 128 ms for RadKev-27B and 43 ms for RadKev-9B, compared with 145 ms for Qwen3.8-27B scored from its option-letter logits, 234 ms when it generated the answer letter and 16.9 s with reasoning"
+  },
+  {
+   "claim": "Before specialization the decision-model format alone gave no accuracy advantage over the same backbone queried as an LLM; the gain came from fine-tuning.",
+   "page": "19",
+   "quote": "the backbone was approximately as accurate when queried as a general-purpose decision model as when queried as an LLM, so the advantage arose from specialization rather than from the decision format alone."
+  },
+  {
+   "claim": "At a 5% error budget RadKev-27B could answer 88.4% of human-labeled questions versus 85.5% for Kev-27B.",
+   "page": "15",
+   "quote": "RadKev-27B could answer 88.4% of them with an error rate of at most 5% among the answered questions, compared with 85.5% for Kev-27B"
+  },
+  {
+   "claim": "The large Eurorad diagnosis gain came from recognizing the correct option among the answer options, not from reading the case (options-only control).",
+   "page": "16",
+   "quote": "The specialized models therefore recognized the case author’s final diagnosis among the differential diagnoses from the answer options themselves, and the gain on Eurorad diagnosis does not indicate improved reading of the case."
+  },
+  {
+   "claim": "On an external test set from another institution, specialization lowered 27B accuracy by 1.1 points while raising 9B accuracy by 2.4 points.",
+   "page": "19",
+   "quote": "specialization changed the accuracy of the 27B model by −1.1 points (−1.6 to −0.6) and that of the 9B model by 2.4 points (1.5 to 3.3)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The LLM comparator was not fine-tuned on the same data, so the effects of decision format and domain fine-tuning are confounded.",
+   "page": "21",
+   "quote": "The LLM comparator, Qwen3.8-27B, was evaluated zero-shot with a single prompt and was not fine-tuned on the same data, so the contributions of the decision format and of domain fine-tuning are not separated."
+  },
+  {
+   "text": "Each model was trained only once with one seed, so variability of gains is unknown.",
+   "page": "21",
+   "quote": "Each model was trained once, with a single random seed."
+  },
+  {
+   "text": "Public exam questions and Eurorad cases may be in pretraining data.",
+   "page": "21",
+   "quote": "Public examination questions and Eurorad cases may have been part of the pretraining data"
+  }
+ ],
+ "failure_modes_found": [
+  "answer recognizable from options alone (options-only accuracy 76.9% vs 24% chance on Eurorad)",
+  "training-label prior bias: residual 'no topic applies' option chosen for 70.7% of panel questions before post hoc correction",
+  "hedged/uncertain findings misclassified as present by all decision models (about 39-43% accuracy vs 55.4% for LLM)",
+  "loss of accuracy on external-institution reports for the 27B model",
+  "overconfidence with highly similar distractors (mean confidence exceeds accuracy by 17.8 points)",
+  "more confident errors after specialization (1.4% vs 0.6%)",
+  "gain depends partly on seen instruction wording (0.7 vs 2.9 points for 27B)",
+  "local decision-model latency grows with answer-space size (255 ms to 3,414 ms from 2 to 255 options)"
+ ],
+ "notes_for_review": "First radiology-specialized open-weight decision model (LoRA plus pointer head on Kev), compared against its own backbone used as an LLM, the general Kev models, and two hosted decision models (Jev, OpenAI Decisions) with paired cluster-bootstrap CIs, Holm adjustment, calibration and coverage metrics, and released code, weights and data where licences allow. The authors report an internal analysis-plan addendum written before results, but no public registration; most secondary analyses are exploratory and the reasoning-LLM comparison is post hoc on a 1,675-question sample. The paper is unusually self-critical: gains concentrate in tasks whose training splits were used (7.4 vs 2.1 points), the Eurorad gain is shown to be option recognition, the RadCases result needed a post hoc prior correction, and on the external RadGraph-XL set the 27B model got worse. Latency advantage holds only against generating or reasoning LLMs; a logit-read LLM was about as fast (145 vs 128 ms)."
+}

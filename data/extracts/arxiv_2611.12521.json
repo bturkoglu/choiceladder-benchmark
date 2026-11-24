@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2611.12521",
+ "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+ "authors": [
+  "Julien Delaunay"
+ ],
+ "date": "2026-11-09",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Tev1-0.8B (Together AI)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Tev1-4B (Together AI)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Nimble-9B (Bespoke Labs)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Clef-Flash-9B (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-VL-9B"
+  },
+  {
+   "name": "Clef-27B (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5-VL-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "general (NLI), clinical triage (synthetic), safety (prompt-injection guardrails), explainability",
+ "tasks_benchmarks": [
+  "e-SNLI (n=300)",
+  "HANS (n=300)",
+  "synthetic clinical triage vignettes (n=300)",
+  "Tensor Trust prompt injection with hard benign negatives (N=250)",
+  "Planted System-Rule hidden-trigger suite (86 cases)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Decision models with 4B or more parameters had HANS ECEw of 0.030-0.087, compared with 0.144 for Gemma4-8B single-token logprob scoring and 0.378 for Gemma4-8B structured JSON.",
+  "page": "1",
+  "quote": "System 1 models with ≥ 4B parameters are substantially faster and better calibrated under adversarial syntactic shifts (ECEw = 0.030–0.087) than both single-token logprob (ECEw = 0.144)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On the sub-10B models, the confidence field the provider returns is exactly one minus normalized entropy. It is not an estimate of how likely the answer is to be correct.",
+   "page": "12",
+   "quote": "the returned confidence equals one minus the normalized Shannon entropy"
+  },
+  {
+   "claim": "Putting a Choice question and a Noul question in one request changes answers: on Tev1-0.8B the binary answer flips on 11.7% of inputs.",
+   "page": "12",
+   "quote": "bundling two questions in a single request induces substantial cross-question interference: the binary Noul answer flips on 11.7% of inputs overall"
+  },
+  {
+   "claim": "The interference falls mainly on whichever question is serialized second, which fits causal attention cross-talk.",
+   "page": "13",
+   "quote": "Reversing the serialization order from C → N to N → C shifts interference onto whichever head is serialized second"
+  },
+  {
+   "claim": "Reordering the answer options changes 11.1% of Tev1-0.8B Choice answers. The 9B models are almost unaffected.",
+   "page": "13",
+   "quote": "Permuting the declared options of the isolated Choice head causes 11.1% flips"
+  },
+  {
+   "claim": "Tev1-0.8B stays highly confident on HANS shortcut items even though its accuracy drops, which makes it badly miscalibrated there.",
+   "page": "14",
+   "quote": "Tev1-0.8B Choice accuracy drops to 0.663 while mean confidence remains high (0.876), driving ECEw to 0.213"
+  },
+  {
+   "claim": "As prompt-injection guardrails, all decision models of 4B or more and both Gemma baselines raised no false alarms on 125 benign queries, including the hard benign negatives.",
+   "page": "24",
+   "quote": "Every ≥ 4B System 1 model and both Gemma4-8B baselines achieve a 0.0% False Positive Rate (100.0% specificity)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The clinical triage data are synthetic templates, not real clinical notes.",
+   "page": "26",
+   "quote": "our Clinical Triage cohort (n = 300) is constructed from controlled multi-slot clinical templates rather than de-identified hospital EHR notes."
+  },
+  {
+   "text": "The cohorts are class-balanced, so they do not reflect real deployment base rates.",
+   "page": "26",
+   "quote": "enforce balanced class stratification (100/100/100 and 150/150) to compare calibration and syntactic trap sensitivity uniformly across classes"
+  },
+  {
+   "text": "Latency was measured on one consumer GPU with quantized models, so it may not carry over to datacenter serving.",
+   "page": "27",
+   "quote": "absolute throughput on batched tensor-parallel datacenter engines (e.g., vLLM or TensorRT-LLM) will scale differently."
+  }
+ ],
+ "failure_modes_found": [
+  "provider confidence is a dispersion transform, not calibrated probability",
+  "cross-question interference when questions are bundled (order-dependent)",
+  "option-order sensitivity in small models",
+  "over-confidence under syntactic shortcuts (HANS) in sub-billion model",
+  "very low attack recall at 0.5 threshold for Tev1-0.8B despite decent AUROC",
+  "accuracy loss and flips under 20% character typos",
+  "over-triage of urgent cases to immediate (Tev1-0.8B)"
+ ],
+ "notes_for_review": "This paper audits five open-weight Jev-style decision models against a Gemma4-8B baseline run three ways: single-token logprob, JSON, and CoT. It looks at calibration, multi-question interference, option order, robustness and XAI, and its structural findings (confidence defined as entropy, order-dependent interference) are new and useful. Its limits: it has one author, is not peer reviewed, and all results come from deterministic single runs of quantized models on one GPU. Gemma ran at Q4_K_M while the ≤9B decision models ran at Q8_0, and some cohorts are only n=150. There are internal inconsistencies: Planted-rule case counts differ between the main text and the appendix; Clef-27B latency is 1953 ms in one table and 828 ms in another; and JSON/CoT latencies differ between the main text and the appendix. The conclusion's claim of lower latency than logprob scoring also does not hold for Nimble-9B or Clef-27B."
+}

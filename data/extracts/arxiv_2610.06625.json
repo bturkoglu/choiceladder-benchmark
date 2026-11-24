@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2610.06625",
+ "title": "JEV versus LLMs: Accuracy, Cost and Calibration on Seven Political Science Replications",
+ "authors": [
+  "Steven Denney",
+  "Matthew DiGiuseppe"
+ ],
+ "date": "2026-10-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JEV 1.13 (TypeSafe, jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "political science / social science text annotation and scaling",
+ "tasks_benchmarks": [
+  "Gilardi et al. (2023) tweet relevance and problem/solution framing (2021 and 2023 samples)",
+  "Ornstein et al. (2025) tweet sentiment on Supreme Court decisions (945 tweets)",
+  "Brandt et al. (2026) GTD attack type, nine categories (37,709 incidents) and BBC conflict classification (322 articles)",
+  "Weidmann et al. (2026) V-Dem v14 indicators from country names (53 indicators, 171 countries, 2023)",
+  "Di Leo et al. (2025) pairwise party left-right positions from party names (347,801 dyads, Bradley-Terry scaling)",
+  "DiGiuseppe and Flynn (2026) pairwise scaling of open-ended survey answers (interest-rate knowledge; debt-ceiling uncertainty)",
+  "Le Mens and Gallego (2025) UK manifesto sentences and EP coal-subsidy speeches",
+  "Additional calibration tasks: Licht et al. (2025) WiscAds, Immigration, Park pairwise; MARPOR EU sentence screening"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across seven replications JEV roughly matches GPT-6 Luna and Qwen3.8-27B (e.g. tweet relevance 89.0% vs 91.1% for Luna; V-Dem mean correlation 0.68 vs 0.63 and 0.59), is faster (0.09-0.27 s vs 0.75-1.04 s per decision for Luna), but is not cheaper than Luna at batch prices.",
+  "page": "1",
+  "quote": "We find that JEV matches, or comes close to, the capabilities of both LLMs in a variety of tasks. However, we find no cost advantage over GPT-6 Luna at OpenAI’s batch prices."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "JEV is not cheaper than GPT-6 Luna at batch prices on six of seven tasks.",
+   "page": "6",
+   "quote": "JEV is not cheaper than GPT-6 Luna at OpenAI’s Batch prices. Luna costs less on six of the seven tasks and about the same (3% more) on the seventh."
+  },
+  {
+   "claim": "JEV is clearly faster than both comparators.",
+   "page": "3",
+   "quote": "JEV does, however, have a clear speed advantage."
+  },
+  {
+   "claim": "With one call per question, JEV's probabilities are better calibrated than GPT-6 Luna's token probabilities on all eight categorical reading tasks.",
+   "page": "16",
+   "quote": "When each question is asked once, GPT-6 Luna has higher calibration error than JEV on all eight reading tasks with a categorical human label."
+  },
+  {
+   "claim": "The calibration advantage does not hold consistently against the open-weight Qwen3.8-27B.",
+   "page": "16",
+   "quote": "JEV’s advantage therefore holds relative to Luna’s token probabilities but not consistently relative to Qwen’s."
+  },
+  {
+   "claim": "GPT-6 Luna's token probabilities are mostly near 0 or 1, unlike JEV's and Qwen's.",
+   "page": "15",
+   "quote": "74% of Luna’s probabilities are below 0.01 or above 0.99, against 18% for JEV and 16% for Qwen."
+  },
+  {
+   "claim": "On the V-Dem recall task JEV leads every model by a small but clear margin.",
+   "page": "15",
+   "quote": "In the V-Dem task, JEV has a small but clear lead over every model."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "JEV's architecture, training data and reward are undisclosed, so the source of its speed and cost and the nature of its outputs cannot be verified.",
+   "page": "3",
+   "quote": "At the time of writing, the details of JEV’s architecture are not public. As such, researchers cannot verify why the model is cheap and fast or what that implies for its output."
+  },
+  {
+   "text": "Recall tasks may be contaminated because the benchmarks were public before the models were trained.",
+   "page": "14",
+   "quote": "The expert placements and V-Dem codes were public before these models were trained, so high agreement may partly reflect recall of the benchmarks themselves."
+  },
+  {
+   "text": "Speed measurements come from one location over two days and depend on route and rate limits.",
+   "page": "8",
+   "quote": "These timings come from one location on two consecutive days, and throughput with many requests at once depends on the route and rate limits in force"
+  }
+ ],
+ "failure_modes_found": [
+  "position bias in pairwise judgments (favours second slot in Study 1; flip rate 8.8%)",
+  "non-deterministic replays (same probability vector in only 40.7% of byte-identical replays)",
+  "over-acceptance when asked one yes/no question per category (1.76 types per incident vs 0.96 coded)",
+  "almost never answers Unknown in attack-type classification",
+  "below majority-class accuracy on rare problem framing in 2023 tweets (61.4% vs 97.0%)",
+  "low recall on solution framing (0.408)",
+  "weaker than current LLMs on sentiment and EP speech scaling"
+ ],
+ "notes_for_review": "Independent, non-vendor replication of seven published political-science LLM studies comparing the closed decision model JEV 1.13 with GPT-6 Luna and Qwen3.8-27B under paired bootstrap intervals. Accuracy is broadly on par (better on V-Dem, party positions and attack type; worse on sentiment, tweet relevance and speeches); speed advantage is clear, cost advantage over batch-priced Luna is absent. Calibration is better than Luna's truncated token probabilities but not consistently better than Qwen's, so the vendor's calibration claim holds only against one comparator. Most results are single runs, comparators are run with reasoning off, the authors could not determine whether JEV is a new architecture or a language model behind a constrained output head, and the manuscript was drafted with AI tools (stated)."
+}

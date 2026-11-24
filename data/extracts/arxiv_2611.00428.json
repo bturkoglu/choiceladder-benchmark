@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2611.00428",
+ "title": "Do Multimodal Models Decide Consistently on Equivalent Optical Spectra?",
+ "authors": [
+  "Ziyuan Wang",
+  "Genliang Zhu",
+  "Xiaobo Chen"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "d3-nano (v3.1.0, checkpoint 80820624a817)",
+   "access": "open_weights",
+   "params": "2.21B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions (openai/gpt-6-luna-decisions via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own LoRA adapters of d3-nano (27 adapters: ftA, ftAc, ftBm, ftBmc, ftB, ftC, ftD, ftCc, ftDc x 3 seeds)",
+   "access": "own",
+   "params": "2.21B (15,630,336 trainable LoRA parameters)",
+   "base_model": "d3-nano"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "science",
+ "tasks_benchmarks": [
+  "MOCLIP main (silicon metasurface transmission spectra: extreme, compare, specification, sufficiency)",
+  "Gold main (gold nanoparticle UV-vis absorbance: threshold, compare, sufficiency)",
+  "MOCLIP scope (inside vs outside query-interval cuts)",
+  "Gold scope",
+  "Gold transmission view (auxiliary)",
+  "eV row-order control (supplementary)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Changing only how the same spectrum is represented shifts a single model's accuracy by up to 41 points (Jev on gold eV tables), and unadapted decision models almost never abstain when the needed evidence is removed.",
+  "page": "1",
+  "quote": "Changing only the representation moves accuracy by up to 41 percentage points within one model, mostly on photon-energy tables and plots."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Photon-energy tables cut accuracy sharply on gold spectra, most for Jev (41 points).",
+   "page": "5",
+   "quote": "On gold, eV tables lower accuracy by 41 points for Jev, 21 for Luna gen. none, 20 for d3-nano, and 13 for Luna Decisions."
+  },
+  {
+   "claim": "When the segment containing the true dip is removed, the three decision models never choose the abstention option.",
+   "page": "8",
+   "quote": "d3-nano, Jev, and Luna Decisions never answer “undetermined” in any representation."
+  },
+  {
+   "claim": "Low-reasoning generative GPT-6 Luna beats the Luna decision route by 28 points on MOCLIP and 15 on gold.",
+   "page": "10",
+   "quote": "On matched core requests, low-reasoning generative Luna exceeds Luna Decisions by 28 points on MOCLIP and 15 on gold (Table 9)."
+  },
+  {
+   "claim": "The decision route is about half the cost and roughly ten times faster than low-reasoning generation (0.3 s vs about 3 s per request).",
+   "page": "10",
+   "quote": "Low-reasoning generation costs about twice as much as the decision route in these runs: $0.405 versus $0.208 for 3,552 MOCLIP requests."
+  },
+  {
+   "claim": "Compared with its Qwen3.5-2B base read via option-letter logits, d3-nano is more accurate and less position-biased but no better at abstaining.",
+   "page": "7",
+   "quote": "Decision fine-tuning improves accuracy and reduces the evidence-order preference here, but does not improve abstention when the required evidence is missing."
+  },
+  {
+   "claim": "Including answerable truncations in LoRA training removes the abstain-on-any-truncation shortcut in all six seeds, while a matched amount of original-task data does not in five of six.",
+   "page": "10",
+   "quote": "Across both training durations, all six seeds trained with answerable truncations avoid the shortcut."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Adaptation uses one base model, a frozen vision tower and only three seeds per arm.",
+   "page": "12",
+   "quote": "The adaptation study uses one base model, a frozen vision tower, and three seeds per arm."
+  },
+  {
+   "text": "API routes may not share checkpoints, and the native OpenAI decisions endpoint was not tested.",
+   "page": "12",
+   "quote": "We cannot verify whether service routes share the same internal model, and we did not evaluate the native OpenAI decision endpoint."
+  },
+  {
+   "text": "The study grew through sequential pilots, so all comparisons are exploratory and intervals are uncorrected.",
+   "page": "12",
+   "quote": "The study developed through sequential pilots and controls; all comparisons are exploratory."
+  }
+ ],
+ "failure_modes_found": [
+  "representation sensitivity (photon-energy tables and plots)",
+  "systematic wavelength/energy direction reversal (Jev below chance on gold eV-table comparisons)",
+  "question-wording sensitivity on identical evidence",
+  "preference for the first evidence item, not fixed by option-order averaging",
+  "failure to abstain when required evidence is missing",
+  "fine-tuning shortcut: abstaining on any truncated input",
+  "high-confidence errors (self-reported probabilities in generative route)",
+  "limited transfer of LoRA gains to plots, unseen tasks and a second dataset"
+ ],
+ "notes_for_review": "A controlled audit of decision models (d3-nano, Jev 1.13, GPT-6 Luna Decisions) on measured optical spectra with deterministic labels, testing invariance across six equivalent representations and abstention via answerable vs unanswerable truncations. Evidence is fairly careful (paired bootstrap CIs, row-order and same-backbone controls, all LoRA seeds reported, a matched-data control), but authors label all comparisons exploratory, task templates are narrow, and API runs are single. The generative low-reasoning route is the strongest baseline and beats every decision model on accuracy and abstention, while the decision route is cheaper and faster; only a supplementary batch had a protocol written before results."
+}

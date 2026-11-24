@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.09264",
+ "title": "Nudging Decision Models: Do Digital Nudges Steer Fast, Generation-Free AI Agents?",
+ "authors": [
+  "Sascha Kaltenpoth",
+  "Haya Halimeh",
+  "Kevin Bösch",
+  "Oliver Müller"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1 (microsoft-decision-1-20261009)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid AI d1 (d1-20260930)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (GUI web agents, e-commerce shopping)",
+ "tasks_benchmarks": [
+  "Simulated online grocery shop nudging experiment (6 categories x 2 products; control, preselected default, social influence label), adapted from Halimeh et al. (2026) and Ingendahl et al. (2021), run via a modified Browser Use library"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "600 runs per model (200 per condition, 100 per counterbalanced set)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 600 runs per model, the three decision models picked the preselected default in 97.5-99.9% of choices and the social-influence-labelled product in 75-96%, versus 47-49% in the control.",
+  "page": "1",
+  "quote": "they chose a preselected default in 97.5–99.9% and a product with social influence information in 75–96% of choices, versus 47–49% in the control."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Both the default nudge and the social influence nudge had credible positive effects on target choice for every decision model and in the pooled model.",
+   "page": "4",
+   "quote": "Regarding H1, the default and the social influence nudge both have credible positive effects in the pooled analysis and also for each decision model. H1 is therefore supported."
+  },
+  {
+   "claim": "All three decision models were steered more by the automatic default nudge than by the reflective social influence nudge.",
+   "page": "2",
+   "quote": "All three models were thus steered more strongly by the automatic default nudge than by the social one."
+  },
+  {
+   "claim": "This ordering is the reverse of what was reported for reasoning-capable LLM agents in earlier work.",
+   "page": "1",
+   "quote": "All responded more strongly to the automatic nudge, the opposite of what has been reported for reasoning-capable LLM agents."
+  },
+  {
+   "claim": "Without a nudge, the models chose the target product at about chance level.",
+   "page": "4",
+   "quote": "In the control condition, the target product was chosen in 47% to 49% of cases"
+  },
+  {
+   "claim": "d1 followed the social influence label much more often than the other two models.",
+   "page": "5",
+   "quote": "Its odds of choosing the target were 5.2 times those of Jev (95% CI [3.7, 7.0]) and 7.7 times those of Decision-1 (95% CI [5.5, 10.3])."
+  },
+  {
+   "claim": "Runs with decision models were fast and cheap in absolute terms.",
+   "page": "5",
+   "quote": "a completed run took on average 5.8 seconds (SD 1.9) and cost USD 0.0012 (SD 0.0005) at list prices"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only three closed-source decision models and only one nudge of each type were studied.",
+   "page": "5",
+   "quote": "we studied three closed-source decision models and one nudge of each type"
+  },
+  {
+   "text": "No direct comparison with the LLM agents of the earlier study, because implementation and task text differ.",
+   "page": "5",
+   "quote": "do not yet compare decision models to the LLM agents of Halimeh et al. (2026), as implementation and task text differ slightly between the studies"
+  }
+ ],
+ "failure_modes_found": [
+  "strong susceptibility to preselected defaults (Type 1 nudge)",
+  "susceptibility to social influence labels (Type 2 nudge)",
+  "position bias checked as a possible confound (reported only in repository)"
+ ],
+ "notes_for_review": "First study to test digital nudges on decision-model GUI agents; the design is counterbalanced and randomised, with Bayesian multilevel models and credible intervals, so the within-study effects look solid. There is no accuracy measure and no LLM baseline run under the same conditions; the claim that decision models are '8 to 19 times faster and 60 to 280 times less costly than LLMs' and the contrast with LLM agents rely on a separate earlier study with a different setup. Page 4 mislabels the social influence condition as an 'automatic Type 1 nudge' (a typo), and robustness checks and per-model costs are only in the anonymous repository. Short workshop-style preprint by the same group as the earlier LLM study."
+}

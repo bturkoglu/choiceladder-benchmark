@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2610.32559",
+ "title": "UAV-SwarmAgent: Scalable Multi-UAV Reconnaissance and Task Allocation via Code Generation and Vision-Language Reasoning",
+ "authors": [
+  "Oleg Sautenkov",
+  "Yasheerah Yaqoot",
+  "Muhammad Ahsan Mustafa",
+  "Grigorii Kalinin",
+  "Chih-Yung Wen",
+  "Dzmitry Tsetserukou"
+ ],
+ "date": "2026-10-23",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Valen-Preview-0923",
+   "access": "unclear",
+   "params": "2B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "robotics / UAV reconnaissance (onboard incident verification from aerial frames)",
+ "tasks_benchmarks": [
+  "Simulated multi-UAV reconnaissance on satellite maps derived from the UAV-VLA benchmark plus five coastal scenes",
+  "Synthetic incidents: structure fire (30 maps), wildfire (5), vehicle collision (5), oil spill (5)",
+  "Scaling study with 1 to 5 UAVs on the structure-fire scenario (150 missions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Across 255 simulated missions with 3 planner models, the swarm located the incident in 244 (95.7%); the 2B onboard decision model was the same in all runs and was not compared with any alternative verifier.",
+  "page": "3",
+  "quote": "The swarm located the incident in 244 of 255 missions (95.7%)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The onboard verifier is a 2B-parameter vision-language decision model that returns the probability of 'yes' for a scenario-specific question.",
+   "page": "2",
+   "quote": "the route by Valen-Preview-0923, a 2B-parameter vision-language"
+  },
+  {
+   "claim": "The verifier scores a frame in one forward pass without generating text, which is small enough to run locally on the drone.",
+   "page": "2",
+   "quote": "in a single forward pass, without generating text. At this size the"
+  },
+  {
+   "claim": "A frame is reported when its yes-probability exceeds a per-scenario threshold (0.55 to 0.74).",
+   "page": "3",
+   "quote": "frame is reported when the probability exceeds a threshold 𝜏 set"
+  },
+  {
+   "claim": "Each mission returned a median of 37 reported frames, and median precision ranged from 0.57 (wildfire) to 0.95 (oil spill).",
+   "page": "4",
+   "quote": "all of them show the incident: median precision ranged from 0.57"
+  },
+  {
+   "claim": "In 6 of the 11 failed missions, a drone flew over the incident but the verifier did not report it.",
+   "page": "4",
+   "quote": "In the other 6 a drone flew over the incident but"
+  },
+  {
+   "claim": "Flight time fell from 505 s with one UAV to 363 s with five and followed an Amdahl-type law.",
+   "page": "3",
+   "quote": "Flight time decreased monotonically from 505 s with one UAV to"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The study is a simulation with synthetic incidents and a simple kinematic flight model.",
+   "page": "4",
+   "quote": "Limitations. The study is a simulation with synthetic incidents"
+  },
+  {
+   "text": "Verifier questions and thresholds were tuned on the benchmark maps with no held-out set, and each configuration was run once.",
+   "page": "4",
+   "quote": "Verifier questions and thresholds were chosen on the benchmark"
+  }
+ ],
+ "failure_modes_found": [
+  "false alarms (frame-level precision 0.57-0.95)",
+  "missed detections by the verifier when the incident was overflown (6 missions)",
+  "thresholds and questions tuned on the test maps",
+  "planner-stage grounding misses (5 missions)",
+  "LLM rescaling waypoint coordinates when allowed to write route code"
+ ],
+ "notes_for_review": "The paper is a systems/HRI late-breaking report. A 2B vision-language decision model that reads a yes-probability in one pass is used only as the onboard frame verifier. It is not compared with a generative VLM, a classifier or any other detector, so it adds no evidence on whether decision models beat alternatives. Thresholds and questions were tuned on the evaluation maps, the collision and oil-spill questions were refined and the missions rerun, and each configuration ran once, so the precision figures are optimistic. The verifier's origin and access status are not described."
+}

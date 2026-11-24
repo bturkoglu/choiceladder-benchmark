@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.15576",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "OpinionQA",
+  "Pew American Trends Panel"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

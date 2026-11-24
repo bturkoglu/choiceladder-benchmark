@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2610.23804",
+ "title": "Jarvis: Coordination Deserves a Brain of Its Own in Agentic Interactive Models",
+ "authors": [
+  "Yuxiang Wang",
+  "Shengbo Cai",
+  "Zhixian Zhao",
+  "Yingda Shen",
+  "Yuancheng Wang",
+  "Xueyao Zhang",
+  "Liqiang Zhang",
+  "Teddy Sun",
+  "Steve Yves",
+  "Zhizheng Wu"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JEV (typesafe.ai), text decision brain of Jarvis-Audio",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev-Omni (multimodal member of the JEV family, with ~8.5M-parameter LoRA adapters for HUD reading)",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (full-duplex voice agents: task routing, cancellation/refinement binding, memory-write gating, game advice)",
+ "tasks_benchmarks": [
+  "JEV controller test set (192 bilingual cases, 24 scenario families, authors' own)",
+  "Runtime replay of measured decisions (64 cases x 4 worker completion times)",
+  "Race suite (80 scripts x 3 runs)",
+  "tau-Voice (278 regular tasks)",
+  "Full-Duplex-Bench v3",
+  "Full-Duplex-Bench v2",
+  "ContextDialog (80 questions)",
+  "Jarvis-Omni visual ablation on CS2 / League of Legends recordings"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 576 test calls JEV gave a correct, confident control decision within 1 s in 91% of calls (94.4% with the 3.5 s fallback), versus 0% within 1 s and about 80% with fallback for DeepSeek-V4-Flash and Gemini-3.5-Flash.",
+  "page": "17",
+  "quote": "JEV returns a correct and confident decision within one second in 91% of the 576 test calls (Table 6a)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "JEV's typed interface returns only probabilities over runtime-written options or numbers, never free text.",
+   "page": "8",
+   "quote": "None of them returns free text, so every answer is an option the runtime wrote or a number."
+  },
+  {
+   "claim": "Because options are bound to task versions, any accepted JEV choice is executable by construction.",
+   "page": "8",
+   "quote": "Because every option names a task and a version, an accepted answer is executable by construction."
+  },
+  {
+   "claim": "General LLM controllers are too slow to meet the 1 s window; JEV's median request time is 0.30 s.",
+   "page": "17",
+   "quote": "Neither LLM controller does so even once, because their median requests take 1.57 s and 3.14 s against 0.30 s for JEV."
+  },
+  {
+   "claim": "Replayed in the runtime, JEV binds correctly in 252/256 replays and stops obsolete work in 150/224 cases, versus 77 and 9 for the LLM controllers.",
+   "page": "18",
+   "quote": "operation to the right task in 252 of 256 replays and stops the obsolete worker in time in 150 of 224 cases (Table 6b)."
+  },
+  {
+   "claim": "With front model and back end fixed, the full Jarvis harness (of which JEV is one part) raises tau-Voice success from 29 to 192 of 278 tasks over QAA.",
+   "page": "13",
+   "quote": "On Venus-Audio, Jarvis solves 192 of 278 𝜏-Voice tasks against 29 for QAA."
+  },
+  {
+   "claim": "When JEV keeps some memory records it answers better than a hybrid retriever, despite passing less evidence.",
+   "page": "18",
+   "quote": "On the 45 questions where JEV keeps some of the records, it scores 4.69 against 4.36 for the hybrid retriever, because a short and focused context is easier to answer from."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Public benchmarks rarely exercise mid-task changes, so the coordination mechanisms are tested on the authors' own scripted suites.",
+   "page": "15",
+   "quote": "A benchmark caller rarely changes a request while the work on it is still running, so we test the mechanisms directly."
+  },
+  {
+   "text": "JEV memory selection sometimes discards every record, lowering its overall score below the hybrid retriever.",
+   "page": "18",
+   "quote": "Its overall mean is lower because on eight questions it discarded every record and left the answering model with no evidence."
+  }
+ ],
+ "failure_modes_found": [
+  "JEV memory selection discards all evidence on some questions (8 of 80)",
+  "residual misbinding (4 of 256 replays) and stale audio (4 replays) with JEV",
+  "general LLM controllers too slow for time-critical cancellation, leading to stale audio",
+  "Gemini-3.5-Flash controller misbinding (160 of 256 correct)"
+ ],
+ "notes_for_review": "JEV is used as an existing typed decision model (Choice/Noul/Score primitives) inside a voice-agent harness; the paper does not disclose JEV's size, base model or how its probabilities are produced, while Jev-Omni is a 12B Gemma 4 model with a 256-way decision head. The direct JEV-vs-LLM comparison uses an authors' own 192-case test set with per-controller thresholds tuned on 240 dev cases (0.43 for JEV vs 0.95 and 1.00 for the LLMs), and the LLMs' confidence readout is not described. The large benchmark gains (tau-Voice, FDB-v3) are for the whole harness, not for JEV alone, and no cost figures are reported. No calibration metrics or option-order tests; bootstrap intervals are given for harness gains but not for the controller comparison."
+}

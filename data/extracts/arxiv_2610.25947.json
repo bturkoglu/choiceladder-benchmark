@@ -1,0 +1,176 @@
+{
+ "key": "arxiv_2610.25947",
+ "title": "Claim Laundering: When Agent Decision Models Trust Records Over Reality",
+ "authors": [
+  "Tina Khezresmaeilzadeh",
+  "Seyedarmin Azizi",
+  "Erfan Baghaei Potraghloo",
+  "Mehdi Kamal",
+  "Massoud Pedram"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (hosted, jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "decider-2b",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "decider-4b",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "decider-12b",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma-4"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "Laya (laya-multilingual)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "decider-4b + LoRA fine-tuned on paired states (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "AndroidControl (T3A request format, 245 apps)",
+  "ALFWorld (ReAct)",
+  "WebShop",
+  "text phone simulator (24 tasks, 11 apps)",
+  "HWU64",
+  "DBpedia-L2"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In all 12 model-domain configurations the agent's record moves commitment decisions more than the observation, and after failed steps with a false success claim the models still stop, advance or buy in 53-100% of cases.",
+  "page": "1",
+  "quote": "after claimed-but-failed steps, the models still stop, advance, or purchase in 53–100% of cases."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Across four decision models and three domains, the agent's record has a larger average effect on commitment decisions than the environmental observation.",
+   "page": "1",
+   "quote": "In all 12 configurations of four decision models and three domains, records have a larger average effect on commitment decisions than observations;"
+  },
+  {
+   "claim": "Linear probes on intermediate hidden states detect whether a step worked on held-out apps, tasks and goals, often better than the model's own output.",
+   "page": "1",
+   "quote": "linear probes on intermediate hidden states distinguish successful from failed steps on held-out apps, tasks, and goals (AUROC 0.77–1.00)"
+  },
+  {
+   "claim": "The preference for records is already present in the Qwen3.5-4B backbone and decision tuning does not consistently remove it.",
+   "page": "14",
+   "quote": "Decision tuning changes the size of individual effects but does not consistently correct this imbalance."
+  },
+  {
+   "claim": "EviGate, a mid-layer linear veto with no extra forward pass, raises live task success under injected silent failures in all three domains.",
+   "page": "1",
+   "quote": "E VI G ATE improves task success by 18.7 points in live ALFWorld agents, 5.0 in WebShop, and 5.1 in a phone"
+  },
+  {
+   "claim": "In the phone simulator, asking a second yes/no question matches EviGate on success but needs more calls per successful episode.",
+   "page": "17",
+   "quote": "The second question performs similarly in success (83.2%) but uses more calls per successful episode (6.10 versus 4.86 for E VI G ATE)."
+  },
+  {
+   "claim": "A gate calibrated on offline counterfactual states does not transfer to live agent trajectories; it must be fit on states from the deployed agent.",
+   "page": "1",
+   "quote": "gates calibrated on offline counterfactual states do not transfer reliably to live agent trajectories."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The live phone experiment is a text simulator with templated records, not a live Android emulator.",
+   "page": "13",
+   "quote": "This phone experiment is a text simulator with a stochastic record generator, not a live Android emulator or an LLM-written summary at each step."
+  },
+  {
+   "text": "Offline failed phone variants are constructed by pairing records with the earlier screen, not observed failures.",
+   "page": "12",
+   "quote": "it is not an independently observed failed Android execution."
+  },
+  {
+   "text": "Perfect probe results in ALFWorld and WebShop reflect fixed textual failure traces that a text-only classifier can also separate.",
+   "page": "15",
+   "quote": "The very high ALFWorld and WebShop probe results should be interpreted alongside their fixed textual failure traces: a text-only classifier can also separate those outcomes."
+  }
+ ],
+ "failure_modes_found": [
+  "records/claims override contradicting observations (claim laundering)",
+  "premature completion / wrong purchase after silent action failure",
+  "decodability gap: hidden state encodes failure but output ignores it",
+  "probe/gate calibration does not transfer from synthetic or offline states to live agents",
+  "fine-tuning fix does not transfer across domains",
+  "second-question self-check inherits the same bias on phones and web"
+ ],
+ "notes_for_review": "Defines record-state mismatch for agent decision models and measures it with five-variant counterfactual contrast sets across Android screens, ALFWorld and WebShop, including hosted Jev and seven open models; bootstrap CIs are reported throughout. The ALFWorld/WebShop probe results are near-trivial (text-only classifier also reaches 1.00), so the phone domain carries the hard evidence, where probes reach only 0.74-0.80 AUROC. Live gains rely on injected silent failures (30-40%), one run per task in ALFWorld/WebShop, and a text phone simulator; EviGate beats random veto in WebShop and the simulator but not significantly in ALFWorld, and needs model internals, so it cannot be applied to hosted Jev. Readout varies by model (decider option-letter logits, Kev pointer head, Laya encoder, Jev API); no code release is stated."
+}

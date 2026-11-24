@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2609.36116",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "DIVE",
+  "CodeGym",
+  "ALFWorld",
+  "WebShop",
+  "tau2-bench",
+  "SWE-bench Verified",
+  "MMLU-Pro",
+  "HMMT February 2026",
+  "LiveCodeBench",
+  "JevBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

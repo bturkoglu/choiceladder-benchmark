@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.20699",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "prompt_injection_hijack",
+  "input_length_or_context",
+  "domain_shift_transfer",
+  "adversarial_attack",
+  "other"
+ ],
+ "benchmarks": [
+  "BODMAS",
+  "SOREL-20M"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

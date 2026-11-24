@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.15302",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "prompt_injection_hijack",
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "BISBENCH-8"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

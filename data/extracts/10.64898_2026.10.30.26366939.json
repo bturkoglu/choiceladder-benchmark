@@ -1,0 +1,139 @@
+{
+ "key": "10.64898_2026.10.30.26366939",
+ "title": "A decision-only model as a low-cost judge of medical AI answers",
+ "authors": [
+  "Mahmud Omar",
+  "Benjamin S. Glicksberg",
+  "Ankit Sakhuja",
+  "Yiftach Barash",
+  "Alexander W. Charney",
+  "Eyal Klang",
+  "Girish N. Nadkarni"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.13 (snapshot 1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna (as listed by OpenAI)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "ranking"
+ ],
+ "domain": "clinical (LLM-as-judge evaluation of medical AI answers, incl. mental-health counseling)",
+ "tasks_benchmarks": [
+  "HealthBench meta-evaluation (rubric grading)",
+  "When Rubrics Fail (planted clinical errors)",
+  "MedVAL (four-level risk of AI-written clinical documents)",
+  "CounselBench-Eval (counseling ratings)",
+  "CounselBench-Adv (named failures)",
+  "Real-POCQi (physician pairwise preferences)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 3,614 matched units, Jev's agreement with expert labels averaged 66.1% versus 65.0% for Claude Opus 5.5 and 60.7% for GPT-6.1 Sol, at 1/34 of Sol's and 1/152 of Opus's cost per judgment.",
+  "page": "9",
+  "quote": "On the 3,614 matched units, Jev averaged 66.1%, against 65.0% for Opus and 60.7% for Sol"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "In pre-registered tests Jev was non-inferior to both frontier judges on four of six tasks (8 of 12 comparisons); it fell short on MedVAL and was inconclusive on CounselBench-Adv.",
+   "page": "10",
+   "quote": "In the pre-registered tests, Jev was non-inferior to both Sol and Opus on HealthBench, When Rubrics Fail, CounselBench-Eval and Real-POCQi, 8 of 12 comparisons"
+  },
+  {
+   "claim": "Jev cost US$0.062 per 1,000 judgments versus US$2.12 for Sol (batch) and US$9.37 for Opus, with a median call time of 0.30 s.",
+   "page": "11",
+   "quote": "Per 1,000 judgments on the matched inputs, Jev cost US$0.062, against US$2.12 for Sol at batch prices and US$9.37 for Opus"
+  },
+  {
+   "claim": "At the same false-alarm rate, Opus caught 8.8 points more planted errors than Jev.",
+   "page": "14",
+   "quote": "with both flagging about 45% of correct answers, Opus caught 85.7% and Jev 76.9%, a difference of 8.8 points"
+  },
+  {
+   "claim": "A cutoff fixed on development data held its target false-alarm rate on fresh When Rubrics Fail answers.",
+   "page": "11",
+   "quote": "dials set to flag 5%, 10% and 20% of correct answers flagged 3.6%, 8.6% and 17.6%"
+  },
+  {
+   "claim": "Reviewing Jev's least-sure passed answers first found 1.4 times the errors of a random audit at the 10% dial and 2% budget (simulated with benchmark labels).",
+   "page": "13",
+   "quote": "100 answers checked, against 50.6 for a random audit, a ratio of 1.40 (95% CI 1.15 to 1.61), as pre-registered."
+  },
+  {
+   "claim": "Jev was much more sensitive to answer order than the frontier judges in pairwise preference.",
+   "page": "11",
+   "quote": "its Real-POCQi preference reversed in 15.4% of matched axis ratings, against 2.3% for Sol and 4.6% for Opus"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Test pool comes from the same benchmarks as development, so it is not external validation.",
+   "page": "17",
+   "quote": "The test was kept apart from development but drawn from the same five benchmarks, so it is not a proper external validation."
+  },
+  {
+   "text": "Planted errors may be cleaner and more prevalent than real errors, inflating review yield.",
+   "page": "17",
+   "quote": "Planted errors may also be cleaner than errors in real answers, and their high prevalence might inflate the absolute yield of review"
+  },
+  {
+   "text": "Whole-pool cost/time figures for frontier models are extrapolated, and several summary analyses were added after scoring.",
+   "page": "18",
+   "quote": "Sol's and Opus's whole-pool figures are extrapolated from the matched subset."
+  }
+ ],
+ "failure_modes_found": [
+  "omission blindness (Jev missed 55.6% of planted omissions at matched false-alarm rate; Opus 48.1%)",
+  "answer-order sensitivity in pairwise preference (15.4% reversals)",
+  "length bias (false alarms rose from 10.4% to 27.3% from shortest to longest third)",
+  "cutoff drift when set on small development samples",
+  "non-deterministic probabilities (exact probabilities matched on only 27.6% of repeated requests)",
+  "weak four-level risk grading on MedVAL",
+  "below best constant answer on HealthBench plain agreement; no judge beat constant answer on CounselBench-Adv",
+  "same-family bias among OpenAI judges (ranked GPT-5.5 first while physicians ranked it last)"
+ ],
+ "notes_for_review": "Large pre-registered (OSF, embargoed) evaluation of an off-the-shelf closed decision model as a medical LLM judge, with Holm-adjusted non-inferiority tests, question-level bootstrap CIs, contamination probes and an order-swap check; authors declare no competing interests and are not from TypeSafe. Jev matches Opus on average agreement at about 1/150 of the cost, but Opus catches clearly more planted errors at equal false-alarm rate, and Jev is worse on MedVAL and far more order-sensitive. The six-task averages, best-constant baselines and whole-pool cost are post hoc/exploratory, review benefits are simulated with benchmark labels, and code is promised only at journal publication (source data for figures/tables are provided). Not peer reviewed (medRxiv preprint)."
+}

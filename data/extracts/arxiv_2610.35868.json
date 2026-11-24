@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.35868",
+ "title": "Retriever-Free Retrieval: Navigating Documents with Decision Models",
+ "authors": [
+  "Chao Wan",
+  "Paul Jünger",
+  "Beixi Du",
+  "Bodong Liu",
+  "Navaneetha Krishnan",
+  "Kilian Q. Weinberger"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI, typesafe/jev-1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own open-weight judges (DecisionRAG 1.7B/4B/8B trained; main 8B LoRA model)",
+   "access": "own",
+   "params": "1.7B, 4B, 8B",
+   "base_model": "Qwen3-Base (1.7B, 4B, 8B)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "information retrieval / retrieval-augmented generation",
+ "tasks_benchmarks": [
+  "MultiDoc2Dial",
+  "ConditionalQA",
+  "MTRAG (IBM Cloud)",
+  "MTRAG-UN (design set)",
+  "Natural Questions (DAPR version, 2.68M paragraphs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Without task-specific training, DecisionRAG with Jev beats dense retrieval plus an 8B reranker by 13.8 R@1 points on MultiDoc2Dial (47.4 vs 33.6) and by 17.4 Hit@1 points on Natural Questions (65.4 vs 48.0), at 0.68–1.76 s per query.",
+  "page": "7",
+  "quote": "improves R@1 by 13.8 percentage points, and on Natural"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Compared with GPT-5 making the same hierarchical navigation decisions by generating tokens, the decision model reaches comparable accuracy at 34–145 times lower latency.",
+   "page": "2",
+   "quote": "achieves comparable accuracy with 34–145× lower latency"
+  },
+  {
+   "claim": "Retrieval with the Jev decision model takes 0.68–1.76 seconds per query, versus 3.3–14.3 s for the dense + Qwen3-Reranker pipeline and 11.8–15.0 s for GPT-5 reranking.",
+   "page": "8",
+   "quote": "DecisionRAG completes retrieval in 0.68–1.76"
+  },
+  {
+   "claim": "Scoring candidate passages together in one shared context beats scoring them separately by 7.7 R@1 points on MultiDoc2Dial design turns (paired bootstrap CI 3.3 to 12.2).",
+   "page": "18",
+   "quote": "Paired R@1 differences, resampling whole dialogues, are +4.0 [0.7, 8.0] for adding the notepad and +7.7 [3.3, 12.2] for shared over separate scoring with notepads."
+  },
+  {
+   "claim": "On MTRAG, measured against expanded relevance labels, DecisionRAG's R@5 is 7.6 points higher than the released ELSER retriever.",
+   "page": "17",
+   "quote": "R@5 exceeds released ELSER by 7.6 points (95% interval [2.2, 13.1])"
+  },
+  {
+   "claim": "An own 8B decision model fine-tuned with LoRA on in-domain data reaches 60.7 R@1 on MultiDoc2Dial, 5.7 points above the best published task-trained retriever compared.",
+   "page": "2",
+   "quote": "retriever by 5.7 points and suggesting substantial headroom"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The method depends on a corpus hierarchy and on node descriptions that let the model find the relevant branches.",
+   "page": "10",
+   "quote": "DecisionRAG relies on a corpus hierarchy whose structure"
+  },
+  {
+   "text": "Pruning cannot be undone, so relevant passages are lost if an ancestor node is discarded.",
+   "page": "10",
+   "quote": "navigation prunes branches irreversibly"
+  },
+  {
+   "text": "Hardware and query samples differ across systems, so the latency ratios are not controlled speedups.",
+   "page": "20",
+   "quote": "Because hardware and samples differ across\nsystems, latency ratios are not controlled speedups."
+  }
+ ],
+ "failure_modes_found": [
+  "irreversible pruning loses evidence (NQ Recall@10 falls to 63.7% when only 1% of clusters are kept)",
+  "passage ranking errors even when the gold page is reached (ConditionalQA: another paragraph of the gold page is ranked first for 13.7% of questions)",
+  "splitting a pool into small requests lowers Hit@1 (47.8% scored one at a time vs 54.3% at 50 per request)",
+  "multiple-choice mode is capped at 255 options",
+  "depends on hierarchy quality and node descriptions"
+ ],
+ "notes_for_review": "New idea: use a decision model's parallel yes/no and multiple-choice readouts to move down a corpus hierarchy (cluster → page → passage), with no first-stage retriever and no generated tokens. The evidence is fairly broad: 4 benchmarks, paired bootstrap CIs, ablations of shared vs separate context, and a matched comparison against GPT-5 making the same navigation decisions. But every result comes from a single run, no code release is mentioned, and the MTRAG gold set was expanded with GPT-5 judgments. Against GPT-5 listwise reranking the results are mixed: GPT-5 leads on ConditionalQA Hit@1 (73.4 vs 69.7) and is level on MultiDoc2Dial R@1 (47.5 vs 47.4). Cost is also mixed: DecisionRAG is always faster, but on Natural Questions it costs more per query than GPT-5 reranking (2.33¢ vs 1.40¢). The stated affiliations are Cornell and ASAPP. The paper discloses no tie to TypeSafe AI, the vendor of the closed Jev model it mainly uses."
+}

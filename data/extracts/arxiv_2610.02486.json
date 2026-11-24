@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2610.02486",
+ "title": "From Retrieval to Typed Decisions: Calibrated System One Models from Biomedical Sentence Encoders",
+ "authors": [
+  "Pritam Deka"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "SBERT2S1 conversions (Z, B, C, PFR) of eleven base-size encoders; released S1-PubMedBERT (S-PubMedBERT-MS-MARCO, cross head, CE)",
+   "access": "own",
+   "params": "unknown (base-size encoders)",
+   "base_model": "S-PubMedBERT-MS-MARCO, PubMedBERT, MedCPT-Query, MPNet, all-MPNet-base-v2, ModernBERT-base, modernbert-embed-base, gte-modernbert-base, BioClinical-ModernBERT, BioClinical-ModernBERT embeddings, BGE-base-v1.5"
+  },
+  {
+   "name": "Laya-large",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "biomedical and clinical (evidence QA, claim verification, indexing, clinical notes)",
+ "tasks_benchmarks": [
+  "BioDecide (new suite)",
+  "MEDLINE-S1 (new training/test data)",
+  "PubMedQA",
+  "SciFact",
+  "HealthVer",
+  "PUBHEALTH",
+  "DDI-2013",
+  "HoC",
+  "ADE",
+  "Druglib",
+  "BIOSSES",
+  "MTSamples",
+  "MedQA-USMLE",
+  "MedMCQA",
+  "MMLU-medical",
+  "typed-decisions (general domain, Laya set)",
+  "MedNLI",
+  "MIMIC-III trial-eligibility questions",
+  "MIMIC-IV name gate",
+  "BEIR SciFact and NFCorpus (retrieval retention)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Converted biomedical encoders with a cross head reach 66-73 chance-normalised seen-task points with ECE below 6 after temperature scaling, close to fine-tuned Laya-large (75.0) at about a third of its size.",
+  "page": "8",
+  "quote": "with a cross head they reach 66–73 seen-task points with top-label ECE below 6 after temperature scaling (MedCPT-Query excepted)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Whether retrieval pre-training helps after fine-tuning depends on the head: it helps the prior-fused head in 10 of 15 comparisons but helps the cross head in only one and hurts it in five.",
+   "page": "6",
+   "quote": "Over all 15 pair and data-size comparisons (Table 8), retrieval training is significantly better in ten and worse in one with PFR, and better in one and worse in five with C."
+  },
+  {
+   "claim": "The released RLCD training recipe used by open System One models trails plain cross-entropy by 2.5-3.0 points.",
+   "page": "7",
+   "quote": "PG recipe trails CE by 3.0 (PFR) and 2.5 (C) points (Holm p = .005)"
+  },
+  {
+   "claim": "After temperature scaling, no training objective is clearly better calibrated than cross-entropy.",
+   "page": "8",
+   "quote": "but after temperature scaling all objectives lie between 3.6 and 4.4 and PG has the worst NLL"
+  },
+  {
+   "claim": "Prior fusion makes decisions almost invariant to option order, while the cross head flips many answers, mostly on unseen inputs.",
+   "page": "7",
+   "quote": "PubMedBERT PFR answers versus 15.7% for C, whose flips concentrate on unseen inputs (held-out 17%, exams 28%, seen tasks 3%; Appendix H)."
+  },
+  {
+   "claim": "Zero-shot LLMs read via option-letter log-probabilities are more accurate on held-out and clinical tasks, and routing the least confident 20% of questions to Gemma improves macro accuracy (retrospectively).",
+   "page": "8",
+   "quote": "routing the 20% least confident questions to Gemma raises macro accuracy over seen and held-out tasks from 59.5 to 68.4"
+  },
+  {
+   "claim": "The cross head is faster per request than the prior-fused head and Laya-large.",
+   "page": "7",
+   "quote": "A ten-question request takes 6.6 ms for C, 15.2 ms for PFR and 22.7 ms for Laya-large"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Calibration on seen tasks does not transfer to new tasks; several models are poorly calibrated on held-out tasks.",
+   "page": "9",
+   "quote": "Low ECE on seen tasks does not imply calibration on new tasks"
+  },
+  {
+   "text": "Clinical tests are small, from one hospital system, and use surrogate names.",
+   "page": "9",
+   "quote": "The clinical tests are small, come from one hospital system and use surrogate names"
+  },
+  {
+   "text": "Exam-question contamination of the LLM baselines was not measured.",
+   "page": "9",
+   "quote": "Exam contamination of the LLMs is unmeasured."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of cross heads, growing under distribution shift",
+  "miscalibration on held-out tasks",
+  "loss of retrieval quality after fine-tuning unless the prior is frozen",
+  "degenerate mask-slot states (MedCPT-Query cross head near chance)",
+  "long clinical notes near chance for base encoders",
+  "biased and rescaled gradient estimator in the released RLCD recipe",
+  "weak labels in MEDLINE-S1"
+ ],
+ "notes_for_review": "Converts biomedical sentence encoders into typed-decision (System One) models with four heads, adds a biomedical benchmark (BioDecide) and NLM-derived training data (MEDLINE-S1), and dissects the RLCD objective, showing its reward normalisation inflates a noisy score term and that a leave-one-out baseline fixes most of the gap. Evidence is fairly careful: 3 seeds, clustered paired bootstrap with Holm correction, option-permutation tests, duplicate audit, and released code/data/model. Fine-tuned Laya-large remains more accurate than all converted base encoders, and zero-shot 27-31B LLMs (log-prob readout, single run) win on held-out and clinical tracks; the routing gain is a retrospective test-set budget, not a validated threshold. Single author, arXiv preprint; the author also created one of the evaluated encoders (S-PubMedBERT-MS-MARCO)."
+}

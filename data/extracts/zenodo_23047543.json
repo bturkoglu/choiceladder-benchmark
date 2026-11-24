@@ -1,0 +1,117 @@
+{
+ "key": "zenodo_23047543",
+ "title": "Epistemic Calibration and Latency Advantages of System One Probabilistic Agents in Limit Order Book Microstructure: An Empirical and Multi-Agent Evaluation",
+ "authors": [
+  "Nathan Prados Tapia"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI, Choice/Score/Noul primitives)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "binary"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "Binance Futures BTCUSDT L2 tick data, 1,000 frozen evaluation ticks across 5 market regimes (L1/L2/L3 feature ablation)",
+  "4-hour live forward run on Binance BTCUSDT (1,440 decision cycles)",
+  "20-level FIFO limit order book agent-based simulation (equilibrium, whale dump, short squeeze)",
+  "Analytical alpha-decay / latency-tier model (Kyle lambda, Glosten-Milgrom)",
+  "Simulated Nvidia-style earnings disclosures (3 news items) and segment-weight sweep vs FinBERT"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 1,000 frozen BTCUSDT ticks the bidirectional Jev-based agent reports +739.70 bps net of 2.5 bps friction with Sharpe 14.92, ECE 0.0228 and mean latency 241.18 ms, above heuristic rules (+353.14 bps) and a short-only variant (+454.56 bps).",
+  "page": "1",
+  "quote": "the bidirectional System One agent delivers +739.70 bps net of standard friction (2.5 bps) with a Sharpe ratio of 14.92 (t = 18.42, p < 10-5)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The typed single-call agent has mean end-to-end latency of 241.18 ms with 98.8% of cycles under 500 ms.",
+   "page": "1",
+   "quote": "latency ∆t = 241.18 ms, compliance 98.8% < 500 ms"
+  },
+  {
+   "claim": "The agent's action probabilities are reported as well calibrated (ECE 0.0228, Brier 0.0274).",
+   "page": "1",
+   "quote": "rigorous epistemic calibration (Expected Calibration Error ECE = 0.0228, Brier Score BS = 0.0274)"
+  },
+  {
+   "claim": "The typed Choice primitive is reported to give 100% schema compliance over 4,722 API calls.",
+   "page": "3",
+   "quote": "guaranteeing 100% schema compliance across 4,722 audited real-world API invocations."
+  },
+  {
+   "claim": "In a 4-hour live run the bidirectional agent earned +106.50 bps net, while heuristic rules lost money.",
+   "page": "6",
+   "quote": "the bidirectional Level 3 agent with state-machine CLOSE locking captured +106.50 bps net of taker friction and slippage"
+  },
+  {
+   "claim": "On a simulated camouflaged earnings release FinBERT labelled the news positive while Jev flagged the core-segment contraction.",
+   "page": "11",
+   "quote": "While FinBERT (ProsusAI/finbert) evaluated News C as positive (P(positive) = 0.884) due to lexical emphasis on «record growth», Jev correctly evaluated the typed proposition core_segment_contracted with P(YES) = 1.0000"
+  },
+  {
+   "claim": "An analytical alpha-decay model gives a latency threshold of 1,485 ms beyond which expected returns turn negative.",
+   "page": "1",
+   "quote": "we identify the exact critical latency extinction threshold at ∆t* = 1,485.00 ms"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The manuscript is a preliminary preprint derived from a bachelor's thesis.",
+   "page": "1",
+   "quote": "This manuscript constitutes a preliminary preprint derived from the Bachelor's Thesis in Applied Data Science"
+  },
+  {
+   "text": "The Nvidia case uses a simulated disclosure, not real filings.",
+   "page": "11",
+   "quote": "We evaluated this scenario using a simulated disclosure modeled after Nvidia's multi-segment earnings."
+  }
+ ],
+ "failure_modes_found": [
+  "direct-reversal 4-action configuration loses money net of fees (-13.52 bps live)",
+  "L1-only (technical) features give negative net PnL in live run",
+  "FinBERT false-positive sentiment on camouflaged disclosures (baseline failure)",
+  "heuristic rules destroyed by turnover and spread friction (baseline failure)"
+ ],
+ "notes_for_review": "Single-author bachelor's-thesis preprint that uses the closed Jev 1.13.0 API (RLCD training is the vendor's, not the author's) as a typed action classifier in crypto trading; no generative LLM was actually run as a baseline: the 'LLM' tiers in Tables 7-8 are analytical/simulated with assumed 5,000-6,500 ms latency. The numbers are internally inconsistent: the abstract t = 18.42 and in-text t = 15.81 vs an identical t = 24.85 for every Jev level in Tables 2-3; in-text L1 net +135.06 bps and ECE 0.0542→0.0306 do not match Table 2; Table 11 claims 405 API calls but its rows sum to 4,722; live ECE is identical (0.0420) across most configs and FinBERT outputs a constant +0.55. Evidence rests on one asset, one 1,000-tick sample and one 4-hour run with 28 trades, P(YES) = 1.0000 outputs sit oddly with the calibration claims, and the 'exact' 1,485 ms threshold follows from fitted parameters. Treat as weak, unreplicated application evidence; do not cite its effect sizes without caveats."
+}

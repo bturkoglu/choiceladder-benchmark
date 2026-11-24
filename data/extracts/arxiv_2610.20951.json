@@ -1,0 +1,161 @@
+{
+ "key": "arxiv_2610.20951",
+ "title": "LEV: Thinking Fast and Deep with Looped Decision Models",
+ "authors": [
+  "Dingjie Song",
+  "Zhiling Yan",
+  "Yuxuan Zhang",
+  "Lichao Sun"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "LEV-1.4B (own)",
+   "access": "own",
+   "params": "1.4B",
+   "base_model": "Ouro-1.4B"
+  },
+  {
+   "name": "LEV-2.6B (own)",
+   "access": "own",
+   "params": "2.6B",
+   "base_model": "Ouro-2.6B"
+  },
+  {
+   "name": "LEV-3B (own)",
+   "access": "own",
+   "params": "3B",
+   "base_model": "Nanbeige4.2-3B"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "looped",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "JevBench (231 public items: 48 easy, 72 standard, 111 hard)",
+  "LevBench (own; id/near/deep/far/unknowable tiers)",
+  "Kev-Seen",
+  "Kev-Transfer",
+  "Kev-Skills",
+  "Kev-Breadth (14 datasets, 5 areas)",
+  "MMLU-Pro (1,000 questions)",
+  "documents-v1",
+  "devtools-v1"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the same weights, LEV-2.6B rises from 63.2% at loop depth one to 76.2% at depth four on the 231 public JevBench items; on-demand depth saves 15-24% of compute for under one accuracy point.",
+  "page": "1",
+  "quote": "a 2.6B LEV goes from 63.2% at depth one to 76.2% at depth four on JevBench."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Choosing depth per question with a stopper whose threshold is fitted on unlabelled requests saves 15-24% of compute for less than one accuracy point.",
+   "page": "1",
+   "quote": "On-demand depth, set per question by a small stopper with a threshold fitted on unlabelled requests, saves 15% to 24% of the computation at a cost of under one accuracy point"
+  },
+  {
+   "claim": "Below 50 ms on the locked test set, the 1.4B and 3B LEV models beat dense models and cascades of the same latency by 5.4-8.8 points.",
+   "page": "1",
+   "quote": "On a locked test set, the 1.4B and 3B models are 5.4 to 8.8 points more accurate than dense (non-looped) models and cascades of the same latency below 50 ms."
+  },
+  {
+   "claim": "The advantage holds for latency but not for compute: at equal FLOPs, every LEV model is level with or below the dense options.",
+   "page": "10",
+   "quote": "Counted in floating-point operations on the development partitions, every LEV model is at or below the dense options, because each loop step runs the whole backbone"
+  },
+  {
+   "claim": "Confidence-threshold early exit fails because shallow readouts are overconfident on new data.",
+   "page": "2",
+   "quote": "the usual early-exit rule, a confidence threshold set on labelled data, does not beat a fixed mix of depths here, as shallow readouts are overconfident on new data."
+  },
+  {
+   "claim": "Loops retrofitted onto a standard pretrained backbone (Qwen3.5-0.8B) go unused.",
+   "page": "4",
+   "quote": "The gates stay near zero, so the loop stays closed, while removing the gates lowers accuracy on new sources by 2.2 points."
+  },
+  {
+   "claim": "In published JevBench results, generated reasoning in Jev-style servers raises hard-tier accuracy but slows every question.",
+   "page": "3",
+   "quote": "thinking raises hard accuracy by 9 to 13 points but makes the median hard item three to four times slower"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only small looped backbones (1.4B-3B) were tested.",
+   "page": "11",
+   "quote": "Our study covers looped backbones of 1.4B to 3B parameters, the sizes that are publicly available"
+  },
+  {
+   "text": "Compute savings are counted in loop steps, not wall-clock time.",
+   "page": "11",
+   "quote": "We count the cost of on-demand depth in loop steps, and a serving path that batches requests at different depths would turn this saving into wall-clock time."
+  },
+  {
+   "text": "Latency was measured one request at a time without optimised serving.",
+   "page": "11",
+   "quote": "latency is measured one request at a time without fused kernels, graph capture or state caching for all systems"
+  }
+ ],
+ "failure_modes_found": [
+  "shallow readouts overconfident on new data (distribution shift)",
+  "confidence does poorly at finding errors that more depth would fix (AUROC 0.46-0.61)",
+  "extra depth breaks some correct answers (8.6% right-to-wrong on LevBench at the first extra step)",
+  "no depth gain on taste tasks",
+  "retrofitted loops stay closed",
+  "hard-tier calibration worse than Kev/Jev (ECE 0.18-0.26)",
+  "generative thinking mode returned no valid answer on some items (djev)"
+ ],
+ "notes_for_review": "This paper introduces a looped decision model: a pointer head reads the options after every loop step of a natively looped backbone, and a label-free agreement stopper picks the depth per question. The evidence is careful: a frozen benchmark (LevBench), a locked test read once, paired bootstrap CIs, McNemar tests, and contamination screening. Each configuration is trained once, though, and the gain over a fixed mix of depths is small (about 0.1-1.0 points). The model stays well below closed Jev 1.13.0 (76.2 vs 86.6 on JevBench). Jev and generative-server numbers come from published results on different endpoints, so those latencies are not comparable."
+}

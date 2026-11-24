@@ -1,0 +1,145 @@
+{
+ "key": "10.20944_preprints202610.1910.v1",
+ "title": "Decision Models as Product Rerankers for E-Business Search and Recommendation: An Independent Evaluation on the Amazon Shopping Queries Dataset",
+ "authors": [
+  "Dionisis Margaris",
+  "Konstantinos I. Roumeliotis",
+  "Dimitris Spiliotopoulos",
+  "Costas Vassilakis"
+ ],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe API, jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen backbone (exact version unknown)"
+  },
+  {
+   "name": "Clef-flash 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen backbone (exact version unknown)"
+  },
+  {
+   "name": "Perplexity Decider v1.1 27B (self-hosted and hosted Decisions API)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary",
+  "ranking"
+ ],
+ "domain": "e-commerce product search and recommendation (multilingual: English, Spanish, Japanese)",
+ "tasks_benchmarks": [
+  "Amazon Shopping Queries (ESCI) Task 1 reranking, reduced test split: 1,000 US-English queries (20,477 pairs), 200 Spanish (5,314 pairs), 200 Japanese (5,504 pairs)",
+  "ESCI four-way classification on US pairs",
+  "hard-query subset (585 US queries)",
+  "label-order stability on 50 queries (1,049 pairs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,000 US queries Perplexity Decider reached nDCG@10 0.822 and beat the dedicated Qwen3-Reranker-4B (0.787) by 0.032 to 0.035; every decision model beat BM25 (0.707) by 0.084 to 0.114.",
+  "page": "2",
+  "quote": "Perplexity Decider ranked best (0.822) and significantly outperformed the dedicated reranker (0.787) by 0.032 to 0.035, whether run locally or through its hosted API."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Every decision model under every question design ranked significantly better than BM25 on the US queries.",
+   "page": "7",
+   "quote": "Every decision model, under every question design, ranked significantly better than BM25, by 0.084 (Jev, ordinal) to 0.114 (Perplexity Decider)."
+  },
+  {
+   "claim": "How the question was asked mattered little: four-way and yes/no designs were statistically tied for every model.",
+   "page": "10",
+   "quote": "the four-way and yes/no designs were statistically tied for every model (at most 0.006 apart)."
+  },
+  {
+   "claim": "All systems most often confused Exact and Substitute products.",
+   "page": "10",
+   "quote": "Summed over both directions, confusion between Exact and Substitute was the most frequent error for every system (38–53% of all errors)."
+  },
+  {
+   "claim": "Only the Clef models were well calibrated; the other systems were overconfident.",
+   "page": "10",
+   "quote": "Clef-flash was the best-calibrated system (ECE 0.022), followed by Clef (0.047)."
+  },
+  {
+   "claim": "Clef was immune to option reordering, while the Qwen3.8 log-prob readout changed up to 26% of labels.",
+   "page": "13",
+   "quote": "The Qwen3.8 readout changed 26.4% (reversed) and 20.0% (shuffled) of its labels"
+  },
+  {
+   "claim": "The hosted Perplexity API improved on the reranker at small extra cost.",
+   "page": "12",
+   "quote": "Moving from the reranker to the hosted Perplexity API raised nDCG@10 by 0.034 for an extra US$0.06 per 1,000 queries."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only reranking of fixed, fully judged candidate sets was studied, not end-to-end retrieval.",
+   "page": "14",
+   "quote": "We studied reranking of fixed, fully judged candidate sets, as in ESCI Task 1, not end-to-end retrieval."
+  },
+  {
+   "text": "Pretraining exposure to ESCI cannot be ruled out for any LLM-based system.",
+   "page": "14",
+   "quote": "More generally, ESCI has been public since 2022, so exposure during pretraining cannot be ruled out for any LLM-based system."
+  },
+  {
+   "text": "Each configuration was run once, and Jev's labels vary across identical requests.",
+   "page": "14",
+   "quote": "Each configuration was run once."
+  }
+ ],
+ "failure_modes_found": [
+  "Exact/Substitute confusion in every system",
+  "low and highly variable Complement recall (15% to 68%)",
+  "option-order sensitivity (Qwen3.8 readout up to 26.4%, Jev 9.3%, Perplexity Decider 4.9%)",
+  "overconfidence/miscalibration (ECE up to 0.434) for most systems except Clef models",
+  "run-to-run nondeterminism of the Jev API (3.6–3.9% labels changed on identical resend)",
+  "ranking quality does not predict class-level recognition"
+ ],
+ "notes_for_review": "This is an independent, pre-specified evaluation of four decision models as ESCI rerankers in three markets, with paired query bootstrap CIs, Holm-adjusted tests and released code and predictions. The decision models clearly beat BM25 and generative LLMs. Only Perplexity Decider (and Clef in some settings) significantly beat the dedicated reranker; Jev's gain did not survive adjustment (pHolm = 0.053). The p-values, the segmented Japanese BM25 and the confidence-versus-accuracy comparison were added after the freeze, each configuration was run only once, and Clef's exposure to ESCI cannot be assessed because Clef lists ESCI among its own benchmarks. Readout is mixed: Jev is an API black box and the others use decision heads. Decision models cost more than the reranker or the cross-encoder but rank better, and the hosted Perplexity API lies on the cost–quality frontier."
+}

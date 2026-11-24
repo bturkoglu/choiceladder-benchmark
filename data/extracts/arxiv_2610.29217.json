@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2610.29217",
+ "title": "When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models",
+ "authors": [
+  "Rushab Munot"
+ ],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (tool selection), retrieval/multi-hop QA passage selection, legal multi-label classification",
+ "tasks_benchmarks": [
+  "MetaTool (tool selection)",
+  "HotpotQA distractor setting (validation set)",
+  "ECtHR Task A (LexGLUE)",
+  "five-identical-copies lists",
+  "yes/no question per choice",
+  "lists with no correct choice / none of the above",
+  "anonymized HotpotQA example"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On lists with two or more correct choices, the mean gap between the highest- and lowest-probability correct choice is 55 to 74 percentage points across three decision models and three datasets.",
+  "page": "2",
+  "quote": "the mean gap between the highest and the lowest probabilities assigned to correct choices ranges from 55 to 74 percentage points across the three models and three datasets"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Five identical copies of a correct choice receive unequal probabilities, with mean highest-minus-lowest gaps of 17 to 79 percentage points.",
+   "page": "4",
+   "quote": "In lists of five identical copies of a correct choice, the mean probability of the highest copy exceeds that of the lowest by 17 to 79 percentage points"
+  },
+  {
+   "claim": "Liquid d1 and GPT-6 Luna Decisions predict the first-position copy in most identical-copy lists.",
+   "page": "4",
+   "quote": "they predict the copy in the first position in 76% to 98% of their answers"
+  },
+  {
+   "claim": "Thresholds that maximize exact set accuracy on 10-choice lists are very low, 0.02 to 0.08.",
+   "page": "5",
+   "quote": "For our lists of 10 choices each, the thresholds that maximize exact set accuracy range from 0.02 to 0.08"
+  },
+  {
+   "claim": "Yes/no probabilities per choice are miscalibrated once the dominant 0-0.1 bin is removed.",
+   "page": "5",
+   "quote": "Once this bin is removed, the ECE rises to 8 to 18 percentage points"
+  },
+  {
+   "claim": "With no correct choice in the list, Jev and Liquid d1 still answer every list with substantial confidence.",
+   "page": "5",
+   "quote": "When no choice in a list is correct, Jev and Liquid d1 answer every list, with a mean confidence of 0.49 to 0.87"
+  },
+  {
+   "claim": "Choice probabilities can rank choices but should not be read as per-choice probabilities of correctness.",
+   "page": "6",
+   "quote": "they should not be interpreted as the probability that each choice is correct."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only three hosted decision models; generative LLMs selecting in text are out of scope.",
+   "page": "6",
+   "quote": "Generative language models that select a choice in text are outside the scope of this study."
+  },
+  {
+   "text": "Each request was sent once (no repeated runs).",
+   "page": "3",
+   "quote": "The three models received the same requests, and we sent each request once."
+  },
+  {
+   "text": "Liquid d1 and GPT-6 Luna Decisions are unversioned; results refer to what the gateway served in October 2026.",
+   "page": "3",
+   "quote": "our results refer to the models that the gateway served in October 2026."
+  }
+ ],
+ "failure_modes_found": [
+  "probability concentration on one of several correct choices",
+  "unequal probabilities for identical choices",
+  "strong first-position bias (Liquid d1, GPT-6 Luna Decisions)",
+  "last-position preference for Jev on ECtHR",
+  "miscalibration of yes/no probabilities in intermediate bins",
+  "no usable common threshold for multi-label selection",
+  "high confidence when no choice is correct",
+  "unexplained refusals (GPT-6 Luna Decisions refused 11.7% of lists/questions)",
+  "instruction-wording sensitivity of yes/no probabilities"
+ ],
+ "notes_for_review": "First study to test decision models on tasks with several correct choices, using identical-copy lists with cyclic permutations to separate content from position effects. Evidence is broad (about 30k requests per model, three public datasets, bootstrap 95% intervals) but each request was sent once and two models are unversioned gateway endpoints. There is no comparison with generative LLMs or classifiers, so the paper shows a limitation of thresholding normalized choice probabilities rather than relative performance. Thresholds are tuned on the evaluation data, which the author frames as an optimistic upper bound."
+}

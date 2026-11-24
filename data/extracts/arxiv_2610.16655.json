@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2610.16655",
+ "title": "Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Registered Test of Option-Set Dependence in Jev",
+ "authors": [
+  "Dushyant Rajput",
+  "Nirdesh Chauhan",
+  "Siddharth Kosaraju"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe SystemOne endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B (local baseline, option-independent scorer)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "general (intent classification and topic classification)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "AG News"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2-3 repeats per option set (API is stochastic); baselines deterministic, single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Every added option shifted Jev's gold-vs-rival log-odds by an RMS 0.20-0.52 nats (1.2 to 3 times run-to-run noise), so Jev violates independence of irrelevant alternatives.",
+  "page": "12",
+  "quote": "Every option added to a Choice question moves the odds between the gold label and its strongest rival beyond run-to-run noise."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A paraphrase of the wrong answer does not dilute the gold label but takes only about a third of the wrong answer's share, between the Luce and elimination-by-aspects predictions.",
+   "page": "7",
+   "quote": "Jev treats a paraphrase as a partial substitute: it does not dilute the gold label, yet it does not treat the paraphrase as equivalent to the original either."
+  },
+  {
+   "claim": "The shift grows steadily with the log of the number of options, reaching about 1 nat at 255 options with off-domain padding.",
+   "page": "7",
+   "quote": "With off-domain padding the RMS shift is 0.26 at K = 4, 0.68 at 32 and 1.02 at 255; with in-domain padding, 0.26, 0.54 and 0.80."
+  },
+  {
+   "claim": "Unrelated questions packed into the same API call do not interact; all nine isolation conditions passed equivalence tests.",
+   "page": "8",
+   "quote": "All nine conditions pass both equivalence criteria."
+  },
+  {
+   "claim": "Scoring each option with an independent yes/no question removes option-set dependence but is 8.7 accuracy points worse than Choice.",
+   "page": "9",
+   "quote": "taking the option with the highest yes-probability as the answer is less accurate than Choice on identical option sets"
+  },
+  {
+   "claim": "A Qwen3.5-4B label-probability readout is much less stable than Jev under added options, while Kev-4B is nearly invariant.",
+   "page": "10",
+   "quote": "The label-probability readout is far less stable than Jev: one added option moves its odds by about 1 nat, because the option list is part of the prompt."
+  },
+  {
+   "claim": "On contested items Jev keeps accuracy better than both local baselines as options are added.",
+   "page": "10",
+   "quote": "Jev holds up best (0.729 → 0.627 off-domain; 0.678 in-domain)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one model version and one task family (single-label text classification with label names) were tested.",
+   "page": "11",
+   "quote": "Results apply to jev-1.13.0 on single-label text classification with label names only."
+  },
+  {
+   "text": "Near-decoy plausibility checks and clone paraphrases were done by an LLM, not a human.",
+   "page": "11",
+   "quote": "No human reviewer was available."
+  },
+  {
+   "text": "Shift analyses cover only contested items, about a quarter of the data.",
+   "page": "11",
+   "quote": "Shift analyses use items where both A and B receive at least 0.05, about a quarter of all items."
+  }
+ ],
+ "failure_modes_found": [
+  "violation of independence of irrelevant alternatives (option-set dependence of probabilities)",
+  "partial-substitution treatment of paraphrased options (clone splits mass, paraphrase scores above original in 25% of items)",
+  "distortion growing with log of option count",
+  "off-domain padding biases odds against the gold label and lowers accuracy",
+  "position effects for similar decoys (larger shift when added option is listed first)",
+  "non-deterministic API outputs (identical calls differ by about 0.1 nats; about 1% of top choices flip)",
+  "per-option yes/no scoring is invariant but less accurate"
+ ],
+ "notes_for_review": "A pre-registered, 299,463-call behavioural audit of a closed decision API (jev-1.13.0) testing IIA with frozen items, matched orderings, a noise-corrected squared-excess statistic, Holm correction and TOST; the design is careful and the cost was $6.79. Evidence is strong for the measured setting but limited to one model version, label-name-only intent/topic classification, and contested items for shift analyses. Materials were checked by an LLM rather than humans, study design and drafting were Claude-assisted, data and code are only available on request, and the work is not peer reviewed. Baselines (Kev-4B, Qwen3.5-4B label-probability readout) are exploratory and run on contested items only."
+}

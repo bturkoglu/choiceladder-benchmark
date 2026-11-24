@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2610.38431",
+ "title": "DecisionUnlearn-Bench: Unlearning Probabilistic Decisions under Changing Schemas",
+ "authors": [
+  "Tiantong Wu",
+  "Wei Yang Bryan Lim"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "own intent decision model (reference)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "own intent decision model",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Apertus-8B"
+  },
+  {
+   "name": "own intent decision model",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "own intent decision models on 17 further open-weight backbones (e.g. OLMo-3-7B, Qwen3-4B, Llama-3.2-1B/3B, Phi-4-mini, Gemma-4-E2B, Nemotron-Nano-9B)",
+   "access": "own",
+   "params": "1B to 9B",
+   "base_model": "various open-weight LLMs"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "intent classification (banking and multi-domain); machine unlearning / privacy",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Frozen SimNPO unlearning met the screening rule in 19 of 20 decision-model configurations on BANKING77, but the gains varied across seeds, and on CLINC150 the pooled gain over 48 intents was 0.022 with intervals that include zero.",
+  "page": "14",
+  "quote": "The reference configuration is included in the total of 20. Thus, 19 accepted configurations correspond to the reference plus 18 of 19 additional configurations."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On CLINC150, tuned SimNPO does not show a positive pooled effect across 48 intents.",
+   "page": "14",
+   "quote": "On F, the reported intent-bootstrap interval is [-0.045,0.090], and the bundle-then-intent interval is [-0.054,0.107] around the same point gain of 0.022."
+  },
+  {
+   "claim": "Replacing semantic option labels with opaque codes strongly changes oracle recognition, but SimNPO's progress does not move consistently with it.",
+   "page": "15",
+   "quote": "The semantic/opaque effect is strong for oracle recognition, but SimNPO’s normalized progress varies with bundle and dataset."
+  },
+  {
+   "claim": "Scoring against a reduced candidate set shrinks the deletion displacement, and that changes how normalized progress should be read.",
+   "page": "15",
+   "quote": "The smaller denominator changes the interpretation and uncertainty of normalized progress."
+  },
+  {
+   "claim": "Weak suppression does not explain every seed-dependent loss of fidelity.",
+   "page": "16",
+   "quote": "Therefore, insufficient suppression is not a complete explanation for all seed effects."
+  },
+  {
+   "claim": "Whether a model looks like it recovers faster after unlearning depends on the recovery metric used.",
+   "page": "16",
+   "quote": "Qwen3.5-9B’s adjusted gains are negative for every configuration, whereas its headroom point contrasts are positive."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "With only four forgotten classes, the class-level sensitivity intervals are coarse.",
+   "page": "14",
+   "quote": "With only four forgotten classes in BANKING77, these sensitivity intervals have limited resolution and do not characterize arbitrary new class selections."
+  },
+  {
+   "text": "Each dataset has only one opaque code map, so the effect of how codes are assigned is not tested.",
+   "page": "15",
+   "quote": "A single fixed code map per dataset leaves code-assignment variability untested."
+  },
+  {
+   "text": "Compute logging is partial, so no claim is made about a speedup over retraining.",
+   "page": "17",
+   "quote": "We therefore do not report the sum as the study’s total training cost or infer an unlearning speedup over full retraining."
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to the candidate set / schema (reduced option sets cut measured progress)",
+  "sensitivity to label wording (semantic vs opaque labels change the retraining target)",
+  "instability across training seeds and deletion targets",
+  "poor transfer across datasets (frozen BANKING77 settings move CLINC150 models away from the oracle)",
+  "suppression tuned on development data drifts on held-out data; oversuppression goes with lower fidelity",
+  "statistical acceptance with very small practical effect"
+ ],
+ "notes_for_review": "The paper is an unlearning benchmark for LLM-backbone categorical decision models (decision head plus LoRA) on intent classification. It contributes measurement design rather than a new model: fidelity is measured against a retrain-only oracle under a fixed decision schema, and label wording and candidate sets are changed in controlled ways. The evidence is careful (paired bootstrap, Holm adjustment, frozen confirmation, three seeds only for the reference model), but the 20-model screen uses a single seed and no code or data are released. The supplied source text was cut off at page 38, partway through Table S3, so the remaining supplementary tables were not read."
+}

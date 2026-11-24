@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2610.06744",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "guardrail_filter"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "prompt_injection_hijack",
+  "other"
+ ],
+ "benchmarks": [
+  "HakemBench",
+  "MASSIVE",
+  "MiDe22",
+  "OffensEval-TR 2020",
+  "MMLU-Pro-TR",
+  "XCOPA",
+  "X-FACT"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

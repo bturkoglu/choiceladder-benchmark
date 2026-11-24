@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2611.01463",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "TeaStore",
+  "Online Boutique",
+  "DeathStarBench",
+  "GAPBS",
+  "TPC-C",
+  "YCSB",
+  "XSBench",
+  "GUPS"
+ ],
+ "access_main": "both",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

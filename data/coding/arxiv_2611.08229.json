@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2611.08229",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "cascade_escalation",
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "version_drift_reproducibility",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "ECML/PKDD 2007",
+  "CSIC 2010",
+  "mgm WAF Payload Collection",
+  "open-appsec WAF comparison"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

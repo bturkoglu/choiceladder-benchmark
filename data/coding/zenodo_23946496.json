@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_23946496",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "label_or_definition_sensitivity",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "KuaiRand",
+  "MicroLens"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

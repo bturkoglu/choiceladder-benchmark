@@ -1,0 +1,34 @@
+{
+ "key": "arxiv_2609.34736",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "LLMRouterBench",
+  "AIME",
+  "BBH",
+  "EmoryNLP",
+  "FinQA",
+  "GPQA",
+  "HumanEval",
+  "K&K",
+  "KorBench",
+  "LiveCodeBench",
+  "MATH-500",
+  "MathBench",
+  "MBPP",
+  "MedQA",
+  "MELD",
+  "MMLU-Pro"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2610.23988",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "CheXpert",
+  "MIMIC-CXR-JPG",
+  "NCT-CRC-HE-100K",
+  "G1020",
+  "HAM10000",
+  "DERM12345"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

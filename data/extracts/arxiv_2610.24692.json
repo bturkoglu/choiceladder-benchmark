@@ -1,0 +1,118 @@
+{
+ "key": "arxiv_2610.24692",
+ "title": "Native Probability Outputs for Clinical Triage: An Evaluation of Calibration and Decision Accuracy",
+ "authors": [
+  "Liang You",
+  "Zhiyin Zhou",
+  "Dawei Tang",
+  "Chuchu Wu",
+  "Jingzhuo Hu"
+ ],
+ "date": "2026-10-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe; Choice and Noul interfaces)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "CARE-Bench patient-facing triage (Public Test 1, 135 decision points; dev/validation splits; all 925 points for binary follow-up)",
+  "HealthBench emergency-referral subset (453 conversations, 3-class)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the CARE-Bench public test subset Jev ranks fourth of five models by macro-F1 (0.461 vs 0.564 for GPT Sol) but has the lowest multiclass Brier score (0.610, 18.7% better than uniform, 95% interval 4.9–31.1%).",
+  "page": "1",
+  "quote": "multiclass Brier score (0.610), an 18.7% improvement over uni-"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "In the four-action task Jev selects the clarification action for only 3 of 37 decision points that require it; GPT Sol identifies 10.",
+   "page": "1",
+   "quote": "only 3 of 37 decision points requiring clarification."
+  },
+  {
+   "claim": "Asking information sufficiency as a separate binary question raises recall to 36 of 37 for both Choice and Noul interfaces, at the cost of 54 and 53 false positives among 98 points.",
+   "page": "1",
+   "quote": "binary Choice and Noul interfaces each identify 36 of 37 such"
+  },
+  {
+   "claim": "Binary decisions shift with prompt changes: reversing option order changes 5 Choice and 1 Noul decisions, alternate wording changes 17 and 15.",
+   "page": "5",
+   "quote": "changes 5 Choice and 1 Noul decisions; alternate wording"
+  },
+  {
+   "claim": "On HealthBench emergency referral Jev ranks second by macro-F1 (0.788, behind GPT Sol 0.812) and has the lowest Brier score (0.299 vs 0.306 for Sol).",
+   "page": "6",
+   "quote": "observed Brier score (0.299; 0.252–0.348), narrowly be-"
+  },
+  {
+   "claim": "Jev is the cheapest and fastest service measured: 925 calls in 106.56 s at about $0.0193 per thousand calls, versus $0.7192 and 484 s for GPT Sol.",
+   "page": "5",
+   "quote": "Jev has the lowest estimated cost and shortest batch"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Exploratory study; public-test labels were inspected before the follow-up plan was frozen; not preregistered.",
+   "page": "7",
+   "quote": "Public-test labels were inspected before the follow-up"
+  },
+  {
+   "text": "Outcomes are agreement with benchmark references, not patient outcomes or clinician adjudication; training exposure to the datasets is unknown.",
+   "page": "7",
+   "quote": "Outcomes measure agreement with benchmark references;"
+  },
+  {
+   "text": "Matched-formulation and definition-sensitivity experiments cover Jev only, with one identical-request repeat.",
+   "page": "7",
+   "quote": "The same-session definition analysis covers Jev alone."
+  }
+ ],
+ "failure_modes_found": [
+  "under-selection of clarification (missed insufficient-information cases) in four-action task",
+  "many unnecessary clarification assignments when sufficiency asked separately",
+  "decision changes under alternate wording and reversed option order",
+  "top-label miscalibration (ECE 0.226 on CARE-Bench, worse than DeepSeek and Luna)",
+  "development-selected thresholds exceed false-positive-rate caps on test"
+ ],
+ "notes_for_review": "Independent (no stated vendor tie) evaluation of a closed decision model against four general LLMs that report elicited probabilities, plus input-independent baselines; no log-prob readout or fine-tuned classifier baselines. Evidence is moderate: single runs, small test set (135 points, 62 cases), case-bootstrap intervals but no multiplicity adjustment, and code/data not yet public. Jev wins on Brier and cost/latency but loses on macro-F1 and clarification recall; the result is mixed rather than a clear win. Odd details: 'The author reports no relationship' despite five authors, and an ethics paragraph still marked 'Author confirmation pending'."
+}

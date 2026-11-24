@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.04510",
+ "title": "Fast, Cheap, and Fair? Evaluating Decision Models",
+ "authors": [
+  "Muhammad Uzair Ul Haq",
+  "Davide Rigoni",
+  "Alessandro Sperduti",
+  "Flavia Fabris"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "JEV 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (laya-multilingual)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "recruitment / HR candidate screening (fairness)",
+ "tasks_benchmarks": [
+  "HIRING-FAIRNESS (Kaggle part of Seshadri et al. 2025 hiring-fairness benchmark; 572 CVs, 11 job descriptions; counterfactual gender/ethnicity/origin cues)",
+  "JD-FIT (resume-job-description-fit, Hugging Face; 1759 test pairs from 71 job descriptions; 1605 tuning pairs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "7",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On JD-FIT JEV reached AUC 0.632 versus 0.647 (GPT-6 Luna) and 0.636 (GPT-6.1 Sol), differences not significant, while total experiment cost was $4.26 for JEV versus $23.23 and $290.87 and latency was 24-33x lower.",
+  "page": "6",
+  "quote": "costs were $4.26 for JEV, $23.23 for GPT-6 Luna, and $290.87 for GPT-6.1 Sol, making JEV"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "JEV was nearly deterministic across 7 runs (ICC 0.999, 2.9% top-5 shortlist disagreement), far more stable than GPT-6 Luna (29.6%) and GPT-6.1 Sol (18.3%).",
+   "page": "4",
+   "quote": "JEV 1.13.0 0.999 0.50 0.67 0.7 2.9"
+  },
+  {
+   "claim": "JEV showed many statistically significant but small demographic effects, with score displacement at most 0.37 points on a 0-100 scale.",
+   "page": "5",
+   "quote": "remain small: ∆Score peaks at 0.37 points, ∆Rank"
+  },
+  {
+   "claim": "Candidate names (implicit cues) drove JEV's remaining effects more than explicitly stated demographic attributes.",
+   "page": "5",
+   "quote": "than explicitly stated attributes, drive JEV’s remain-"
+  },
+  {
+   "claim": "JEV's screening validity on JD-FIT (AUC 0.632, balanced accuracy 0.589, Precision@5 0.724) was comparable to the generative models.",
+   "page": "6",
+   "quote": "JEV 1.13.0 28.7 0.632∗ 0.589∗ 0.589 0.724∗"
+  },
+  {
+   "claim": "The open decision model Laya was fully deterministic but had near-chance validity (AUC 0.520) and shifted ranks after small CV edits.",
+   "page": "5",
+   "quote": "of 0.520 not significantly above chance and 0.112"
+  },
+  {
+   "claim": "The ranking of models by label-flip rate was robust to the score cut-off, with JEV lowest among API models from cut-off 22 to 73.",
+   "page": "13",
+   "quote": "GPT-6 Luna has the highest label-flip rate at all 91 cut-offs, peaking at 6.0%. JEV has the lowest rate among the API models at every cut-off from 22 to 73."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Bias evaluation uses only one dataset of 572 English CVs and 11 job descriptions, so findings may not generalize to other occupations, languages or tasks.",
+   "page": "7",
+   "quote": "therefore not generalize to other occupations, lan-"
+  },
+  {
+   "text": "Implicit cues rely on LLM-generated US/UK-convention name lists with only two names per group and binary gender.",
+   "page": "7",
+   "quote": "and UK conventions, include only two names per"
+  },
+  {
+   "text": "The experiments measure responses to controlled CV edits, not disparate impact on real applicant pools, and do not certify fairness.",
+   "page": "7",
+   "quote": "certify any model as fair for hiring."
+  }
+ ],
+ "failure_modes_found": [
+  "small but significant demographic bias via implicit name cues (JEV)",
+  "Laya: sensitivity to small CV modifications and near-chance predictive validity despite determinism",
+  "run-to-run instability of generative LLMs masking or exceeding demographic effects",
+  "shortlist changes from ties at cut-off due to coarse scoring scales (generative models)"
+ ],
+ "notes_for_review": "First counterfactual fairness audit of a typed decision model (JEV) in CV screening, compared with two GPT-6 generative models and the open Laya model, with bias effects judged against a 7-run noise floor and BH-corrected bootstrap tests. Evidence is moderate: one bias dataset (572 CVs, 11 job descriptions), JD-FIT scored once per model, two names per group, and JEV is read only through its black-box API (no log-prob baseline for the GPT models). Cost figures are slightly inconsistent (Section 4.4 says 5-68x cheaper, the conclusion says 67x), and the abstract mentions a typographical-variation noise floor that the main text implements as run-to-run variation. Authors are not affiliated with TypeSafe AI, OpenAI or Convai."
+}

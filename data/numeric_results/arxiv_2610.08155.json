@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2610.08155",
+ "results": [
+  {
+   "model": "S1-MAS (Laya System One controller + Qwen3-0.6B reader; GPT-4o workers)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "not stated in extracted text; mean over three seeds",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 91.94,
+   "page": "7",
+   "quote": "S1-MAS 91.94 ±1.51 97.73 ±1.12 87.07 ±2.57 99.88 ±0.10 95.76 ±0.59 91.46 ±1.26 93.97 ±0.73"
+  },
+  {
+   "model": "S1-MAS (Laya System One controller + Qwen3-0.6B reader; GPT-4o-mini workers, ablation)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "not stated in extracted text; mean over three seeds",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 80.17,
+   "page": "8",
+   "quote": "S1-MAS 80.17 81.15 91.18 84.17 535,918"
+  },
+  {
+   "model": "S1-MAS w/o Reader (Laya System One controller; GPT-4o-mini workers, ablation)",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "MMLU",
+   "subset": "not stated in extracted text; mean over three seeds",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 79.08,
+   "page": "8",
+   "quote": "w/o Reader 79.08 78.35 89.81 82.41 482,314"
+  }
+ ]
+}

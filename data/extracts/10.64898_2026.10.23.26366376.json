@@ -1,0 +1,123 @@
+{
+ "key": "10.64898_2026.10.23.26366376",
+ "title": "Scoring the NIH Stroke Scale from bedside exam transcripts: a synthetic benchmark of a decision model and a large language model",
+ "authors": [
+  "Noor Abdulla",
+  "Waleed Abood"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (main run) / Jev 1.14.0 (examiner-only re-run)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "NIHSS item scoring (15 items) from 112 synthetic code-stroke exam transcripts (100 main + 12 stress cases; 1,680 items)",
+  "examiner-only (examiner lines kept) variant of the same transcripts"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,680 NIHSS items, gpt-6-luna scored 99.0% correctly and Jev 94.4% (McNemar p < 0.001), while Jev was about 40 times faster (0.15 vs 5.78 s median) and about one third of the cost (USD 0.23 vs 0.67 per 1,000 exams).",
+  "page": "1",
+  "quote": "The LLM scored 99.0% of items correctly (95% CI 98.4–99.4) and Jev 94.4% (93.2–95.4; McNemar p < 0.001)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The general LLM was more accurate at item level than Jev, while Jev was about 40 times faster at one third of the cost.",
+   "page": "12",
+   "quote": "The LLM scored items more accurately than Jev (99.0% vs 94.4%; McNemar p < 0.001), whereas Jev was about 40 times faster at one third of the cost."
+  },
+  {
+   "claim": "Jev was more sensitive to terse examiner style than the LLM, losing 7.1 points of item accuracy and nearly half its exact totals with telegraphic examiners.",
+   "page": "16",
+   "quote": "Jev's item accuracy was 7.1 points lower when the examiner spoke in clipped shorthand, and its exact totals fell from 38/50 to 20/50."
+  },
+  {
+   "claim": "Jev's confidence separated correct from incorrect answers better than the LLM's self-reported confidence.",
+   "page": "16",
+   "quote": "Jev's confidence separated right from wrong answers, with a mean of 0.91 on correct items and 0.53 on incorrect ones."
+  },
+  {
+   "claim": "In a post-hoc simulation, routing low-confidence Jev items to the LLM caught most Jev errors and reached 98.8% accuracy.",
+   "page": "17",
+   "quote": "Sending to the LLM only the items on which Jev's confidence was below 0.70 (14.8% of items) would have caught 81 of Jev's 94 errors."
+  },
+  {
+   "claim": "Jev's errors clustered on neighbouring-item confusions, such as reading dysarthria as aphasia and a field cut as extinction.",
+   "page": "18",
+   "quote": "It scored slurred speech as aphasia and a visual field cut as extinction"
+  },
+  {
+   "claim": "With only the examiner's words, the LLM's advantage over Jev was no longer statistically significant.",
+   "page": "17",
+   "quote": "Without the patient's speech, the LLM was no longer more accurate than Jev (73 items correct by Jev only vs 95 by the LLM only; McNemar χ² 2.63, p = 0.10)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Cases, keys and transcripts are LLM-generated, which may favour the LLM engine.",
+   "page": "19",
+   "quote": "LLM-written text may be easier for an LLM to score than real bedside speech, which could favor the LLM engine."
+  },
+  {
+   "text": "The answer key was verified only by another Anthropic model; human rater review is still pending.",
+   "page": "19",
+   "quote": "The key was checked by a second model from the same company as the generator (Anthropic) and has not yet been reviewed by human raters."
+  },
+  {
+   "text": "The main Jev version is no longer served, so the main run cannot be reproduced exactly.",
+   "page": "19",
+   "quote": "The main results used jev-1.13.0, which can no longer be selected, so the run cannot be repeated exactly."
+  }
+ ],
+ "failure_modes_found": [
+  "neighbouring-item confusion (slurred speech scored as aphasia, visual field cut scored as extinction)",
+  "accepting near-miss answers (\"Octember\") as correct",
+  "answering \"not assessed\" for items that were tested but not named (e.g. blink to threat)",
+  "accuracy drop with terse/telegraphic examiner style",
+  "systematic overestimation of total score (too high 33 vs too low 16 cases)",
+  "large accuracy drop for both engines when patient speech is removed (LOC questions)",
+  "model version drift behind a closed API prevents exact reproduction"
+ ],
+ "notes_for_review": "A clean, well-reported head-to-head of a closed decision model (Jev) against a general LLM on a clinical multi-item ordinal scoring task, with paired tests, case-level bootstrap, latency and cost, and a confidence-based routing analysis. The evidence is limited by a fully synthetic benchmark whose key was generated and checked only by Anthropic models, a single run per engine, no human rater validation yet, and data available only on request. The hybrid and examiner-only analyses are post hoc, and the examiner-only comparison used a newer Jev version (1.14.0) than the main run. Authors declare no affiliation with TypeSafe, OpenAI or Anthropic."
+}

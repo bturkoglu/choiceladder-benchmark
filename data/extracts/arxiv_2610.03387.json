@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2610.03387",
+ "title": "Benchmarking candidate coverage and rejection policy transfer in typed decision models",
+ "authors": [
+  "Jiawen Lu",
+  "Tongtong Wu"
+ ],
+ "date": "2026-10-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya 0.3.21 (English checkpoint)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general text classification and intent detection (missing-answer rejection / out-of-scope detection)",
+ "tasks_benchmarks": [
+  "AG News",
+  "DBpedia-14",
+  "Emotion (dair-ai)",
+  "TREC question classification (supplemental)",
+  "CLINC150 in-scope and out-of-scope intents with BM25-retrieved candidate menus"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Rejection thresholds calibrated on one task often fail on another: a Jev threshold from DBpedia rejects 69.3% of covered Emotion inputs, and with ten retrieved CLINC150 candidates Laya detects 99.0% of out-of-scope queries but rejects 48.8% of covered ones.",
+  "page": "1",
+  "quote": "A Jev policy calibrated on DBpedia rejects 69.3% of covered Emotion test inputs, while an Emotion policy loses detection entirely."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "With 80 calibration pairs per source task, half of the cross-task threshold transfers exceed 5% target false rejection for both Laya and Jev.",
+   "page": "3",
+   "quote": "none-score policies exceed 5% target false rejection in six of twelve task transfers for each of Laya and Jev"
+  },
+  {
+   "claim": "A conservative source threshold (Jev on Emotion, tau = 1.00) disables rejection entirely on every target task.",
+   "page": "3",
+   "quote": "Conservative source calibration can lose detection entirely."
+  },
+  {
+   "claim": "On CLINC150, as retrieved candidates grow from 2 to 10, Jev and Qwen keep low false rejection but lose out-of-scope detection.",
+   "page": "5",
+   "quote": "Jev and Qwen retain lower false rejection but lose OOS detection: 84.0% to 75.0% and 85.0% to 63.0%, respectively."
+  },
+  {
+   "claim": "Similar selection accuracy can hide very different rejection behaviour: on DBpedia k = 13 Jev and Qwen select correctly at similar rates but Qwen detects far fewer missing references (25.0%).",
+   "page": "5",
+   "quote": "Jev and Qwen select the reference label on 97.4% and 96.9% of cases, but detect only 82.4%"
+  },
+  {
+   "claim": "Option names and NONE wording shift detection differently across models; neutral identifiers cut Qwen detection by 20 to 31 points on some tasks.",
+   "page": "6",
+   "quote": "Interface wording therefore affects the operating point differently across models."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one checkpoint or version per model is evaluated.",
+   "page": "6",
+   "quote": "The study evaluates one checkpoint or version per model."
+  },
+  {
+   "text": "Rare classes have little support and pretraining overlap with the public datasets is unknown.",
+   "page": "6",
+   "quote": "Rare-class support is limited, and model pretraining overlap is unknown."
+  },
+  {
+   "text": "The empirical 5% false-rejection calibration target gives no population risk guarantee.",
+   "page": "6",
+   "quote": "The empirical calibration constraint provides no population risk guarantee"
+  }
+ ],
+ "failure_modes_found": [
+  "rejection thresholds do not transfer across tasks (excess false rejection or total loss of detection)",
+  "high false rejection of covered inputs by Laya as candidate count grows",
+  "loss of out-of-scope detection by Jev and Qwen as candidate count grows",
+  "option-name sensitivity (neutral keys reduce Qwen detection)",
+  "NONE-option wording sensitivity (Laya detection +25 points on Emotion)",
+  "poor none-score calibration on Emotion and TREC (high Brier, low AUROC)",
+  "Qwen output-format/interface failures",
+  "Jev two-decimal probability rounding affecting score comparisons"
+ ],
+ "notes_for_review": "Independent (Monash, non-vendor) benchmark of how Laya and Jev rejection policies behave when the right answer is missing, with Qwen2.5-7B-Instruct as a generative comparison and a BM25 rule gate. New elements are fixed-budget cross-task threshold transfer and separating artificial omission, natural retrieval misses and public out-of-scope queries. Evidence is careful (frozen inputs, bootstrap CIs, released code and predictions, a separate discovery stage) but uses one checkpoint per model, small control sets (20 texts per task) and only 5 natural misses at k = 10. Readout is mixed: Laya is a local checkpoint with option probabilities, Jev a hosted API returning rounded option scores; Qwen gives discrete choices only, so no score-transfer comparison against it."
+}

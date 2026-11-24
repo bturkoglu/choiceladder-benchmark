@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.03387",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "AG News",
+  "DBpedia-14",
+  "Emotion",
+  "TREC",
+  "CLINC150"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

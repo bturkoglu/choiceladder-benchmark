@@ -1,0 +1,136 @@
+{
+ "key": "arxiv_2610.34124",
+ "title": "Decision-Native Recommendation with Large Language Models",
+ "authors": [
+  "Daoxuan Liu",
+  "Jiayi Liao",
+  "Jiancan Wu",
+  "An Zhang",
+  "Xiang Wang",
+  "Xiangnan He"
+ ],
+ "date": "2026-10-25",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "DICE-I (own model, Direct Item Choice Estimation, independent scoring)",
+   "access": "own",
+   "params": "0.6B (also 1.7B and 4B backbones)",
+   "base_model": "Qwen3-0.6B (Qwen3-1.7B, Qwen3-4B in scaling)"
+  },
+  {
+   "name": "DICE-S (own model, candidate-interaction extension)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Goodreads sequential recommendation",
+  "LastFM (HetRec 2011) sequential recommendation",
+  "Amazon Reviews 2023 Industrial_and_Scientific sequential recommendation",
+  "item cold-start (10 cold + 10 warm candidates)",
+  "candidate-order FlipRate test",
+  "candidate-count sensitivity K=5..100",
+  "selective recommendation",
+  "offline confidence-guided routing 0.6B->4B"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Qwen3-0.6B and 20 candidates, DICE-I has the best HR@1 on all three datasets (0.5332 Goodreads, 0.6160 LastFM, 0.3767 Amazon Industrial), beating the strongest baseline LlamaRec by 6.14, 2.00 and 1.17 absolute points.",
+  "page": "6",
+  "quote": "HR@1 baseline, DICE-I achieves absolute HR@1 gains of +6.14%,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Under all tested candidate reorderings, neither DICE variant changes its selected item, logit or probability (FlipRate 0), while the generation-based SFT and S-DPO baselines change their choice or answer validity in 30-45% of reorderings.",
+   "page": "7",
+   "quote": "candidate reordering. Neither DICE variant changes its selected"
+  },
+  {
+   "claim": "A generation-based SFT recommender gives answers that do not identify a unique candidate in 16.11% of Goodreads cases and 7.98% of LastFM cases. DICE selects from the supplied candidates, so 100% of its outputs are valid.",
+   "page": "7",
+   "quote": "checkpoint SFT diagnostic finds that 16.11% and 7.98% of generated"
+  },
+  {
+   "claim": "End-to-end, tree-structured single-pass DICE-I inference is 6.18-6.26x faster than SFT/S-DPO answer generation on Goodreads and 3.04-3.11x faster on LastFM.",
+   "page": "7",
+   "quote": "these answer-generation paths is 6.18–6.26× on Goodreads and"
+  },
+  {
+   "claim": "After method-specific temperature scaling, DICE-I has lower ECE than LlamaRec and InvariRank (0.0538 on Goodreads, 0.0203 on LastFM).",
+   "page": "8",
+   "quote": "lowest ECE, reaching 0.0538 on Goodreads and 0.0203 on LastFM,"
+  },
+  {
+   "claim": "Confidence thresholds frozen on development data keep about a quarter of test examples, and accuracy on that subset is 88.82% (Goodreads) and 94.42% (LastFM).",
+   "page": "8",
+   "quote": "accuracies of 88.82% on Goodreads and 94.42% on LastFM."
+  },
+  {
+   "claim": "In offline routing on LastFM, sending 47.78% of examples to the 4B model gives HR@1 0.6986, against 0.7018 for the 4B model alone, with an estimated 24.8% lower sequential latency.",
+   "page": "8",
+   "quote": "Figure 6, escalating 47.78% of examples achieves HR@1 of 0.6986,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Cold-start items were held out of recommendation training but may have been seen during LLM pretraining.",
+   "page": "10",
+   "quote": "but may have appeared in LLM pretraining."
+  },
+  {
+   "text": "The routing latency comes from a cost model built on component timings. It is not a measured online cascade, and it excludes routing overhead.",
+   "page": "12",
+   "quote": "ponent means; it does not measure an online cascade. The estimate"
+  },
+  {
+   "text": "Latency was not measured for the reasoning baselines.",
+   "page": "11",
+   "quote": "test latency. Reasoning-baseline timings are omitted because their"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity of generation-based LLM recommenders (FlipRate 0.30-0.45)",
+  "invalid or ambiguous generated item names (8-16% of answers)",
+  "raw softmax miscalibration before temperature scaling",
+  "DICE-I not best in cold-start on Goodreads (SFT/S-DPO 0.2562 vs 0.2397)",
+  "HR@1 declines for all methods as the candidate set grows"
+ ],
+ "notes_for_review": "The paper builds an own decision model: a LoRA-tuned Qwen3 with a scalar decision head trained with candidate-level cross-entropy. Tree attention scores all candidates in one forward pass, so order invariance holds by construction. Jev is cited only as inspiration and is not evaluated. The evidence is fairly careful: three seeds with SDs, shared candidate sets, thresholds frozen on disjoint dev data, and calibration baselines that also get temperature scaling. On the other hand, it uses sampled 20-candidate offline benchmarks, reports no significance tests, routing latency is estimated rather than measured, and it is an unreviewed arXiv preprint whose authors also wrote some of the baselines (NAPO, S-DPO, LLaRA)."
+}

@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2610.02267",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "guardrail_filter",
+  "reranker_retrieval",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "prompt_injection_hijack",
+  "other"
+ ],
+ "benchmarks": [
+  "RouterBench",
+  "BFCL",
+  "SciFact",
+  "NFCorpus",
+  "FiQA",
+  "SciDocs",
+  "CQADupStack",
+  "deepset/prompt-injections",
+  "jackhhao/jailbreak-classification",
+  "AgentDojo",
+  "BANKING77",
+  "MASSIVE",
+  "HaluEval",
+  "BeaverTails",
+  "HarmBench",
+  "Do-Not-Answer",
+  "Stanford Alpaca",
+  "ai4privacy/pii-masking-300k"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

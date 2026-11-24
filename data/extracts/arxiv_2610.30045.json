@@ -1,0 +1,155 @@
+{
+ "key": "arxiv_2610.30045",
+ "title": "Which Differences Matter? Controlled Tests of Rule Transfer, Joint Reliability, and Information Use in Decision Models",
+ "authors": [
+  "Tianyou Lai",
+  "Wentao Yue",
+  "Zhiwei Zuo",
+  "Qilei Li"
+ ],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe, jev-1.13.0 via alias jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own model: Qwen3.5-2B-Base + LoRA candidate-scoring decision model",
+   "access": "own",
+   "params": "2B (16.8M trainable adapter parameters)",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "own model: frozen residual readouts (rank-4, selected MLP) on Qwen3.5-2B-Base",
+   "access": "own",
+   "params": "2B backbone; 263,304 or 787,592 readout parameters",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "Mapika decider-2b v11",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "categorical"
+ ],
+ "domain": "general (synthetic executable arithmetic rule-following)",
+ "tasks_benchmarks": [
+  "own synthetic rule-state benchmark: binary sign decisions, ordinal ratings (K=3/5/7), minimum routing and maximum selection (K=2/4/8)",
+  "diagnostic rule x state quartets (QAcc)",
+  "reserved-rule prospective benchmark (13 blocks, 26 components)",
+  "equivalent-wording rewrites (functional, verbal)",
+  "value-table and mapping interventions (D0-D7)",
+  "answer-binding positive controls"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "6 replication cells (2 rule splits x 3 state seeds); initial LoRA comparison 3 fit seeds; Jev repeats 2 per wording",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On development rules Jev reaches 60.44% natural accuracy and 22.05% all-four quartet accuracy (LoRA 58.03%/13.19%, controlled base 38.67%/0.52%), but Jev's answers differ on 35.47% of items across equivalent wordings versus 9.27% across identical-text repeats (paired excess 26.20 pp, 95% interval 21.41-31.49).",
+  "page": "6",
+  "quote": "Jev changes answers more across equivalent wordings than across identical-text repeats."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "LoRA transfer gains grow with nearest-source answer agreement (natural gain +11.48 pp in the low group to +28.07 pp in the high group).",
+   "page": "5",
+   "quote": "Transfer depends on source-answer agreement and conflict."
+  },
+  {
+   "claim": "Under complete source-target conflict, LoRA's gain has opposite signs across the two source splits.",
+   "page": "5",
+   "quote": "At load four, split-1 accuracy falls from 20.47% to 14.37%, whereas split-2 accuracy rises from 22.41% to 31.29%."
+  },
+  {
+   "claim": "Semantically equivalent rewrites change the LoRA-over-Base advantage; the functional rewrite lowers pooled QAcc gain by 4.15 pp.",
+   "page": "28",
+   "quote": "Functional rewrites reduce the pooled adaptation advantage; verbal rewrites produce little pooled natural-accuracy change."
+  },
+  {
+   "claim": "Pooled LoRA and Jev all-four accuracy is no higher than a marginal-preserving reassociation reference, except on maximum selection.",
+   "page": "6",
+   "quote": "Pooled LoRA and Jev QAcc lie within these reference ranges, while maximum-selection scores exceed them (Table 3)."
+  },
+  {
+   "claim": "When table values or mappings are altered, Jev follows the altered-table target in 86-98% of initially correct conflicting questions, while Base and LoRA rarely do.",
+   "page": "7",
+   "quote": "Jev usually switches to the altered-table target."
+  },
+  {
+   "claim": "A prospectively fixed criterion on reserved rules is met: LoRA exceeds the selected readout by 14.59 pp on average, and every block exceeds 5 pp.",
+   "page": "21",
+   "quote": "The mean difference is 14.59 percentage points, and all 13 block differences exceed five points, ranging from 9.51 to 19.53 points."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Findings are limited to a fixed-depth arithmetic grammar over three bounded integer fields.",
+   "page": "9",
+   "quote": "The core grammar uses fixed-depth arithmetic rules on three bounded integer fields."
+  },
+  {
+   "text": "Semantic rule separation holds only within the enumerated finite domain.",
+   "page": "9",
+   "quote": "Semantic separation is established within this finite domain."
+  },
+  {
+   "text": "The larger-model comparison also changes system identity, so effects cannot be attributed to size.",
+   "page": "9",
+   "quote": "The larger-model comparison also changes system identity, so the observed effects cannot be attributed to parameter count alone."
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to semantically equivalent rule wording",
+  "API service nondeterminism across identical repeats (about 9% disagreement for Jev)",
+  "low all-four joint correctness despite moderate item accuracy",
+  "negative or sign-flipping transfer under full source-target conflict",
+  "invariance to required rule or state changes (unchanged answers)",
+  "following altered or wrong supplied tables over the stated rule",
+  "answer-binding failures even when the correct answer is supplied",
+  "small batch-size and padding sensitivity in local BF16 inference",
+  "failure to reach source competence (no method passes the 90%/75% gate)"
+ ],
+ "notes_for_review": "A carefully controlled synthetic benchmark that separates rule transfer, joint (rule x state) correctness and use of supplied information, testing one closed decision API (Jev), two open 2B decision models and an own LoRA candidate-scoring model on Qwen3.5-2B-Base. Evidence is internally strong (held-out reserved rules, a prospectively fixed pass criterion, bootstrap intervals, paired controls), but the tasks are narrow arithmetic rules, it is a non-peer-reviewed preprint, and code/data are only promised. Oddities: Jev leads on development in Table 1 but trails LoRA mean in the initial comparison (Table 8), and complete value tables lift Jev's QAcc from 20.31% to 75.69%, which the authors read as directed table use rather than rule execution. The supplied text ends mid-appendix (page 29), so later appendix content was not read."
+}

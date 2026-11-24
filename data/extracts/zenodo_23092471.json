@@ -1,0 +1,180 @@
+{
+ "key": "zenodo_23092471",
+ "title": "ORACLE: Calibrated Parallel Decision Models for Local Alert Triage and Response Action Recommendation",
+ "authors": [
+  "Xinli Xiong",
+  "Jun Huang",
+  "Zhihua Wei",
+  "Yongjie Wang",
+  "Lixian Niu"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "ORACLE Kev-4B (post-trained)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Kev-4B (Qwen3.5 + LoRA + pointer head)"
+  },
+  {
+   "name": "ORACLE Kev-0.8B (post-trained)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Kev-0.8B (Qwen3.5 + LoRA + pointer head)"
+  },
+  {
+   "name": "ORACLE laya 421M (post-trained, RLCD)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "laya (ModernBERT encoder)"
+  },
+  {
+   "name": "ORACLE NanoJev 0.6B (post-trained)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "NanoJev set-attention scorer"
+  },
+  {
+   "name": "Kev-4B / Kev-0.8B zero-shot",
+   "access": "open_weights",
+   "params": "4B / 0.8B",
+   "base_model": "Qwen3.5"
+  },
+  {
+   "name": "laya 421M zero-shot",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "NanoJev 0.6B zero-shot",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Verdict-151M",
+   "access": "open_weights",
+   "params": "151M",
+   "base_model": "ModernBERT-base + GLiClass head"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "cybersecurity: SOC alert triage and response-action recommendation",
+ "tasks_benchmarks": [
+  "Oracle range suite (55 dev / 55 calibration / 439 test windows, 1,756 test questions): tactic, urgency, severity, action",
+  "91-window credential-stuffing benchmark (4-option tactic)",
+  "Early-convention range split (59 dev / 470 test)",
+  "cam-lds cross-domain transfer probe (562 windows, 81 ATT&CK techniques)",
+  "Training corpus: security-gym-v4, AIT-LDS, linux-apt-2024, soc-alert-attack (15,041 windows / 60,164 questions)",
+  "Adversarial log-injection probe (50 windows)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single for most systems; Kev-4B mainline plus 3 retrains (seed and regularizer varied)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the 439-window held-out test split, post-trained Kev-4B reaches 0.850 tactic accuracy [0.815, 0.884] and 0.629 four-task exact match, +0.089 tactic over zero-shot Kev-4B and +0.171 over the best zero-shot cloud API (GLM-5.3).",
+  "page": "38",
+  "quote": "reaches 0.850 tactic [0.815, 0.884] / 0.629 exact"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The best zero-shot local system (Kev-4B) fails severity and is poorly calibrated, so no zero-shot system is deployable.",
+   "page": "35",
+   "quote": "fails severity (0.424/0.410) and ships ECE 0.278/0.237"
+  },
+  {
+   "claim": "A ModernBERT-base classifier trained on the same 60k questions matches PDM accuracy but has more than double the calibration error.",
+   "page": "39",
+   "quote": "yet its ECE is 0.295, more than double the post-trained PDM lines"
+  },
+  {
+   "claim": "Pointer-head models change answers when option order is shuffled, while per-candidate scoring is immune.",
+   "page": "40",
+   "quote": "pointer heads ip 12/55 (Kev-4B) and 19/55 (Kev-0.8B)"
+  },
+  {
+   "claim": "Under a strict window-level criterion the 4B line has no threshold meeting a 5% mishandling budget on the test split, so automation coverage is very narrow.",
+   "page": "44",
+   "quote": "the 4B line has no feasible threshold at a 5%"
+  },
+  {
+   "claim": "Adding 187 audited local windows raises test tactic accuracy from 0.850 to 0.907.",
+   "page": "46",
+   "quote": "tactic rises 0.850→0.881 at 50 windows and 0.850→0.907 at 187"
+  },
+  {
+   "claim": "Injected log payloads flip most post-trained verdicts to confident benign; the confidence gate, not model robustness, is the defense.",
+   "page": "54",
+   "quote": "drive 46/50 post-trained verdicts to condent benign at stealth strength"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Cloud APIs were evaluated zero-shot against post-trained local models, so the comparison is unequal.",
+   "page": "38",
+   "quote": "evaluated zero-shot, an unequal footing we make explicit"
+  },
+  {
+   "text": "The 55-window / 220-question calibration split is too small to certify gating guarantees at low mishandling levels.",
+   "page": "55",
+   "quote": "the split is still too small to certify gating guarantees below the"
+  },
+  {
+   "text": "The system is domain-scoped; cross-domain transfer to cam-lds collapses (0.240 tactic for the best line) and log poisoning is not defended.",
+   "page": "53",
+   "quote": "ORACLE as evaluated is a domain-scoped decision layer"
+  }
+ ],
+ "failure_modes_found": [
+  "zero-shot collapse of small PDMs on multi-source logs (near-chance or single-class)",
+  "option-order sensitivity in pointer-head and encoder models",
+  "residual overconfidence in top confidence bins after temperature scaling",
+  "temperature scaling can worsen selective-prediction ranking (AURC)",
+  "prompt injection / log poisoning driving confident benign verdicts",
+  "collapse to benign or overgeneralization to one class under domain shift",
+  "label leakage and prior mismatch in training data (GUIDE corpus) causing catastrophic regression",
+  "rule tier benign catch-all misfires"
+ ],
+ "notes_for_review": "Builds a local four-question SOC triage layer by LoRA/pointer-head and RLCD post-training of open decision models on public raw logs, with temperature calibration and confidence gating; the strongest line beats zero-shot local and cloud baselines on its home domain. Evidence is moderate: bootstrap CIs and a seed/regularizer retrain band are reported, but splits are small (55-window dev/calibration), the cloud Jev row is measured on a different 91-window benchmark, some baselines use an earlier label convention, and transfer to a second domain largely fails (0.240 tactic). Odd features: a duplicated paragraph, a corrected earlier theorem, a 'register of backfilled items', heavy reliance on GitHub/blog sources, and the post-trained 4B line is slower (2.3 s P50 under GPU co-tenancy) than some cloud APIs, so speed gains hold only for the laya line."
+}

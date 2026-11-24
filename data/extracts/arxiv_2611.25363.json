@@ -1,0 +1,155 @@
+{
+ "key": "arxiv_2611.25363",
+ "title": "Stop Going in Circles: Loop-Triggered Routing for System 1 Decision Agents",
+ "authors": [
+  "Zeming Yu",
+  "Huamin Ma",
+  "Yingyu Chen",
+  "Yuan Sun",
+  "Peng Hu",
+  "Yang Qin"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (Jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-27B-VL",
+   "access": "open_weights",
+   "params": "27B (from model name)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OneJev1.6-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (interactive text-environment agents)",
+ "tasks_benchmarks": [
+  "ALFWorld valid_unseen (134 tasks)",
+  "TextWorldExpress MapReader (100 tasks)",
+  "TextWorld cooking (100 games, difficulty 5-9)",
+  "BFCL Multiple (200 cases, motivation only, selection without arguments)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Routing Jev to an LLM only when a state-action pair repeats raised mean task success over standalone Jev by 21.0, 60.1 and 30.1 percentage points on ALFWorld, MapReader and TextWorld cooking, averaged over seven LLMs.",
+  "page": "1",
+  "quote": "The mean gains are 21.0%, 60.1%, and 30.1%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Compared with full LLM control, routed execution cut mean per-task API time by 30.7-66.8% and cost by 31.0-71.0% across benchmarks.",
+   "page": "6",
+   "quote": "reductions range from 30.7–66.8% for time and"
+  },
+  {
+   "claim": "Routed success was 0.2 and 0.6 points below full LLM control on ALFWorld and MapReader, but 10.1 points below on TextWorld cooking (Table 2).",
+   "page": "6",
+   "quote": "MapReader, mean success rates are only 0.2 and"
+  },
+  {
+   "claim": "Loop-breaking controls without an LLM (Rank, Requery) beat standalone Jev but recovered fewer tasks than routing; suppressing repetition alone was not enough.",
+   "page": "7",
+   "quote": "However, simply preventing repeated actions does not"
+  },
+  {
+   "claim": "At matched LLM action counts, loop-triggered routing beat random LLM intervention by 25 and 11 points on MapReader and TextWorld; ALFWorld rounds were not matched within tolerance.",
+   "page": "7",
+   "quote": "LOOPROUTE improves success by 25 and 11"
+  },
+  {
+   "claim": "The unchanged rule lifted six frozen decision models, with routed success of 93.3-97.0% on ALFWorld and 88.0-99.0% on MapReader, from standalone ranges starting at 0%.",
+   "page": "8",
+   "quote": "Routing narrows these ranges to 93.3–"
+  },
+  {
+   "claim": "Adding a gate on Jev's API-reported confidence increased LLM requests by 73.5% with no success gain on ALFWorld.",
+   "page": "12",
+   "quote": "The gate increases requests by 73.5% without"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Repetition-triggered routing cannot prevent a single irreversible error that happens before any loop appears.",
+   "page": "9",
+   "quote": "Repetition-triggered assistance cannot prevent"
+  },
+  {
+   "text": "The takeover budget is fixed at two steps and control returns without checking whether the decision model can sustain progress.",
+   "page": "9",
+   "quote": "LOOPROUTE uses a fixed two-step takeover budget"
+  },
+  {
+   "text": "The main ALFWorld split was used in earlier exploration and some cooking games informed prompt development, so results are not untouched held-out tests.",
+   "page": "14",
+   "quote": "These results are therefore fixed-benchmark"
+  }
+ ],
+ "failure_modes_found": [
+  "repeated state-action loops that exhaust the step budget in standalone decision models",
+  "irreversible task-destroying actions by the decision model that later LLM assistance cannot undo",
+  "API-reported confidence is not a calibrated probability of action correctness",
+  "near-zero standalone success for some small decision models (Laya 0%, Kev-4B ~17%)",
+  "routing can increase time or requests versus full LLM for weaker selectors (e.g. OneJev ALFWorld time -3.8%, Laya MapReader requests -1.3%)"
+ ],
+ "notes_for_review": "Method paper: a training-free router that hands control from a frozen decision model (mainly Jev) to an LLM for at most two actions when a state-action pair has already run twice. Evidence covers three text benchmarks, seven LLMs and six decision models, but each task is run once at temperature 0, with no confidence intervals, and threshold/budget sensitivity uses only 20 tasks per benchmark. The routed system is cheaper than full LLM control but slightly less accurate, clearly so on cooking (84.1% vs higher full-LLM rates) because of irreversible Jev actions; the 'gains' reported with % signs are absolute percentage points. Costs mix API-returned charges with token-based estimates, GLM runs were partly rerun with larger output limits, and the reproducibility directory is mentioned without a URL in the text."
+}

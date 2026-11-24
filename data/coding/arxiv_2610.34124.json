@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.34124",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "input_length_or_context"
+ ],
+ "benchmarks": [
+  "Goodreads",
+  "LastFM (HetRec 2011)",
+  "Amazon Reviews 2023"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.27550",
+ "title": "Altair-Nidhogg: Which Model-Merging Theories Hold for a One-Pass Decision Encoder? Soups, Task Arithmetic, TIES and DARE Against Joint Training and Prediction Ensembling",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Navin Kumar R",
+  "Akhil P"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya (released checkpoint) and its own fine-tunes, merges and ensembles (v1, five specialists, joint fine-tunes)",
+   "access": "open_weights",
+   "params": "421.3M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (synthetic ticket/case decisions), multilingual, prompt-injection robustness",
+ "tasks_benchmarks": [
+  "synthetic held-out general sets: probe, sentiment, JSON, hardware, 12-way, urgency (743 items)",
+  "held-out multilingual set (322 items)",
+  "specialist suites: swap-name accuracy, HR 12-label schema, accuracy under held-out injections, accuracy with filler text, order stability",
+  "ARC-Easy, ARC-Challenge, MMLU, HellaSwag (200 items each)",
+  "code-mixed tickets: Hinglish, Arabizi, Spanglish (156 items)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "1-4 (4 plain v1 seeds, 3 seeds for two specialists, 1 for three specialists, 2 joint seeds)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "A joint fine-tune on all rows keeps 120% and 116% (two seeds) of the four specialist gains, against 52% for the four-way weight average, 64% for TIES at its usual setting and 42% (with -9.0 points general accuracy) for the full-vector sum.",
+  "page": "2",
+  "quote": "Joint fine-tuning on all rows beats every merge: it keeps 120% [104, 162] and 116% [104, 149] of the four gains"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Averaging the four specialist vectors keeps about half of their gains, while adding the full vectors keeps less and costs 9 points of general accuracy.",
+   "page": "11",
+   "quote": "The four-way average (lambda = 0.25) keeps 52 [38, 64]% of the gains on average; adding the four full vectors (lambda = 1) keeps 42 [3, 63]%"
+  },
+  {
+   "claim": "TIES at its usual setting keeps more of the gains than plain averaging without losing general accuracy.",
+   "page": "2",
+   "quote": "TIES helps where the plain sum fails: at its usual setting (keep 20%, lambda 1) it keeps 64% [50, 76] with +1.5 [-0.3, +3.2] points of general accuracy"
+  },
+  {
+   "claim": "Random drop-and-rescale (DARE) does not repair the full-vector sum.",
+   "page": "24",
+   "quote": "At λ = 1 and p = 0.5, general accuracy changes by -9.6 points against v1 (plain sum: -9.0) and the mean gain kept is 44% (plain sum: 42%)."
+  },
+  {
+   "claim": "Prediction ensembles of the specialists keep 26% to 54% of the gains, no better than the weight average and at several forward passes per call.",
+   "page": "21",
+   "quote": "Averaging probabilities keeps 26% of the gains with v1 as a member, geometric averaging 36% at best, and choosing the most confident member 54%"
+  },
+  {
+   "claim": "The headline merges depend on which seed of the rename specialist is used.",
+   "page": "24",
+   "quote": "Across seeds the mean gain kept at λ = 0.25 spans 8 points and at λ = 1 it spans 23 points (Table 18)."
+  },
+  {
+   "claim": "Most merging theories, turned into numerical predictions before the runs, were refuted in this setting.",
+   "page": "26",
+   "quote": "Of the 10 predictions, 2 were confirmed (or partly), 7 were refuted and 1 cannot be tested with this collection."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All labels come from one LLM filtered by its own blind second pass; no human gold standard.",
+   "page": "28",
+   "quote": "All training and test labels were produced by one language model and filtered by its own blind second pass."
+  },
+  {
+   "text": "Data are synthetic, so results say nothing about real tickets or real prompt injections.",
+   "page": "29",
+   "quote": "none of the results here says anything about real tickets or real prompt injections."
+  },
+  {
+   "text": "About 156 models are reported with 95% intervals and no multiplicity correction; some best settings were picked on the test items.",
+   "page": "29",
+   "quote": "we report about 156 models with intervals at the 95% level and made no multiplicity correction."
+  }
+ ],
+ "failure_modes_found": [
+  "full-vector task-arithmetic sums lose ~9 points general accuracy and raise ECE to ~10%",
+  "merge outcomes are seed-sensitive (up to 23 points of gain kept)",
+  "probability-averaging ensembles outvote a skill only one member has",
+  "full-vector merges lose up to 7.7 points on code-mixed tickets",
+  "skill barrier on the v1-to-name-randomised interpolation line",
+  "moving only head/scorer/act head transfers none of the specialist skill",
+  "merged models are uncalibrated because v1's stored temperature is reused"
+ ],
+ "notes_for_review": "A careful empirical test of weight-merging recipes (soups, task arithmetic, TIES, DARE) on one non-autoregressive decision encoder (Laya), with joint fine-tuning and prediction ensembles as references; it does not compare Laya against generative LLMs or other decision models, so it says little about decision models versus LLMs. Evidence is internally strong (paired bootstraps, predictions written down before the second round with a time stamp in a project file, failed predictions reported), but rests on synthetic LLM-labelled data, one base model, few seeds, and some settings selected on test items. Minor inconsistencies: Section 18 mentions three shifts while two are reported, and the ensemble limitation describes only the plain mean although geometric and most-confident variants (added after the plain mean missed its threshold) were also run. Authors are at Intel; their relation to the Laya developers is not stated, and code is described as in the project directory without a public link."
+}

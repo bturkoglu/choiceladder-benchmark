@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2609.34227",
+ "title": "When Does Selection Replace Extraction? A Pre-Registered Test of Agent Memory with a Typed Decision Model",
+ "authors": [
+  "Rishabh Sharma",
+  "Rishika Lall"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "agents/tool gating (conversational agent memory retrieval and reranking)",
+ "tasks_benchmarks": [
+  "LoCoMo (five held-out conversations, 778 scored questions plus 209 adversarial; four further conversations, 610 questions, exploratory replication)",
+  "LongMemEval_S cleaned (registered 70-question sample; all 500 questions: 470 scored, 30 abstention)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At a tight matched budget on held-out LoCoMo, raw turns selected by one Jev call scored 77.0% against 77.5% for the LLM-extraction memory engram v2 (difference -0.5 points, one-sided 95% bound -3.0 against a -5 margin), at 3,061x lower write cost.",
+  "page": "6",
+  "quote": "Pass. At matched context (265 tokens; engram v2 251), raw turns with a single rerank call were non-inferior"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The gain from Jev reranking over cosine similarity shrinks as the context budget grows, from +17.4 points at k=3 to +1.5 at k=20 on LoCoMo.",
+   "page": "8",
+   "quote": "On LoCoMo it is +17.4 points at k=3 and +1.5 at k=20."
+  },
+  {
+   "claim": "At matched context Jev was non-inferior to a gpt-4o-mini listwise reranker (registered test S4).",
+   "page": "8",
+   "quote": "It was non-inferior to the LLM reranker (S4: difference −0.4 points, lower bound −2.0)."
+  },
+  {
+   "claim": "Jev reads about three times faster than the LLM reranker and about five times faster than the multi-call Jev-Mem graph traversal.",
+   "page": "11",
+   "quote": "Jev reads about 3.0× faster than the LLM reranker and 4.9× faster than Jev-Mem at k=3."
+  },
+  {
+   "claim": "The authors conclude the typed decision model added speed and cost savings at equal selection quality, not higher accuracy.",
+   "page": "13",
+   "quote": "it contributed speed and cost at equal selection quality, not higher accuracy."
+  },
+  {
+   "claim": "Reranking lowered correct abstention on adversarial questions compared with plain similarity search (63.6%).",
+   "page": "12",
+   "quote": "With Jev it was 54.1%, and with an LLM reranker 48.8%."
+  },
+  {
+   "claim": "The LLM judge's leniency interacted with answer style, so judge-human agreement should be reported per system.",
+   "page": "13",
+   "quote": "Memory benchmarks that compare systems with different answer styles should report judge–human agreement by system."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The blind human grader is the first author, who built the evaluated systems.",
+   "page": "13",
+   "quote": "The grader, the first author, built the systems evaluated;"
+  },
+  {
+   "text": "Extraction (engram v2) was not run on LongMemEval, so no claim about long histories follows.",
+   "page": "13",
+   "quote": "engram v2 was not run on LongMemEval, so no claim about extraction on long histories follows from this study."
+  },
+  {
+   "text": "Prompt injection through raw user turns into Jev's relevance question was not tested.",
+   "page": "13",
+   "quote": "We did not test adversarial content."
+  }
+ ],
+ "failure_modes_found": [
+  "temporal evidence dropped by the rerank (22.7% of temporal questions)",
+  "shortlist misses before the decision model sees the evidence (about 11.5% of questions)",
+  "lower correct abstention after reranking",
+  "read-path ceiling near 77.6% from threshold plus cosine floor",
+  "LLM judge leniency favouring short answers",
+  "possible prompt injection via raw turns (stated, not tested)"
+ ],
+ "notes_for_review": "A pre-registered non-inferiority study with held-out conversations, Holm-corrected secondary tests, a second answer model and a blind human audit; evaluation hygiene is unusually strong for this area. The decision model (closed Jev) is used as a one-call binary relevance scorer and matches a gpt-4o-mini reranker in accuracy while being faster and cheaper, but is not more accurate; at generous budgets the extraction system is better (82.4% vs 77.6%). The comparator engram v2 is the authors' own system and also uses Jev, the human grader built the systems, single runs at temperature 0 are used, and the paper is an unreviewed preprint drafted with Claude Code."
+}

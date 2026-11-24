@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2609.26758",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "option_order_or_wording",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [
+  "Typed Decisions",
+  "Open-Jev data"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

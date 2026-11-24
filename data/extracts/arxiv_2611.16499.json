@@ -1,0 +1,150 @@
+{
+ "key": "arxiv_2611.16499",
+ "title": "Recalibrating a Typed-Decision Model in an Afternoon: A Hands-On Recipe for Laya’s Confidence Scores",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Aliyas Ahmad Misri"
+ ],
+ "date": "2026-11-10",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya (released English checkpoint, 'base')",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya-multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya typed-decisions variant",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Maya-v1, Maya-multilingual and 30 checkpoints fine-tuned with Laya's trainer",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Laya (ModernBERT-large)"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary"
+ ],
+ "domain": "customer-support ticket triage (topic, urgency, hardware failure), sentiment, multilingual",
+ "tasks_benchmarks": [
+  "1,065-item synthetic LLM-labelled pool from seven sets",
+  "probe (mixed, 224 items)",
+  "sent_test (sentiment)",
+  "json_test (tickets as JSON)",
+  "hw_test (hardware failure triage)",
+  "many_test (12-way support topic)",
+  "ml_test (12 languages)",
+  "urg_test (urgency score)",
+  "six text perturbations (typos, case, truncation, tone stripped)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "10",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the released Laya checkpoint pooled ECE is 0.073 but bucket-macro ECE is 0.143; a cross-fitted per-bucket temperature brings macro-ECE to 0.073 (0.099 when a whole set is held out).",
+  "page": "23",
+  "quote": "On the released Laya checkpoint the pooled ECE is 0.073 but the bucket-macro ECE is 0.143, because the 12-option bucket is over-confident by +0.22, the three-to-five-option bucket under-confident by 0.05, and the two cancel."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A single global temperature makes calibration worse because the buckets need opposite corrections.",
+   "page": "13",
+   "quote": "one global temperature, fitted on all items, raises pooled ECE from 0.073 to 0.173 (macro-ECE 0.210)"
+  },
+  {
+   "claim": "A cross-fitted temperature per bucket roughly halves the bucket-macro ECE.",
+   "page": "13",
+   "quote": "A temperature per bucket brings macro-ECE to 0.073 (0.068-0.127) and pooled ECE to 0.039"
+  },
+  {
+   "claim": "Holding out a whole evaluation set gives a smaller improvement than random folds.",
+   "page": "15",
+   "quote": "On this split the macro-ECE of the base checkpoint goes from 0.143 to 0.099 (random folds: 0.073)"
+  },
+  {
+   "claim": "At a 10% target error, refit confidences and per-bucket cut-offs on published confidences give similar coverage, so most of the gain comes from separating buckets.",
+   "page": "16",
+   "quote": "The same rule on the refit confidences answers 46.3% at 10.5% error, and one cut-off per bucket on the published confidences answers 45.4% at 10.3%."
+  },
+  {
+   "claim": "The released config stores a 12-option temperature that the runtime clamps, so the stored table is not what runs.",
+   "page": "19",
+   "quote": "The base config stores 1 entry that the runtime does not apply as written: the choice:11+ value 0.1006 is clamped to 0.50."
+  },
+  {
+   "claim": "The per-bucket refit helps most of 33 checkpoints on random folds.",
+   "page": "22",
+   "quote": "The cross-fitted per-bucket temperature lowers bucket-macro ECE for 31 of 33 checkpoints and does not for 2 (ml_n25, ml_n50)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Data are synthetic and labels LLM-made, so accuracy is agreement with the teacher.",
+   "page": "23",
+   "quote": "The data are synthetic and the labels LLM-made. Accuracy here is agreement with the teacher, and calibration cannot correct a biased teacher [Sudjianto et al. 2026]."
+  },
+  {
+   "text": "Fit and test items share one generator and labelling model; no independent pool is held out.",
+   "page": "23",
+   "quote": "fit and test items come from the same generator, labelling model and bucket mix, and no pool from another source or date is held out"
+  },
+  {
+   "text": "Two option-count buckets are untested.",
+   "page": "23",
+   "quote": "No item in the pool has two, six to ten options, so choice:2 and choice:6-10 are untested."
+  }
+ ],
+ "failure_modes_found": [
+  "pooled ECE hides opposite per-bucket miscalibration",
+  "over-confidence in the 12-option bucket (+0.22 gap)",
+  "runtime clamp silently overrides stored temperature",
+  "retrained checkpoints store no per-bucket table and sit on the clamp ceiling",
+  "calibration and accuracy degrade under text perturbation (accuracy 68% to 50% under upper case)",
+  "confidently wrong answers that temperature scaling cannot reorder",
+  "isotonic map outputs exactly 0 or 1 on small buckets",
+  "Platt slope divergence without damping",
+  "lower accuracy than a TF-IDF plus logistic-regression baseline on several sets"
+ ],
+ "notes_for_review": "A tutorial applying standard post-hoc calibration (temperature, Platt, histogram, isotonic) per bucket to the non-autoregressive Laya model; the authors state no method is new. Evidence is careful for an in-pool study (cross-fitting, 10 fold seeds, bootstrap CIs, set-held-out check, binning and clean-label checks), but all 1,065 items are synthetic and labelled by one LLM, and the set-held-out gain is smaller (0.143 to 0.099; 21 of 33 checkpoints). On accuracy, a TF-IDF plus logistic-regression baseline beats the base Laya checkpoint on several sets (e.g. 88% vs 62.2% on hw_test) but beats the fine-tuned Maya-v1 on only 1 of 5 sets, hence 'mixed'. Cost is reported only as an abstention-cost model, not inference cost; authors are from Intel, not the Laya vendor."
+}

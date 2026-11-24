@@ -1,0 +1,217 @@
+{
+ "key": "arxiv_2609.24574",
+ "title": "Evaluating Decision Models for Text Annotation in Computational Social Science",
+ "authors": [
+  "Hazem Ibrahim",
+  "Yasir Zaki"
+ ],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Qwen3-0.6B-RLCD (open-weight RLCD decision model)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  },
+  {
+   "name": "Qwen3-0.6B base (no-training ablation, same constrained decoding)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  },
+  {
+   "name": "Verdict (OpenJev)",
+   "access": "open_weights",
+   "params": "0.15B",
+   "base_model": "ModernBERT/GLiClass"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Von",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "OpenDecision (NLI-0.4B)",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "ModernBERT-large-zeroshot-v2.0"
+  },
+  {
+   "name": "decider-0.8b",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "decider-2b",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "SemIf-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Bespoke-Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "computational social science text annotation",
+ "tasks_benchmarks": [
+  "Ziems et al. (2024) CSS suite, 18 closed-choice classification tasks, 7,977 items",
+  "Indian English dialect features",
+  "emotion (CARER)",
+  "figurative language (FLUTE)",
+  "implicit hate (Latent Hatred)",
+  "humor (Reddit)",
+  "ideology (IBC, utterance)",
+  "misinformation (MRF)",
+  "persuasion (RAOP, utterance)",
+  "stance (SemEval-2016)",
+  "semantic change (TempoWiC)",
+  "discourse acts",
+  "empathy (TalkLife)",
+  "persuasion strategies (conversation)",
+  "power (Wikipedia corpus)",
+  "toxicity prediction (Conversations Gone Awry)",
+  "politeness (Wikipedia)",
+  "media ideology (document)",
+  "character tropes (document)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev trails the per-task best LLM on 14 of 15 evaluation tasks by a median 11.6 macro-F1 points, at a median 44 times lower measured cost.",
+  "page": "1",
+  "quote": "The decision model trails the per-task best LLM on 14 of 15 evaluation tasks, with a median deficit of 11.6 macro-F1 points, at a median 44 times lower measured cost."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Jev's native calibration (median ECE 0.157) beats the verbalized confidence of 16 of 19 LLM baselines but not the three frontier Claude models.",
+   "page": "7",
+   "quote": "Jev’s median expected calibration error over the evaluation tasks is 0.157 (95 percent task-level bootstrap CI [0.108, 0.233]), lower than the verbalized-confidence error of 16 of the 19 LLM baselines"
+  },
+  {
+   "claim": "On the empathy task Jev is confident on most items while performing at the base rate.",
+   "page": "12",
+   "quote": "The clearest failure is the empathy task, where 78 percent of items receive confidence of at least 0.9 and their accuracy is 0.383 against a full-task base rate of 0.371."
+  },
+  {
+   "claim": "Contrary to the pre-registered prediction, Jev is best calibrated on the Indian English dialect task.",
+   "page": "10",
+   "quote": "Jev’s calibration error on the dialect task is 0.063, against a median of 0.157 over the other seven utterance-family tasks, and it is the lowest of all 22 models on that task"
+  },
+  {
+   "claim": "A confidence cascade from Jev to Gemini 3.8 Flash nearly matches Gemini alone at about half the cost.",
+   "page": "13",
+   "quote": "at the 0.8 threshold the median task reaches 0.674 against 0.678 for Gemini alone, at 56 percent of its cost."
+  },
+  {
+   "claim": "RLCD training improves the 0.6B model over its untrained base under identical decoding, but both stay far below Jev.",
+   "page": "7",
+   "quote": "RLCD training raises the 0.6B model’s median macro-F1 from 0.278 to 0.361 for the identical base model under identical constrained decoding, though both remain far below Jev’s 0.581."
+  },
+  {
+   "claim": "The typed interface produced no invalid answers across all decision-model calls.",
+   "page": "13",
+   "quote": "the typed interface eliminated parsing failures, with zero invalid answers across the 23,703 decision-model calls of the main evaluation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Benchmarks are public and predate the evaluated models, so contamination cannot be excluded and results do not show generalization to unseen annotation problems.",
+   "page": "14",
+   "quote": "our results measure performance on established CSS benchmarks rather than generalization to genuinely unseen annotation problems."
+  },
+  {
+   "text": "The headline evaluation covers one vendor's model at one point in time.",
+   "page": "14",
+   "quote": "the headline evaluation covers a single vendor’s model at one point in time"
+  },
+  {
+   "text": "Simple post-hoc temperature scaling lets several cheap LLMs overtake the decision model on calibration, so the native-calibration advantage may not survive minimal tuning.",
+   "page": "14",
+   "quote": "a scalar temperature fit on the three pilot tasks moves several inexpensive LLMs ahead of the decision model on evaluation-task calibration"
+  }
+ ],
+ "failure_modes_found": [
+  "high confidence with near-chance accuracy on a hard construct (empathy)",
+  "calibration does not transfer across constructs; per-construct validation needed",
+  "confident-subset accuracy below 0.85 target on conversation-level tasks",
+  "frontier verbalized confidence better calibrated than native decision-model distribution",
+  "small open decision models have near-zero coverage at high confidence and little ranking value",
+  "open decision models cannot handle the 114-option tropes task (answer-slot limits)",
+  "native-calibration advantage erased by simple temperature scaling of competitors"
+ ],
+ "notes_for_review": "Pre-registered (AsPredicted #312,511) mirror of Ziems et al. on 15 evaluation plus 3 pilot CSS tasks, with paired-bootstrap CIs and BH-FDR control; all three pre-registered hypotheses about Jev's confidence were unsupported, and the authors report this plainly. Evidence is fairly strong for an independent (non-vendor) arXiv preprint, but each model is run once, the per-task best LLM is an oracle comparator, and the eleven open decision systems were added after pre-registration. The only wording test is a robustness check of the appended confidence line on LLM baselines (median +0.2 accuracy points); no option-order test was done. Main practical finding: Jev is a cheap first stage in a cascade ($0.027 per 1,000 items), not a replacement for frontier LLMs."
+}

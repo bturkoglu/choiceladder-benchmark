@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2610.38623",
+ "results": [
+  {
+   "model": "JevK5-2B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_raw_vs_described_choice",
+   "value": 0.0917,
+   "page": "6",
+   "quote": "JevK5-2B 0.0917 0.4386 0.4716"
+  },
+  {
+   "model": "JevK5-2B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_raw_choice_vs_noul",
+   "value": 0.4386,
+   "page": "6",
+   "quote": "JevK5-2B 0.0917 0.4386 0.4716"
+  },
+  {
+   "model": "JevK5-2B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_described_choice_vs_noul",
+   "value": 0.4716,
+   "page": "6",
+   "quote": "JevK5-2B 0.0917 0.4386 0.4716"
+  },
+  {
+   "model": "JevK5-4B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_raw_vs_described_choice",
+   "value": 0.1013,
+   "page": "6",
+   "quote": "JevK5-4B 0.1013 0.2405 0.2694"
+  },
+  {
+   "model": "JevK5-4B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_raw_choice_vs_noul",
+   "value": 0.2405,
+   "page": "6",
+   "quote": "JevK5-4B 0.1013 0.2405 0.2694"
+  },
+  {
+   "model": "JevK5-4B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_described_choice_vs_noul",
+   "value": 0.2694,
+   "page": "6",
+   "quote": "JevK5-4B 0.1013 0.2405 0.2694"
+  },
+  {
+   "model": "JevK5-9B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_raw_vs_described_choice",
+   "value": 0.0439,
+   "page": "6",
+   "quote": "JevK5-9B 0.0439 0.2227 0.2450"
+  },
+  {
+   "model": "JevK5-9B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_raw_choice_vs_noul",
+   "value": 0.2227,
+   "page": "6",
+   "quote": "JevK5-9B 0.0439 0.2227 0.2450"
+  },
+  {
+   "model": "JevK5-9B",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV calibration split, 6,000 samples",
+   "setting": "zero_shot",
+   "metric": "other:total_variation_described_choice_vs_noul",
+   "value": 0.245,
+   "page": "6",
+   "quote": "JevK5-9B 0.0439 0.2227 0.2450"
+  },
+  {
+   "model": "JevK5 (size not stated)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV test split (held-out domain, LODO)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 84.9,
+   "page": "2",
+   "quote": "improves accuracy on raw labels from 84.90% to 87.42% (+2.52%)."
+  },
+  {
+   "model": "JevK5 + CPRC (Cross-Primitive Residual Calibrator; backbone size not stated)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "AG News",
+   "subset": "PrimaCons Axis IV test split (held-out domain, LODO)",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 87.42,
+   "page": "2",
+   "quote": "improves accuracy on raw labels from 84.90% to 87.42% (+2.52%)."
+  }
+ ]
+}

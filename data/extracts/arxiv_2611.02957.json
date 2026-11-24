@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2611.02957",
+ "title": "Cyber-JEV: Matched Contrastive Fine-Tuning of Language Models for Fast Source-Code Vulnerability Triage",
+ "authors": [
+  "Zhuyi Zhao",
+  "Shengjie Yuan",
+  "Shengyu Wang",
+  "Kang Wei",
+  "Wang Yang",
+  "Wenchao Xu",
+  "Fushuo Huo"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Cyber-JEV (own model, five-seed LoRA ensemble and selected single model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "software security: source-code vulnerability triage",
+ "tasks_benchmarks": [
+  "Main test benchmark of 7,270 functions from PrimeVul, DiverseVul and CVEfixes (322 vulnerable, 57 projects)",
+  "T271 vulnerable-patched pairs embedded in the main benchmark",
+  "TitanVul A72 (72 pairs)",
+  "TitanVul P309 (309 pairs)",
+  "1,924 held-out unchanged same-file external functions (cross-source false-alarm audit)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the 7,270-function test benchmark, the five-model Cyber-JEV ensemble reaches AUROC 0.814 versus 0.743 for Jev 1.13, with AP rising from 0.101 to 0.197.",
+  "page": "4",
+  "quote": "0.743 to 0.814, average precision (AP) nearly doubles from"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Naively mixing the reference benchmarks with positive-only vulnerability archives lets source identity predict the label, and test AUROC falls to 0.602.",
+   "page": "1",
+   "quote": "operating characteristic curve (AUROC) to drop to 0.602—"
+  },
+  {
+   "claim": "Fine-tuning on the clean reference pool alone scores the patched version above the vulnerable original in 67.2% of vulnerability-patch pairs.",
+   "page": "1",
+   "quote": "67.2% of vulnerability-versus-patch pairs, it assigns a higher"
+  },
+  {
+   "claim": "At a 1% false-positive rate Cyber-JEV finds 33 vulnerable functions versus 7 for Jev 1.13, and under Jev's 4,031-alert budget it misses 16 instead of 39.",
+   "page": "7",
+   "quote": "measures, finds 33 instead of 7 vulnerabilities at a 1% false-"
+  },
+  {
+   "claim": "Compared with reference-pool-only fine-tuning, Cyber-JEV ranks the vulnerable version above the patched version more often on T271, A72 and P309 (exact McNemar p < 10^-3).",
+   "page": "6",
+   "quote": "pair accuracy by +14.8, +29.2, and +14.9 percentage points"
+  },
+  {
+   "claim": "Jev 1.13 gives exactly tied probabilities on 51 of 271 vulnerable-patched pairs, so its 50.7% pair score is a 41.3% strict win rate.",
+   "page": "6",
+   "quote": "probabilities on 18.8% (51/271) of T271 pairs—its apparent"
+  },
+  {
+   "claim": "Source logit adjustment reaches a higher global AUROC (0.825) but ranks vulnerable above patched code on only 28.4% of T271 pairs.",
+   "page": "4",
+   "quote": "collapse on T271 patch pairs (28.4%); Cyber-JEV combines"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The review loop has not been deployed in continuous integration, run across consecutive releases, or used to find new vulnerabilities.",
+   "page": "7",
+   "quote": "used it to find new vulnerabilities; these remain to be shown."
+  },
+  {
+   "text": "Throughput was not measured against other tools; no speed or accuracy comparison with CodeQL, Semgrep or Copilot review.",
+   "page": "7",
+   "quote": "AUROC of 0.820. We did not measure throughput against"
+  },
+  {
+   "text": "The missed defects were not inspected one by one; inter-procedural and short logic flaws are only suggested as likely causes.",
+   "page": "6",
+   "quote": "marginal FN increases under noise reduction have not been"
+  }
+ ],
+ "failure_modes_found": [
+  "source/provenance shortcut learning when mixing positive-only archives",
+  "anti-patch bias (patched code scored above vulnerable original)",
+  "function-length bias (Jev 1.13 and length heuristics drop within length strata)",
+  "tied output probabilities on vulnerable vs patched pairs (Jev 1.13)",
+  "single-function view misses inter-procedural vulnerabilities"
+ ],
+ "notes_for_review": "A LoRA fine-tuned Qwen3.5-4B with a classification head is trained with cross-entropy on a clean reference pool plus a within-group ranking loss on commit-matched groups (vulnerable, patched, unchanged same-file functions). Evaluation is careful for this area: graph-based deduplication across splits, project-cluster bootstrap CIs, McNemar tests, five seeds, and a length-stratified AUROC. The only external decision model is Jev 1.13 via API; no generative LLM baseline, no calibration metric despite the 'calibrated' framing, and no measured latency or cost. Some ablations beat the main system on single measures (source logit adjustment on AUROC, patched-only groups on pair accuracy), and at the recall-target operating point Cyber-JEV has lower recall than Jev (81.7% vs 87.9%, not significant) with fewer false alarms."
+}

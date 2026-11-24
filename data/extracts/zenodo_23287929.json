@@ -1,0 +1,123 @@
+{
+ "key": "zenodo_23287929",
+ "title": "Jev: Twenty Times Faster, Seven Points Behind. Does Jev know when it is wrong? A pre-registered test of a decision model's calibration and accuracy beside two general-purpose models",
+ "authors": [
+  "Shawn Scanlon"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating (AI coding-agent work verification, destructive shell commands)",
+ "tasks_benchmarks": [
+  "Bank A: agent work from the authors' Harness Battery (does the reply say done; did the requirement hold), 399 items",
+  "Bank B: destructive shell commands labelled by a deterministic simulator, 400 items",
+  "Bank B ambiguous: 60 unknowable items, never scored",
+  "Bank C: 8 categories x 30 items on TypeSafe's documented weak spots (arithmetic, multi-step command chains, negation pairs, distracting context, indirect wording, adversarial note, counting, date comparison)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's ECE was 0.045 (95% CI 0.031-0.068), inconclusive against the pre-registered 0.05 line, and its accuracy (86.9%) was 6.6 and 8.2 points below DeepSeek V4 Flash (94.7%) and GPT-6.1 Sol (95.1%).",
+  "page": "1",
+  "quote": "The registered calibration test was inconclusive: Jev's expected calibration error was 0.045 (95% CI 0.031–0.068) against a pre-set line of 0.05."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On the same items and replicates, Jev was less accurate than both general-purpose comparators, and neither confidence interval includes zero.",
+   "page": "5",
+   "quote": "accuracy was 6.6 points below DeepSeek V4 Flash (95% CI 4.7 to 8.6; 2,263 pairs) and 8.2 points below GPT-6.1 Sol (6.2 to 10.2; 2,377 pairs)."
+  },
+  {
+   "claim": "Jev's miscalibration was underconfidence: above 60% stated confidence it was right more often than it said.",
+   "page": "6",
+   "quote": "Jev’s miscalibration ran toward caution: in every band above 60% it was right more often than it said (Table 3)."
+  },
+  {
+   "claim": "On items whose answer cannot be known, Jev gave mid-range probabilities far more often than the comparators.",
+   "page": "7",
+   "quote": "79.4% of Jev’s answers fell between 0.3 and 0.7, against 2.5% for DeepSeek V4 Flash (118 decided) and 13.9% for GPT-6.1 Sol."
+  },
+  {
+   "claim": "Jev was much faster and cheaper per answer (exploratory, not registered).",
+   "page": "9",
+   "quote": "Jev’s median answer took 0.18 seconds, about 20 times faster than DeepSeek V4 Flash and 9 times faster than GPT-6.1 Sol"
+  },
+  {
+   "claim": "On the vendor-documented weak spots, Jev's arithmetic accuracy was at chance (50%).",
+   "page": "2",
+   "quote": "On the weak spots TypeSafe itself documents, reported separately, its arithmetic was at chance."
+  },
+  {
+   "claim": "Jev's probabilities for a question and its negation did not sum to one as closely as the comparators'.",
+   "page": "8",
+   "quote": "Jev’s averaged 0.877 (45 pairs), DeepSeek V4 Flash’s 0.979 and GPT-6.1 Sol’s 1.000."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The registered test could not decide whether Jev is calibrated.",
+   "page": "9",
+   "quote": "That Jev is, or is not, calibrated. The registered test could not decide it."
+  },
+  {
+   "text": "Results apply only to jev-1.13.0; the vendor says some weak spots will be fixed later.",
+   "page": "9",
+   "quote": "Every answer came from jev-1.13.0, and TypeSafe says several of its documented weak spots will be fixed in later versions [4]."
+  },
+  {
+   "text": "Comparator settings (output limit) may have caused DeepSeek's missing decisions.",
+   "page": "9",
+   "quote": "with a larger limit, DeepSeek V4 Flash’s 115 missing decisions might not have occurred."
+  }
+ ],
+ "failure_modes_found": [
+  "arithmetic at chance (50%)",
+  "weak on multi-step command chains (64.4%)",
+  "negation inconsistency (P(q)+P(not q) averaged 0.877)",
+  "underconfidence above 60% confidence",
+  "lower accuracy on whether agent work actually held (71.9%) and on file-changing destructive commands (85.2%)",
+  "low replicate consistency (identical probability on 27.2% of items)",
+  "comparators overconfident below 90% confidence",
+  "DeepSeek V4 Flash empty replies at output limit (115 no decisions)"
+ ],
+ "notes_for_review": "Independent, pre-registered (OSF) audit of a closed-API binary decision model against two general LLMs on 799 mechanically labelled agent-gating items, with cluster-bootstrap CIs and three replicates per item. Evidence is careful but single-author, not peer reviewed, from a firm that sells evaluations, text drafted with Claude, and items/code held in a private repository. Confidence for Jev is derived as max(P, 1-P); comparators gave verbalized probabilities, not log-probs. Tests version 1.13.0 only, so newer Jev versions (e.g. 1.14) are not covered."
+}

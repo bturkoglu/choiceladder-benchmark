@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2609.27678",
+ "title": "Same Scores, Different Decisions: Evaluating JEV and Language Models for Legal Document Understanding",
+ "authors": [
+  "Fan Zhang",
+  "Yankai Chen",
+  "Zhuohan Xie",
+  "Yixi Zhou",
+  "Sijia Peng",
+  "Lei Fan",
+  "Xinhua Ji",
+  "Cunyuan Zheng",
+  "Huangyong Shan",
+  "Philip S. Yu",
+  "Xue Liu",
+  "Yu Chen",
+  "Preslav Nakov",
+  "Songwei He"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "legal",
+ "tasks_benchmarks": [
+  "ContractNLI (classification component; official test split, 123 contracts, 2,091 judgments)",
+  "ContractNLI development split (grouping, visibility, repetition controls)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the 123-contract ContractNLI test baseline Jev reached 77.38% accuracy at $0.000228 per contract and 1.24 s median time, the cheapest and fastest, but all seven hosted LLMs scored higher (best: Gemini-3.1-Pro-Preview 83.21%; Gemini-3.5-Flash +5.16 points at about six times the cost).",
+  "page": "9",
+  "quote": "Jev achieves 77.38% baseline accuracy at $0.000228 per contract. All seven hosted language-model comparators have higher point estimates."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Across ten models and three request contrasts, corrections and regressions often offset each other, so unchanged aggregate accuracy can hide changed decisions.",
+   "page": "5",
+   "quote": "Corrections and regressions coexist in 22 of the 30 model–contrast comparisons."
+  },
+  {
+   "claim": "Jev showed no answer changes when the requested question-key order was changed.",
+   "page": "5",
+   "quote": "Jev shows no C–D changes under its native question-key intervention."
+  },
+  {
+   "claim": "On the additional 93 targets Jev gave the same answer most often, but its unanimous answers were least often correct (67/84 vs 70/76 for Sonnet).",
+   "page": "7",
+   "quote": "Jev has the largest number of unanimous targets, yet the lowest correct fraction within that set."
+  },
+  {
+   "claim": "Most of Jev's errors are repeated identical wrong labels that majority voting cannot fix.",
+   "page": "8",
+   "quote": "These targets account for 73.91% of Jev’s wrong or invalid response slots, compared with 61.11% for Gemini-3.5-Flash, 43.05% for Terra, and 42.11% for Sonnet."
+  },
+  {
+   "claim": "Jev has a distinct class error profile: strong on contradictions, weak on not-mentioned targets.",
+   "page": "8",
+   "quote": "Jev scores 92.31% on contradictions but 59.52% on not-mentioned targets."
+  },
+  {
+   "claim": "Three-call majority voting over recorded answers did not establish an accuracy gain for any of the four models, and the speed ranking depends on how many labels are requested.",
+   "page": "8",
+   "quote": "these recorded repetitions do not establish that extra calls improve target accuracy."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only ContractNLI classification is covered; evidence spans, human performance, other legal tasks and training-data exposure are not evaluated.",
+   "page": "12",
+   "quote": "Evidence-span extraction, human performance, other legal tasks, and possible training-data exposure remain outside this evaluation."
+  },
+  {
+   "text": "The equal-call control uses only 30 independent targets, so small differences are uncertain.",
+   "page": "12",
+   "quote": "The equal-call control has 30 independent targets, making small differences uncertain."
+  },
+  {
+   "text": "Some model selections were made after inspecting initial results.",
+   "page": "12",
+   "quote": "The three added models and four follow-up configurations were selected after initial results were inspected."
+  }
+ ],
+ "failure_modes_found": [
+  "persistent identical wrong labels (Jev especially, mostly on not-mentioned gold labels)",
+  "class-specific weakness of Jev on not-mentioned judgments",
+  "answer changes when other hypotheses become visible (LLMs and Jev)",
+  "requested output-order sensitivity in LLMs (e.g. Claude-Haiku-4.5 -10 net correct C to D)",
+  "variation under identical repeated requests",
+  "requested JSON order ignored (GPT-5.6-Terra returns lexicographic keys)",
+  "generation-budget truncation in reasoning-enabled Qwen models",
+  "Jev accuracy declines with contract length (81.18% shortest third to 69.62% longest)"
+ ],
+ "notes_for_review": "Careful third-party evaluation of Jev-1.13.0 against nine LLMs on ContractNLI with repeated requests, paired contract-level bootstrap intervals, an equal-call control and full cost/latency accounting. Jev is the cheapest and fastest for joint 17-label prediction and very stable across repeats and question-key order, but less accurate than every hosted LLM and more prone to repeated wrong answers. Jev's order intervention (native question keys) is not the same manipulation as the LLMs' JSON output order, so order-sensitivity comparisons are not like-for-like. Preprint with no explicit code link; supplied text is cut off mid-Appendix R (page 43)."
+}

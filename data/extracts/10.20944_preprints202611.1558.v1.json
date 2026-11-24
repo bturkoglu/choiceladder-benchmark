@@ -1,0 +1,126 @@
+{
+ "key": "10.20944_preprints202611.1558.v1",
+ "title": "Similarity-Augmented System-One Decision Models for Patient Triage: A Framework Unifying Fast Probabilistic Decision Models and Patient Similarity Networks",
+ "authors": [
+  "Annamaria Defilippo",
+  "Pierangelo Veltri",
+  "Patrizia Vizza",
+  "Pietro Hiram Guzzi"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "OpenJev 0.1 serving DiffusionGemma-26B-A4B (4-bit MLX)",
+   "access": "open_weights",
+   "params": "26B (A4B, MoE)",
+   "base_model": "DiffusionGemma-26B-A4B"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical (emergency department triage)",
+ "tasks_benchmarks": [
+  "iatriage / Kaggle Patient Priority Classification cohort (binary red-triage outcome, 6,552 encounters, prevalence 1.8%)",
+  "synthetic triage cohort (pipeline testing only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot the decision model was at or below chance on most configurations (AUROC 0.397-0.474 with all 16 features); with the kNN neighborhood block injected into the state it reached AUROC 0.915, matching but not exceeding the kNN prior (0.932), and the GraphSAGE arm (0.984) was best overall.",
+  "page": "12",
+  "quote": "Across all four full-cohort configurations the augmented arm never fell below 0.785 and reached 0.915 under semantic encoding (AUPRC 0.216), statistically indistinguishable from the kNN prior itself (0.932)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The zero-shot admission readout of the same frozen model changes sign depending on state configuration.",
+   "page": "12",
+   "quote": "The same frozen model, asked the same admission question about the same patients, is informative in one configuration (0.653), anti-informative in another (0.397, 95% CI excluding 0.5 on the wrong side), and chance-level in a third (0.474)."
+  },
+  {
+   "claim": "Asking several questions in one jointly denoised request contaminates the answers: the admission question loses its signal inside a three-question panel.",
+   "page": "12",
+   "quote": "the admission question drops from 0.638 asked alone to 0.401 inside the three-question panel — identical states, identical question text"
+  },
+  {
+   "claim": "Writing categorical fields as semantic strings instead of integer codes removes the anti-informative behavior.",
+   "page": "12",
+   "quote": "switching the two restored categorical fields from codes to semantic strings moved the full-state readout from 0.360 to 0.531"
+  },
+  {
+   "claim": "An echo-control ablation shows the augmented model actually reads the neighborhood block content.",
+   "page": "12",
+   "quote": "reassigning each patient a random wrong neighborhood block collapses the augmented arm from 0.889 to 0.368 in the panel configuration"
+  },
+  {
+   "claim": "Log-odds fusion drops the decision-model weight to about zero and adds no discrimination over the similarity prior.",
+   "page": "14",
+   "quote": "on this cohort the fusion adds nothing over the prior, and the borderline tie-breaking trend of Section 3.2 should not be read as headroom."
+  },
+  {
+   "claim": "Fusing GraphSAGE with a decision-model probability improved calibration at unchanged AUROC (but the decision-model component here was a heuristic backend, not the real model).",
+   "page": "13",
+   "quote": "reduced ECE from 0.028 to 0.007 and Brier score from 0.024 to 0.010"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Zero-shot instabilities come from one backend model and are not claimed to generalize.",
+   "page": "14",
+   "quote": "the zero-shot instabilities are a property of one open backend model (DiffusionGemma-26B via OpenJev 0.1), and we do not claim they generalize to other System-One models or other outcomes."
+  },
+  {
+   "text": "Single public cohort, low prevalence, binary outcome reduced from four levels, single random split.",
+   "page": "15",
+   "quote": "the reported results come from a single public cohort with a low positive prevalence and a four-level target reduced to a binary red-triage outcome"
+  },
+  {
+   "text": "Calibration results for the fusion are not temporally validated.",
+   "page": "15",
+   "quote": "the calibration results are in-sample for the fusion weight (fit on the tuning split, evaluated on the test split)"
+  }
+ ],
+ "failure_modes_found": [
+  "sign-unstable zero-shot probability readout",
+  "cross-question contamination from jointly denoised answer slots",
+  "sensitivity to integer-coded vs semantic categorical encoding",
+  "question-phrasing sensitivity producing anti-informative answers",
+  "miscalibration under multi-question panel (ECE 0.760, probabilities saturating near 1.0)",
+  "read noise on uncertain slots (singleton AUROC varying by up to 0.3 between identical runs)",
+  "silently plausible metrics hiding failures in single-run evaluations"
+ ],
+ "notes_for_review": "Useful mainly as a careful negative result on a single-pass (diffusion) decision model: the zero-shot readout is unstable in sign across encoding, phrasing, and question-panel composition, and these failures were only visible through ablations. The decision model never beats the kNN prior or the authors' own GNN arm; the augmented arm appears to mostly reproduce the injected neighbor admission rate, and the Table 1 calibration gain used a heuristic backend, not the real model. Evidence is thin (one cohort, 1.8% prevalence, single split, preprint with placeholder repository URL and 'available upon request' data statement, placeholder authors in the MedJev reference). The dataset is a Kaggle cohort with mostly cardiometabolic features, not real ED triage data."
+}

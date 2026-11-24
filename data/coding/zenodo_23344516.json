@@ -1,0 +1,16 @@
+{
+ "key": "zenodo_23344516",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "judge_evaluator",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

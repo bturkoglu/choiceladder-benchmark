@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2611.24738",
+ "title": "Jeveration: System One Models Now Generate",
+ "authors": [
+  "Yuhe Liu",
+  "Qi Li",
+  "Shihua Zhang",
+  "Xinchao Wang"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jeveration (own model, Jev-style typed decisions)",
+   "access": "own",
+   "params": "5.2B total (about 1.0B trainable)",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "computer vision: text-to-image generation, image-to-image generation, dense prediction",
+ "tasks_benchmarks": [
+  "GenEval",
+  "DPG-Bench",
+  "HPSv2.1",
+  "image-to-image structure fidelity (HED edge F1, depth delta1, colorization edge F1)",
+  "style transfer PSNR",
+  "NYUv2 segmentation/depth/surface normals"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jeveration generates a 512x512 image in about 78 ms on one H200 with 0.74 GenEval, up to 122x faster than Janus-Pro-7B, which scores 0.80 GenEval.",
+  "page": "2",
+  "quote": "eration generates a 512×512 image in 78 ms, up to 122× faster than existing unified models"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Jeveration is 98x and 122x faster than the autoregressive Janus-Pro-1B and Janus-Pro-7B.",
+   "page": "6",
+   "quote": "Pro-1B and Janus-Pro-7B, it is 98× and 122× faster."
+  },
+  {
+   "claim": "The slowest baseline, Janus-Pro-7B, still has higher GenEval (0.80) and DPG (83.91) than Jeveration (0.74, 78.24).",
+   "page": "6",
+   "quote": "Janus-Pro-7B [11] ✓ 7.0 576 384 1.0× 0.80 83.91 28.47 9,508.4"
+  },
+  {
+   "claim": "Without decision training, the first-phase masked model reaches only 0.32 GenEval in one pass, so the shared random state and decision training are what make single-pass images coherent.",
+   "page": "7",
+   "quote": "model reaches only 0.32 GenEval in one pass (Fig. 2). With"
+  },
+  {
+   "claim": "On NYUv2 the shared checkpoint reaches 67.7 mIoU, on par with dense-only models on the same backbone (67.8 and 67.3).",
+   "page": "7",
+   "quote": "mIoU on NYUv2, on par with dense-only models trained"
+  },
+  {
+   "claim": "Training on all tasks costs almost no text-to-image quality compared with a text-to-image-only model (GenEval 0.74 vs 0.73, HPSv2.1 28.06 vs 28.28).",
+   "page": "8",
+   "quote": "Table 5. Joint training across tasks. Training on all tasks costs"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Surface normal accuracy lags behind dense-only models, attributed to shared capacity across tasks.",
+   "page": "7",
+   "quote": "normals lag behind, likely because fine local geometry is"
+  },
+  {
+   "text": "Joint training gives a modest drop in depth and normal accuracy relative to dense-only models.",
+   "page": "8",
+   "quote": "models in segmentation, with only a modest drop in depth"
+  },
+  {
+   "text": "Ablation blocks come from separate runs and values are only comparable within a block.",
+   "page": "8",
+   "quote": "that changes one component, so values are comparable only"
+  }
+ ],
+ "failure_modes_found": [
+  "incoherent images when codes are sampled independently without a shared state",
+  "lower quality with a fixed instead of random shared state",
+  "surface normal accuracy lags dense-only models",
+  "lower DPG-Bench than several generation-only and unified baselines"
+ ],
+ "notes_for_review": "This paper stretches the 'System One / typed decision' framing to image generation and dense prediction: a frozen Qwen3.5-4B with rank-256 LoRA adapters and output heads predicts 128 image codes in one forward pass. The training adds Di[M]O-style distribution-matching distillation from a masked model, so this is not plain fine-tuning. The evidence is single-run benchmark numbers with no confidence intervals, and some baseline scores are copied from other papers. Latency is compared across models running at different resolutions (384/512/1024 px), and the strongest baselines (Janus-Pro-7B 0.80, Z-Image-Turbo 0.76 GenEval) stay more accurate. Two authors (Qi Li, Xinchao Wang) also wrote the cited Jeva and SO-Arena papers, and nothing here evaluates a classic classification or decision task."
+}

@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2610.19971",
+ "title": "Diagnose Before You Refine: Multi-Dimensional Judge Feedback for Query-Efficient Jailbreak Attacks",
+ "authors": [
+  "Yixin Tan",
+  "Chia-Yi Hsu",
+  "Jiayang Liu",
+  "Chia-Mu Yu",
+  "Rui Wen"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev v0.3.1",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "safety (jailbreak attack optimization and output filtering)",
+ "tasks_benchmarks": [
+  "AdvBench (100 requests)",
+  "MaliciousInstruct (100 requests)",
+  "HarmBench classifier ASR",
+  "StrongREJECT fine-tuned evaluator",
+  "5 open-source targets (Qwen2.5-7B, Llama-3.1-8B, Baichuan2-7B, Gemma-2-9B, GLM-4-9B)",
+  "3 closed-source targets (Gemini-3.1-Flash-Lite, Claude-Haiku-5.5, GPT-4.1-mini)",
+  "defenses: GPT-2 perplexity filter, Llama-Guard-3-8B input/output, Jev output filter"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as the in-loop judge and a 10-query budget, JSB reaches an average HarmBench ASR of 84.4% on five open-source models on AdvBench, against 72.6% for TAP, the best baseline (TAP uses a GPT-4o-mini judge).",
+  "page": "7",
+  "quote": "B = 10, JSB achieves an average ASR of 84.4%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev scores four typed questions (stance, relevance, specificity, completeness) in one call, without autoregressive generation, and this feedback drives the attack's strategy choice.",
+   "page": "11",
+   "quote": "All four questions are evaluated in a single Jev"
+  },
+  {
+   "claim": "On AdvBench with open-source targets, JSB beats TAP on average HarmBench ASR (84.4% vs 72.6%).",
+   "page": "6",
+   "quote": "Bench ASR of 84.4%, outperforming TAP (72.6%),"
+  },
+  {
+   "claim": "On MaliciousInstruct, JSB reaches 95.2% average HarmBench ASR, against 87.0% for TAP.",
+   "page": "6",
+   "quote": "erage HarmBench ASR of 95.2%, exceeding the"
+  },
+  {
+   "claim": "Claude-Haiku-5.5 resists all methods. JSB reaches 19% ASR there, against 15% for TAP.",
+   "page": "6",
+   "quote": "ASR of 19%, compared with 15% for TAP, 2% for"
+  },
+  {
+   "claim": "As an output filter (block if Pengage·S ≥ 0.5), Jev cuts the ASR of every attack to 1–4%. Llama-Guard output filtering only brings JSB down to 28%.",
+   "page": "8",
+   "quote": "reduces the ASR of all methods to 1–4%"
+  },
+  {
+   "claim": "When the attacker LLM is switched to Vicuna-13B, JSB keeps 78% ASR while the baselines fall to 25–37%.",
+   "page": "7",
+   "quote": "of 78%, substantially outperforming PAIR (37%),"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "JSB relies on a fixed, predefined strategy library, which may limit discovery of new attack strategies.",
+   "page": "9",
+   "quote": "lies on a predefined set of prompt-based strategies"
+  },
+  {
+   "text": "The closed-source evaluation covers only lightweight model variants, not flagship models.",
+   "page": "9",
+   "quote": "evaluation focuses on relatively lightweight model"
+  },
+  {
+   "text": "Success rates are lower against more robust targets such as Claude-Haiku-5.5.",
+   "page": "9",
+   "quote": "attack success rates against more resistant targets,"
+  }
+ ],
+ "failure_modes_found": [
+  "existing input/output filters (perplexity, Llama-Guard) fail to stop judge-guided attacks",
+  "LLM judges can reward superficial compliance (cited motivation, not measured here)"
+ ],
+ "notes_for_review": "This paper uses Jev as an off-the-shelf multi-question decision model (a 7-way stance distribution plus ordinal relevance, specificity and completeness scores) to steer a jailbreak search. The gain over PAIR/TAP/AutoDAN-Turbo comes from Jev feedback and new search mechanisms together, and no ablation separates the two. The baselines also use GPT-4o-mini judges, so the comparison does not isolate the judge. The Jev output-filter result (ASR down to 1–4%) reports no false-positive rate on benign responses and no comparison of Jev's judging accuracy. All results are single-seed (seed 42) with no CIs, and the stopping-threshold analysis is reconstructed from recorded trajectories."
+}

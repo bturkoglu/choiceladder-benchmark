@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2609.31142",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "adversarial_attack",
+  "prompt_injection_hijack",
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [
+  "JevAdvBench"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

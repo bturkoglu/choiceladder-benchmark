@@ -1,0 +1,174 @@
+{
+ "key": "arxiv_2610.00346",
+ "title": "Benchmarking System One decision models against trained classifiers and language models for automated decision gates",
+ "authors": [
+  "Amir Rafe",
+  "Subasish Das"
+ ],
+ "date": "2026-10-06",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (English)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya (multilingual)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base + LoRA"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base + LoRA"
+  },
+  {
+   "name": "decider-2b",
+   "access": "open_weights",
+   "params": "1.9B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "this-that-model-1.0",
+   "access": "open_weights",
+   "params": "1.88B",
+   "base_model": "decider-2b"
+  },
+  {
+   "name": "Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B + LoRA"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (automated decision gates: synthetic workflows, intent routing), computational social science, emotion",
+ "tasks_benchmarks": [
+  "typed-decisions (D1, synthetic workflows)",
+  "CLINC-150 with out-of-scope (D2)",
+  "Conversations gone awry",
+  "Wikipedia corpus power",
+  "Emotion (hashtag labels)",
+  "Wikipedia politeness",
+  "GoEmotions (Ekman mapping)",
+  "Banking77"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 runs for the hosted model (5 on a 40-state retest subset); open models checked as deterministic, single run",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With task labels, a fine-tuned DeBERTa-v3-large beats every decision model on all labeled benchmarks but one. Without labels, no decision model is significantly more accurate than Jev on workflows or intents. Gemma-4-31B leads Jev on CLINC-150 (0.942 vs 0.913), but at higher cost and latency.",
+  "page": "1",
+  "quote": "With task labels, a fine-tuned DeBERTa-v3-large has the highest observed accuracy on every labeled benchmark but one."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A DeBERTa-v3-large classifier fine-tuned on each task's labels has the highest observed accuracy on every main task except power.",
+   "page": "14",
+   "quote": "A DeBERTa-v3-large encoder fine-tuned on each training split has the highest observed accuracy on every task of the three main dataset families except power."
+  },
+  {
+   "claim": "Gemma-4-31B, with no task labels, beats the hosted decision model Jev on CLINC-150 by a significant 2.8 points.",
+   "page": "12",
+   "quote": "On CLINC-150 it leads by 2.8 points, with an interval from 1.0 to 4.7 and a Holm-adjusted p-value of 0.004"
+  },
+  {
+   "claim": "Swapping yes and no against fixed rubrics flips about half of Jev's binary typed-decisions answers. Its retest floor is 1.3.",
+   "page": "17",
+   "quote": "the swapped names flip 50.5 answers per hundred for the hosted model, with a state-clustered interval from 46.2 to 54.7 and a test-retest floor of 1.3."
+  },
+  {
+   "claim": "Kev-9B's stored temperature does not transfer to 150 options. With 150 options, its calibration error rises from 0.051 at temperature one to 0.377 as shipped.",
+   "page": "14",
+   "quote": "for Kev-9B from 0.051 at a temperature of one to 0.377 as shipped."
+  },
+  {
+   "claim": "decider-2b and this-that-model-1.0 lead strongly on the D3 emotion task, but they saw that corpus in training. The lead disappears on GoEmotions, which they never saw.",
+   "page": "13",
+   "quote": "On GoEmotions, whose items and labels these two models did not see, the lead disappears (Table 6)."
+  },
+  {
+   "claim": "An intent-trained this-that-model-1.0 that escalates 30 percent of its decisions to Gemma-4-31B reaches Gemma's accuracy at 0.37 of Gemma's cost.",
+   "page": "20",
+   "quote": "The same this-that-model-1.0 escalates 0.30 of its intent decisions to it and reaches 0.942, the accuracy of Gemma-4-31B alone, at 0.37 of its cost."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The labels are a teacher consensus or the original collection labels, so accuracy measures agreement with those references.",
+   "page": "25",
+   "quote": "The workflow labels are the consensus of a teacher model and the intent and social-science labels come from the original collections, so accuracy measures agreement with those references"
+  },
+  {
+   "text": "Public benchmarks stand in for real gates. The study uses no logs from a deployed system.",
+   "page": "25",
+   "quote": "The public benchmarks stand in for operating gates rather than logs of a deployed system."
+  },
+  {
+   "text": "The training data of Jev and Laya are not released, so their exposure to the benchmarks cannot be checked.",
+   "page": "25",
+   "quote": "The training data of the hosted model and of Laya are not released, so their exposure to the benchmark items cannot be checked"
+  }
+ ],
+ "failure_modes_found": [
+  "option-name polarity sensitivity (Jev, Laya, all generative comparators)",
+  "a stored temperature that miscalibrates when the option count grows (Kev)",
+  "accuracy collapse and list-position choice once option text exceeds the input budget (Laya)",
+  "an in-scope confidence threshold that still accepts many out-of-scope requests",
+  "unparseable or off-format verbal JSON replies (Mistral-Small-24B, Qwen3.6-27B)",
+  "saturated key likelihoods that leave no guaranteed-risk threshold (Gemma-4-31B)",
+  "benchmark-training exposure inflating accuracy (emotion corpus)",
+  "sensitivity to the adapter's option rendering (this-that-model-1.0, 6.8 points)",
+  "near-chance accuracy and poor shipped calibration on social-science tasks"
+ ],
+ "notes_for_review": "This is the broadest controlled comparison so far: 8 decision-model checkpoints, 4 open generative LLMs read two ways, and trained and zero-shot classifiers, all on identical frozen requests. The statistics are careful: clustered bootstrap, Holm correction, held-out thresholds and Learn-then-Test guarantees. It also audits contamination and tests option names and option count. Its main finding is not favourable to decision models: when labels exist, a fine-tuned encoder wins, and an open generative model (Gemma-4-31B) can match or beat Jev at higher cost. The authors have no vendor affiliation and the work is a preprint. The source text supplied here ends partway through Appendix Table C.4, at page 31 of 43, so later appendix tables were not read."
+}

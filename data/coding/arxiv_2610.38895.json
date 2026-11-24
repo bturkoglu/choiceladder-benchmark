@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2610.38895",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "adversarial_attack",
+  "prompt_injection_hijack",
+  "version_drift_reproducibility"
+ ],
+ "benchmarks": [
+  "TREC-QC",
+  "AG News",
+  "DBpedia-14",
+  "Yahoo! Answers",
+  "BIGPATENT",
+  "20 Newsgroups",
+  "LexGLUE ECtHR",
+  "R-Judge",
+  "ATBench",
+  "IMDB"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

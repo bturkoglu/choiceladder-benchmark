@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2610.06354",
+ "title": "GraphDecisionBench: Benchmarking System One Models on Graph Tasks",
+ "authors": [
+  "Xianliang Yang",
+  "Yapu Zhang",
+  "Li Zhao"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-2B v11",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Laya (typed decisions)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "graph reasoning and combinatorial optimization (general)",
+ "tasks_benchmarks": [
+  "Graph cognition: adjacency, exact degree, cycle existence, pairwise connectivity, distance threshold, articulation point (800 queries on 8-12 vertex induced subgraphs of Facebook, ca-GrQc, Power Grid, Human PPI)",
+  "ogbn-arxiv 40-class node classification (100 targets, 5 matched input conditions; separate 200-target cohort)",
+  "STaRK-Prime candidate selection among 40 gold-containing candidates (100 queries)",
+  "TSPLIB EUC_2D TSP (10 instances)",
+  "OPTSICOM Set2 signed MaxCut (10 instances)",
+  "Deterministic linear-threshold influence maximization on SNAP email-Eu-core subgraphs (10 instances)",
+  "Binary modularity maximization on SNAP ca-GrQc subgraphs (10 instances)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev reaches 100% on adjacency but only 67.80% on exact degree and 61.25% on articulation points (task-size macro 82.55% overall vs 92.11% for no-reasoning GPT-5.4 and 100% for GPT-6-Astra).",
+  "page": "7",
+  "quote": "It answers every adjacency query correctly and performs relatively well on cycle, pairwise connectivity and distance judgments, but reaches only 67.80% on exact degree and 61.25% on articulation."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On structural graph questions Jev beats small Qwen models, is comparable to larger Qwen models, and is below the GPT baselines.",
+   "page": "7",
+   "quote": "Jev outperforms the evaluated smaller Qwen configurations across the six task scores and is competitive with the larger Qwen models, while remaining below the high, broad accuracy of the GPT baselines."
+  },
+  {
+   "claim": "On ogbn-arxiv, relational input helps Jev over label anchors alone, but adding explicit edges to text gives no clear gain.",
+   "page": "8",
+   "quote": "On ogbn-arxiv, its G-A difference is +10 percentage points with a paired 95% interval of [+3,+18], whereas TG-BAG is only +1 point [-4,+7]."
+  },
+  {
+   "claim": "Joint graph-text input can hurt other decision models; Kev drops from 61% to 27% when text is added.",
+   "page": "8",
+   "quote": "Kev matches Jev's 61% accuracy under G but falls to 27% under TG, while Decider falls from 45% to 42%."
+  },
+  {
+   "claim": "In direct sequential construction Jev completes solutions but they are poor, with zero mean MaxCut and modularity objectives.",
+   "page": "10",
+   "quote": "It finishes all TSP, MaxCut and modularity instances, yet its mean TSP gap is 59.66%, its mean MaxCut objective is zero, and its mean modularity is also zero."
+  },
+  {
+   "claim": "With heuristic proposals Jev beats random selection within the pool but not the best fixed rule on TSP.",
+   "page": "10",
+   "quote": "Its TSP proposal gap of 25.87% improves on random selection within the pool, but is almost identical to the nearest rule's 25.86% and remains above return reserve's 15.58%."
+  },
+  {
+   "claim": "On deterministic LT influence maximization with proposals, Jev beats both random and the classical control on its eight completed graphs.",
+   "page": "11",
+   "quote": "On the same eight completed graphs, its proposal gap is 0.50%, below both the 21.91% random-candidate gap and the 6.84% classical gap."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small public instances and small graphs; no evidence for larger or dynamic graphs.",
+   "page": "11",
+   "quote": "The benchmark covers limited public instances, small graph-cognition inputs and specific construction tasks; the findings do not establish performance on larger or dynamic graphs."
+  },
+  {
+   "text": "Comparisons are between model-interface configurations and cannot isolate architecture, scale or reasoning.",
+   "page": "11",
+   "quote": "Comparisons concern model-interface configurations and do not isolate effects of architecture, scale or reasoning."
+  },
+  {
+   "text": "Single runs; bootstrap intervals do not capture run-to-run variation or shared-context dependence.",
+   "page": "12",
+   "quote": "Single executions do not estimate within-instance stochastic variation, and paired target-bootstrap intervals neither replace repeated-run uncertainty estimates nor fully account for shared graph context."
+  }
+ ],
+ "failure_modes_found": [
+  "uneven structural competence: weak exact-degree counting and articulation-point detection despite perfect adjacency",
+  "Decider and Kev exact-degree accuracy near 10%",
+  "adding text or edges does not reliably help and can sharply hurt (Kev ogbn-arxiv G 61% -> TG 27%)",
+  "low macro-F1 relative to accuracy on 40-class node classification (Jev TG 58% accuracy, 24.81% macro-F1)",
+  "direct sequential construction produces trivial or poor solutions (zero mean MaxCut and modularity objectives)",
+  "input length limits: Jev max_tokens_exceeded failures on 150-node LT graphs",
+  "interface limits: Laya unsupported for 40-option tasks and most RQ3 units"
+ ],
+ "notes_for_review": "An independent benchmark (authors at Microsoft and Beijing Univ. of Technology, not the Jev vendor) comparing Jev, Decider, Kev and Laya with Qwen generation/scoring baselines and no-reasoning GPT-5.4 on graph cognition, graph-text classification/retrieval and sequential graph optimization, with matched input contrasts and random/fixed-rule controls. Evidence is careful but small: single runs, 100 targets per RQ2 panel and 10 instances per RQ3 task, with unadjusted pointwise bootstrap intervals; no latency, cost or calibration is measured despite the System One framing. The decision models trail GPT-5.4 and only sometimes beat fixed heuristic rules. Oddities: the supplementary 200-target table labels GPT-5.4 as a 'reasoning reference' while the main text says reasoning_effort none, GPT models were served via github_copilot, and the provided text is truncated in Appendix F (page 44); publication date is not stated in the text."
+}

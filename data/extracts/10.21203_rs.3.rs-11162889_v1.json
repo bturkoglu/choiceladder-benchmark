@@ -1,0 +1,137 @@
+{
+ "key": "10.21203_rs.3.rs-11162889_v1",
+ "title": "Typic: A Compact Open Model for Typed, Calibrated Decisions",
+ "authors": [
+  "Md. Minaruzzaman Shovon"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "typic-bert (own model)",
+   "access": "own",
+   "params": "396M",
+   "base_model": "Ettin 400M encoder"
+  },
+  {
+   "name": "Laya English",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Banking77 (5-20 of 77 intents per question)",
+  "CommonsenseQA",
+  "COPA",
+  "OpenBookQA",
+  "long-context routing stress test (20 support requests after 0-7,000 filler tokens)",
+  "validation on 25 training sources (e.g. DBpedia, SMS Spam, CLINC150, BoolQ, STS-B, Yelp, HelpSteer2)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 2,000 held-out questions from four tasks excluded from training, typic-bert (396M) reached 69.9% accuracy versus 56.7% for Laya (421M), with 29 ms versus 37 ms latency.",
+  "page": "2",
+  "quote": "Across four tasks excluded from training (2,000 questions), typic-bert achieves 69.9% accuracy, compared"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "typic-bert is 13.2 points more accurate than Laya overall on the same held-out inputs.",
+   "page": "4",
+   "quote": "typic-bert is 13.2 points more accurate overall."
+  },
+  {
+   "claim": "On intent routing Laya is slightly ahead, within sampling noise.",
+   "page": "4",
+   "quote": "Laya is 0.8 points ahead on Banking77, which is within noise."
+  },
+  {
+   "claim": "typic-bert nearly matches Laya on intent routing and answers in 29 ms per question.",
+   "page": "2",
+   "quote": "Laya on intent routing (81.2% versus 82.0%) and answers in"
+  },
+  {
+   "claim": "Although trained on 384-token inputs, typic-bert keeps 17-18 of 20 routing requests correct up to 7,000 filler tokens, while both Laya checkpoints drop to 5-6 of 20.",
+   "page": "5",
+   "quote": "checkpoints decline much more sharply, reaching only 5 or"
+  },
+  {
+   "claim": "The full model trains in under an hour on one free T4 GPU.",
+   "page": "5",
+   "quote": "not require a large training budget. typic-bert trains in under"
+  },
+  {
+   "claim": "Ordinal rating quality is weak for answer-quality judgments: Spearman 0.81 on STS-B and 0.87 on Yelp but 0.29 on HelpSteer2.",
+   "page": "5",
+   "quote": "and 0.87 for Yelp but only 0.29 for HelpSteer2."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The author chose the held-out test sets, and training includes reasoning tasks similar in style to three of the four held-out tasks; Laya's own typed-decisions benchmark was not run.",
+   "page": "5",
+   "quote": "Evaluation-set selection: We chose both test sets."
+  },
+  {
+   "text": "No check for textual overlap between training and held-out sets.",
+   "page": "5",
+   "quote": "Contamination: We did not check for textual overlap"
+  },
+  {
+   "text": "Each configuration was trained once; per-task results carry about ±2 points and long-context rows about ±10 points of sampling error.",
+   "page": "5",
+   "quote": "Single seed and small samples: Each configuration was"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (stated, not measured)",
+  "miscalibration without temperature scaling (raw held-out ECE 0.147 vs 0.072 calibrated)",
+  "growing overconfidence with longer training (held-out loss rises while accuracy stays flat)",
+  "weak ordinal rating of answer quality (HelpSteer2 Spearman 0.29)",
+  "truncation hurts long reading-comprehension inputs (RACE)",
+  "baseline Laya degrades sharply on long inputs and ships an invalid temperature for 11+ options"
+ ],
+ "notes_for_review": "A single-author preprint (Research Square, not peer reviewed) that fine-tunes an Ettin encoder with an option-marker scoring head on 25 reformatted public datasets and compares it only against Laya; no generative LLM, log-prob, or standard classifier baselines. The held-out gap over Laya (69.9% vs 56.7%) is large, but test tasks were chosen by the author, resemble training tasks, are evaluated with one seed and no contamination check, and Banking77 uses restricted label sets. Calibration parity holds only after temperature scaling; Laya is better calibrated raw. The authors' own limitations section is unusually candid and covers most of these caveats."
+}

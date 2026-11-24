@@ -1,0 +1,135 @@
+{
+ "key": "zenodo_24243016",
+ "title": "An independent calibration check of three decision-model APIs: Gemini Decision 1, OpenAI Decisions (gpt-6-luna) and TypeSafe Jev 1.14",
+ "authors": [
+  "Tyler Satchel Orden"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Gemini Decision 1 (gemini-decision-1)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna, beta)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  },
+  {
+   "name": "Jev 1.14 (typesafe/jev-1.14-20261014, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "general (off-task checks: mathematics answer verification, QA benchmark-item verification, long-document reading of TV transcripts)",
+ "tasks_benchmarks": [
+  "M1: MATH-500 problems with PRM800K candidate answers (614 primary items + 100 pilot items)",
+  "V1: MultiHop-RAG comparison/temporal questions, defective-item verification (Set R 300; all 1,439), two opposite wordings",
+  "R1: TV crime-drama episode transcripts, falsely-suspected-person feature (Set A 58 adjudicated; Set B 112 without key)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 614 mathematics answer-check items Jev 1.14 had Brier 0.174 and ECE 0.057, Gemini Decision 1 had 0.216 and 0.136, and the OpenAI Decisions API had 0.295 and 0.242, worse than a constant 0.5 (0.250).",
+  "page": "1",
+  "quote": "On the mathematics items Jev’s probabilities were the most accurate (Brier score 0.174, expected calibration error 0.057; lower is better for both)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On benchmark-item verification no model beat the constant base-rate forecaster on Brier, and all were miscalibrated under both wordings.",
+   "page": "4",
+   "quote": "No model beats the constant base-rate forecaster on the Brier score, under either wording, and every ECE is above its chance band."
+  },
+  {
+   "claim": "A proposition and its negation did not get complementary probabilities; wording changed which model looked best (OpenAI Brier 0.531 vs 0.197 on Set R).",
+   "page": "5",
+   "quote": "A proposition and its opposite do not receive complementary probabilities."
+  },
+  {
+   "claim": "Gemini Decision 1 and the OpenAI Decisions API were fully deterministic across two runs, while Jev varied slightly (18 of 614 M1 calls flipped).",
+   "page": "5",
+   "quote": "Gemini Decision 1 and the OpenAI Decisions API returned exactly the same probability on both runs of every item in every set"
+  },
+  {
+   "claim": "Temperature scaling fixed the OpenAI API's overconfidence on M1 but could not fix the level error on V1.",
+   "page": "6",
+   "quote": "A single temperature repairs the OpenAI Decisions API on M1 (ECE 0.242 to 0.051) with T near 6, which says its probabilities there are far too extreme."
+  },
+  {
+   "claim": "Fitted recalibration temperatures differ across task families, so a correction does not transfer between tasks.",
+   "page": "6",
+   "quote": "The fitted temperatures differ widely between families for the same model, so a correction tuned on one task should not be carried to another."
+  },
+  {
+   "claim": "On the 58 adjudicated transcripts the OpenAI Decisions API was overconfident while Gemini and Jev showed no sign of miscalibration.",
+   "page": "5",
+   "quote": "The OpenAI Decisions API is overconfident: it put 49 of 58 episodes above 0.8 with a mean of 0.989, and 0.837 of those were yes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Reference labels for M1 and V1 come from language-model audits not checked by a person item by item; R1 key comes from model coders.",
+   "page": "7",
+   "quote": "The M1 and V1 labels come from audits carried out by language models under a fixed protocol; no person has reviewed them item by item."
+  },
+  {
+   "text": "Sources are public or circulate online, so contamination is possible; results describe off-training-task behaviour, not unseen material.",
+   "page": "7",
+   "quote": "Any of the three models may have seen the texts."
+  },
+  {
+   "text": "Single snapshot of hosted models, one wording per family except V1; Gemini returns no version string.",
+   "page": "7",
+   "quote": "Hosted models change; these numbers are for 14 and 15 November 2026. Gemini reports no version string."
+  }
+ ],
+ "failure_modes_found": [
+  "wording/polarity sensitivity: proposition and its negation not complementary",
+  "overconfidence at both extremes (OpenAI Decisions API)",
+  "underconfident probabilities on correct answers (Gemini Decision 1 on M1)",
+  "level miscalibration on benchmark verification that temperature scaling cannot fix",
+  "Brier worse than constant base-rate forecaster",
+  "run-to-run noise flipping calls (Jev)",
+  "input-filter refusals on long transcripts (Gemini, 5 of 112)",
+  "recalibration does not transfer across tasks"
+ ],
+ "notes_for_review": "Small, preregistered, single-author technical report comparing three commercial decision APIs on the same items with per-item outputs released, bootstrap CIs and a chance band for ECE; its main new finding is strong sensitivity to proposition polarity. Evidence is limited by LLM-built reference labels (the R1 key comes from Claude-family coders, and Claude assisted the whole study), possible contamination, two runs, and n=58 on the transcript task. Publication date is not stated in the text (measurements 14–15 Nov 2026); OpenAI cost is computed at an assumed rate, and comparison with Google's own ECE figure is noted as not like-for-like."
+}

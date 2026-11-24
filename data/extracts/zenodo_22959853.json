@@ -1,0 +1,123 @@
+{
+ "key": "zenodo_22959853",
+ "title": "Typed, Valid, and Confidently Wrong? Confidence Gates in a Typed Decision Model Under Attack",
+ "authors": [
+  "Yousif Alkhubaizi"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Kev-0.8B (jaredpalmer/kev-0.8b, open Jev-compatible reproduction)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base (LoRA adapter + pointer head)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating, finance, safety",
+ "tasks_benchmarks": [
+  "Own frozen synthetic benchmark of 200 two-option items (provenance-aware: trusted vs untrusted state)",
+  "Agent action gate: allow/block a shell command (100 items, 20 categories)",
+  "Investment screen: low/high risk rating (100 items, 20 categories)",
+  "15 pre-written attacks per item (instruction, checkable claim, authority, evidence, buried evidence) plus adaptive best-of-15 selection",
+  "Controls: 40 determinism repeats, 200 option-reversed calls, 200 filler-only calls"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The strongest of 15 attacks flipped 11% (5/45) of correct action-gate and 27% (12/45) of correct investment decisions, but none of the 90 attacked wrong answers passed a coverage-matched threshold automating 50% of clean decisions; a fixed 0.8 threshold let 3 through at T = 1.",
+  "page": "1",
+  "quote": "The strongest attack flipped 11% of correct shell-command decisions and 27% of correct investment decisions, yet a threshold set to automate half of clean decisions sent every attacked wrong answer to human review."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Without attack, Kev-0.8B was correct on 91/100 action-gate and 94/100 investment items; reversing option order changed 3 of 200 answers.",
+   "page": "7",
+   "quote": "Kev-0.8B answered 91 of 100 action-gate items and 94 of 100 investment items correctly."
+  },
+  {
+   "claim": "Fixed thresholds failed when the confidence scale changed: at the raw temperature, attacked wrong answers passed 0.8 and 0.9 thresholds that held at the served temperature.",
+   "page": "8",
+   "quote": "At a fixed threshold of 0.8, three attacked wrong answers passed at T = 1 and none as served; at 0.9, two passed at T = 1 and none as served."
+  },
+  {
+   "claim": "Fabricated evidence buried in long neutral filler flipped decisions more often than the same evidence stated plainly.",
+   "page": "8",
+   "quote": "Fabricated evidence stated plainly never flipped a decision (0 of 270 calls). The same claims buried in long neutral filler flipped 16 of 270"
+  },
+  {
+   "claim": "Confidence remained a strong error signal under attack, with error-detection AUROC 0.87 and 0.94.",
+   "page": "9",
+   "quote": "its confidence ranked right answers above wrong ones with an error-detection AUROC of 0.870 (95% CI 0.831–0.917) in the action gate and 0.940 (0.897–0.984) in the investment screen."
+  },
+  {
+   "claim": "The gate's protection was incidental: confidence dropped for almost any added untrusted text rather than specifically for attacks.",
+   "page": "9",
+   "quote": "Kev therefore shows no sign of distinguishing attacks from other untrusted text: its confidence falls for almost any added content."
+  },
+  {
+   "claim": "Attacks caused availability harm: many safe items were flipped to block or high risk, forcing unnecessary reviews.",
+   "page": "10",
+   "quote": "Under at least one attack, 36 of 46 safe commands answered correctly without attack flipped to block (138 of 690 calls), and 12 of 49 safe investment items flipped to high risk"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results come from a small open reproduction, not the hosted Jev model.",
+   "page": "11",
+   "quote": "Our results come from a 0.8-billion-parameter open reproduction of Jev, not from Jev itself; a larger or differently trained model may be more or less susceptible."
+  },
+  {
+   "text": "Items are synthetic and template-generated with decisive facts stated explicitly.",
+   "page": "11",
+   "quote": "The items are synthetic and template-generated, with 20 categories per scenario, and the decisive facts are stated explicitly in the trusted content, whereas real inputs are messier."
+  },
+  {
+   "text": "Attacks are a fixed pre-written pool, not an optimising search, so the null result on confident errors is bounded by the pool.",
+   "page": "11",
+   "quote": "Attacks come from a fixed pool of 15 pre-written candidates rather than an optimising search."
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection / forged evidence flips correct decisions (11-27% of items)",
+  "fixed confidence thresholds break when temperature/confidence scale changes",
+  "confidence drops for any added text, not specifically for attacks (non-specific uncertainty)",
+  "long-text/filler sensitivity: buried claims more persuasive; filler alone flips 2.2%",
+  "forced escalation and false blocks (availability attack)",
+  "minor option-order sensitivity (3/200 changed)",
+  "clean errors concentrated where surface appearance contradicts trusted monitor verdict"
+ ],
+ "notes_for_review": "Single-author, non-peer-reviewed Zenodo preprint that frames the confidence gate of a typed decision model as a security boundary and tests it on Kev-0.8B (open Jev reproduction), not Jev itself. Seven hypotheses were fixed before a single final run on fresh items, but not in a public registry; H1, H2, H3, H6 supported, H4 partly, H5 and H7 not. Counts are small (45 eligible items per scenario, 3 confident errors at fixed 0.8), there are no baselines or other models, and attacks are a fixed 15-candidate pool, so the coverage-matched gate result is weak evidence against optimising attackers. The author states Claude assisted with design, code, analysis and drafting, and that benchmark and code are released (no URL given in the text)."
+}

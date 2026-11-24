@@ -1,0 +1,75 @@
+{
+ "key": "zenodo_23976191",
+ "title": "Myna-v6 checkpoint (measurement artifact)",
+ "authors": [],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Myna-v6",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No performance number is reported; the record describes a released checkpoint of a fine-tuned DeBERTa-v3-large backbone with readout heads.",
+  "page": "abstract",
+  "quote": "Checkpoint for the Myna-v6 typed decision engine: 1.6 GB fine-tuned DeBERTa-v3-large backbone plus 48 MB of readout heads."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Myna-v6 is a typed decision engine built on a fine-tuned DeBERTa-v3-large backbone with separate readout heads.",
+   "page": "abstract",
+   "quote": "Checkpoint for the Myna-v6 typed decision engine: 1.6 GB fine-tuned DeBERTa-v3-large backbone plus 48 MB of readout heads."
+  },
+  {
+   "claim": "The checkpoint is loadable through a Myna loader with documentation in CHECKPOINT.md.",
+   "page": "abstract",
+   "quote": "Load with Myna(\".\"); see CHECKPOINT.md."
+  },
+  {
+   "claim": "Code, frozen data and per-question records are released via an anonymised repository.",
+   "page": "abstract",
+   "quote": "Code, frozen data and per-question records: https://anonymous.4open.science/r/myna-anon-DBC7"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a model-weights deposit, not a study: it gives no tasks, baselines or results. It shows that an encoder-plus-readout-heads design (DeBERTa-v3-large) is being used as a decision model, and the anonymous repository suggests a companion paper under double-blind review. Authors are not listed and the evaluation must be taken from that companion paper if it can be found; nothing here supports any performance claim.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,123 @@
+{
+ "key": "zenodo_23448302",
+ "title": "Matched data, small gaps: a pre-registered comparison of fine-tuned classifiers, retrieval-prompted language models and a typed-decision model for intent and out-of-scope decisions",
+ "authors": [
+  "Safwan Kamal"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "conversational assistants: intent detection and out-of-scope (scope) gating, mainly banking",
+ "tasks_benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "MASSIVE (held-out domains)",
+  "BANKING77-OOS",
+  "CLINC single-domain out-of-scope (banking, credit cards)",
+  "MultiDoGO (exploratory only)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Given the same 20 retrieved in-scope examples, Jev is within 0.9 points of Gemma 4 31B in weighted turn accuracy on Banking77 and CLINC150 (94.1 vs 94.1; 95.0 vs 95.0), while retrieval lowers Jev's rejection of same-domain out-of-scope requests from 78.4% to 48.7% at its fixed 0.5 threshold.",
+  "page": "7",
+  "quote": "Jev given the same retrieved examples is within 0.9 points of Gemma on Banking77 and CLINC150"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On fresh label-clean BANKING77-OOS items, retrieved in-scope examples lowered out-of-scope rejection by 19 to 30 points for all five prompted models, including Jev.",
+   "page": "1",
+   "quote": "On fresh label-clean BANKING77-OOS items, retrieving in-scope examples lowered ﬁve models’ rejection of same-domain out-of-scope requests by 19 to 30 points"
+  },
+  {
+   "claim": "For Jev the retrieval effect is an operating-point shift: AUROC is unchanged while the in-scope probability given to held-out requests rises.",
+   "page": "10",
+   "quote": "Its pre-registered readout on the as-run items was an operating-point shift: AUROC unchanged (+0.003 [−0.03, +0.04]), and the mean in-scope probability on held-out requests up by 0.29."
+  },
+  {
+   "claim": "At equal in-scope acceptance (95%), retrieval actually raises Jev's rejection of held-out requests from 61% to 82% (post hoc diagnostic).",
+   "page": "10",
+   "quote": "On the replication run’s fresh items, with 95% of in-scope requests kept, retrieval raises it from 61% to 82%"
+  },
+  {
+   "claim": "Using Jev's scope decision with the fine-tuned specialist's intent beats the specialist alone on Banking77 by 1.1 points.",
+   "page": "7",
+   "quote": "The Jev protocol’s gate, Jev’s scope with the specialist’s intent, is 1.1 points ahead of the specialist on Banking77 (p = .0005)"
+  },
+  {
+   "claim": "An earlier conclusion that Jev is a weak scope gate came from zero-shot runs and was withdrawn; with retrieval it matches Gemma on two sets.",
+   "page": "18",
+   "quote": "that Jev is a weak scope gate. That came from zero-shot runs on our exploratory sessions; with retrieval it is level with Gemma on two sets;"
+  },
+  {
+   "claim": "A cascade sending the specialist's least confident 40% of turns to Gemma comes within 0.4 points of Gemma alone at 40% of its API cost.",
+   "page": "7",
+   "quote": "The cascade is within 0.4 points of Gemma alone at 40% of its API cost."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's scope threshold was fixed at 0.5 and not tuned, and a different threshold changes its out-of-scope results.",
+   "page": "13",
+   "quote": "Jev’s scope threshold was ﬁxed at 0.5 and not tuned; a threshold set from in-scope data changes its out-of-scope results."
+  },
+  {
+   "text": "Jev's per-call price is not reported, so its cost cannot be compared, and its latency was not recorded in the frozen runs.",
+   "page": "13",
+   "quote": "Jev’s per-call price is not reported by its API"
+  },
+  {
+   "text": "Only the specialist calibrates its scope decision on out-of-scope development data; on MASSIVE that data came from the held-out test domains.",
+   "page": "12",
+   "quote": "The specialist uses development out-of-scope data, which on MASSIVE came from the held-out test domains; the prompted models use none."
+  }
+ ],
+ "failure_modes_found": [
+  "retrieved in-scope examples shift the scope decision toward acceptance (same-domain out-of-scope requests absorbed into sibling labels)",
+  "fixed-threshold sensitivity of Jev's yes/no probability",
+  "label leak in the BANKING77-OOS benchmark (366 mislabelled rows)",
+  "answer changes from host/precision differences (9.5% of answers changed between two fp8 hosts)",
+  "large model-to-model differences in out-of-scope rejection under identical prompts"
+ ],
+ "notes_for_review": "A careful, pre-registered (internal git, not an external registry) comparison in which Jev 1.13.0 is a secondary system added after the main protocols were frozen. With the same retrieved examples Jev ties a 31B open model on Banking77 and CLINC150, and has a confirmatory MASSIVE lead that does not hold on three further draws. The most useful Jev-specific evidence is the probability-based analysis showing that retrieval moves its operating point rather than reducing discrimination, along with a candid list of withdrawn conclusions and a benchmark label leak. Single independent author, not peer reviewed; Jev's cost and latency are not reported."
+}

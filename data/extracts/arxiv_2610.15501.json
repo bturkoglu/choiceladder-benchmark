@@ -1,0 +1,207 @@
+{
+ "key": "arxiv_2610.15501",
+ "title": "Large Decision Models: Repurposing Large Language Models as Single-Pass Decision Makers",
+ "authors": [
+  "Ziyi Chen",
+  "Yan Zhang",
+  "Jianhui Wei",
+  "Jianing Yin",
+  "Daoan Zhang"
+ ],
+ "date": "2026-10-11",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model (DDS + SPRD-C LoRA readout) on Qwen3.5-9B",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "own model (DDS + SPRD-C LoRA readout) on Qwen3.8-27B",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "own model (DDS + SPRD-C LoRA readout) on Gemma-4-31B-it",
+   "access": "own",
+   "params": "31B",
+   "base_model": "Gemma-4-31B-it"
+  },
+  {
+   "name": "own model (full recipe, post hoc) on Qwen3.5-397B-A17B",
+   "access": "own",
+   "params": "397B (17B active)",
+   "base_model": "Qwen3.5-397B-A17B"
+  },
+  {
+   "name": "Jev 1.13.0 (published results only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "OpenJev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Laya-en",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya-multilingual",
+   "access": "open_weights",
+   "params": "0.3B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya-typed-decisions",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "DecisionVista-Synth (35 model-authored families)",
+  "DecisionVista-Human (8 human-labelled sources: LIAR, SciFact, ContractNLI, FOLIO v2, Fig-QA, ETHICS, SciCite, CommonsenseQA 2.0)",
+  "Nimble 13-subset benchmark",
+  "Typed-Decisions (Jev/Laya workflows)",
+  "Kev transfer-v4 test",
+  "validation suite (TweetEval irony, SMS spam, WinoGrande, MedMCQA, CommitmentBank, CaseHOLD, ARC-Challenge)",
+  "transfer suite (MMLU, MedQA, LogiQA, TruthfulQA, Social-IQa, RewardBench, unfair-ToS, financial-news topics)",
+  "DV-Dev-A/B",
+  "DV-Stress",
+  "DV-Pilot"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Averaged over three bases, the DDS + SPRD-C recipe beats a step-matched LoRA baseline by 1.8 points on DecisionVista-Synth (95% CI 0.6 to 3.1) and 1.5 points on DecisionVista-Human (95% CI 0.9 to 2.2); single-pass readout on Gemma-4-31B cuts median latency from 7.38 s to 40.6 ms (182x) versus reasoning rollout.",
+  "page": "18",
+  "quote": "Primary: both − step-matched baseline +1.8 [0.6, 3.1] +1.5 [0.9, 2.2]"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Untuned single-pass readout already reaches most of the tuned accuracy, and the share grows with model size (76% at 0.8B, 97% at 27B).",
+   "page": "26",
+   "quote": "The untuned single-pass readout already reaches 76% of the tuned accuracy at 0.8B and 97% at 27B; the tuning gain shrinks steadily with size"
+  },
+  {
+   "claim": "Training only the option-letter output head on frozen features recovers little of the LoRA gain, so the backbone must be adapted.",
+   "page": "26",
+   "quote": "Training only the head recovers little of the fine-tuning gain."
+  },
+  {
+   "claim": "Tuned readout on Gemma-4-31B is 182x faster in median latency and has 56.2x higher throughput than reasoning rollout.",
+   "page": "31",
+   "quote": "Readout therefore reduces median latency by 182× and increases throughput by 56.2× relative to reasoning rollout."
+  },
+  {
+   "claim": "Single-pass readout fails mainly on exact multi-step computation (dates, numbers), where reasoning rollout nearly always succeeds.",
+   "page": "22",
+   "quote": "On the three computation schemas (DV-Dev-A date arithmetic, DV-Dev-A numeric comparison, DV-Dev-B legal deadlines), the readout scores 56–66% at every scale while reasoning scores 98–100%."
+  },
+  {
+   "claim": "Permuting option order at test time changes accuracy by at most 1.4 points.",
+   "page": "28",
+   "quote": "changes accuracy by at most 1.4 points and leaves 89–97% of predictions unchanged."
+  },
+  {
+   "claim": "Gemma-based decision models stay strongly overconfident regardless of recipe and need post-hoc temperature scaling.",
+   "page": "11",
+   "quote": "All Gemma variants, including step-matched baseline, remain overconfident (transfer-suite ECE 21–22)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Against a validation-selected baseline instead of the overtrained step-matched one, the DecisionVista-Synth gain is not significant.",
+   "page": "11",
+   "quote": "against a baseline model selected on the validation suite the DecisionVista-Synth gain is not significant (+0.8 [−0.1, 1.7])."
+  },
+  {
+   "text": "New-schema test sets are labelled by model agreement, not by humans.",
+   "page": "11",
+   "quote": "Our new-schema sets are labelled by agreement between models, not by humans."
+  },
+  {
+   "text": "Router savings are counted only in generated tokens; end-to-end routing latency and throughput were not measured.",
+   "page": "11",
+   "quote": "Router savings are in generated tokens; routed items also need the reasoning model’s prefill and a second model in serving, and we did not measure end-to-end routing latency or throughput."
+  }
+ ],
+ "failure_modes_found": [
+  "weak on exact multi-step computation (dates, numeric comparisons)",
+  "overconfidence after longer baseline training and in all Gemma variants (miscalibration)",
+  "raw probabilities saturated (Gemma puts >=0.99 on argmax for 99.4% of items), unusable for routing without logit margin",
+  "small option-order sensitivity (up to 1.4 points)",
+  "gains on model-labelled sets concentrate on items a third model family disputes (label-convention agreement vs correctness)",
+  "seed instability on SummEval subsets",
+  "larger rollout-readout gap in smaller MoE bases",
+  "readout remains below reasoning rollout on new-schema tests"
+ ],
+ "notes_for_review": "Defines 'Large Decision Models' as single-pass label-logit readout over run-time label sets, and trains them with LoRA on diverse synthetic schemas (DDS) plus distilled reasoning-vote distributions (SPRD), with a margin router that sends uncertain items to reasoning. Evaluation hygiene is unusually strong (sealed pre-registered test sets, three seeds, paired bootstraps, contamination screening, option-order check, released hashes), but the confirmed gains are small (1.5-1.8 points) and shrink to about 0.8 against a validation-selected baseline, and are concentrated in Qwen bases. Released decision models (Kev-27B, OpenJev-27B) remain competitive or stronger on some public benchmarks, and test-set routing results are post hoc. Several evaluation sets are labelled by LLM agreement, which the authors flag themselves."
+}

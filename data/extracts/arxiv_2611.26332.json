@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2611.26332",
+ "title": "Rigel-Ladon: An Option-Count Law for a One-Pass Decision Encoder, Tested on Held-Out Option Counts and Held-Out Schemas",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Vrishank Tiwari",
+  "Navin Kumar R"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya root checkpoint (Base, laya 0.4.26)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya typed-decisions sub-checkpoint (TD)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya multilingual sub-checkpoint (ML)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own Laya fine-tunes (FT, FT+HR, FT-noshuf, FT-par, FT seeds 1-3)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Laya root checkpoint (ModernBERT-large)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "support-ticket topic routing and HR request routing (general text classification)",
+ "tasks_benchmarks": [
+  "Topic-12 (12-label support-ticket topics)",
+  "HR-12 (12-label department routing)",
+  "Pool-24 (merged topic+HR labels)",
+  "Mega-35 (35 labels from five schemas)",
+  "long-description opaque-name stress question (K=24)",
+  "twenty threshold tests T-01 to T-20"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "For the Laya encoder, logit accuracy falls linearly in log(K-1) with slope 0.68 to 0.88; fitted on K up to 6 it predicts K=7 to 12 within 0.6 points and K up to 24 within 1.2, but fails by 5 to 11 points on a 35-label mixed pool.",
+  "page": "1",
+  "quote": "Logit accuracy (the log of correct over incorrect answers) is linear in log(K-1) with slope 0.68 to 0.88."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A log-odds law fitted on K up to 6 predicts accuracy at K=7 to 12 better than a log-linear rule.",
+   "page": "3",
+   "quote": "Fitted on K up to 6, the law predicts accuracy at K from 7 to 12 within 0.6 points on average, against 1.6 for a log-linear rule"
+  },
+  {
+   "claim": "With the exponent borrowed from the topic schema and only two-option accuracy measured, the law predicts the other K on an unseen schema closely.",
+   "page": "10",
+   "quote": "On HR-12, which FT never saw, the mean error is 0.3 points for FT and 0.7 for Base"
+  },
+  {
+   "claim": "Independence from irrelevant alternatives is rejected for both models; the gold-versus-rival gap grows with K.",
+   "page": "11",
+   "quote": "The gap between gold and rival grows with K, by +0.80 to +2.07 nats per doubling for FT and +0.24 to +0.54 for Base, and no interval includes zero."
+  },
+  {
+   "claim": "Averaging over option orders gives no gain whose interval excludes zero.",
+   "page": "16",
+   "quote": "No paired interval excludes zero, so the evidence for any gain is weak"
+  },
+  {
+   "claim": "The released checkpoint is strongly over-confident at K=12 because the stored temperature is clamped.",
+   "page": "21",
+   "quote": "The released model keeps 73.7% accuracy at K=12 against 95.2% at K=2 while reporting 95.2% confidence, and its stored 11+ temperature (0.1006) is applied as 0.5."
+  },
+  {
+   "claim": "A TF-IDF plus logistic-regression classifier on the same rows is within a few points of the fine-tuned encoder.",
+   "page": "35",
+   "quote": "Neither clears the five-point criterion, so T-18 fails: on a single 12-way schema the classical model is a strong control"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one model family (released checkpoint and its fine-tunes) is tested.",
+   "page": "38",
+   "quote": "Two models of one family. Base is the released root checkpoint and FT is our fine-tune of it"
+  },
+  {
+   "text": "All labels are LLM-made and all text is synthetic English.",
+   "page": "38",
+   "quote": "Labels are model-made and all text is synthetic English."
+  },
+  {
+   "text": "Single training run for FT in the new experiments; intervals cover item sampling only.",
+   "page": "38",
+   "quote": "Runs are frozen, with one training run for FT in the new experiments. Intervals cover item sampling and not training randomness"
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy erodes with option count K",
+  "over-confidence at K>=11 due to clamped stored temperature (miscalibration)",
+  "violation of independence from irrelevant alternatives (probabilities depend on the option list)",
+  "option-order sensitivity (31% flips for released model at K=12)",
+  "exploratory primacy effect of 6 to 8 points on unseen schemas",
+  "silent truncation of option descriptions by head token budget; collapsed-options flag never fires",
+  "text silently dropped when head budget is too large relative to max_len",
+  "weak transfer of fine-tune to an unseen schema",
+  "conformal sets and temperature fits do not transfer across schemas (84% coverage at 90% target)",
+  "collapse on 35-label mixed-domain pool",
+  "brittleness to rewording (capitals, character noise)",
+  "confusion of semantically adjacent labels"
+ ],
+ "notes_for_review": "An independent (Intel-affiliated, not the vendor) audit of the open Laya typed-decision encoder that fits a two-parameter option-count law, tests it on held-out K and a held-out schema, and repeats IIA, order-averaging, shortlist, temperature and conformal fixes on nested option sets. Evidence is careful (bootstrap intervals, McNemar tests, ten predictions written before the runs, 2 of 10 held, negative controls) but rests on one encoder family, synthetic LLM-labelled English text, uniformly sampled distractors and a single FT training run in the new experiments. The only external baseline is TF-IDF plus logistic regression, which is within 0.7 to 4.6 points; no generative LLM is compared. The title name 'Rigel-Ladon' never appears in the body, which only discusses Laya; the predictions were stored in an internal file, not a public registry, and no code URL is given."
+}

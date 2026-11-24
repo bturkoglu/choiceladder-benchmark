@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2611.27365",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "S1MB",
+  "JevBench",
+  "Open-Jev",
+  "JevAny",
+  "Valen-VDB",
+  "Valen-General5k",
+  "DecisionBench",
+  "MMEB",
+  "MTEB",
+  "AI2D",
+  "MMStar",
+  "OCRBench",
+  "MathVista",
+  "MMMU",
+  "GPQA Diamond",
+  "BFCL v3"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

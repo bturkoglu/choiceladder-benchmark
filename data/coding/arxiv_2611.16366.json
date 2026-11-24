@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2611.16366",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "input_length_or_context",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "QAMPARI",
+  "HotpotQA",
+  "2WikiMultiHopQA",
+  "FEVEROUS",
+  "MultiHiertt",
+  "CUAD",
+  "MuSiQue",
+  "BoolQ",
+  "RTE",
+  "MNLI",
+  "ARC-Easy",
+  "ARC-Challenge",
+  "CommonsenseQA",
+  "STS-B"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

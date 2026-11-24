@@ -1,0 +1,96 @@
+{
+ "key": "zenodo_22945278",
+ "title": "jev-laya-classification-bench: Typed-decision models versus an LLM on 12,000 federal IT solicitations",
+ "authors": [],
+ "date": "2026-09-24",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "government procurement (U.S. federal IT solicitation classification)",
+ "tasks_benchmarks": [
+  "12,000 U.S. federal IT solicitations graded against reseller-quoted product types (741 paired rows with quote gold)",
+  "primary-class classification",
+  "fulfillment mode (distributor SKU vs OEM-configured build)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 741 paired rows with quote gold, Jev reached 91.9% primary-class accuracy (ECE 0.049) versus 89.6% for Qwen3.5-35B-A3B and 78.0% for Laya.",
+  "page": "abstract",
+  "quote": "On 741 paired rows with quote gold, Jev reaches 91.9% primary-class accuracy with ECE 0.049"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev reaches 91.9% primary-class accuracy with ECE 0.049 on 741 paired rows with quote gold.",
+   "page": "abstract",
+   "quote": "On 741 paired rows with quote gold, Jev reaches 91.9% primary-class accuracy with ECE 0.049"
+  },
+  {
+   "claim": "Jev auto-accepts 86.5% of rows at a Wilson-bounded 95% precision.",
+   "page": "abstract",
+   "quote": "auto-accepts 86.5% of rows at a Wilson-bounded 95% precision"
+  },
+  {
+   "claim": "Qwen reaches 89.6% and Laya 78.0%, and neither reaches a 95% precision cutoff.",
+   "page": "abstract",
+   "quote": "Qwen reaches 89.6% and Laya 78.0%, neither reaching a 95% cutoff"
+  },
+  {
+   "claim": "Fulfillment-mode accuracy stays at or below 71% for every model.",
+   "page": "abstract",
+   "quote": "Fulfillment mode (distributor SKU versus OEM-configured build) stays at or below 71% for every model."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "low accuracy on fulfillment-mode decision (<=71% for all models)",
+  "open-weights Laya much less accurate than API Jev and the LLM baseline"
+ ],
+ "notes_for_review": "A domain benchmark comparing the Jev API and its 421M open-weights sibling Laya against Qwen3.5-35B-A3B on federal IT solicitations, with gold labels from actual reseller quotes. Jev beats the LLM by 2.3 points on primary class and supports selective auto-acceptance at a Wilson-bounded 95% precision, but Laya is clearly worse, and only 741 of 12,000 rows have quote gold. Authors, vendor affiliation, run counts, readout method and latency/cost are not stated in the abstract; the naming (Jev/Laya bench) suggests possible vendor involvement that should be checked."
+}

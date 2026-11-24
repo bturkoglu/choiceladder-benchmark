@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.09803",
+ "title": "Maya a1: Do the Options Read the Model, or Does Their Position? Order Sensitivity in a Non-Autoregressive Decision Model",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Logesh L"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya (root, convaiinnovations/laya)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya typed-decisions",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Laya (ModernBERT-large)"
+  },
+  {
+   "name": "Laya-multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Maya-v1 (own fine-tune of Laya with option shuffling; plus no-shuffle, parallel-layout and augmentation variants)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (ModernBERT-large)"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "general (customer-support ticket routing, sentiment, hardware-validation failure class, multilingual routing, urgency)",
+ "tasks_benchmarks": [
+  "951-item option-order protocol (cyclic rotations for K<=5, six random permutations for K=12)",
+  "12-option topic question under 24 random orderings (270 items)",
+  "identical-option position-prior probe",
+  "Qwen-generated held-out sets: probe, sent_test, json_test, hw_test, many_test, ml_test (12 languages), urg_test"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The released Laya checkpoint changes its answer under option reordering for 25.8% of 951 choice questions (19.7% on English items); shuffled fine-tuning cuts this to 7.2% and the parallel layout to 0.5%.",
+  "page": "1",
+  "quote": "the released checkpoint changes its answer for 25.8% [22.9–28.7] of questions (19.7% on the 605 English-language items alone)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Fine-tuning on the same rows without option shuffling gives an 11.4% flip rate, so shuffling itself accounts for 4.2 points of the reduction to 7.2%.",
+   "page": "14",
+   "quote": "Training on exactly the same rows without shuffling gives a flip rate of 11.4% [9.5–13.6]. The difference attributable to shuffling is 4.2% [2.2–6.4]."
+  },
+  {
+   "claim": "Adapting the base checkpoint to the authors' parallel layout with the same rows reduces the flip rate to 0.5%.",
+   "page": "15",
+   "quote": "Its flip rate is 0.5% [0.1–1.1], versus 7.2% for the sequential Maya-v1"
+  },
+  {
+   "claim": "Flips concentrate in low-confidence items, so model confidence is a useful but imperfect detector of order instability.",
+   "page": "9",
+   "quote": "For the base model the flip rate falls from 54% in the least-confident tercile to 16% and 8%"
+  },
+  {
+   "claim": "Confidence-weighted voting over orderings barely helps the base model (69.1% to 69.7%) at 4.1x compute because its errors are consistent across orderings.",
+   "page": "9",
+   "quote": "Voting does not rescue the base model: its errors are largely consistent across orderings"
+  },
+  {
+   "claim": "With identical options, a latent position prior remains after shuffled fine-tuning; only the parallel layout removes it.",
+   "page": "12",
+   "quote": "removes most content-dependent flips on realistic questions, but a latent position prior remains whenever the content is uninformative, and only the architectural change removes it."
+  },
+  {
+   "claim": "A Laya pass costs about 2 ms per item versus a 214 ms median for the hosted LLM, though the comparison is not hardware-matched.",
+   "page": "16",
+   "quote": "One Laya forward pass costs about 2 ms per item on an RTX 4090 (batch 16); the LLM took a median 214 ms per item"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Training and test rows come from the same LLM family, so gains may reflect learning the teacher's style.",
+   "page": "19",
+   "quote": "Training rows and test rows are written by the same LLM family; a gain can reflect learning the teacher’s style."
+  },
+  {
+   "text": "Gold labels are LLM-made and no humans were consulted.",
+   "page": "19",
+   "quote": "Gold labels are LLM-made; an independent LLM agrees with them on 94–99% of items (see the validity section), but humans were not consulted."
+  },
+  {
+   "text": "No mechanistic analysis of the encoder is attempted.",
+   "page": "19",
+   "quote": "we do not open the model: no attention-head or hidden-state analysis is attempted."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order (position) sensitivity",
+  "latent position prior with identical options (4.9x max/min slot ratio at K=12)",
+  "option-name (letter) prior not removed by parallel layout",
+  "instability concentrated on low-confidence and low-resource-language items",
+  "temperature for 11+ options clamped from 0.1006 to 0.5 (still a sharpener)"
+ ],
+ "notes_for_review": "Independent (Intel, not Laya's developer) audit that quantifies option-order dependence in an open non-autoregressive decision model and tests data-side (shuffling), inference-side (voting) and architectural (parallel layout) remedies with McNemar tests, bootstrap CIs, seeds and a leakage audit. Evidence is limited by Qwen-generated and Qwen-filtered test labels (gemma4-31b agreement 94–99%), small per-category n, and no human labels; a 'classical baseline' is mentioned in the design figure but no results are shown, and the strongest baseline (gemma4-31b) is statistically tied with Maya on 4 of 5 sets and better on the probe set (p=0.004). Oddities: on the identical-option probe shuffled Maya-v1 has a larger K=12 prior (2.2x) than the no-shuffle ablation (1.4x); Maya-v1 throughput is about half of the root (318 vs 630 items/s) despite the text saying cost is unchanged; the conclusion cites Section 6.4 for the parallel layout, which is in Section 7.4; and several 'fixed' error-analysis examples show Maya-v1 stable but wrong. Artifacts are said to be in tasks/maya, but no public URL is given."
+}

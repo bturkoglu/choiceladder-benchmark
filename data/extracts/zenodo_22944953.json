@@ -1,0 +1,95 @@
+{
+ "key": "zenodo_22944953",
+ "title": "laya-cuda-bench: Capacity, Tail Latency and Cost of the Laya Decision Models on NVIDIA GPUs",
+ "authors": [],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya (421M)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (322M)",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "general (serving capacity, latency and cost on GPUs)",
+ "tasks_benchmarks": [
+  "sustained decisions per second under p99 latency SLOs of 50 and 130 ms (MLPerf-Server-style open-loop sweeps)",
+  "10-million-decision diurnal day replay",
+  "cost per million decisions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract describes a throughput, p99 tail-latency and cost benchmark of the Laya models on four NVIDIA GPUs and four runtimes, but reports no numbers.",
+  "page": "abstract",
+  "quote": "It reports sustained decisions per second under p99 latency SLOs of 50 and 130 ms (MLPerf-Server-style open-loop sweeps)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The benchmark covers four NVIDIA GPUs, including an H100 NVL used whole and split into 7 MIG slices.",
+   "page": "abstract",
+   "quote": "on four NVIDIA GPUs (RTX 2000 Ada Laptop, RTX PRO 5000 Blackwell Laptop, RTX PRO 6000 Blackwell, H100 NVL whole and as 7 MIG 1g.12gb slices)"
+  },
+  {
+   "claim": "Four inference runtimes are compared.",
+   "page": "abstract",
+   "quote": "with PyTorch eager, torch.compile, ONNX Runtime CUDA and TensorRT"
+  },
+  {
+   "claim": "Throughput is measured under p99 latency targets of 50 and 130 ms using open-loop sweeps.",
+   "page": "abstract",
+   "quote": "It reports sustained decisions per second under p99 latency SLOs of 50 and 130 ms (MLPerf-Server-style open-loop sweeps)"
+  },
+  {
+   "claim": "A full-day load replay of 10 million decisions and a cost-per-million-decisions figure are reported.",
+   "page": "abstract",
+   "quote": "a 10-million-decision diurnal day replay, cost per million decisions"
+  },
+  {
+   "claim": "Baselines are a hosted decision API and two Qwen3.5 LLMs constrained to guided JSON output.",
+   "page": "abstract",
+   "quote": "baselines against a hosted decision API and LLMs (Qwen3.5-35B-A3B-FP8, Qwen3.5-4B) with guided JSON"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a systems benchmark of the open-weights Laya decision models (421M and 322M) covering throughput, p99 latency and cost, not decision accuracy. The abstract gives no numbers and no comparative outcome, so the comparison against the hosted decision API and the Qwen3.5 LLMs cannot be graded at the abstract level. Author affiliation with Convai is not stated, so vendor affiliation is unclear. The source is a Zenodo/arXiv-type record described as reproducible, but no code or data release is stated explicitly.",
+ "evidence_level": "abstract_only"
+}

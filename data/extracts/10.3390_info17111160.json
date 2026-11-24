@@ -1,0 +1,102 @@
+{
+ "key": "10.3390_info17111160",
+ "title": "Title and Abstract Screening for Systematic Reviews with Jev, a Decision Model: Comparison with Generative Large Language Models",
+ "authors": [],
+ "date": "2026-11-17",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "systematic-review screening (clinical: bipolar disorder treatments)",
+ "tasks_benchmarks": [
+  "Title and abstract screening, 4527 records from two systematic reviews of bipolar disorder treatments (light therapy; adjunctive pharmacotherapy), human retain-for-full-text decisions as reference"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With yes/no questions at a prespecified 50% cutoff, Jev reached 99.6% sensitivity and 98.9% specificity for light therapy and 93.2% and 93.5% for adjunctive pharmacotherapy, at US$0.043 per 1000 records versus US$0.57 (GPT-5 mini) and US$7.39 (GPT-6 Astra).",
+  "page": "abstract",
+  "quote": "at a prespecified 50% cutoff, sensitivity and specificity were 99.6% and 98.9% for light therapy and 93.2% and 93.5% for adjunctive pharmacotherapy"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "In a same-prompt comparison, Jev with include/exclude options matched or exceeded GPT-5 mini and GPT-6 Astra on sensitivity and specificity.",
+   "page": "abstract",
+   "quote": "Jev Choice achieved sensitivity and specificity similar to or higher than those of GPT-5 mini and GPT-6 Astra"
+  },
+  {
+   "claim": "Jev was about 13 times cheaper than GPT-5 mini and about 170 times cheaper than GPT-6 Astra per 1000 records.",
+   "page": "abstract",
+   "quote": "API charges per 1000 records were US$0.043 for Jev, US$0.57 for GPT-5 mini, and US$7.39 for GPT-6 Astra"
+  },
+  {
+   "claim": "Jev kept every report that was finally included in both reviews, in all conditions and runs.",
+   "page": "abstract",
+   "quote": "Jev retained all reports ultimately included in both reviews across all tested conditions and runs."
+  },
+  {
+   "claim": "The direct comparison used the same prompts for Jev and the generative models.",
+   "page": "abstract",
+   "quote": "Jev used explicit include/exclude options (Choice) and the same prompts as GPT-5 mini and GPT-6 Astra"
+  },
+  {
+   "claim": "The authors position Jev as an aid to human screening, not a replacement.",
+   "page": "abstract",
+   "quote": "they support Jev as a promising, low-cost alternative to the tested generative LLM configurations for assisting human title and abstract screening"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results do not show that decision models can replace human reviewers.",
+   "page": "abstract",
+   "quote": "these findings do not establish that decision models can replace human reviewers"
+  },
+  {
+   "text": "Only two reviews on one clinical topic; generalizability needs independent validation.",
+   "page": "abstract",
+   "quote": "Independent validation across diverse review topics is needed to assess Jev’s generalizability and utility in human-supervised screening workflows."
+  }
+ ],
+ "failure_modes_found": [
+  "lower sensitivity and specificity on the adjunctive pharmacotherapy review (93.2%/93.5%) than on light therapy (99.6%/98.9%)"
+ ],
+ "notes_for_review": "Applied evaluation of a closed decision model (Jev) for systematic-review screening against two generative OpenAI models on 4527 records reused from the authors' 2024 JMIR study. The abstract reports sensitivity/specificity and per-1000-record API cost but no confidence intervals, statistical tests, run count, or latency; the comparison is limited to two reviews on one clinical topic. The DOI prefix (10.3390, Information) suggests journal publication, but peer review and author affiliation with the Jev vendor are not stated in the abstract, so they are coded conservatively. 'Similar to or higher' is coded as tied rather than better."
+}

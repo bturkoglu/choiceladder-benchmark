@@ -1,0 +1,183 @@
+{
+ "key": "arxiv_2610.09683",
+ "title": "System Switch: When Should a Fast Decision Model Stop and Think? A closed-loop study with typed-decision models and a vision reasoner in Doom",
+ "authors": [
+  "Gianluca Bailo"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Julia-1",
+   "access": "open_weights",
+   "params": "0.15B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (typed-decisions revision)",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (English base revision)",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Lev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Strands Decider 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya-v3 (doomLaya fine-tune)",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "Laya"
+  },
+  {
+   "name": "doomGemma (own LoRA)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Gemma-4-E2B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (real-time game agent, Doom)",
+ "tasks_benchmarks": [
+  "doomLaya typed-decision questions on ViZDoom/Freedoom 2 MAP01 (900 held-out questions: 600 command, 300 weapon)",
+  "doomLaya 130-question validation split",
+  "closed-loop MAP01 play (33 games, seeds 48-50)",
+  "single-seed pilot on MAP01 and MAP02"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single offline pass; 3 seeds per variant in closed loop",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With actor and deferral rate chosen on held-out games, deferring the least confident decisions to a reasoning model gains +0.13 accuracy over random deferral, but does not reliably beat the better of actor or thinker alone (+0.05 [-0.12, 0.11]).",
+  "page": "8",
+  "quote": "on the held-out half the gain over random deferral is +0.13 [0.08, 0.18], while the advantage over the better of actor and thinker alone is +0.05 [−0.12, 0.11]."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Zero-shot decision models of all sizes pick item-collection 1.6-1.8 times more often than chance among their errors.",
+   "page": "1",
+   "quote": "zero-shot decision models from 0.15B to 9B parameters over-choose collecting items, 1.6–1.8 times more often than chance among their errors"
+  },
+  {
+   "claim": "Option order changes accuracy for some models; Strands Decider loses about a third of its accuracy when options are shuffled.",
+   "page": "5",
+   "quote": "With the options shuffled per question, Strands drops from 0.59 to 0.38"
+  },
+  {
+   "claim": "Accuracy and confidence sensitivity are dissociated: models with similar accuracy differ widely in AUROC.",
+   "page": "6",
+   "quote": "Five zero-shot models lie within 0.54–0.60 command accuracy, and their AUROC ranges from 0.60 to 0.89"
+  },
+  {
+   "claim": "The gain from confidence-gated deferral over random deferral tracks the actor's AUROC.",
+   "page": "8",
+   "quote": "the rank correlation between an actor’s AUROC and its gain over random deferral at 30% is 0.87."
+  },
+  {
+   "claim": "Task fine-tuning transfers less than validation suggests: doomGemma's accuracy drops on unseen seeds.",
+   "page": "5",
+   "quote": "doomGemma drops from 0.963 on the validation split, on which its epoch was selected, to 0.860 on questions from unseen seeds"
+  },
+  {
+   "claim": "In closed loop, a fixed explore rule behind the same gate matches the reasoner on map coverage and doors opened but dies more often.",
+   "page": "9",
+   "quote": "The rule control does as well on both (83 cells, 9.7 doors) and dies twice as often (2.7 deaths per game against 1.3)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Accuracy is agreement with a rule-based oracle that never labels exploring, retreating or waiting.",
+   "page": "10",
+   "quote": "Accuracy is agreement with a rule-based oracle that encodes one policy (e.g. collect only what is needed) and never labels exploring, retreating or waiting;"
+  },
+  {
+   "text": "Headline actor and deferral rate were selected on the test set; held-out selection gives smaller figures.",
+   "page": "10",
+   "quote": "The actor and the deferral rate of the headline numbers are chosen on the test set; the held-out selection of §5.3 gives smaller and more honest figures."
+  },
+  {
+   "text": "The closed-loop study is small and no game reached the exit.",
+   "page": "11",
+   "quote": "The closed loop is small: 33 games on one map, three seeds per variant, no exit, so we report behaviour, not success rates; differences in deaths may be noise."
+  }
+ ],
+ "failure_modes_found": [
+  "bias toward collecting items",
+  "option-order / first-position sensitivity",
+  "under-confidence and miscalibration (ECE up to 0.57)",
+  "confidence tracks situation category rather than individual errors",
+  "near-uniform probabilities / degenerate answers (Kev 0.8B always melee)",
+  "fine-tuned decision models generalise poorly to unseen seeds",
+  "reasoner over-applies supplied knowledge (treats ordinary doors as locked)",
+  "reasoning latency and token-budget timeouts in real time"
+ ],
+ "notes_for_review": "One of the few studies that puts the open System One decision models (Laya, Kev, Lev, Clef, Julia, Strands) in a closed-loop agent setting through a common llama.cpp interface, with bootstrap CIs over games and an option-order shuffle test. Its main offline finding is that confidence-gated deferral helps in proportion to the actor's AUROC, not its accuracy; the combination does not robustly beat a reasoning LLM alone once selection is done on held-out games. The closed-loop evidence is small (3 seeds per variant, one map, no exits), and labels come from a rule oracle that never rewards exploring. Single independent author, not peer reviewed; drafting was AI-assisted, which the paper discloses."
+}

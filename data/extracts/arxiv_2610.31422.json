@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2610.31422",
+ "title": "How Well Do Decision Models Transfer to Vietnamese? An Empirical Study of Text Classification",
+ "authors": [
+  "Phat Huu Ha",
+  "Nguyen Xuan Phuc",
+  "Nong Nhut Quy",
+  "Trinh Tran Tran",
+  "Nguyen Minh Triet",
+  "Dang Van Thin"
+ ],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JEV 1.13 (typesafe/jev-1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "LAYA Multilingual",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiNER2.5-multi-Decide",
+   "access": "open_weights",
+   "params": "287M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Quyet-1.0-Small",
+   "access": "open_weights",
+   "params": "328M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multilingual (Vietnamese text classification: topic, emotion, hate speech, sentiment, intent, NLI)",
+ "tasks_benchmarks": [
+  "UIT-VSFC (sentiment and topic)",
+  "NEU-ESC",
+  "UIT-VSMEC",
+  "UIT-ViOCD",
+  "ViHSD",
+  "UIT-ViCTSD",
+  "PhoATIS",
+  "ViMQ",
+  "ViNLI",
+  "ViANLI",
+  "ViMedNLI",
+  "vnNLI"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With English label descriptions, JEV had the highest macro-F1 in 11 of 13 Vietnamese settings (mean 69.22 over 12 shared settings), ahead of Quyet (53.61), LAYA (43.23) and GLiNER (31.26).",
+  "page": "3",
+  "quote": "JEV achieves the highest macro-F1 in 11 of the 13 settings, with an average of 69.22 across the 12 settings shared by all models, followed by Quyet (53.61), LAYA (43.23), and GLiNER (31.26)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Removing diacritics hurt every model the most of the three perturbations, lowering macro-F1 in 47 of 48 model-setting pairs.",
+   "page": "7",
+   "quote": "Diacritic removal produces the largest average performance loss for every model, with decreases in 47 of the 48 model–setting comparisons shared by all four models."
+  },
+  {
+   "claim": "JEV lost the least macro-F1 under diacritic removal; the open-weight models lost 13.8 to 15.5 points.",
+   "page": "7",
+   "quote": "JEV exhibits the smallest mean reduction (9.51 points), followed by LAYA (13.77), GLiNER (14.75), and Quyet (15.47)."
+  },
+  {
+   "claim": "General-purpose LLMs (results taken from prior work) beat JEV on some tasks by about 7 macro-F1 points.",
+   "page": "4",
+   "quote": "On UIT-VSMEC, GPT-4.1 exceeds JEV by 7.66 macro-F1 points, while GPT-4o achieves a 7.17-point advantage on ViMedNLI."
+  },
+  {
+   "claim": "The language of the label descriptions changes results a lot for some models and tasks; Vietnamese descriptions raised Quyet on ViNLI by about 21 points.",
+   "page": "5",
+   "quote": "Quyet, for example, gains 21.06 macro-F1 points on ViNLI with Vietnamese descriptions"
+  },
+  {
+   "claim": "Multilingual label descriptions do not reliably help models built on multilingual encoders.",
+   "page": "5",
+   "quote": "suggest that multilingual label descriptions do not necessarily benefit models built on multilingual encoders."
+  },
+  {
+   "claim": "Models with similar macro-F1 can make very different class-level errors; JEV confuses disgust with anger much more often than Quyet does.",
+   "page": "5",
+   "quote": "JEV misclassifies 80 of the 132 disgust examples as anger, obtaining an F1 of 21.94 for disgust, compared with 49.09 for Quyet."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "There are too few compound-intent examples to draw broad conclusions about compound-intent recognition.",
+   "page": "5",
+   "quote": "However, the small number of compound examples limits conclusions about compound-intent recognition more broadly."
+  }
+ ],
+ "failure_modes_found": [
+  "large degradation under Vietnamese diacritic removal",
+  "sensitivity to label-description language (EN vs VI vs EN+VI), model- and task-dependent",
+  "label concentration / collapse onto one label (GLiNER predicts 'other' or 'hate' for nearly all examples; all models overpredict 'neutral')",
+  "over-prediction of compound intents (JEV on PhoATIS, flight -> flight#flight_time)",
+  "anger/disgust confusion (JEV)",
+  "sensitivity to informal negation forms under teencode (LAYA, GLiNER)",
+  "rankings change with the metric (accuracy vs macro-F1)"
+ ],
+ "notes_for_review": "This is an independent, academic zero-shot evaluation of one closed API decision model (JEV 1.13) and three small open-weight decision models on 13 Vietnamese classification settings. It also tests label-description language and three perturbations (teencode, typos, diacritic removal). Its main contributions are the robustness and label-language analyses. The LLM comparison uses previously published prompting results (Thin et al., 2024), not a matched rerun, so those head-to-head numbers are only loosely comparable. The supervised PhoBERT baseline table has gaps and odd cells: PhoATIS has accuracy but no macro-F1, and ViMQ has only macro-F1. Each condition was run once, with no CIs or significance tests, no contamination check and no code release. The paper reports no latency or cost figures."
+}

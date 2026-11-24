@@ -1,0 +1,18 @@
+{
+ "key": "10.17605_osf.io_ga9cx",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "reward_signal"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Meta-World"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

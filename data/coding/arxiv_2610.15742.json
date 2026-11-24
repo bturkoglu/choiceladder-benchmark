@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.15742",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "UC Merced Land Use",
+  "AID",
+  "NWPU-RESISC45"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

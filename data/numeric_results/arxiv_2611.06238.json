@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2611.06238",
+ "results": [
+  {
+   "model": "Zuse",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU-Pro",
+   "subset": "200 development rows",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 67.5,
+   "page": "7",
+   "quote": "Knowledge-heavy questions remain weak in this training recipe: 75.9% on the quiz group, and 0.675 on MMLU-Pro [21] (200 development rows)"
+  },
+  {
+   "model": "Kev-27B",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "200 development rows",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 67.5,
+   "page": "7",
+   "quote": "0.675 on MMLU-Pro [21] (200 development rows), equal to Kev-27B's reported 0.675 and below Jev's reported 0.84."
+  },
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "200 development rows",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 84.0,
+   "page": "7",
+   "quote": "0.675 on MMLU-Pro [21] (200 development rows), equal to Kev-27B's reported 0.675 and below Jev's reported 0.84."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "key": "10.64898_2026.11.15.26368126",
+ "results": [
+  {
+   "model": "Jev",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "PubMedQA",
+   "subset": "test questions where Jev's answer was retained (not routed to Opus) in the Jev → Opus 5.5 routing scheme",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 84.5,
+   "page": "15",
+   "quote": "on PubMedQA, for questions where Jev's answer was retained, Jev scored 84.5% compared to Opus's 88.5%."
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.22991",
+ "title": "RagHarnessDebugger: Jev-Guided Agentic RAG in Contract Inference Repair Auditing",
+ "authors": [
+  "Moriya Dechtiar",
+  "Daniel Martin Katz",
+  "Michael J. Bommarito II",
+  "Hongming Wang",
+  "Sylvain Jaume"
+ ],
+ "date": "2026-11-17",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ranking",
+  "binary",
+  "score"
+ ],
+ "domain": "legal (contract NLI, agentic RAG repair)",
+ "tasks_benchmarks": [
+  "ContractNLI (non-disclosure agreements): 400 development cases from 100 contracts, 374 replication cases from 22 disjoint contracts, two reader models each"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The revised Jev-guided repair harness reached 81.38% accuracy on development and 80.75% on replication, 3.6 and 3.7 points above the BM25-only baseline and +1.12 pp [0.12, 2.25] / +0.94 pp [0.00, 2.01] above the Jev-guided initial answer A0.",
+  "page": "1",
+  "quote": "by 3.6 points on development contracts and 3.7 points on the"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "In the audit, Jev beat the LLM readers only on small-scoped decisions such as ranking evidence, and was less useful as a reader.",
+   "page": "2",
+   "quote": "audit layer, we found that Jev outperformed the LLM readers"
+  },
+  {
+   "claim": "Jev's advice on final answers did not improve performance; its value was in guiding evidence decisions.",
+   "page": "3",
+   "quote": "is guiding evidence decisions and its advice on answers did"
+  },
+  {
+   "claim": "The revised harness cut the regression rate from 5.3% to 0.9% on development (4.4% to 1.2% on replication).",
+   "page": "8",
+   "quote": "inputs, the regression rate dropped from 5.3% to 0.9% on"
+  },
+  {
+   "claim": "Cost per 1,000 executions fell by about 30% in the revised version.",
+   "page": "8",
+   "quote": "fell by 30.5% on development and 32.3% on replication."
+  },
+  {
+   "claim": "The harness missed 77% (development) and 76% (replication) of available repairs, mostly at the acceptance step.",
+   "page": "8",
+   "quote": "harness rarely made use of it. Indeed, the harness missed 77%"
+  },
+  {
+   "claim": "A label-free blocked-conclusion flag captured most missed repairs while flagging only 15% / 13% of executions.",
+   "page": "8",
+   "quote": "88% of missed repairs on development and 86% on replication,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Replication contracts had initial packages and answers inspected earlier, so they are not an untouched hold-out.",
+   "page": "7",
+   "quote": "evaluation, so it is a replication on disjoint contracts, not an"
+  },
+  {
+   "text": "Only a single follow-up loop was run because of resource limits.",
+   "page": "5",
+   "quote": "ran with a single follow-up loop, because of resources."
+  },
+  {
+   "text": "Audit findings describe the recorded repair mechanism and do not establish semantic correctness of answers.",
+   "page": "4",
+   "quote": "repair mechanism. They do not establish that an answer is"
+  }
+ ],
+ "failure_modes_found": [
+  "repair churn (repairs cancelled by regressions)",
+  "over-restrictive acceptance/veto blocking most available repairs",
+  "follow-ups unable to reach the correct label",
+  "adjudication parsing defect rejecting rule-matching selections",
+  "logically incorrect gate policy in first version",
+  "Jev weak as answer reader"
+ ],
+ "notes_for_review": "Jev is used as an off-the-shelf closed ranker/scorer inside an LLM-adjudicated RAG repair harness on ContractNLI; the paper's main contribution is an auditing/debugging framework, not a test of Jev itself. Jev reranking beats BM25-only by about 2.5-2.8 points, but the claim that Jev beat LLM readers on small decisions is not backed by a reported table, and Jev's answer advice did not help. Gains of the revised harness over A0 and over the first version are small with intervals touching or including zero, single run per case, and the replication set was previously inspected. Jev's speed/cost advantage is asserted (citing other work) but not measured here; code is stated as released/forthcoming on GitHub."
+}

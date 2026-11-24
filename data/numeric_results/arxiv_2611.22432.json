@@ -1,0 +1,101 @@
+{
+ "key": "arxiv_2611.22432",
+ "results": [
+  {
+   "model": "Jev-1.14 (vanilla decision model, table row 'Jev')",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "ID (140 episodes)",
+   "setting": "zero_shot",
+   "metric": "other:success_rate@1",
+   "value": 46.42,
+   "page": "5",
+   "quote": "Jev 46.42% 36.56% 28.66% 34.00% 94.66% 22.00%"
+  },
+  {
+   "model": "Jev-1.14 (vanilla decision model, table row 'Jev')",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "OOD (134 episodes)",
+   "setting": "zero_shot",
+   "metric": "other:success_rate@1",
+   "value": 36.56,
+   "page": "5",
+   "quote": "Jev 46.42% 36.56% 28.66% 34.00% 94.66% 22.00%"
+  },
+  {
+   "model": "JevRSI Jev / GPT (Jev-1.14 System-1 + GPT-6.1 Sol System-2 harness)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "ID (140 episodes)",
+   "setting": "other",
+   "metric": "other:success_rate@1",
+   "value": 52.14,
+   "page": "5",
+   "quote": "Jev / GPT 52.14% 39.55% 26.00% 37.33% 96.66% 20.66%"
+  },
+  {
+   "model": "JevRSI Jev / GPT (Jev-1.14 System-1 + GPT-6.1 Sol System-2 harness)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "OOD (134 episodes)",
+   "setting": "other",
+   "metric": "other:success_rate@1",
+   "value": 39.55,
+   "page": "5",
+   "quote": "Jev / GPT 52.14% 39.55% 26.00% 37.33% 96.66% 20.66%"
+  },
+  {
+   "model": "JevRSI Jev / DeepSeek (Jev-1.14 System-1 + DeepSeek-V4.1-Flash System-2 harness)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "ID (140 episodes)",
+   "setting": "other",
+   "metric": "other:success_rate@1",
+   "value": 62.14,
+   "page": "5",
+   "quote": "Jev / DeepSeek 62.14% 61.19% 39.33% 40.00% 97.33% 23.33%"
+  },
+  {
+   "model": "JevRSI Jev / DeepSeek (Jev-1.14 System-1 + DeepSeek-V4.1-Flash System-2 harness)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "OOD (134 episodes)",
+   "setting": "other",
+   "metric": "other:success_rate@1",
+   "value": 61.19,
+   "page": "5",
+   "quote": "Jev / DeepSeek 62.14% 61.19% 39.33% 40.00% 97.33% 23.33%"
+  },
+  {
+   "model": "JevRSI Jev / Qwen (Jev-1.14 System-1 + Qwen3.8-27B System-2 harness)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "ID (140 episodes)",
+   "setting": "other",
+   "metric": "other:success_rate@1",
+   "value": 63.57,
+   "page": "5",
+   "quote": "Jev / Qwen 63.57% 52.23% 31.33% 38.00% 94.66% 20.00%"
+  },
+  {
+   "model": "JevRSI Jev / Qwen (Jev-1.14 System-1 + Qwen3.8-27B System-2 harness)",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "OOD (134 episodes)",
+   "setting": "other",
+   "metric": "other:success_rate@1",
+   "value": 52.23,
+   "page": "5",
+   "quote": "Jev / Qwen 63.57% 52.23% 31.33% 38.00% 94.66% 20.00%"
+  }
+ ]
+}

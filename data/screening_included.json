@@ -1,0 +1,4970 @@
+[
+{
+"key": "arxiv_2609.17989",
+"title": "Whom Do AI Agents Serve? Role-Induced Sponsorship Bias in Decision Models and Generative LLMs",
+"date": "2026-09-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.22753",
+"title": "Replacing Large Language Models with Jev Decision Models for Low-Latency Edge Service Orchestration",
+"date": "2026-09-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.23136",
+"title": "Intent Interpretation at RIC Timescales: Jev Decision Models versus Large Language Models in 6G Open RAN",
+"date": "2026-09-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.23886",
+"title": "this-that-model-1.0: A typed decision model that decides in 30 ms, for a millionth of a cent",
+"date": "2026-09-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.23959",
+"title": "Open-Jev Judgments on CallScreenBench: Calibrated One-Pass Scam Screening with a Small Language Model",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.23986",
+"title": "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.24052",
+"title": "Calibrated Decisions at Scale: Converting Police Crash Narratives into Probabilistic Crash Variables with a System One Model (Jev)",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.24395",
+"title": "JEVQA - Video Quality from Metadata, Bitstream, and Pixel Features with a General-Purpose Decision Model",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.24574",
+"title": "Evaluating Decision Models for Text Annotation in Computational Social Science",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.00213",
+"title": "Counting the Uncounted: Population-Level Surveillance of Documented Pregnancy and Fetal Harm in Police Crash Narratives with a System One Model (Jev)",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.24965",
+"title": "Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.25498",
+"title": "Universal Fractal Natural Language Decision Map: Real-Time Edge Triage Across Heterogeneous Domains",
+"date": "2026-09-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": [
+"zenodo_22867425"
+]
+},
+{
+"key": "arxiv_2609.25845",
+"title": "Visual Jev: Accurate and Efficient Decisions from Shared Visual Context",
+"date": "2026-09-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.26532",
+"title": "REFLEX with Jev for Efficient Selective Control in LLM Agents",
+"date": "2026-09-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.26550",
+"title": "JEV-as-a-Judge: Accept When Confident, Escalate When Unsure",
+"date": "2026-09-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.18629",
+"title": "Decision 1.0: Towards Open Decision Foundation Models",
+"date": "2026-09-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.26758",
+"title": "Type-Safe Is Not Error-Free: Typed Decision Models Follow the Option Name, Not the Definition Bound to It",
+"date": "2026-09-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.27331",
+"title": "JEV-Star: Fast, Low-Cost StarCraft II Control with Language-Model Planning",
+"date": "2026-09-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.27535",
+"title": "KITE: Scaling Jev Population Experiments with Sparse Flagship Calibration",
+"date": "2026-09-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.27607",
+"title": "Can Jev Judge Radiology Reports? Evaluating a System One Model for Clinical Factuality",
+"date": "2026-09-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.27678",
+"title": "Same Scores, Different Decisions: Evaluating JEV and Language Models for Legal Document Understanding",
+"date": "2026-09-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.28587",
+"title": "NumericJev: Jev-like LLM Numerical Decoding with Multiway Decision Trees",
+"date": "2026-09-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.28613",
+"title": "Decision Hijacking: Prompt Injection Attacks on Jev's Typed Probabilistic Decisions",
+"date": "2026-09-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.28919",
+"title": "Harness Tokenomics: A Router for the Enterprise Agentic Control Plane",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.28940",
+"title": "Calibrated Decision Models for Autonomous Penetration-Testing Harnesses: JEV and Laya as System One Decision Layers for LLM-Driven Pentest Agents",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.29283",
+"title": "From Text Decisions to Pixels: An Study of Jev-Style Visual Choice Model",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.29429",
+"title": "Just Ask Jev: Reinforcement Learning for Calibrated Decisions as a Zero-Shot Detector of AI Alignment Failures",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.29769",
+"title": "Decision Models vs. LLMs as Rubric Judges: Cheaper, Faster, and Wrong in the Same Places",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.30186",
+"title": "ScopeAct: Scoping Decision Models for Reliable Multi-Step Execution in Mobile GUI Agents",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.30216",
+"title": "Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.30243",
+"title": "JevOut: Natural Context Can Flip Decision Models",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.30454",
+"title": "Auditing System-1 Models on Biosecurity-Relevant Benchmarks: Calibration, Selective Prediction, and Permutation Instability in a Non-Generative Model",
+"date": "2026-09-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.30706",
+"title": "LAVOIR: Teaching a Single-Pass Decision Encoder When and What to Ask with Amortized Value of Information",
+"date": "2026-09-25",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.30922",
+"title": "JevSoup: System-One Routing for Training-Free LoRA Composition",
+"date": "2026-09-25",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.31142",
+"title": "JevAdvBench: A Benchmark and Black-Box Attacks for Reinforcement Learning for Calibrated Decisions Models",
+"date": "2026-09-25",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.35865",
+"title": "PACT: Pairwise-Anchored Calibrated Tuning for Single-Token Typed Decisions",
+"date": "2026-09-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.32160",
+"title": "Typed Decision Models: An Early Evidence Audit and Evaluation Checklist",
+"date": "2026-09-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.08829",
+"title": "Emo-Jev: Probabilistic Reasoning for Emotion Classification with Jev",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33209",
+"title": "Beyond Calibration: Do a Typed-Decision Model's Probabilities Obey the Probability Axioms?",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33282",
+"title": "Multi-Dimensional Comparative Scale Construction for Efficient Personalized Subjective Judgment in High-Traffic Applications",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33401",
+"title": "Evaluating System One Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33538",
+"title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33609",
+"title": "You Only Edit Once: Incentivizing In-Context Capability of LLMs via Local Demonstration Refinement",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2609.33671",
+"title": "COGNIT-Guard: Calibrated Standalone Direct-Decision Guardrails with Heterogeneous CPU-NPU Confidence Cascading under Explicit Latency and False-Positive Constraints",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33689",
+"title": "Type-Safe Decision Frameworks for Agentic 5G Control: A Theory-Driven Testbed Characterization of Where They Can Be Applied",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33843",
+"title": "Laya as a Typed Probabilistic Assessor: An Independent Reproduction and a Preregistered Study of Calibration and Selective Escalation",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.37470",
+"title": "Probability Contracts: Accuracy, Coherence, and Decisions Across LLM Interfaces",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33874",
+"title": "JET: Justification Evaluation in Transformer",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.33971",
+"title": "Do System One Decisions Add Up? A Study of Probabilistic Coherence",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34024",
+"title": "Jev in Medicine: A Benchmark Evaluation",
+"date": "2026-09-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34180",
+"title": "Decision Readouts for Text-Mediated Video Anomaly Detection: An Exploratory Evaluation of Jev and Qwen",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34227",
+"title": "When Does Selection Replace Extraction? A Pre-Registered Test of Agent Memory with a Typed Decision Model",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34736",
+"title": "SeLMRoute: Probabilistic Semantic Evidence for Large Language Model Routing",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34862",
+"title": "JEV as a Judge for Agent Trace Security: An Empirical Comparison with Generative LLM Judges",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34963",
+"title": "JevVibe: Efficient Classification-Guided Secure Code Generation",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.34969",
+"title": "NavJev: Efficient Vision-Language Navigation via Action-Centric Visual Compression and Discriminative Action-Semantic Memory",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.35286",
+"title": "The Argument and the Letterhead: Source-Position Coherence in AI Evaluation",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2609.35293",
+"title": "Decide, Don't Generate: Competitive Dimensional ABSA with Jev's Typed Decisions",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.35342",
+"title": "Jev thinks \"I don't know'', but doesn't say it: Introducing Sys1Cal-v1 Dataset for Probability Calibration",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.36059",
+"title": "Mnemon: Raw Records, Fast Judgments, Slow Thoughts",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.36115",
+"title": "Koa-decision: Fast and Consistent Structured Decision Making with Generative LLMs",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.36116",
+"title": "Dyad: Extending Large Language Models with Native Typed Decision-Making",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2609.36154",
+"title": "More Features Are Not More Evidence: Limits of Training-Free Human Activity Recognition with Jev",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.36399",
+"title": "Calibrated to Whom? Persona and Language Effects on Cultural Values in JEV",
+"date": "2026-09-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.36965",
+"title": "Chinese-Jev: Bringing System One Model to Chinese-Language Tasks",
+"date": "2026-09-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.37647",
+"title": "Evaluating and Benchmarking the System One Model Jev",
+"date": "2026-09-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.37832",
+"title": "Can a Cacheable Decision Model Follow Rules?",
+"date": "2026-09-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.00346",
+"title": "Benchmarking System One decision models against trained classifiers and language models for automated decision gates",
+"date": "2026-09-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.38827",
+"title": "More Choices, Fewer Decisions: Ordinal-Scale Bias in JEV-like Direct-Decision Models",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.39111",
+"title": "Bongard: Training Machine Intuition",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.00376",
+"title": "A First Glance at Jev for Network Traffic Classification: Accuracy, Processing Time, and Cost",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.00381",
+"title": "OmniMed-Jev: Calibrating LVLM Confidence for Trustworthy Medical Multimodal Decisions via System One",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.39496",
+"title": "When the Right Answer Is Missing: An Arithmetic-Dependent Rejection Bottleneck in Jev",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.20634",
+"title": "Jev-as-a-Judge for RAG Claim Verification: Confidence-Gated Cascading Between a Non-Generative Verifier and a Frontier LLM",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.00437",
+"title": "JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2609.40241",
+"title": "Decision-Oriented Recommendation Reranking: An Empirical Study of Its Promise and Limitations",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.00831",
+"title": "AnyJev Technical Report",
+"date": "2026-09-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.01006",
+"title": "Beyond Answer Confidence: A Controlled Audit of Self-Knowledge in a Black-Box Decision Model",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.01079",
+"title": "Jev-IDS: System One Models for Network Intrusion Detection",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02267",
+"title": "Fast Models, Slow Evidence: A Paired and Self-Audited Evaluation of System-1 Decision Models for LLM Agent Harnesses",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.01231",
+"title": "Judgement in the Age of Jev: From Evaluation Scarcity to Evaluation Abundance",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.01601",
+"title": "Permutation-Robust Decision Modeling with Candidate-Independent Block-Causal Attention",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.01834",
+"title": "Code Owns the Simulation, Jev Owns the Evaluation",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02293",
+"title": "HakemBench: A Turkish Benchmark of Typed Decisions",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02046",
+"title": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02048",
+"title": "HydroJEV: A one-second, training-free screen for cyber-attack and fault attribution in water distribution networks",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02076",
+"title": "LLM-as-Jev: LLMs Are Already Jev-Style Decision Models -- When and How to Fine-Tune Them",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02486",
+"title": "From Retrieval to Typed Decisions: Calibrated System One Models from Biomedical Sentence Encoders",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.02586",
+"title": "Labels Override Definitions in Jev-Style Typed Decision Models",
+"date": "2026-10-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.03073",
+"title": "SecJev: Bringing Security Expertise to System One Decision Models",
+"date": "2026-10-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.03324",
+"title": "To Jev or Not? Evaluating the Accuracy and Efficiency of Structured Decision Models for Hate-Speech Moderation",
+"date": "2026-10-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.03387",
+"title": "Benchmarking candidate coverage and rejection policy transfer in typed decision models",
+"date": "2026-10-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.03935",
+"title": "General Decision Models: Benchmarking and Insights Beyond Jev",
+"date": "2026-10-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.04345",
+"title": "System One Models for Wireless Decision-Making:Applications and Performance Evaluation",
+"date": "2026-10-03",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.04985",
+"title": "Hidden Risks of Jev: An Empirical Study of Security, Privacy, and Dual Use",
+"date": "2026-10-04",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.05107",
+"title": "SearchJev: A Calibrated System-1 Model for Search Agents",
+"date": "2026-10-04",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.06354",
+"title": "GraphDecisionBench: Benchmarking System One Models on Graph Tasks",
+"date": "2026-10-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.06425",
+"title": "SoK: Semantic Decision Engines in Network Control Loops",
+"date": "2026-10-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.06625",
+"title": "JEV versus LLMs: Accuracy, Cost and Calibration on Seven Political Science Replications",
+"date": "2026-10-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.06744",
+"title": "ufakzeka-karar: An Open Turkish Typed-Decision Model with Order-Invariant Option Scoring",
+"date": "2026-10-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.07177",
+"title": "CLM-as-a-Judge: Evaluating an Open Contrastive Decision Model on Public Judge Benchmarks",
+"date": "2026-10-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.07327",
+"title": "SharedKV-BT: Node-Local Typed Decisions for Behavior-Tree Agents",
+"date": "2026-10-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.07716",
+"title": "JevCascade: Readout Stability and Inference-Time Compute Allocation for Prefill-Only Decision Models",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.07730",
+"title": "SanSi: A Looped Typed Decision Model for System 1.5 Thinking",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.07953",
+"title": "Benchmarking System One Models in Online Moderation",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.08089",
+"title": "When Plans Change Answers: Formalizing Cost-Accuracy Optimization for Semantic Queries",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.08155",
+"title": "Token-Efficient Multi-Agent Collaboration via System One-Guided Computational Division of Labor",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.08675",
+"title": "Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.09188",
+"title": "From Probabilities to Decisions: Search and Multi-Teacher Distillation with Jev",
+"date": "2026-10-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.09328",
+"title": "Visual Jev Rewards: Reference-Bound Verification for Multi-Subject Image Generation",
+"date": "2026-10-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.10615",
+"title": "JevForest: Path Voting for Budgeted Feature Acquisition",
+"date": "2026-10-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.09683",
+"title": "System Switch: When Should a Fast Decision Model Stop and Think?",
+"date": "2026-10-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.09896",
+"title": "NL2Hull: A Natural Language-Driven Constrained Ship Design Decision Framework",
+"date": "2026-10-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.09937",
+"title": "Where Can a Decision Model Diagnose HVAC Faults? Reasoning Demand, Physical Representation, and Robustness Under Shift",
+"date": "2026-10-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.10321",
+"title": "Estimating Uncoded Crash Factors with Tabular Foundation and System One Models: Kumo Tabular and Jev",
+"date": "2026-10-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11135",
+"title": "Can a System-One LLM Perform Knowledge Tracing When Few or No Learners Are Logged?",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11316",
+"title": "MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11379",
+"title": "FastJEV: Understanding Redundancy for Compact JEV Inference",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11392",
+"title": "TypedBench: A Benchmark for Calibration, Framing Sensitivity, and Cost in System One Decision Models",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11436",
+"title": "Adversarial Cues in Decision Models Used as Judges: The Role of Request Presentation",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11692",
+"title": "Can Jev be Your Q or Policy in Reinforcement Learning?",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11901",
+"title": "Can Decision Models Understand Stance? Evaluating Jev Against General-Purpose LLMs",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.11978",
+"title": "Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.12292",
+"title": "One Word Opens the Gate: The Option-Channel Attack on Typed Decision Models as Agent Guardrails",
+"date": "2026-10-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.14112",
+"title": "Does System One Transfer? Calibrated Typed-Decision Models, Label Budgets, and Translation for Indonesian Regional Languages",
+"date": "2026-10-09",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.13092",
+"title": "When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows",
+"date": "2026-10-09",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.13675",
+"title": "Can Multimodal Decision Models Classify Breast Ultrasound Images? Benchmarking CLEF and CLEF-Flash Across Prompts and Datasets",
+"date": "2026-10-09",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.14404",
+"title": "DICE: Tilting the Odds through Interface Attacks on System One Model",
+"date": "2026-10-09",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.14449",
+"title": "Jevolution: A Framework for Studying Communication and Collective Dynamics in AI Agents",
+"date": "2026-10-10",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2610.14631",
+"title": "The Company a Question Keeps: Auditing Open Jev-Style Models for Retrieval",
+"date": "2026-10-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.14912",
+"title": "Probable but Not Valid: A Psychometric Audit of Decision Models as Synthetic Survey Respondents",
+"date": "2026-10-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.15029",
+"title": "Is a 9B Decision Foundation Model Needed for Symptom-to-Disease Classification? Fine-Tuning Clef-Flash Against TF-IDF Baselines",
+"date": "2026-10-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.15501",
+"title": "Large Decision Models: Repurposing Large Language Models as Single-Pass Decision Makers",
+"date": "2026-10-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.15537",
+"title": "Poisoned into Action: Context Attacks on Typed Decision Workflows",
+"date": "2026-10-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.15710",
+"title": "Suggested Is Not Superseded: A Pre-Registered Evaluation of a System-One Model as a Memory-Retirement Gate",
+"date": "2026-10-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.15742",
+"title": "RSAJEV: Training-Free Abstaining Prototype Memory for Eliminating Silent Hallucination in JEV-Based Remote Sensing Classification",
+"date": "2026-10-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.16191",
+"title": "Correct Choices, Failed Sequences: Choice2Seq Benchmarks Correctness Retention Across Output Interfaces",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.16655",
+"title": "Does a Hosted Decision Model Respect Irrelevant Alternatives? A Pre-Registered Test of Option-Set Dependence in Jev",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.16967",
+"title": "Proactive Physical AI through Continuous Observation and Timely Intervention",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.17016",
+"title": "ProbabilityBench: Model Evaluation and Calibration with Exact Ground-Truth Uncertainty",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.17113",
+"title": "Calibrated Typed Decisions for Entity, Relation, and Event Extraction",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2610.17175",
+"title": "FunDM: Cheap & Label-Free Decision Models from Frozen Language Models",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.17205",
+"title": "Releasing the Inner Jev: A Simple Recipe for Open Decision Models",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.17309",
+"title": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions",
+"date": "2026-10-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.17727",
+"title": "SkillScreen: High-Recall Screening of Malicious Agent Skills with Decision Models",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.17820",
+"title": "Same Attack, Different Judge: A First Controlled Adversarial Comparison of Jev, LLM Judges, and Purpose-Built Safety Classifiers",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18122",
+"title": "Cheap, Consistent, Calibrated, but Biased? Typed Decision Models as Judges",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18233",
+"title": "Consider, Then Choose: Order-Invariant Decisions in System One Models",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18326",
+"title": "Jev-Guard: Fast Routing and Auditing Agent Actions over Editable Policy Trees",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18389",
+"title": "PRISM: Calibrating Black-Box Judges with Counterfactual Probes",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18488",
+"title": "Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18497",
+"title": "Judges Follow the Reference: The Derivation Gap in Verifying Tool-Call Arguments",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18529",
+"title": "How Reliable Are System-One Decisions in Medicine? A Comparative Study of Jev, Jev-like Models, and LLMs",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18579",
+"title": "Reading Right, Acting Wrong: Diagnosing Decision Failures of System One Models in Agent Loops",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18610",
+"title": "Jev-ToM: Evaluating Theory of Mind in Typed Decision Models",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18612",
+"title": "Nudge the Judge: Uncovering Program Decision Hijacking in Real-World Jev Applications",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18615",
+"title": "VideoJev: System One Model for Video Understanding and Interaction",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18773",
+"title": "Jeva: System One Models from First Principles",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.18780",
+"title": "BLADE: Auditing Information Use for Failure Attribution in LLM Multi-Agent Systems",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19118",
+"title": "DecisionRobust: Benchmarking Robustness for JEV Style Decision Models Across Text and Vision",
+"date": "2026-10-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19478",
+"title": "AgriJev: Efficient Agricultural Candidate Scoring with Multi-Scale Adapted Models",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19536",
+"title": "Typed Decision Models on Tabular Data",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19596",
+"title": "JevCoder: When Does Decision Delegation Pay Off in Code Repair?",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19619",
+"title": "Are AI Decision Models Biased? A Case Study of Jev",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19644",
+"title": "Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19811",
+"title": "Calibration and Risk-Budgeted Decisions with System One Models",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19856",
+"title": "Lost in the Fallback: How Reliably Do Typed Decision Models Use Fallback Options?",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.20665",
+"title": "The World Won't Wait: Evaluating and Teaching Agents Under a Live Clock",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.19971",
+"title": "Diagnose Before You Refine: Multi-Dimensional Judge Feedback for Query-Efficient Jailbreak Attacks",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22401",
+"title": "Audio System One Model: Typed Probabilistic Perception of Emotion in Speech",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.23988",
+"title": "Single-Pass Decision Scores Enable Rapid Classification with Adjustable Thresholds in Medical Multimodal Large Language Models",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22407",
+"title": "Towards Adaptive and Real-Survey-Aligned Simulated Urban Mobility Behaviour of Generative Agents",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.20778",
+"title": "Verdict: Encode Once, Decide Many",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.20907",
+"title": "From Detection to Decision: Calibration and Deferral for Prompt-Injection Detection",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.20927",
+"title": "Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.20951",
+"title": "LEV: Thinking Fast and Deep with Looped Decision Models",
+"date": "2026-10-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.21046",
+"title": "PremiseCheck: Efficient Fact-Checking of Human and AI Peer Reviews",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.21244",
+"title": "System1-Arena: Which Decisions Can Be Left to System 1?",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.21411",
+"title": "Jev-LiteMAS: Separating Decisions from Generation in Multi-Agent Workflows",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.21412",
+"title": "JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.21614",
+"title": "Qwen-Audio-Jev: A Unified Interface for Audio Decisions",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22066",
+"title": "Prism-1: Position- and Rival-Independent Scoring for System One Models",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22131",
+"title": "Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22276",
+"title": "MJev-Spatial: System One Spatial Intelligence via Native Attention Matching",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22526",
+"title": "Literal Lock-In: How Test Language Shifts Literal Attraction in Typed Decision Models on Bengali Idioms",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.22588",
+"title": "SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and Decision Models",
+"date": "2026-10-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.23346",
+"title": "Jev-as-a-Judge for Brazilian Portuguese Information Retrieval: Relevance Assessment and Reranking",
+"date": "2026-10-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.23668",
+"title": "TUPLE-Bench: Evaluating and Mitigating Privacy-Utility Trade-offs in Typed Decision Models",
+"date": "2026-10-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.23804",
+"title": "Jarvis: Coordination Deserves a Brain of Its Own in Agentic Interactive Models",
+"date": "2026-10-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.24358",
+"title": "DKnown-Jev: Fine-Tuning and Evaluation of a JEV-Style Model for Tasks Involving Normative Knowledge",
+"date": "2026-10-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.18655",
+"title": "Beveridge: Open Weight System One Decision Models with Calibrated Probabilities",
+"date": "2026-10-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.24649",
+"title": "Good Judgment, Bad Advice: Decision-Model Controllers Raise Agent Cost Without Improving Success",
+"date": "2026-10-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.24692",
+"title": "Native Probability Outputs for Clinical Triage: An Evaluation of Calibration and Decision Accuracy",
+"date": "2026-10-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.37688",
+"title": "One Confidence Threshold, Unequal Coverage: Language Gaps in Typed Decision Interfaces and How Translating Inputs Reduces Them",
+"date": "2026-10-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.24929",
+"title": "What Can't Jev Decide? Probing the Limits of One-Pass Decision Models",
+"date": "2026-10-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25456",
+"title": "System X: An LLM Decision Model That Replies from Its Own KV Cache",
+"date": "2026-10-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25474",
+"title": "P(Yes): 15$\\times$ Improvements via Test-Time Scaling of Decision Models",
+"date": "2026-10-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25553",
+"title": "Narrow Decision Models: A System-1 Architecture for Calibrated, Typed Decisions",
+"date": "2026-10-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25768",
+"title": "Truncated Reasoning Under a Budget: Evaluating System-1 Models as Decision-Makers",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25784",
+"title": "UniJev: Separating Accuracy from Calibration in Trimodal System One Decision Models",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25843",
+"title": "A Cue's Hidden Price: Auditing Seller Influence on AI Shoppers",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25947",
+"title": "Claim Laundering: When Agent Decision Models Trust Records Over Reality",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.25985",
+"title": "NIOCIS: Typed-Decision Next-Hop Routing with Node-Conditioned Option Spaces for Tool-Use Agents",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.26002",
+"title": "TimesJev: Thinking Fast on Time Series with System 1 Sufficiency",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.26035",
+"title": "Decision4Rec: A Jev-Inspired Framework of Decision Models on Knowledge and Active Graphs for Multi-Agent Recommender Systems",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.26325",
+"title": "Typed Decision Models under Prevalence Shift and Label Budgets: Decision Training, Calibration, and Implicit Priors",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.26793",
+"title": "SOMA: Continuous Monitoring and Intervention for System Two Reasoning with System One Models",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.26797",
+"title": "Teacher Supervision, Fixed Representations and Calibration: Exact Risk Calculations for Candidate-Scoring Decision Models",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.27099",
+"title": "A general-purpose System One decision model for clinical records",
+"date": "2026-10-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.28435",
+"title": "Multimodal Reranking Is a System One Decision",
+"date": "2026-10-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.28522",
+"title": "DecisionPivot: A Diagnostic Benchmark for Decision Models in LLM Systems",
+"date": "2026-10-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.28826",
+"title": "Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI",
+"date": "2026-10-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.28827",
+"title": "WorldStream: Streaming Interactive 3D Worlds with Hierarchical Planning and Persistent State",
+"date": "2026-10-20",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2610.28957",
+"title": "Scan or Index? large Evidence Coverage, Answer Quality, and Cost in Long-Document RAG",
+"date": "2026-10-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.29052",
+"title": "Our Own Jev: Typed Decisions in One Forward Pass, from an In-House Judge to Open LoRA Models",
+"date": "2026-10-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.29217",
+"title": "When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models",
+"date": "2026-10-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.29961",
+"title": "Commit or Abstain? System One Decision Models, LLMs, and Missing Legal Authority",
+"date": "2026-10-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.30045",
+"title": "Which Differences Matter? Controlled Tests of Rule Transfer, Joint Reliability, and Information Use in Decision Models",
+"date": "2026-10-21",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.30777",
+"title": "One Pretrained Decision Model Is Enough for Training-Free Generalist Graph Anomaly Detection",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.30947",
+"title": "RetiJev: Fast and Source-Grounded Ophthalmic Decision Models",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.30963",
+"title": "ReDence: A Hybrid Agentic and System One Model Framework for Rapid, Evidence-Grounded Detection of Social Engineering Scams",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.31104",
+"title": "DeepOpen: Decision-Oriented Intent Classification on BANKING77 and CLINC150",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.31315",
+"title": "The Value of System 1 Models in Medicine",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.31422",
+"title": "How Well Do Decision Models Transfer to Vietnamese? An Empirical Study of Text Classification",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.31521",
+"title": "Jev-DLC: Decision-Level Continual Learning from Typed Feedback",
+"date": "2026-10-22",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.32318",
+"title": "System One models Are Not Better Rerankers",
+"date": "2026-10-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.32478",
+"title": "PathJev: Decision-Native Vision-Language Modelling for Histopathology",
+"date": "2026-10-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.32559",
+"title": "UAV-SwarmAgent: Scalable Multi-UAV Reconnaissance and Task Allocation via Code Generation and Vision-Language Reasoning",
+"date": "2026-10-23",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2610.32955",
+"title": "Measure Before You Train: Typed Decision Models vs. a Classical Baseline vs. a Generative LLM for Routing a Personal Multilingual Inbox",
+"date": "2026-10-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": [
+"10.66977/xsci.2611.001r"
+]
+},
+{
+"key": "arxiv_2610.33258",
+"title": "Two Uncertainties Are Not One: Disagreement versus Decision-Risk in Cheap Structured Content Moderation",
+"date": "2026-10-23",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.33389",
+"title": "OneCodeReviewBench: Typed Decisions for Code Review and Search",
+"date": "2026-10-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.33410",
+"title": "Benchmarking System One Models for Time-Series Decision Making: A Case Study of Jev",
+"date": "2026-10-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.33702",
+"title": "Seeing the Options: What Should a Visual Candidate See?",
+"date": "2026-10-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.33718",
+"title": "RoboJev: An Open Vision-Language Judge for Robot Success Detection",
+"date": "2026-10-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.33775",
+"title": "The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMS",
+"date": "2026-10-24",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34124",
+"title": "Decision-Native Recommendation with Large Language Models",
+"date": "2026-10-25",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34329",
+"title": "SHIFT-JEV: Certified Abstention and Gain-Gated Continual Adaptation for LLM-Based Decision Models under Distribution Shift",
+"date": "2026-10-25",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34626",
+"title": "Entity Matching using Decision Models",
+"date": "2026-10-25",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34816",
+"title": "Can System-1-Style Decision Models Replace Dedicated Rerankers in RAG? A Systems Evaluation",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34826",
+"title": "TrustJev: Separating Policy Authority from Untrusted Evidence in LLM-Based Decisions",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34875",
+"title": "RubriX: A Fast, Fine-Tunable Non-Autoregressive Rubric Judge",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.34956",
+"title": "Decision Model Factory: Building Specialized Sovereign Decision Models",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.35010",
+"title": "JevVLA: Jev-Inspired Energy-Based Adaptation for Vision-Language-Action Policies",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.35654",
+"title": "Improving JEV Entailment Reranking with Span Readouts and Selective Adaptation",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.36006",
+"title": "MedJev: Evaluating Zero-Shot System-One Decision Making in Medicine",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.35721",
+"title": "Can JEV Support Clinical Trial Criteria Assessment?",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.35826",
+"title": "Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.35868",
+"title": "Retriever-Free Retrieval: Navigating Documents with Decision Models",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.36311",
+"title": "Confidence Is Not a Promise: A Reference Audit of Typed Decision Models",
+"date": "2026-10-26",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.36595",
+"title": "Learning to Formalize: Bridging Open-Ended Workloads and Fast Decision Models",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.36689",
+"title": "PsyJev: Psychological Analysis via System-1 Judgment",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.36804",
+"title": "DFIP: Decision-Focused Inference Path for System One Models",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.36915",
+"title": "Do We Need an LLM to Know Why Sources Conflict? Decision Models for Knowledge-Conflict Typing in RAG",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.37732",
+"title": "ThinkJev: One Thought, Every Budget for Calibrated Typed Decisions",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.37229",
+"title": "Decision Models as Judges for Hallucination Detection",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.37826",
+"title": "DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers",
+"date": "2026-10-27",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2610.38090",
+"title": "Predicting What Answer Engines Cite: Open Decision Models, Rerankers and a Distilled 4B Student on Ten Engines under Controlled Retrieval",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.40692",
+"title": "CausalGrade: Evidence-Guided Causal Graph Scoring with Jev",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38431",
+"title": "DecisionUnlearn-Bench: Unlearning Probabilistic Decisions under Changing Schemas",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38439",
+"title": "Predict the Reward, Not the World: World Reward Models for ML Agents",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38448",
+"title": "Benchmarking decision models against generative large language models on medical multiple-choice questions",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38620",
+"title": "Think Before You Act: Decision Gate for LLM Agents",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38623",
+"title": "Cross-Primitive Consistency in Jev",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38697",
+"title": "SatOps-Decision: Low-Latency Discriminative Decisions for Onboard Satellite Communication Operations",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38895",
+"title": "FlipJev: Fast Black-Box Red Teaming Finds Universal Adversarial Suffixes for Typed Decision Models",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.38915",
+"title": "Lev-3B: A Data Recipe for Compact Probabilistic Log Decision Models",
+"date": "2026-10-28",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.39747",
+"title": "When the Top Answer Decides: Gender Bias in Decision Models",
+"date": "2026-10-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.40318",
+"title": "Decision and System One models in rheumatology: accuracy and calibration on specialty-training examination questions and diagnostic case vignettes",
+"date": "2026-10-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.40327",
+"title": "Radiology Guideline-derived Decision Graph for Efficient Clinical Decision Support",
+"date": "2026-10-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.41079",
+"title": "EDU-Jev Training System-One Decision Models for Education",
+"date": "2026-10-29",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.41199",
+"title": "Beyond CLIP: Calibrated (Few-Shot) Defect Detection With System One Decision Models",
+"date": "2026-10-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.41350",
+"title": "Operon-S1: a fast decision controller for long-horizon biomedical agents",
+"date": "2026-10-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.42128",
+"title": "DecisionRank: On-Policy Distillation for Decision-Model Rerankers",
+"date": "2026-10-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2610.42148",
+"title": "Flide: Accelerating Decision Inference with Exact State Forking",
+"date": "2026-10-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00359",
+"title": "Humanized but Still True? Auditing Facts and Detection in AI-Text Humanizers",
+"date": "2026-10-30",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.00428",
+"title": "Do Multimodal Models Decide Consistently on Equivalent Optical Spectra?",
+"date": "2026-10-30",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00496",
+"title": "Swap, Replicate, Read the Mass: A Protocol for Auditing Demographic Bias in System One Decision Models",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00505",
+"title": "To Jev or Not to Jev: When Can System-1 Decision Models Replace LLM Judges?",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00610",
+"title": "Trail: Accurate Local Smart Home Control Using Decision Models",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00737",
+"title": "Can Jev Improve Demonstration Retrieval for In-Context Learning?",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00774",
+"title": "Decision-Centric Research: A Calibrated Decision Model and Benchmark for Scientific Agents",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.00911",
+"title": "S1CogBench: What System One Decision Models Can and Cannot Do on Cognitive Experiments",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.01015",
+"title": "IJev: Order-Invariant Decisions via Iterated Cyclic Reordering",
+"date": "2026-10-31",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.01370",
+"title": "XDecideBench: Evaluating Typed Decision Models and Confidence Policies Across Languages",
+"date": "2026-11-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.01463",
+"title": "DIMWIT: Directly Invoking Models Without Intensive Tuning",
+"date": "2026-11-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.01631",
+"title": "Zero-shot evaluation of open vision-language models as System 1 decision models on radiology tasks",
+"date": "2026-11-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.02155",
+"title": "Decision Models as Policy Gates for Coding Agents: Explicit Policy Boundaries Improve Detection and Reduce False Alarms",
+"date": "2026-11-01",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.02455",
+"title": "RLiD: Reinforcement Learning in the Decision Plane for Language Agents and LLMs",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.02522",
+"title": "Ranked but Not Stopped: Detecting Prompt-Injection Hijacks from Typed Decision Models' Output Probabilities",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.02654",
+"title": "VerdictAD: Few-Shot Anomaly Detection via Decision-Guided Refinement",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03755",
+"title": "Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remediation",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.02957",
+"title": "Cyber-JEV: Matched Contrastive Fine-Tuning of Language Models for Fast Source-Code Vulnerability Triage",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03759",
+"title": "JevBreak: Your Model, Their Decision",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03179",
+"title": "Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03360",
+"title": "Every Pixel Is an Option: A System One Model for Medical Ultrasound Biometry",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03371",
+"title": "EO-Jev: Decision Model for Earth Observation",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03982",
+"title": "SLATE: A Large-Scale Benchmark for Long-Horizon API Selection in E-commerce Tool Use",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.03985",
+"title": "Thinking Fast, Trading Late: System One Decision Models vs the Market",
+"date": "2026-11-02",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.04101",
+"title": "Structured Clinical Memory as Context for Probabilistic Decision Models: A Synthetic Evaluation with Jev",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.04480",
+"title": "ReListen: Training-Free Evidence Localization in Hour-Long Audio with Frozen Audio Language Models",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.04510",
+"title": "Fast, Cheap, and Fair? Evaluating Decision Models",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.09994",
+"title": "A Systematic Comparison of In-Context Learning Strategies for Peptide Property Prediction in Low-Data Regimes",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.05448",
+"title": "Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.05553",
+"title": "Decision Models as Scalable Economic Surrogates that Capture Human Variation",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.05702",
+"title": "TACT: A Pragmatic Approach to Qualitative Analysis with an AI Council",
+"date": "2026-11-03",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.05827",
+"title": "TandemBench: Benchmarking Decision Models for Multi-Agent Collaboration",
+"date": "2026-11-04",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.06238",
+"title": "Zuse: A Decision Model for European Languages",
+"date": "2026-11-04",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.06384",
+"title": "Presentation Sensitivity in Typed Decision Models for Subjective Text Evaluation",
+"date": "2026-11-04",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.07736",
+"title": "Extending Reasoning in Typed Decision Models via Looping",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.07854",
+"title": "Towards Foundation Decision Models: Drex",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.07896",
+"title": "AffordJEV: Affordance Grounding by Confirming Candidate Regions",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.07934",
+"title": "The Blindfolded Controller: Decision Model-Guided Training for Reinforcement Learning",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08014",
+"title": "Probabilistic Relevance Decisions for Semantic Retrieval",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08162",
+"title": "RouteAlign: Aligning Task Requirements with Model Profiles for LLM Service Selection",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.08229",
+"title": "Escalate or Close: How Fast-Tier Models Handle Held-Out Web Attack Families in Two-Tier Triage",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08325",
+"title": "Decision Models as Retrieval Gates Against Injection and Pollution",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08439",
+"title": "Label-Wording Augmentation in a Typed-Decision Encoder: Gains on Unfamiliar Words, Not on Abbreviations or Codes",
+"date": "2026-11-05",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08845",
+"title": "Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal",
+"date": "2026-11-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08879",
+"title": "GeoJeV: Unified Spatial Probability for Training-Free Efficient Evidence Acquisition in Ultra-High-Resolution Remote Sensing",
+"date": "2026-11-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.08995",
+"title": "Same Facts, Different Remedy: Linguistic Profiling and Arbitrariness in LLM and System One Decisions",
+"date": "2026-11-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.09264",
+"title": "Nudging Decision Models: Do Digital Nudges Steer Fast, Generation-Free AI Agents?",
+"date": "2026-11-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.09803",
+"title": "Maya a1: Do the Options Read the Model, or Does Their Position? Order Sensitivity in a Non-Autoregressive Decision Model",
+"date": "2026-11-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.10145",
+"title": "TrialJev: Open-Weight Single Pass Eligibility Scoring for Patient Trial Screening",
+"date": "2026-11-06",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.10414",
+"title": "Track or Follow? A Jev-Compatible Multi-Agent Trading System When Web News Lags the Market",
+"date": "2026-11-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.10705",
+"title": "AbductionBench: Benchmarking Abductive Reasoning in Large Language Models",
+"date": "2026-11-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.10802",
+"title": "Evaluating Jev on Arabic: Comparing Decision Models and LLMs Across Arabic Tasks and Dialects",
+"date": "2026-11-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.10977",
+"title": "DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback",
+"date": "2026-11-07",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.12992",
+"title": "ZeroPoint: Lightweight Energy-Based Decision Model",
+"date": "2026-11-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.11480",
+"title": "Beyond Ranking: Are Decision Models Calibrated Relevance Scorers?",
+"date": "2026-11-08",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.12521",
+"title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+"date": "2026-11-09",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": [
+"10.66977/xsci.2611.001v"
+]
+},
+{
+"key": "arxiv_2611.13777",
+"title": "Omni-JEV: Text and Dual-Stream Speech Decisions",
+"date": "2026-11-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.13843",
+"title": "PolyRoute: A Twelve-Language and Code-Mixed Benchmark for Typed-Decision Routing, with Baselines and a Leaderboard",
+"date": "2026-11-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.14115",
+"title": "LEASH: Stay Safe in Agentic Robotics",
+"date": "2026-11-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.14309",
+"title": "MMDM: Measuring Massive Multitask Decision Making",
+"date": "2026-11-10",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.14861",
+"title": "Is Jev a Good Multilingual Judge?",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.15302",
+"title": "Browser Immune System (BIS): Innate and Adaptive Threat Detection in the Browser with a Cybersecurity Transformer",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.15362",
+"title": "JEV-VAD: Efficient Semantic Endpointing via Task-First Conditioning and Decoder-Prefix Pruning",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.15576",
+"title": "Can Model Answer Probabilities Represent Survey Populations? Conditional Prediction and Joint Validity in Jev Survey Simulation",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.15592",
+"title": "Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.15671",
+"title": "The Noise Floor of a Quantization Comparison: Engine, restart, batch and kernel drift, measured against 8-bit and 4-bit effects in two decision models",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.15777",
+"title": "SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models",
+"date": "2026-11-11",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16321",
+"title": "From Large Language Models to Efficient System One Models via Adaptive Computation",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16366",
+"title": "CURATOR: Scalable Fine-grained Evidence Selection for Retrieval-Augmented Generation using Decision Models",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16477",
+"title": "Where in the Input Does a One-Pass Decision Encoder Look?",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16498",
+"title": "How many LLM-labelled rows does a decision encoder need, and how wrong can the labels be?",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16499",
+"title": "Recalibrating a Typed-Decision Model in an Afternoon: A Hands-On Recipe for Laya's Confidence Scores",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16565",
+"title": "Look Here, Then Decide: Small Decision Models in a Harness Find Memory-Safety Vulnerabilities at Scale on Commodity GPUs",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16937",
+"title": "S1-Evo: Experience-Guided Evidence Competition Attacks on Typed System-1 Decision Models",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.16961",
+"title": "The Value of Thinking: Learning When to Reason in Hybrid Decision Models",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.17167",
+"title": "Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents",
+"date": "2026-11-12",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.17867",
+"title": "UltraBERT-JEV: Encoder models for System One Applications",
+"date": "2026-11-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.18330",
+"title": "Marimba: A System One Model for Speech",
+"date": "2026-11-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.19005",
+"title": "AdaMenu: Query-Adaptive Menus for Decision Models over Large Label Spaces",
+"date": "2026-11-13",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.19123",
+"title": "Beyond Plain MCP: Do Decision Models and Code Mode Make Tool Use Cheaper and Faster?",
+"date": "2026-11-14",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.19225",
+"title": "Budgeted Decision-Model-Guided Joint-Action Search for Satellite Edge Computing",
+"date": "2026-11-14",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.19912",
+"title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+"date": "2026-11-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.20129",
+"title": "Can decision models extract clinical data from cancer pathology reports? An evaluation of accuracy, calibration, and failure modes",
+"date": "2026-11-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.20191",
+"title": "Do We Still Need Fine-Tuned Classifiers? Swapping Typed Decision Models into 24 ACL-Venue Papers",
+"date": "2026-11-15",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.20335",
+"title": "When Should Decision Models Compare Candidates?",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.20699",
+"title": "A First Look at System One Decision Models for Malware Detection",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.20955",
+"title": "Jev-as-a-Reward: Validating Probabilistic Safety Judges for Reinforcement Learning",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.20992",
+"title": "MedJev: A System One Vision-Language Decision Model for Fast and Effective Medical Image Understanding",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.21053",
+"title": "System 1 agents: a method for local, reliable and fast agentic AI",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.21155",
+"title": "Edit Recommendation: Can LLMs Anticipate Edit Requests from Users, and When?",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.21393",
+"title": "Train After You Measure: a Pre-Registered Learning Curve for Fine-Tuning Typed Decision Models on One User's Labels",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.21478",
+"title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.21604",
+"title": "FaceJev: Direct Visual Decisions for Face Forgery Detection",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.21995",
+"title": "Deciding Without Pointing: A Case Study of Whether a Decision Model Localizes the Anomalies It Detects",
+"date": "2026-11-16",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.22296",
+"title": "SpecSearch: Towards Hardware-Aware Efficient Speculative Decoding",
+"date": "2026-11-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.22432",
+"title": "Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness",
+"date": "2026-11-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.22879",
+"title": "SlideJev: Order-Stable and Tissue-Grounded Jev Decisions for Whole-Slide Pathology",
+"date": "2026-11-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.22926",
+"title": "When Do Typed Decision Models Work in Transportation? Evidence from Travel Choice and Traffic Signal Control",
+"date": "2026-11-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.22949",
+"title": "Can Decision Models Replace LLMs in Real-World Contact Center Classification and Judging Tasks?",
+"date": "2026-11-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.22991",
+"title": "RagHarnessDebugger: Jev-Guided Agentic RAG in Contract Inference Repair Auditing",
+"date": "2026-11-17",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23683",
+"title": "JEV vs. LLMs: A Comparative Analysis for Phishing Email Detection",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23698",
+"title": "Fast closed-loop STEM navigation using vision-language models with typed decisions",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23700",
+"title": "Auditable Clinical Support with Decision Agents",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23751",
+"title": "Thinking Fast, Anywhere: One System-1 for the Decision Points of Any Agent Workflow",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23832",
+"title": "A System 1 Decision Model for Medical Multiple-Choice Questions Built on Frozen Language Models",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23917",
+"title": "Vanguard: Knowing When to Trust the Draft in Speculative Vision-Language Agents",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.23947",
+"title": "When Do Decision Models Help LLM-Driven Network Discovery?",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.24481",
+"title": "UEmo-D1: An Efficient and Calibrated Decision Model for Unified Multimodal Emotion Recognition",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.24636",
+"title": "Clover-35B-A3B-Preview Technical Report",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "arxiv_2611.24651",
+"title": "Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.24738",
+"title": "Jeveration: System One Models Now Generate",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25071",
+"title": "FinVeriQA: Financial Research Agents for Question Answering: Routing, Retrieval, MCP Tool Use, and Provenance-Aware Evidence Verification",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25135",
+"title": "Calibrated Decision Rewards: Training Language Models with a Judge That Knows How Sure It Is",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25168",
+"title": "What a Calibrated Probability Hides: Belief-Level Post-Training for Decision Models",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25289",
+"title": "LLMs Are Already Confidence-Aware Zero-Shot Classifiers",
+"date": "2026-11-18",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25361",
+"title": "Incorporating argumentation frameworks for LLM decision-making: Task-specific design and evaluation",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25363",
+"title": "Stop Going in Circles:Loop-Triggered Routing for System 1 Decision Agents",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25435",
+"title": "VisualJevBench: A Benchmark and Black-Box Attacks for Visual Typed Decision Models",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.25530",
+"title": "Keystone: Judging Previews at Key Steps for Test-Time Search in Diffusion Models",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26007",
+"title": "System-One RSI: Building Muscle Memory for Interactive Agents through Guided Practice",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26332",
+"title": "Rigel-Ladon: An Option-Count Law for a One-Pass Decision Encoder, Tested on Held-Out Option Counts and Held-Out Schemas",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26339",
+"title": "Sirius-Tiamat: How Small Can a One-Pass Decision Encoder Get Before Its Decisions Change?",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26509",
+"title": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26557",
+"title": "MM-SystemOneBias: Evaluating Bias in Multimodal Jev-Style System One Decision Models",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26716",
+"title": "Are Calibrated Decision Models Calibrated on Markets? Geolocated News, Markov Switching and a System One Model for Nasdaq-100 Allocation",
+"date": "2026-11-19",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26998",
+"title": "Reward Integrity in Adversarial Reinforcement Learning for LLM Guardrail Red-Teaming",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.26999",
+"title": "JevRisk: Zero-Shot Financial Risk Assessment with a Language Decision Model",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27016",
+"title": "Same Facts, Different Decision: Fact-Invariant Manipulation and Provenance-Based Defense in Typed Decision Models",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27068",
+"title": "Decision Models Are General-Purpose Process Reward Models",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27222",
+"title": "Bel: Step-Level Policy Improvement of Visual Agents Without Training",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27365",
+"title": "WePM: Hierarchical Conflict Reconciliation for Unified MLLMs",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27489",
+"title": "Efficient Natural Language to Temporal Logic Translation for Real-Time Physical AI",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27550",
+"title": "Altair-Nidhogg: Which Model-Merging Theories Hold for a One-Pass Decision Encoder? Soups, Task Arithmetic, TIES and DARE Against Joint Training and Prediction Ensembling",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27679",
+"title": "Too Fast to Doubt? Skipping Reasoning Leaves Jev-like Models Vulnerable",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27721",
+"title": "Decision Models for Multilingual Emotion Classification: A Comparative Study Against LLMs and Encoders",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "arxiv_2611.27910",
+"title": "Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search",
+"date": "2026-11-20",
+"doi": null,
+"source": "arxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/gezyh",
+"title": "Calibrated decision models for systematic-review screening with Jev",
+"date": "2026-10-04",
+"doi": "10.17605/osf.io/gezyh",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.3390/info17111160",
+"title": "Title and Abstract Screening for Systematic Reviews with Jev, a Decision Model: Comparison with Generative Large Language Models",
+"date": "2026-11-17",
+"doi": "10.3390/info17111160",
+"source": "Information",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.10.09.26365130",
+"title": "Decision models can offload structured clinical tasks from large language models",
+"date": "2026-10-12",
+"doi": "10.64898/2026.10.09.26365130",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23287929",
+"title": "Jev: Twenty Times Faster, Seven Points Behind: Does Jev know when it is wrong? A pre-registered test of a decision model's calibration and accuracy beside two general-purpose models",
+"date": "2026-10-10",
+"doi": "10.5281/zenodo.23287929",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.3390/info17111141",
+"title": "Decision Models as L2 Rerankers for Content-Based Recommendation: A Pre-Registered Evaluation",
+"date": "2026-11-12",
+"doi": "10.3390/info17111141",
+"source": "Information",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.13140/rg.2.2.22213.41443",
+"title": "RedactX-v3: A VaultGemma-Fine-Tuned Jev-like Decision Model for Clinical De-identification, Evidence Localization, and Policy-Aware Redaction",
+"date": "2026-10-09",
+"doi": "10.13140/rg.2.2.22213.41443",
+"source": "",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.21203/rs.3.rs-11311906/v1",
+"title": "Referring uncertain answers by decision-model confidence: Jev, OpenAI Decisions and Clef on Korean and US medical licensing examination questions",
+"date": "2026-10-12",
+"doi": "10.21203/rs.3.rs-11311906/v1",
+"source": "Research Square",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202610.1480.v1",
+"title": "Decision Models for Business Customer-Service Triage: Accuracy, Calibration, Out-of-Scope Detection and Cost of Jev, Clef and Perplexity Decider",
+"date": "2026-10-15",
+"doi": "10.20944/preprints202610.1480.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.59350/gkjm4-8yr87",
+"title": "Can Jev a super cheap, super fast classifier compete with LLMs for systematic review screening?",
+"date": "2026-10-01",
+"doi": "10.59350/gkjm4-8yr87",
+"source": "",
+"label": "include",
+"dups": [
+"10.59350/6gm86-cxg56"
+]
+},
+{
+"key": "10.17605/osf.io/qg6nc",
+"title": "Does Jev Know When It's Wrong?",
+"date": "2026-10-10",
+"doi": "10.17605/osf.io/qg6nc",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23586551",
+"title": "HUKM: pre-registration of a zero-shot evaluation of decision models on Arabic classification tasks",
+"date": "2026-10-23",
+"doi": "10.5281/zenodo.23586551",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23293731",
+"title": "Jev, OpenAI, AWS, Perplexity: Do Decision Models Know When They're Wrong?: A pre-registered test of the calibration and accuracy of seven decision models on the same 799 unpublished yes/no decisions",
+"date": "2026-10-11",
+"doi": "10.5281/zenodo.23293731",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23138395",
+"title": "Continuous Cheat Detection with Calibrated Decision Models",
+"date": "2026-10-04",
+"doi": "10.5281/zenodo.23138395",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.10.23.26366376",
+"title": "Scoring the NIH Stroke Scale from bedside exam transcripts: a synthetic benchmark of a decision model and a large language model",
+"date": "2026-10-26",
+"doi": "10.64898/2026.10.23.26366376",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202610.1910.v1",
+"title": "Decision Models as Product Rerankers for E-Business Search and Recommendation: An Independent Evaluation on the Amazon Shopping Queries Dataset",
+"date": "2026-10-20",
+"doi": "10.20944/preprints202610.1910.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23344516",
+"title": "Decision vs Generative Language Models for Medicare Prior-Authorization Documentation Review",
+"date": "2026-10-13",
+"doi": "10.5281/zenodo.23344516",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202611.0760.v1",
+"title": "Deciding Without Generating: A Survey of Typed Decision Models, from Jev to Open Decision LLMs",
+"date": "2026-11-06",
+"doi": "10.20944/preprints202611.0760.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22816187",
+"title": "daf-jev: Modular Decision Models, Orchestration, and Reproducible Evaluation",
+"date": "2026-09-17",
+"doi": "10.5281/zenodo.22816187",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202610.0181.v2",
+"title": "JevBench: An Open Evaluation Framework for Typed Decision Models",
+"date": "2026-10-12",
+"doi": "10.20944/preprints202610.0181.v2",
+"source": "Preprints.org",
+"label": "include",
+"dups": [
+"10.20944/preprints202610.0181.v1"
+]
+},
+{
+"key": "10.64898/2026.10.09.26365153",
+"title": "Do Calibrated-Probability Claims Hold Up in Clinical Diagnosis? A Pre-registered Evaluation of a Decision Model Against Frontier Language Models",
+"date": "2026-10-11",
+"doi": "10.64898/2026.10.09.26365153",
+"source": "medRxiv",
+"label": "include",
+"dups": [
+"10.2196/preprints.114042"
+]
+},
+{
+"key": "zenodo_22882178",
+"title": "Jev takes the bunker exam: a decision model on the dilemmas of The Philosophers",
+"date": "2026-09-21",
+"doi": "10.5281/zenodo.22882178",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23448223",
+"title": "Jev-Orchestrated Decision Mesh: Caber Interstitial Decision Mesh (CIDM) \u2014 research thesis and reference implementation",
+"date": "2026-10-18",
+"doi": "10.5281/zenodo.23448223",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.21203/rs.3.rs-11596861/v1",
+"title": "Preliminary evaluation of a typed decision model for counselling dialogue coding using motivational interviewing",
+"date": "2026-11-20",
+"doi": "10.21203/rs.3.rs-11596861/v1",
+"source": "Research Square",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/xh7qu",
+"title": "Jev, OpenAI, AWS, Perplexity: Do Decision Models Know When They're Wrong?",
+"date": "2026-10-11",
+"doi": "10.17605/osf.io/xh7qu",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23175659",
+"title": "Calibrated Decisions Are Not Calibrated Probabilities: An Exact-Target Audit of Jev and Three Open Decision Models",
+"date": "2026-10-06",
+"doi": "10.5281/zenodo.23175659",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22801505",
+"title": "Calibration Does Not Compose, Types Destroy Vagueness: The Hidden-Markov and Fuzzy Primitives Missing from System-One Decision Models",
+"date": "2026-09-17",
+"doi": "10.5281/zenodo.22801505",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.26434/chemrxiv.15011703/v1",
+"title": "Schema-guided zero-shot decision models for chemical synthesis argument roles: comparison with supervised ChemBERT",
+"date": "2026-11-04",
+"doi": "10.26434/chemrxiv.15011703/v1",
+"source": "ChemRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23951383",
+"title": "Data and code for: Schema-guided zero-shot decision models for chemical synthesis argument roles: comparison with supervised ChemBERT",
+"date": "2026-11-04",
+"doi": "10.5281/zenodo.23951383",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22980292",
+"title": "Knows Its Slips, Reads the Page: A Pre-registered Study of Confidence and Abstention in Jev, a Calibrated Decision Model",
+"date": "2026-09-26",
+"doi": "10.5281/zenodo.22980292",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202611.1558.v1",
+"title": "Similarity-Augmented System-One Decision Models for Patient Triage: A Framework Unifying Fast Probabilistic Decision Models and Patient Similarity Networks",
+"date": "2026-11-16",
+"doi": "10.20944/preprints202611.1558.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23094627",
+"title": "Yway: A Burmese System One Decision Model",
+"date": "2026-10-02",
+"doi": "10.5281/zenodo.23094627",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.10.09.26365173",
+"title": "Label-free, low-cost AI ranking for systematic review screening",
+"date": "2026-10-12",
+"doi": "10.64898/2026.10.09.26365173",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22971491",
+"title": "Confident Where People Disagree: A preregistered, bias-corrected test of whether TypeSafe AI's Jev lowers its confidence when humans disagree, on ChaosNLI",
+"date": "2026-09-26",
+"doi": "10.5281/zenodo.22971491",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.21203/rs.3.rs-11460117/v1",
+"title": "Decision-only medical AI: early evidence and pairing with language models",
+"date": "2026-10-24",
+"doi": "10.21203/rs.3.rs-11460117/v1",
+"source": "Research Square",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23946496",
+"title": "ParetoJev: Integrating Decision Model Signals into Multi-Objective Video Recommendation",
+"date": "2026-11-04",
+"doi": "10.5281/zenodo.23946496",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23676315",
+"title": "Typed deciders audit: frozen answers, code and proofs for \"Confidence Is Not a Promise\" (v1.0)",
+"date": "2026-10-26",
+"doi": "10.5281/zenodo.23676315",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23005201",
+"title": "Reflex-1: frontier-LLM accuracy at Jev speed with a 4B open model",
+"date": "2026-09-28",
+"doi": "10.5281/zenodo.23005201",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24081574",
+"title": "The Three-Level Ceiling: Empirical Evidence of Meta-Cognitive Limits and Logical Cognitive Dissonance in System One vs. System Two AI Models",
+"date": "2026-09-28",
+"doi": "10.5281/zenodo.24081574",
+"source": "PhilPapers (PhilPapers Foundation)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.11.18.26368388",
+"title": "Fine-tuned encoders, generative large language models and typed decisions for classifying findings in chest CT reports: paired English-Japanese internal testing and external testing on naturally written Japanese reports",
+"date": "2026-11-19",
+"doi": "10.64898/2026.11.18.26368388",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.31219/osf.io/wsjv6_v2",
+"title": "Decision Models in a System Built for Language Models: How a new class of bounded-output AI fits an expert-referenced grading system for community corrections supervision",
+"date": "2026-10-23",
+"doi": "10.31219/osf.io/wsjv6_v2",
+"source": "OSF Preprints (OSF Preprints)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.32614/cran.package.decisions",
+"title": "decisions: Typed Decisions from Decision Models",
+"date": "2026-11-08",
+"doi": "10.32614/cran.package.decisions",
+"source": "",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22887463",
+"title": "Beyond Generative LLMs: The Emerging AI Decision Layer",
+"date": "2026-09-22",
+"doi": "10.5281/zenodo.22887463",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24159726",
+"title": "Cevra-ToolChoice-4B: A System Card for Probabilistic Tool Selection",
+"date": "2026-11-12",
+"doi": "10.5281/zenodo.24159726",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/aq8nt",
+"title": "Validation of Automated Identification of Imaging Artificial Intelligence Trials in a Trial Registry: Dictionary, Large Language Model, and Decision Model Approaches Compared Against a Human Reference Standard (working title)",
+"date": "2026-11-17",
+"doi": "10.17605/osf.io/aq8nt",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24242576",
+"title": "Will Microsoft 365 roadmap items ship by their promised month? A registered forecast by three decision models and three baselines (frozen 15 November 2026)",
+"date": "2026-11-15",
+"doi": "10.5281/zenodo.24242576",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.11.15.26368126",
+"title": "Evaluation of System One Models on Biomedical Texts",
+"date": "2026-11-17",
+"doi": "10.64898/2026.11.15.26368126",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24242881",
+"title": "How much does a report count move a language model's choice of which software issue to fix first? Pre-registration of a counterfactual study on six generative models and three decision models (frozen 15 November 2026)",
+"date": "2026-11-15",
+"doi": "10.5281/zenodo.24242881",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/pa74j",
+"title": "Dial-and-Review: a scalable, cheap and fast automated judge for medical AI answers (preregistration of the held-out test)",
+"date": "2026-10-20",
+"doi": "10.17605/osf.io/pa74j",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202610.2166.v1",
+"title": "Panner: A Low-Cost, High-Recall Pre-Screening Module for Systematic Reviews",
+"date": "2026-10-22",
+"doi": "10.20944/preprints202610.2166.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23439710",
+"title": "Language Judges as Reward Sources for PPO in MuJoCo: Kev-4B versus an Autoregressive Judge of the Same Size",
+"date": "2026-10-17",
+"doi": "10.5281/zenodo.23439710",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.36074/grail-of-science.30.10.2026.080",
+"title": "\u041c\u041e\u0414\u0415\u041b\u0406 \u041f\u0420\u0418\u0419\u041d\u042f\u0422\u0422\u042f \u0420\u0406\u0428\u0415\u041d\u042c \u041a\u041b\u0410\u0421\u0423 SYSTEM ONE \u0422\u0410 \u0413\u0415\u041d\u0415\u0420\u0410\u0422\u0418\u0412\u041d\u0406 LLM \u0423 \u0417\u0410\u0414\u0410\u0427\u0410\u0425 \u041a\u041b\u0410\u0421\u0418\u0424\u0406\u041a\u0410\u0426\u0406\u0407 \u0422\u0415\u041a\u0421\u0422\u0406\u0412: \u041f\u041e\u0420\u0406\u0412\u041d\u042f\u041d\u041d\u042f \u0422\u041e\u0427\u041d\u041e\u0421\u0422\u0406 \u0422\u0410 \u0412\u0410\u0420\u0422\u041e\u0421\u0422\u0406",
+"date": "2026-10-30",
+"doi": "10.36074/grail-of-science.30.10.2026.080",
+"source": "\u0413\u0420\u0410\u0410\u041b\u042c \u041d\u0410\u0423\u041a\u0418",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23186352",
+"title": "Noma: An Open System One Decision Model from a Sliced Decoder and Trained Heads",
+"date": "2026-10-06",
+"doi": "10.5281/zenodo.23186352",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22941163",
+"title": "wev: Distilling LLM Browser Agents into Open, Local System-One Decision Models",
+"date": "2026-09-24",
+"doi": "10.5281/zenodo.22941163",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23221455",
+"title": "System-One Control Bench",
+"date": "2026-10-07",
+"doi": "10.5281/zenodo.23221455",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23621485",
+"title": "Thinking Fast About Debt: System One Decision Models for Flagging Technical Debt in Issue Trackers",
+"date": "2026-10-24",
+"doi": "10.5281/zenodo.23621485",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.09.26.26364067",
+"title": "Comparative Evaluation of a System One Model and a General-Purpose Large Language Model on the Korean Physical Therapist Licensing Examination",
+"date": "2026-09-28",
+"doi": "10.64898/2026.09.26.26364067",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22866846",
+"title": "Jev/System One model comes short where Palantir comes short",
+"date": "2026-09-21",
+"doi": "10.5281/zenodo.22866846",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23209286",
+"title": "Shifting from One-Time Education to Continuous Growth: A Dual-Process Cognitive Architecture Integrating System One Decision Models and Generative Socratic Tutors for Adaptive Lifelong Learning",
+"date": "2026-10-07",
+"doi": "10.5281/zenodo.23209286",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "10.64898/2026.10.07.26364991",
+"title": "RadKev: An Open-Weight Decision Model for Radiology",
+"date": "2026-10-13",
+"doi": "10.64898/2026.10.07.26364991",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23047543",
+"title": "Epistemic Calibration and Latency Advantages of System One Probabilistic Agents in Limit Order Book Microstructure: An Empirical and Multi-Agent Evaluation",
+"date": "2026-09-29",
+"doi": "10.5281/zenodo.23047543",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.21203/rs.3.rs-11162889/v1",
+"title": "Typic: A Compact Open Model for Typed, Calibrated Decisions",
+"date": "2026-09-28",
+"doi": "10.21203/rs.3.rs-11162889/v1",
+"source": "Research Square",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.25334/fb7g-2x19",
+"title": "Jev AI \u2014 Make the small, important decisions faster",
+"date": "2026-11-09",
+"doi": "10.25334/fb7g-2x19",
+"source": "QUBES",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22918573",
+"title": "SystemOne-UAV: Testing the Calibration Claims of Fast Typed Decision Models with Ground-Truth Epistemic Uncertainty",
+"date": "2026-09-23",
+"doi": "10.5281/zenodo.22918573",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.64898/2026.10.30.26366939",
+"title": "A decision-only model as a low-cost judge of medical AI answers",
+"date": "2026-11-02",
+"doi": "10.64898/2026.10.30.26366939",
+"source": "medRxiv",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.21203/rs.3.rs-11163029/v1",
+"title": "A Compact Open Encoder Model for Calibrated Typed Decisions on Unseen Tasks",
+"date": "2026-10-20",
+"doi": "10.21203/rs.3.rs-11163029/v1",
+"source": "Research Square",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22950022",
+"title": "Small Decision Models: Cross-Domain Transfer Degradation \u2014 a controlled study, an AI-reviewer collaboration protocol, and a taxonomy of zero-information experiments",
+"date": "2026-09-25",
+"doi": "10.5281/zenodo.22950022",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24185234",
+"title": "ct-findings-typed-decision-benchmark",
+"date": "2026-11-13",
+"doi": "10.5281/zenodo.24185234",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "zenodo_23022985",
+"title": "basal-1.0: Reliable, Highly Optimized Typed Decisions for Polish",
+"date": "2026-09-28",
+"doi": "10.5281/zenodo.23022985",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23187205",
+"title": "Paraphrastic Resistance Index (IRP) vs. Typed Decision System",
+"date": "2026-10-06",
+"doi": "10.5281/zenodo.23187205",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "zenodo_23604730",
+"title": "OneCodeReviewBench: Typed Decisions for Code Review and Search \u2014 dataset and reproduction artifact",
+"date": "2026-10-23",
+"doi": "10.5281/zenodo.23604730",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202611.1566.v1",
+"title": "Evidence-Aware Missense Variant Interpretation with a Typed-Decision Language Model",
+"date": "2026-11-16",
+"doi": "10.20944/preprints202611.1566.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17613/vq50q-4kz38",
+"title": "Cogent: CPU-First Typed Decision Models with Option Independence by Construction",
+"date": "2026-11-11",
+"doi": "10.17613/vq50q-4kz38",
+"source": "Knowledge Commons Works (Michigan State University)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24420816",
+"title": "Looped ternary encoders for typed decisions: a recipe from laptop to browser",
+"date": "2026-11-21",
+"doi": "10.5281/zenodo.24420816",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22941757",
+"title": "Typed Decisions in Agent Memory: Where They Help, Where They Don't, and What It Costs",
+"date": "2026-09-24",
+"doi": "10.5281/zenodo.22941757",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23066521",
+"title": "Tron-1B: Fast, Calibrated Typed Decisions with a Set-Attention Option Head",
+"date": "2026-09-30",
+"doi": "10.5281/zenodo.23066521",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.13140/rg.2.2.28606.45122",
+"title": "WaterSheep 0.1.0: Typed Decisions with Calibrated Probabilities from a Single Encoder Pass",
+"date": "2026-10-01",
+"doi": "10.13140/rg.2.2.28606.45122",
+"source": "",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24323633",
+"title": "DecideKV: a Free, Ready-to-Use Tool for Fast Typed Decisions with Any Local LLM",
+"date": "2026-11-17",
+"doi": "10.5281/zenodo.24323633",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22959853",
+"title": "Typed, Valid, and Confidently Wrong? Confidence Gates in a Typed Decision Model Under Attack",
+"date": "2026-09-25",
+"doi": "10.5281/zenodo.22959853",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22945278",
+"title": "jev-laya-classification-bench: Typed-decision models versus an LLM on 12,000 federal IT solicitations",
+"date": "2026-09-24",
+"doi": "10.5281/zenodo.22945278",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23038927",
+"title": "One Poisoned Input, Many Wrong Decisions? The Blast Radius of Injection in a Typed Decision Model",
+"date": "2026-09-29",
+"doi": "10.5281/zenodo.23038927",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23403859",
+"title": "Trutina: Typed Decision Probabilities from a 4B Language Model with Letter Readout and Trainable Early Exits",
+"date": "2026-10-15",
+"doi": "10.5281/zenodo.23403859",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23567322",
+"title": "Command, Then Verify: A Frozen Sub-Billion Typed Decision Model as a Wargame Opponent with Exact Simulator Verification",
+"date": "2026-10-22",
+"doi": "10.5281/zenodo.23567322",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23986846",
+"title": "Ru-Jev: open typed-decision model (v1.3) \u2014 code, per-row results and evaluation scripts",
+"date": "2026-11-05",
+"doi": "10.5281/zenodo.23986846",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202610.2530.v1",
+"title": "From Answer Changes to Action Hijacks: Cross-Gate Injection and the Hijack Ladder in Typed Decision Agents",
+"date": "2026-10-26",
+"doi": "10.20944/preprints202610.2530.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23300550",
+"title": "Where a typed decision model judges well: Jev on six decisions from one builder's tools",
+"date": "2026-10-11",
+"doi": "10.5281/zenodo.23300550",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24243790",
+"title": "Mixed-language option sets and model outputs for: Do typed decision models read English options better?",
+"date": "2026-11-15",
+"doi": "10.5281/zenodo.24243790",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/ycvrk",
+"title": "Version-transfer and replication audit of a typed-decision API: do published Jev findings and fitted calibrators survive jev-1.14.0?",
+"date": "2026-10-18",
+"doi": "10.17605/osf.io/ycvrk",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24123260",
+"title": "Exploring the Potential of Typed Decision Models: Where and How Can Decisions Help in RAG? An Evaluation of Chunk Merging and Candidate Filtering",
+"date": "2026-11-11",
+"doi": "10.5281/zenodo.24123260",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/exv9s",
+"title": "Are typed decision models invariant to the language of their options? A pre-registered study of 48 open-weight models across 6 languages",
+"date": "2026-11-05",
+"doi": "10.17605/osf.io/exv9s",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23448302",
+"title": "Matched data, small gaps: a pre-registered comparison of fine-tuned classifiers, retrieval-prompted language models and a typed-decision model for intent and out-of-scope decisions",
+"date": "2026-10-18",
+"doi": "10.5281/zenodo.23448302",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22901248",
+"title": "When a Judgment Layer's Self-Reported Fields Lie",
+"date": "2026-09-22",
+"doi": "10.5281/zenodo.22901248",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22979051",
+"title": "Sev Arabic Preview v0.1",
+"date": "2026-09-26",
+"doi": "10.5281/zenodo.22979051",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23549803",
+"title": "Decisions in One Forward Pass: Typed Answers from Local Language Models, and Making Their Yes/No Probabilities Mean Something",
+"date": "2026-10-22",
+"doi": "10.5281/zenodo.23549803",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": [
+"zenodo_23555118"
+]
+},
+{
+"key": "zenodo_23976191",
+"title": "Myna-v6 checkpoint (measurement artifact)",
+"date": "2026-11-05",
+"doi": "10.5281/zenodo.23976191",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23167633",
+"title": "isotherm: Calibrated decision models for prediction markets",
+"date": "2026-10-05",
+"doi": "10.5281/zenodo.23167633",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "zenodo_23325316",
+"title": "A Measurement Methodology for Compact-Model Decision Primitives: Calibrated Confidence, State-Size Scaling, Payload Ceilings, and Evidence-Sensitivity Ablation",
+"date": "2026-10-12",
+"doi": "10.5281/zenodo.23325316",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23224891",
+"title": "SignRule-Decide: typed, calibrated decisions on company representation rules (Austria first)",
+"date": "2026-10-08",
+"doi": "10.5281/zenodo.23224891",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23336906",
+"title": "Reproducibility package: Ask every way, decide once: making AI decisions invariant to how a question is worded",
+"date": "2026-10-13",
+"doi": "10.5281/zenodo.23336906",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22944953",
+"title": "laya-cuda-bench: Capacity, Tail Latency and Cost of the Laya Decision Models on NVIDIA GPUs",
+"date": "2026-09-24",
+"doi": "10.5281/zenodo.22944953",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22903287",
+"title": "Cached Decision Models for Multi-Hop Retrieval: An Exploratory Study of Fused Signals and Answerability Gating",
+"date": "2026-09-23",
+"doi": "10.5281/zenodo.22903287",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24138942",
+"title": "Self-Activating Plug Layers: Teaching New Skills to a Frozen Vietnamese Decision Model Without Forgetting",
+"date": "2026-11-11",
+"doi": "10.5281/zenodo.24138942",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23065531",
+"title": "A Typed Model That Moves Its Own Decision Boundary",
+"date": "2026-09-30",
+"doi": "10.5281/zenodo.23065531",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23003469",
+"title": "Project M/S: Separating AI Agent Recommendations from Governance Outcomes in Cybersecurity",
+"date": "2026-09-28",
+"doi": "10.5281/zenodo.23003469",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/nfxd6",
+"title": "FadeBench \u2014 Jev history-against-cold contrast (pre-registration + results, committed before calls 2026-09-18)",
+"date": "2026-09-19",
+"doi": "10.17605/osf.io/nfxd6",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23745356",
+"title": "Ask every way, decide once: making AI decisions invariant to how a question is worded",
+"date": "2026-10-28",
+"doi": "10.5281/zenodo.23745356",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202611.2129.v1",
+"title": "Jev-Like Models and Decision Systems: A Survey",
+"date": "2026-11-20",
+"doi": "10.20944/preprints202611.2129.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23745358",
+"title": "Which decisions will the next model change? A label-free budget and watchlist for AI model updates, tested on a live version change",
+"date": "2026-10-28",
+"doi": "10.5281/zenodo.23745358",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23092471",
+"title": "ORACLE: Calibrated Parallel Decision Models for Local Alert Triage and Response Action Recommendation",
+"date": "2026-10-02",
+"doi": "10.5281/zenodo.23092471",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23224941",
+"title": "Who May Sign? Typed, Calibrated Decisions on Company Representation Rules in the Austrian Commercial Register",
+"date": "2026-10-08",
+"doi": "10.5281/zenodo.23224941",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23048159",
+"title": "Decision Theory and Artificial Intelligence",
+"date": "2026-09-30",
+"doi": "10.5281/zenodo.23048159",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "zenodo_22901852",
+"title": "When a Judgment Layer's Self-Reported Fields Lie: Cost, Latency and the Failure Boundary of Three Judgment Layers on the Same Items",
+"date": "2026-09-22",
+"doi": "10.5281/zenodo.22901852",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22902024",
+"title": "\u5f53\u5224\u5b9a\u5c42\u7684\u81ea\u62a5\u5b57\u6bb5\u8bf4\u8c0e\u65f6:\u4e09\u7c7b\u5224\u65ad\u5c42\u7684\u6210\u672c\u3001\u5ef6\u8fdf\u4e0e\u5931\u6548\u8fb9\u754c\u5b9e\u6d4b",
+"date": "2026-09-22",
+"doi": "10.5281/zenodo.22902024",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.13140/rg.2.2.17189.26084",
+"title": "Az Evolving Hypergame Intelligence \u00e9s a Kompozicion\u00e1lis T\u00f6bbf\u0151k\u00f6nyves Architekt\u00fara Strat\u00e9giai Integr\u00e1ci\u00f3ja a Google Gemini Decisions API Alapj\u00e1n",
+"date": "2026-11-18",
+"doi": "10.13140/rg.2.2.17189.26084",
+"source": "",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "10.13140/rg.2.2.26941.01760",
+"title": "Az Evolving Hypergame Intelligence \u00e9s a Kompoz\u00edci\u00f3s T\u00f6bbf\u0151k\u00f6nyves M\u00f3dszertan Szinergi\u00e1ja a Gemini Decisions API T\u00e1mogat\u00e1s\u00e1val az Etikus Hackel\u00e9sben",
+"date": "2026-11-18",
+"doi": "10.13140/rg.2.2.26941.01760",
+"source": "",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "zenodo_24243016",
+"title": "An independent calibration check of three decision-model APIs: Gemini Decision 1, OpenAI Decisions (gpt-6-luna) and TypeSafe Jev 1.14",
+"date": "2026-11-15",
+"doi": "10.5281/zenodo.24243016",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.13140/rg.2.2.24109.86240",
+"title": "Az Evol\u00faci\u00f3s Hiperj\u00e1t\u00e9k-Intelligencia \u00e9s a Kompoz\u00edci\u00f3s T\u00f6bbf\u0151k\u00f6nyvi M\u00f3dszertan Szinergi\u00e1ja a Gemini Decisions API T\u00fckr\u00e9ben: Architektur\u00e1lis Strat\u00e9gia Egy Szem\u00e9lyes Fejleszt\u0151k Sz\u00e1m\u00e1ra",
+"date": "2026-11-18",
+"doi": "10.13140/rg.2.2.24109.86240",
+"source": "",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "10.13140/rg.2.2.10117.92645",
+"title": "Az Evolving Hypergame Intelligence, a Kompoz\u00edcion\u00e1lis T\u00f6bbf\u0151k\u00f6nyves State-Machine Architekt\u00fara \u00e9s a Gemini Decisions API Szinergikus Integr\u00e1ci\u00f3ja az Etikus Hacker Infrastrukt\u00far\u00e1kban",
+"date": "2026-11-22",
+"doi": "10.13140/rg.2.2.10117.92645",
+"source": "",
+"label": "unclear",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/w4pzq",
+"title": "Eligibility Criteria in Oncology Trials, 2000\u20132025: A Full-Census Classification Study With Policy Evaluation and Patient-Impact Conversion",
+"date": "2026-11-18",
+"doi": "10.17605/osf.io/w4pzq",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24431369",
+"title": "When Frequency Fails: raw model answers, results and code for a counterfactual study of report counts in language-model issue prioritization",
+"date": "2026-11-22",
+"doi": "10.5281/zenodo.24431369",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202611.0781.v1",
+"title": "From Laya to Vega: Open Non-Autoregressive Decision Models with Calibrated Probabilities",
+"date": "2026-11-09",
+"doi": "10.20944/preprints202611.0781.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202611.0046.v1",
+"title": "Laya-Med: Efficient Clinical Decision Support with a Compact Language Model",
+"date": "2026-11-02",
+"doi": "10.20944/preprints202611.0046.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22933033",
+"title": "Audio-Laya: direct speech-to-decision classification with a frozen Whisper encoder and a trainable projector",
+"date": "2026-09-24",
+"doi": "10.5281/zenodo.22933033",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24117595",
+"title": "laya_finetuned_B: fine-tuned Laya checkpoint used in \"Adaptive decision support under frozen rules: guarantees, failure modes, and component admission\"",
+"date": "2026-11-10",
+"doi": "10.5281/zenodo.24117595",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24005550",
+"title": "Laya-MLX as a Fast Local Decision Engine for Browser Automation: Element Grounding in Iframes, UI Tests and Live Sites on Apple Silicon",
+"date": "2026-11-06",
+"doi": "10.5281/zenodo.24005550",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.20944/preprints202609.2677.v1",
+"title": "Semantic Decision Models for Multiscale Biomedical Research",
+"date": "2026-09-30",
+"doi": "10.20944/preprints202609.2677.v1",
+"source": "Preprints.org",
+"label": "include",
+"dups": []
+},
+{
+"key": "https://openalex.org/W7225442619",
+"title": "Propose, then judge: a small calibrated decision model versus large language model judges for multilingual slot filling",
+"date": "2026-11-03",
+"doi": "",
+"source": "HAL",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23233330",
+"title": "Asking Instead of Listening: A Semantic Voice Activity Detector for Turn Decisions",
+"date": "2026-10-08",
+"doi": "10.5281/zenodo.23233330",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23154998",
+"title": "Institution-Specific Local AI for Network Defense: An Early Exploration of Intrusion Detection and Graduated Response with a Local Decision Model and Retrieval-Augmented Decision-Making (RAD)",
+"date": "2026-09-30",
+"doi": "10.5281/zenodo.23154998",
+"source": "OpenMETU (Middle East Technical University)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23095223",
+"title": "Laya-LoRA Coding Companion: Asymmetric Dual-Process Test-Time Compute, Full-Scale Curriculum on 10 Structured Coding Datasets, and Serverless Multi-Tier Inference Infrastructure on GCP (Camera-Ready Version 3)",
+"date": "2026-10-02",
+"doi": "10.5281/zenodo.23095223",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": [
+"zenodo_23076255"
+]
+},
+{
+"key": "10.17605/osf.io/ga9cx",
+"title": "A fine-tuned small decision model reading serialised state as a SAC reward on held-out Meta-World tasks",
+"date": "2026-10-11",
+"doi": "10.17605/osf.io/ga9cx",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22904594",
+"title": "Plan Once, Ground Locally: Plan-and-Execute Web Agents Match ReAct Accuracy at One-Sixth of the Token Cost",
+"date": "2026-09-23",
+"doi": "10.5281/zenodo.22904594",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22995594",
+"title": "DecisionModelBench: Empirical Benchmark of Non-Autoregressive Decision Models vs Foundation LLMs in Cyber-Physical Systems, Algorithmic Trading, and Civic Emergency Triage",
+"date": "2026-09-27",
+"doi": "10.5281/zenodo.22995594",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": [
+"zenodo_22995518"
+]
+},
+{
+"key": "10.17605/osf.io/kaxmn",
+"title": "Fiorillo v0.4 against Gemma 4 31B-it on Evidence Inference 2.0: a test fixed before any test prediction",
+"date": "2026-10-01",
+"doi": "10.17605/osf.io/kaxmn",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24122540",
+"title": "Nava-HyperLink: A Sub-Euclidean Neurosymbolic Architecture for Local Developer Agents via Poincar\u00e9 Code Geometry and Calibrated System 1 Reflexes",
+"date": "2026-11-11",
+"doi": "10.5281/zenodo.24122540",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_23321451",
+"title": "SPLICE: When a Weaker LLM Ranker Helps a Strong Sequential Recommender",
+"date": "2026-10-12",
+"doi": "10.5281/zenodo.23321451",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.62762/tis.2026.197904",
+"title": "Nano-jev: Calibrated Cross-Encoder Micro-Decisions for Retrieval-Augmented Generation with Confidence Cascading",
+"date": "2026-11-16",
+"doi": "10.62762/tis.2026.197904",
+"source": "ICCK Transactions on Intelligent Systematics",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_24406871",
+"title": "BlinkThink: Training-Free Calibrated Dual-Process Routing for Discrete LLM Decisions",
+"date": "2026-11-20",
+"doi": "10.5281/zenodo.24406871",
+"source": "Zenodo (CERN European Organization for Nuclear Research)",
+"label": "include",
+"dups": []
+},
+{
+"key": "https://openalex.org/W7214565461",
+"title": "How far can a commercial decision model's probabilities be trusted? A calibration audit of Jev against open and general-purpose classifiers",
+"date": "2026-09-24",
+"doi": "",
+"source": "eScholarship (California Digital Library)",
+"label": "include",
+"dups": []
+},
+{
+"key": "10.17605/osf.io/fpmg3",
+"title": "Pre-registration for Jev vs Claude Opus clinical coherence study",
+"date": "2026-09-27",
+"doi": "10.17605/osf.io/fpmg3",
+"source": "Open Science Framework",
+"label": "include",
+"dups": []
+},
+{
+"key": "zenodo_22848951",
+"title": "Typed Evaluation Models and the Collapse Between Conflict and Ignorance: A Case Study on Jev",
+"date": "2026-09-19",
+"doi": "10.5281/zenodo.22848951",
+"source": "Neutrosophic Computing and Machine Learning",
+"label": "include",
+"dups": []
+}
+]

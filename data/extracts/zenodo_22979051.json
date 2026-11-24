@@ -1,0 +1,83 @@
+{
+ "key": "zenodo_22979051",
+ "title": "Sev Arabic Preview v0.1",
+ "authors": [],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Sev Arabic Preview v0.1",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the record only describes an Arabic-first typed decision engine that returns bounded choices with calibrated probabilities and no text generation.",
+  "page": "abstract",
+  "quote": "Arabic-first typed decision engine (research preview): a state and typed questions go in, bounded choice / noul answers with calibrated probabilities come out, with no text generation."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The system is an Arabic-first typed decision engine released as a research preview.",
+   "page": "abstract",
+   "quote": "Arabic-first typed decision engine (research preview)"
+  },
+  {
+   "claim": "Inputs are a state and typed questions.",
+   "page": "abstract",
+   "quote": "a state and typed questions go in"
+  },
+  {
+   "claim": "Outputs are bounded choice answers with calibrated probabilities.",
+   "page": "abstract",
+   "quote": "bounded choice / noul answers with calibrated probabilities come out"
+  },
+  {
+   "claim": "The system does not generate text.",
+   "page": "abstract",
+   "quote": "with no text generation"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Repository-style description of an Arabic-first decision model preview (v0.1) with no reported benchmarks, baselines, or numbers. The calibration claim is asserted, not measured in the given text. Authors, base model, size, construction method and readout are not stated. The word 'noul' in the abstract appears to be a typo (possibly 'null' or 'yes/no'); it is quoted as given.",
+ "evidence_level": "abstract_only"
+}

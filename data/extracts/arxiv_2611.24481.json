@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2611.24481",
+ "title": "UEmo-D1: An Efficient and Calibrated Decision Model for Unified Multimodal Emotion Recognition",
+ "authors": [
+  "Daiqing Wu",
+  "Junqiao Wang",
+  "Chengyang Fang",
+  "Runhao Zeng",
+  "Fei Ma",
+  "Sicheng Zhao"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "UEmo-D1 (own model)",
+   "access": "own",
+   "params": "3B",
+   "base_model": "Qwen2.5-Omni-3B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "multimodal emotion recognition (affective computing: facial, audio, visual-evoked emotion, conversational emotion, image-text sentiment, sarcasm/humor/intent)",
+ "tasks_benchmarks": [
+  "UEmo-Data test split (41 subsets, 19,072 samples, six task families: FER, AER, VCEC, CMER, ITSA, MSU)",
+  "CAER-S",
+  "DFEW",
+  "FERPlus",
+  "FER2013",
+  "CREMA-D",
+  "RAVDESS Song/Speech",
+  "IEMOCAP",
+  "MVEI (EI/PS/SC/SP)",
+  "WebEmo-2/7/25",
+  "Abstract-8",
+  "ArtPhoto-8",
+  "EmoSet-8",
+  "FI-2/FI-8",
+  "UnbiasedEmo-6",
+  "CMU-MOSEI (6 emotions + sentiment)",
+  "MELD Emotion/Sentiment",
+  "MSED Desire/Emotion/Sentiment",
+  "MVSA-Multiple",
+  "Twitter-2017",
+  "HFM",
+  "MIntRec Coarse/Fine",
+  "MUStARD",
+  "UR-FUNNY",
+  "CA-MER (modality-conflict diagnostic)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Averaged over 41 test subsets, the 3B UEmo-D1 reaches 75.6% accuracy versus 62.3% for the runner-up Gemini-3.5-Flash, with average ECE 4.7 versus 13.2 for the next-best model in decision mode.",
+  "page": "7",
+  "quote": "Its average accuracy reaches 75.6%, exceeding the runner-up, Gemini-3.5-Flash, by 13.3%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "UEmo-D1 has the highest accuracy in each of the six task families against open-source, proprietary and emotion-specific MLLMs.",
+   "page": "7",
+   "quote": "UEmo-D1 consistently outperforms all competing models across the six tasks"
+  },
+  {
+   "claim": "For existing MLLMs, reading the answer from first-token option probabilities (decision mode) usually beats their native reasoning mode.",
+   "page": "7",
+   "quote": "Another notable finding is that decision mode outperforms reasoning mode in most comparisons"
+  },
+  {
+   "claim": "UEmo-D1 is much better calibrated than baselines read in decision mode: average ECE 4.7 and Brier 33.5.",
+   "page": "7",
+   "quote": "ECE of 4.7, approximately one-third of the next-best result"
+  },
+  {
+   "claim": "Adding GRPO reinforcement learning gives almost no accuracy gain and roughly doubles calibration error.",
+   "page": "8",
+   "quote": "GRPO improves accuracy by only 0.1% while nearly doubling ECE, echoing its reported tendency toward overconfidence"
+  },
+  {
+   "claim": "Under a cyclic shift of option order, UEmo-D1 accuracy is unchanged on average, while several emotion-specific baselines drop 2.0-5.4 points.",
+   "page": "20",
+   "quote": "Against this backdrop, UEmo-D1 and EmObserver maintain nearly unchanged average accuracy."
+  },
+  {
+   "claim": "The authors attribute the low latency to the decision readout and small backbone, not to any special engineering.",
+   "page": "14",
+   "quote": "the use of a lightweight backbone, without dedicated efficiency optimizations"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "When audio and video disagree, accuracy falls, and the model appears to rely more on audio.",
+   "page": "20",
+   "quote": "despite its overall advantages, resolving conflicting cues remains a challenge"
+  },
+  {
+   "text": "On visually distinctive domains (Abstract, ArtPhoto) predictions stay overconfident under distribution shift.",
+   "page": "19",
+   "quote": "between confidence and accuracy, their predictions remain overconfident across much of the confidence range"
+  },
+  {
+   "text": "Ablation effects of the three design changes are small, possibly masked by the large training set.",
+   "page": "8",
+   "quote": "We attribute these modest effects partly to the large and diverse training collection"
+  }
+ ],
+ "failure_modes_found": [
+  "modality-conflict errors with audio-dominant reliance",
+  "overconfidence on out-of-style visual domains (Abstract, ArtPhoto)",
+  "miscalibration in low-confidence bins",
+  "overconfidence induced by GRPO and by extra training epochs",
+  "option-order sensitivity in baseline emotion MLLMs (up to 29.4-point drop for Nano-EmoX on CMER)",
+  "weaker on conversational sarcasm (MUStARD)"
+ ],
+ "notes_for_review": "A LoRA fine-tune of Qwen2.5-Omni-3B with bidirectional attention over the input, softmax restricted to option letters at one decision token, and post-hoc temperature scaling; it is trained on the training splits of the same 41 source datasets used for testing, while all baselines are zero-shot, so the large accuracy margins are partly an in-distribution versus zero-shot comparison. Calibration is compared only against open-weight models read via first-token logits (proprietary models are absent from the ECE table and have no latency figures), and no seeds, variance or significance tests are reported for the comparisons; the only confidence intervals are Wilson intervals on reliability-diagram bins. The option-order test (cyclic shift) and leakage-aware split construction are good hygiene points; the first author also authored two of the baselines (EmObserver, EmoCaliber), and test instructions were rewritten with LLMs. Code is linked via a GitHub project page, not checked."
+}

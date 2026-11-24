@@ -1,0 +1,106 @@
+{
+ "key": "arxiv_2609.23986",
+ "title": "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents",
+ "authors": [
+  "Dongming Jiang",
+  "Yi Li",
+  "Bingzhe Li"
+ ],
+ "date": "2026-09-21",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI), called via TypeSafeClient.system_one",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (agentic memory construction and retrieval control)",
+ "tasks_benchmarks": [
+  "LoCoMo (long-term conversational memory QA; multi-hop, temporal, open-domain, single-hop, adversarial)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On LoCoMo with a gpt-4o-mini answerer, Jev-Mem scores 0.777 overall on an LLM-as-a-Judge metric against 0.700 for the best baseline (MAGMA). It builds memory in 158 s against 1,044 s for the fastest competing system and answers in 0.93 s per query against 1.47 s.",
+  "page": "1",
+  "quote": "Jev-Mem achieves an overall LLM-as-a-Judge score of 0.777, an 11.0% relative improvement over the strongest baseline, while reducing memory construction time to 158 s, a 6.6× speedup over the fastest competing memory system"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Many memory-control operations (typing, relation judgment, routing, scoring, stopping) produce bounded outputs and need no free-text generation.",
+   "page": "3",
+   "quote": "A key observation is that many memory-control operations are semantic but not generative."
+  },
+  {
+   "claim": "Decisions that share the same state are batched into one Jev call.",
+   "page": "4",
+   "quote": "Moreover, decisions sharing the same state can be evaluated together in a single batched invocation."
+  },
+  {
+   "claim": "Memory construction takes 158 s, against 1,044 s for the fastest competing memory system (Nemori).",
+   "page": "8",
+   "quote": "Its total memory build time is only 158 seconds, compared with 1,044 seconds for the fastest"
+  },
+  {
+   "claim": "Average query latency is 0.93 s, the lowest of all systems compared.",
+   "page": "8",
+   "quote": "Jev-Mem also achieves the lowest query latency, requiring only 0.93 seconds per query on average."
+  },
+  {
+   "claim": "The largest accuracy gain is on adversarial questions: 0.962 against 0.742 for the best baseline.",
+   "page": "7",
+   "quote": "The largest gain appears in the Adversarial category, where Jev-Mem reaches 0.962, compared with 0.742 for the strongest baseline."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The probabilities Jev returns are not treated as calibrated.",
+   "page": "13",
+   "quote": "These model-reported values are not assumed to be calibrated probabilities."
+  },
+  {
+   "text": "Hard limits on depth, nodes, Jev calls and time can stop retrieval before the evidence is complete.",
+   "page": "16",
+   "quote": "These limits can terminate retrieval even if evidence is incomplete"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Jev is used as a black-box API that answers batched yes/no and multiple-choice questions to run memory typing, relation building, query routing, candidate scoring and stopping. Generation is left to a separate gpt-4o-mini answerer. The evidence is weak: one benchmark (the text says two but describes only LoCoMo), no seeds or confidence intervals, no ablation that swaps Jev for an LLM or a classifier inside the same pipeline, and accuracy judged by an LLM. The text and Table 1 disagree. The text gives Multi-Hop 0.625, Open-Domain 0.610, Single-Hop 0.797 and a Temporal 0.650 that it says matches the best score, but Table 1 shows 0.623, 0.618, 0.802 and 0.637. On Temporal, Jev-Mem is below MAGMA (0.650) and Nemori (0.649), so the claim that it is best or tied in every category does not hold. MAGMA, the strongest baseline, comes from the same authors, and it is unclear whether they have any link to TypeSafe AI."
+}

@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2610.18497",
+ "title": "Judges Follow the Reference: The Derivation Gap in Verifying Tool-Call Arguments",
+ "authors": [
+  "Linhai Ma",
+  "Yan Wang",
+  "Lingfei Qian",
+  "Yupeng Cao",
+  "Víctor Gutiérrez-Basulto"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "CLM-v0.1-8B (Contrastive Language Model, System One model)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B (frozen backbone)"
+  },
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "FC-RewardBench (FCRB)",
+  "ComplexFuncBench (CFB) with AgentSuite trajectories",
+  "FinTrace",
+  "FCRB-Relocate (controlled)",
+  "FinTrace-HC (controlled)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 (deriver seeds; judges scored once)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "All seven argument judges, including the decision models CLM and Jev, accept correct values whose source is not visible less often than visible ones, with an out-of-view gap of 22.67 to 36.13 points on CFB and FinTrace. Giving them a reference written by a separate model (DeRef) raises argument AUROC on every benchmark, for example CLM from 63.41 to 85.55 and Jev from 75.01 to 88.73 on CFB.",
+  "page": "2",
+  "quote": "On ComplexFuncBench (CFB) and FinTrace it lies between 22.67 and 36.13 points for every judge,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "A larger model does not remove the gap: the 27B LLM judge also shows a significant out-of-view gap on all three benchmarks.",
+   "page": "4",
+   "quote": "Scale does not remove the gap, since Qwen3.8-27B, the largest judge we run, has a significant out-of-view gap on all three benchmarks, between 12.29 and 29.76 points."
+  },
+  {
+   "claim": "When the source of the correct value is cut off and a wrong value stays visible, all four judges tested, including CLM and Jev, rank the visible wrong value higher, so AUROC falls below chance.",
+   "page": "5",
+   "quote": "Against the distractor in view alone, AUROC is between 26.71 and 39.88, so all four judges rank the wrong value they can see above the correct value that was cut."
+  },
+  {
+   "claim": "Judges give a value a higher score when a reference in their input matches it, even when the value is wrong.",
+   "page": "6",
+   "quote": "A judge scores a value higher when a reference in its input matches it, whether the value is right or wrong."
+  },
+  {
+   "claim": "Adding the derived reference improves argument AUROC for all four main judges on all three benchmarks, and every gain is significant.",
+   "page": "6",
+   "quote": "raises argument AUROC over Plain in all 12 pairs, by between 1.44 and 22.14 points, and every gain is significant"
+  },
+  {
+   "claim": "If one value in the reference is swapped for a wrong one, the judges follow the swap: AUROC on CFB and FCRB drops sharply.",
+   "page": "8",
+   "quote": "Argument AUROC falls from between 92.16 and 99.91 to between 42.63 and 77.92. All 24 changes are significant."
+  },
+  {
+   "claim": "Jev's API scores were nearly reproducible when the same inputs were queried again.",
+   "page": "14",
+   "quote": "When we ask Jev again on 500 random inputs, 497 answers fall on the same side of 0.5 as before, and scores differ by at most 0.17."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The wrong labels on CFB and FinTrace were built by the authors, and an annotator audit could not confirm some of them.",
+   "page": "9",
+   "quote": "an audit of 100 items per dataset by two annotators could not confirm 3% and 4% of them."
+  },
+  {
+   "text": "On FinTrace, DeRef does not reduce the gap on no-source values for most judges.",
+   "page": "9",
+   "quote": "does not shrink the gap on no-source values for three of four judges (Table 17)."
+  },
+  {
+   "text": "Frontier general-purpose LLMs were not tested as judges.",
+   "page": "9",
+   "quote": "Evaluation on general-purpose frontier LLMs as judges is left to future work."
+  }
+ ],
+ "failure_modes_found": [
+  "derivation gap: correct schema defaults, inferred values and truncated-source values are rejected more often",
+  "visible wrong distractor preferred over a correct value whose source is hidden (AUROC below chance)",
+  "judges follow whatever reference is in the input, including a wrong one (reference sycophancy and possible injection risk)",
+  "snippets that contain the candidate value raise the scores of wrong values",
+  "CLM input truncated at 2,048 tokens, so it cannot read the full history",
+  "scores pile up at a single value (ties at the threshold)"
+ ],
+ "notes_for_review": "This is one of the few independent studies that test the decision models CLM and Jev as tool-call argument judges next to Qwen, Llama and Mistral LLM judges read through Yes-token logits. Both decision models show the same derivation gap as the LLMs. Under Plain input they are slightly worse than Qwen3.8-27B on all three benchmarks, and CLM is below its own Qwen3-8B backbone. CLM is much faster (about 8 ms per input against 35–67 ms for Qwen3-8B), and Jev cost $23.01 for about 326k calls. The evidence is strong: bootstrap CIs, controlled relocation and swap tests, an annotator label audit and a worst-case label-deletion check. The main method (DeRef) is not specific to decision models, and the readout differs by model (CLM gives a true/false probability, Jev is an API black box)."
+}

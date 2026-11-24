@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.26793",
+ "title": "SOMA: Continuous Monitoring and Intervention for System Two Reasoning with System One Models",
+ "authors": [
+  "Ruizhi Qian",
+  "Lei Shi",
+  "Tianyu Hu",
+  "Bo Yan",
+  "Song Wang",
+  "Yu Tian"
+ ],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, via TypeSafe /v1/systemone API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "reasoning-model supervision (overthinking control and abstention on unanswerable math/science questions)",
+ "tasks_benchmarks": [
+  "GSM8K",
+  "MATH-500",
+  "AIME 2024-2025",
+  "AMC 2023",
+  "GPQA-Diamond",
+  "SUM",
+  "UMWP"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev as a training-free monitor, SOMA cut S2 reasoning tokens by 36% (Qwen3-8B) and 16% (R1-Distill-Llama-8B) without lowering average accuracy (91.0 to 91.3, 84.4 to 84.8), and raised abstention on unanswerable questions by 17 and 21 points (70.5% to 87.2%; 38.2% to 59.4%).",
+  "page": "8",
+  "quote": "overthinking, SOMA cut reasoning tokens by 36%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The authors say System One decision models have so far been used only as gates before reasoning starts, not as monitors while it runs.",
+   "page": "1",
+   "quote": "yet they are used only as gates before reasoning."
+  },
+  {
+   "claim": "On AIME, SOMA raised Qwen3-8B accuracy from 66.7% to 73.3% (and R1-Distill-Llama-8B from 36.7% to 45.0%).",
+   "page": "8",
+   "quote": "accuracy rises from 66.7% to 73.3% on Qwen3-8B"
+  },
+  {
+   "claim": "DEER saved more tokens than SOMA on overthinking but lowered average accuracy by 2.9 and 6.3 points.",
+   "page": "8",
+   "quote": "DEER saves more tokens but lowers average"
+  },
+  {
+   "claim": "On UMWP with R1-Distill-Llama-8B, SOMA cut tokens by 59% but barely changed abstention.",
+   "page": "8",
+   "quote": "but abstention stays close to Vanilla (49% vs. 48%)."
+  },
+  {
+   "claim": "Higher abstention came with more false abstentions on answerable questions (2.4% to 8.0% and 2.1% to 4.8% on average).",
+   "page": "8",
+   "quote": "a moderate rise in false abstentions on answerable"
+  },
+  {
+   "claim": "SOMA is the only method on the token-quality Pareto frontier in all four model-scenario settings.",
+   "page": "8",
+   "quote": "the only method to do so in all four settings."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The paper tests only one S1 model (Jev, a hosted proprietary model), so it does not show which other S1 models could fill the role.",
+   "page": "9",
+   "quote": "but we test no other S1"
+  },
+  {
+   "text": "S1 API cost and wall-clock latency are not measured; reported tokens cover S2 only.",
+   "page": "9",
+   "quote": "do not measure wall-clock latency."
+  },
+  {
+   "text": "The evaluation covers only two scenarios on math/science reasoning, with two 8B reasoning models.",
+   "page": "9",
+   "quote": "evaluate only two scenarios, overthinking and"
+  }
+ ],
+ "failure_modes_found": [
+  "premature takeover locks in an error that a later check would have fixed (S1 judges behaviour, not correctness)",
+  "false refusals when S2 voices unwarranted doubts that S1 correctly observes",
+  "higher false-abstention rate on answerable questions",
+  "reminder alone rarely changes behaviour (most gains come from irreversible takeover)",
+  "dependence on a hosted proprietary S1 whose behaviour may change across versions; S2 reasoning sent to a third party"
+ ],
+ "notes_for_review": "Uses Jev as a black-box binary-probability monitor called every 256 thinking tokens. A CUSUM-style log-odds controller first inserts a reminder and takes over only if the evidence keeps building. This is the first source in the set that uses a decision model during generation rather than as a pre-generation gate. The evidence comes from one sampled run per question, with no CIs or significance tests, and results are computed with a single-run readout that simulates takeovers. Accuracy gains on overthinking are small (0.3–0.4 points on the weighted average), and thresholds are calibrated per S2/monitor pair on 200 questions. Jev's own call cost and latency are not reported, and no other decision model is compared in the S1 role, so the work shows the framework is useful but not that Jev is better than a prompted LLM judge would be."
+}

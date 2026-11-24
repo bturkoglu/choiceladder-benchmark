@@ -1,0 +1,143 @@
+{
+ "key": "10.32614_cran.package.decisions",
+ "title": "decisions: Typed Decisions from Decision Models (R package version 0.1.0)",
+ "authors": [
+  "Fadel M. Megahed",
+  "Ying-Ju Chen"
+ ],
+ "date": "2026-11-08",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, jev-1.14, jev-latest) via TypeSafe API or OpenRouter",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1 via Microsoft Foundry or OpenRouter",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API model gpt-6-luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash (Cloudflare/clef-flash) on a local SGLang SystemOne server",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (english, multilingual, typed-decisions checkpoints) on laya-serve",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (bundled example data: occupational injury classification, food recall risk class, textile defect image inspection, short-answer rubric grading)",
+ "tasks_benchmarks": [
+  "ohio_injuries: 464 OSHA severe injury narratives, 5 injury-nature classes",
+  "ohio_recalls: 348 FDA food recalls, ordinal Class III < II < I",
+  "textiles: 50 simulated textile images (spc4sts), nominal vs defective, 4 references + 46 inputs",
+  "rubric_answers: 20 written short answers with rubric labels"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No empirical result is reported; the source is a package manual for an R client that sends text and images to decision models and returns a probability for each allowed answer.",
+  "page": "1",
+  "quote": "Sends texts and images to decision models: hosted or local models that return a probability for each allowed answer to a typed question (true or false, a choice, or an ordered score)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package returns one row per input in tidymodels style, saves and scores a full decision setup, and applies a calibrator fitted with the probably package.",
+   "page": "1",
+   "quote": "Returns one row for each input in the 'tidymodels' style, saves and scores a complete decision setup, and applies a calibrator fitted with 'probably'."
+  },
+  {
+   "claim": "A failed call never drops an input. The row gets NA answers and an error message instead.",
+   "page": "5",
+   "quote": "No row is lost. A row has NA answers and a message in .error when the call fails"
+  },
+  {
+   "claim": "score_setup() compares candidate setups (descriptions, instructions, references) by ROC AUC on learning rows.",
+   "page": "22",
+   "quote": "Use it to compare candidate setups (descriptions, instructions, references) on the learning rows."
+  },
+  {
+   "claim": "evaluate_once() scores the test rows only once and refuses to run again, which stops tuning against the test set.",
+   "page": "14",
+   "quote": "It writes the result to path, and it refuses to run again while path exists, so the test rows are not tuned against."
+  },
+  {
+   "claim": "The package records cost only when the provider reports it. Among the hosted providers, only OpenRouter does.",
+   "page": "5",
+   "quote": ".cost holds only a cost that the provider reports (OpenRouter does)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Microsoft Foundry decider has not been tested with a live call.",
+   "page": "8",
+   "quote": "This decider is not yet tested with a live call."
+  },
+  {
+   "text": "TypeSafe image input is experimental, and small images were refused.",
+   "page": "12",
+   "quote": "On 2026-10-23, TypeSafe refused images under 280 pixels on the longest side."
+  },
+  {
+   "text": "A resumable run file only works on the same computer with the same ImageMagick and rlang versions, because the hashes depend on them.",
+   "page": "4",
+   "quote": "So a path file continues a run on the computer that wrote it, with the same versions of ImageMagick and rlang."
+  }
+ ],
+ "failure_modes_found": [
+  "provider error text can expose the last four characters of an API key (OpenAI HTTP 401)",
+  "rate-limit refusals (HTTP 429) without an rpm setting",
+  "JPEG conversion drops transparency, so transparent areas often become black",
+  "TypeSafe refuses small images; OpenRouter documents no image field for decisions",
+  "SystemOne score questions cannot link reference images to levels"
+ ],
+ "notes_for_review": "This is a CRAN package manual, not an empirical study. It gives one R interface to several decision-model APIs (TypeSafe Jev, OpenAI, OpenRouter, Microsoft Foundry) and to local SystemOne servers (Laya, Clef-Flash). It is useful as evidence of what exists: typed questions (binary, choice, ordinal score), per-answer probabilities, post-hoc calibration, and a one-time test-set guard. It reports no accuracy, calibration or comparison results. The bundled datasets (OSHA injuries, FDA recalls, simulated textiles) could serve as small public test sets."
+}

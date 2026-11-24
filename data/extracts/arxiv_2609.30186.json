@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2609.30186",
+ "title": "ScopeAct: Scoping Decision Models for Reliable Multi-Step Execution in Mobile GUI Agents",
+ "authors": [
+  "Linghua Zhang"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "GPT-6 Luna (Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Qwen3.5-9B as selector (ablation, structured decoding)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (mobile GUI agents, action selection among executable candidates)",
+ "tasks_benchmarks": [
+  "AndroidWorld (116 task templates, 20 apps, 3 task seeds, 348 instances per method; extended budget with corrected evaluator and official action-limit budget)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Under the extended budget ScopeAct (Sol planner + Luna decision model) reaches 96.3% task success on AndroidWorld versus 92.8% for the best baseline, with 5.3 VLM calls and $0.104 per task.",
+  "page": "5",
+  "quote": "ScopeAct achieves 96.3% mean task success, outperforming all ten baselines, including the strongest competitors, Minitap (92.8%) and MobileWorld PE (91.4%)."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The six API-based baselines above 80% success cost $0.396-0.863 and 175-464 s per task, versus $0.104 and 98 s for ScopeAct.",
+   "page": "5",
+   "quote": "the six API-based baselines with over 80% task success require $0.396–0.863 and 175–464 s"
+  },
+  {
+   "claim": "Delegating action selection to the decision model cuts VLM calls to 5.3 per task versus 18.7-85.0 for competitive baselines.",
+   "page": "5",
+   "quote": "At the model-call level, ScopeAct requires only 5.3 VLM calls per task, compared with 18.7–85.0 for the six competitive API-based baselines."
+  },
+  {
+   "claim": "Using the generative VLM (Sol) as selector instead of the Luna decision model gives slightly higher success but costs 22x more and takes 4.3x longer for the selector.",
+   "page": "8",
+   "quote": "Using Sol instead of Luna improves success from 96.3% to 96.8% under the extended budget and from 81.0% to 84.8% at the official action limit, but increases selector API cost by 22× and selector time by 4.3×."
+  },
+  {
+   "claim": "A self-hosted Qwen3.5-9B selector without tuning loses much more success than Luna at the official action limit.",
+   "page": "8",
+   "quote": "gap widens at the official action limit, where Qwen retains 57.8% success compared with 81.0% for Luna."
+  },
+  {
+   "claim": "The decision model alone, without the VLM Reasoning Agent, solves only 16.7% of tasks.",
+   "page": "8",
+   "quote": "Without the Reasoning Agent, success drops to 16.7% under both budgets"
+  },
+  {
+   "claim": "Removing the Delegation Contract (Sol selecting every step) lowers success and raises cost.",
+   "page": "7",
+   "quote": "Without the Delegation Contract, task success drops from 96.3% to 79.9% under the extended budget and from 81.0% to 72.4% under the official budget."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation is limited to a single benchmark, AndroidWorld.",
+   "page": "18",
+   "quote": "Our evaluation focuses on AndroidWorld."
+  },
+  {
+   "text": "Both reasoning and action selection rely on cloud-hosted models.",
+   "page": "18",
+   "quote": "ScopeAct currently uses cloud-hosted models for"
+  },
+  {
+   "text": "At the official action limit ScopeAct trails M3A on Medium tasks.",
+   "page": "6",
+   "quote": "Medium tasks, however, its 66.7% success trails M3A’s 75.9%."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model alone cannot plan, recover or verify completion (16.7% success without Reasoning Agent)",
+  "open-weight selector rarely signals BREAK (0.02 vs 0.85 per task) and takes longer trajectories",
+  "candidate sets from accessibility trees miss text entry and widget-free taps/drags",
+  "premature termination when local subgoals are marked done without task-level review",
+  "sensitivity to action budget on Medium tasks"
+ ],
+ "notes_for_review": "A training-free hybrid where a closed decision API (GPT-6 Luna) picks among prebuilt GUI candidates and a VLM (Sol) plans, rescues and reviews; the gain comes mostly from the delegation structure, since the decision model alone collapses to 16.7%. Direct selector comparison shows Sol as selector is slightly more accurate (96.8 vs 96.3 extended, 84.8 vs 81.0 official) at 22x selector cost, so the decision model wins on cost, not accuracy. Evidence is one benchmark, three seeds with SDs and McNemar tests, but the extended setting uses an author-corrected evaluator, all baselines were rerun with Sol substituted, GPU costs of self-hosted models are excluded, no code release is mentioned, and the author affiliation is not stated."
+}

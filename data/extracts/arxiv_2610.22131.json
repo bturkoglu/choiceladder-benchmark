@@ -1,0 +1,180 @@
+{
+ "key": "arxiv_2610.22131",
+ "title": "Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling",
+ "authors": [
+  "Tong Zhu",
+  "Zhe Xu",
+  "Zefeng He",
+  "Yunkai Chai",
+  "Xuyang Hu",
+  "Dehong Zheng",
+  "Yun Luo",
+  "Yafu Li",
+  "Qi Zhang",
+  "Yu Cheng"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Intern-Decision-0.8B",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Intern-Decision-2B",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf-OpenJev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen (unspecified size)"
+  },
+  {
+   "name": "JevK5",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5 (unspecified size)"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (multimodal: tool routing, GUI/pointer actions, game control, browser assistance), safety classification, news classification, general",
+ "tasks_benchmarks": [
+  "Jevbench-Easy (public, 48)",
+  "Jevbench-Original (public, 72)",
+  "Jevbench-Hard (public, 111)",
+  "Typed Decision (400 records / 2,000 fields)",
+  "ToolACE (310)",
+  "AG News (7,600)",
+  "WildJailBreak (2,210)",
+  "96-case known-distribution calibration pilot (own)",
+  "confidence-based handoff to Atria-Dawn-Preview on Jevbench-Hard",
+  "qualitative game, visual-selection and browser demos"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Intern-Decision-4B reaches a 90.02% unweighted mean accuracy over seven suites, against 88.74% for Jev v1.13.0.",
+  "page": "1",
+  "quote": "The 4B model achieves a 90.02% unweighted average accuracy across seven evaluation suites, compared with 88.74% for Jev v1.13.0."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "All decision fields are scored in one causal forward pass using the backbone's native LM head; gold symbols are used only in supervision.",
+   "page": "1",
+   "quote": "Ground-truth symbols appear only in supervision, while all fields are evaluated in a single causal forward pass using the backbone’s native language-model head."
+  },
+  {
+   "claim": "The 4B model has the best seven-suite average and leads or ties on five of the seven suites.",
+   "page": "8",
+   "quote": "Intern-Decision-4B has a suite average of 90.02%, exceeding the baselines in Table 3, and leads or ties on five of the seven suites."
+  },
+  {
+   "claim": "On a fixed 289-token, three-field request on one RTX 4090, mean latency is 44.16 ms for 4B and about 33–34 ms for the smaller models (Jev reported at 109.70 ms).",
+   "page": "1",
+   "quote": "For a fixed 289-token request with three fields on one RTX 4090, mean latency is 44.16 ms for the 4B model and approximately 33–34 ms for the smaller models."
+  },
+  {
+   "claim": "On Jevbench-Hard the 4B model has the lowest Brier score, while JevK5 has the lowest ECE.",
+   "page": "8",
+   "quote": "The 4B model has the lowest Hard Brier in this comparison, whereas JevK5 has the lowest Hard ECE."
+  },
+  {
+   "claim": "Temperature scaling on the 96-case known-distribution pilot lowers expected Brier from 0.628 to 0.550 and ECE from 0.213 to 0.089.",
+   "page": "1",
+   "quote": "On a separate 96-case known-distribution pilot, temperature scaling reduces expected multiclass Brier from 0.628 to 0.550 and expected calibration error from 0.213 to 0.089."
+  },
+  {
+   "claim": "Routing 42 low-confidence Hard items to Atria-Dawn-Preview gives 97/111 correct, two fewer than Atria alone, at an estimated 53.29% lower time.",
+   "page": "10",
+   "quote": "The hybrid answers 15 more items correctly than the small model and two fewer than Atria alone. Relative to the reported Atria-only total, its estimated time is 53.29% lower."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Public Jevbench was used during development, so it is a diagnostic and not held-out generalization evidence.",
+   "page": "7",
+   "quote": "Public Jevbench has informed development and should be treated as a diagnostic, not independent held-out generalization evidence."
+  },
+  {
+   "text": "Without matched-data ablations, the results do not isolate the effect of joint field scoring or model size.",
+   "page": "8",
+   "quote": "These results describe the evaluated systems; without matched-data ablations, they do not isolate the effect of joint field scoring or model size."
+  },
+  {
+   "text": "The latency ratios against Jev are not controlled hardware speedups because the timing conditions are not fully documented.",
+   "page": "9",
+   "quote": "Batch size, warm-up, repetition count, timing boundaries, and Jev transport conditions are needed before interpreting the ratios as controlled hardware speedups."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration before temperature scaling (Hard ECE 0.133 uncalibrated)",
+  "weaker safety classification at small sizes (WildJailBreak 64.48% at 0.8B vs Jev 96.29%)",
+  "no permutation invariance across fields; later fields see different causal prefixes",
+  "temperature scaling does not improve every case (e.g., Monty Hall uncalibrated was closer to the reference)",
+  "schema-valid output does not guarantee semantic correctness or consistency between fields"
+ ],
+ "notes_for_review": "The new idea is an autoregressive masked-LM readout: a JSON skeleton holds one placeholder per field, and all fields are read from next-token logits over legal options in one pass. It is applied to multimodal (image + text) decisions with 0.8B–4B Qwen3.5 backbones, and the authors state many limits honestly. The evidence is moderate: there is one training seed, no CIs, and the 1.3-point average gain over Jev comes from an unweighted mean of very unequal suites. Jevbench informed development, the Jev latency conditions are undocumented, and the handoff partner (Atria) comes from the same lab. The game, CAPTCHA-style and browser demos are qualitative only."
+}

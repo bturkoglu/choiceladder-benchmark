@@ -1,0 +1,88 @@
+{
+ "key": "zenodo_23167633",
+ "title": "isotherm: Calibrated decision models for prediction markets",
+ "authors": [],
+ "date": "2026-10-05",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "isotherm (own model)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "finance (prediction markets, Kalshi daily temperature markets)",
+ "tasks_benchmarks": [
+  "Kalshi daily temperature markets",
+  "walk-forward benchmark with proper scoring rules",
+  "cost-aware taker and maker backtests",
+  "pre-registered sealed tests",
+  "live shadow record"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no numerical results; it describes a calibrated decision model evaluated against the Kalshi market price.",
+  "page": "abstract",
+  "quote": "A calibrated, typed decision model for prediction markets, evaluated on Kalshi daily temperature markets against the market's own price."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work presents a calibrated, typed decision model for prediction markets, compared against the market's own price on Kalshi daily temperature markets.",
+   "page": "abstract",
+   "quote": "A calibrated, typed decision model for prediction markets, evaluated on Kalshi daily temperature markets against the market's own price."
+  },
+  {
+   "claim": "The release includes a point-in-time data pipeline and a walk-forward benchmark scored with proper scoring rules.",
+   "page": "abstract",
+   "quote": "Includes the point-in-time data pipeline, walk-forward benchmark with proper scoring rules"
+  },
+  {
+   "claim": "Trading value is assessed with cost-aware taker and maker backtests using deflated Sharpe and probability of backtest overfitting.",
+   "page": "abstract",
+   "quote": "cost-aware taker and maker backtests with deflated Sharpe and PBO"
+  },
+  {
+   "claim": "The evaluation includes pre-registered sealed tests and a live shadow record.",
+   "page": "abstract",
+   "quote": "pre-registered sealed tests, and a live shadow record"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Unusual for this survey: the 'decision model' is evaluated against a market price, not against LLM baselines, and the abstract does not say whether it is LLM-based at all. Evaluation design is strong on paper (point-in-time data, walk-forward, proper scoring rules, deflated Sharpe, PBO, pre-registered sealed tests, live shadow record), but the abstract gives no results or authors. Calibration is coded 'yes' because proper scoring rules are stated, though ECE/Brier are not named. Not peer reviewed (Zenodo record); full text needed before counting it as LLM decision-model evidence."
+}

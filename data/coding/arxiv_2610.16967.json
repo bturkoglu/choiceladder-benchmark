@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.16967",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "Omni-MMI",
+  "ProactiveVideoQA",
+  "OVO-Bench",
+  "StreamingBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

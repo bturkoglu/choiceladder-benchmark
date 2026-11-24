@@ -1,0 +1,19 @@
+{
+ "key": "zenodo_22918573",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "ordinal_or_score_collapse"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

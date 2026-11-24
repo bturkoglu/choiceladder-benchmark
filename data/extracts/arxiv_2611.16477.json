@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.16477",
+ "title": "Where in the Input Does a One-Pass Decision Encoder Look? Evidence position, distractors and the 512-token cut in Laya, with a window-size guide",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Allan Kevin T"
+ ],
+ "date": "2026-11-10",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya (released English checkpoint, 'shipped')",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya fine-tune v1 (short rows, max_len 512)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Laya released checkpoint (ModernBERT-large)"
+  },
+  {
+   "name": "Laya fine-tune v1_long (adds long boilerplate-embedded rows, max_len 1024)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Laya released checkpoint (ModernBERT-large)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (synthetic business text: sentiment, hardware failure, urgency, topic, department/churn)",
+ "tasks_benchmarks": [
+  "sentiment 3-way",
+  "hardware failure 5-way",
+  "urgency 3 levels",
+  "topic 12-way",
+  "department / churn",
+  "constructed long documents with evidence at controlled token offsets among distractor text (177 items, 93,275 scored requests)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "When the evidence falls beyond the 512-token window, Laya's accuracy drops to 26.4% (27.2% for both fine-tunes), about the 27.0% of uniform guessing and below the 35.6% majority-label rate.",
+  "page": "1",
+  "quote": "When the evidence lies beyond the window, accuracy falls to 26.4% for the released checkpoint (27.2% for both fine-tunes), near the 27.0% of guessing"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The model's confidence does not separate requests whose evidence was cut from requests whose evidence was read.",
+   "page": "1",
+   "quote": "Confidence gives no warning (AUROC 0.50 to 0.55 for telling cut from read requests; 0.5 = chance)"
+  },
+  {
+   "claim": "Even with nothing cut, the released checkpoint is strongly distracted by text placed before the evidence.",
+   "page": "7",
+   "quote": "With the whole 1,800 tokens visible (max_len 2048) the released checkpoint scores 60.5% when the evidence opens the state (o = 0) and 38.4% when only 100 tokens of boilerplate precede it."
+  },
+  {
+   "claim": "Fine-tuning on long documents improves accuracy on visible evidence by about 28 points but does nothing for cut evidence.",
+   "page": "17",
+   "quote": "+27.6 points better when the evidence is fully visible [+22.3, +33.1], but +0.1 when it is cut [-2.7, +2.7]. Training does not let the model use what it cannot see."
+  },
+  {
+   "claim": "The long-document fine-tuning gain carries over to unseen neutral filler (+13.2 points for encyclopedic text) but not to filler that looks like task inputs (-2.0 points).",
+   "page": "17",
+   "quote": "The gain therefore carries over to a filler it was not trained on when that filler is neutral, and not to filler that resembles the inputs of the model."
+  },
+  {
+   "claim": "A training-free window scan beats simply raising max_len to 2048 for the released checkpoint, at 6 to 11 forward passes.",
+   "page": "19",
+   "quote": "the scan is best at 40%, +7.8 points above simply setting max_len to 2048 (p<0.001, n=1120; interval over items [+3.3, +12.9])"
+  },
+  {
+   "claim": "The runtime's truncation flag never misses a cut but also fires when the cut removed only irrelevant text.",
+   "page": "16",
+   "quote": "The flag tells a deployer that something was cut and not that something decisive was cut"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Synthetic documents, LLM-made labels and a single backbone; results diagnose this model only.",
+   "page": "1",
+   "quote": "Documents are synthetic, labels are LLM-made and one backbone is studied, so these diagnose this model, not long documents in general."
+  },
+  {
+   "text": "All tests are in-family: same generator, schemas and labelling model as training; the main filler type matches the training filler.",
+   "page": "6",
+   "quote": "There is no out-of-family test in this paper."
+  },
+  {
+   "text": "One training run per checkpoint and one stream seed per item, so seed variation cannot be separated from checkpoint differences.",
+   "page": "22",
+   "quote": "There is one training run per checkpoint and one stream per item, so the difference between the short-row and long-input checkpoints may include seed variation of a few points that we cannot separate."
+  }
+ ],
+ "failure_modes_found": [
+  "silent right-hand truncation of input beyond 512 tokens",
+  "confidence uninformative about missing evidence (AUROC ~0.5); confidence gates accept many wrong cut requests",
+  "distraction by text preceding the evidence even when fully visible",
+  "weaker reading of evidence in the middle of a document",
+  "recency preference when two conflicting pieces of evidence are adjacent",
+  "collapse onto a single default answer when evidence is absent",
+  "degradation beyond the training sequence length (v1_long at 2048)",
+  "truncation flag has low precision for evidence loss"
+ ],
+ "notes_for_review": "Intel-affiliated authors audit a third-party open decision encoder (Laya, ModernBERT-large with an option head) for input-length and evidence-position effects; the new part is a position-resolved measurement plus tests of whether confidence or the truncation flag warns of evidence loss. Evidence is careful on statistics (Wilson intervals, paired McNemar, item-level bootstrap) but rests on 177 synthetic items, LLM-generated labels, single seeds and in-family fine-tunes. A notable side result is that the released checkpoint reads visible evidence in long documents poorly (38.5% pooled, near the 35.6% majority rate), so the window size is not its main problem. No comparison with generative LLMs, other decision models or long-document architectures."
+}

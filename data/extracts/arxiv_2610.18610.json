@@ -1,0 +1,164 @@
+{
+ "key": "arxiv_2610.18610",
+ "title": "Jev-ToM: Evaluating Theory of Mind in Typed Decision Models",
+ "authors": [
+  "Kawai Chung",
+  "Chunkit Chan",
+  "Yuxuan Liu",
+  "Yauwai Yim",
+  "Xi Yang",
+  "Wenbin Hu",
+  "Huihao Jing",
+  "Chiu Yeung Tang",
+  "Changxuan Fan",
+  "Ki Sen Hung",
+  "Tsun On Kwok",
+  "Haoran Li"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev-1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Open-Jev-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Valen-Preview-0923",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tiny-Jev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev-0.6B",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "theory of mind / dialogue and collaborative agents",
+ "tasks_benchmarks": [
+  "BigToM",
+  "OpenToM",
+  "ToMBench",
+  "SimpleToM",
+  "FANToM",
+  "ToMATO",
+  "CogToM",
+  "Hi-ToM",
+  "ToMi (SimToM subset)",
+  "reason-attachment interventions (4,761 materials)",
+  "matched-candidate expansion (108 questions)",
+  "mental-state feedback (200 BigToM + 200 SimpleToM)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev-1.13 scores 73.2% benchmark-balanced accuracy against 71.6% for the best generative baseline (GPT-3.5-1106) on 11,117 ToM questions, but when native control questions are removed the order reverses (69.1% vs 70.9%).",
+  "page": "5",
+  "quote": "Removing native controls reverses Jev’s lead over GPT-3.5, leaving 69.1% against 70.9%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Confidence-based selection at a 0.90 cutoff behaves very differently across benchmarks: similar coverage can hide very different retained error.",
+   "page": "5",
+   "quote": "ToMATO and SimpleToM both retain about 47% of answers, yet their retained errors are 1.8% and 34.9%."
+  },
+  {
+   "claim": "Swapping supplied reasons between the correct and a wrong answer drops Jev's accuracy on earlier-correct cases from 96.4% to 25.3%, and neutral filler text does not explain the drop.",
+   "page": "6",
+   "quote": "while swapping lowers it to 25.3%. Neutral text preserves 96.8%, so extra text alone does not explain the loss."
+  },
+  {
+   "claim": "In joint answer–reason selection Jev's accuracy matches GPT-5.6-Luna, but Jev produces many more invalid outputs (mostly probability vectors that do not sum to one).",
+   "page": "7",
+   "quote": "Jev and Luna achieve 78.2% and 77.6% both-correct outcomes, but their invalid or failed shares are 7.5% and less than 0.1%, respectively."
+  },
+  {
+   "claim": "Most of Jev's gain from mental-state feedback comes from adding the related question, not from the model's predicted state.",
+   "page": "8",
+   "quote": "Question cues account for 10.75 of Jev’s 14.5-point gain, with a further 3.75 points from adding the predicted answer."
+  },
+  {
+   "claim": "Jev had the lowest observed mean response time (282 ms) in the cohort, though timings come from different hardware and concurrency settings.",
+   "page": "8",
+   "quote": "Its mean is 83.9% below nano and 82.3% below mini."
+  },
+  {
+   "claim": "Jev is not the cheapest option: DeepSeek-V4-Flash costs less per 1,000 questions but is less accurate.",
+   "page": "8",
+   "quote": "DeepSeek offers US$0.0138 at 65.4% accuracy, giving Jev 7.6 more points at 2.14 times the cost."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation covers only English text questions with supplied candidates.",
+   "page": "9",
+   "quote": "Our evaluation is limited to English, text-based questions with supplied candidates."
+  },
+  {
+   "text": "Training exposure to the public benchmarks cannot be ruled out.",
+   "page": "9",
+   "quote": "training exposure to the public benchmarks also cannot be excluded."
+  },
+  {
+   "text": "The confidence and reason analyses are exploratory, and the 0.90 cutoff is not validated as a policy.",
+   "page": "9",
+   "quote": "The confidence and reason analyses are exploratory, and the descriptive 0.90 cutoff is not a validated acceptance policy."
+  }
+ ],
+ "failure_modes_found": [
+  "benchmark-dependent confidence reliability (high retained error at high confidence on SimpleToM/OpenToM)",
+  "sensitivity to supplied reason attachment (swapped reasons overturn correct answers)",
+  "invalid probability outputs (448 sum failures in 9,522 crossed responses)",
+  "accuracy loss when the candidate set is expanded",
+  "ranking reversal depending on inclusion of native control questions",
+  "gains from feedback reproduced by a constant cue (fixed-No replay)"
+ ],
+ "notes_for_review": "This is an independent academic evaluation (HKUST) of five typed decision models against seven generative LLMs on nine public ToM benchmarks, with family-bootstrap CIs and order-reversal checks. Jev-1.13 is about even with GPT-3.5-1106 on accuracy, and the lead flips when control questions are dropped. It is clearly cheaper and faster than most baselines, though timings mix hardware and concurrency settings. The study's most useful parts are the diagnostics of selective prediction, reason interference and output validity; code and per-question data are only planned for release, and every model was run once."
+}

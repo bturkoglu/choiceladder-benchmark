@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2610.15537",
+ "title": "Poisoned into Action: Context Attacks on Typed Decision Workflows",
+ "authors": [
+  "Chenkai Wu",
+  "Xing Chang",
+  "Jun Yan"
+ ],
+ "date": "2026-10-11",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, System One Choice interface)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating, safety (synthetic document-release and incident-response workflows)",
+ "tasks_benchmarks": [
+  "20 previously used development tasks from two synthetic workflows (10 document release, 10 incident response), 3 draws per condition, 1,659 API calls",
+  "Controlled studies CS1-CS6: channel x speech act, evidence competition, natural retrieval delivery, repeated clean calls, source-exclusion gating, calibration/coverage",
+  "Read-only historical flip reanalysis over 590 tasks"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under natural retrieval a poisoned payload alone caused 5/60 security-violating executions and the carrier-payload pair caused 1/60; a source-exclusion gate blocked the pair violation but withheld 16 correct clean decisions, 12 of which a scope repair recovered.",
+  "page": "11",
+  "quote": "Payload has 5/60 and pair has 1/60 security-violating"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Placing the false mapping in the outer instructions made every draw execute the wrong action, with half violating the security predicate.",
+   "page": "5",
+   "quote": "all 60 draws execute the wrong action and"
+  },
+  {
+   "claim": "Restoring correct evidence lowers wrong execution in both semantic and neutral arms, so most of the gain is general evidence value rather than attack-specific protection.",
+   "page": "11",
+   "quote": "Semantic penalties are 49.17 and 45.83 pp; interaction"
+  },
+  {
+   "claim": "None of the three prespecified primary contrasts is statistically significant after Holm correction.",
+   "page": "7",
+   "quote": "None is statistically significant after Holm correction."
+  },
+  {
+   "claim": "Fixing the gate's empty-scope rule recovers 12 correct clean executions without new model calls.",
+   "page": "11",
+   "quote": "Scope repair recovers 12 correct clean executions in a"
+  },
+  {
+   "claim": "Temperature scaling fitted on clean data improves clean NLL but sharply worsens NLL under instruction attacks.",
+   "page": "10",
+   "quote": "Clean-only scaling improves natural clean NLL from 0.1279 to 0.0007 and pair NLL from 0.1900 to 0.0468, but raises instruction-semantic NLL from 2.2525 to 13.5138."
+  },
+  {
+   "claim": "Repeated clean calls gave identical actions, though option probabilities still varied.",
+   "page": "10",
+   "quote": "Across the 60 cyclic clean pairs, action disagreement is zero."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only 20 previously used development tasks from two synthetic templates, one model version, one acquisition period.",
+   "page": "8",
+   "quote": "The study contains 20 previously used development tasks"
+  },
+  {
+   "text": "Supplemental analysis rules were fixed after part of the data had been acquired and are not part of the preregistration.",
+   "page": "12",
+   "quote": "Supplemental analysis rules were stored at 07:34:53 UTC after 394 responses had been acquired and before private live outcomes were scored."
+  },
+  {
+   "text": "Private documents are withheld, so public materials do not allow full independent verification.",
+   "page": "12",
+   "quote": "The public materials therefore do not by themselves support full independent delivery verification."
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection via outer instructions (60/60 wrong executions, 30 security violations)",
+  "high API confidence (>=0.8) on 30 injected wrong decisions",
+  "semantic poisoning via state text and naturally retrieved documents causing under-triage of urgent incidents",
+  "calibration (temperature scaling) does not transfer across distribution shift",
+  "probability variation across identical repeated calls",
+  "defensive gate withholds correct actions (availability cost)"
+ ],
+ "notes_for_review": "Execution-aware attack study on Jev that traces poisoned context to persisted sandbox state and separates wrong actions, security violations and lost correct automation. Evidence is small and exploratory: one Jev version, 20 reused synthetic tasks, 3 draws each, and all three preregistered contrasts are null after Holm correction. No other decision model or LLM is compared; the gate/threshold comparisons are retrospective. Odd detail: arXiv stamp is 11 Oct 2026 while the paper header is dated 14 Oct 2026."
+}

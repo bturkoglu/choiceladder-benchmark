@@ -1,0 +1,70 @@
+{
+ "key": "10.13140_rg.2.2.10117.92645",
+ "title": "Az Evolving Hypergame Intelligence, a Kompozícionális Többfőkönyves State-Machine Architektúra és a Gemini Decisions API Szinergikus Integrációja az Etikus Hacker Infrastruktúrákban",
+ "authors": [],
+ "date": "2026-11-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Gemini Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "security (ethical hacking infrastructure)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is reported; only the title is available, which describes integrating the Gemini Decisions API with a hypergame and multi-ledger state-machine architecture for ethical-hacking infrastructure.",
+  "page": "abstract",
+  "quote": "a Gemini Decisions API Szinergikus Integrációja az Etikus Hacker Infrastruktúrákban"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work combines an 'Evolving Hypergame Intelligence' approach with a compositional multi-ledger state-machine architecture.",
+   "page": "abstract",
+   "quote": "Az Evolving Hypergame Intelligence, a Kompozícionális Többfőkönyves State-Machine Architektúra"
+  },
+  {
+   "claim": "The work integrates the Gemini Decisions API into ethical-hacker infrastructures.",
+   "page": "abstract",
+   "quote": "a Gemini Decisions API Szinergikus Integrációja az Etikus Hacker Infrastruktúrákban"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only the title is available (no abstract text was supplied despite the 'abstract' source label), so no method, data, baseline or result can be extracted; fewer than 3 key claims are listed because the title supports only two. It is a ResearchGate DOI (not peer reviewed as far as can be seen) in Hungarian with a heavily stacked buzzword title, posted two days before extraction. It mentions a decision-model API but there is no evidence that it evaluates one; treat as low-value unless full text shows an actual study."
+}

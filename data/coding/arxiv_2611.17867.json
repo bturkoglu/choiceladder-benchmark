@@ -1,0 +1,38 @@
+{
+ "key": "arxiv_2611.17867",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "CLINC150",
+  "MASSIVE",
+  "Bitext",
+  "ReClor",
+  "LogiQA 2.0",
+  "CosmosQA",
+  "PIQA",
+  "ANLI",
+  "ProofWriter",
+  "ContractNLI",
+  "MuSiQue",
+  "QuALITY",
+  "Nimble",
+  "BoolQ",
+  "MMLU",
+  "MMLU-Pro",
+  "ARC-Challenge",
+  "Winogrande",
+  "SciQ"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

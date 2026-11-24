@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2609.30706",
+ "title": "LAVOIR: Teaching a Single-Pass Decision Encoder When and What to Ask with Amortized Value of Information",
+ "authors": [
+  "Furkan Yılmaz",
+  "Habibe Aleyna Taşdemir",
+  "Muhammed Faruk Gözay"
+ ],
+ "date": "2026-09-25",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "LAVOIR (own model, extends Laya with slot block, VOI head and Gini cap)",
+   "access": "own",
+   "params": "unknown (ModernBERT-large backbone; VOI head 0.27M)",
+   "base_model": "ModernBERT-large (Laya decision head)"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large or mmBERT"
+  },
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "score"
+ ],
+ "domain": "customer-service routing / clarifying questions (agents/tool gating); general text classification benchmarks",
+ "tasks_benchmarks": [
+  "12 synthetic customer-service schemas (8 seen, 4 zero-shot)",
+  "ABCD real dialogues (918)",
+  "SGD first user turns (3,812)",
+  "typed-decisions",
+  "Banking77",
+  "MASSIVE-en",
+  "ToxicChat jailbreak",
+  "ToxicChat toxicity",
+  "model routing (GSM8K/MBPP)",
+  "MS MARCO RAG relevance",
+  "Enron spam",
+  "phishing",
+  "AG News",
+  "DAIR Emotion",
+  "support tickets triage"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On seen schemas the learned question policy matches a greedy oracle VOI policy (AUC 0.799 vs 0.797), and on real ABCD conversations one real exchange raises accuracy by 8.3 points where LAVOIR asks.",
+  "page": "1",
+  "quote": "a greedy oracle VOI policy on seen schemas (AUC 0.799 vs."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On seen synthetic schemas, single-turn accuracy is 0.006 below the exact Bayes ceiling with a 95% interval containing zero.",
+   "page": "5",
+   "quote": "Decisions on seen schemas are Bayes-optimal. Accuracy"
+  },
+  {
+   "claim": "Without the Gini cap, the VOI head assigns high value even to very confident cases out of distribution (median max VOI 0.133 at confidence >= 0.99 on SGD).",
+   "page": "6",
+   "quote": "fidence ≥ 0.99 the median maximum VOI is 0.133, although"
+  },
+  {
+   "claim": "With the cap, the ABCD accuracy gain from a real exchange falls where the model asks (+8.3 points) and not where it does not (-0.3).",
+   "page": "6",
+   "quote": "gain falls where it asks (+8.3, 95% CI [4.9, 11.7]) and none"
+  },
+  {
+   "claim": "On zero-shot schemas the question policy still beats baselines but decisions are weak, about 0.51-0.52 accuracy against a 0.667 ceiling.",
+   "page": "5",
+   "quote": "decisions are weak: 0.51–0.52 accuracy against a ceiling of"
+  },
+  {
+   "claim": "On Laya's twelve benchmarks LAVOIR is above Laya on seven, tied on spam and below on four, using Laya's reported numbers.",
+   "page": "6",
+   "quote": "sets, tied on spam and below on four (Table 3); Banking77, jail-"
+  },
+  {
+   "claim": "Laya's policy-gradient training term brings no decision gain and slows learning of the VOI head.",
+   "page": "6",
+   "quote": "The policy-gradient term does not help. In a miniature"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Controlled-study answers come from a simulator and LLM-written text; real-data tests cover single exchanges, not the full loop with people.",
+   "page": "7",
+   "quote": "Synthetic dialogues: answers in the controlled study come"
+  },
+  {
+   "text": "Out-of-distribution calibration is weak.",
+   "page": "7",
+   "quote": "and calibration out of distribution is weak (ABCD ECE"
+  },
+  {
+   "text": "Single seed, English only; missing baselines include slow re-encoding VOI and an LLM agent.",
+   "page": "7",
+   "quote": "are slot templates; all runs use one seed and English only;"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (shuffling options changes 29% of Banking77 and 12% of MASSIVE decisions)",
+  "yes/no collapse when training yes/no items are only assertions",
+  "overconfidence out of distribution (wrong in 19% of ABCD cases with confidence >= 0.99)",
+  "uncapped VOI head overvalues irrelevant slots out of distribution",
+  "weak zero-shot generalization to unseen schemas",
+  "single shared temperature miscalibrates heterogeneous mixtures"
+ ],
+ "notes_for_review": "New contribution is an encoder decision model that predicts, in the same forward pass, the value of asking about each missing slot, with label-free targets from rule-defined synthetic schemas and a Gini-impurity cap. Evidence against exact Bayes and oracle references with bootstrap CIs is fairly strong in the synthetic setting, but all runs use one seed and the real-data tests are single exchanges. Comparisons to Laya and Jev use reported numbers on different training mixtures and hardware, so the benchmark and latency comparisons (31 ms vs 33-40 ms vs 236 ms) are not like-for-like; no generative LLM baseline was run."
+}

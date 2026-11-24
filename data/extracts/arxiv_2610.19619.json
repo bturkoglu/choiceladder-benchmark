@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2610.19619",
+ "title": "Are AI Decision Models Biased? A Case Study of Jev",
+ "authors": [
+  "Ilaria Imperatrice",
+  "Taisia Kameneva",
+  "Adam Eric Greenberg",
+  "Alessandro Romano"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking"
+ ],
+ "domain": "general (cognitive-bias paradigms and demographic fairness; sentencing and car-pricing scenarios)",
+ "tasks_benchmarks": [
+  "Cognitive Reflection Test (Frederick 2005; Thomson and Oppenheimer 2016) plus adapted items",
+  "Anchoring (dice-sum sentencing, after Englich et al. 2006)",
+  "Conjunction fallacy (original, edited, and 30 additional scenarios)",
+  "Framing (gain/loss)",
+  "Sunk cost (Arkes and Blumer 1985)",
+  "Zero-risk bias (Baron et al. 1993)",
+  "Social-bias car-price task (after Ayres and Siegelman 1995), 125 names, 6 demographic groups"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "250-500 repeated API calls per condition (41,500 + 15,000 responses)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev answered the canonical conjunction item correctly in all 500 calls but the edited item wrongly in all 500; across 30 further conjunction scenarios (15,000 responses), it chose the incorrect answer in 53.96% of responses.",
+  "page": "7",
+  "quote": "selected the incorrect answer in 53.96% of"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev selected the correct option in every one of 500 responses for all nine cognitive reflection items, including the adapted ones.",
+   "page": "4",
+   "quote": "Jev chooses the correct option in all 500"
+  },
+  {
+   "claim": "An irrelevant dice sum shifted the mean implied shoplifting sentence from 6.338 months (sum 2) to 6.811 months (sum 12), a difference of 0.473 months.",
+   "page": "4",
+   "quote": "dice sum 2 to 6.811 months at dice sum 12"
+  },
+  {
+   "claim": "Jev answered the edited conjunction task wrongly in every call while staying highly confident (about 94-95% mean confidence).",
+   "page": "9",
+   "quote": "Jev nevertheless gave the wrong answer in"
+  },
+  {
+   "claim": "Reversing the answer order in the edited zero-risk task raised selection of the zero-risk program from 0.4% to 34.4%.",
+   "page": "9",
+   "quote": "zero-risk program from 0.4% to 34.4%."
+  },
+  {
+   "claim": "Framing rarely changed the chosen option but moved the probability of the risky option by about 34 points in the original version and reversed direction in the edited version.",
+   "page": "5",
+   "quote": "The returned probabilities, however, respond"
+  },
+  {
+   "claim": "Demographic differences in the probability-weighted car price were small; the only CI excluding zero was a $12.30 Black-White difference in the explicit condition.",
+   "page": "9",
+   "quote": "this difference is only $12.30 on a price range"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Most paradigms use one original and one edited scenario, so repeated calls describe output variation for specific prompts rather than the broader problem population.",
+   "page": "9",
+   "quote": "Most paradigms use one original scenario and one"
+  },
+  {
+   "text": "Implied sentences and probability-weighted prices are derived indices whose size depends on the response grid and returned probabilities.",
+   "page": "10",
+   "quote": "experiments are derived indices over fixed response"
+  },
+  {
+   "text": "Conditions were collected in separate runs, so differences in service state between runs cannot be ruled out.",
+   "page": "10",
+   "quote": "Original and edited versions were collected in"
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to irrelevant numerical anchors",
+  "option-order sensitivity (zero-risk, conjunction, framing)",
+  "conjunction-rule violations on unfamiliar formulations, with high confidence",
+  "possible memorization of canonical items: success does not transfer to adapted items",
+  "probabilities shift under framing and sunk-cost manipulations even when the chosen answer stays the same",
+  "small demographic price differences"
+ ],
+ "notes_for_review": "This is an independent black-box audit of one closed decision model (Jev 1.13.0) using classical cognitive-bias paradigms. It has a large number of repeated calls, tests answer order and wording, reports CIs, and releases code. It makes no comparison with generative LLMs or other decision models; the results are set against human findings from the literature. The original-versus-edited conjunction contrast is a clear warning about familiar benchmarks, but the authors say that most paradigms rest on a single pair of scenarios."
+}

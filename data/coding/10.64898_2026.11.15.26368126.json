@@ -1,0 +1,25 @@
+{
+ "key": "10.64898_2026.11.15.26368126",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "PubMedQA",
+  "MedHallu",
+  "MEDEC-MS",
+  "TCGA-242",
+  "PriMock57",
+  "OmissionBench",
+  "IMCS-21"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

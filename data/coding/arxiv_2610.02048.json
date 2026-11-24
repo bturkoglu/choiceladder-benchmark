@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2610.02048",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "C-Town",
+  "EPANET Net1",
+  "EPANET Net3",
+  "BATADAL"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

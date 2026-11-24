@@ -1,0 +1,179 @@
+{
+ "key": "arxiv_2611.05827",
+ "title": "TandemBench: Benchmarking Decision Models for Multi-Agent Collaboration",
+ "authors": [
+  "Baohang Li",
+  "Xiaocheng Feng",
+  "Bing Qin"
+ ],
+ "date": "2026-11-04",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "KnowLine-31B-Gen1",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Basal-Omni-1.0-Ultra",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Quyet-1.0-Large",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "PPLX-Decider-v1.2",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "D3-Ultra",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Torchcast-4B-v1.2",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tacit-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid AI d1-3B",
+   "access": "open_weights",
+   "params": "3.12B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya-421M",
+   "access": "open_weights",
+   "params": "0.421B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (multi-agent collaboration planning, cooking environment)",
+ "tasks_benchmarks": [
+  "TandemBench (1,200 questions from 200 scenarios across 30 Collab-Overcooked recipe tasks)",
+  "team-plan decision (4-option)",
+  "plan-optimality verification (paired retained/removed variants)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 40 native decision models, decision accuracy ranges from 15.44% to 62.50% (KnowLine best) with verification accuracy near the 50% chance level, while the general-purpose Qwen3.8-27B reaches 82.80% DA and 71.88% VA.",
+  "page": "5",
+  "quote": "Native decision models vary widely in team-plan decision accuracy, from 15.44% to 62.50%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The best general-purpose model, Qwen3.8-27B, outperforms all native decision models on both decision and verification accuracy.",
+   "page": "5",
+   "quote": "Qwen3.8-27B leads with 82.80% DA and 71.88% VA."
+  },
+  {
+   "claim": "Some native decision models report a better plan almost regardless of whether the optimum is present, so high detection comes with near-equal false alarms.",
+   "page": "5",
+   "quote": "Tacit-2B detects 98.38% of cases where the optimum is absent, but also raises false alarms in 97.88% of cases where it is present."
+  },
+  {
+   "claim": "Native models' better-plan probabilities barely separate retained-optimum from removed-optimum questions.",
+   "page": "5",
+   "quote": "with a median AUROC of 0.537 and a maximum of 0.598 across native models"
+  },
+  {
+   "claim": "Option order changes measured accuracy substantially for native decision models.",
+   "page": "5",
+   "quote": "The median range across native models is 10.38 percentage points"
+  },
+  {
+   "claim": "Stable choices across rotations do not imply correctness; CLM is highly consistent but far below chance-level DA.",
+   "page": "5",
+   "quote": "CLM selects the same plan in 92.00% of questions despite a DA of 15.44%."
+  },
+  {
+   "claim": "The DA gap between the top two native models is not statistically distinguishable under a scenario bootstrap.",
+   "page": "14",
+   "quote": "KnowLine minus Basal is 1.75 points"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Findings are limited to two-agent team-plan decisions in one kitchen environment with global information.",
+   "page": "7",
+   "quote": "Our findings concern team-plan decisions for two agents in one kitchen with global information."
+  },
+  {
+   "text": "Questions share scenarios and inference budgets differ across models.",
+   "page": "7",
+   "quote": "Questions share scenarios, and inference budgets vary across models."
+  },
+  {
+   "text": "Surface cues such as program length and waiting patterns remain available to models.",
+   "page": "12",
+   "quote": "while program length and waiting patterns remain observable cues."
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance optimality verification",
+  "always reporting a better plan (false alarms) regardless of optimum presence",
+  "always selecting a supplied plan even when suboptimal",
+  "option-order/position sensitivity",
+  "consistently incorrect stable choices",
+  "selection of noncompleting plans (e.g. CLM-8B 21.44%)",
+  "preference for earlier stage finish over lower total cost",
+  "weak probability discrimination (AUROC ~0.54)"
+ ],
+ "notes_for_review": "A new public benchmark that tests 40 native decision models against 10 general-purpose LLMs on multi-agent team-plan choices with exact-search reference answers, and adds paired verification variants that expose systematic yes/no response biases. The design is careful (four cyclic option rotations, paired variants, bootstrap CIs, task-macro check), but native models were run once per rotation while general models got four samples and different inference budgets, and the best general model used ~8,652 output tokens per answer, so the comparison is not cost-matched. Native models generally underperform the strongest general LLM, and their verification accuracy is near chance. Model access type (open weights) is inferred from the local quantization/BF16 notes, not stated explicitly; average output tokens are reported only for general models, with no latency or monetary cost."
+}

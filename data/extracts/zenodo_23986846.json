@@ -1,0 +1,83 @@
+{
+ "key": "zenodo_23986846",
+ "title": "Ru-Jev: open typed-decision model (v1.3) — code, per-row results and evaluation scripts",
+ "authors": [],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Ru-Jev v1.3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numeric result is given; the record states that a retrained v1.3.1 on a corrected build was not released under a pre-registered rule.",
+  "page": "abstract",
+  "quote": "retrain on the corrected build: v1.3.1, not released under the pre-registered rule"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record releases code, per-row results and evaluation scripts for an open typed-decision model, Ru-Jev v1.3.",
+   "page": "abstract",
+   "quote": "Ru-Jev: open typed-decision model (v1.3) — code, per-row results and evaluation scripts"
+  },
+  {
+   "claim": "A retrained version on a corrected build (v1.3.1) exists.",
+   "page": "abstract",
+   "quote": "retrain on the corrected build: v1.3.1"
+  },
+  {
+   "claim": "The v1.3.1 retrain was withheld because of a pre-registered release rule.",
+   "page": "abstract",
+   "quote": "not released under the pre-registered rule"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The released v1.3 predates a build correction; the corrected retrain (v1.3.1) was not released.",
+   "page": "abstract",
+   "quote": "retrain on the corrected build: v1.3.1, not released under the pre-registered rule"
+  }
+ ],
+ "failure_modes_found": [
+  "build error requiring correction and retrain (nature not stated)"
+ ],
+ "notes_for_review": "Repository record for an open typed-decision model (Ru-Jev v1.3) with code, per-row results and evaluation scripts; the abstract gives no tasks, baselines or numbers. It mentions a corrected build and a retrained v1.3.1 that was withheld under a pre-registered release rule, which suggests a pre-registered protocol but the details are not given. Evidence is abstract-only and very thin; authors, base model and size are not stated.",
+ "evidence_level": "abstract_only"
+}

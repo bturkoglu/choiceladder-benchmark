@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2611.00359",
+ "title": "Humanized but Still True? Auditing Facts and Detection in AI-Text Humanizers",
+ "authors": [
+  "Ziyuan Wang",
+  "Genliang Zhu",
+  "Xiaobo Chen"
+ ],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13, snapshot 20260917, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "AI-generated text detection (humanized text, U.S. federal agency prose)",
+ "tasks_benchmarks": [
+  "AI Humanizer Benchmark (AIHB) September and October 2026 cycles",
+  "GoHumanize test split (54 modern federal passages)",
+  "NEW2026 (38 passages from 2026 NIST news and Federal Reserve texts, built by the authors)",
+  "Rewrites by four GGUF files of the open 12B jialinyyzz/humanizer"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Asked one zero-shot question, Jev separated human federal originals from 12B humanized rewrites with AUROC 0.864 (0.827–0.902), versus 0.65–0.69 for Binoculars, Fast-DetectGPT, RoBERTa and RADAR.",
+  "page": "6",
+  "quote": "On the matched federal texts, Jev separated human originals from 12B rewrites with AUROC 0.864 (0.827–0.902), which supports H3 (Table 2)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev's AUROC on humanized rewrites exceeded Binoculars by 0.211 and Fast-DetectGPT by 0.176, with bootstrap intervals excluding zero.",
+   "page": "6",
+   "quote": "Jev’s AUROC was higher than that of Binoculars by 0.211 (0.132–0.294), than that of Fast-DetectGPT by 0.176 (0.099–0.256)"
+  },
+  {
+   "claim": "At the default 0.5 threshold Jev labelled 24% of human originals as AI and was only moderately calibrated (ECE 0.129).",
+   "page": "6",
+   "quote": "At the natural 0.5 threshold Jev called 24% of the human originals AI (median P(ai) 0.37), against 91% of the drafts and 80% of the rewrites, and its probabilities were only moderately calibrated (ECE 0.129)."
+  },
+  {
+   "claim": "Jev's advantage was specific to the matched federal setting; on commercial leaderboard outputs in the pilot, perplexity detectors matched it.",
+   "page": "6",
+   "quote": "in the 30-text development pilot on commercial leaderboard outputs, which has no matched human texts, Binoculars (0.80) and Fast-DetectGPT (0.84) were level with Jev (0.78)."
+  },
+  {
+   "claim": "Humanizing made text easier for perplexity detectors but harder for Jev.",
+   "page": "7",
+   "quote": "Second, humanizing raised their AUROC (to 0.65–0.69) but lowered Jev’s (from 0.943 to 0.864)."
+  },
+  {
+   "claim": "Jev's results did not depend on line breaks: collapsing whitespace barely changed its AUROC.",
+   "page": "7",
+   "quote": "Jev’s AUROC barely changed: 0.864 to 0.854 for rewrites and 0.943 to 0.936 for drafts."
+  },
+  {
+   "claim": "Similar AUROC on older and 2026 passages was taken as evidence against training-data overlap.",
+   "page": "7",
+   "quote": "Jev’s results agreed between the older GoHumanize passages (0.866) and the 2026 passages (0.864)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Detection with matched controls covers one genre, one open humanizer, one decision model, and a small NEW2026 set.",
+   "page": "8",
+   "quote": "Matched-control detection covers one genre (U.S. federal prose), one open humanizer and one decision model, and NEW2026 has only 38 passages."
+  },
+  {
+   "text": "AI drafts are stylized rewrites, and the TPR threshold was set on the evaluation texts themselves.",
+   "page": "8",
+   "quote": "The AI drafts are stylized rewrites of human text, not free generations. The TPR@5%FPR threshold was set on the evaluation texts."
+  },
+  {
+   "text": "The decision model's training data is unknown.",
+   "page": "8",
+   "quote": "We do not know the decision model’s training data."
+  }
+ ],
+ "failure_modes_found": [
+  "high false-positive rate on human text at the default 0.5 threshold (24%)",
+  "moderate miscalibration (ECE 0.129)",
+  "humanization lowers decision-model AUROC (0.943 to 0.864)",
+  "advantage disappears on commercial outputs in the pilot (no matched controls)"
+ ],
+ "notes_for_review": "An audit of AI-text humanizers whose detection part is the first test of a decision model (Jev, one generic zero-shot question) as an AI-text detector against matched human controls. Evidence is fairly careful: pre-registered hypotheses, article-level bootstrap CIs, a whitespace counterfactual, and released per-item scores, but it covers one genre, one humanizer and single runs, with no option-order or wording test. The AI drafts are deliberately stylized LLM prose, which may favour a semantic judge; the margin over perplexity detectors vanished on commercial outputs in the pilot. AUROC and TPR@5%FPR are reported rather than accuracy or F1; total experiment cost was about US$0.65 but no per-item cost or latency comparison is given."
+}

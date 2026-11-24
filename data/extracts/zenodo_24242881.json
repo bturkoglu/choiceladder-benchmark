@@ -1,0 +1,110 @@
+{
+ "key": "zenodo_24242881",
+ "title": "How much does a report count move a language model's choice of which software issue to fix first? Pre-registration of a counterfactual study on six generative models and three decision models (frozen 15 November 2026)",
+ "authors": [],
+ "date": "2026-11-15",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API with gpt-6-luna",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  },
+  {
+   "name": "Gemini Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "software engineering (issue prioritisation / triage)",
+ "tasks_benchmarks": [
+  "Pairwise choice of which closed GitHub issue to fix first (high- vs low-priority label pairs), with counterfactual report-count line",
+  "442 pairs from flutter/flutter, kubernetes/kubernetes and rust-lang/rust",
+  "150 pairs from calcom/cal.diy (reported separately)",
+  "Arms: count dose-response (N 1 to 1,000), duplicated report up to 16 times, placebo number, count on high issue, both presentation orders, second prompt wording"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results are reported; the record is the frozen study plan, pair list and scripts, with results promised in a later version.",
+  "page": "abstract",
+  "quote": "Results, raw model answers and any deviations will be added as a new version."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The plan's hash was recorded before the first model call, but the record was deposited after the runs.",
+   "page": "abstract",
+   "quote": "A study plan whose SHA-256 was recorded before the study's first model call (15 November 2026, 01:05 PST) and deposited here after the runs."
+  },
+  {
+   "claim": "Three closed decision models are compared against six generative models on the same pairwise choice.",
+   "page": "abstract",
+   "quote": "and three decision models (TypeSafe Jev 1.14, the OpenAI Decisions API with gpt-6-luna, Gemini Decision 1) answer it as a choice with probabilities."
+  },
+  {
+   "claim": "The study units are issue pairs from public repositories, with one repository reported separately.",
+   "page": "abstract",
+   "quote": "442 pairs from flutter/flutter, kubernetes/kubernetes and rust-lang/rust, and 150 pairs from calcom/cal.diy reported separately"
+  },
+  {
+   "claim": "The planned analysis uses bootstrap and Holm multiple-testing correction.",
+   "page": "abstract",
+   "quote": "the bootstrap analysis and the Holm correction over 42 tests"
+  },
+  {
+   "claim": "The deposit contains code and identifiers but no issue text.",
+   "page": "abstract",
+   "quote": "The record contains no issue text: issue numbers, labels, dates and code only."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results are not yet included in this version.",
+   "page": "abstract",
+   "quote": "Results, raw model answers and any deviations will be added as a new version."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A preregistered counterfactual design testing whether a stated report count shifts issue-priority choices, with placebo, duplicate, reverse-placement, order and wording controls, comparing generative LLMs with three closed decision-model APIs. No results are given, so it supports only methodological points (design of sensitivity tests for decision models), not outcome claims. Oddly, the plan was hashed before the runs but deposited after them, so the timestamp claim rests on the author's record; scripts were written by Claude under the author's direction. Authors are not named in the text provided."
+}

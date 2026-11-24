@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2610.11135",
+ "title": "Can a System-One LLM Perform Knowledge Tracing When Few or No Learners Are Logged?",
+ "authors": [
+  "Unggi Lee",
+  "Haeun Park"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13-20260917, via OpenRouter System-One endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-9B (Qwen3.5-9B distilled from Jev by the authors)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Laya (open-source reproduction of Jev's typed interface)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT encoder"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "education (knowledge tracing / learner performance prediction)",
+ "tasks_benchmarks": [
+  "ASSIST2009",
+  "NIPS34",
+  "XES3G5M",
+  "DBE-KT22",
+  "Algebra2005 (KDD Cup 2010)",
+  "Junyi",
+  "ASSIST2017",
+  "six synthetic BKT+IRT datasets (contamination check)",
+  "cold-start settings P1 (few training learners), P2 (new learners), P3 (new items)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With no data from the target platform Jev reaches a mean AUC of .706 over seven datasets, above the best of 28 deep KT models trained on 8 learners (.689) and above Thinking-KT (.650); with logged-learner evidence (JevKT) it reaches .722 at N=8 but is overtaken by deep KT between 64 and 128 learners (.770 vs .798 with full data).",
+  "page": "4",
+  "quote": "Without training data, Jev0-shot is above LLM-based KT on all seven datasets and above deep KT trained on 8 learners on average; JevKT stays ahead of deep KT up to N =64 on average."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev is posed knowledge tracing as one typed yes/no question and the probability is read from a single pass with no training on the target data.",
+   "page": "2",
+   "quote": "the probability is read from a single pass, without gradient training on the target dataset."
+  },
+  {
+   "claim": "The training-free JevKT input beats the best of 28 deep KT models with few learners, but supervised KT catches up between 64 and 128 learners and leads with full data.",
+   "page": "14",
+   "quote": "With few learners, training-free JevKT outperforms the best of 28 DLKT models and stays at or above Jev0-shot (dashed); supervised KT catches up between N =64 and 128 on average and leads with full data."
+  },
+  {
+   "claim": "Vote-frequency probabilities from System-Two LLM-KT are poorly calibrated (mean ECE .253) compared with the single Jev pass (ECE .084).",
+   "page": "7",
+   "quote": "ECE of Thinking-KT is .253 (LOKT .209), against"
+  },
+  {
+   "claim": "Reasoning with a 1024 or 2048 token budget never significantly improves Qwen3.5-9B on KT.",
+   "page": "7",
+   "quote": "Table 3: Reasoning does not help Qwen3.5-9B on KT;"
+  },
+  {
+   "claim": "Three other LLMs given the byte-identical typed request through the vendor's System-One adapter are below Jev on every dataset at N=0.",
+   "page": "15",
+   "quote": "Every adapter LLM is below Jev on every dataset"
+  },
+  {
+   "claim": "JevKT costs $886 per million predictions (about 1/5 of Thinking-KT), while deep KT is far cheaper per prediction once trained.",
+   "page": "7",
+   "quote": "single call and costs $886 per million predictions,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results concern a single closed System-One model; generality is tested only via other LLMs behind the adapter, a distilled student and Laya.",
+   "page": "8",
+   "quote": "Our finding concerns one closed System-One"
+  },
+  {
+   "text": "Jev's training data are unknown, so memorisation cannot be ruled out despite contamination checks.",
+   "page": "8",
+   "quote": "data are unknown; our contamination checks find"
+  },
+  {
+   "text": "Prompted System-Two baselines use only Qwen3.5-9B, so conclusions about reasoning apply to that backbone.",
+   "page": "8",
+   "quote": "lines run on Qwen3.5-9B, so our conclusions about"
+  }
+ ],
+ "failure_modes_found": [
+  "loses to supervised deep KT once about 128 or more learners are logged and with full data",
+  "loses to deep KT on unseen items when all learners are logged (P3: .713 vs .729)",
+  "mild underconfidence of predicted probabilities",
+  "context-limit overflow forces halving of shots (3.4% of targets, mostly Algebra05)",
+  "F1 threshold sensitivity on low base-rate dataset (ASSIST17)",
+  "open-source Jev reproduction (Laya) stays near chance",
+  "vote-frequency LLM-KT baselines miscalibrated and coarse (eleven possible values)"
+ ],
+ "notes_for_review": "Applies the closed Jev decision model to knowledge tracing in cold start, comparing against 28 pyKT models, prompted and fine-tuned LLM-KT, classical BKT/PFA, a same-weights logprob readout, and other LLMs through the vendor adapter. Evidence is fairly careful: identical targets, 5 learner-subset seeds, Holm-corrected paired bootstrap, CIs, contamination and leak checks, a dev-split selection rule fixed before test, and deep KT selected on test (which favours the baseline). The advantage is limited to few logged learners; the logged-learner evidence adds only +.016 AUC (significant on 2/7 datasets), deep KT is far cheaper per prediction once trained, and only one Jev version from a single vendor could be tested. The authors are academic, not vendor-affiliated, and the paper is an unreviewed preprint."
+}

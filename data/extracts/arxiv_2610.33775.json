@@ -1,0 +1,206 @@
+{
+ "key": "arxiv_2610.33775",
+ "title": "The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMs",
+ "authors": [
+  "Haggai Roitman"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya / Lia",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "own encoder (RoBERTa-style MLM pretraining)"
+  },
+  {
+   "name": "THX-01",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "mmBERT-base"
+  },
+  {
+   "name": "System One Gemma",
+   "access": "open_weights",
+   "params": "270M",
+   "base_model": "Gemma 3 270M"
+  },
+  {
+   "name": "OpenJev-RLCD",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B"
+  },
+  {
+   "name": "Tachyone",
+   "access": "open_weights",
+   "params": "~150M",
+   "base_model": "ModernBERT"
+  },
+  {
+   "name": "DeepOpen",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Laya architecture"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  },
+  {
+   "name": "Decision 2.0 family (Sol 2B, Lux 9B, Vega 27B)",
+   "access": "open_weights",
+   "params": "1.88B / 7.94B / 29.37B",
+   "base_model": "Vega: Qwen3.8-27B; others unknown"
+  },
+  {
+   "name": "Strands Decider 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "CLM-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B (frozen)"
+  },
+  {
+   "name": "d1 (Liquid AI)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef / Julia",
+   "access": "open_weights",
+   "params": "27B (9B flash) / <1B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "JevArena",
+  "JevBench",
+  "HakemBench",
+  "DeepSWE",
+  "Terminal-Bench 2.1",
+  "LLM-WikiRace"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The guide argues, without its own experiments, that autoregressive LLMs take 500ms–5s and cost 40–400x more per decision than specialized single-pass decision models that run in 10–70ms.",
+  "page": "13",
+  "quote": "they typically incur 500ms–5s of latency when specialized models can achieve 10–70ms on comparable hardware; they can cost 40–400× more per decision depending on model size and serving configuration"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A model counts as a System 1 decision model by its output interface, so a fast LLM emitting short JSON does not qualify.",
+   "page": "20",
+   "quote": "a fast autoregressive model that happens to generate short JSON responses does not qualify, because its output is generated token-by-token rather than produced directly by a decision head."
+  },
+  {
+   "claim": "Jev's speed and cost advantages over LLMs are vendor-reported and not independently benchmarked.",
+   "page": "33",
+   "quote": "TypeSafe reports latencies of 70–500ms for Jev depending on input length, with ∼200× speedup and ∼400× cost reduction compared to equivalent LLM-based decisions [124]. These are vendor-reported figures"
+  },
+  {
+   "claim": "Estimating a probability by repeated LLM sampling needs about 100 to 10,000 samples depending on precision, versus one pass for a decision head.",
+   "page": "16",
+   "quote": "Even at coarse precision (ε = 0.10), the System 2 model needs ∼100 retries; at fine precision (ε = 0.01), it needs ∼10,000."
+  },
+  {
+   "claim": "Training with proper scoring rules only gives the right incentive; calibration of a trained or deployed model must be checked empirically.",
+   "page": "32",
+   "quote": "Proper scoring rules address only the first level; the second and third require empirical verification."
+  },
+  {
+   "claim": "The contrastive CLM-8B model with cached action embeddings is reported to be up to 9x faster than Jev.",
+   "page": "42",
+   "quote": "achieving up to 9× lower latency than Jev on benchmarks [23]."
+  },
+  {
+   "claim": "The open Decision 2.0 family is reported to top JevArena in each size class.",
+   "page": "40",
+   "quote": "The family achieves top JevArena scores at each size class (52.1, 68.1, and 74.0, respectively)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The five-family taxonomy is one possible organization, not a consensus structure.",
+   "page": "10",
+   "quote": "We acknowledge that our five-family taxonomy is one possible organization of a field that does not yet have a consensus structure"
+  },
+  {
+   "text": "Calibration of THX-01 in deployment has not been independently verified.",
+   "page": "36",
+   "quote": "(a training result; deployment calibration has not been independently verified)"
+  },
+  {
+   "text": "The author gives no warranty on accuracy; LLMs were used as a drafting aid.",
+   "page": "7",
+   "quote": "The author makes no representations regarding the accuracy, completeness, or suitability of the information for any particular purpose."
+  }
+ ],
+ "failure_modes_found": [
+  "poor calibration of verbalized LLM confidence",
+  "LLM sensitivity to prompt phrasing, option ordering and few-shot selection",
+  "overconfidence after RLHF",
+  "calibration degradation under distribution shift",
+  "information bottleneck in dual-encoder (contrastive) models",
+  "IIA violations / option-set dependence and ordinal-scale bias (listed in contents; sections not in supplied text)"
+ ],
+ "notes_for_review": "This is a single-author practitioner guide and taxonomy (five families of System 1 decision models), not an empirical study; it runs no experiments of its own, and all model numbers are second-hand, often vendor-reported, and the reliability diagram (Fig. 2) is illustrative. The supplied text stopped at page 44 (Section 8.1), so the sections on calibration methods, cascades, benchmarks and robustness were not read. There are internal inconsistencies: p22 says RLCD models keep calibration across distribution shift while p32 says this needs empirical checking; OpenJev-RLCD is described as SFT plus temperature scaling (p37) yet its code listing uses PPO with Brier rewards; d1 appears in the closed-source table but is called open-weight; Table 5 gives Tachyone 'Lang. routing', which the text attributes to DeepOpen. Useful as a map of named models and claims to verify, not as evidence."
+}

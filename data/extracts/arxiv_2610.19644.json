@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2610.19644",
+ "title": "Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop",
+ "authors": [
+  "Bin Zheng",
+  "Zheng Chen"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model: shared candidate-answer reader (bias-free linear head at <FINAL> cue) with benefit gate, natural-state read trigger and entropy acceptance",
+   "access": "own",
+   "params": "4B backbone (frozen) + 10,240-parameter head",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev (Palmer 2026), used in appendix routing study",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-4B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (logical reasoning and science multiple-choice QA)",
+ "tasks_benchmarks": [
+  "ProofWriter (open-world, depth-5)",
+  "LogiQA 2.0",
+  "ARC-Challenge"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (first execution on 768 questions; 3 repeated executions on a 48-question timing subset)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 768 questions the selective controller (tau = 0.70) raises accuracy from 70.96% (direct head read) to 84.38%, +13.41 points (95% CI +10.42 to +16.28).",
+  "page": "17",
+  "quote": "Ours versus direct read                  Accuracy difference (pp)             +13.41               +10.42 to +16.28"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The controller reaches 84.38% average accuracy at 5.053 s and 524.5 output tokens per question.",
+   "page": "6",
+   "quote": "Ours (τ = 0.70)                         1,024    83.98       75.39    93.75    84.38    5.053       524.5    2.43"
+  },
+  {
+   "claim": "Against 1,024-token terminal reading, accuracy is 1.17 points lower with a CI that includes zero.",
+   "page": "17",
+   "quote": "Ours versus terminal-1,024               Accuracy difference (pp)              −1.17                −2.60 to +0.26"
+  },
+  {
+   "claim": "Against 1,024-token terminal reading, mean pipeline time falls by 46.30%.",
+   "page": "17",
+   "quote": "Ours versus terminal-1,024               Time saved (%)                        46.30                  43.84 to 48.79"
+  },
+  {
+   "claim": "Accepting an intermediate answer and cancelling generation saves 34.09% of time versus the matched no-early-stop control.",
+   "page": "17",
+   "quote": "Complete versus no early stop           Time saved (%)                         34.09                  31.88 to 36.28"
+  },
+  {
+   "claim": "The learned benefit gate shows no accuracy advantage over simple margin routing.",
+   "page": "17",
+   "quote": "Beneﬁt versus margin gate               Accuracy difference (pp)               −0.39                −1.56 to +0.78"
+  },
+  {
+   "claim": "The same 4B model answering in free text with an 8,192-token budget is worse (74.74%) and far slower (38.2 s) than the head-based readers.",
+   "page": "6",
+   "quote": "Native answer                           8,192    79.69       60.16    84.38    74.74   38.213     4,141.7    0.00"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one frozen backbone (Qwen3.5-4B) is evaluated.",
+   "page": "9",
+   "quote": "We evaluate one frozen Qwen3.5-4B backbone"
+  },
+  {
+   "text": "Energy use and service throughput are not measured; only single-question pipeline time and token work.",
+   "page": "9",
+   "quote": "throughput remain unmeasured."
+  },
+  {
+   "text": "Follow-up schedule revisions were tested on the already observed evaluation cohort, so they need fresh data.",
+   "page": "18",
+   "quote": "Post-diagnostic schedule revisions on the observed cohort."
+  }
+ ],
+ "failure_modes_found": [
+  "wrong early exits (25 of 369 cancellations wrong; 2 would have been corrected by continued reasoning)",
+  "run-to-run nondeterminism under greedy decoding (648 vs 652 correct for the same controller; 35 final-answer differences)",
+  "benefit gate over-allocates reasoning on ARC (107 of 108 uniquely selected questions unchanged)",
+  "learned read trigger leaves 104/577 routed questions without an intermediate read; fewer reads delay acceptance and raise latency",
+  "free-text generation format failures (152 of 768 native answers lacked thinking closure or valid choice)",
+  "Answer Consistency baseline collapses on ProofWriter (41.02%)",
+  "DEER trial confidence never reached the 0.95 threshold, so its answers came from terminal completion"
+ ],
+ "notes_for_review": "Method paper that trains a small linear decision head on a frozen Qwen3.5-4B and uses it both for direct typed decisions and for reading partial chains of thought, with gates for when to start, read and stop reasoning. Evidence is a single first execution on 768 public-benchmark questions with paired material-group bootstrap CIs, careful leakage control between fitting and evaluation, and released code; option order was preserved, not tested. The controller trades about 1-3 accuracy points against the strongest terminal/DEER baselines for roughly half the time, and the authors honestly report that the learned benefit gate and learned read trigger do not beat simple margin and fixed-interval rules. Kev (a decision-head model) is cited as the interface motivation and used only in an appendix routing study."
+}

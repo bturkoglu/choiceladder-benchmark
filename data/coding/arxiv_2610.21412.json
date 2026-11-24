@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2610.21412",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "cascade_escalation"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "BFCL v4",
+  "When2Call",
+  "tau2-bench",
+  "ALFWorld",
+  "SWE-bench Verified",
+  "Terminal-Bench 2.0",
+  "Terminal-Bench-Science"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

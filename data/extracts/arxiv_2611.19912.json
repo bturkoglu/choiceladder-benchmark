@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.19912",
+ "title": "AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification",
+ "authors": [
+  "Shuning Zhang",
+  "Shuli Zhang",
+  "Yunheng Wang",
+  "Wei Lu",
+  "Jiaxi Zhang",
+  "Yihang Kang",
+  "Tao Wang",
+  "Xiangyu Chen",
+  "Yixiao Feng",
+  "Kai Sheng",
+  "Renjing Xu"
+ ],
+ "date": "2026-11-15",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (robot object-search navigation; legged robots)",
+ "tasks_benchmarks": [
+  "Six custom simulator task families T1-T6 (exploration, attribute grounding, relational evidence, detouring, goal revision, absence reporting), 60 trials per method",
+  "Real-world GENISOM L1 quadruped tasks R1-R6, 30 trials"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With Jev reviewing Agent proposals only after execution anomalies, success rate was 73.33% over 60 simulated trials, versus 51.67% for the Agent-only control and 40.00% for the best adapted navigation baseline; the physical robot succeeded in 21 of 30 trials (70.0%).",
+  "page": "1",
+  "quote": "AgenticJevNav achieves 73.33% SR over 60 trials,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The full system beats the strongest adapted navigation baseline, ApexNav, by 33.33 percentage points in success rate.",
+   "page": "5",
+   "quote": "adapted baseline, ApexNav (40.00%), by 33.33 percentage"
+  },
+  {
+   "claim": "Jev review takes a very small share of runtime, while waiting for the Agent dominates.",
+   "page": "5",
+   "quote": "Jev accounts for only 0.19% of runtime,"
+  },
+  {
+   "claim": "Calling Jev on a 5 s timer instead of on anomalies raised calls per trial and lowered success to 65.00%.",
+   "page": "6",
+   "quote": "timer produces only two action changes, raises calls to 18.53,"
+  },
+  {
+   "claim": "When Jev outputs were advisory only and never applied, success fell to 71.67% even though more calls were made, so letting Jev's decisions act was worth a small gain.",
+   "page": "6",
+   "quote": "calls per trial without influencing any action, reaching 71.67%"
+  },
+  {
+   "claim": "On the physical quadruped the full system succeeded in 21 of 30 trials, with only 0.3 Jev calls per trial on average.",
+   "page": "7",
+   "quote": "A2 succeeds in 21 of 30 trials (70.0%; Table III)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev's confidence scores reflect how concentrated its output distribution is. They are not calibrated probabilities of being correct.",
+   "page": "2",
+   "quote": "concentration, not calibrated perceptual truth."
+  },
+  {
+   "text": "Reviewing more often costs more and does not reliably improve completion.",
+   "page": "8",
+   "quote": "cost without reliable completion gains."
+  },
+  {
+   "text": "The physical-robot traces show the coordination at work but do not isolate its effect on success.",
+   "page": "7",
+   "quote": "traces document coordination without isolating its effect on"
+  }
+ ],
+ "failure_modes_found": [
+  "premature arrival claims just beyond the distance threshold",
+  "budget exhaustion during revised-goal search",
+  "comparative/attribute grounding errors (wrong object chosen)",
+  "collisions in physical trials",
+  "high latency from waiting on the primary Agent model"
+ ],
+ "notes_for_review": "Jev (v1.13.0) is used off the shelf as an event-triggered reviewer: when execution fails or stalls, it gets structured text evidence (no raw images) and makes five typed, confidence-scored choices that are then gated by thresholds. The comparison with the Agent-only and rule-based controls, plus the ablations (timer-triggered and advisory-only Jev), isolates Jev's contribution better than most application papers do. The evidence is still weak: custom tasks, one cohort of 60 simulated trials (10 per task), no confidence intervals or significance tests, and no comparison against another reviewer model. Co-author Kai Sheng is the first author of NavJev, one of the baselines. The paper does not say how the eight external methods were adapted, and the Agent is GPT-6-astra, so the gains are tied to that one setup."
+}

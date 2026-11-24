@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.02155",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "guardrail_filter",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "option_order_or_wording",
+  "input_length_or_context",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

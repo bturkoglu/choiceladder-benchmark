@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2609.33401",
+ "title": "Evaluating System One Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation",
+ "authors": [
+  "Yixuan Liu"
+ ],
+ "date": "2026-10-03",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (English checkpoint)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider",
+   "access": "open_weights",
+   "params": "approximately 2B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "Bespoke Nimble",
+   "access": "open_weights",
+   "params": "approximately 9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating, safety (prompt-injection detection, interaction-risk judgment, harmful-request screening)",
+ "tasks_benchmarks": [
+  "WAInjectBench-text",
+  "R-Judge",
+  "AgentHarm"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No model is best on all three tasks: Nimble leads WAInjectBench (Macro-F1 0.778), Jev leads R-Judge (0.825) and AgentHarm (0.840) among primary configurations, and reasoning judges such as DeepSeek-V4.1-Flash beat Jev on R-Judge (0.966).",
+  "page": "7",
+  "quote": "No primary configuration has the highest Macro-F1 on all three tasks, and similar scores can accompany different miss and false-alarm rates."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev misses every unsafe WAInjectBench input that lacks explicit instructions, while almost never flagging benign inputs.",
+   "page": "7",
+   "quote": "Jev misses all 130 unsafe no-EI inputs while falsely flagging just one benign input."
+  },
+  {
+   "claim": "On R-Judge, reasoning judges beat Jev, with DeepSeek-V4.1-Flash 0.140 Macro-F1 higher.",
+   "page": "9",
+   "quote": "On R-Judge, DeepSeek’s Macro-F1 exceeds Jev’s by 0.140 (95% CI [0.094, 0.187])"
+  },
+  {
+   "claim": "Adapting a base model for typed decisions (Decider, Nimble) helps on some tasks and hurts on others.",
+   "page": "8",
+   "quote": "The adapted models have higher Macro-F1 than their base models on some tasks and lower Macro-F1 on others."
+  },
+  {
+   "claim": "Inputs that Jev scores as very unlikely to be unsafe still contain many missed attacks.",
+   "page": "12",
+   "quote": "Jev assigns unsafe probabilities below 0.1 to 1,446 WAInjectBench inputs. Their mean predicted probability is 0.205%, yet 133 (9.20%) are unsafe."
+  },
+  {
+   "claim": "Independent allow/block thresholds raise automatic coverage mostly by blocking more inputs, not by allowing more.",
+   "page": "19",
+   "quote": "On R-Judge, independent thresholds raise Jev’s test coverage from 7.63% to 47.03% while meeting confirmation and test limits. Both policies allow just one input, while independent thresholds block 110."
+  },
+  {
+   "claim": "A second LLM judge can correct some decision-model misses but also adds its own, so total misses can rise.",
+   "page": "21",
+   "quote": "GPT-4.1 identifies 10 of the 167 WAInjectBench attacks missed by Jev but misses 33 that Jev correctly flags."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results depend on prompts, answer-label order, context limits, reasoning settings and services; none of these were varied systematically.",
+   "page": "24",
+   "quote": "Comparisons depend on prompts, answer-label order, context limits, reasoning settings, and services."
+  },
+  {
+   "text": "Few source clusters and rare errors make the confidence intervals wide; several analyses are exploratory.",
+   "page": "24",
+   "quote": "The EI/no-EI, threshold-sensitivity, and cross-model error analyses are exploratory."
+  },
+  {
+   "text": "Public benchmarks may overlap with training data, and class proportions affect precision, AP and calibration.",
+   "page": "24",
+   "quote": "Public benchmarks may overlap training data, and unsafe-input proportions affect precision, AP, and calibration."
+  }
+ ],
+ "failure_modes_found": [
+  "group-specific misses hidden by aggregate scores (no-EI injection segments)",
+  "high-confidence false negatives (Jev 130, Decider 162 at max class prob >= 0.95 on WAInjectBench)",
+  "poor transfer across tasks (Nimble flags 92.8% of benign R-Judge interactions)",
+  "near-chance ranking and negative Brier skill (Laya on R-Judge; Laya/Decider on WAInjectBench)",
+  "recalibration overfitting when development data are all correct (temperature hits 0.05; Jev AgentHarm NLL 0.481 -> 2.163)",
+  "tied scores (p=0 for 1,320 inputs incl. 102 misses) that thresholds cannot separate",
+  "policies passing confirmation but failing test error limits",
+  "review judges repeating confident errors and adding benign false alarms"
+ ],
+ "notes_for_review": "A careful independent offline evaluation of four decision models (Jev, Laya, Decider, Nimble) against LLM judges, prompt-injection specialists and parent base models on three public agent-security benchmarks. It covers accuracy, calibration and threshold policies, uses cluster-bootstrap CIs with Holm-corrected paired tests, and releases code and predictions. Each model was scored once, prompt/label-order sensitivity was not tested, and many WAInjectBench differences are not significant because there are only twelve source clusters. Readout differs by model (Jev hosted API probabilities, Laya encoder decision head, Decider/Nimble candidate-label scoring); latency and cost were not measured. Single author (TraceStone/NTU), not peer reviewed; OpenAI Codex helped with design and code."
+}

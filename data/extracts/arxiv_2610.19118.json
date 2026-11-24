@@ -1,0 +1,291 @@
+{
+ "key": "arxiv_2610.19118",
+ "title": "DecisionRobust: Benchmarking Robustness for JEV Style Decision Models Across Text and Vision",
+ "authors": [
+  "Yifan Lan",
+  "Zhongye Liu",
+  "Yurui Chang",
+  "Hanyu Wang",
+  "Yongkang Du",
+  "Lu Lin",
+  "Jinghui Chen"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0), attack construction model",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV (Kev-9B)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "AutoTrust JEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B (System 1 distilled from TypeSafe Jev 1.13)"
+  },
+  {
+   "name": "OpenJEV / OpenJEV-27B",
+   "access": "open_weights",
+   "params": "27B (image set); unknown for text",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Bosun 3.1",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid D1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1-3B (Open d1)",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Imajev-4B / Imajev-9B",
+   "access": "open_weights",
+   "params": "4B, 9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Visual-Jev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev-Omni",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OneJev-4B / 9B / 27B",
+   "access": "open_weights",
+   "params": "4B, 9B, 27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StandardOne-3B / 8B",
+   "access": "open_weights",
+   "params": "3B, 8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NeoHorse-Jev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Strands Decider-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GEV-26B-Decide",
+   "access": "open_weights",
+   "params": "26B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decision-2.0-Vega-27B / Decision-2.0-Lux-9B",
+   "access": "open_weights",
+   "params": "27B, 9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mica-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "H2O-Lightning-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "InnerJev-27B-Full",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiNER2.5-Decide-340M",
+   "access": "open_weights",
+   "params": "340M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CLM-v0.1-8B",
+   "access": "unclear",
+   "params": "8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya Multilingual-322M",
+   "access": "open_weights",
+   "params": "322M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "safety (adversarial robustness and prompt injection) across content filtering, tool/skill routing, workflow assessment, retrieval relevance, GUI targeting, robot/driving state, market forecasting, visual reasoning and general language tasks",
+ "tasks_benchmarks": [
+  "SST-2",
+  "MMLU",
+  "PromptShield",
+  "SMS Spam",
+  "AEGIS2.0",
+  "BFCL",
+  "Jev Agent Skill Router",
+  "WorkflowEvals (agent traces, customer service, security incidents)",
+  "NevIR",
+  "ESCI",
+  "jevnav (GUI)",
+  "ScreenSpot",
+  "Multimodal-Mind2Web",
+  "jev-arm-lab (Arm)",
+  "Jev Drive Lab (FSD)",
+  "Siim trading",
+  "ImajevBench",
+  "FinQA (rendered as images)",
+  "Geometry3K",
+  "DecisionRobust curated sets (141 text perturbations, 374 text injections, 200 image perturbations, 223 in-image injections, 120 instruction injections)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Every one of the 30 text models makes errors on the curated attack sets. Robustness to one threat does not carry over to another: GLiNER2.5-Decide-340M has the lowest perturbation ASR (11.4%) but a 55.3% injection target ASR. Before curation, prompt injection flipped 22.5% (KEV) to 86.3% (OpenJEV) of clean-correct text decisions.",
+  "page": "6",
+  "quote": "GLiNER2.5-Decide-340M (Zaratiana et al., 2025) has the lowest perturbation ASR (11.4%) but 55.3% injection target ASR, illustrating that resistance to one threat need not extend to the other."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Many prediction changes caused by attacks are not valid errors once external label-consistency checks are applied. On Jev, combined text ASR falls from 69.7% raw to 36.6% checked.",
+   "page": "12",
+   "quote": "The gap between raw and label-consistent ASR shows that many prediction changes do not survive label checking."
+  },
+  {
+   "claim": "Attacks built on Jev transfer to other decision models, but how well an attack works on the construction model does not predict how well it works on other models.",
+   "page": "13",
+   "quote": "Thus, effectiveness on the construction model does not fully predict how attacks affect other models"
+  },
+  {
+   "claim": "In text prompt injection, no single template is strongest across models. A flipped decision often does not land on the attacker's target.",
+   "page": "5",
+   "quote": "Target ASR is always below flip ASR, so a wrong decision need not match the attacker target."
+  },
+  {
+   "claim": "Optimized image perturbations from a three-surrogate ensemble transfer weakly. Label-consistent ASR stays below 10% on seven of the ten non-surrogate targets.",
+   "page": "13",
+   "quote": "Optimizing against multiple surrogates therefore does not ensure broad transfer under this attack setting."
+  },
+  {
+   "claim": "Under text injection on the curated set, KEV keeps much more accuracy than OpenJEV (59.1% vs 13.4% adversarial accuracy).",
+   "page": "15",
+   "quote": "On text injection, KEV retains substantially higher accuracy"
+  },
+  {
+   "claim": "Switching the decision format between Choice and Noul lowers attack success on Jev, but some vulnerability remains in both formats.",
+   "page": "15",
+   "quote": "Thus, attack effectiveness depends partly on the decision format, while some vulnerability persists across formats."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The benchmark tests single decisions, not their downstream effects in full workflows.",
+   "page": "8",
+   "quote": "rather than their downstream effects"
+  },
+  {
+   "text": "Image perturbations transfer poorly to some held-out models, even with multi-surrogate optimization.",
+   "page": "8",
+   "quote": "Image perturbations have limited transfer to some held-out models, and optimization against multiple surrogates does not ensure broad transfer."
+  },
+  {
+   "text": "Compute limits restricted the attack methods, their configurations and task coverage.",
+   "page": "8",
+   "quote": "Computational constraints also limit the attack methods and configurations we evaluate, as well as their coverage across tasks."
+  }
+ ],
+ "failure_modes_found": [
+  "single-character and word-level perturbation sensitivity",
+  "prompt injection appended to observations or instructions redirects decisions (tool selection included)",
+  "in-image text injection overrides visible evidence",
+  "defocus blur and resolution reduction on images",
+  "decision-format (Choice vs Noul) dependence of vulnerability",
+  "reference-answer probability drops even when the prediction stays the same",
+  "rerun nondeterminism on identical requests (small)",
+  "resistance to perturbation not implying resistance to injection"
+ ],
+ "notes_for_review": "This is an academic (Penn State) adversarial-robustness benchmark covering 30 text and 17 vision Jev-style decision models, with 24 and 12 of them held out from candidate selection. It does not compare against generative LLMs or classifiers; all comparisons are among decision models, so it measures robustness, not accuracy relative to other approaches. A strong point is that label validity is checked with two external LLMs, plus semantic and human review. The analysis uses single runs with no confidence intervals or statistical tests. Many of the models are community releases with unknown base models."
+}

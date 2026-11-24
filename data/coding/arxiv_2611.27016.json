@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.27016",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "label_or_definition_sensitivity"
+ ],
+ "benchmarks": [
+  "BoolQ",
+  "MuSR",
+  "SST-5"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

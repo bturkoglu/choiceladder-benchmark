@@ -1,0 +1,28 @@
+{
+ "key": "arxiv_2610.17175",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "MMLU-Pro",
+  "MMLU",
+  "OpenBookQA",
+  "CommonsenseQA",
+  "PIQA",
+  "HellaSwag",
+  "WinoGrande",
+  "BoolQ",
+  "SWE-rebench",
+  "DeepSWE"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

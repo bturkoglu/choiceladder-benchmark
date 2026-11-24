@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2611.25071",
+ "title": "FinVeriQA: Financial Research Agents for Question Answering: Routing, Retrieval, MCP Tool Use, and Provenance-Aware Evidence Verification",
+ "authors": [
+  "Meenakshi Rajpurohit",
+  "Anna Phan",
+  "Ravikumar Komandur Narayanan",
+  "Gunanidhi Ramakrishnan",
+  "Nathan Howland"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya (ConvAI Innovations typed-decision model)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "finance (SEC-filing question answering; agents/tool gating: query routing and investment-advice screening)",
+ "tasks_benchmarks": [
+  "D1 in-house routing set (60 questions, 5 routes + 5 out-of-scope)",
+  "D1 in-house filing-sentence sentiment (40 sentences)",
+  "advice-request gate (8 refuse vs 52 other questions)",
+  "E3 routing of 10 live-price and 100 calculation questions",
+  "FinRank (E8, used for verification study, not for Laya)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 100 in-house decision items, Laya routed 0.85 of 60 questions correctly vs 0.52 for Mistral-7B and was right on 86 vs 68 items overall (McNemar p = 0.0003).",
+  "page": "1",
+  "quote": "Laya routed better than Mistral-7B (0.85 vs. 0.52; overall 0.86"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Mistral-7B, read via its label-token probability, labeled sentiment better than Laya (0.93 vs 0.88), so Laya is not best on every decision.",
+   "page": "7",
+   "quote": "Mistral: 0.93, ahead of Laya (0.88) and rules (0.57)"
+  },
+  {
+   "claim": "A per-task hybrid (Laya routes, Mistral labels sentiment) scored 0.88 overall, an in-sample estimate whose CI overlaps Laya alone.",
+   "page": "7",
+   "quote": "setup F reached 0.88 overall"
+  },
+  {
+   "claim": "Replacing Mistral-7B with Mistral-NeMo-12B as decision-maker gave identical overall accuracy (0.68).",
+   "page": "8",
+   "quote": "Size: no gain. Scaling the decision-maker from 7B to 12B"
+  },
+  {
+   "claim": "DeepSeek-R1-8B decided better than Mistral-7B (0.79 vs 0.68, p = 0.0192) but took 2,588 vs 262 ms per decision.",
+   "page": "8",
+   "quote": "The cost is latency: 2,588 against 262 ms per decision in the"
+  },
+  {
+   "claim": "Even the reasoning model stayed below Laya on routing (intent accuracy 0.6667 vs Laya's 0.85).",
+   "page": "8",
+   "quote": "And R1 still trails Laya,"
+  },
+  {
+   "claim": "On clean single-intent questions Laya routed all 10 price questions to real_time, with a mean confidence of only 0.68.",
+   "page": "9",
+   "quote": "it routed all 10 price questions to"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation sets are small and partly synthetic.",
+   "page": "12",
+   "quote": "Our test sets are small and partly synthetic (100 decision items,"
+  },
+  {
+   "text": "Gold labels for the decision set are model-assisted and not yet fully human-checked; no held-out split.",
+   "page": "12",
+   "quote": "D1’s gold labels await full human sign-off"
+  },
+  {
+   "text": "Each configuration ran once (except R1 in E7).",
+   "page": "12",
+   "quote": "each configuration ran once, except DeepSeek-R1-8B in E7,"
+  }
+ ],
+ "failure_modes_found": [
+  "generative LLM router confidently wrong (live-price question sent to numbers route at p = 0.97)",
+  "cascade and agreement rules degrade when the fallback is weaker than the primary",
+  "correct route at high confidence (0.87) still followed by answers about the wrong company",
+  "router confidence not informative about answer correctness",
+  "no explicit out-of-scope route in Laya",
+  "self-consistency agreement stays high under shared corrupted evidence"
+ ],
+ "notes_for_review": "An application paper (student course project) that uses an existing open-weights typed-decision model (Laya, 421M, ModernBERT-large) as the router in a financial QA agent and compares it with keyword rules, Mistral-7B/NeMo-12B log-prob one-word readout, and DeepSeek-R1-8B. Laya wins on routing but loses on sentiment; the evidence is weak: 100 items with draft model-assisted gold labels, no held-out split, single runs, 4-bit LLMs, and latencies from different hardware (Laya ~0.3 s, similar to Mistral, ~9x faster than R1). The harness is said to compute ECE but no calibration numbers are reported. Most of the paper (retrieval, MCP, E8 provenance study) is not about the decision model."
+}

@@ -1,0 +1,24 @@
+{
+ "key": "10.20944_preprints202611.1566.v1",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "ClinVar",
+  "DDD (Kaplanis 2020)",
+  "ProteinGym",
+  "Genebass"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

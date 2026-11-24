@@ -1,0 +1,27 @@
+{
+ "key": "arxiv_2610.06354",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "SNAP Facebook",
+  "ca-GrQc",
+  "Power Grid",
+  "Human PPI",
+  "ogbn-arxiv",
+  "STaRK-Prime",
+  "TSPLIB",
+  "OPTSICOM",
+  "email-Eu-core"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

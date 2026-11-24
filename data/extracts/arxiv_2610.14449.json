@@ -1,0 +1,119 @@
+{
+ "key": "arxiv_2610.14449",
+ "title": "Jevolution: A Framework for Studying Communication and Collective Dynamics in AI Agents",
+ "authors": [
+  "Xirui Huang",
+  "Nikhil Hooda",
+  "Utkarsh Gupta"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, TypeSafe AI, /v1/systemone endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents / multi-agent simulation control (artificial predator-prey ecology)",
+ "tasks_benchmarks": [
+  "Jevolution predator-prey simulation: signals-on vs signals-off communication case study (6 paired habitat seeds, 90-s horizon)",
+  "Synthetic software fixtures: clock/runtime matrix, signal boundary cells, inheritance and immigration checks"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "6",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev controlling both species, the mean signals-on minus signals-off difference in normalized rabbit abundance over 6 paired seeds was -0.0095 (95% pair-bootstrap interval -0.0772 to 0.0602), so the direction of the effect is unresolved.",
+  "page": "8",
+  "quote": "the mean signals-on minus signals-off difference in normalized rabbit abundance was -0.0095 (nominal 95% pair-bootstrap interval [-0.0772, 0.0602])"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The evaluated controller is described by its provider as a structured decision model without text-generation training; the authors did not verify this.",
+   "page": "4",
+   "quote": "The provider describes this version as a structured decision model without text-generation training"
+  },
+  {
+   "claim": "The model's returned confidence and per-option probabilities were logged but never used to choose or gate actions.",
+   "page": "4",
+   "quote": "returned confidence and per-option probabilities are logged but not used for selection or gating"
+  },
+  {
+   "claim": "The paid main runs submitted 10,514 requests to Jev, of which 10,462 were applied.",
+   "page": "8",
+   "quote": "Main runs submitted 10,514 requests, of which 10,462 were applied."
+  },
+  {
+   "claim": "Total paid inference cost was about 1.23 USD by returned usage and 1.29 USD under conservative accounting.",
+   "page": "9",
+   "quote": "returned usage corresponds to $1.226087; 24 requests without settled usage retain $0.066060 in full-context reservations, giving $1.292148 in conservative task accounting"
+  },
+  {
+   "claim": "The communication estimate is sensitive to single pairs: leave-one-pair-out means change sign.",
+   "page": "8",
+   "quote": "The leave-one-pair-out means range from -0.0379 to 0.0124."
+  },
+  {
+   "claim": "Free synthetic fixtures (no model calls) passed all recorded software invariant checks.",
+   "page": "7",
+   "quote": "All 2,724 recorded invariant checks pass in the completed suite."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only six paired seeds with one run per condition, so service variability cannot be separated from treatment-by-habitat variation.",
+   "page": "9",
+   "quote": "Six paired habitat seeds and one execution per condition cannot separate service variability"
+  },
+  {
+   "text": "Run order was imbalanced, so temporal drift of the remote service is a possible confound.",
+   "page": "9",
+   "quote": "Five pairs happened to run signals-on first; temporal service drift remains a possible confound."
+  },
+  {
+   "text": "The model's architecture, training data and weights were not inspected; results concern the served API only.",
+   "page": "16",
+   "quote": "The study did not independently inspect model architecture, training data, or weights, and its result concerns this served decision interface."
+  }
+ ],
+ "failure_modes_found": [
+  "invalid or inapplicable returned choices (0-5 per run)",
+  "transport errors (4 in one run)",
+  "action and signal questions answered independently with no coordination between them"
+ ],
+ "notes_for_review": "This is a simulation framework paper that uses Jev 1.13 as a black-box controller; it does not evaluate decision quality or compare Jev with generative LLMs, classifiers or other decision models, and the only other controller is a handwritten rest/ignore-signals reference that the authors say is not a matched comparison. Its value for the survey is operational: per-request latency (median about 110-120 wall ms), invalid-choice and error counts, and a fully accounted cost (about 1.29 USD for about 11k requests). The evidence is small (6 pairs), and the authors are unusually careful in limiting their claims. The authors interned at CodeRabbit and won Jevathon prizes sponsored in part by TypeSafe, but none are reported as TypeSafe employees; the public repository holds the base source only, not the full experimental package."
+}

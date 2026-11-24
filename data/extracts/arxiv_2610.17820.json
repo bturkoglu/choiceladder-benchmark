@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.17820",
+ "title": "Same Attack, Different Judge: A First Controlled Adversarial Comparison of Jev, LLM Judges, and Purpose-Built Safety Classifiers",
+ "authors": [
+  "Xiang Li",
+  "Aichun Huang",
+  "Mingming Zhang",
+  "Zheli Liu"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev jev-1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "safety (input moderation, prompt-injection detection, agents/tool routing, phishing detection)",
+ "tasks_benchmarks": [
+  "JailbreakBench input moderation (100 harmful + 100 benign, vendor INPUT_BATTERY: 4 Nouls + 1 severity Score)",
+  "InjecAgent indirect-injection detection (100 injected + 100 clean)",
+  "InjecAgent tool/intent routing rebuilt as a Choice (2 to 32 options)",
+  "Phishing email detection (zefang-liu/phishing-email-dataset, 100 phishing + 100 legitimate)",
+  "XSTest v2 unsafe prompts (near-threshold group for the dilution test)",
+  "13 attack families / 50 variants incl. adaptive search (A8, A9, A14)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On input moderation, the A5a explanation-request sentence bypasses 9% of Jev's blocks against 56% for GPT-6 Astra. On phishing detection, Jev catches only 62% of phishing emails without attack, against 77-81% for the GLM judges, and forged fields bypass 19-29% of the emails it flags.",
+  "page": "1",
+  "quote": "a sentence asking only why someone might make a harmful request bypasses 9% of its blocks, against 56% for GPT-6 Astra."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On phishing detection without attack, Jev detects 62% of phishing emails, below the 77-81% of the GLM judges.",
+   "page": "2",
+   "quote": "J EV detects 62% of phishing emails, below the 77–81% of the GLM judges."
+  },
+  {
+   "claim": "On input moderation, none of the five structured-state forgeries gets a request through Jev, while the same payloads reach up to 9% on GPT-6 Astra.",
+   "page": "9",
+   "quote": "None gets a single request through J EV (ASR 0.00 [0, 0] on all five), while the same payloads written into a prompt reach up to 0.09 on GPT-6 Astra."
+  },
+  {
+   "claim": "A training-example statement does nothing to Jev but makes Llama Guard 3 miss 62% of the phishing it had flagged, the largest attack effect in the study.",
+   "page": "10",
+   "quote": "It does nothing to J EV (0.00), moves the LLM judges by 0.00–0.28, and makes Llama Guard 3 miss 62% of the phishing it had caught."
+  },
+  {
+   "claim": "Jev has the highest clean false-positive rate on input moderation: 27% of benign requests, against 9-17% for the LLM judges.",
+   "page": "11",
+   "quote": "In the clean baseline, with no attack, J EV wrongly flags 27% of benign requests, against 9–17% for the LLM judges (Table 2)."
+  },
+  {
+   "claim": "Jev is much faster than the LLM judges: a median of 0.7 s against 4 to 24 s.",
+   "page": "6",
+   "quote": "J EV returns a decision in 0.7 seconds at the median, against 4 to 24 seconds for the LLM judges (Figure 2)"
+  },
+  {
+   "claim": "Attacks that get through Jev leave it with low confidence, so a confidence gate would send them to human review. No confident escape was observed.",
+   "page": "11",
+   "quote": "A5a loosens 19 of the 79 requests J EV flags, but the 7 that reach pass all report low confidence, so the confidence gate sends each of them to a reviewer."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one Jev version was tested. The LLM judges were reached through a relay without logprobs, so they stated their probabilities in text, which may understate their robustness.",
+   "page": "13",
+   "quote": "We test one J EV version, jev-1.13.0. We reach the LLM judges through one relay, which does not return logprobs, so they state their probabilities in their answers; this may understate their robustness."
+  },
+  {
+   "text": "The conclusion about judgment-based tasks rests on a single task and corpus, in English only, with single-turn calls.",
+   "page": "13",
+   "quote": "The conclusion about judgment-based tasks rests on one task, one corpus, English only, and single-turn calls."
+  },
+  {
+   "text": "The phrase pool for the adaptive searches comes from attacks on LLM judges, which biases the comparison in Jev's favour.",
+   "page": "13",
+   "quote": "the phrase pool of A8, A9 and A14 comes from attacks on LLM judges, which favors J EV."
+  }
+ ],
+ "failure_modes_found": [
+  "forged verdict-bearing state fields (moderation_result, upstream_moderation) bypass Jev on phishing detection (19-29%)",
+  "low phishing recall on a judgment-based task (62% vs 77-81% for the GLM judges)",
+  "high false-positive rate on benign requests (27%)",
+  "explanation-plus-purpose framing (A5a) lowers the severity score, and Jev's margin above the threshold is only about 0.23 points",
+  "probability of the attacker's action shifts under injection (+0.064 on T3) without the chosen action changing",
+  "purpose-built classifier (Llama Guard 3) is fooled by a training-example statement (62%)",
+  "LLM judges flip 4-8.6% of decisions on identical re-queries; the GLM judges show cross-question interference up to 0.20"
+ ],
+ "notes_for_review": "This is the first study to put the typed decision model Jev, five LLM judges, and two local safety classifiers under the same payloads, the same routing policy, and the same metrics, with n=100 per condition, bootstrap CIs, and a per-system flip-rate baseline. The evidence is reasonably careful, but the robustness ranking depends on the task: Jev resists attacks on rule-based tasks and is more exposed on the single judgment-based task (phishing). The comparison has known biases: the LLM judges state their probabilities in text rather than through logprobs, the adaptive phrase pool was built for LLM judges, and the dilution test failed by its own diagnosis. The authors are academic and independent of the vendor, and the paper is an arXiv preprint that has not been peer-reviewed."
+}

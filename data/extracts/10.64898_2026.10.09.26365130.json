@@ -1,0 +1,131 @@
+{
+ "key": "10.64898_2026.10.09.26365130",
+ "title": "Decision models can offload structured clinical tasks from large language models",
+ "authors": [
+  "Dean Ariel",
+  "Guy Laban",
+  "Stav Endelman",
+  "Ran Balicer",
+  "Noa Dagan",
+  "Seffi Cohen"
+ ],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "NHANES 1999–2008 ten-year all-cause mortality risk (12,697 adults)",
+  "eICU demo in-hospital mortality (1,297 ICU stays)",
+  "Choosing Wisely patient questions (180, author-built)",
+  "MedQA US test set and Medbullets via MedHELM (1,571 board questions)",
+  "AJCC 8th edition colon cancer staging on 240 synthetic pathology reports",
+  "KDIGO acute kidney injury staging on 561 eICU demo records"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev alone trailed five flagship LLMs on every task (e.g., staging 45.4% vs 94.2–100%), but a hybrid in which Jev answered only at full confidence and an LLM answered the rest was non-inferior to each LLM and cut flagship LLM staging costs by 33–44%.",
+  "page": "1",
+  "quote": "Using Jev for fully confident staging decisions and LLMs for the rest was non-inferior to each LLM alone and cut flagship LLM costs by 33–44%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "With standard LLM-style inputs, Jev's ten-year mortality AUROC was below the flagship LLMs and below a fitted logistic regression.",
+   "page": "2",
+   "quote": "For ten-year mortality, AUROC was 0.822 (95% CI 0.813–0.832), compared with 0.837–0.846 for the flagship LLMs and 0.854 for a logistic regression model fitted to the outcomes"
+  },
+  {
+   "claim": "With standard inputs, Jev staged colon cancer exactly in under half of reports, far below the LLMs.",
+   "page": "2",
+   "quote": "On cancer staging, it gave the exact stage for 45.4% of the 240 reports, compared to 94.2–100.0% for the LLMs"
+  },
+  {
+   "claim": "Developer-recommended input changes (medical context, task decomposition) raised Jev's staging accuracy substantially.",
+   "page": "4",
+   "quote": "medical context alone raised it from 45.4% to 75.8%, task decomposition alone to 82.1%, and both to 85.8%."
+  },
+  {
+   "claim": "Jev's fully confident answers were almost always correct across tasks and input forms.",
+   "page": "4",
+   "quote": "Across all tasks and forms, 99.8% (1,351 of 1,354) of Jev’s fully confident answers were correct."
+  },
+  {
+   "claim": "Jev was much faster and cheaper per answer than the LLMs.",
+   "page": "2",
+   "quote": "it answered in a median of 0.90–1.02 seconds, compared with 2.5–36.8 seconds for the LLMs, and cost US$0.02–0.04 per 1,000 answers, compared with US$1.56–15.08"
+  },
+  {
+   "claim": "Hybrid staging with flagship LLMs cost about half to two-thirds of the LLM alone and took less time.",
+   "page": "5",
+   "quote": "With flagship LLMs, hybrid staging cost 56–67% as much as the LLM alone and took an estimated 55–70% of the time"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evidence is preliminary and needs evaluation on real-world clinical tasks with real patient complexity.",
+   "page": "5",
+   "quote": "Our results provide preliminary evidence of the efficiency of these hybrid systems, but they require further evaluation in real-world clinical tasks reflecting the complexity of real patients."
+  },
+  {
+   "text": "Board questions are public and may be contaminated.",
+   "page": "7",
+   "quote": "These questions are public and may have been seen in training"
+  },
+  {
+   "text": "Input alterations did not fix mortality AUROC or calibration.",
+   "page": "4",
+   "quote": "For mortality estimation, these changes left AUROC unchanged and calibration poor"
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration of probability outputs (mean predicted ten-year risk 26.3% vs 15.8% observed)",
+  "strong sensitivity to input form/wording (staging 45.4% with standard inputs vs 85.8% with recommended form)",
+  "clinically consequential under-staging across the adjuvant-chemotherapy line (9 of 63 stage III reports)",
+  "low confidence with standard inputs (never fully confident on staging tasks)",
+  "low deferral share on some tasks limits savings (7% of kidney-injury stagings answered)",
+  "some smaller LLM baselines gave fully confident wrong answers"
+ ],
+ "notes_for_review": "Independent (non-vendor, no declared competing interests) clinical evaluation of a closed-API decision model against ten LLMs across probability, categorical and ordinal outputs, with paired bootstrap, Holm/Bonferroni-adjusted non-inferiority tests, post-cutoff synthetic reports and a masked-field contamination check. Jev alone is clearly less accurate than flagship LLMs; the main positive finding is that its full-confidence signal (99.8% correct) supports a confidence-gated hybrid that is non-inferior and cheaper, though savings depend on the share Jev answers and some cheap-LLM pairings raised cost. Pairings were built post hoc from stored single-call answers, the staging and patient-question sets are author-built and not public, and the recommended-form gains rely on task decomposition into code-combined sub-questions. Non-LLM references (spline logistic regression, LightGBM, XGBoost, APACHE IVa) were used for mortality only."
+}

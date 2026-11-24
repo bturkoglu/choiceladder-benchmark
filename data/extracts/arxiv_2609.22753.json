@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2609.22753",
+ "title": "Replacing Large Language Models with Jev Decision Models for Low-Latency Edge Service Orchestration",
+ "authors": [
+  "Delong Li",
+  "Xu Wang",
+  "Haochen Gong",
+  "Rui Lang",
+  "Guangsheng Yu"
+ ],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-1.13.0 (typesafe/jev-1.13 via OpenRouter Decisions endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf-Qwen3.5-4B (SemIf-OpenJev)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (edge service orchestration and admission)",
+ "tasks_benchmarks": [
+  "EdgeIntent v1 (8,280 verified English requests, 33 conditions: input length, bundling, wording quality, contract width, catalog size and churn)",
+  "RQ5 Part A live admission with modeled execution",
+  "RQ5 Part B real three-node Tesseract OCR service on IIIT5K images"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 33 conditions, Jev-1.13.0 cuts median decision latency by 22.7–64.5% relative to the fastest hosted LLM. On four-field contracts its exact match is a few points lower (e.g. 0.940 vs 0.990 for DeepSeek-V4.1-Flash at base length), and on eight-field contracts it falls to 0.527–0.577 against 0.900–0.930.",
+  "page": "1",
+  "quote": "median decision latency by 22.7–64.5% relative to the fastest"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On four-field contracts, Jev's API fees per correct decision are 59.7–80.9% lower than the LLMs', at the cost of a few exact-match points.",
+   "page": "1",
+   "quote": "per correct decision are 59.7–80.9% lower at a cost of a few"
+  },
+  {
+   "claim": "Adding contract fields raises LLM output tokens and latency, while Jev's decision time stays at 0.264–0.280 s.",
+   "page": "11",
+   "quote": "output tokens and time but leaves Jev-1.13.0’s time unchanged."
+  },
+  {
+   "claim": "At eight fields DeepSeek-V4.1-Flash is 32.3–40.3 points more accurate than Jev for about 0.2 s more latency.",
+   "page": "11",
+   "quote": "At eight fields the trade reverses. DeepSeek-V4.1-Flash is then"
+  },
+  {
+   "claim": "When the catalog is passed with each request, Jev and the LLMs name unseen services as accurately as known ones under 50% churn. A retrained DistilBERT classifier reaches only 0.142 on unseen services.",
+   "page": "12",
+   "quote": "request lets Jev-1.13.0 and the LLMs absorb 50% churn with"
+  },
+  {
+   "claim": "In live admission with modeled execution, Jev completes 0.907–0.953 of requests exactly correct and on time from 1 to 16 requests/s, while the LLMs fall below 0.1 at high load.",
+   "page": "13",
+   "quote": "completes 0.907–0.953 of the requests exactly correct and"
+  },
+  {
+   "claim": "Caching repeated descriptions brings all interpreters to nearly the same latency, so Jev's advantage is limited to fresh decisions.",
+   "page": "15",
+   "quote": "Caching repeated descriptions removes most of this dif-"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Protocol deviations include a single run per case, and the benchmark corpus was generated and verified by LLMs (Gemini-3.8-Flash, Claude-Opus-5.5).",
+   "page": "7",
+   "quote": "a single run per case, and the corpus generators and verifier."
+  },
+  {
+   "text": "Hosted latency includes provider execution, routing and network transport, so the measurements depend on provider state at run time.",
+   "page": "5",
+   "quote": "latency includes provider execution, routing, and network"
+  },
+  {
+   "text": "The option limits of the self-hosted decision models (SemIf fails above 16 options; Laya fails at 254) come from their interfaces.",
+   "page": "12",
+   "quote": "the interfaces, recorded here as observed failures."
+  }
+ ],
+ "failure_modes_found": [
+  "exact match falls as contract width grows (Jev 0.527–0.577 at F=8)",
+  "default-baiting wording causes spurious specifications in every interpreter (Jev EM 0.610)",
+  "weaker unsupported-request detection for Jev (F1 0.723–0.929 vs 0.889–1.000 for the LLMs)",
+  "Jev API fee grows with catalog size and exceeds DeepSeek from 64 services",
+  "option-count limits: SemIf-Qwen3.5-4B rejects >16 options, Laya fails at 254",
+  "self-hosted readout latency grows sharply with input length (SemIf 0.124 to 1.159 s)",
+  "Laya very low accuracy and higher unsafe-locality rate (0.033–0.133)",
+  "self-hosted models collapse under bundled requests (SemIf 0.593 to 0.301, Laya to 0)"
+ ],
+ "notes_for_review": "This is a systems evaluation of Jev as an intent interpreter on an edge-admission path. It compares Jev with two self-hosted decision models and three hosted 'Flash' LLMs on a synthetic, blind-verified benchmark and on a real OCR service. The evidence is strong for latency: the hypotheses were fixed before the runs, the analysis uses paired tests with Holm correction and bootstrap CIs, and code is on GitHub. However, each case was run once, the benchmark text was generated by LLMs, and the paper is an arXiv preprint. Jev is consistently faster and cheaper but less accurate, and the gap widens to more than 30 points on eight-field contracts. The SemIf vs Qwen3.5-4B-JSON pair is a useful same-weights readout-vs-generation contrast, but SemIf's exact match is low (about 0.3–0.65)."
+}

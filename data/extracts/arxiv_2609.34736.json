@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2609.34736",
+ "title": "SeLMRoute: Probabilistic Semantic Evidence for Large Language Model Routing",
+ "authors": [
+  "Vasilis Perifanis",
+  "Nikolaos Pavlidis",
+  "Symeon Symeonidis"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JEV (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "LLM routing (model selection across candidate LLMs)",
+ "tasks_benchmarks": [
+  "LLMRouterBench performance-oriented setting (15 datasets, 20 models, 11,481 queries)",
+  "LLMRouterBench performance-cost setting (10 datasets, 13 flagship models, 12,446 queries)",
+  "AIME",
+  "BBH",
+  "EmoryNLP",
+  "FinQA",
+  "GPQA",
+  "HumanEval",
+  "K&K",
+  "KorBench",
+  "LiveCodeBench",
+  "MATH-500",
+  "MathBench",
+  "MBPP",
+  "MedQA",
+  "MELD",
+  "MMLU-Pro"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Routing on 40 JEV probability-mass features reaches 72.08 ± 0.45 AvgAcc over five grouped splits (72.64 grouped OOF), 3.27 points above the best single model (68.81) but only 0.9 points above GTE-Qwen2 embeddings, with which it is roughly tied.",
+  "page": "9",
+  "quote": "ProbabilityMass exceeds Best Single by 3.27 percentage"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Using the decision model to choose the target model directly (JEV-Direct, 68.78%) is clearly worse than using it to produce semantic features for a learned router (72.57%).",
+   "page": "11",
+   "quote": "The paired difference is 3.79% in favor of SeLMRoute, with"
+  },
+  {
+   "claim": "Swapping JEV for the open-weight Laya extractor lowers grouped OOF accuracy from 72.64% to 70.53%, still above the best single model (69.23%); the difference is significant (p = 0.00035).",
+   "page": "11",
+   "quote": "an AvgAcc of 70.53%, compared with 72.64% for JEV-"
+  },
+  {
+   "claim": "Keeping the probability mass beats hard argmax labels by 0.83 points, but the difference is not statistically significant (p = 0.1099).",
+   "page": "10",
+   "quote": "the difference is not statistically significant at the 5% level."
+  },
+  {
+   "claim": "Under Domain-OOD, the dense GTE-Qwen2 embedding (67.31%) beats the semantic probability-mass state (65.66%).",
+   "page": "13",
+   "quote": "GTE-Qwen2 shows a clear point advantage under this"
+  },
+  {
+   "claim": "In the 13-model performance-cost setting, routing beats GPT-5 accuracy in all five splits (mean PerfGain 2.66%), but no split shows positive strict cost savings.",
+   "page": "15",
+   "quote": "CostSave is not achieved in any of the five splits."
+  },
+  {
+   "claim": "Running JEV over the full 16 probes costs about $0.0675 per 1,000 queries, but adds about 350 ms mean (481 ms p95) of remote extraction latency.",
+   "page": "16",
+   "quote": "$0.0675 per 1,000 queries."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Published LLMRouterBench routers use a different split protocol, so the comparison with them is external only and has no paired test.",
+   "page": "10",
+   "quote": "use the published values for paired statistical claims."
+  },
+  {
+   "text": "The 12-probe reduced state could not be shown noninferior to the full 16-probe state.",
+   "page": "12",
+   "quote": "Noninferiority therefore cannot be established,"
+  },
+  {
+   "text": "Better predicted quality did not translate into demonstrated monetary savings.",
+   "page": "17",
+   "quote": "although reliable monetary savings are not established."
+  }
+ ],
+ "failure_modes_found": [
+  "weaker than dense embeddings under unseen-domain shift",
+  "direct decision-model routing underperforms a learned router",
+  "routing accuracy depends on extractor quality (Laya < JEV)",
+  "entropy-based abstention threshold gives almost no gain after domain shift",
+  "added extraction latency from remote API"
+ ],
+ "notes_for_review": "This paper uses a decision model (JEV, plus Laya as an alternative) as a feature extractor: 16 typed binary and 4-level ordinal probes whose probabilities feed a CatBoost router. The evaluation is careful (grouped splits, 5 seeds, cluster bootstrap and permutation tests, nested probe selection, validation-only cost operating points). But the gains over dense embeddings, domain-only labels and TF-IDF are under one point and mostly untested for significance, and under Domain-OOD the embedding baseline does better. The most useful survey finding is the ablation: asking the decision model to pick a model directly does clearly worse than using its outputs as features."
+}

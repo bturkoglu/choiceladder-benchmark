@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2609.36059",
+ "title": "Mnemon: Raw Records, Fast Judgments, Slow Thoughts",
+ "authors": [
+  "Guangren Wang"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (long-term conversational memory retrieval for LLM assistants)",
+ "tasks_benchmarks": [
+  "LoCoMo (1,540 non-adversarial questions)",
+  "LongMemEval-S (500 questions)",
+  "HaluMem (Medium set, 3,467 questions)",
+  "BEAM-100K (400 questions)",
+  "BEAM-10M (200 questions)",
+  "gold-evidence separation on 14,359 records from 599 LoCoMo and LongMemEval-S questions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the same 14,359 records, Jev separates gold evidence with AUC 0.942 versus 0.900 for DeepSeek-V4.1-Flash and 0.853 for gpt-4.1-mini, and the full Mnemon system scores 91.7% on LoCoMo and 83.8% on LongMemEval-S with gpt-4.1-mini answering.",
+  "page": "10",
+  "quote": "Jev separates gold evidence best (Figure 3): AUC 0.942 overall against 0.900 for DeepSeek and 0.853 for gpt-4.1-mini"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A Jev call judging 24 records takes 0.34 s while answering two propositions per record, whereas the two LLMs take 1.05 to 3.74 s for one proposition.",
+   "page": "10",
+   "quote": "A Jev call on 24 records takes 0.34 s while answering two propositions per record; the LLMs take 1.05–3.74 s for one"
+  },
+  {
+   "claim": "With gpt-4.1-mini answering, Mnemon scores 91.7% on LoCoMo, above MemOS (88.83%) and the other 13 systems re-evaluated by OmniMemEval.",
+   "page": "8",
+   "quote": "On LoCoMo it scores 91.7%, against 88.83% for MemOS and at most 83.48% for the rest"
+  },
+  {
+   "claim": "Jev reads 9 to 19 times more record tokens than the answering model at about a tenth of the price per token, keeping answer context under 4k tokens.",
+   "page": "8",
+   "quote": "per question, Jev reads 35–73k tokens of records, 9–19 times what the answering model reads, at about a tenth of its price per token"
+  },
+  {
+   "claim": "Using Jev to judge raw records at read time was 7.3 points more accurate on LoCoMo than Jev-Mem, which uses the same Jev to organize memory at write time.",
+   "page": "11",
+   "quote": "Jev-Mem scores 84.4% (82.1% under DeepSeek), 7.3 points below Mnemon (95% CI +5.5 to +9.2;"
+  },
+  {
+   "claim": "Cost per question grows by a factor of only 1.11 from BEAM-100K to BEAM-10M histories.",
+   "page": "9",
+   "quote": "From BEAM-100K to BEAM-10M the cost per question grows by a factor of 1.11"
+  },
+  {
+   "claim": "On benchmarks the design targeted least, Mnemon ranks in the middle or lower half.",
+   "page": "9",
+   "quote": "Mnemon ranks eighth of 13 systems on HaluMem and tenth of 12 on BEAM-100K."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The system was developed on the evaluation benchmarks; none is held out.",
+   "page": "11",
+   "quote": "Mnemon was developed on LoCoMo and LongMemEval-S, and consolidation was designed after we had seen results on HaluMem and BEAM-100K, so none of the benchmarks is held out."
+  },
+  {
+   "text": "Single run per configuration, with run-to-run differences up to 2.6 points observed earlier.",
+   "page": "11",
+   "quote": "Each configuration ran once per setting, and two identical runs of an earlier configuration differed by up to 2.6 points."
+  },
+  {
+   "text": "Depends on the proprietary hosted Jev model; no substitute was tested in the full system.",
+   "page": "11",
+   "quote": "but no substitute was tested in the full system."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model handles counting, arithmetic, date comparison and multi-hop reasoning poorly (delegated to the LLM)",
+  "weaker on open-domain inference and preference questions",
+  "run-to-run variance up to 2.6 points",
+  "grader disagreement (sign flip on HaluMem consolidation gain)",
+  "linear search latency on very large histories (3.5 s reads on 108,810 records)"
+ ],
+ "notes_for_review": "Uses an existing closed decision model (Jev 1.13) as a per-record yes/no judge inside a read-time memory agent, with an LLM for planning and answering; the rules use only Jev's ranking and the p >= 1/2 decision, so they are invariant to calibration (Proposition 1). The direct decision-model test is a ROC/AUC and latency comparison against gpt-4.1-mini and DeepSeek on 14,359 records; how LLM probabilities were obtained for the AUC is not described. Evidence is single-run, single-author, not peer reviewed, with no held-out benchmark and grader differences of 1–2 points against the OmniMemEval baselines; system-level results are mixed (2nd on LongMemEval-S, 8th/13 on HaluMem, 10th/12 on BEAM-100K). The Jev-Mem comparison holds the decision model fixed but the authors note it is not an ablation."
+}

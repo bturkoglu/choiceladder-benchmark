@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.14309",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "MMDM"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

@@ -1,0 +1,128 @@
+{
+ "key": "10.21203_rs.3.rs-11596861_v1",
+ "title": "Preliminary evaluation of a typed decision model for counselling dialogue coding using motivational interviewing",
+ "authors": [
+  "Elad Refoua",
+  "Mor Bar",
+  "Shaked Seker",
+  "Hadar Dery",
+  "Ziv Ben-Zion",
+  "David Piterman",
+  "Zohar Elyoseph"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe AI, typesafe/jev-1.13-20260917 via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical (psychotherapy / motivational interviewing dialogue coding)",
+ "tasks_benchmarks": [
+  "AnnoMI therapist behaviour (4 codes)",
+  "AnnoMI client talk type (3 codes)",
+  "AnnoMI ten-expert subset (7 transcripts, 428 utterances)",
+  "AnnoMI full corpus (9,699 utterances)",
+  "LLM-generated rewording check (423 retained utterances)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against the ten-expert plurality Jev 1.13 reached leave-one-out kappa 0.849 (therapist) and 0.749 (client), below Claude Opus 5.5's point estimates (0.878, 0.768) but with intervals including zero, had lower ECE (0.017/0.038 vs 0.103/0.139 Claude and 0.051/0.123 GPT-6 sol), and the LLMs cost 64-175 times as much per code with 7-8 times longer median latency.",
+  "page": "3",
+  "quote": "Retained successful LLM calls cost 64-175 times as much as Jev’s, with median response times 7-8 times as long."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On client talk type Jev's mean kappa exceeded the experts' mean by 0.154, though the consensus reference favours a coder that tracks the plurality.",
+   "page": "6",
+   "quote": "For client talk type it was 0.749 [0.666, 0.824], 0.154 [0.081, 0.229] above the experts’ mean of 0.595"
+  },
+  {
+   "claim": "Agreement differences between Jev and Claude Opus 5.5 were not resolved; the intervals allowed Claude to be better.",
+   "page": "6",
+   "quote": "both agreement-difference intervals between the typed model and Claude Opus 5.5 included zero and allowed Claude Opus 5.5 to agree better by up to 0.079 and 0.089."
+  },
+  {
+   "claim": "Against the ten-expert plurality, Jev's confidence was well calibrated on both tasks.",
+   "page": "8",
+   "quote": "Its expected calibration error (ECE) was 0.017 [0.012, 0.061] for therapist behaviour and 0.038 [0.019, 0.080] for client talk type"
+  },
+  {
+   "claim": "The prespecified calibration target against single coders on the full corpus was missed.",
+   "page": "8",
+   "quote": "Against single coders on the full corpus its ECE was 0.054 and 0.103 (Supplementary Fig. 1), so our prediction of 0.05 or less on both tasks failed."
+  },
+  {
+   "claim": "Coding the full corpus with Jev cost far less than the projected LLM cost, though all LLM costs were under US$50.",
+   "page": "9",
+   "quote": "Coding all 9,699 AnnoMI utterances cost US$0.25, against a projected US$16.93 and US$46.22 for the two LLMs."
+  },
+  {
+   "claim": "Memorisation checks did not meet the memorisation predictions but cannot exclude contamination.",
+   "page": "8",
+   "quote": "The rewrites retained a mean Jaccard word overlap of 0.59 (Methods), and the checks do not rule out memorisation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single public corpus of English demonstration sessions with a coarse coding scheme.",
+   "page": "10",
+   "quote": "They come from one public corpus of English demonstration sessions and one coarse coding scheme (four therapist and three client codes)"
+  },
+  {
+   "text": "Sycophancy and prompt-format sensitivity were not tested.",
+   "page": "10",
+   "quote": "we did not test sycophancy or sensitivity to prompt"
+  },
+  {
+   "text": "Bootstrap intervals treat clustered utterances as independent; only seven transcripts.",
+   "page": "15",
+   "quote": "These intervals treat utterances as independent, although the utterances are clustered within seven transcripts."
+  }
+ ],
+ "failure_modes_found": [
+  "weak on client sustain talk (F1 0.554 against single coders)",
+  "calibration worse against single-coder reference (client ECE 0.103; Claude stated probabilities better calibrated there)",
+  "small, uncertain kappa drop on LLM-reworded inputs (0.025 therapist, 0.040 client)",
+  "memorisation/contamination not ruled out",
+  "ties between top options (8 of first 2,873 answers)",
+  "closed option list needs explicit no-match option; no reasons returned, errors hard to audit"
+ ],
+ "notes_for_review": "An independent clinical-domain evaluation of Jev 1.13 against ten experts and two frontier LLMs on AnnoMI, with careful reporting of intervals, contamination probes and failed predictions. Evidence is limited: seven transcripts for the main comparison, demonstration sessions only, a plurality reference that favours consensus-tracking coders, and LLM confidence taken from stated (verbalised) probabilities rather than token log-probabilities, which likely disadvantages the LLMs on calibration. Predictions were committed only to a local git repository (not a public registry), code and data are on request, rewrites were generated and checked by Claude without human review, and it is a non-peer-reviewed preprint; one author has Anthropic research funding outside this work."
+}

@@ -1,0 +1,13 @@
+{
+ "key": "10.20944_preprints202609.2677.v1",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

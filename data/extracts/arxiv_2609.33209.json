@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2609.33209",
+ "title": "Beyond Calibration: Do a Typed-Decision Model's Probabilities Obey the Probability Axioms?",
+ "authors": [
+  "Keyi Li",
+  "Yihao He",
+  "Quanyi Li"
+ ],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13-20260917, via OpenRouter decisions endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (natural language inference) and biomedical QA; label-free probabilistic coherence",
+ "tasks_benchmarks": [
+  "ChaosNLI (100 items, MNLI-based)",
+  "PubMedQA expert-labelled (60 items, 19 in the Jevals suite)",
+  "own coherence battery: negation, disjunctive complement, partition additivity, disjunction additivity, description invariance, monotonicity, cross-format consistency, bundling invariance"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 480 negation pairs Jev's yes-probabilities for a statement and its negation miss summing to one by 0.064 on average, against 0.293 for Qwen3.8-27B's first-token readout and 0.122 for its verbalized readout.",
+  "page": "1",
+  "quote": "On 480 negation pairs, Jev’s probabilities for “the label is X” and “the label is not X” miss summing to one by 0.064 on average (95% CI 0.055 to 0.072)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Qwen3.8-27B's first-token readout violates negation complementarity by 0.293 on average, with two thirds of pairs off by more than 0.1.",
+   "page": "5",
+   "quote": "Qwen3.8-27B’s first-token pairs scatter widely, with a mean violation of 0.293 (0.270 to 0.316) and 66.5% of pairs beyond 0.1."
+  },
+  {
+   "claim": "Jev's negation violation is well above its repeat-noise floor of 0.013, so Jev is not coherent either.",
+   "page": "6",
+   "quote": "The lower confidence bound of its violation, 0.055, is more than three times this floor, so the violation is not an artifact of repeat noise."
+  },
+  {
+   "claim": "The gap to Qwen persists on confidence-matched pairs, so higher confidence does not explain Jev's better coherence.",
+   "page": "6",
+   "quote": "The more confident system is not simply the more coherent one."
+  },
+  {
+   "claim": "Jev over-endorses single-label statements, so its three separate yes/no probabilities over a partition sum to 1.14 on average.",
+   "page": "7",
+   "quote": "Asked separately whether each of the three labels applies, Jev gives probabilities that sum to 1.14 on average and to more than one on 159 of 160 items."
+  },
+  {
+   "claim": "Bundling all ten questions in one Jev request changes answers no more than repeat noise.",
+   "page": "8",
+   "quote": "Asking all ten questions in one request changes Jev’s answers no more than repeating a request does"
+  },
+  {
+   "claim": "LLM incoherence depends on the probability readout, so single-readout LLM baselines mix model and elicitation method.",
+   "page": "10",
+   "quote": "The incoherence we observe is therefore partly a property of the readout rather than of the model’s underlying judgment"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one comparison LLM, run without thinking; results do not generalise to LLMs in general.",
+   "page": "11",
+   "quote": "The comparison LLM is a single model, run with thinking disabled."
+  },
+  {
+   "text": "No paraphrase control; part of the measured violation may be wording sensitivity.",
+   "page": "10",
+   "quote": "Our study has no paraphrase control, and one audit found negation violations no larger than those produced by rewording a question [24]."
+  },
+  {
+   "text": "Public datasets mean memorization cannot be excluded.",
+   "page": "11",
+   "quote": "Both datasets are public, so memorization cannot be excluded, although the Jevals-suite items behaved like the others."
+  }
+ ],
+ "failure_modes_found": [
+  "negation complementarity violations about five times repeat noise (Jev)",
+  "over-endorsement of single-label statements; partition sums to 1.14 (Jev)",
+  "yes/no vs choice-format disagreement of about 0.09 (Jev) and 0.13 (Qwen first-token)",
+  "explicit disjunction under-endorsed relative to sum of parts and to negated wording (both systems)",
+  "Jev violations concentrated where its answer is uncertain",
+  "Qwen first-token readout rejects both a statement and its negation in 196 of 480 pairs",
+  "verbalized LLM probabilities coarse and clustered on 0.05/0.95",
+  "non-deterministic repeat answers (Jev identical only 39.1% of the time)"
+ ],
+ "notes_for_review": "A small, careful label-free audit of Jev 1.13 coherence on 160 items (480 negation pairs) against two readouts of one open-weight LLM, with a measured repeat-noise floor, confidence-matched and double-negation controls, bootstrap CIs and a permutation test; code and raw logs are released. Jev is more coherent than both Qwen readouts on the primary negation identity, but the advantage is mixed on secondary identities (disjunction additivity close; normalized cross-format agreement Qwen no worse). Several analyses are explicitly exploratory and listed post hoc, and there is no paraphrase control. Latency (Jev 0.64 s vs local Qwen 0.44 s median) and cost ($0.076 for 3,360 Jev calls) are reported but are not the focus."
+}

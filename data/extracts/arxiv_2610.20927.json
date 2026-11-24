@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2610.20927",
+ "title": "Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents",
+ "authors": [
+  "Guanghui Min",
+  "Chen Chen"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev-1.13 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating (context compaction for long-horizon LLM agents)",
+ "tasks_benchmarks": [
+  "AppWorld test-normal (168 tasks)",
+  "OfficeBench (95-task ACON test set)",
+  "AppWorld training split (90 tasks, summary-composition and failure analysis)",
+  "300 annotated reasoning entries for judge validation (provenance and correctness AUROC)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev to prune unsupported summary entries raises Pass3 over the OpenClaw prompting compressor by 2.1 to 8.9 points across two benchmarks and two agent models, at a judge cost of about $1.2-$1.5 per 1,000 tasks.",
+  "page": "9",
+  "quote": "SJC raises Pass3 over the underlying compressor by 2.1%–8.9%, with the largest gains on harder tasks"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev distinguishes supported from unsupported summary entries with AUROC 0.905 against annotated labels.",
+   "page": "3",
+   "quote": "Jev separates the two with an AUROC of 0.905"
+  },
+  {
+   "claim": "Most forward-looking entries in OpenClaw summaries have no source in environment outputs.",
+   "page": "3",
+   "quote": "67.7% of open TODOs and 86.1% of pending user asks have no source"
+  },
+  {
+   "claim": "Most analysed failed runs trace back to an action that executes a specific summary entry.",
+   "page": "3",
+   "quote": "In 29 of the 35 failed runs, the failing action carries out a specific summary entry"
+  },
+  {
+   "claim": "Fast-Jev, which uses the same judge on raw history, falls below Prompting in three of four settings, so the gain is attributed to the question posed and where it is applied.",
+   "page": "6",
+   "quote": "so the gain comes from what the judge is asked and where it is applied, not from the judge itself"
+  },
+  {
+   "claim": "The Jev judge adds little cost.",
+   "page": "7",
+   "quote": "At $0.042 per million input tokens, the judge costs $1.2–$1.5 per 1,000 tasks."
+  },
+  {
+   "claim": "A generative self-judge is less repeatable than Jev; over five reissues it flipped 8.6% of entries versus 2.1% for Jev, including many entries Jev scores very low.",
+   "page": "8",
+   "quote": "judge changes its answer on 23.4% of the entries that Jev scores below 0.2"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The filter judges provenance, not correctness; supported and unsupported entries are correct at similar rates, and correct or helpful entries are sometimes pruned.",
+   "page": "9",
+   "quote": "SJC filters by provenance, not correctness, and the two are largely independent"
+  },
+  {
+   "text": "Narrow evaluation scope: two benchmarks, two agent models, one host compressor, small context windows, single-instruction tasks only.",
+   "page": "9",
+   "quote": "Our evaluation covers two benchmarks, two agent models, and one host compressor"
+  },
+  {
+   "text": "Depends on an external API judge with non-deterministic scores; the failure analysis relies on LLM annotators.",
+   "page": "9",
+   "quote": "SJC also depends on an external judge model accessed through an API, whose scores are not fully deterministic"
+  }
+ ],
+ "failure_modes_found": [
+  "source score does not predict correctness (correctness AUROC of source score 0.444)",
+  "conservative threshold prunes correct and sometimes helpful entries (recovers 64.2% of supported entries)",
+  "judge scores not fully deterministic (2.1% of entries flip across reissues)",
+  "generative self-judge less repeatable (8.6% flips) and worse in 3 of 4 settings",
+  "same decision model applied to raw history (Fast-Jev) underperforms prompting compaction"
+ ],
+ "notes_for_review": "Uses a closed decision model (Jev-1.13 via OpenRouter, probability of 'yes') as a cheap per-entry provenance gate on agent compaction summaries; Jev is a component, not the object of study, and its size and base model are not reported. Gains over the prompting compressor are consistent in Pass3 (all four settings) but small in places, rest on three runs per configuration, and accuracy drops by 1.0 point in one setting; uncompressed execution still beats SJC. The Jev-vs-generative comparisons (self-judge Pass3, GPT-5.6 Luna AUROC 0.792 vs 0.905 with bootstrap CIs, repeatability) are useful evidence for decision-model readouts, though calibration is claimed but not measured with ECE/Brier and latency is not reported. Authors are academic (UVA), not affiliated with TypeSafe AI; preprint, not peer reviewed."
+}

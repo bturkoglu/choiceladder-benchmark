@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2610.15742",
+ "title": "RSAJEV: Training-Free Abstaining Prototype Memory for Eliminating Silent Hallucination in JEV-Based Remote Sensing Classification",
+ "authors": [
+  "Man Chen",
+  "Antai Chen",
+  "Shuai Xu",
+  "Chengjie Gu",
+  "Huaping Zhou",
+  "Kelei Sun",
+  "Tao Wu",
+  "Yongjie Huang"
+ ],
+ "date": "2026-10-11",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "RSJEV official AID weights (one-pass lettered-option decider)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "own UCM-trained RSJEV-style checkpoint (LoRA, official protocol)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "RSAJEV (own training-free prototype/shrinkage-Mahalanobis readout on the [ANS] slot)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "remote sensing scene classification",
+ "tasks_benchmarks": [
+  "UC Merced Land Use (UCM, 21 classes)",
+  "AID (30 classes)",
+  "NWPU-RESISC45 (45 classes, unseen target only)",
+  "cross-dataset zero-adaptation gate (AID/UCM to UCM/AID/NWPU)",
+  "open-set UCM 14 seen/7 unseen",
+  "open-set AID 20 seen/10 unseen"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Keeping the one forward pass but swapping the letter-logit readout for a training-free shrinkage-Mahalanobis prototype readout (K=16) lifts AID-to-UCM zero-adaptation accuracy from 21.52% to 89.43%, and open-set AUROC reaches 0.91–0.99 versus 0.38–0.96 for letter confidence.",
+  "page": "8",
+  "quote": "AID → UCM (cross, 21 classes) 21.52 57.33 78.76 89.43 +10.7"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The trained letter-token head of the one-pass decider transfers erratically across vocabularies: official AID weights reach only 21.52% on UCM and 7.35% on NWPU.",
+   "page": "7",
+   "quote": "weights collapse to 21.52 on UCM and 7.35 on NWPU. A"
+  },
+  {
+   "claim": "Under out-of-vocabulary weights the letter head is more confident on unseen than on seen classes (AUROC 0.38–0.40).",
+   "page": "2",
+   "quote": "at 0.38–0.40: the readout is more confident about classes"
+  },
+  {
+   "claim": "On UCM 14/7 open-set, max-softmax letter confidence gives AUROC 0.3853 while the shrinkage-Mahalanobis readout gives 0.9147.",
+   "page": "9",
+   "quote": "maha (ours, λ=0.05) 0.9147 0.4671 0.2680"
+  },
+  {
+   "claim": "Even in-domain on AID with official weights, the training-free prototype readout (97.51) slightly beats the trained letter head (97.39).",
+   "page": "11",
+   "quote": "strongest, the retrieval prototype readout (97.51) still exceeds"
+  },
+  {
+   "claim": "The training-free text-template readout is unstable, swinging 74 points across target domains.",
+   "page": "7",
+   "quote": "readout, though also training-free, swings 74 points across"
+  },
+  {
+   "claim": "Score fusion of readouts never beats the best single readout.",
+   "page": "9",
+   "quote": "Score fusion fails again (0.47 and 0.49, neither beating the best"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Latency was measured under a full fp32 pipeline and is not directly comparable to the published A40 figure; it is presented as a conservative upper bound.",
+   "page": "11",
+   "quote": "compared—232.49 ms is thus a conservative upper bound."
+  },
+  {
+   "text": "The readout needs K labelled reference images per class plus a reference pool for covariance estimation.",
+   "page": "11",
+   "quote": "overhead is K reference images per class and a reference"
+  },
+  {
+   "text": "Open-set margins narrow near the ceiling; the remaining headroom is in the representation, not the readout.",
+   "page": "11",
+   "quote": "discriminative limit, with the remaining headroom on the"
+  }
+ ],
+ "failure_modes_found": [
+  "letter-head collapse out of training vocabulary (7.35–96.40% depending on training trajectory)",
+  "inverted confidence on unseen classes (AUROC 0.38) / no abstention channel (silent hallucination)",
+  "text-template readout instability across datasets and as ID-ness score",
+  "score fusion degrades performance"
+ ],
+ "notes_for_review": "Takes an existing one-pass lettered-option decider (RSJEV on Qwen3.5-0.8B) and shows that the letter-logit readout, not the slot representation, causes the cross-vocabulary and open-set failures; replacing it with a training-free prototype/shrinkage-Mahalanobis readout over the same cached [ANS] hidden state fixes most of both. The evidence is internally consistent across 10 settings, but it rests on single splits (seed 42), with no confidence intervals and no generative-MLLM or CLIP-style baselines in the numbers, and the readout uses K=16 labelled references, so it is not strictly zero-shot. Useful for the survey as a documented case of option-letter decision heads being overconfident on out-of-vocabulary inputs, and as an argument that abstention should be read from the representation rather than the decision head."
+}

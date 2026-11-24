@@ -1,0 +1,128 @@
+{
+ "key": "zenodo_23186352",
+ "title": "Noma: An Open System One Decision Model from a Sliced Decoder and Trained Heads",
+ "authors": [
+  "Atul Saxena",
+  "Divyanshi Sharma"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Noma (Blackdrome AI Labs), own model",
+   "access": "open_weights",
+   "params": "4B backbone sliced to 18 of 32 layers; heads 22.2M (four listwise) or 2.9M (one pointwise)",
+   "base_model": "Qwen3.5-4B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating; general (routing, intent, policy, severity, relevance, tone and safety, temporal/numeric)",
+ "tasks_benchmarks": [
+  "Private sealed set (401 decisions, 12 families; 386 scored for accuracy, 15 for abstain)",
+  "JevBench easy tier (48)",
+  "JevBench original tier (72)",
+  "JevBench hard tier split into exposed hard (55) and held-out hard (56)",
+  "Banking77 sample (462 items, 77 options)",
+  "CLINC150 in-scope sample (450 items, 150 options) plus 150 out-of-scope queries"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Noma scores 82.6% on a private 386-item sealed set (ECE 0.043) and answers in 15 ms median on one H100, but only 48.2% on 56 held-out multi-step items.",
+  "page": "1",
+  "quote": "On single-pass decisions Noma scores 82.6% on a sealed, human-reviewed set that we also used to compare development runs"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Slicing the 4B decoder to 18 of 32 layers loses no measured accuracy on the sealed set over three seeds per arm.",
+   "page": "10",
+   "quote": "On the sealed set the two depths have the same mean accuracy over three seeds, 79.4% against 79.4%."
+  },
+  {
+   "claim": "The abstain output separates unsupported items only when it has its own supervised loss.",
+   "page": "12",
+   "quote": "the area under the ROC curve falls from 0.82 [0.70, 0.93] to 0.46 [0.32, 0.60] on the sealed set"
+  },
+  {
+   "claim": "A minimal configuration with one small pointwise head and no ensemble matches the full design within noise at the 6,000-item recipe.",
+   "page": "12",
+   "quote": "On the sealed set the minimal configuration scores 80.2% against 79.4%, a difference of +0.8 points [−1.3, +2.8]"
+  },
+  {
+   "claim": "On held-out multi-step items the released model is far less accurate than on single-pass decisions.",
+   "page": "14",
+   "quote": "48.2% [35.7, 61.0] on held-out hard against 82.6% on the sealed set."
+  },
+  {
+   "claim": "Served over HTTP on one H100, the released model answers public benchmark items with a median latency of about 15 ms.",
+   "page": "9",
+   "quote": "model answers the 231 public benchmark items with a median of 15.1 ms end to end and a 95th percentile of 83.8 ms"
+  },
+  {
+   "claim": "On two intent datasets not in its training sources, with all labels given as options, the model is reasonably accurate and calibrated without adaptation.",
+   "page": "9",
+   "quote": "It reaches 70.1% [65.8, 74.1] and 83.6% [79.8, 86.7] with ECE of 0.060 and 0.070."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No external baseline and no step-by-step reasoning model was run.",
+   "page": "15",
+   "quote": "We ran no baseline that is not our own architecture and no model that reasons step by step."
+  },
+  {
+   "text": "The main evaluation set was used for development and release selection, is private, and has few abstain items.",
+   "page": "15",
+   "quote": "The sealed set was used to compare development runs, is private, and has only 15 items without a supported answer."
+  },
+  {
+   "text": "Training data are not released, so the controlled runs cannot be replicated externally.",
+   "page": "15",
+   "quote": "The training set is not released, so outside replication of the controlled runs requires other data."
+  }
+ ],
+ "failure_modes_found": [
+  "low accuracy on multi-step / chained-computation items (about 45-62% across configurations, chance 33.5%)",
+  "overconfidence on multi-step items (confidence about 23 points above accuracy; ECE 0.282 on held-out hard)",
+  "option-order sensitivity (9.7% of sealed choice answers change when options are reversed)",
+  "head-disagreement uncertainty is a weak error detector (AUROC 0.59-0.63 vs 0.81-0.82 for max probability)",
+  "abstain probability stays far below 0.5 on out-of-scope queries, needs a tuned threshold",
+  "unexplained latency outliers (four requests 0.5 to 1 s in one length bucket)"
+ ],
+ "notes_for_review": "Vendor-authored open-weight decision model (LoRA-tuned Qwen3.5-4B sliced to 18 layers with marker-state heads) compatible with the Jev request format, released on Zenodo with code and weights but no training data. The ablation work is careful (paired per-item tests, seed-aware bootstrap intervals, 13-gram contamination check, option-order test) and reports several null and negative results, but there is no comparison to any external baseline, generative LLM, log-prob readout or other decision model, so outcome versus baselines cannot be judged. The headline 82.6% is on a private set that was also used for development and release selection, and the held-out multi-step set has only 56 items (about ±13 point intervals). The document gives only 'October 2026' as the date; the day in this record is a placeholder."
+}

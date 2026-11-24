@@ -1,0 +1,159 @@
+{
+ "key": "arxiv_2610.03324",
+ "title": "To Jev or Not? Evaluating the Accuracy and Efficiency of Structured Decision Models for Hate-Speech Moderation",
+ "authors": [
+  "Demetris Paschalides",
+  "George Pallis",
+  "Marios D. Dikaiakos"
+ ],
+ "date": "2026-10-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Decider",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen 2B (version not stated)"
+  },
+  {
+   "name": "SemIf/Qwen3.5-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "SemIf/Qwen3.5-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Bespoke-Nimble-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B + LoRA"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "content moderation",
+ "tasks_benchmarks": [
+  "Dynamic (Dynamically Generated Hate Speech) binary",
+  "Measuring Hate Speech (MHS) binary",
+  "HateXplain binary and three-class",
+  "HateCheck binary",
+  "Dynamic conduct type (six classes)",
+  "HateCheck referenced group",
+  "HateCheck general vs directed hate"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On HateCheck, Jev (direct) reaches .960 macro-F1 versus .976 for GPT-6 Sol, at $0.033 versus $1.177 per 1,000 texts (about 97% lower cost) and 336 ms versus 1,426 ms median latency.",
+  "page": "8",
+  "quote": "for Luna, and $1.177 for Sol. Thus, Jev scores 1.6 macro-F1"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Commercial LLMs significantly outperformed all decision models only on Dynamic; Decider led on MHS (.801 vs .691/.682), while supervised classifiers lost up to 54 points out of domain.",
+   "page": "8",
+   "quote": "only on Dynamic, whereas supervised classifiers lost up to"
+  },
+  {
+   "claim": "Supplying the dataset's own definition gave 8 significant gains, 8 significant losses and 12 inconclusive results out of 28 model-dataset comparisons, while changing up to 28% of predictions.",
+   "page": "6",
+   "quote": "28 comparisons, 8 are significant gains, 8 are significant losses,"
+  },
+  {
+   "claim": "Decomposing the definition into component questions with a fixed rule significantly improved macro-F1 in 6 of 30 comparisons and lowered it in 11, with no supported gain for either commercial LLM.",
+   "page": "8",
+   "quote": "in 6 of 30 comparisons and lowers it in 11, with no supported"
+  },
+  {
+   "claim": "Median direct-classification latency on HateCheck was 48 ms for Laya, 184 ms for SemIf-4B, 336 ms for Jev, versus 844 ms (Luna) and 1,426 ms (Sol).",
+   "page": "8",
+   "quote": "48 ms for Laya, 184 ms for SemIf-4B, 336 ms for Jev, and"
+  },
+  {
+   "claim": "All decision models identified the referenced group well (macro-F1 > .92) but none exceeded .70 on general-vs-directed hate or .54 on conduct type.",
+   "page": "7",
+   "quote": "scores above .92 on the group, whereas none exceeds .70 on"
+  },
+  {
+   "claim": "Supervised classifiers transferred poorly across datasets, losing up to 54 macro-F1 points outside their training data.",
+   "page": "8",
+   "quote": "54 points outside their training data. Benchmark rankings are"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All datasets are English, so conclusions about other languages are limited.",
+   "page": "9",
+   "quote": "All datasets contain English texts"
+  },
+  {
+   "text": "HateCheck cases were written to probe specific abilities, so the favorable quality-cost result needs confirmation on everyday moderation traffic.",
+   "page": "9",
+   "quote": "favorable quality-cost results need confirmation on everyday"
+  },
+  {
+   "text": "Prior training exposure to the datasets is uncertain; 'out-of-the-box' does not establish that evaluation data were unseen.",
+   "page": "9",
+   "quote": "training, not establishing that the evaluation data were unseen."
+  }
+ ],
+ "failure_modes_found": [
+  "definition sensitivity: supplied definitions flip 2.8-28% of predictions with inconsistent net effect",
+  "decomposition suppresses recall when a component gate rejects hateful texts (Decider HateCheck recall .76 to .17; Laya Dynamic .55 to .28)",
+  "degenerate label bias (SemIf/Qwen3.5-2B labels almost every MHS comment as hate, macro-F1 .220 below all-non-hate .431)",
+  "confusion between offensive and hateful language in three-class task",
+  "model rankings do not transfer across datasets",
+  "weak performance on rare-class attribute tasks (conduct, direction)",
+  "policy-trained CoPE loses agreement when given definitions on three of four datasets"
+ ],
+ "notes_for_review": "Independent academic evaluation of six existing decision-model configurations (Jev API, Laya decision heads, Decider, SemIf label-probability readout, Bespoke-Nimble LoRA) on four hate-speech datasets against CoPE, BART-MNLI, GPT-5.6 Luna, GPT-6 Sol and supervised classifiers; readout is mixed across models (decision heads, answer-token probabilities, black-box API), hence 'other'. Evidence is reasonably careful: full test sets, paired group bootstrap with Bonferroni-adjusted intervals, near-duplicate-aware splits, and a threshold-tuned control showing most decomposition gains are operating-point shifts; but single runs, no calibration metrics, no option-order test, pinned hosted identifiers may not fix weights, and no code release is stated. The headline cost-quality result rests on HateCheck, a synthetic functional test set, and the selective-routing analysis (Laya to Sol) is exploratory with untuned referral fractions."
+}

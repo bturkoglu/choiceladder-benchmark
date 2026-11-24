@@ -1,0 +1,150 @@
+{
+ "key": "10.17613_vq50q-4kz38",
+ "title": "Cogent: CPU-First Typed Decision Models with Option Independence by Construction",
+ "authors": [
+  "Carlo Esposito"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Cogent-Nano (own model)",
+   "access": "own",
+   "params": "12.5M non-embedding",
+   "base_model": "cross-encoder/ettin-reranker-32m-v1"
+  },
+  {
+   "name": "Cogent-Small (own model)",
+   "access": "own",
+   "params": "42.4M non-embedding",
+   "base_model": "cross-encoder/ettin-reranker-68m-v1"
+  },
+  {
+   "name": "Cogent-Base (own model)",
+   "access": "own",
+   "params": "110.3M non-embedding",
+   "base_model": "cross-encoder/ettin-reranker-150m-v1"
+  },
+  {
+   "name": "Cogent-Large (own model)",
+   "access": "own",
+   "params": "343.2M non-embedding",
+   "base_model": "cross-encoder/ettin-reranker-400m-v1"
+  },
+  {
+   "name": "Laya-typed",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (agent-trace observability, customer service, invoice processing, security incidents)",
+ "tasks_benchmarks": [
+  "typed-decisions test (400 cases, 2,000 decisions)",
+  "JevBench-mini (1,200 tests)",
+  "JevBench-240 (12,000 tests)",
+  "CPU latency request shapes S1-S4 (S3 on Banking77 messages)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the typed-decisions test set, the final Cogent-Large (mean of 3 seeds) reaches .7960 accuracy against Laya-typed's .7660 (+.0300, raw 95% CI [+.0145, +.0453]) and beats it after Holm correction on accuracy, Brier and calibration. This is a second read of the benchmark, on in-distribution (fitted) data.",
+  "page": "1",
+  "quote": "There Large reads .7960 accuracy against Laya-typed’s .7660 and beats it after Holm on accuracy (+.0300, raw 95% interval [+.0145, +.0453]), Brier and calibration"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Adding the one question-to-option edge that breaks option IIA does not change development Brier measurably, so the guarantee costs nothing measurable within the ±.005 threshold.",
+   "page": "38",
+   "quote": "In the plan’s pre-registered words, the guarantee costs nothing measurable, within ±.005 Brier, at the same tokens."
+  },
+  {
+   "claim": "In the read-graph study the tree graph ties full attention and does not improve accuracy over it.",
+   "page": "37",
+   "quote": "The tree is not more accurate than full attention on this data."
+  },
+  {
+   "claim": "On five-question requests on a laptop CPU, the final tiers run at 1% to 18% of Laya's p95 latency.",
+   "page": "2",
+   "quote": "the four final tiers answer five-question requests (S2) at .010–.180 of Laya’s p95 latency at 1 and 4 threads."
+  },
+  {
+   "claim": "On 77-label requests, which Laya truncates, Cogent-Large is slower than Laya and Cogent-Base is near parity.",
+   "page": "42",
+   "quote": "on 77-label requests (S3), which Laya truncates, Large is 1.20–1.46× slower and Base reaches 1.005× at one thread; only S2 gates."
+  },
+  {
+   "claim": "On JevBench-mini, Large only ties Laya-typed, and the three smaller tiers are worse than it after Holm correction.",
+   "page": "3",
+   "quote": "On JevBench-mini the final Large only ties Laya-typed (.7124 against .7118), and Nano, Small and Base are worse than it after Holm on accuracy and Brier"
+  },
+  {
+   "claim": "Every fitted test accuracy is above the labelling teacher's .735 self-agreement, so accuracy partly measures agreement with the teacher, and Brier is the better comparison.",
+   "page": "3",
+   "quote": "Every fitted test accuracy, Laya-typed’s included, is above the labelling teacher’s .735 self-agreement, so accuracy partly measures agreement with the teacher, and Brier carries the comparison better."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The headline models were developed after the first evaluation's test scores had been seen, so the headline numbers are not clean held-out estimates.",
+   "page": "40",
+   "quote": "No test row chose a recipe, a seed or a format, but the decision to keep working followed those scores, so these numbers are not clean held-out estimates."
+  },
+  {
+   "text": "The training data is proprietary, undescribed, and in-distribution for the benchmark, so all results are fitted.",
+   "page": "7",
+   "quote": "Cogent’s training data is proprietary and is not described."
+  },
+  {
+   "text": "All efficiency results come from one laptop CPU at batch 1. Nothing was measured on a GPU, in batches, from a cold disk, or for energy.",
+   "page": "42",
+   "quote": "All latency and memory rows come from one laptop at batch 1, with pinned threads, a warm page cache and no result cache; nothing was measured on a GPU, in batches, from a cold disk or for energy."
+  }
+ ],
+ "failure_modes_found": [
+  "bf16 breaks the batch-independence (alone-vs-joint TV) line on some seeds; one final Large seed reaches .0374 on test inputs",
+  "bf16 answers differ and run slowly on CPUs without avx512_bf16",
+  "Luce clone law fails (duplicated option gains mass, TV up to .172)",
+  "smaller tiers transfer poorly to JevBench (9 to 22 points of accuracy below Laya-typed)",
+  "score (ordinal) questions near chance on JevBench-mini for all models",
+  "Brier gains came with worse ECE/dSCE (calibration moved the other way between evaluations)",
+  "int8 quantisation lost .10-.27 accuracy; dynamic int8 broke question isolation",
+  "most accurate tier has the lowest JevBench coherence"
+ ],
+ "notes_for_review": "This is a single-author preprint (Knowledge Commons DOI, not peer reviewed) from the company that built Cogent. It builds a small encoder-only typed decision model family that gets option IIA and batch independence by construction, and credits the attention graph to the tasksource-decider-nano card and encode-once packing to Verdict-MQ. The evaluation hygiene is unusually careful: pre-registered rounds, 3 seeds, paired bootstrap with Holm correction over 36 comparisons, independent audits, and disclosed reads of test data. But all results are fitted (in-distribution, proprietary training data), the headline is a second read, the comparison runs against only one measured rival (Laya-typed), and JevBench results are weak except for Large. Model weights are released but training data and code release are not stated; the date is given only as November 2026 (work begun 4 Nov 2026), and the text supplied ends partway through the conclusion on page 43."
+}

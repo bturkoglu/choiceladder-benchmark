@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this corpus, the DM-10 checklist or the figures, please cite the survey."
+title: "LLM Decision Models: A Survey"
+authors:
+  - family-names: "Türkoğlu"
+    given-names: "Bahaeddin"
+    orcid: "https://orcid.org/0000-0003-0255-8422"
+    affiliation: "Ankara University"
+date-released: 2026-11-24
+version: "0.2"
+license: MIT
+keywords: [LLM decision models, System One models, typed decisions, Jev, large language models, survey, calibration, DM-10]

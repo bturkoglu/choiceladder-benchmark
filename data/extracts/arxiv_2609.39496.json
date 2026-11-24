@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2609.39496",
+ "title": "When the Right Answer Is Missing: An Arithmetic-Dependent Rejection Bottleneck in Jev",
+ "authors": [
+  "Jike Zhong",
+  "Ming Li",
+  "Yuxiang Lai"
+ ],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI; exact version evaluated not stated)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "general (arithmetic-dependent candidate selection and rejection; motivated by payment reconciliation)",
+ "tasks_benchmarks": [
+  "synthetic two-operation arithmetic (a + b - c), 100 paired present/absent menus",
+  "numerical lookup (100)",
+  "purchase totals (qp + s) (100)",
+  "contextual inventory (128), refund policy (64), logical eligibility (64)",
+  "time calculation and object counting (20 dev + 80 fresh)",
+  "15 pilot task families (20 paired cases each), incl. capacity rounding, calendar arithmetic, unit conversion, fractions",
+  "computation-depth, magnitude, candidate-distance and operator-structure sweeps"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On paired arithmetic menus Jev's Menu Choice reaches 99% answer-present accuracy but only 7% correct rejection; a development-selected threshold on P(NONE) raises held-out rejection to 79% while keeping 97% answer-present accuracy.",
+  "page": "1",
+  "quote": "while correct rejection falls to 7%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev Menu Choice selects the correct answer when present (99%) but rejects all-wrong menus only 7% of the time on simple arithmetic.",
+   "page": "1",
+   "quote": "present accuracy but only 7% correct rejection even"
+  },
+  {
+   "claim": "Native Boolean verification of the same candidates reaches 99% exact match on answer-absent arithmetic, so the model can check correctness but the categorical interface fails to reject.",
+   "page": "1",
+   "quote": "native Boolean verification achieves 99% exact-"
+  },
+  {
+   "claim": "A reasoning-enabled generative control, Qwen3.5-9B, solves the same arithmetic and purchase menus perfectly in both conditions.",
+   "page": "5",
+   "quote": "reaches 100% present and absent menu accuracy"
+  },
+  {
+   "claim": "Menu rejection collapses from 66% at one operation to 4% at two operations.",
+   "page": "5",
+   "quote": "present/absent accuracy falls from 100%/66% at"
+  },
+  {
+   "claim": "Replacing the NONE label with 'Other' or 'None of the above' does not fix rejection (99%/9% and 99%/6%).",
+   "page": "6",
+   "quote": "Their present/absent accuracies are 99%/9%"
+  },
+  {
+   "claim": "Candidate truth scores rank well (AUC .985) even though exact-match decisions are poor, pointing to threshold placement as a cause.",
+   "page": "6",
+   "quote": "of .985 despite only 88/200 exact-match menus;"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev is evaluated only through its hosted API, so results describe observable behaviour, not internal mechanisms.",
+   "page": "9",
+   "quote": "We evaluate Jev through its hosted API without ac-"
+  },
+  {
+   "text": "Several transfer findings (capacity rounding, calendar arithmetic) rest on small 20-case pilot sets.",
+   "page": "6",
+   "quote": "also show rejection failures in the smaller pilot sets,"
+  },
+  {
+   "text": "All tasks are synthetic; real-world retrieval settings and cross-task calibration are left for future work.",
+   "page": "8",
+   "quote": "Future work includes real-world"
+  }
+ ],
+ "failure_modes_found": [
+  "fails to reject when no valid option is present despite an explicit NONE option",
+  "inconsistency between Choice and Boolean interfaces on identical verification questions",
+  "multiple candidates accepted under the default 0.5 threshold",
+  "good score ranking but poorly placed default decision threshold",
+  "sensitivity to operator composition and candidate distance",
+  "label substitution and NONE position changes do not repair the failure"
+ ],
+ "notes_for_review": "A focused audit of one closed decision API showing a large gap between selection and rejection on synthetic arithmetic, with careful paired controls (supplied result, Boolean vs Choice with only the type field changed, label and position variants) and paired bootstrap CIs. The proposed fix is a post-hoc threshold chosen on only 20 development cases per task, evaluated on 80-100 disjoint cases. The Jev version is not stated, run-to-run variability is not reported, and no latency or cost data are given, so the efficiency argument for Jev is not tested; the generative control (Qwen3.5-9B with reasoning) beats Jev on the core rejection task. Authors are academic, not vendor-affiliated; no code or data release is mentioned."
+}

@@ -1,0 +1,98 @@
+{
+ "key": "zenodo_23676315",
+ "title": "Typed deciders audit: frozen answers, code and proofs for \"Confidence Is Not a Promise\" (v1.0)",
+ "authors": [],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "multilingual intent classification (MASSIVE 1.1, 52 locales); four further domains not named in the text",
+ "tasks_benchmarks": [
+  "MASSIVE 1.1 five-option intent questions (52 locales)",
+  "typing-noise perturbations",
+  "coalition games over the words of each utterance",
+  "four further domains (unspecified)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The package releases frozen answers of Laya and Jev 1.13 on MASSIVE 1.1 intent questions in 52 locales plus code reproducing every number of the companion article; no numeric results are stated in the description.",
+  "page": "abstract",
+  "quote": "It also holds the code that produces every number of the article Confidence Is Not a Promise: A Reference Audit of Typed Decision Models"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package holds frozen answers of the open-weights Laya model, as released and fine-tuned, with the probability of every option.",
+   "page": "abstract",
+   "quote": "It holds the frozen answers of Laya (open weights, as released and fine-tuned, every option's probability)"
+  },
+  {
+   "claim": "For the closed Jev 1.13, only the decided option, its probability and correctness were available through the vendor API.",
+   "page": "abstract",
+   "quote": "Jev 1.13 (closed, through the vendor API, the decided option with its probability and whether it is right)"
+  },
+  {
+   "claim": "The evaluation uses five-option intent questions from MASSIVE 1.1 in 52 locales, under typing noise, on word coalition games and four further domains.",
+   "page": "abstract",
+   "quote": "on five-option intent questions from MASSIVE 1.1 in 52 locales, under typing noise, on coalition games of the words of each utterance and on four further domains"
+  },
+  {
+   "claim": "The package includes a preregistration, implementation notes, and a standalone check of a selective-accuracy promise across populations.",
+   "page": "abstract",
+   "quote": "the preregistration and implementation notes, a standalone check of a selective-accuracy promise across populations with its test"
+  },
+  {
+   "claim": "Lean 4 proofs of the selective ceiling and the dynamic gate are included.",
+   "page": "abstract",
+   "quote": "Lean 4 proofs of the selective ceiling and of the dynamic gate"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo data/code package accompanying the audit article 'Confidence Is Not a Promise', not the article itself; the description reports no numeric results. It is notable for frozen outputs, a datasheet with SHA-256 manifest, a preregistration and Lean 4 proofs, which make the companion audit checkable. The asymmetry in access (full option probabilities for Laya versus only the decided option's probability for Jev 1.13 via API) limits what can be compared between the two models. Authors and the four further domains are not given in the available text.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2611.21995",
+ "results": [
+  {
+   "model": "Clef-flash (head taught on VisA)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BoolQ",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 89.8,
+   "page": "9",
+   "quote": "Accuracy on BoolQ [27] shows no detectable change (89.8% against 89.7%)."
+  },
+  {
+   "model": "Clef-flash (shipped head)",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BoolQ",
+   "subset": "full",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 89.7,
+   "page": "9",
+   "quote": "Accuracy on BoolQ [27] shows no detectable change (89.8% against 89.7%)."
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "key": "arxiv_2611.10145",
+ "title": "TrialJev: Open-Weight Single-Pass Eligibility Scoring for Patient–Trial Screening",
+ "authors": [
+  "Omar Ibrahim",
+  "Grant Hamblin",
+  "Benjamin Haibe-Kains"
+ ],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "TrialJev (Qwen3.5-0.8B-Base, fresh and MedJev-initialized)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  },
+  {
+   "name": "TrialJev (Qwen3.5-9B-Base)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "TrialJev (Qwen3.5-27B)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.5-27B"
+  },
+  {
+   "name": "TrialJev (Qwen3.8-27B)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Hosted Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "MedJev (released adapter and pointer head, used as initialization and as-released baseline)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "clinical (patient–trial eligibility screening)",
+ "tasks_benchmarks": [
+  "TREC Clinical Trials 2021 (training and development, 60/15 patients)",
+  "TREC Clinical Trials 2022 (test, 6,975 eligible-or-excluded pairs, 50 synthetic patients)",
+  "992-pair timing sample",
+  "200-pair explain-then-answer subset",
+  "exploratory ranking within the judged-relevant pool (P@10, nDCG@10, MRR, MAP)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 at 0.8B and 9B; single at 27B",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On TREC 2022 (6,975 pairs) TrialJev reaches 80.97% (Qwen3.5-27B) and 81.84% (Qwen3.8-27B) accuracy versus 79.87% and 79.93% for LLMs fine-tuned on the same data to write verdicts.",
+  "page": "1",
+  "quote": "TrialJev achieves 80.97% (Qwen3.5-27B) and 81.84% (Qwen3.8-27B) accuracy, compared with 79.87% and 79.93% for LLMs fine-tuned on the same data to generate verdicts."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "At batch 1, a fine-tuned LLM writing the verdict takes 2.45 to 2.70 times as long as TrialJev's one-pass scoring at 9B to 27B.",
+   "page": "1",
+   "quote": "verdict generation takes 2.45–2.70 times as long as TrialJev’s one-pass inference at 9B–27B."
+  },
+  {
+   "claim": "Under a common development-fitted correction, both 27B TrialJev models are close to hosted Jev, with paired intervals including zero.",
+   "page": "1",
+   "quote": "the two 27B TrialJev models reach 80.99% and 81.88% accuracy, compared with 81.28% for the proprietary hosted Jev API; paired confidence intervals include zero."
+  },
+  {
+   "claim": "The speed advantage comes from avoiding decoding, since an A/B-logit classifier without a pointer head is about as fast.",
+   "page": "1",
+   "quote": "An A/B-logit ablation shows that avoiding decoding, rather than the pointer head alone, accounts for the measured efficiency advantage."
+  },
+  {
+   "claim": "At 0.8B the fresh pointer model fails to learn the task, while MedJev initialization raises mean accuracy to 70.71%.",
+   "page": "6",
+   "quote": "Fresh TrialJev at 0.8B averages 54.27% accuracy with weak discrimination, whereas initialization from the released MedJev adapter and head raises the mean to 70.71%"
+  },
+  {
+   "claim": "The A/B-logit control is better calibrated than the pointer head at every tested size.",
+   "page": "11",
+   "quote": "The control has lower ECE: 0.024 versus 0.063 at 9B, 0.028 versus 0.089 at 27B, and 0.028 versus 0.098 on Qwen3.8-27B."
+  },
+  {
+   "claim": "Hosted Jev returned different probabilities on repeated calls for about half of duplicated pairs.",
+   "page": "11",
+   "quote": "Of 2,638 pairs accidentally sent to the API twice, 1,384 returned a different rounded probability and 23 changed decision at the raw 0.5 cutoff."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single benchmark with 50 synthetic test patients; irrelevant trials excluded; external validity not established.",
+   "page": "13",
+   "quote": "Evaluation uses one benchmark with 50 synthetic test patients and excludes irrelevant trials."
+  },
+  {
+   "text": "Latency ratios are implementation-specific and may change with an optimized engine or batching.",
+   "page": "13",
+   "quote": "Fine-tuned LLM timing includes Hugging Face generation and score collection; an optimized engine or batching may change the ratios."
+  },
+  {
+   "text": "No explanations, needs calibration and threshold validation, not clinically validated.",
+   "page": "13",
+   "quote": "TrialJev requires calibration and operating-point validation and produces no supporting evidence. It is a research model, not a clinically validated enrollment or exclusion system."
+  }
+ ],
+ "failure_modes_found": [
+  "pointer-head miscalibration (mostly under-confident, higher ECE than A/B-logit control)",
+  "letter/option-order bias in A/B-logit control and zero-shot models; option-order sensitivity of TrialJev untested",
+  "hosted Jev default 0.5 cutoff badly placed (63.89% raw accuracy) and non-deterministic on repeat calls",
+  "fresh 0.8B pointer and A/B-logit models fail to learn (below majority floor)",
+  "seed sensitivity of A/B-logit control and fine-tuned LLM at 9B (operating-point shifts)",
+  "zero-shot explain-then-answer outputs hitting the 512-token cap without a verdict",
+  "parse failures for Base-model prompted generation (16.5% invalid)"
+ ],
+ "notes_for_review": "An independent (non-vendor) open-weight Jev-style pointer-head scorer, compared carefully against a same-recipe generative fine-tune, an A/B-logit ablation, zero-shot LLMs and hosted Jev, with patient-clustered bootstrap intervals and many disclosed post-hoc checks. Accuracy is roughly tied with the fine-tuned LLM and corrected hosted Jev at 27B; the solid gain is latency (about 2.5x vs verdict writing), and the ablation shows that gain belongs to single-pass scoring generally, not the pointer head. Evidence is limited by 50 synthetic test patients, single seeds at 27B, a 15-patient development set for checkpoint and correction fitting, and implementation-specific timing. Cost is reported only as training wall time and GPU memory, not monetary inference cost."
+}

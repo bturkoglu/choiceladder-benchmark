@@ -1,0 +1,43 @@
+{
+ "key": "arxiv_2611.24481",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "CAER-S",
+  "DFEW",
+  "FERPlus",
+  "FER2013",
+  "CREMA-D",
+  "RAVDESS",
+  "IEMOCAP",
+  "MVEI",
+  "WebEmo",
+  "Abstract",
+  "ArtPhoto",
+  "EmoSet",
+  "FI",
+  "UnbiasedEmo",
+  "CMU-MOSEI",
+  "MELD",
+  "MSED",
+  "MVSA-Multiple",
+  "Twitter-2017",
+  "HFM",
+  "MIntRec",
+  "MUStARD",
+  "UR-FUNNY",
+  "CA-MER"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

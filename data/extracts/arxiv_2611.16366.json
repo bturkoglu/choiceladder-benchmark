@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2611.16366",
+ "title": "CURATOR: Scalable Fine-grained Evidence Selection for Retrieval-Augmented Generation using Decision Models",
+ "authors": [
+  "Shib Dasgupta",
+  "Bandish Parikh",
+  "Rashmi Gangadharaiah"
+ ],
+ "date": "2026-11-14",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "CURATOR (LoRA-adapted pplx-decider-flash-v1.2)",
+   "access": "own",
+   "params": "4.54B (about 3.8M trainable)",
+   "base_model": "pplx-decider-flash-v1.2 (Qwen3.5-4B)"
+  },
+  {
+   "name": "pplx-decider-flash-v1.2 (Original Joint Decider)",
+   "access": "open_weights",
+   "params": "4.54B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "RAG evidence selection (multi-hop QA, fact verification, financial documents, legal contracts)",
+ "tasks_benchmarks": [
+  "QAMPARI",
+  "HotpotQA (training only)",
+  "2WikiMultiHopQA (training only)",
+  "FEVEROUS",
+  "MultiHiertt",
+  "CUAD",
+  "MuSiQue",
+  "BoolQ",
+  "RTE",
+  "MNLI",
+  "ARC-Easy",
+  "ARC-Challenge",
+  "CommonsenseQA",
+  "STS-B"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On QAMPARI at a 1,024-token budget, CURATOR reaches evidence recall 0.547 versus 0.428 for the original joint decider and 0.484 for separate context-aware scoring, at 0.925 s and 11,411 input tokens per question versus 20.065 s and 293,296 tokens for separate scoring.",
+  "page": "8",
+  "quote": "CURATOR (Ours) 0.3663 0.5466 0.6784 0.925 11,411"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The pretrained joint decision model loses evidence discrimination as the number of simultaneous decisions grows (QAMPARI AUROC 0.785 at K=8 to 0.683 at K=256).",
+   "page": "13",
+   "quote": "On QAMPARI, AUROC decreases from 0.785 at"
+  },
+  {
+   "claim": "CURATOR is 21.7 times faster and uses 25.7 times fewer scoring-input tokens than separate context-aware scoring, while keeping the cost of the original joint inference.",
+   "page": "7",
+   "quote": "Moreover, CURATOR is 21.7× faster and uses"
+  },
+  {
+   "claim": "On unseen financial (MultiHiertt) and legal (CUAD) documents, recall gains over the strongest baseline are 1.5% and 2.8% at B=2048, rising to 10.7% and 14.4% at B=128.",
+   "page": "8",
+   "quote": "to B = 128, these improvements increase to 10.7%"
+  },
+  {
+   "claim": "Downstream RAG answer match improves most at tight budgets: at B=128 relative gains over the strongest baselines are 20.9% on MuSiQue and 14.0% on MultiHiertt.",
+   "page": "9",
+   "quote": "strongest baselines reach 20.9% on MuSiQue and"
+  },
+  {
+   "claim": "Joint supervision, not just evidence fine-tuning, removes the decline with K: pointwise training still drops from K=8 to K=256, while joint training with K<=16 stays flat.",
+   "page": "17",
+   "quote": "Joint (K ≤ 16) 500 .9057 .9114 .9104 +.0047"
+  },
+  {
+   "claim": "General decision ability is not measurably degraded: macro-average over seven benchmarks (19,631 examples) is 0.8810 for CURATOR versus 0.8733 for the original model.",
+   "page": "17",
+   "quote": "Macro-avg. 19,631 .8733 .8810"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The main QAMPARI results come from the development set, which overlaps with the data used to select the checkpoint.",
+   "page": "8",
+   "quote": "Results are from the development set, which overlaps with checkpoint-selection data."
+  },
+  {
+   "text": "Large pools are split into groups; scores from different groups do not share the full candidate context and may be calibrated differently.",
+   "page": "15",
+   "quote": "Grouping also introduces a limitation: scores"
+  },
+  {
+   "text": "The length-versus-decision-count diagnostic uses a small sample and does not establish that decision count alone causes the degradation.",
+   "page": "14",
+   "quote": "experiment therefore does not establish a causal"
+  }
+ ],
+ "failure_modes_found": [
+  "pretrained joint decision model loses discrimination as the number of simultaneous decisions grows",
+  "scores from separately processed candidate groups may not be comparably calibrated",
+  "better evidence recall does not translate proportionally into answer accuracy",
+  "gains shrink to near zero at large context budgets (MultiHiertt B=2048: 55.1 vs 55.2 for span reranker)"
+ ],
+ "notes_for_review": "A LoRA adaptation (about 3.8M parameters) of Perplexity's open multi-readout decider for joint span selection under a token budget, trained with class-balanced joint supervision over variable candidate counts plus replay with distillation. Evidence is reasonably broad (three unseen evaluation domains, controlled scaling curves, ablations, and a general-task retention check with ECE on BoolQ). However, there is a single checkpoint, no seeds or confidence intervals for the main tables, and QAMPARI dev results overlap with checkpoint selection. The ablations are not matched in training updates. The span-level rerankers are faster than CURATOR, though less accurate. Other oddities: the Limitations section is empty; the 120B answering LLM is unnamed, yet the text claims gains 'across different ... answering models'; and the MultiHiertt and CUAD citations appear swapped on page 6."
+}

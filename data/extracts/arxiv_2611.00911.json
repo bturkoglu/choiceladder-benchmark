@@ -1,0 +1,173 @@
+{
+ "key": "arxiv_2611.00911",
+ "title": "S1CogBench: What System One Decision Models Can and Cannot Do on Cognitive Experiments",
+ "authors": [
+  "Dengzhe Hou",
+  "Kazunori D Yamada"
+ ],
+ "date": "2026-11-14",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (English checkpoint)",
+   "access": "open_weights",
+   "params": "about 0.42B",
+   "base_model": "ModernBERT encoder with learned decision head"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Decision-2.0-Nox-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "CLM-v0.1-8B",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B (frozen encoder, two trained heads)"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "cognitive science / psychology experiments (human-response prediction and autonomous task execution)",
+ "tasks_benchmarks": [
+  "S1CogBench (24 tasks, 27 modes)",
+  "WCST",
+  "Horizon",
+  "Mouselab",
+  "RLWM",
+  "Bayesian urn",
+  "Restless bandit",
+  "Stationary bandits (FullBench)",
+  "Two-step",
+  "BART",
+  "Temporal discounting",
+  "SHJ and Medin categories",
+  "Weather prediction",
+  "False-belief QA",
+  "Politeness",
+  "Pragmatic interpretation",
+  "Nonliteral number",
+  "Self-assessment",
+  "Hybrid sampling",
+  "Multiple-cue judgment",
+  "Multi-attribute choice",
+  "Probability coherence",
+  "Recent probes",
+  "Instrumental learning"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against uniform choice on 26 directional targets, bootstrap 95% intervals favour Laya on 7, CLM on 11, Intern-Decision on 21 and Nox on 23 targets, while all models fall short of humans on several cognitive effects.",
+  "page": "6",
+  "quote": "95% intervals support performance above Uniform on 7 targets for Laya, 11 for CLM, 21 for Intern-Decision, and 23 for Nox"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Acting well does not imply predicting humans: in WCST, Nox has the best autonomous accuracy among open models but predicts human choices worse than uniform.",
+   "page": "6",
+   "quote": "Nox has the highest autonomous accuracy among the open models (32.1%) but predicts human choices worse than Uniform (NLL 1.552 versus 1.386), whereas Minitaur predicts them best (NLL 1.344)."
+  },
+  {
+   "claim": "In Horizon, every evaluated model responds less than humans to more future opportunities.",
+   "page": "8",
+   "quote": "Paired by participant, the model-minus-human difference has a 95% interval below zero for all eight models."
+  },
+  {
+   "claim": "In autonomous Mouselab, four models never gather information and stop at once in every episode.",
+   "page": "7",
+   "quote": "Intern, Laya, Minitaur, and CLM stop immediately in all 23,750 episodes and receive zero reward"
+  },
+  {
+   "claim": "Decision fine-tuning helps relative to the same backbone: Intern-Decision beats Qwen3.5-4B on most targets.",
+   "page": "6",
+   "quote": "Paired by sampling unit, Intern-Decision reliably outperforms its Qwen3.5 backbone on 19 targets and performs worse on 2."
+  },
+  {
+   "claim": "Model rankings depend partly on the readout rule used to turn scores into actions.",
+   "page": "10",
+   "quote": "Conversely, changing the readout while holding model weights fixed reverses some rankings."
+  },
+  {
+   "claim": "The decision API Jev is much cheaper per decision than Claude with adaptive thinking, though the measurements describe service protocols, not model speed.",
+   "page": "16",
+   "quote": "Recorded costs are US$0.045 per 1,000 decisions for Jev and US$0.34 to 8.96 for Claude"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only 24 tasks and five System One decision models are covered.",
+   "page": "11",
+   "quote": "Coverage is limited to 24 tasks and five System One decision models."
+  },
+  {
+   "text": "Model factors are confounded, so architectural explanations cannot be drawn.",
+   "page": "11",
+   "quote": "Architecture, capacity, training data and input retention vary together, leaving architectural explanations unresolved."
+  },
+  {
+   "text": "Immediate stopping in Mouselab may be a position bias because STOP is always listed first and no order control was run.",
+   "page": "10",
+   "quote": "Without a control that varies the position or wording of the STOP option, a response bias toward stopping is not excluded."
+  }
+ ],
+ "failure_modes_found": [
+  "failure to gather information (immediate STOP in Mouselab), possibly option-position bias",
+  "weaker-than-human sensitivity to future opportunities (Horizon exploration)",
+  "high accuracy with small memory-load effect (Nox in RLWM)",
+  "flat learning curves despite feedback (Laya, CLM in RLWM)",
+  "near-uniform accuracy on WCST rule switching",
+  "zero probabilities from rounded outputs give infinite NLL (Jev two-decimal, Laya four-decimal SDK)",
+  "input truncation at 2,048 tokens cuts the question in CLM calls",
+  "near-constant answers (Minitaur 50% on nonliteral number, fixed arm in restless bandit)",
+  "rankings sensitive to readout rule (argmax vs sampling)",
+  "possible exposure to public human data (Claude Haiku politeness probabilities)"
+ ],
+ "notes_for_review": "First benchmark putting System One decision models (Jev, Laya, Intern-Decision, Nox, CLM) on 24 established cognitive experiments, with human-response NLL, autonomous scores, participant-level bootstrap intervals and a backbone pair (Intern-Decision vs Qwen3.5-4B). Evidence is fairly careful (held-out participants, uniform and fitted references, readout and latency controls), but readouts differ by model (decision head, legal-label argmax, embedding similarity, API black box), so the readout field is set to 'other'; Jev's NLL is infinite on 5 of 9 prediction targets due to two-decimal rounding. Model counts shift across the paper (seven open models plus Jev in the abstract, five decision models in the conclusion; Table 3 lists Haiku while text says Claude5.5), and latency results show free-text generation is much slower but one-token generation adds little, so speed gains come from the protocol rather than decision fine-tuning."
+}

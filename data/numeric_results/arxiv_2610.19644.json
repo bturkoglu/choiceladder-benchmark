@@ -1,0 +1,77 @@
+{
+ "key": "arxiv_2610.19644",
+ "results": [
+  {
+   "model": "Ours (τ = 0.70)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "256 questions per task",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 93.75,
+   "page": "6",
+   "quote": "Ours (τ = 0.70) 1,024 83.98 75.39 93.75 84.38 5.053 524.5 2.43"
+  },
+  {
+   "model": "Direct read",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "256 questions per task",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 88.28,
+   "page": "6",
+   "quote": "Direct read 0 58.20 66.41 88.28 70.96 0.080 1.0 1.00"
+  },
+  {
+   "model": "Terminal read (cap 512)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "256 questions per task",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 94.53,
+   "page": "6",
+   "quote": "Terminal read 512 67.97 68.75 94.53 77.08 4.773 513.0 1.00"
+  },
+  {
+   "model": "Terminal read (cap 1,024)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "256 questions per task",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 96.09,
+   "page": "6",
+   "quote": "Terminal read 1,024 83.59 76.95 96.09 85.55 9.410 1,022.7 1.00"
+  },
+  {
+   "model": "Terminal read (cap 2,048)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "256 questions per task",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 96.88,
+   "page": "6",
+   "quote": "Terminal read 2,048 85.55 78.91 96.88 87.11 17.414 1,887.7 1.00"
+  },
+  {
+   "model": "primary simple controller (cap 1,024, τ = 0.85)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "ARC-Challenge",
+   "subset": "256 questions per task",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 94.53,
+   "page": "16",
+   "quote": "The primary simple controller at cap 1,024 and τ = 0.85 reaches 81.64% on ProofWriter, 79.30% on LogiQA 2.0, 94.53% on ARC-Challenge"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "key": "arxiv_2610.05107",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "reranker_retrieval",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "BrowseComp-Plus",
+  "FRAMES",
+  "RAGTruth",
+  "CANDY",
+  "Search Arena",
+  "AgentRewardBench",
+  "QReCC",
+  "When2Call",
+  "BANKING77",
+  "CLINC150",
+  "MASSIVE",
+  "PAWS",
+  "MS MARCO",
+  "SQuAD 2.0",
+  "MNLI",
+  "BoolQ",
+  "JevBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

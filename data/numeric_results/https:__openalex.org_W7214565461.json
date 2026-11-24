@@ -1,0 +1,113 @@
+{
+ "key": "https:__openalex.org_W7214565461",
+ "results": [
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "1,500-item sample drawn with a fixed seed from the 7,600-item test set; four-way, authors' own label wording",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 86.7,
+   "page": "6",
+   "quote": "AG News, four-way 0.867 [0.850, 0.884] 0.089 [0.076, 0.108]"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "1,500-item sample from the 7,600-item test set; open model author's label wording",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 87.7,
+   "page": "8",
+   "quote": "Jev, the open model author's label wording 0.960 0.877"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "1,500-item sample from the 7,600-item test set; four-way, authors' own label wording",
+   "setting": "zero_shot",
+   "metric": "other:top_label_ECE_15_equal_width_bins",
+   "value": 0.089,
+   "page": "6",
+   "quote": "AG News, four-way 0.867 [0.850, 0.884] 0.089 [0.076, 0.108]"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "held-out halves of the 1,500-item sample (200 random halves), as returned",
+   "setting": "zero_shot",
+   "metric": "other:held_out_ECE_as_returned",
+   "value": 0.092,
+   "page": "7",
+   "quote": "AG News 0.092 0.028 3.46"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "held-out halves of the 1,500-item sample (200 random halves), after temperature scaling",
+   "setting": "other",
+   "metric": "other:held_out_ECE_after_temperature_scaling",
+   "value": 0.028,
+   "page": "7",
+   "quote": "AG News 0.092 0.028 3.46"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "1,500-item sample; author's wording; all items accepted",
+   "setting": "zero_shot",
+   "metric": "other:error_rate_all_items",
+   "value": 12.27,
+   "page": "10",
+   "quote": "Jev, author's wording 5.41% 5.41% 5.90% 12.27% 6.30%"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "1,500-item sample; author's wording",
+   "setting": "zero_shot",
+   "metric": "other:area_under_risk_coverage_curve",
+   "value": 6.3,
+   "page": "10",
+   "quote": "Jev, author's wording 5.41% 5.41% 5.90% 12.27% 6.30%"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "split conformal at 95% target, 4,000 shared splits, randomised (smoothed) rule",
+   "setting": "other",
+   "metric": "other:conformal_coverage",
+   "value": 95.1,
+   "page": "7",
+   "quote": "randomised (smoothed) 0.951 1.40 66.2% 5.93%"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "AG News",
+   "subset": "split conformal at 95% target, 4,000 shared splits, randomised (smoothed) rule",
+   "setting": "other",
+   "metric": "other:error_inside_single_label_sets",
+   "value": 5.93,
+   "page": "7",
+   "quote": "randomised (smoothed) 0.951 1.40 66.2% 5.93%"
+  }
+ ]
+}

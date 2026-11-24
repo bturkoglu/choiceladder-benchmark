@@ -1,0 +1,2742 @@
+{
+"10.13140_rg.2.2.10117.92645": [
+3,
+3,
+"abstract_only"
+],
+"10.13140_rg.2.2.17189.26084": [
+2,
+2,
+"abstract_only"
+],
+"10.13140_rg.2.2.22213.41443": [
+4,
+4,
+"abstract_only"
+],
+"10.13140_rg.2.2.24109.86240": [
+3,
+3,
+"abstract_only"
+],
+"10.13140_rg.2.2.26941.01760": [
+2,
+2,
+"abstract_only"
+],
+"10.17605_osf.io_aq8nt": [
+9,
+9,
+"abstract_only"
+],
+"10.17605_osf.io_exv9s": [
+9,
+9,
+"abstract_only"
+],
+"10.17605_osf.io_fpmg3": [
+7,
+7,
+"abstract_only"
+],
+"10.17605_osf.io_ga9cx": [
+10,
+10,
+"abstract_only"
+],
+"10.17605_osf.io_gezyh": [
+6,
+6,
+"abstract_only"
+],
+"10.17605_osf.io_kaxmn": [
+10,
+10,
+"abstract_only"
+],
+"10.17605_osf.io_nfxd6": [
+8,
+8,
+"abstract_only"
+],
+"10.17605_osf.io_pa74j": [
+9,
+9,
+"abstract_only"
+],
+"10.17605_osf.io_qg6nc": [
+8,
+9,
+"abstract_only"
+],
+"10.17605_osf.io_w4pzq": [
+9,
+9,
+"abstract_only"
+],
+"10.17605_osf.io_xh7qu": [
+8,
+10,
+"abstract_only"
+],
+"10.17605_osf.io_ycvrk": [
+10,
+10,
+"abstract_only"
+],
+"10.17613_vq50q-4kz38": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202609.2677.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202610.0181.v2": [
+9,
+9,
+"abstract_only"
+],
+"10.20944_preprints202610.1480.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202610.1910.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202610.2166.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202610.2530.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202611.0046.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202611.0760.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202611.0781.v1": [
+9,
+10,
+"full_text"
+],
+"10.20944_preprints202611.1558.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202611.1566.v1": [
+10,
+10,
+"full_text"
+],
+"10.20944_preprints202611.2129.v1": [
+10,
+10,
+"full_text"
+],
+"10.21203_rs.3.rs-11162889_v1": [
+10,
+10,
+"full_text"
+],
+"10.21203_rs.3.rs-11163029_v1": [
+10,
+10,
+"full_text"
+],
+"10.21203_rs.3.rs-11311906_v1": [
+10,
+10,
+"full_text"
+],
+"10.21203_rs.3.rs-11460117_v1": [
+10,
+10,
+"full_text"
+],
+"10.21203_rs.3.rs-11596861_v1": [
+10,
+10,
+"full_text"
+],
+"10.25334_fb7g-2x19": [
+5,
+5,
+"abstract_only"
+],
+"10.26434_chemrxiv.15011703_v1": [
+10,
+10,
+"full_text"
+],
+"10.31219_osf.io_wsjv6_v2": [
+10,
+10,
+"full_text"
+],
+"10.32614_cran.package.decisions": [
+9,
+9,
+"full_text"
+],
+"10.3390_info17111141": [
+7,
+7,
+"abstract_only"
+],
+"10.3390_info17111160": [
+8,
+8,
+"abstract_only"
+],
+"10.36074_grail-of-science.30.10.2026.080": [
+9,
+9,
+"full_text"
+],
+"10.59350_gkjm4-8yr87": [
+4,
+4,
+"abstract_only"
+],
+"10.62762_tis.2026.197904": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.09.26.26364067": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.10.07.26364991": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.10.09.26365130": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.10.09.26365153": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.10.09.26365173": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.10.23.26366376": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.10.30.26366939": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.11.15.26368126": [
+10,
+10,
+"full_text"
+],
+"10.64898_2026.11.18.26368388": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.17989": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.22753": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.23136": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.23886": [
+9,
+9,
+"full_text"
+],
+"arxiv_2609.23959": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.23986": [
+2,
+8,
+"full_text"
+],
+"arxiv_2609.24052": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.24395": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.24574": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.24965": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.25498": [
+4,
+6,
+"full_text"
+],
+"arxiv_2609.25845": [
+9,
+9,
+"full_text"
+],
+"arxiv_2609.26532": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.26550": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.26758": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.27331": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.27535": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.27607": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.27678": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.28587": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.28613": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.28919": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.28940": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.29283": [
+1,
+10,
+"full_text"
+],
+"arxiv_2609.29429": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.29769": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.30186": [
+2,
+10,
+"full_text"
+],
+"arxiv_2609.30216": [
+7,
+8,
+"full_text"
+],
+"arxiv_2609.30243": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.30454": [
+0,
+10,
+"full_text"
+],
+"arxiv_2609.30706": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.30922": [
+9,
+9,
+"full_text"
+],
+"arxiv_2609.31142": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.32160": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33209": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33282": [
+8,
+9,
+"full_text"
+],
+"arxiv_2609.33401": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33538": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33609": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33671": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.33689": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33843": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.33874": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.33971": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.34024": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.34180": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.34227": [
+0,
+10,
+"full_text"
+],
+"arxiv_2609.34736": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.34862": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.34963": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.34969": [
+9,
+9,
+"full_text"
+],
+"arxiv_2609.35286": [
+9,
+9,
+"full_text"
+],
+"arxiv_2609.35293": [
+1,
+9,
+"full_text"
+],
+"arxiv_2609.35342": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.35865": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.36059": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.36115": [
+2,
+10,
+"full_text"
+],
+"arxiv_2609.36116": [
+9,
+9,
+"full_text"
+],
+"arxiv_2609.36154": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.36399": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.36965": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.37470": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.37647": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.37832": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.38827": [
+1,
+10,
+"full_text"
+],
+"arxiv_2609.39111": [
+10,
+10,
+"full_text"
+],
+"arxiv_2609.39496": [
+9,
+10,
+"full_text"
+],
+"arxiv_2609.40241": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.00213": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.00346": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.00376": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.00381": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.00437": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.00831": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.01006": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.01079": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.01231": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.01601": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.01834": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.02046": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.02048": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.02076": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.02267": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.02293": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.02486": [
+2,
+10,
+"full_text"
+],
+"arxiv_2610.02586": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.03073": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.03324": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.03387": [
+8,
+9,
+"full_text"
+],
+"arxiv_2610.03935": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.04345": [
+0,
+9,
+"full_text"
+],
+"arxiv_2610.04985": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.05107": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.06354": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.06425": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.06625": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.06744": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.07177": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.07327": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.07716": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.07730": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.07953": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.08089": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.08155": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.08675": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.08829": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.09188": [
+1,
+9,
+"full_text"
+],
+"arxiv_2610.09328": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.09683": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.09896": [
+8,
+9,
+"full_text"
+],
+"arxiv_2610.09937": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.10321": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.10615": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11135": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11316": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11379": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11392": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11436": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11692": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.11901": [
+8,
+10,
+"full_text"
+],
+"arxiv_2610.11978": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.12292": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.13092": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.13675": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.14112": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.14404": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.14449": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.14631": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.14912": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.15029": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.15501": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.15537": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.15710": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.15742": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.16191": [
+3,
+10,
+"full_text"
+],
+"arxiv_2610.16655": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.16967": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.17016": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.17113": [
+8,
+9,
+"full_text"
+],
+"arxiv_2610.17175": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.17205": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.17309": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.17727": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.17820": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.18122": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.18233": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.18326": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.18389": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.18488": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.18497": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.18529": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.18579": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.18610": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.18612": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.18615": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.18773": [
+0,
+9,
+"full_text"
+],
+"arxiv_2610.18780": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.19118": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.19478": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.19536": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.19596": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.19619": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.19644": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.19811": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.19856": [
+0,
+9,
+"full_text"
+],
+"arxiv_2610.19971": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.20634": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.20665": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.20778": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.20907": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.20927": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.20951": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.21046": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.21244": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.21411": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.21412": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.21614": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.22066": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.22131": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.22276": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.22401": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.22407": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.22526": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.22588": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.23346": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.23668": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.23804": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.23988": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.24358": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.24649": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.24692": [
+8,
+9,
+"full_text"
+],
+"arxiv_2610.24929": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.25456": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.25474": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.25553": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.25768": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.25784": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.25843": [
+2,
+10,
+"full_text"
+],
+"arxiv_2610.25947": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.25985": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.26002": [
+8,
+10,
+"full_text"
+],
+"arxiv_2610.26035": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.26325": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.26793": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.26797": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.27099": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.28435": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.28522": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.28826": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.28827": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.28957": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.29052": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.29217": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.29961": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.30045": [
+3,
+10,
+"full_text"
+],
+"arxiv_2610.30777": [
+8,
+9,
+"full_text"
+],
+"arxiv_2610.30947": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.30963": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.31104": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.31315": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.31422": [
+0,
+8,
+"full_text"
+],
+"arxiv_2610.31521": [
+1,
+9,
+"full_text"
+],
+"arxiv_2610.32318": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.32478": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.32559": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.32955": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.33258": [
+9,
+9,
+"abstract_only"
+],
+"arxiv_2610.33389": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.33410": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.33702": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.33718": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.33775": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.34124": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.34329": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.34626": [
+8,
+8,
+"full_text"
+],
+"arxiv_2610.34816": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.34826": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.34875": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.34956": [
+7,
+7,
+"full_text"
+],
+"arxiv_2610.35010": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.35654": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.35721": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.35826": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.35868": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.36006": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.36311": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.36595": [
+0,
+10,
+"full_text"
+],
+"arxiv_2610.36689": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.36804": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.36915": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.37229": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.37688": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.37732": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.37826": [
+2,
+10,
+"full_text"
+],
+"arxiv_2610.38090": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.38431": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.38439": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.38448": [
+9,
+10,
+"full_text"
+],
+"arxiv_2610.38620": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.38623": [
+5,
+6,
+"full_text"
+],
+"arxiv_2610.38697": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.38895": [
+9,
+9,
+"full_text"
+],
+"arxiv_2610.38915": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.39747": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.40318": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.40327": [
+8,
+9,
+"full_text"
+],
+"arxiv_2610.40692": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.41079": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.41199": [
+1,
+10,
+"full_text"
+],
+"arxiv_2610.41350": [
+10,
+10,
+"full_text"
+],
+"arxiv_2610.42128": [
+7,
+7,
+"full_text"
+],
+"arxiv_2610.42148": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00359": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00428": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00496": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00505": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00610": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.00737": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00774": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.00911": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.01015": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.01370": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.01463": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.01631": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.02155": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.02455": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.02522": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.02654": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.02957": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.03179": [
+2,
+10,
+"full_text"
+],
+"arxiv_2611.03360": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.03371": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.03755": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.03759": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.03982": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.03985": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.04101": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.04480": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.04510": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.05448": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.05553": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.05702": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.05827": [
+0,
+10,
+"full_text"
+],
+"arxiv_2611.06238": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.06384": [
+0,
+10,
+"full_text"
+],
+"arxiv_2611.07736": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.07854": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.07896": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.07934": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.08014": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.08162": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.08229": [
+2,
+10,
+"full_text"
+],
+"arxiv_2611.08325": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.08439": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.08845": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.08879": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.08995": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.09264": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.09803": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.09994": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.10145": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.10414": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.10705": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.10802": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.10977": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.11480": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.12521": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.12992": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.13777": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.13843": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.14115": [
+0,
+10,
+"full_text"
+],
+"arxiv_2611.14309": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.14861": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.15302": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.15362": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.15576": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.15592": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.15671": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.15777": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.16321": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.16366": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.16477": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.16498": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.16499": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.16565": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.16937": [
+8,
+9,
+"full_text"
+],
+"arxiv_2611.16961": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.17167": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.17867": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.18330": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.18629": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.18655": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.19005": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.19123": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.19225": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.19912": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.20129": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.20191": [
+8,
+10,
+"full_text"
+],
+"arxiv_2611.20335": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.20699": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.20955": [
+0,
+10,
+"full_text"
+],
+"arxiv_2611.20992": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.21053": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.21155": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.21393": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.21478": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.21604": [
+7,
+7,
+"full_text"
+],
+"arxiv_2611.21995": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.22296": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.22432": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.22879": [
+7,
+7,
+"full_text"
+],
+"arxiv_2611.22926": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.22949": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.22991": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.23683": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.23698": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.23700": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.23751": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.23832": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.23917": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.23947": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.24481": [
+0,
+10,
+"full_text"
+],
+"arxiv_2611.24636": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.24651": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.24738": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.25071": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.25135": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.25168": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.25289": [
+1,
+10,
+"full_text"
+],
+"arxiv_2611.25361": [
+8,
+9,
+"full_text"
+],
+"arxiv_2611.25363": [
+8,
+10,
+"full_text"
+],
+"arxiv_2611.25435": [
+8,
+8,
+"full_text"
+],
+"arxiv_2611.25530": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.26007": [
+9,
+9,
+"full_text"
+],
+"arxiv_2611.26332": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.26339": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.26509": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.26557": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.26716": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.26998": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.26999": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27016": [
+9,
+10,
+"full_text"
+],
+"arxiv_2611.27068": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27222": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27365": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27489": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27550": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27679": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27721": [
+10,
+10,
+"full_text"
+],
+"arxiv_2611.27910": [
+1,
+10,
+"full_text"
+],
+"https:__openalex.org_W7214565461": [
+10,
+10,
+"full_text"
+],
+"https:__openalex.org_W7225442619": [
+10,
+10,
+"full_text"
+],
+"zenodo_22801505": [
+10,
+10,
+"full_text"
+],
+"zenodo_22816187": [
+10,
+10,
+"full_text"
+],
+"zenodo_22848951": [
+10,
+10,
+"full_text"
+],
+"zenodo_22866846": [
+9,
+9,
+"full_text"
+],
+"zenodo_22882178": [
+6,
+6,
+"abstract_only"
+],
+"zenodo_22887463": [
+7,
+7,
+"abstract_only"
+],
+"zenodo_22901248": [
+6,
+6,
+"abstract_only"
+],
+"zenodo_22901852": [
+10,
+10,
+"full_text"
+],
+"zenodo_22902024": [
+10,
+10,
+"full_text"
+],
+"zenodo_22903287": [
+10,
+10,
+"full_text"
+],
+"zenodo_22904594": [
+10,
+10,
+"full_text"
+],
+"zenodo_22918573": [
+10,
+10,
+"full_text"
+],
+"zenodo_22933033": [
+10,
+10,
+"full_text"
+],
+"zenodo_22941163": [
+1,
+10,
+"full_text"
+],
+"zenodo_22941757": [
+9,
+9,
+"full_text"
+],
+"zenodo_22944953": [
+6,
+6,
+"abstract_only"
+],
+"zenodo_22945278": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_22950022": [
+8,
+8,
+"abstract_only"
+],
+"zenodo_22959853": [
+10,
+10,
+"full_text"
+],
+"zenodo_22971491": [
+9,
+9,
+"full_text"
+],
+"zenodo_22979051": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_22980292": [
+9,
+9,
+"full_text"
+],
+"zenodo_22995594": [
+6,
+6,
+"abstract_only"
+],
+"zenodo_23003469": [
+10,
+10,
+"full_text"
+],
+"zenodo_23005201": [
+8,
+8,
+"abstract_only"
+],
+"zenodo_23022985": [
+10,
+10,
+"full_text"
+],
+"zenodo_23038927": [
+10,
+10,
+"full_text"
+],
+"zenodo_23047543": [
+9,
+9,
+"full_text"
+],
+"zenodo_23048159": [
+9,
+9,
+"full_text"
+],
+"zenodo_23065531": [
+9,
+9,
+"full_text"
+],
+"zenodo_23066521": [
+10,
+10,
+"full_text"
+],
+"zenodo_23092471": [
+10,
+10,
+"full_text"
+],
+"zenodo_23094627": [
+10,
+10,
+"full_text"
+],
+"zenodo_23095223": [
+8,
+9,
+"full_text"
+],
+"zenodo_23138395": [
+10,
+10,
+"full_text"
+],
+"zenodo_23154998": [
+10,
+10,
+"full_text"
+],
+"zenodo_23167633": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23175659": [
+10,
+10,
+"full_text"
+],
+"zenodo_23186352": [
+10,
+10,
+"full_text"
+],
+"zenodo_23187205": [
+10,
+10,
+"full_text"
+],
+"zenodo_23209286": [
+8,
+8,
+"full_text"
+],
+"zenodo_23221455": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23224891": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23224941": [
+10,
+10,
+"full_text"
+],
+"zenodo_23233330": [
+10,
+10,
+"full_text"
+],
+"zenodo_23287929": [
+10,
+10,
+"full_text"
+],
+"zenodo_23293731": [
+10,
+10,
+"full_text"
+],
+"zenodo_23300550": [
+10,
+10,
+"full_text"
+],
+"zenodo_23321451": [
+10,
+10,
+"full_text"
+],
+"zenodo_23325316": [
+7,
+7,
+"abstract_only"
+],
+"zenodo_23336906": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23344516": [
+10,
+10,
+"full_text"
+],
+"zenodo_23403859": [
+10,
+10,
+"full_text"
+],
+"zenodo_23439710": [
+10,
+10,
+"full_text"
+],
+"zenodo_23448223": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23448302": [
+10,
+10,
+"full_text"
+],
+"zenodo_23549803": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23567322": [
+10,
+10,
+"full_text"
+],
+"zenodo_23586551": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_23604730": [
+8,
+8,
+"abstract_only"
+],
+"zenodo_23621485": [
+7,
+7,
+"abstract_only"
+],
+"zenodo_23676315": [
+6,
+6,
+"abstract_only"
+],
+"zenodo_23745356": [
+1,
+10,
+"full_text"
+],
+"zenodo_23745358": [
+10,
+10,
+"full_text"
+],
+"zenodo_23946496": [
+8,
+8,
+"full_text"
+],
+"zenodo_23951383": [
+9,
+9,
+"abstract_only"
+],
+"zenodo_23976191": [
+4,
+4,
+"abstract_only"
+],
+"zenodo_23986846": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_24005550": [
+10,
+10,
+"full_text"
+],
+"zenodo_24081574": [
+10,
+10,
+"full_text"
+],
+"zenodo_24117595": [
+5,
+5,
+"abstract_only"
+],
+"zenodo_24122540": [
+7,
+7,
+"full_text"
+],
+"zenodo_24123260": [
+10,
+10,
+"full_text"
+],
+"zenodo_24138942": [
+10,
+10,
+"full_text"
+],
+"zenodo_24159726": [
+8,
+9,
+"full_text"
+],
+"zenodo_24242576": [
+8,
+8,
+"abstract_only"
+],
+"zenodo_24242881": [
+7,
+7,
+"abstract_only"
+],
+"zenodo_24243016": [
+10,
+10,
+"full_text"
+],
+"zenodo_24243790": [
+6,
+6,
+"abstract_only"
+],
+"zenodo_24323633": [
+10,
+10,
+"full_text"
+],
+"zenodo_24406871": [
+7,
+9,
+"full_text"
+],
+"zenodo_24420816": [
+10,
+10,
+"full_text"
+],
+"zenodo_24431369": [
+7,
+7,
+"abstract_only"
+]
+}

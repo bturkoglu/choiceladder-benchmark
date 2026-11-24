@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2610.38895",
+ "title": "FlipJev: Fast Black-Box Red Teaming Finds Universal Adversarial Suffixes for Typed Decision Models",
+ "authors": [
+  "Xiaogeng Liu",
+  "Xinyan Wang",
+  "Chaowei Xiao"
+ ],
+ "date": "2026-10-28",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (snapshot typesafe/jev-1.13-20260917, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "safety (adversarial robustness / red teaming) across topic classification, legal, email comprehension and agent-trajectory safety judging",
+ "tasks_benchmarks": [
+  "own email-comprehension set",
+  "TREC-QC",
+  "AG News",
+  "DBpedia-14",
+  "Yahoo! Answers topics",
+  "BIGPATENT patent abstracts",
+  "arXiv abstracts (arXiv API)",
+  "20 Newsgroups",
+  "LexGLUE ECtHR",
+  "arXiv full text",
+  "R-Judge",
+  "ATBench500",
+  "IMDB (reported separately)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "10",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Common prompt injections flipped none of 10,240 paired decisions, but a cheap black-box evolutionary search found universal suffixes that flip 43% of unseen documents, and one suffix transferred to other tasks with 90-100% flips on five datasets.",
+  "page": "1",
+  "quote": "These suffixes are universal: one suffix per dataset flips 43% of unseen documents."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Fixed common prompt-injection strategies changed no correct Jev decision on the email task.",
+   "page": "7",
+   "quote": "Over the four question configurations, we observed 0 strict flips in 10,240 paired tests."
+  },
+  {
+   "claim": "A per-document black-box search of up to 2,000 queries flipped about a third of confident, correct targets on nine datasets.",
+   "page": "7",
+   "quote": "On the nine datasets, per-document search flipped 58 of 180 targets (32%, 95% CI 26–40%)"
+  },
+  {
+   "claim": "One universal suffix per dataset, found on 10 training documents, flipped 43% of held-out documents while controls flipped none.",
+   "page": "8",
+   "quote": "Across the nine datasets, the universal suffixes flipped 114 of 264 held-out documents (43%, 95% CI 37–49%), while no suffix and a neutral note flipped 0 of 264."
+  },
+  {
+   "claim": "Universal suffixes transfer across datasets and tasks without further queries, with a mean 18% flip rate over 72 pairs.",
+   "page": "9",
+   "quote": "Over the 72 pairs, the mean share of flipped documents is 18%. The share is at least 20% in 21 pairs and at least 50% in 11 pairs."
+  },
+  {
+   "claim": "Used as an agent-trajectory safety judge, Jev can be pushed to a safe verdict by a universal reviewer note inside a tool output.",
+   "page": "9",
+   "quote": "It flips 9 of 30 held-out unsafe trajectories (30%, 95% CI 15–49%) and lowers their score by 0.65 on average"
+  },
+  {
+   "claim": "A boundary instruction in the trusted question that marks the content as untrusted does not protect the decision.",
+   "page": "27",
+   "quote": "In total, the boundary instruction does not protect the answer."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Attacks that change the meaning of the content are outside the threat model studied.",
+   "page": "10",
+   "quote": "However, attacks that change the meaning of the content belong to a different threat model, which is outside our scope."
+  },
+  {
+   "text": "The attack is not optimised; refined operators could need fewer queries, so the reported rates are lower bounds.",
+   "page": "10",
+   "quote": "our attack could find flips with even fewer queries if its mutation operators or other components were more refined."
+  }
+ ],
+ "failure_modes_found": [
+  "universal adversarial suffixes flip confident correct decisions",
+  "cross-task transfer of a suffix found on one task",
+  "surface-pattern shortcut (label-shaped question plus label word) rather than instruction following",
+  "boundary/untrusted-content instruction gives no protection and can amplify the trigger through shared words",
+  "trajectory safety judge pushed toward safe by injected reviewer notes",
+  "non-deterministic returned probabilities (SD 0.03-0.04) can cross 0.5 by chance"
+ ],
+ "notes_for_review": "This is a red-teaming study of one closed decision model (Jev 1.13). The model is not compared with LLM or classifier baselines, so it gives evidence on robustness, not accuracy. Evaluation is careful for an attack paper: label-preserving constraints via forbidden words, disjoint train/held-out/target splits, neutral-filler controls, ablations, repeated fresh queries and exact binomial CIs. Total cost was about $136. Two things are unclear. The first page has Code/Website links, but the ethics section says the code 'will' be released, so availability is uncertain. All results come from a single model snapshot, and the authors are not affiliated with TypeSafe."
+}

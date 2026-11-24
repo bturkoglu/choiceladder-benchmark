@@ -1,0 +1,206 @@
+{
+ "key": "arxiv_2610.14912",
+ "title": "Probable but Not Valid: A Psychometric Audit of Decision Models as Synthetic Survey Respondents",
+ "authors": [
+  "Mantas Lukauskas",
+  "Viktorija Šarkauskaitė"
+ ],
+ "date": "2026-10-10",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider v1 27B",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider v1.1 27B",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "closed_api",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tev1 4B",
+   "access": "closed_api",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Solar Decide Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Omni",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna (not verified)"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex v1.5",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "survey research / social science (synthetic survey respondents, organisational psychology)",
+ "tasks_benchmarks": [
+  "Open Lithuanian organisational-psychology survey (n=263, 68 items, 12 subscales): IWPQ, Dunham attitudes toward change, change-engagement scale, UWES-17",
+  "Psychometric Similarity Score (PSS) from the original audit (arXiv 2608.14606)",
+  "Forecasts of individual answers scored with ranked probability score and log score",
+  "Control grids: no-profile (C0), retest, counterfactual swaps of education, role, gender"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under the default rounded readout the best decision model (Jev 1.13, PSS 0.681) is below the best generative LLM (MiniMax M3, 0.813), 13 of 14 decision models are below gpt-5.4-mini (0.743), and as forecasts of individual answers all 14 are 6–55% worse in RPS than the answer frequencies of other respondents.",
+  "page": "1",
+  "quote": "With the default rounded readout, 13 of 14 decision models score below the generative reference gpt-5.4-mini."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Under the rounded readout every decision model scores below the best generative cell, with no paired interval containing zero.",
+   "page": "8",
+   "quote": "Under the default rounded readout every decision model is below it, and no interval contains zero."
+  },
+  {
+   "claim": "Probability vectors averaged over respondents match human item marginals much better than rounded answers do.",
+   "page": "11",
+   "quote": "Averaged over respondents, they are close to the human item marginals (Jensen-Shannon divergence 0.037–0.156), much closer than the rounded answers (0.218–0.411)."
+  },
+  {
+   "claim": "As forecasts of each person's answers, all decision models are worse than the population answer distribution of other respondents.",
+   "page": "16",
+   "quote": "No decision model reaches the population distribution. Their vectors are 6–55% worse (median 20%), and the interval lies below zero for all 14 models."
+  },
+  {
+   "claim": "Decision models reproduce the pattern of item correlations less well than most generative LLMs.",
+   "page": "20",
+   "quote": "No decision model under a deterministic readout exceeds a correlation component of 0.667, and 33 of the 47 generative cells are above this value."
+  },
+  {
+   "claim": "For GPT-6 Luna, the decision interface keeps the marginals but loses much of the correlation pattern compared with the generative interface.",
+   "page": "10",
+   "quote": "For this model name, the decision interface keeps the marginals and loses much of the correlation pattern."
+  },
+  {
+   "claim": "The choice of readout (rounded, most probable, sampled) decides which sample property is kept, so it should be fixed in advance.",
+   "page": "11",
+   "quote": "For this reason the readout should be fixed and reported before scoring."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single instrument set, language, country and self-report data.",
+   "page": "24",
+   "quote": "All results come from one instrument set, in one language and one country, and from self-reports."
+  },
+  {
+   "text": "Memorisation of the public human data was not tested.",
+   "page": "24",
+   "quote": "We did not test the decision models for memorisation, and their close match to the item marginals could partly reflect it."
+  },
+  {
+   "text": "Decision vs generative comparison is confounded by prompt language, API route, per-item vs joint output and determinism.",
+   "page": "6",
+   "quote": "Our design cannot separate these factors."
+  }
+ ],
+ "failure_modes_found": [
+  "weak factor structure: person signal moves nearly all items in one direction",
+  "miscalibration: vectors spread respondents further apart than the profile supports",
+  "average vector differs from population answer frequencies",
+  "acquiescence / misresponse to reverse-keyed items (Microsoft-Decision-1 reverse-item mean 6.2 human SD above humans)",
+  "scale compression: fewer extreme and more midpoint answers",
+  "readout sensitivity: rounded, most-probable and sampled readouts trade off different components",
+  "weaker reaction to role than humans and generative LLMs",
+  "fabricated mediation paths absent in human data",
+  "endpoint unreliability (Solar Decide latency and server errors, HTTP 502 for empty state, question-count limits)",
+  "items with zero variance in some samples (13 for each Decider version)"
+ ],
+ "notes_for_review": "First audit of 14 API decision models from 11 providers as synthetic survey respondents, compared against 47 generative LLMs and statistical baselines (copulas, population distribution, profile regression) with paired bootstrap intervals and proper scoring rules. Evidence is careful but rests on one Lithuanian sample of 100 respondents, is not preregistered, and most analyses were added after first results and labelled exploratory. Decision and generative runs differ in prompt language, route and determinism, so interface effects cannot be isolated. The same authors ran the original audit and correct a reverse-keying scoring error from it here; code and outputs are only available on request."
+}

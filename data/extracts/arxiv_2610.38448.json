@@ -1,0 +1,194 @@
+{
+ "key": "arxiv_2610.38448",
+ "title": "Benchmarking decision models against generative large language models on medical multiple-choice questions",
+ "authors": [
+  "Oscar Freyer",
+  "Daniel Glauert",
+  "Moritz Hofmann",
+  "Max Ostermann",
+  "Stephen Gilbert",
+  "Jakob Nikolas Kather"
+ ],
+ "date": "2026-10",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "JEV 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Solar Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider V1.1 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Solar Decide Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Omni",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex v1.5",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MedQA US English four-option test split (1,273 questions), closed-book, text-only"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 1,273 MedQA questions, the 13 decision models reached 67.71%-89.08% accuracy and the 15 generative configurations reached 78.32%-96.86%.",
+  "page": "2",
+  "quote": "Accuracy ranged from 67.71% to 89.08% for decision models and from 78.32% to 96.86% for generative configurations."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Of the 195 Holm-adjusted decision-versus-generative accuracy comparisons, the generative configuration was better in 168, the decision model was better in 14, and 13 were not significant.",
+   "page": "9",
+   "quote": "Of the 195 decision-versus-generative comparisons, generative configurations had higher accuracy in 168 and decision models in 14 at Holm-adjusted P≤0.05; the remaining 13 did not meet this threshold."
+  },
+  {
+   "claim": "Decision models had the lowest cost and the shortest median request duration of all configurations tested.",
+   "page": "2",
+   "quote": "Mercury Decide had the lowest mean final-attempt cost (USD 0.0069 per 1,000 questions), while Clef Omni had the shortest median request duration (0.291 seconds)."
+  },
+  {
+   "claim": "Among answers with a native probability of at least 0.90, error rates varied about sevenfold across decision models.",
+   "page": "10",
+   "quote": "At probability ≥0.90, error rates ranged from 1.71% for JEV (15/877) to 12.77% for Solar Decide Flash (96/752)."
+  },
+  {
+   "claim": "JEV was well calibrated in the top probability bin, but other models with similar mean probabilities had much lower observed accuracy.",
+   "page": "10",
+   "quote": "For JEV, the 877 answers assigned probabilities of at least 0.90 had a mean probability of 0.982 and an observed accuracy of 98.29% (95% CI, 97.20-98.96%)."
+  },
+  {
+   "claim": "Agreement on the selected answer across three runs varied by model, from 92.30% to fully deterministic.",
+   "page": "10",
+   "quote": "The three-run selected-label agreement ranged from 92.30% for Solar Decide to 100% for Luna Decisions, Clef, Clef Flash and Decider V1.1 27B"
+  },
+  {
+   "claim": "Raising native reasoning effort in the generative models changed accuracy by only about 1 point, and none of these changes was significant.",
+   "page": "9",
+   "quote": "Higher native effort changed accuracy by 1.02 percentage points for Luna, -0.94 for DeepSeek and 1.34 for Qwen3.8-27B."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Possible prior exposure to MedQA during training (contamination) was not measured.",
+   "page": "12",
+   "quote": "Prior exposure to MedQA during training could have affected accuracy and comparisons between models, but this study did not measure the extent of exposure or differences in exposure across models."
+  },
+  {
+   "text": "Generative models were run only once, so their run-to-run variability is unknown.",
+   "page": "12",
+   "quote": "Generative configurations contributed one realised response per question, so their rerun variability was not estimated."
+  },
+  {
+   "text": "Latency was measured under different providers, dates and loads, so it may reflect infrastructure rather than the models.",
+   "page": "12",
+   "quote": "response times were measured through different providers, on different dates and with different numbers of simultaneous requests."
+  }
+ ],
+ "failure_modes_found": [
+  "confident but wrong answers at probability >=0.90",
+  "miscalibration in the high-probability bin for some models (e.g. Solar Decide: 89.18% observed accuracy at a mean probability of 0.979)",
+  "probabilities not repeatable across runs even when the answer is unchanged (e.g. JEV's full vector was unchanged for only 44.62% of questions)",
+  "selected-answer instability across runs (Solar Decide three-run agreement 92.30%)",
+  "refusals returned as HTTP 502 (Luna Decisions, 2 questions)"
+ ],
+ "notes_for_review": "This is the largest independent head-to-head comparison so far: 13 API decision models against 15 generative configurations on the full MedQA test set. Statistics are careful (Wilson intervals, exact McNemar with Holm correction, paired bootstrap), and per-question data and code are released. The 11 additional decision models and several analyses were chosen after the authors had seen outcomes from the first campaigns, and the study was not preregistered. MedQA contamination, single generative runs and the use of user prices rather than compute cost limit the cost and accuracy conclusions. The date field is the arXiv month only, because no exact posting date appears in the text, and the source text provided was cut off partway through Supplementary Table S2."
+}

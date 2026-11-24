@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2610.34826",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "TensorTrust",
+  "IHEval",
+  "XL-Sum"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

@@ -1,0 +1,38 @@
+{
+ "key": "arxiv_2610.17113",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "CrossNER",
+  "MIT Movie",
+  "MIT Restaurant",
+  "SciER",
+  "GENTLE",
+  "BioRED",
+  "MeasEval",
+  "ai4privacy",
+  "CrossRE",
+  "ASTE",
+  "GAP",
+  "LitBank",
+  "MAVEN-ERE",
+  "Re-TACRED",
+  "CASIE",
+  "MLEE",
+  "M2E2",
+  "MAILEX",
+  "SENTiVENT",
+  "SPEED++"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

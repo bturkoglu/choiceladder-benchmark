@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2611.00737",
+ "title": "Can Jev Improve Demonstration Retrieval for In-Context Learning?",
+ "authors": [
+  "Rui Song",
+  "Yingji Li",
+  "Hao Xu"
+ ],
+ "date": "2026-10-31",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JEV-9B (autotrust/JEV-9B)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NeoJEV-4B (TokenRhythm/NeoHorse-Jev-4B)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DisJEV / DisNeoJEV (own MLP student distilled from Jev scores)",
+   "access": "own",
+   "params": "unknown (two hidden layers, 768 and 256 dims, on frozen all-MiniLM-L6-v2 features)",
+   "base_model": "none (MLP on frozen sentence encoder)"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "in-context learning demonstration retrieval for text classification",
+ "tasks_benchmarks": [
+  "TREC",
+  "SST-2",
+  "SST-5",
+  "AG News",
+  "MNLI",
+  "downstream LLMs: Llama3.2-1B, Qwen3-1.7B, Llama3.1-8B, Qwen3-8B, DeepSeek-V4-Flash, Qwen3.8-Flash"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At K=4, the distilled MLP student (DisJEV) raises average ICL accuracy over kNN retrieval by 2.99, 3.68, 0.43 and 1.68 points on four open LLMs, while ConE and DiSP give inconsistent gains.",
+  "page": "7",
+  "quote": "by 2.99, 3.68, 0.43, and 1.68 percentage points"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Direct JEV-9B reranking of 20 kNN candidates improves 8-shot average accuracy by 3.34 and 4.45 points on Llama3.2-1B and Qwen3-1.7B.",
+   "page": "3",
+   "quote": "accuracy by 3.34 and 4.45 percentage points"
+  },
+  {
+   "claim": "DisJEV has much lower selector training time than DiSP.",
+   "page": "7",
+   "quote": "lower training costs than DiSP (137.2 vs. 497.7"
+  },
+  {
+   "claim": "DisJEV has slightly lower ICL inference latency than DiSP.",
+   "page": "7",
+   "quote": "slightly lower average latency (68.6 vs. 69.8"
+  },
+  {
+   "claim": "A leave-one-dataset-out student still beats kNN on the held-out dataset.",
+   "page": "8",
+   "quote": "outperforming kNN by 1.56 and 1.98 percentage"
+  },
+  {
+   "claim": "The students agree with their teachers on roughly 70% of candidate pairs.",
+   "page": "8",
+   "quote": "70% pairwise agreement with their"
+  },
+  {
+   "claim": "Gains on larger API LLMs are small (under 1 point for DisJEV over kNN).",
+   "page": "7",
+   "quote": "average accuracy over kNN by 0.96 and"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Running Jev on every candidate is computationally costly, which motivates distillation.",
+   "page": "8",
+   "quote": "overhead limits practical deployment."
+  },
+  {
+   "text": "Improvements on stronger LLMs are modest.",
+   "page": "7",
+   "quote": "Although the improvements are relatively modest,"
+  },
+  {
+   "text": "On Llama3.2-1B, Jev-selected replacements are less useful than the discarded kNN demonstrations on two datasets.",
+   "page": "4",
+   "quote": "AG News but negative effects on SST-2 and MNLI."
+  }
+ ],
+ "failure_modes_found": [
+  "task- and model-dependent gains (negative replacement utility on SST-2 and MNLI for Llama3.2-1B)",
+  "unstable or negative effects in low-shot settings (e.g. 1-shot Jev reranking below kNN on Llama3.2-1B)",
+  "gains shrink for larger downstream LLMs",
+  "non-monotonic behaviour across shots and beam widths"
+ ],
+ "notes_for_review": "The paper uses Jev's probability of a 'useful demonstration' judgment as a reranking score and distils it into a small MLP, which beats kNN, ConE and DiSP on average across five classification datasets. Evidence is single-run with no seeds, confidence intervals or significance tests, no code link, and the beam width appears to be chosen from test-set curves (Fig. 7). Two internal oddities: the prompt lists options 'false true' but the score is defined as P(Yes), and the Llama3.1-8B kNN row at K=4 differs between Table 1 (avg 78.47) and Table 3 (avg 74.80) although the other three models match. The Jev readout mechanism is not described, and Jev's own accuracy on the utility judgment is never measured directly."
+}

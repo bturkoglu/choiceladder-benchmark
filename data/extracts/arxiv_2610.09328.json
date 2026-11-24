@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2610.09328",
+ "title": "Visual Jev Rewards: Reference-Bound Verification for Multi-Subject Image Generation",
+ "authors": [
+  "Baoteng Li",
+  "Wenzhuo Wu",
+  "Kongming Liang",
+  "Zhanyu Ma"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Visual Jev reward verifier (own, Jev-style decision interface)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "multi-subject image generation (verifier reward for GRPO post-training)",
+ "tasks_benchmarks": [
+  "Own atomic verification dataset (3,972 binary examples; 936 test)",
+  "MICo-Bench (manually selected 897-task subset, GPT-5.4 composite score, not official protocol)",
+  "MICo-150K (200 GRPO training tasks)",
+  "Offline human preference comparison (21 valid tasks, 126 strict preference pairs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "GRPO with the 4B Visual Jev reward raised the GPT-5.4 composite score from 41.78 to 52.50 on a screened 897-task MICo-Bench subset, versus 51.84 with direct Qwen3.5-27B rewards, from one run per method.",
+  "page": "6",
+  "quote": "On the screened 897-task MICo-Bench subset, Visual Jev rewards improve our GPT-5.4 composite score by 10.72 points over the official Qwen-Image-Edit-2511 checkpoint."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "LoRA/BCE training of the Qwen3.5-4B verifier raised atomic test accuracy from 82.05% (untuned, same Yes/No readout) to 96.15% and lowered Brier score from 0.1332 to 0.0356.",
+   "page": "6",
+   "quote": "96.15% accuracy, a gain of 14.10 percentage points over the base model, and 96.04% balanced accuracy, a gain of 11.90 points. Its Brier score decreases from 0.1332 to 0.0356."
+  },
+  {
+   "claim": "The Visual Jev-trained generator scored about 0.67 points above the generator trained with direct 27B rewards (52.50 vs 51.84).",
+   "page": "5",
+   "quote": "Jev method scores approximately 0.67 points higher in this"
+  },
+  {
+   "claim": "On offline human preferences, the Visual Jev atomic mean reached 63.49% strict agreement versus 60.32% for direct 27B and 59.13% for direct 4B scoring.",
+   "page": "7",
+   "quote": "Jev achieves 63.49% strict preference agreement, exceeding"
+  },
+  {
+   "claim": "After excluding tasks where all candidates are unacceptable, Top-1 credit was 33.33% for Visual Jev versus 37.50% for direct 27B scoring.",
+   "page": "7",
+   "quote": "Visual Jev and 37.50% for 27B, indicating that the overall"
+  },
+  {
+   "claim": "Category-mean aggregation matched or beat the selected atomic mean on validation (65.08% vs 63.49%), but the sample is too small to pick a best rule.",
+   "page": "8",
+   "quote": "The current sample is too small to establish a consistently"
+  },
+  {
+   "claim": "Per-question probabilities can expose identity and relation failures hidden by a holistic score, shown in one post-hoc example.",
+   "page": "7",
+   "quote": "This post-hoc success case illustrates scoring evidence rather than overall performance."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Each reward was tested in a single GRPO run, with no claim of statistical significance.",
+   "page": "6",
+   "quote": "Results are observations from one run per method, without a claim of statistical significance."
+  },
+  {
+   "text": "Human preference-agreement confidence intervals cross zero and the atomic reward does not reduce severe identity risk.",
+   "page": "8",
+   "quote": "and the atomic reward does not reduce severe identity risk"
+  },
+  {
+   "text": "GPT-5.4 is used for question construction, annotation and downstream evaluation, so shared model preferences may bias results.",
+   "page": "8",
+   "quote": "GPT-5.4 participates in question construction,"
+  }
+ ],
+ "failure_modes_found": [
+  "arithmetic-mean aggregation lets high scores compensate for a failed critical condition",
+  "severe identity risk of top-ranked candidate not reduced (47.62% vs 45.24% for direct 27B)",
+  "Top-1 advantage reverses when all-unacceptable tasks are excluded",
+  "slight drop vs direct 27B on De&Re category (-0.09)",
+  "same model (GPT-5.4) used for annotation and evaluation (possible circularity)"
+ ],
+ "notes_for_review": "A Qwen3.5-4B LoRA verifier read via one-pass Yes/No logits is used as a GRPO reward for multi-subject image generation, with reference identity built into each question's positive label. The verifier itself improves clearly over the untuned readout (82% to 96% accuracy), but the downstream gain over direct 27B scoring is small (0.67 points), single-run, and the human-agreement bootstrap CIs cross zero. Evaluation uses a hand-screened benchmark subset and a non-official GPT-5.4 composite, and GPT-5.4 also writes questions and annotations. The authors are unusually candid about these limits; Jev itself (TypeSafe) is not evaluated, only its interface is imitated."
+}

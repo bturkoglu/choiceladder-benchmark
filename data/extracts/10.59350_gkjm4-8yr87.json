@@ -1,0 +1,77 @@
+{
+ "key": "10.59350_gkjm4-8yr87",
+ "title": "Can Jev a super cheap, super fast classifier compete with LLMs for systematic review screening?",
+ "authors": [],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "title/abstract screening in systematic reviews"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The available text reports no numerical result; it only states that Jev was tested zero-shot for title/abstract screening.",
+  "page": "abstract",
+  "quote": "I tested Jev, a cheap zero-shot decision model, for title/abstract screening in systematic reviews."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is described as a cheap zero-shot decision model.",
+   "page": "abstract",
+   "quote": "Jev, a cheap zero-shot decision model"
+  },
+  {
+   "claim": "The author tested Jev for title/abstract screening in systematic reviews.",
+   "page": "abstract",
+   "quote": "I tested Jev, a cheap zero-shot decision model, for title/abstract screening in systematic reviews."
+  },
+  {
+   "claim": "The piece frames its question as whether Jev can compete with LLMs for systematic review screening.",
+   "page": "abstract",
+   "quote": "Can Jev a super cheap, super fast classifier compete with LLMs for systematic review screening?"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only a title and a one-line TL;DR are available; no authors, datasets, metrics, baselines or numbers are given. The DOI prefix 10.59350 is the Rogue Scholar blog registry, so this is likely a blog post rather than a peer-reviewed paper, although the source line says openalex/arxiv abstract. The comparison with LLMs is implied by the title but not shown to have been run, so outcome is recorded as no_comparison and the 'super cheap, super fast' framing is unmeasured. Decision type is left empty because the text does not state the label scheme; full text should be retrieved before this is used as evidence.",
+ "evidence_level": "abstract_only"
+}

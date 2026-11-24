@@ -1,0 +1,273 @@
+{
+ "key": "arxiv_2611.15777",
+ "title": "SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models",
+ "authors": [
+  "Lichen Li",
+  "Ziping Dong",
+  "Sicheng Feng",
+  "Qi Li",
+  "Xinchao Wang"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "GLiDE 1.2",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KnowLine-31B-Gen1",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Sieve-31B-v3",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-27B (pplx-decider-v1.2)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Kev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "JevAny-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef-Flash-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5 (variant not stated)"
+  },
+  {
+   "name": "StartLux Instant (StartLux-Decision-v1.1-4B-Instant)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux Auto (StartLux-Decision-v1.1-4B-AutoThink)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "H2O Lightning",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider Flash (pplx-decider-flash-v1.2)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5 (variant not stated)"
+  },
+  {
+   "name": "JevAny-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "SII-4B (SII-Decision-4B-LoRA)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Jeva-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev API 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna (model identifier listed in Table 4)"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (11 domains: sentiment, intent/routing, math, code, science, knowledge, safety, retrieval/reranking, task-completion verification, tool use, web interaction)",
+ "tasks_benchmarks": [
+  "SO-Arena (2,919 tasks, 11 domains)",
+  "GoEmotions",
+  "Amazon Reviews 2023",
+  "SST-5",
+  "DynaSent",
+  "ARTS",
+  "CLINC150",
+  "BANKING77",
+  "SGD",
+  "NatCS",
+  "NLU++",
+  "GSM8K-Platinum",
+  "MATH500",
+  "AIME 2025-2026",
+  "CodeJudgeBench",
+  "LiveCodeBench",
+  "LeetCodeDataset",
+  "ARC-Challenge",
+  "MMLU-Redux",
+  "GPQA Diamond",
+  "HellaSwag",
+  "CommonsenseQA",
+  "RAGTruth",
+  "ReasoningShield",
+  "HarmThoughts",
+  "DynaBench",
+  "Aegis 2.0",
+  "OR-Bench",
+  "TREC DL 2019/2020",
+  "BRIGHT",
+  "Touché 2020",
+  "ACORD",
+  "BrowseComp-Plus",
+  "CALVIN",
+  "tau-bench",
+  "MiniGrid",
+  "EAI-VirtualHome",
+  "BFCL",
+  "ToolSandbox",
+  "Mind2Web",
+  "BreakingWeb"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the capability leaderboard GPT-6 Sol (82.3) and Luna (79.7) beat every System One model; the best System One models, GLiDE and KnowLine-31B (70.2), trail Luna by about ten points while answering within 0.3 s per task on one H100.",
+  "page": "8",
+  "quote": "System Two models still lead in overall performance: GPT-6 Sol and Luna outperform every System One model, and the strongest System One models, GLiDE and KnowLine-31B, trail Luna by about ten points."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Open-weight System One models are far faster than the System Two references.",
+   "page": "8",
+   "quote": "Every open-weight System One model answers within 0.3 seconds per task on one H100 GPU, tens of times faster than GPT-6 Sol and Luna"
+  },
+  {
+   "claim": "Reliability rankings diverge from performance rankings.",
+   "page": "8",
+   "quote": "higher performance does not always imply higher reliability: the two most reliable models, JevAny-27B and Jev API 1.14, rank only eighth and sixth of the 18 in performance"
+  },
+  {
+   "claim": "In fine-grained grounded decisions the 27B model nearly matches Luna, but the 4B model lags far behind.",
+   "page": "11",
+   "quote": "GLiDE comes within 4 points of Luna, while StartLux Instant trails by up to 29"
+  },
+  {
+   "claim": "Thinking closes most of the math gap for the AutoThink model.",
+   "page": "11",
+   "quote": "in Math it lifts StartLux Auto from 50.8 to 92.5, close to Luna"
+  },
+  {
+   "claim": "Most models are stable under option reordering.",
+   "page": "9",
+   "quote": "Most models keep their answer when only the order of the options changes: 14 of the 18 reach S > 0.8"
+  },
+  {
+   "claim": "Performance predicts order stability but not recognition of a missing correct option.",
+   "page": "12",
+   "quote": "A performance score therefore says much about a model’s order stability but little about whether it notices a missing answer, which has to be measured directly."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Difficulty tiers are domain-relative and not comparable across domains.",
+   "page": "6",
+   "quote": "Tiers are defined within each domain and are not calibrated across domains."
+  },
+  {
+   "text": "Some Safety reference labels come from LLMs rather than humans.",
+   "page": "24",
+   "quote": "Of the 500 references, 100 are model-derived, comprising 50 original HarmThoughts LLM annotations, 25 Aegis response labels from an LLM jury"
+  },
+  {
+   "text": "Some leaderboard domains rest on very few tasks.",
+   "page": "31",
+   "quote": "The leaderboard selection (Equation (4)) has as few as 20 tasks in one domain (Task Completion Verification)."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in small models and one API (Laya S=0.35; SII-4B, Kev-4B, OpenAI Decisions S 0.68-0.72)",
+  "answer flips concentrated on items the model gets wrong (median flip rate about 25.7% vs 4.3%, from Figure 8b)",
+  "weak or near-chance recognition of a missing correct option (Laya N=0.01; wide spread among similarly capable models)",
+  "large gaps on multi-step derivation (math, science, code) without thinking",
+  "refusals by OpenAI Decisions on safety classification and sensitive web (patient portal) requests, scored as zero credit",
+  "context-window overflow (Laya, 30 web tasks)"
+ ],
+ "notes_for_review": "Broad third-party-style benchmark of 19 decision models plus two GPT-6 reasoning references, with verified labels, within-domain difficulty tiers, interactive tool/web episodes, and a separate reliability score (order stability x null discrimination); it is the most complete comparison of open decision models seen so far. Evidence is moderate: single scored runs, bootstrap CIs only for the domain gaps and N comparisons, no logprob readout of the same base LLM as a baseline, no cost reporting, and closed-API latencies include network time so they are not comparable to local timings. Two authors (Qi Li, Xinchao Wang) built the evaluated Jeva-4B, and 18 references were corrected during the study with only reliability sets rerun. The abstract's 'best-performing System One model ranks only seventh in reliability' fits GLiDE but not KnowLine-31B, which ties it at 70.2 and ranks fourth in R."
+}

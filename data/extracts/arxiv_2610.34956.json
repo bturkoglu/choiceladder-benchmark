@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2610.34956",
+ "title": "Decision Model Factory: Building Specialized Sovereign Decision Models",
+ "authors": [
+  "Yuma Ichikawa"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "DF-JA-Large",
+   "access": "own",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "DF-Large",
+   "access": "own",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "DF-Long",
+   "access": "own",
+   "params": "26B total, about 4B active per token (MoE)",
+   "base_model": "Gemma 4 26B-A4B"
+  },
+  {
+   "name": "DF-Small",
+   "access": "own",
+   "params": "unknown (E4B)",
+   "base_model": "Gemma 4 E4B"
+  },
+  {
+   "name": "DF-JA-Small",
+   "access": "own",
+   "params": "unknown (E4B)",
+   "base_model": "Gemma 4 E4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "multilingual (Japanese-focused) general decision tasks; passage ranking/retrieval; support-ticket serving",
+ "tasks_benchmarks": [
+  "S1MB Japanese (27 benchmarks, 8,067 judgments)",
+  "S1MB English (137 benchmarks, 26,269 judgments)",
+  "JQaRA",
+  "MIRACL Japanese",
+  "MLDR Japanese",
+  "Embedded-instruction robustness (300 held-out states each in English, Japanese, Portuguese)",
+  "Calibration ECE on 600 development decisions",
+  "Serving latency/throughput on synthetic support tickets (B200 GPU, 16 Xeon CPU cores)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On S1MB Japanese Task Avg, DF-JA-Large, DF-Large and DF-Long score 67.63, 66.98 and 63.57, above the best public snapshot score of 60.05; their backbones scored 58.99 and 51.58 before specialization.",
+  "page": "4",
+  "quote": "DF-JA-Large, DF-Large, and DF-Long achieve scores of 67.63, 66.98, and 63.57, respectively, all surpassing the highest score of 60.05 in the fixed public snapshot."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The distilled E4B models gain about 21 points on S1MB Japanese over their unspecialized backbone and exceed the published Saihai 8B score of 49.77.",
+   "page": "4",
+   "quote": "The distilled small models exhibit the largest improvements: DF-Small and DF-JA-Small increase their scores from 31.97 to 52.96 and 52.49, respectively"
+  },
+  {
+   "claim": "DF-Long ranks passages better than Ruri v3 and bge-reranker-v2-m3 on JQaRA, MIRACL Japanese and MLDR Japanese (nDCG@10 90.1, 93.7, 98.9).",
+   "page": "4",
+   "quote": "It also achieves higher passage-ranking scores than both retrieval baselines across all three Japanese benchmarks."
+  },
+  {
+   "claim": "DF-Long ignored 899 of 900 instructions embedded in the input across three languages.",
+   "page": "4",
+   "quote": "In the robustness evaluation, DF-Long successfully ignores 899 out of 900 embedded instructions across three languages."
+  },
+  {
+   "claim": "The ECE of 0.024 is measured on the same development decisions that were used to fit the temperature.",
+   "page": "4",
+   "quote": "Its expected calibration error (ECE) is 0.024 on the development decisions used for temperature fitting."
+  },
+  {
+   "claim": "The dedicated runner, which uses option-only output and shared-prefix reuse, cuts latency for eight questions on one state from 71.7 ms to 29.4 ms.",
+   "page": "5",
+   "quote": "For eight questions sharing the same state, latency decreases from 71.7 ms to 29.4 ms, yielding a 2.44× speedup."
+  },
+  {
+   "claim": "With the same weights, the runner changes end-to-end benchmark scores by at most 0.2 points.",
+   "page": "5",
+   "quote": "Using identical DF-Long BF16 weights, the runner and standard inference path differ by at most 0.2 points in their end-to-end S1MB English, S1MB Japanese, and JQaRA scores."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "residual embedded-instruction following (1 of 900 trials)"
+ ],
+ "notes_for_review": "This Fujitsu technical report presents a recipe-driven LoRA (plus distillation) pipeline that builds option-logit decision models on Gemma 4, along with a serving runner that computes only the allowed-answer logits and reuses the shared prefix. The before/after comparisons use the same readout, so the specialization gains are measured cleanly. The comparison with other decision models (Jev 1.14 Preview, OpenJev 27B, Darwin-27B, Saihai 8B) relies on a fixed public results snapshot that was not re-run, and there are no seeds, confidence intervals, option-order tests or contamination checks. ECE is in-sample (it uses the temperature-fitting data), and one sentence oddly attributes about 4B active parameters to all three large models, although only DF-Long is the MoE model."
+}

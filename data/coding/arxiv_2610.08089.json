@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2610.08089",
+ "domain_cat": "other",
+ "use_pattern": [
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

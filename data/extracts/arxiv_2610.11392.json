@@ -1,0 +1,163 @@
+{
+ "key": "arxiv_2610.11392",
+ "title": "TypedBench: A Benchmark for Calibration, Framing Sensitivity, and Cost in System One Decision Models",
+ "authors": [
+  "Rahul Sharma",
+  "Andrew B. Duncan",
+  "Gaétan Marceau Caron",
+  "Sebastian J. Vollmer"
+ ],
+ "date": "2026-10-09",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya 0.3.4 English checkpoint (Convai Innovations)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya 0.3.4 typed-decisions checkpoint (Convai Innovations)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Kev-0.8B (LoRA plus pointer head)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Kev-4B (LoRA plus pointer head)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev-9B (LoRA plus pointer head)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (customer-support tickets, phishing/security, RAG passage relevance, log triage, policy compliance, guardrail intent, multilingual tickets)",
+ "tasks_benchmarks": [
+  "TypedBench (new): seven programmatic policy-labelled generators (support tickets, phishing email, RAG relevance, log triage, policy compliance, guardrail intent, multilingual tickets in de/es/fr/hi)",
+  "nine suites A–I: calibration, wording robustness, option-count and state-length scaling, robustness/out-of-scope/prior shift, co-asked question interference, ordinal ladders, yes/no coherence and negation, hybrid routing, decision cost under asymmetric cost matrices"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the policy-applying ticket-priority question the hosted Jev reaches 0.874 median accuracy versus 0.565 for Kev-9B and 0.34–0.38 for the Laya encoders (prior 0.34), but its accuracy spans 24 points across rewordings, it is systematically under-confident, and acting on its probabilities under a 2:1 cost matrix more than doubles its cost (1,080 to 2,300 per 10^4 decisions).",
+  "page": "1",
+  "quote": "The hosted model follows the stated policy but is wording-sensitive and systematically underconfident; under asymmetric costs, using its probabilities can be worse than taking its top answer."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On ticket priority, the two encoder checkpoints are barely above the majority-class baseline.",
+   "page": "7",
+   "quote": "both encoder checkpoints barely beat always answering the most common level (0.34–0.38 against 0.34)."
+  },
+  {
+   "claim": "Nearly every model-question pair has calibration error above its finite-sample noise floor, often by several times.",
+   "page": "7",
+   "quote": "Almost every model and question has a calibration error above its null ECE, often several times above it"
+  },
+  {
+   "claim": "Rewording the same policy moves the strongest model's priority accuracy by 24 points.",
+   "page": "10",
+   "quote": "restating the same rule moves the strongest model by 24 points, twice the gap between the 4B and 9B decoders."
+  },
+  {
+   "claim": "Cost-weighted (Bayes) decisions from the probabilities hurt the two most accurate models on ticket priority.",
+   "page": "10",
+   "quote": "Most of the tickets it moves were already right: it doubles the hosted model’s cost and moves half of the 9B decoder’s correct answers away."
+  },
+  {
+   "claim": "Both encoder checkpoints collapse as the number of options grows and refuse 255 options.",
+   "page": "8",
+   "quote": "both encoder checkpoints collapse to near zero before 100 options and are refused at 255."
+  },
+  {
+   "claim": "Without a 'none of the above' option, the hosted model's confidence is the worst of all models at separating out-of-scope items.",
+   "page": "8",
+   "quote": "without that option the hosted model stays nearly as confident as on in-scope items, so its confidence separates them worst of all models."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Items are templated rather than native text, so a fine-tuned encoder solves every question.",
+   "page": "11",
+   "quote": "the states are templated rather than native text, which is why a fine-tuned encoder can solve every question."
+  },
+  {
+   "text": "Separation among strong models depends on a small set of rule-application questions; harder policies are left to future generators.",
+   "page": "11",
+   "quote": "Discrimination among strong models rests on rule-application questions"
+  },
+  {
+   "text": "An LLM label check found some guardrail templates where the stated rule leaves the label open.",
+   "page": "30",
+   "quote": "All ten disagreements fall on three templates whose stated rule leaves the label open"
+  }
+ ],
+ "failure_modes_found": [
+  "wording/paraphrase sensitivity (24-point accuracy range for Jev on priority; 23-point loss on a paraphrased phishing negation)",
+  "systematic under-confidence (Jev, Kev decoders) and over-confidence on wrong answers (Laya encoders)",
+  "high confidence when context makes the label unknowable (Jev mean mass 0.89 on top level)",
+  "acting on probabilities under asymmetric costs increases cost for the most accurate models",
+  "partial policy application (decoders; encoders near majority prior on priority)",
+  "collapse with many options (encoders near zero before 100 options, refuse 255)",
+  "silent truncation of long inputs (encoders) and decoder row limit at 8,192 tokens",
+  "poor out-of-scope detection without an explicit none option (Jev)",
+  "anchoring to a low prior under base-rate shift (encoders)",
+  "encoders largely ignore negation",
+  "compressed ordinal scale and non-monotone severity ladders (0.8B decoder, encoders)",
+  "positional bias toward index 0 (Jev 17.9%, Laya 22–23% on 6-option rows)",
+  "surface-perturbation sensitivity, especially upper-casing (encoders up to −0.305)",
+  "latency growing with option count, state length and co-asked questions (local decoders)"
+ ],
+ "notes_for_review": "Independent (non-vendor) benchmark of three decision-model families — hosted Jev, the Laya encoder and the Kev LoRA/pointer-head decoders — on contamination-resistant, rule-labelled synthetic items, with ECE reported against a matched finite-sample null and decision cost under asymmetric cost matrices. Evaluation is careful (paired bootstrap, Holm-corrected McNemar, template-level resampling, drift canary, label-noise and short-circuit audits), but items come from a single generator seed, are templated, and ticket items derive from only 15 templates; no public release link for code or data is given. A DistilBERT fine-tuned on a disjoint seed scores 1.000 on every Suite A question and every wording, and constrained Gemma 4 31B / Qwen3.5-9B log-prob readouts match or beat Jev on phishing while trailing it on priority, so the decision models do not beat the strongest baseline. Oddities: the temperature convention is T > 1 = over-confident; one §3.4 paragraph is duplicated; the label check uses a frontier LLM (Claude Fable 5.1); and several motivating prior results are blog/GitHub tests, not peer-reviewed work."
+}

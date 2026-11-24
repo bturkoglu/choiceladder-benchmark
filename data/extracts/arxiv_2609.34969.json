@@ -1,0 +1,116 @@
+{
+ "key": "arxiv_2609.34969",
+ "title": "NavJev: Efficient Vision-Language Navigation via Action-Centric Visual Compression and Discriminative Action-Semantic Memory",
+ "authors": [
+  "Liuyi Wang",
+  "Jinlong Li",
+  "Haojie Dai",
+  "Kai Sheng",
+  "Chengju Liu",
+  "Qijun Chen"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "embodied navigation / robotics (vision-and-language navigation)",
+ "tasks_benchmarks": [
+  "R2R-CE val-unseen (100-episode subset, Open-Nav zero-shot protocol)",
+  "real-world indoor navigation: office and café, 10 tasks each"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the same ACVC-DASM text state, Jev reaches 27.0% SR versus 25.0% for Qwen3.8-Max and 14.0% for GPT-4o (reasoning disabled), at 0.53 s decision latency and $0.06 total API cost versus $2.19 and $3.67.",
+  "page": "7",
+  "quote": "27.0% SR, outperforming Qwen3.8-Max and GPT-4o by"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "NavJev takes 0.65 s per step, about 41.5x, 8.2x and 7.6x faster than Open-Nav, SmartWay and P2DNav.",
+   "page": "6",
+   "quote": "requires only 0.65 s per step, achieving approximately 41.5×, 8.2×, and 7.6× speedups over Open-Nav, SmartWay, and P2DNav, respectively."
+  },
+  {
+   "claim": "The Jev API call dominates the per-step latency (534.6 ms of 647.9 ms, 82.5%).",
+   "page": "6",
+   "quote": "Jev API calls account for most of the inference time"
+  },
+  {
+   "claim": "Under the same text representation, Jev gives higher SR than Qwen3.8-Max and GPT-4o used as generative selectors with reasoning disabled.",
+   "page": "7",
+   "quote": "27.0% SR, outperforming Qwen3.8-Max and GPT-4o by"
+  },
+  {
+   "claim": "Total API cost over 100 episodes is $0.06 for Jev versus $2.19 (Qwen3.8-Max) and $3.67 (GPT-4o).",
+   "page": "7",
+   "quote": "only $0.06, compared with $2.19 and $3.67, reducing cost"
+  },
+  {
+   "claim": "Adding the DASM memory raises SR from 21.0% to 27.0% in the ablation.",
+   "page": "7",
+   "quote": "provements, increasing SR from 21.0% to 27.0% and SPL"
+  },
+  {
+   "claim": "In 20 real-world tasks, NavJev reaches 50.0% SR versus 35.0% for Qwen3.8-Max with the same pipeline.",
+   "page": "9",
+   "quote": "NavJev achieves an average OSR of 60.0% and SR of 50.0%,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Most failures (60 of 73) come from choosing the wrong waypoint.",
+   "page": "8",
+   "quote": "Among the 73 failed episodes, 60 failures (82.2%)"
+  },
+  {
+   "text": "Fine-grained spatial grounding and relational reasoning remain weak.",
+   "page": "8",
+   "quote": "stronger fine-grained spatial grounding and relational rea-"
+  }
+ ],
+ "failure_modes_found": [
+  "incorrect waypoint selection when candidate directions share similar semantics",
+  "weak fine-grained spatial-relation grounding",
+  "lower oracle success rate (OSR 35.0) than generative baselines (46.0, 42.0) under the same representation"
+ ],
+ "notes_for_review": "Uses the closed Jev API as a categorical action selector over up to five waypoints plus STOP, after converting images to captions and tags; the decision model itself is not modified. The controlled comparison (same text state, GPT-4o and Qwen3.8-Max with reasoning off) shows higher SR/SPL/nDTW and much lower latency and cost, but lower OSR, and it rests on 100 episodes with no seeds, no confidence intervals and no option-order tests. Against the strongest zero-shot system in Table 1 (P2DNav, same group, 50.0% SR) NavJev is far less accurate, and the real-world result (50% vs 35% SR) is 10 vs 7 successes out of 20 tasks. Jev latency includes network API time, so the speed numbers are not hardware-comparable with local models."
+}

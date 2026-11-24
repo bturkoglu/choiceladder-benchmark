@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2610.22276",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "SAT",
+  "CV-Bench",
+  "RoboSpatial",
+  "BLINK",
+  "MMSI-Bench",
+  "RefSpatial-Bench",
+  "Where2Place",
+  "Point-Bench",
+  "ERQA",
+  "EmbSpatial",
+  "VSI-Bench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

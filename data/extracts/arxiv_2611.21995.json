@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2611.21995",
+ "title": "Deciding Without Pointing: A Case Study of Whether a Decision Model Localizes the Anomalies It Detects",
+ "authors": [
+  "Hsiang-Hung Lee"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B (post-trained)"
+  },
+  {
+   "name": "Clef 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B (post-trained)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "industrial visual inspection / anomaly detection (multimodal)",
+ "tasks_benchmarks": [
+  "MVTec AD",
+  "VisA",
+  "MVTec AD 2",
+  "MVTec LOCO AD (image level)",
+  "BoolQ (side check after head retraining)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Clef-flash detects anomalies zero-shot with per-category image AUROC 0.924 on MVTec AD and 0.668 on MVTec AD 2, but its decision head's routing attention gives a mean per-image pixel AUROC of 0.391 (below chance), and hiding the image tokens from the head leaves detection unchanged.",
+  "page": "1",
+  "quote": "0.391 mean per-image pixel AUROC, and hiding the image"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On detection, the backbone's own generated yes/no answer is equivalent to the decision head on MVTec AD and VisA, so the test shows nothing added by the head.",
+   "page": "3",
+   "quote": "The backbone’s own answer ranks images as well as the"
+  },
+  {
+   "claim": "At the benchmark defect rate on MVTec AD the decision probability is badly calibrated (ECE 0.392), too low for defective images.",
+   "page": "4",
+   "quote": "ability is badly calibrated (ECE 0.392 [0.375, 0.409]), too"
+  },
+  {
+   "claim": "Hiding all 256 image tokens from the head's attention modules leaves image AUROC equivalent (difference 0.000), so the decision barely uses the head's attention.",
+   "page": "5",
+   "quote": "The decision barely uses this attention. Hiding all 256"
+  },
+  {
+   "claim": "The backbone's attention from the question tokens points at the defect (per-image pixel AUROC 0.863) under the inspection request but falls below chance when the request context is removed.",
+   "page": "6",
+   "quote": "With the context removed as well it falls below chance,"
+  },
+  {
+   "claim": "The decision depends on the defect region: replacing all defect blocks with normal content flips 76.2% of detected images versus 3.4% for random non-defect blocks.",
+   "page": "6",
+   "quote": "all defect blocks flips 76.2% of the images detected at the"
+  },
+  {
+   "claim": "Asking region questions, retraining the head, or reading the backbone recover some localization, but none matches few-shot localizers (WinCLIP+ 0.964, PatchCore 0.979 per-image pixel AUROC).",
+   "page": "9",
+   "quote": "None of the routes matches the few-shot localizers on"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single case study of one model family documented only by its vendor, with a confounded comparison between releases and follow-ups pre-registered after first results.",
+   "page": "11",
+   "quote": "The limits are those of a case study: one model family"
+  },
+  {
+   "text": "Vendor training data are not public, so benchmark contamination cannot be excluded.",
+   "page": "3",
+   "quote": "The vendor’s training data are not public"
+  },
+  {
+   "text": "The authors' WinCLIP baseline runs do not reproduce published numbers.",
+   "page": "11",
+   "quote": "WinCLIP runs on MVTec AD and VisA do not reproduce"
+  }
+ ],
+ "failure_modes_found": [
+  "decision-head attention ranks the defect below chance (attention map neither plausible nor faithful)",
+  "miscalibration: probability too low for defective images (ECE 0.392), dependent on answer-option wording",
+  "uneven zero-shot detection across products and benchmarks (pill near chance; 5 of 8 MVTec AD 2 products not shown above chance)",
+  "logical anomalies not detected (AUROC 0.466); with a composition sentence the model flags good parts almost as often as defective ones",
+  "backbone attention localization depends on request wording",
+  "retraining the head for localization decreased detection and, in the reverse transfer direction, BoolQ accuracy collapsed in two of three runs"
+ ],
+ "notes_for_review": "An independent, pre-registered interpretability audit of Cloudflare's open-weight Clef decision models on industrial anomaly detection; the main finding is that the decision head's attention is not a usable defect map even though the backbone carries the location and the decision depends on the defect region. Evidence is careful (paired bootstrap CIs, Holm correction, equivalence margins, controls), but rests mainly on MVTec AD, uses one model family, and several analyses are post-results follow-ups that the author labels as such. On detection the decision head is equivalent to the backbone's own generated answer and inconclusive against a weakened WinCLIP run; it is also slower per image than WinCLIP and PatchCore on the author's offloaded hardware (0.609 s vs 0.044 s and 0.010 s). Single-author arXiv preprint; no code release stated; exact posting date not given in the text."
+}

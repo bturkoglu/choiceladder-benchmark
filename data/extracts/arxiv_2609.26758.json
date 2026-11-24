@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2609.26758",
+ "title": "Type-Safe Is Not Error-Free: Typed Decision Models Follow the Option Name, Not the Definition Bound to It",
+ "authors": [
+  "Yu Sun",
+  "Junhao Xu",
+  "Jiajia Shi",
+  "Zijin Yang"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya (laya-typed-decisions)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Open-Jev (open-jev-deberta-v3-large)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "DeBERTa-v3-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (invoice reconciliation, agent-trace triage, security-alert classification, customer-service escalation; plus program-output questions with 3-16 options)",
+ "tasks_benchmarks": [
+  "Typed Decisions (LocalLLaMA, Hugging Face): 1200 binary questions with task-specific definitions, plus 600 generic-definition questions as upper bound",
+  "Open-Jev data test split (ZefanCai): 683 questions with 3 to 16 options",
+  "Name-definition reassignment test with polar, neutral and 15 random-string name pairs"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Laya, swapping which definition is bound to the yes/no names flips 76.9% of decisions versus 6.5% for 0/1 names (+70.4 pp, 95% CI 67.6-73.1), and AUC falls from 93.8% to 23.2%, while the type-error rate stays 0%.",
+  "page": "4",
+  "quote": "yes/no ✓ 87.2% 28.4% 93.8% 23.2% 76.92% +70.42 [+67.58, +73.08]"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "With yes/no names, reassignment reverses Laya's ranking: AUC drops from 93.8% to 23.2%, below chance, so threshold adjustment cannot fix it.",
+   "page": "3",
+   "quote": "lowers Laya’s AUC from 93.8% to 23.2%, below"
+  },
+  {
+   "claim": "The type-error rate is 0% in every condition, including those where decisions invert, so a type check cannot detect the failure.",
+   "page": "3",
+   "quote": "and the type-error rate is 0% in every"
+  },
+  {
+   "claim": "Random-string option names behave like neutral names, with flip rates within 3.2 pp of 0/1 and A/B on all three models.",
+   "page": "4",
+   "quote": "that of 0/1 and A/B by at most 3.2 pp: 6.9% against"
+  },
+  {
+   "claim": "On the closed-API Jev, yes/no names flip 32.5% of decisions, 30.4 pp more than 0/1, about 24 times its test-retest floor of 1.33%.",
+   "page": "5",
+   "quote": "yes/no flips 32.5% of the decisions, 30.4 pp more"
+  },
+  {
+   "claim": "On questions with more than two options, even neutral renaming changes about half of Laya's decisions and lowers accuracy from 56.4% to 27.8%.",
+   "page": "5",
+   "quote": "sions and lower accuracy from 56.4% to 27.8%;"
+  },
+  {
+   "claim": "The authors propose reporting a label-free name-invariance flip rate next to the type-error rate.",
+   "page": "6",
+   "quote": "practical candidate: it requires no gold labels, costs"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two open-weight models and English questions; the scoring-based explanation is untested on other architectures, and Jev is a non-deterministic closed API observed at one point in time.",
+   "page": "6",
+   "quote": "how they score an option, on English questions"
+  },
+  {
+   "text": "The multi-option result is directional only because base accuracy with original names is low.",
+   "page": "6",
+   "quote": "is only 56.4%, so we treat that result as directional."
+  },
+  {
+   "text": "The proposed mitigations (neutral names, name randomization in training) are not evaluated.",
+   "page": "6",
+   "quote": "We report the vulnerability and two mitigations but"
+  }
+ ],
+ "failure_modes_found": [
+  "option-name semantic priors override explicit definitions",
+  "ranking reversal (AUC below chance) under name reassignment",
+  "sensitivity to neutral renaming in multi-option decisions",
+  "run-to-run non-determinism in closed API model (test-retest floor)",
+  "0% type-error rate uninformative about decision quality"
+ ],
+ "notes_for_review": "A controlled study that rebinds option names to definitions while keeping all text fixed, using neutral and random-string names as controls for the operation itself; this isolates name polarity cleanly. Evidence is strong for Laya (bootstrap CIs, four tasks, 15 random pairs) and weaker for Jev (five random pairs, single run per arm apart from a 300-question test-retest check) and Open-Jev (low base balanced accuracy 60-64%, and A/B neutral pair flips 26%). No comparison with generative LLMs or other classifiers, so it says nothing about relative accuracy; Jev's aligned balanced accuracy (~71%) is notably below Laya's (~87%) on the same data. Appendix A has a header but no text, and no code release is stated."
+}

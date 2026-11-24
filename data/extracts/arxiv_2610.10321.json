@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2610.10321",
+ "title": "Estimating Uncoded Crash Factors with Tabular Foundation and System One Models: Kumo Tabular and Jev",
+ "authors": [
+  "Amir Rafe",
+  "Subasish Das"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kumo Tabular small (weight revision v1.0.0)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "road safety / police crash narratives and crash records (transportation)",
+ "tasks_benchmarks": [
+  "Texas CRIS crash records 2017-2025 (5,601,890 crashes; 5,018,080 in narrative population)",
+  "15 narrative-stated crash factors (e.g. phone use, alcohol, fatigue, hydroplane, unbelted, wrong-way, hit-and-run)",
+  "confirmed discordance between narrative and coded field for 9 factors",
+  "re-read list lift on second-wave probability sample",
+  "table-reader comparison: Kumo Tabular (3 sizes) vs TabPFN 3, TabPFN 3.5, TabICLv2, CatBoost on 30,000 test rows"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Narratives document more injury crashes than coded fields for five factors (phone use 15,074 vs 7,340), and an independent human probability-sample check agreed with all 15 estimates within its margin.",
+  "page": "1",
+  "quote": "15,074 against 7,340 for phone use, and the human check agrees with all fifteen estimates within its margin"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "For phone use and medical episodes the narrative-based estimate of injury crashes is roughly double the coded-field count.",
+   "page": "10",
+   "quote": "Phone use is the clearest case, with 15,074 narrative-stated crashes against 7,340 coded ones, and medical episodes follow with 28,345 against 16,193."
+  },
+  {
+   "claim": "A second, design-based human tier agreed with every model estimate within its 95 percent margin.",
+   "page": "11",
+   "quote": "For all fifteen factors the design-based correction lies within its 95 percent margin of zero"
+  },
+  {
+   "claim": "Most of the interval width comes from recalibrating Jev against the small human tier, not from sampling.",
+   "page": "11",
+   "quote": "recalibration tier carries most of the variance, 95 percent for alcohol and 99 percent for wrong-way driving."
+  },
+  {
+   "claim": "The table-reader-ranked re-read list finds confirmed discordance far more often than random reading (alcohol 31.6% vs 0.76%).",
+   "page": "14",
+   "quote": "for alcohol 31.6 percent of the listed records are confirmed discordant against 0.76 percent at random."
+  },
+  {
+   "claim": "More human judgments narrow intervals much more than reading every remaining narrative with the model.",
+   "page": "14",
+   "quote": "Over the fifteen factors the root mean square relative half-width falls from 22.0 percent now to 21.2 percent after reading every remaining narrative and to 16.2 percent after the round."
+  },
+  {
+   "claim": "TabPFN 3.5 discriminated slightly better than Kumo Tabular small, which was about 15 times faster.",
+   "page": "15",
+   "quote": "TabPFN 3.5 discriminated best at 60,000 context rows, with a mean flag AUC of 0.872 against 0.865 for Kumo Tabular small"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev is a closed commercial model with undisclosed training data; it was pinned, audited and recalibrated rather than inspected.",
+   "page": "19",
+   "quote": "The narrative reader is a closed commercial model whose training data are not disclosed, so its readings were pinned to one version, audited against two human tiers, and recalibrated rather than inspected."
+  },
+  {
+   "text": "Only one state is covered.",
+   "page": "19",
+   "quote": "The study covers one state, whose crash report follows common minimum criteria that other states share."
+  },
+  {
+   "text": "The human check is weak for vehicle defects because much of the estimate lies below the check's probability threshold.",
+   "page": "11",
+   "quote": "The agreement is weakest evidence for vehicle defects, 41 percent of whose estimate lies below the probability threshold of the check"
+  }
+ ],
+ "failure_modes_found": [
+  "raw Jev probabilities overstate the human rate (identity map ineligible for 14 of 15 factors; recalibration required)",
+  "low human confirmation of Jev flags where coded field is false for some factors (unbelted 15%, wrong-way 26%)",
+  "table-reader performance shifts across report periods (phone use AUC 0.889 vs 0.831 with other-period context)",
+  "TabICLv2 overconfident (calibration slope 0.90)",
+  "vendor-reported benchmark rank of Kumo Tabular did not carry over to this domain table",
+  "estimates sensitive to choice of human reference coder (non-specialist labels would give alcohol 11,660)"
+ ],
+ "notes_for_review": "Jev is used as a black-box API reader inside a prediction-powered, multiwave sampling design; the novelty is the inference design joining a tabular reader, Jev and two human tiers, not the decision model itself. Jev is never compared with another text reader (generative LLM, encoder, or keyword baseline), so the paper says nothing about Jev versus alternatives; it does show Jev's raw probabilities need recalibration against humans. The independent, design-based human check (600 narratives, specialist kappa 0.93) is a strong validation element. Wave-1 reads and the phase-2 human tier are reused from the same authors' earlier Jev paper (arXiv 2609.24052); authors declare no vendor ties."
+}

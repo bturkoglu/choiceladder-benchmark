@@ -1,0 +1,290 @@
+{
+ "key": "arxiv_2611.14309",
+ "title": "MMDM: Measuring Massive Multitask Decision Making",
+ "authors": [
+  "Junhao Shen",
+  "Qing Zong",
+  "Yue Guo",
+  "Zhanqiu Zhang",
+  "Yiwen Guo",
+  "Hong Cheng"
+ ],
+ "date": "2026-11-10",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision-1",
+   "access": "closed_api",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Liquid-d1-Ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid-d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "WeMM-JEV 27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KnowLine 31B Gen1",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider-V1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider-V1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider-Flash-V1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Autotrust JEV 27B-VL",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decisio-Gemma-4-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Decisio-Gemma-4-12B",
+   "access": "open_weights",
+   "params": "12B",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "Decisio-Qwen3.6-35B-A3B",
+   "access": "open_weights",
+   "params": "35B (3B active)",
+   "base_model": "Qwen3.6-35B-A3B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Omni",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "H2O-Lightning 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Quyet-1.0-Large",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mapika Decider 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision 0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Strands-Decider 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SemIf 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "NanoJev 0.6B",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking"
+ ],
+ "domain": "general; agents/tool gating (agent state tracking, tool and skill selection, workflows), plus knowledge, reasoning, policy/moderation, code/SQL, preference and rubric scoring, emotion",
+ "tasks_benchmarks": [
+  "MMDM (5,448 questions, 16 task categories: 4,112 Hard Single-select, 633 Hard Multi-select, 703 Soft-label; 2-1,024 options; inputs up to 64,817 tokens)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Across 28 decision models, the best Hard Single-select accuracy is 76.00% (WeMM-JEV 27B), but the best Hard Multi-select accuracy is only 36.81%.",
+  "page": "2",
+  "quote": "the highest Hard Multi-select accuracy is 36.81%, highlighting the challenge of recovering all valid options."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Models with nearly the same single-select accuracy can differ widely in probability quality (e.g. WeMM-JEV vs KnowLine on Soft Brier and Score nMAE).",
+   "page": "6",
+   "quote": "Similar single-select accuracy can accompany very different probability quality."
+  },
+  {
+   "claim": "Complete multi-select recovery is weak for all models: best accuracy 36.81% and every SB-F below 0.20.",
+   "page": "6",
+   "quote": "and every model has an SB-F below 0.20."
+  },
+  {
+   "claim": "Models score well on deductive reasoning but drop on option logic, constraint planning and workflow decisions where options interact.",
+   "page": "7",
+   "quote": "Models struggle when several conditions must hold at once."
+  },
+  {
+   "claim": "Large option sets reveal gaps hidden on small ones: Jev and Microsoft Decision-1 differ by about 7 points on 2-4 options but by over 37 points on 129-1,024 options.",
+   "page": "9",
+   "quote": "differ by about seven percentage points on 2–4 options, but by more than 37 points on 129–1,024 options."
+  },
+  {
+   "claim": "On a shared cohort, Perplexity V1.2 beats Jev on single-select accuracy by 7.93 points with a paired bootstrap CI, while Jev has lower Soft Brier.",
+   "page": "24",
+   "quote": "exceeds Jev by 7.93 percentage points (95% CI [6.41, 9.44])"
+  },
+  {
+   "claim": "Calibration varies by task, so a fixed confidence threshold gives different error rates across tasks; task-wise ECE is higher than pooled ECE.",
+   "page": "27",
+   "quote": "the same confidence threshold corresponds to different error rates across tasks."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only text-based decisions with a fixed state, query and option set; no multimodal or interactive trajectories.",
+   "page": "10",
+   "quote": "First, it focuses on text-based decisions defined by a fixed state, query, and option set."
+  },
+  {
+   "text": "Multi-select and soft targets are concentrated in a few categories (soft labels mostly rubric scoring).",
+   "page": "10",
+   "quote": "Second, multi-select questions are concentrated in option logic, constraint planning, workflows, and tool or skill selection, while most soft targets come from rubric scoring."
+  },
+  {
+   "text": "Rewritten and recomposed items still derive from public sources, so prior exposure may remain.",
+   "page": "10",
+   "quote": "public source material may still occur."
+  }
+ ],
+ "failure_modes_found": [
+  "joint-consistency failures on interdependent options",
+  "constraint and workflow-prerequisite violations",
+  "incomplete multi-select recovery and narrow probability margins",
+  "even spread of probability over options without separating correct from incorrect",
+  "task-dependent miscalibration (overconfidence on emotion, underconfidence on workflow for Jev)",
+  "accuracy loss on long inputs and on large option catalogs, with model rankings changing between the two",
+  "correct expected score but wrong score distribution"
+ ],
+ "notes_for_review": "A large benchmark (5,448 items, 28 decision models) that only compares decision models against each other and a uniform-random reference; there is no generative-LLM, log-prob or classifier baseline, and no latency or cost measurement. Strengths are fresh/recomposed items with an option-only shortcut probe, five-LLM screening plus two-reviewer human check (97.3% agreement), paired bootstrap CIs on a matched cohort, and released data and code. First author Junhao Shen is also the cited author of OpenJev-4B, one of the evaluated models, and one example item comes from an 'OpenJev-Decision-pilot' source, so there is a possible conflict of interest; Microsoft Decision-1 is described as a Qwen3.5-9B post-train but listed as closed-source. The supplied text ends partway through Appendix F (page 33), and Table A5 contains garbled superscript values; single run per model, no option-order perturbation in the evaluation."
+}

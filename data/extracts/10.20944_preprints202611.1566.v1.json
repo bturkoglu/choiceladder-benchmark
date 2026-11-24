@@ -1,0 +1,126 @@
+{
+ "key": "10.20944_preprints202611.1566.v1",
+ "title": "Evidence-Aware Missense Variant Interpretation with a Typed-Decision Language Model",
+ "authors": [
+  "Ugo Lomoio",
+  "Pierangelo Veltri",
+  "Pietro Hiram Guzzi"
+ ],
+ "date": "2026-11-16",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "GLiDE-9B (Fastino), zero-shot and two LoRA adapters (ClinVar-trained; proxy-label D3)",
+   "access": "open_weights",
+   "params": "7.94B",
+   "base_model": "Qwen3.5 hybrid linear/full-attention backbone (exact base checkpoint unclear)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "clinical genomics (missense variant pathogenicity)",
+ "tasks_benchmarks": [
+  "ClinVar gene-disjoint test set (33,478 commonly scored variants)",
+  "ClinVar classification-date strata (after March 2026, after September 2026)",
+  "ClinVar subset with no computational evidence cited",
+  "DDD / Kaplanis 2020 de novo case-control (DDG2P monoallelic genes)",
+  "Autism and congenital heart disease de novo case-control",
+  "ProteinGym v1.3 (96 human DMS assays)",
+  "Genebass rare-variant burden effects"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "LoRA fine-tuning of GLiDE-9B on 20,000 gene-disjoint ClinVar variants gives ROC-AUC 0.976 and average precision 0.944 versus 0.973 and 0.941 for REVEL (ROC-AUC difference significant, AP difference not).",
+  "page": "2",
+  "quote": "Low-rank adaptation on 20,000 gene-disjoint ClinVar training variants yields ROC-AUC 0.976 and average precision 0.944, compared with 0.973 and 0.941 for REVEL"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Without fine-tuning, adding conservation text raises zero-shot ROC-AUC to 0.933, while structure alone gives 0.837.",
+   "page": "5",
+   "quote": "Structural annotation improves ROC-AUC to 0.837, whereas the addition of cross-vertebrate conservation increases it to 0.933."
+  },
+  {
+   "claim": "Fine-tuning on proxy labels from population and primate data, without ClinVar training targets, gives test ROC-AUC 0.940 and AP 0.862.",
+   "page": "7",
+   "quote": "The final design (D3) improves validation AUROC from 0.949 to 0.961 and gives test ROC-AUC 0.940 (0.938–0.943) and average precision 0.862 (0.856–0.869)"
+  },
+  {
+   "claim": "When AUROC is computed within genes, the fine-tuned model (0.956) falls behind AlphaMissense, REVEL and PrimateAI-3D.",
+   "page": "8",
+   "quote": "Thus, superior pooled discrimination does not imply superior within-gene prioritisation; the latter is a substantial limitation of the approach."
+  },
+  {
+   "claim": "The raw zero-shot model is badly miscalibrated, over-calling pathogenicity.",
+   "page": "8",
+   "quote": "the zero-shot model over-calls pathogenicity badly (ECE 0.295)"
+  },
+  {
+   "claim": "After Platt scaling, the fine-tuned model has the lowest Brier score of all methods, narrowly ahead of REVEL.",
+   "page": "9",
+   "quote": "After calibration the fine-tuned model has the lowest Brier score of any method tested (0.054 against REVEL 0.055 and AlphaMissense 0.070"
+  },
+  {
+   "claim": "Scoring through the decision model is much slower than looking up precomputed predictor scores.",
+   "page": "13",
+   "quote": "The msa representation requires approximately 0.13 s per variant on a 24 GB GPU in the reported implementation, whereas precomputed scores may be retrieved almost instantaneously."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one training seed; no between-seed uncertainty.",
+   "page": "13",
+   "quote": "The reported training runs use one random seed; there is no between-seed uncertainty estimate."
+  },
+  {
+   "text": "AlphaMissense scores were used to choose among proxy-label designs, so there may be indirect dependence.",
+   "page": "13",
+   "quote": "AlphaMissense scores informed the evaluation of candidate proxy-label designs, creating possible indirect dependence even though these scores were not optimisation targets."
+  },
+  {
+   "text": "The proxy-label model still used ClinVar validation labels for checkpoint selection and calibration.",
+   "page": "13",
+   "quote": "Moreover, ClinVar validation labels informed checkpoint selection and calibration; the experiment does not establish performance without any clinical supervision."
+  }
+ ],
+ "failure_modes_found": [
+  "weaker within-gene ranking than AlphaMissense, REVEL and PrimateAI-3D",
+  "zero-shot miscalibration (over-calls pathogenic, ECE 0.295)",
+  "non-monotonic context effects (adding sequence window lowers zero-shot ROC-AUC from 0.817 to 0.789)",
+  "zero-shot misled by alternate residue seen in distant orthologues (ITGA9 example)",
+  "harmful fine-tuning with poorly designed weak labels (D0 fell below zero-shot)",
+  "weak transfer to functional assays (ProteinGym) and Genebass; near-chance on autism and CHD case-control"
+ ],
+ "notes_for_review": "Applies an open-weights typed-decision model (GLiDE-9B, binary 'noul' question, P(true) from a decision readout, nothing generated) to missense pathogenicity using curator-readable text, with zero-shot, ClinVar-LoRA and proxy-label-LoRA arms. Evaluation is careful for a preprint: gene-disjoint splits, a common variant set across 17 comparators, DeLong/bootstrap tests with Holm correction, calibration and circularity checks; but single seed, no released code or data, not peer-reviewed. The pooled win over REVEL is tiny (+0.003 ROC-AUC) and reverses within genes, so the gain is mainly between-gene. Odd details: keyword 'Openjev' and a script path 'medjev/explain_text.py' hint at a Jev link not disclosed in affiliations; a November 2026 ClinVar snapshot for a paper posted 16 November 2026; and the sentence 'The analyses were not independently recomputed here' plus phrasing like 'in the reported implementation' suggest the text was rewritten from another source."
+}

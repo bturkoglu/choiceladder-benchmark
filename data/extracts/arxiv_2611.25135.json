@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2611.25135",
+ "title": "Calibrated Decision Rewards: Training Language Models with a Judge That Knows How Sure It Is",
+ "authors": [
+  "Rudransh Agnihotri",
+  "Manasvi Kapoor"
+ ],
+ "date": "2026-11-18",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "FxAI-DM (FuturixAI Decision Model)",
+   "access": "open_weights",
+   "params": "26.1B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "RL reward modeling / LLM judging for math reasoning (offline judge checks also on MMLU-Pro, IFEval, GPQA, code)",
+ "tasks_benchmarks": [
+  "GRPO training of Qwen3-1.7B on MATH train",
+  "MATH500",
+  "AIME 2024",
+  "AIME 2025",
+  "ProcessBench",
+  "PPE",
+  "JudgeBench",
+  "RM-Bench",
+  "RewardBench 2"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "GRPO with the reference-free calibrated FxAI-DM reward raised Qwen3-1.7B MATH500 pass@1 from 72.2% to 76.8% (+4.65), statistically equal to the answer-key reward (76.9%), while random reward gained only +0.65.",
+  "page": "1",
+  "quote": "With our reward, which never sees the reference answer, accuracy on MATH500 rises from 72.2% to 76.8% (+4.65 points,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A random-reward control with the same recipe gains almost nothing, so the RL gain is attributed to the reward.",
+   "page": "9",
+   "quote": "The random-reward run uses the same data, steps and optimizer and gains only +0.65 (n.s.)."
+  },
+  {
+   "claim": "On the policy's own samples during RL, the decision reward is better calibrated than a softmax judge on the same 27B backbone.",
+   "page": "11",
+   "quote": "On-policy, RLCDR has ECE 0.074 and Brier 0.077, against 0.141 and 0.106 for the softmax judge on the same backbone (Figure 7a)."
+  },
+  {
+   "claim": "Against the same-backbone softmax judge as an RL reward, the policy-level difference is not significant.",
+   "page": "9",
+   "quote": "which is within evaluation noise for one seed, so we make no claim about which of the two trains a better policy."
+  },
+  {
+   "claim": "Without step-level training, the decision model beats a dedicated 7B process reward model at locating the first error on ProcessBench.",
+   "page": "15",
+   "quote": "It outperforms the PRM, which was trained for exactly this task, by +5 F1 on average and in 20/20 splits."
+  },
+  {
+   "claim": "The decision readout is much less sensitive to option position than the softmax readout.",
+   "page": "15",
+   "quote": "It is also about 5× less position-biased than the softmax readout."
+  },
+  {
+   "claim": "A preference-trained scalar reward model beats the decision model on preference-pair benchmarks.",
+   "page": "16",
+   "quote": "A preference-trained scalar RM wins on preference-pair benchmarks that match its training format."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All RL results come from one seed, one small Qwen policy, and math only.",
+   "page": "18",
+   "quote": "The RL results use a single seed of Qwen3-1.7B on math."
+  },
+  {
+   "text": "The 27B judge is much larger than the 1.7B policy, so the benefit may come from a strong judge teaching a weak policy.",
+   "page": "18",
+   "quote": "It cannot rule out that much of the benefit comes from a strong judge teaching a weak policy, though."
+  },
+  {
+   "text": "The calibration fitted on mixed-difficulty data does not transfer to hard problems, where the reward becomes overconfident.",
+   "page": "14",
+   "quote": "The two Platt parameters were fitted on PPE answers of mixed difficulty, and they do not transfer to a distribution in which 83% of answers are wrong."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfidence on hard problems (mean reward 0.28 vs true accuracy 0.17, ECE 0.11)",
+  "overconfidence on code (MBPP+) and GPQA: answers scored above 0.9 correct only 74-76% of the time",
+  "loses to a scalar reward model on preference-pair benchmarks (RM-Bench, RewardBench 2) and on code/GPQA AUROC",
+  "reference-free reward trails the answer key when trained only on hard problems",
+  "residual option-position bias before debiasing (small, up to 0.8 accuracy points)",
+  "8,192-token context limit; truncation of long answers at 3,072 tokens"
+ ],
+ "notes_for_review": "Uses an existing open-weights decision model (FxAI-DM, decision head on a 27B backbone) plus two Platt parameters as a reference-free GRPO reward, with random-reward floor, answer-key ceiling and same-backbone softmax controls; this control design is stronger than most reward-model papers. The main RL comparison is one seed of one 1.7B Qwen policy on math, and the head-to-head with the softmax judge as an RL reward is not significant (+1.3, p = 0.16); the authors say so. Authors are from FuturixAI, which built the evaluated model, and code is announced but not yet released; the six hypotheses were stated in advance by the authors but not formally preregistered. Offline robustness uses 20 random splits, and the scalar RM wins on 2 of 4 reward benchmarks."
+}
