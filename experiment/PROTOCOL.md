@@ -1,0 +1,77 @@
+# Independent evaluation of open LLM decision models — protocol v1.0 (FROZEN 2026-11-24, before any test prediction)
+
+Purpose: an independent, same-protocol check of open decision models on DM-10 items the corpus rarely reports
+(label-probability baseline, calibration, option-order flips, declared training overlap, latency). For survey v2.
+Rules: frozen by a dated git commit before any test-set prediction is read; later changes are dated amendments, marked
+if written after results were seen. Conflict of interest: the evaluators are the survey's author(s); they built none of
+the models. v0.2 follows reviews by Claude Fable 5.2 and Gemini 4 Neon (review/).
+
+## Models and declared comparators (exact Hugging Face revisions pinned at freeze)
+| Decision model | Architecture | Primary comparator (same backbone family/size, no decision training) |
+|---|---|---|
+| Kev-0.8B (jaredpalmer/kev-0.8b, LoRA) | Qwen3.5-0.8B-Base | Qwen3.5-0.8B (Base and Instruct, thinking off), label-string scoring |
+| Kev-4B (jaredpalmer/kev-4b, LoRA) | Qwen3.5-4B-Base | Qwen3.5-4B (Base and Instruct), label-string scoring |
+| Decider-2B (Mapika/decider-2b) | Qwen3.5-2B-Base | Qwen3.5-2B (Base and Instruct), label-string scoring |
+| Laya (convaiinnovations/laya) | ModernBERT-large encoder | zero-shot NLI encoder MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli |
+| Beveridge-Large-C | ModernBERT-large encoder | same zero-shot NLI encoder |
+Each decision model runs through its own released code at default settings. Reproduction rule: a model that cannot be
+run from its released code within 4 working hours is reported as "not reproducible at default settings".
+Supervised reference (not a competitor): ModernBERT-large fine-tuned on the train split (fixed recipe, 3 seeds), only
+for Tier 1 sets with a train split. 27B models are out of scope (separate addendum if an A100 becomes available).
+
+## Label-probability readout (Baseline A), fixed before running
+Score every option by the length-normalized log-probability of its full label string after a fixed prompt
+("Text: ... / Question: ... / Answer:"); softmax over options gives probabilities. Same option definitions as given to
+the decision models. One prompt template, chosen on train-split items only (Tier 1) and frozen. Works for any number of
+options (no letters).
+
+## Data (500 items per set, stratified by label, fixed seed; dataset revisions pinned)
+Tier 1, popular, with declared overlap for some models (model cards: Kev trained on banking77; Decider on train splits of
+CLINC150/BoolQ/ARC): BANKING77 (77 labels), SST-5 (5), BoolQ (2), AG News (4). CLINC150 dropped (150 labels, context limits).
+Tier 2, no declared overlap (checked against each card and released mixture before freeze):
+- arXiv-fresh (built by us): abstracts first posted after 23 Nov 2026, label = primary category among 8 fixed categories
+  (overlap impossible by date).
+- WildFrame sentiment (gililior/WildFrame, 2025).
+- IntentGrasp Gem Set (yuweiyin/IntentGrasp, 2026), excluding any items derived from BANKING77, CLINC or MASSIVE.
+- BRIGHTER English emotion (brighter-dataset/BRIGHTER-emotion-categories, 2025), single-label items only.
+Near-duplicate check of Tier 2 test items against Tier 1 train splits (MinHash, threshold fixed in advance).
+Inputs longer than a model's context are flagged and reported, never silently truncated.
+
+## Measurements
+1. Accuracy and macro-F1 (hierarchical bootstrap: items within datasets, 2,000 resamples).
+2. Calibration from the model's own option probabilities (no temperature fitting by us): NLL, multi-class Brier,
+   ECE with 10 equal-mass bins; "n/a" when released code returns only a label.
+3. Option-order flips: 3 seeded permutations on a 250-item stratified subset per set.
+4. Label-name swap: neutral codes with the same definitions, one set per tier, 250 items.
+5. Latency: median and p95 per decision at batch 1 after warm-up, on one stated GPU (lab machine; not on Colab).
+
+## Endpoints
+Primary: macro-average over Tier 2 sets of (decision model accuracy minus its primary comparator), with hierarchical
+bootstrap 95% interval; smallest difference of interest 2 points.
+Secondary: declared-overlap advantage as a difference-in-differences, (DM minus comparator) on Tier 1 minus the same on
+Tier 2; within-BANKING77 contrast of Kev (declared training) vs Decider/Laya; calibration; flip rate; latency.
+
+## Reporting
+Per-model, per-dataset tables; all prompts, option definitions, raw probabilities and per-item outputs released in the
+repository. Results enter survey v2 as an "independent check" subsection with one table; v1 is posted without them.
+Optional before running: send the frozen protocol to the five builders for comment (needs author approval).
+
+## v1.0 additions after stage 0 (smoke test on train items only; see stage0_result.md)
+Pinned revisions: see pins.txt (Hugging Face model and dataset SHAs; kev repository commit). Kev-4B is run like Kev-0.8B.
+Primary comparators used: Kev-0.8B -> Qwen3.5-0.8B(-Base); Kev-4B -> Qwen3.5-4B(-Base); Decider-2B -> Qwen3.5-2B(-Base);
+Laya, Beveridge -> DeBERTa-v3-large NLI zero-shot (hypothesis "This example is about {option}.").
+Exact data mappings:
+- BANKING77: test split, 77 intents (underscores -> spaces). SST-5: test, 5 labels (very negative ... very positive).
+- BoolQ: validation split; state = passage, question = the BoolQ question; options yes/no. AG News: test, 4 labels.
+- WildFrame: reframed_sentence with majority_sentiment, majority_confidence >= 0.8; options = observed sentiment labels.
+- IntentGrasp: config 'gem', split test; intent_type single only; exclude original_task containing banking, clinc, massive
+  or hwu; options = the item's own options; gold = answer_index[0].
+- BRIGHTER: config eng, test; single-emotion items only (exactly one of anger, fear, joy, sadness, surprise = 1);
+  options = these five.
+- arXiv-fresh: arXiv API, submittedDate from 2026-11-24 00:00 UTC; primary category in {cs.CV, cs.CL, cs.RO, cs.CR,
+  quant-ph, astro-ph.GA, math.OC, cond-mat.mtrl-sci}; state = title + abstract; options = category names in words.
+Sampling: up to 500 items per set, stratified by label, seed 20261124; option order for headline accuracy = dataset
+order (alphabetical for arXiv-fresh); permutations use seeds 1, 2, 3 on a 250-item stratified subset.
+Instruction text (same for all models): "Which option best describes the text?" except BoolQ (its question).
+Hardware: one A100 or L4 for all reported latency (warm-up 20 calls); accuracy runs may use any GPU (logged).
+Outputs: per item, per model: probabilities over options, chosen option, latency, model revision, GPU name.
