@@ -32,25 +32,31 @@ def stack(ax, rows, title, note=None):
         for k in ["better", "mixed", "tied", "worse"]:
             w = s[f"{k}_pct"] or 0
             ax.barh(y, w, left=left, color=COL[k], height=0.66, edgecolor="white", linewidth=0.6)
-            if w >= 7: ax.text(left + w / 2, y, f"{w:.0f}", ha="center", va="center", fontsize=5.9, color="white" if k in ("better", "worse", "tied") else INK)
+            if w >= 9: ax.text(left + w / 2, y, f"{w:.0f}", ha="center", va="center", fontsize=5.4, color="white" if k in ("better", "worse", "tied") else INK)
             left += w
-        ax.text(101.5, y, f"n={s['n']}", va="center", fontsize=5.9, color=MUTED)
+        ax.text(101.5, y, f"{s['n']}", va="center", fontsize=5.6, color=MUTED)
     ax.set_yticks(ys); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlim(0, 100); ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_title(title, loc="left", fontsize=7.3, pad=4); clean(ax); ax.tick_params(axis="y", length=0)
     ax.set_xlabel("Share of studies with a comparison (%)")
 BN = N["by_base"]; R = N["by_role"]; S = N["splits"]
-rows_a = [("Generative LLM", BN["generative_llm"]), ("LLM, log-prob readout", BN["llm_logprob_readout"]),
-          ("Fine-tuned classifier", BN["finetuned_encoder_or_classifier"]), ("Another decision model", BN["other_decision_model"]),
-          ("Rules or majority class", BN["rules_or_majority"])]
-rows_b = [("Authors built the model", R["builder"]), ("Independent evaluation", R["independent"]),
-          ("Attack or safety study", R["attack"]), ("With statistical test", S["stat=True"]),
-          ("Without statistical test", S["stat=False"]), ("Preregistered", S["prereg=True"]), ("Not preregistered", S["prereg=False"])]
-fig, axs = plt.subplots(1, 2, figsize=(7.16, 2.35), gridspec_kw=dict(width_ratios=[1, 1], wspace=0.92))
-stack(axs[0], rows_a, "(a) By the strongest baseline the study tested")
-stack(axs[1], rows_b, "(b) By who ran the test and how")
+rows_a = [("Generative LLM", BN["generative_llm"]), ("LLM log-prob readout", BN["llm_logprob_readout"]),
+          ("Fine-tuned classifier", BN["finetuned_encoder_or_classifier"]), ("Other decision model", BN["other_decision_model"]),
+          ("Rules or majority", BN["rules_or_majority"])]
+rows_b = [("Builders", R["builder"]), ("Independent", R["independent"]),
+          ("Attack studies", R["attack"]), ("With stat. test", S["stat=True"]),
+          ("No stat. test", S["stat=False"]), ("Preregistered", S["prereg=True"]), ("Not prereg.", S["prereg=False"])]
+RB = N["role_x_base"]
+rows_c = [("Gen. LLM, builders", RB["generative_llm|builder"]), ("Gen. LLM, independent", RB["generative_llm|independent"]),
+          ("Classifier, builders", RB["finetuned_encoder_or_classifier|builder"]), ("Classifier, independent", RB["finetuned_encoder_or_classifier|independent"]),
+          ("Other DM, builders", RB["other_decision_model|builder"]), ("Other DM, independent", RB["other_decision_model|independent"])]
+fig, axs = plt.subplots(1, 3, figsize=(7.16, 2.5), gridspec_kw=dict(wspace=1.05))
+stack(axs[0], rows_a, "(a) By strongest baseline tested")
+stack(axs[1], rows_b, "(b) By role and study design")
+stack(axs[2], rows_c, "(c) Role within baseline class")
+for a in axs: a.set_xlabel("Share with a comparison (%)", fontsize=6.3); a.tick_params(axis="both", labelsize=6.0); a.title.set_fontsize(6.8)
 h = [plt.Rectangle((0, 0), 1, 1, color=COL[k]) for k in COL]
 fig.legend(h, ["Decision model better", "Mixed", "Tied", "Decision model worse"], loc="lower center", ncol=4, frameon=False,
-           fontsize=6.5, bbox_to_anchor=(0.5, -0.02), handlelength=1.2)
-fig.subplots_adjust(left=0.175, right=0.945, top=0.9, bottom=0.27)
+           fontsize=6.3, bbox_to_anchor=(0.5, -0.02), handlelength=1.2)
+fig.subplots_adjust(left=0.13, right=0.955, top=0.9, bottom=0.25)
 fig.savefig(f"{H}/fig4_evidence.pdf"); fig.savefig(f"{H}/fig4_evidence.png", dpi=220)
 print("ok")

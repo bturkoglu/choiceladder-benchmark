@@ -6,7 +6,7 @@ S = {r["key"]: r for r in csv.DictReader(open(f"{H}/studies.csv"))}
 FAM = [("Jev (TypeSafe)", r"\bjev\b|typesafe", "closed API"), ("Laya", r"\blaya", "open weights"), ("Perplexity Decider", r"perplexity|pplx|decider", "closed API / open"),
        ("Kev", r"\bkev\b|kev-", "open weights"), ("Clef", r"\bclef", "open weights"), ("OpenAI Decisions", r"openai", "closed API"),
        ("Cloudflare decision models", r"cloudflare", "open weights"), ("OpenJev", r"openjev", "open weights"), ("Liquid AI", r"liquid", "closed API"),
-       ("Microsoft-Decision-1", r"microsoft", "closed API"), ("Gemini Decision 1", r"gemini decision|gemini-decision", "closed API"),
+       ("Microsoft Decision-1", r"microsoft", "closed API"), ("Gemini Decision 1", r"gemini decision|gemini-decision", "closed API"),
        ("Elephant-1 / Mammoth-1", r"elephant|mammoth", "closed API")]
 fam = CC.defaultdict(list)
 for k, s in S.items():
