@@ -173,3 +173,8 @@ item sets from the pinned datasets and the saved versioned arXiv IDs (make_sets.
 files hash to the values in sets_meta.json; this rebuild was tested on the author's machine first and gave identical
 files. Driver: colab_stage1.py; results are written to Google Drive and copied into the repository afterwards.
 Hosted arms already finished before this amendment: Jev (11,596 calls, USD 0.29) and GPT-6 Luna; Gemini was running.
+
+Note (2026-12-01, about 17:55 +03): Gemini Decision 1 rejects option names longer than 128 characters (HTTP 400; probed
+with made-up text). This affects only IntentGrasp items whose options are long sentences. For Gemini, such a name is now
+sent shortened (first 120 characters plus "...") while its full text stays in the option description; all other names
+are sent unchanged. Rejected requests are no longer retried. The rows already stored for the other sets are kept.

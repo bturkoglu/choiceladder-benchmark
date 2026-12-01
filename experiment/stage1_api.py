@@ -71,11 +71,20 @@ def call(text, q, opts, defs):
         a = r.answers['q']; d = a.model_dump() if hasattr(a, 'model_dump') else dict(a)
         return {k: float(v) for k, v in (d.get('probabilities') or {}).items()}, getattr(r, 'model', None), int(getattr(getattr(r, 'usage', None), 'input_tokens', 0) or 0)
     if A.provider == "gemini":
+        # The API accepts option names of at most 128 characters. A longer name is sent shortened to 120 characters plus
+        # "..." and a counter if needed; its full text stays in the description. Shorter names are sent unchanged.
+        key = {}
+        for o in opts:
+            k = o if len(o) <= 128 else o[:120] + "..."
+            while k in key.values(): k = k[:-1] + "+"
+            key[o] = k
+        back = {k: o for o, k in key.items()}
         r = http.post("https://generativelanguage.googleapis.com/v1beta/decisions", json={"model": A.model, "input": [{"type": "text", "text": text}],
-              "questions": {"q": {"type": "choice", "instructions": q, "criteria": {o: (defs or {}).get(o, o) for o in opts}}}})
+              "questions": {"q": {"type": "choice", "instructions": q, "criteria": {key[o]: (defs or {}).get(o, o) for o in opts}}}})
         d = r.json()
-        if "answers" not in d: raise RuntimeError(f"{r.status_code} {str(d.get('error'))[:200]}")
-        return {k: float(v) for k, v in d["answers"]["q"]["probabilities"].items()}, d.get("model", A.model), int(d.get("usage", {}).get("total_input_tokens", 0))
+        if "answers" not in d:
+            err = RuntimeError(f"{r.status_code} {str(d.get('error'))[:200]}"); err.no_retry = r.status_code == 400; raise err
+        return {back[k]: float(v) for k, v in d["answers"]["q"]["probabilities"].items()}, d.get("model", A.model), int(d.get("usage", {}).get("total_input_tokens", 0))
     r = http.post("https://api.openai.com/v1/decisions", json={"model": A.model, "input": text, "questions": [{"type": "choice", "name": "q", "instructions": q,
           "choices": [({"value": o, "description": defs[o]} if defs else {"value": o}) for o in opts]}]})
     d = r.json()
@@ -93,7 +102,9 @@ def ask(text, q, opts, defs=None):
             with lock: spent["tok"] += tok; spent["calls"] += 1; window["tok"] += max(0, tok - est)
             return p, dt, mid, tok
         except Exception as ex:
-            last = ex; time.sleep(min(65, 3 * 2 ** attempt))
+            last = ex
+            if getattr(ex, "no_retry", False): break          # a rejected request (HTTP 400) is not retried
+            time.sleep(min(65, 3 * 2 ** attempt))
     raise last
 
 def jobs_for(s):
