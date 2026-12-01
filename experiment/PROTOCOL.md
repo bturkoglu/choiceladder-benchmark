@@ -75,3 +75,15 @@ order (alphabetical for arXiv-fresh); permutations use seeds 1, 2, 3 on a 250-it
 Instruction text (same for all models): "Which option best describes the text?" except BoolQ (its question).
 Hardware: one A100 or L4 for all reported latency (warm-up 20 calls); accuracy runs may use any GPU (logged).
 Outputs: per item, per model: probabilities over options, chosen option, latency, model revision, GPU name.
+
+## Amendment A1 (2026-12-01, before any test-set prediction; stage 1 had never been executed)
+Reason: the Colab stage-1 cell was pasted but never run (checked in the notebook on 2026-12-01); no test predictions exist.
+1. Hardware: all stage-1 runs (accuracy and latency) on one machine: lab PC with NVIDIA RTX 5090 32 GB (driver 610.88),
+   Ryzen 9 9950X, WSL2 Ubuntu 24.04, with no other job running on the machine. This resolves the conflict between
+   "Measurements 5" (lab machine, not Colab) and "Hardware" (A100 or L4); the lab machine wording is kept.
+2. Pinned revisions are enforced: every model and dataset in pins.txt is downloaded at its pinned SHA before the run and the
+   run is offline (HF_HUB_OFFLINE=1) with the local cache resolving each repo to that SHA. The v1.0 runner loaded models at
+   their current revision; this is corrected, nothing else in the method changes.
+3. Latency warm-up as written in "Hardware" (20 calls, not recorded) is now implemented in the runner before each main pass.
+4. arXiv-fresh keeps its start date (2026-11-24 00:00 UTC); the query is run once on the run day and the fetched items are
+   saved in sets.json before any model sees them.
