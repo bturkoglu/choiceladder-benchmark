@@ -37,3 +37,41 @@ Every claim used in the survey links to a verbatim quote; a script checks quotes
 Taxonomy (model construction × readout × use pattern × evaluation), application map, evidence audit (what was
 compared against what), failure modes, and an updated reporting checklist building on the 14-item list of 2609.32160.
 Counts are descriptive; no pooled effect sizes.
+
+## Amendment 1 (2026-12-01): search update and cut-off 30 November 2026
+A re-run of the arXiv query on 1 Dec 2026 (lit/gapcheck/arxiv_gap.py) showed three gaps in the 23 Nov search:
+(1) 30 eligible records submitted 15-23 Nov that arXiv had not yet indexed on the search day; (2) 12 eligible records
+before the cut-off that used terms we had not searched ("decision head", "System One" without "model", "without
+generating"); (3) 40 eligible records submitted 24-30 Nov. All were screened with the same screener and criteria
+(lit/gapcheck/screen). The cut-off moves to records submitted by 30 Nov 2026; the three extra terms join the search
+string; the query is repeated once more shortly before posting to catch records indexed late. OpenAlex (non-arXiv)
+is re-queried with the same terms (lit/gapcheck/openalex_gap.py). Eligibility, extraction and coding are unchanged.
+Additions to Amendment 1 (2026-12-01, evening):
+- OpenAlex re-query (lit/gapcheck/openalex_gap.py): 1,424 non-arXiv records since 14 Sep, 414 after a keyword prefilter,
+  screened with the same prompt. 176 eligible or unclear records not yet in the corpus were added (many are Zenodo/OSF
+  records indexed after 23 Nov; 67 are software, dataset or registration records and are handled by the existing
+  artefact rule in dedup). Nine records about the Japanese encephalitis virus (JEV), which the "Jev" search term also
+  matches, were excluded by a written rule (virus/vaccine terms and no language-model term) because the screening model
+  declined that batch.
+- Two records were read with Claude Sonnet instead of Opus because Opus declined them (biology-adjacent text): one
+  screening batch (oa_000b) and one full-text extraction (arxiv_2611.05396). They are flagged in the release.
+- Earlier syntheses (Tang & Zheng, arXiv 2609.32160; Roitman, arXiv 2610.33775) leave the primary count, as the original
+  protocol requires; they stay in the related-work table.
+
+## Amendment 2 (2026-12-01, before any coder-B label was seen): second coder for role and outcome
+Reason: the human check (n = 76) agreed moderately with the LLM labels but is too small to test the builder/independent
+gap, and the human labels did not show it. No second human round will be run.
+- Frame: the 619 full-text studies of corpus v2 (analysis/code_b_frame.json, sha256 19c57bde373c6182...).
+- Coder B: GPT-6 Astra through the Codex CLI (codex exec, read-only sandbox, ephemeral session, reasoning effort medium),
+  a different model family from coder A (Claude Opus). Coder B reads the same page text (first 180,000 characters, as in
+  extraction) with analysis/CODE_B_SPEC.md, which repeats coder A's definitions word for word, and never sees coder A's
+  labels. One call per study; a failed call is retried up to three times; failures are reported, not filled.
+- Pre-specified analysis (analysis/code_b_compare.py):
+  (1) agreement A vs B: Cohen's kappa for outcome (5 classes and better/other/worse), own_model, builder vs not;
+  (2) the main table (better/worse shares by role, full text, attack studies excluded, denominator = compared) computed
+      separately with A's labels, with B's labels, and on the studies where A and B agree on both role and outcome;
+  (3) the adjusted logistic model of the main analysis (same covariates, clustered by first author) with B's labels;
+  (4) bootstrap 95% intervals (2,000 resamples) for the builder-minus-independent difference in "better" share, per coder.
+- Reporting rule: the paper reports the gap per coder. If coder B's interval for the difference includes zero, the
+  builder/independent association is described as coder-dependent and is not a headline result. Quotes given by coder B
+  are machine-checked against the text; the share of exact matches is reported.
