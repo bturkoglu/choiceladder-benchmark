@@ -164,3 +164,12 @@ the first 1,550 requests), which the runner had treated as a failed request. Rul
 refusals and the first hosted accuracy figures had been seen: a refusal is recorded as a refusal, counts as a wrong answer
 in accuracy, is left out of the calibration measures, and the refusal rate is reported per model and set. This follows the
 rule fixed in A2 for the generative arm (an invalid answer is wrong). The runner no longer retries refusals.
+
+## Amendment A4 (2026-12-01, about 17:50 +03, before any test prediction by the open models)
+The lab RTX 5090 is in use by its owner since 16:09, so the open-model arm (5 decision models, 6 Qwen3.5 comparators,
+DeBERTa NLI) runs on Colab Pro with one A100 instead, which is the hardware named in v1.0 ("Hardware"). Latency is
+measured on that A100 after the same warm-up and is not compared with the hosted arms. The runtime rebuilds the frozen
+item sets from the pinned datasets and the saved versioned arXiv IDs (make_sets.py, ARXIV_IDS mode) and stops unless both
+files hash to the values in sets_meta.json; this rebuild was tested on the author's machine first and gave identical
+files. Driver: colab_stage1.py; results are written to Google Drive and copied into the repository afterwards.
+Hosted arms already finished before this amendment: Jev (11,596 calls, USD 0.29) and GPT-6 Luna; Gemini was running.

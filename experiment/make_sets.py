@@ -50,25 +50,47 @@ SETS['intentgrasp'] = strat(its, seed=SEED) if len(set(i['gold'] for i in its)) 
 d = ld('brighter-dataset/BRIGHTER-emotion-categories', 'eng')['test']; E5 = ['anger','fear','joy','sadness','surprise']
 SETS['brighter'] = strat([dict(id=r['id'], text=r['text'], question='Which emotion does the text express?', options=E5, gold=[e for e in E5 if r[e]==1][0])
                           for r in d if sum(1 for e in E5 if r[e]==1) == 1])
-# arXiv-fresh: first posted from 2026-11-24
-CAT = {'cs.CV':'computer vision','cs.CL':'computational linguistics','cs.RO':'robotics','cs.CR':'cryptography and security',
-       'quant-ph':'quantum physics','astro-ph.GA':'astrophysics of galaxies','math.OC':'optimization and control','cond-mat.mtrl-sci':'materials science'}
-ax = []; skipped_pub = []
-for c in CAT:
-    url = f'http://export.arxiv.org/api/query?search_query=cat:{c}+AND+submittedDate:[202611240000+TO+202612312359]&max_results=200&sortBy=submittedDate'
-    try:
-        x = ET.fromstring(urllib.request.urlopen(url, timeout=60, context=SSLCTX).read()); ns = {'a':'http://www.w3.org/2005/Atom','arxiv':'http://arxiv.org/schemas/atom'}
+# Rebuild mode (Colab, amendment A4): the arXiv query is live and changes every day, so the frozen item list is rebuilt from
+# its versioned arXiv IDs, in the saved order, with the same text construction. sets.json must then hash to the saved value.
+IDS = os.environ.get('ARXIV_IDS')
+if IDS:
+    CAT = {'cs.CV':'computer vision','cs.CL':'computational linguistics','cs.RO':'robotics','cs.CR':'cryptography and security',
+           'quant-ph':'quantum physics','astro-ph.GA':'astrophysics of galaxies','math.OC':'optimization and control','cond-mat.mtrl-sci':'materials science'}
+    ids = [l.strip() for l in open(IDS) if l.strip()]; got = {}; ax = []; skipped_pub = json.load(open(os.environ['ARXIV_SKIPPED']))
+    ns = {'a':'http://www.w3.org/2005/Atom','arxiv':'http://arxiv.org/schemas/atom'}
+    for i in range(0, len(ids), 100):
+        url = 'http://export.arxiv.org/api/query?id_list=' + ','.join(ids[i:i+100]) + '&max_results=100'
+        for attempt in range(8):
+            try: x = ET.fromstring(urllib.request.urlopen(url, timeout=90, context=SSLCTX).read()); break
+            except Exception as ex: log('arxiv retry', attempt, repr(ex)[:80]); time.sleep(30 * (attempt + 1))
         for e in x.findall('a:entry', ns):
-            prim = e.find('arxiv:primary_category', ns).attrib['term']
-            if prim != c: continue
-            if e.find('arxiv:journal_ref', ns) is not None or e.find('arxiv:doi', ns) is not None: skipped_pub.append(e.find('a:id', ns).text.split('/abs/')[-1]); continue
-            ax.append(dict(id=e.find('a:id', ns).text.split('/abs/')[-1], text=(e.find('a:title', ns).text+'. '+e.find('a:summary', ns).text).replace('\n',' '),
-                           question='Which research field is this paper from?', options=sorted(CAT.values()), gold=CAT[c],
-                           published=e.find('a:published', ns).text))
-    except Exception as ex: log('arxiv fail', c, repr(ex)[:200])
-    time.sleep(3.5)
-ax = [a for a in ax if a['published'] >= '2026-11-24']
-SETS['arxivfresh'] = strat(ax)
+            c = e.find('arxiv:primary_category', ns).attrib['term']; k = e.find('a:id', ns).text.split('/abs/')[-1]
+            got[k] = dict(id=k, text=(e.find('a:title', ns).text+'. '+e.find('a:summary', ns).text).replace('\n',' '),
+                          question='Which research field is this paper from?', options=sorted(CAT.values()), gold=CAT[c],
+                          published=e.find('a:published', ns).text)
+        time.sleep(3.5)
+    missing = [k for k in ids if k not in got]; assert not missing, f'arXiv did not return {missing[:5]}'
+    SETS['arxivfresh'] = [got[k] for k in ids]; ax = SETS['arxivfresh']
+else:
+    # arXiv-fresh: first posted from 2026-11-24
+    CAT = {'cs.CV':'computer vision','cs.CL':'computational linguistics','cs.RO':'robotics','cs.CR':'cryptography and security',
+           'quant-ph':'quantum physics','astro-ph.GA':'astrophysics of galaxies','math.OC':'optimization and control','cond-mat.mtrl-sci':'materials science'}
+    ax = []; skipped_pub = []
+    for c in CAT:
+        url = f'http://export.arxiv.org/api/query?search_query=cat:{c}+AND+submittedDate:[202611240000+TO+202612312359]&max_results=200&sortBy=submittedDate'
+        try:
+            x = ET.fromstring(urllib.request.urlopen(url, timeout=60, context=SSLCTX).read()); ns = {'a':'http://www.w3.org/2005/Atom','arxiv':'http://arxiv.org/schemas/atom'}
+            for e in x.findall('a:entry', ns):
+                prim = e.find('arxiv:primary_category', ns).attrib['term']
+                if prim != c: continue
+                if e.find('arxiv:journal_ref', ns) is not None or e.find('arxiv:doi', ns) is not None: skipped_pub.append(e.find('a:id', ns).text.split('/abs/')[-1]); continue
+                ax.append(dict(id=e.find('a:id', ns).text.split('/abs/')[-1], text=(e.find('a:title', ns).text+'. '+e.find('a:summary', ns).text).replace('\n',' '),
+                               question='Which research field is this paper from?', options=sorted(CAT.values()), gold=CAT[c],
+                               published=e.find('a:published', ns).text))
+        except Exception as ex: log('arxiv fail', c, repr(ex)[:200])
+        time.sleep(3.5)
+    ax = [a for a in ax if a['published'] >= '2026-11-24']
+    SETS['arxivfresh'] = strat(ax)
 # A2.2: calibration-fit items (train splits of the Tier 1 sets; never used for accuracy)
 CAL = {}
 d = ld('PolyAI/banking77')['train']; CAL['banking77'] = strat([dict(id=f'bt{i}', text=r['text'], question=Q, options=names, gold=names[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
