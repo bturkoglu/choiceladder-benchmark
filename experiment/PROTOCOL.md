@@ -180,3 +180,12 @@ sent shortened (first 120 characters plus "...") while its full text stays in th
 are sent unchanged. Rejected requests are no longer retried. The rows already stored for the other sets are kept.
 Note to A4 (2026-12-01, 18:29 +03): Colab had no A100 free and assigned an NVIDIA L4, the second GPU named in v1.0
 ("Hardware"). The run uses the L4; the GPU name is logged at the start of the run and reported with the latency results.
+
+Note (2026-12-01, about 23:45 +03, POST HOC: written after the hosted results and the Colab log lines for Laya, Beveridge,
+Decider-2B, Kev-0.8B, Kev-4B and Qwen3.5-0.8B had been seen): on IntentGrasp all three hosted services scored at or below
+the chance level of the saved items (accuracy 0.08-0.17; chance 0.165 given the number of options per item). Our mapping
+was checked against the dataset: the gold option options[answer_index[0]] equals the dataset's answer_intent on every row
+inspected. Several gold labels contradict the text, for example "What is the melting point of copper?" labelled "To ask
+about other numbers" while "To ask about temperature" is an option. The primary endpoint stays as defined (all four Tier 2
+sets). A sensitivity result without IntentGrasp is added and marked post hoc in the paper, together with the share of
+IntentGrasp items on which all hosted services agree with each other and disagree with the gold label.
