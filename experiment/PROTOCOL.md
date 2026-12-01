@@ -125,3 +125,13 @@ The author obtained API access to TypeSafe Jev on 1 Dec 2026, so the hosted arm 
 7. Lab environment note: python3-dev was installed in the lab WSL on 1 Dec after the smoke test showed that Decider's
    Triton kernels could not be compiled without Python.h and fell back to CPU code. Smoke mode of the lab runner now
    uses train items only (calibration-fit items of Tier 1), so no test item is predicted before the real run.
+
+Note to A3 (2026-12-01, before any test item was sent to Gemini): Gemini Decision 1 is added under A3.6. Model
+gemini-decision-1 through the Gemini Decisions API (v1beta/decisions), free-tier key, paced under 50,000 input tokens per
+minute; same items and passes; each option passed as a criterion with its own name as description. Before this note,
+three probe requests with one made-up sentence were sent to find the request format (two were rejected) and the runner was
+tried on three train items per Tier 1 set. The API returns no model version, so the call date is logged. Published price
+USD 0.10 per million input tokens; spend cap USD 2.
+Runner fix on the same day (no test prediction existed): the base-LLM label scoring now applies the output layer only at the
+option-token positions, because the full batch x length x vocabulary tensor did not fit in GPU memory for 77 options. The
+scores are the same quantity; a self-check at model load compares both computations and stops the run if they differ.

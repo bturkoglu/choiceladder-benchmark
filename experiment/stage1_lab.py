@@ -173,6 +173,11 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 def qwen_scorer(repo, chat):
     tok = AutoTokenizer.from_pretrained(repo); lm = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.bfloat16).cuda().eval()
     tok.padding_side = 'right'
+    body = lm.base_model; head = lm.get_output_embeddings()
+    with torch.no_grad():   # self-check: body + output layer must reproduce the model's own logits
+        t_ = tok('Text: a short test. Answer: yes', return_tensors='pt').input_ids.cuda()
+        diff = (lm(t_).logits.float() - head(body(t_).last_hidden_state).float()).abs().max().item()
+    log('logit self-check', repo, 'max abs diff', round(diff, 5)); assert diff < 0.05, diff
     def fn(text, q, opts, defs=None):
         body = f'Text: {text}\nQuestion: {q}\nOptions: ' + '; '.join((f'{o} = {defs[o]}' if defs else o) for o in opts) + '\nAnswer:'
         prefix = tok.apply_chat_template([{'role':'user','content':body}], add_generation_prompt=True, enable_thinking=False, tokenize=False) if chat else body
@@ -181,10 +186,13 @@ def qwen_scorer(repo, chat):
             chunk = opts[i:i+32]; seqs = [p_ids + tok((' ' if not chat else '') + o, add_special_tokens=False).input_ids for o in chunk]
             L = max(map(len, seqs)); ids = torch.full((len(seqs), L), tok.pad_token_id or 0); att = torch.zeros_like(ids)
             for j,s in enumerate(seqs): ids[j,:len(s)] = torch.tensor(s); att[j,:len(s)] = 1
-            with torch.no_grad(): lp = torch.log_softmax(lm(ids.cuda(), attention_mask=att.cuda()).logits.float(), -1)
+            # Same scores as log_softmax over the full logits, but the output layer is applied only at the option-token
+            # positions (the full batch x length x vocabulary tensor does not fit in GPU memory for 77 options).
+            with torch.no_grad(): h = body(ids.cuda(), attention_mask=att.cuda()).last_hidden_state
             for j,s in enumerate(seqs):
                 tgt = torch.tensor(s[len(p_ids):]).cuda(); pos = torch.arange(len(p_ids)-1, len(s)-1).cuda()
-                scores.append(lp[j, pos, tgt].mean().item())
+                with torch.no_grad(): lp = torch.log_softmax(head(h[j, pos]).float(), -1)
+                scores.append(lp[torch.arange(len(tgt)).cuda(), tgt].mean().item())
         pr = torch.softmax(torch.tensor(scores), 0).tolist(); return dict(zip(opts, pr))
     return fn, lm, tok
 def norm(x): return re.sub(r'[^a-z0-9 ]', '', x.lower()).strip()

@@ -1,23 +1,37 @@
-"""Hosted decision-model arm (protocol amendment A3): TypeSafe Jev through the public API, on the SAME saved items as the
-lab run (sets.json, calib_sets.json written by stage1_lab.py). Same passes: main, 3 option permutations on the 250-item
+"""Hosted decision-model arm (protocol amendment A3): TypeSafe Jev, Gemini Decision 1 or the OpenAI Decisions API, on the SAME
+saved items as the lab run (sets.json, calib_sets.json written by stage1_lab.py). Same passes: main, 3 option permutations on the 250-item
 subset, label-name swap (SST-5, BRIGHTER), calibration-fit items. Rows are appended as they arrive, so the run can resume.
 
-usage: stage1_api.py --sets sets.json --calib calib_sets.json --out DIR [--model jev-1.14.0] [--cap-usd 2.0] [--limit N]
-The API key is read from ~/.typesafe_key and never printed."""
+usage: stage1_api.py --provider typesafe|gemini|openai --sets sets.json --calib calib_sets.json --out DIR [--cap-usd 2.0] [--limit N]
+Keys are read from ~/.typesafe_key, ~/.gemini_judge_key (or ~/.gemini_dm_key) and ~/.openai_dm_key and are never printed."""
 import argparse, collections, json, os, random, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
-from typesafe_sdk import Choice, TypeSafeClient
+import httpx
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--sets", required=True); ap.add_argument("--calib"); ap.add_argument("--out", required=True)
-ap.add_argument("--model", default="jev-1.14.0"); ap.add_argument("--name", default="jev114")
-ap.add_argument("--cap-usd", type=float, default=2.0); ap.add_argument("--usd-per-mtok", type=float, default=0.042)
-ap.add_argument("--limit", type=int, default=0); ap.add_argument("--threads", type=int, default=6)
+ap.add_argument("--provider", default="typesafe", choices=["typesafe", "gemini", "openai"])
+ap.add_argument("--model"); ap.add_argument("--name"); ap.add_argument("--cap-usd", type=float, default=2.0); ap.add_argument("--usd-per-mtok", type=float)
+ap.add_argument("--limit", type=int, default=0); ap.add_argument("--threads", type=int); ap.add_argument("--tpm", type=int, default=0)
 A = ap.parse_args()
+DEF = {"typesafe": ("jev-1.14.0", "jev114", 0.042, 6, 0), "gemini": ("gemini-decision-1", "geminidec1", 0.10, 2, 45000),
+       "openai": ("gpt-6-luna", "gpt6luna", 0.10, 6, 0)}[A.provider]          # model, file name, USD per 1M input tokens, threads, tokens per minute
+A.model = A.model or DEF[0]; A.name = A.name or DEF[1]; A.usd_per_mtok = A.usd_per_mtok or DEF[2]; A.threads = A.threads or DEF[3]; A.tpm = A.tpm or DEF[4]
 os.makedirs(A.out, exist_ok=True); SEED = 20261124
 SETS = json.load(open(A.sets)); CAL = json.load(open(A.calib)) if A.calib else {}
 if A.limit: SETS = {k: v[:A.limit] for k, v in SETS.items()}; CAL = {k: v[:A.limit] for k, v in CAL.items()}
-client = TypeSafeClient(api_key=open(os.path.expanduser("~/.typesafe_key")).read().strip(), model=A.model)
+def key(*names):
+    for n in names:
+        p = os.path.expanduser(n)
+        if os.path.exists(p): return open(p).read().strip()
+    raise SystemExit(f"no key file: {names}")
+if A.provider == "typesafe":
+    from typesafe_sdk import Choice, TypeSafeClient
+    client = TypeSafeClient(api_key=key("~/.typesafe_key"), model=A.model)
+elif A.provider == "gemini":
+    http = httpx.Client(timeout=120, headers={"x-goog-api-key": key("~/.gemini_dm_key", "~/.gemini_judge_key")})
+else:
+    http = httpx.Client(timeout=120, headers={"Authorization": "Bearer " + key("~/.openai_dm_key")})
 LOG = open(f"{A.out}/log_{A.name}.txt", "a"); lock = threading.Lock(); spent = {"tok": 0, "calls": 0}
 def log(*a):
     s = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a); print(s, flush=True); LOG.write(s + "\n"); LOG.flush()
@@ -39,21 +53,45 @@ SWAP_SETS = ['sst5', 'brighter']
 # ---------------------------------------------------------------------
 
 class CapReached(Exception): pass
+window = {"t": time.time(), "tok": 0}
+def pace(est):
+    """Tokens-per-minute limit (Gemini free tier: 50,000 input tokens per minute)."""
+    if not A.tpm: return
+    while True:
+        with lock:
+            now = time.time()
+            if now - window["t"] >= 60: window["t"] = now; window["tok"] = 0
+            if window["tok"] + est <= A.tpm: window["tok"] += est; return
+            wait = 60 - (now - window["t"])
+        time.sleep(max(1.0, wait))
+def call(text, q, opts, defs):
+    """Provider call -> (probabilities over opts, model id that answered, input tokens)."""
+    if A.provider == "typesafe":
+        r = client.system_one(state=text, questions={'q': Choice(instructions=q, criteria={o: (defs or {}).get(o, o) for o in opts})})
+        a = r.answers['q']; d = a.model_dump() if hasattr(a, 'model_dump') else dict(a)
+        return {k: float(v) for k, v in (d.get('probabilities') or {}).items()}, getattr(r, 'model', None), int(getattr(getattr(r, 'usage', None), 'input_tokens', 0) or 0)
+    if A.provider == "gemini":
+        r = http.post("https://generativelanguage.googleapis.com/v1beta/decisions", json={"model": A.model, "input": [{"type": "text", "text": text}],
+              "questions": {"q": {"type": "choice", "instructions": q, "criteria": {o: (defs or {}).get(o, o) for o in opts}}}})
+        d = r.json()
+        if "answers" not in d: raise RuntimeError(f"{r.status_code} {str(d.get('error'))[:200]}")
+        return {k: float(v) for k, v in d["answers"]["q"]["probabilities"].items()}, d.get("model", A.model), int(d.get("usage", {}).get("total_input_tokens", 0))
+    r = http.post("https://api.openai.com/v1/decisions", json={"model": A.model, "input": text, "questions": [{"type": "choice", "name": "q", "instructions": q,
+          "choices": [({"value": o, "description": defs[o]} if defs else {"value": o}) for o in opts]}]})
+    d = r.json()
+    if "answers" not in d: raise RuntimeError(f"{r.status_code} {str(d.get('error'))[:200]}")
+    return {x["value"]: float(x["probability"]) for x in d["answers"][0]["probabilities"]}, d.get("model", A.model), int(d.get("usage", {}).get("input_tokens", 0))
 def ask(text, q, opts, defs=None):
     """One request. Returns (probabilities over opts, seconds, model id that answered, input tokens)."""
     if spent["tok"] * A.usd_per_mtok / 1e6 > A.cap_usd: raise CapReached()
-    last = None
-    for attempt in range(4):
+    last = None; est = int(1.4 * (len(text) + len(q) + sum(len(o) + len((defs or {}).get(o, o)) for o in opts)) / 4) + 60
+    for attempt in range(6):
         try:
-            t = time.time()
-            r = client.system_one(state=text, questions={'q': Choice(instructions=q, criteria={o: (defs or {}).get(o, o) for o in opts})})
-            dt = time.time() - t; a = r.answers['q']; d = a.model_dump() if hasattr(a, 'model_dump') else dict(a)
-            p = {k: float(v) for k, v in (d.get('probabilities') or {}).items()}
-            u = getattr(r, 'usage', None); tok = int(getattr(u, 'input_tokens', 0) or 0)
-            with lock: spent["tok"] += tok; spent["calls"] += 1
-            return p, dt, getattr(r, 'model', None), tok
+            pace(est); t = time.time(); p, mid, tok = call(text, q, opts, defs); dt = time.time() - t
+            with lock: spent["tok"] += tok; spent["calls"] += 1; window["tok"] += max(0, tok - est)
+            return p, dt, mid, tok
         except Exception as ex:
-            last = ex; time.sleep(2 + 4 * attempt)
+            last = ex; time.sleep(min(65, 3 * 2 ** attempt))
     raise last
 
 def jobs_for(s):
