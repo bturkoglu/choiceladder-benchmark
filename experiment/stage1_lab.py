@@ -12,6 +12,17 @@ SEED = 20261124
 log('packages:', subprocess.run('pip freeze', shell=True, capture_output=True, text=True).stdout.replace(chr(10), ' '))
 # %%
 import collections
+def strat(items, n=500, seed=SEED):
+    by = collections.defaultdict(list)
+    for it in items: by[it['gold']].append(it)
+    rng = random.Random(seed); keys = sorted(by); [rng.shuffle(by[k]) for k in keys]
+    out = []; i = 0
+    while len(out) < min(n, len(items)):
+        k = keys[i % len(keys)]
+        if by[k]: out.append(by[k].pop())
+        i += 1
+    rng.shuffle(out); return out
+
 LIMIT = int(os.environ.get('DM_LIMIT', '0'))   # smoke test only: N TRAIN items of each Tier 1 set, every code path, no test item is touched
 if not LIMIT:
     # the item sets are built once by make_sets.py; every arm (lab models and hosted APIs) reads the same two files
