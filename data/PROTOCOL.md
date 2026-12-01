@@ -75,3 +75,14 @@ gap, and the human labels did not show it. No second human round will be run.
 - Reporting rule: the paper reports the gap per coder. If coder B's interval for the difference includes zero, the
   builder/independent association is described as coder-dependent and is not a headline result. Quotes given by coder B
   are machine-checked against the text; the share of exact matches is reported.
+
+## Amendment 3 (2026-12-01, 22:45, before coder-C labels were collected): third coder
+The user offered Gemini 4 Neon (subscription, Antigravity CLI `agy`) as a third coder, a third model family.
+- Coder C: gemini-4-neon-medium via `agy -p --sandbox --json-schema`, run from an empty directory, same spec
+  (analysis/CODE_B_SPEC.md), same text, same frame (analysis/code_b_frame.json); it sees neither A's nor B's labels.
+  One test call on one study was made to check the tool (its label is not used; the study is coded again in the run).
+- Added analysis (analysis/code_b_compare.py, run after both B and C finish): pairwise Cohen's kappa A-B, A-C, B-C and
+  Fleiss' kappa for outcome and builder role; the main table and bootstrap difference per coder (A, B, C) and with the
+  majority label (2 of 3 agree; studies with no majority on outcome or on role are left out and counted).
+- Reporting rule (adds to Amendment 2, does not replace it): the builder/independent gap is a headline result only if the
+  bootstrap interval excludes zero for coder B, coder C and the majority label. Otherwise the paper calls it coder-dependent.
