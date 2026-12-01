@@ -22,8 +22,10 @@ def run(k):
     for attempt in range(3):
         with tempfile.TemporaryDirectory(prefix="codec-") as cwd:
             t = time.time()
-            p = subprocess.run(["agy", "-p", prompt, "--model", "gemini-4-neon-medium", "--sandbox", "--output-format", "json",
-                                "--json-schema", json.dumps(SCHEMA), "--disable-slash-commands"], capture_output=True, text=True, timeout=1500, cwd=cwd)
+            try: p = subprocess.run(["agy", "-p", prompt, "--model", "gemini-4-neon-medium", "--sandbox", "--output-format", "json",
+                                "--json-schema", json.dumps(SCHEMA), "--disable-slash-commands", "--print-timeout", "360s"], capture_output=True, text=True, timeout=420, cwd=cwd)
+            except subprocess.TimeoutExpired:                   # a hung call (seen 1 Dec: 45 min) is abandoned and retried
+                LOG.write(f"{time.strftime('%H:%M:%S')} {k} attempt {attempt} timeout\n"); LOG.flush(); continue
             try:
                 r = json.loads(p.stdout); d = r["structured_output"]; assert r.get("status") == "SUCCESS" and d.get("outcome_vs_strongest_baseline")
                 d.update(key=k, coder="gemini-4-neon-medium/agy", sec=round(time.time() - t, 1), usage=r.get("usage"))
