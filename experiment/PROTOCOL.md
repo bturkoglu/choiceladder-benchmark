@@ -87,3 +87,20 @@ Reason: the Colab stage-1 cell was pasted but never run (checked in the notebook
 3. Latency warm-up as written in "Hardware" (20 calls, not recorded) is now implemented in the runner before each main pass.
 4. arXiv-fresh keeps its start date (2026-11-24 00:00 UTC); the query is run once on the run day and the fetched items are
    saved in sets.json before any model sees them.
+
+## Amendment A2 (2026-12-01, before any test-set prediction)
+After an external review of the design (advisors/strategy/neon.md) two secondary arms are added. The primary endpoint,
+datasets, items, decision models and primary comparators are unchanged.
+1. Generative arm: each Qwen3.5 instruct model (0.8B, 2B, 4B) also answers by greedy text generation (chat template,
+   thinking off, at most 24 new tokens, instruction "Answer with exactly one option from the list and nothing else.").
+   The text is mapped to an option by exact match after normalisation, otherwise by the single longest option named in
+   the text; anything else counts as invalid and wrong. Reported: accuracy, share of valid answers, latency. Main pass
+   only (no permutations, no label swap).
+2. Calibration-fit pass: every model is also run on 300 stratified train items of each Tier 1 set (seed 20261137,
+   saved in calib_sets.json). They are used only for a secondary analysis: one temperature per model, fitted on these
+   1,200 items by minimising NLL and applied to the model's stored probabilities on all eight test sets. Measure 2
+   (calibration as shipped, no fitting by us) stays the headline calibration result; temperature-scaled results are
+   reported next to it. Kev and Decider declare training on some of these train sets, so their fitted temperatures are
+   a sensitivity result only.
+3. Hosted decision APIs (for example Gemini Decision 1, Jev, OpenAI Decisions API) may be added on the same saved items
+   as an extra arm if the author obtains access; that needs its own dated amendment before any call is made.
