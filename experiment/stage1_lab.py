@@ -11,76 +11,87 @@ SEED = 20261124
 # %%
 log('packages:', subprocess.run('pip freeze', shell=True, capture_output=True, text=True).stdout.replace(chr(10), ' '))
 # %%
-from datasets import load_dataset
-import collections, urllib.request, xml.etree.ElementTree as ET
-PIN = {'PolyAI/banking77':'1846984189f2bc0ac51c6fc3a600fa9e1714e0c6','SetFit/sst5':'e51bdcd8cd3a30da231967c1a249ba59361279a3',
-       'google/boolq':'35b264d03638db9f4ce671b711558bf7ff0f80d5','fancyzhx/ag_news':'eb185aade064a813bc0b7f42de02595523103ca4',
-       'gililior/WildFrame':'8c21fe356d5020f796f83afaa8af1cb405e7bbc6','yuweiyin/IntentGrasp':'f8d0bdf586aeb64bf9309e6cf3ea3d0bd4b617e6',
-       'brighter-dataset/BRIGHTER-emotion-categories':'419566ac8f46f951b51584be36c13e5363008144'}
-Q = 'Which option best describes the text?'
-def strat(items, n=500, seed=SEED):
-    by = collections.defaultdict(list)
-    for it in items: by[it['gold']].append(it)
-    rng = random.Random(seed); keys = sorted(by); [rng.shuffle(by[k]) for k in keys]
-    out = []; i = 0
-    while len(out) < min(n, len(items)):
-        k = keys[i % len(keys)]
-        if by[k]: out.append(by[k].pop())
-        i += 1
-    rng.shuffle(out); return out
-def ld(repo, *a, **k):
-    # A1.2: load the pinned snapshot from the local cache (works offline); the revision is the SHA in PIN / pins.txt
-    from huggingface_hub import snapshot_download
-    return load_dataset(snapshot_download(repo, revision=PIN[repo], repo_type='dataset'), *a, **k)
-SETS = {}
-d = ld('PolyAI/banking77')['test']; names = [n.replace('_',' ') for n in d.features['label'].names]
-SETS['banking77'] = strat([dict(id=f'b{i}', text=r['text'], question=Q, options=names, gold=names[r['label']]) for i,r in enumerate(d)])
-d = ld('SetFit/sst5')['test']; L5 = ['very negative','negative','neutral','positive','very positive']
-SETS['sst5'] = strat([dict(id=f's{i}', text=r['text'], question=Q, options=L5, gold=L5[r['label']]) for i,r in enumerate(d)])
-d = ld('google/boolq')['validation']
-SETS['boolq'] = strat([dict(id=f'q{i}', text=r['passage'], question=r['question'].rstrip('?')+'?', options=['yes','no'], gold='yes' if r['answer'] else 'no') for i,r in enumerate(d)])
-d = ld('fancyzhx/ag_news')['test']; LA = ['world','sports','business','science and technology']
-SETS['agnews'] = strat([dict(id=f'a{i}', text=r['text'], question=Q, options=LA, gold=LA[r['label']]) for i,r in enumerate(d)])
-d = ld('gililior/WildFrame')['train']; rows = [r for r in d if (r['majority_confidence'] or 0) >= 0.8 and r['majority_sentiment']]
-LW = sorted({r['majority_sentiment'] for r in rows})
-SETS['wildframe'] = strat([dict(id=f'w{r["sentence_id"]}', text=r['reframed_sentence'], question=Q, options=LW, gold=r['majority_sentiment']) for r in rows])
-d = ld('yuweiyin/IntentGrasp', 'gem')['test']; bad = re.compile(r'banking|clinc|massive|hwu', re.I); its = []
-for r in d:
-    m = r['metadata']
-    if m.get('intent_type') != 'single' or bad.search(str(m.get('original_task',''))): continue
-    its.append(dict(id=r['id'], text=r['context'], question=r['question'], options=list(r['options']), gold=r['options'][r['answer_index'][0]], task=m.get('original_task')))
-SETS['intentgrasp'] = strat(its, seed=SEED) if len(set(i['gold'] for i in its)) < 200 else random.Random(SEED).sample(its, min(500, len(its)))
-d = ld('brighter-dataset/BRIGHTER-emotion-categories', 'eng')['test']; E5 = ['anger','fear','joy','sadness','surprise']
-SETS['brighter'] = strat([dict(id=r['id'], text=r['text'], question='Which emotion does the text express?', options=E5, gold=[e for e in E5 if r[e]==1][0])
-                          for r in d if sum(1 for e in E5 if r[e]==1) == 1])
-# arXiv-fresh: first posted from 2026-11-24
-CAT = {'cs.CV':'computer vision','cs.CL':'computational linguistics','cs.RO':'robotics','cs.CR':'cryptography and security',
-       'quant-ph':'quantum physics','astro-ph.GA':'astrophysics of galaxies','math.OC':'optimization and control','cond-mat.mtrl-sci':'materials science'}
-ax = []
-for c in CAT:
-    url = f'http://export.arxiv.org/api/query?search_query=cat:{c}+AND+submittedDate:[202611240000+TO+202612312359]&max_results=200&sortBy=submittedDate'
-    try:
-        x = ET.fromstring(urllib.request.urlopen(url, timeout=60).read()); ns = {'a':'http://www.w3.org/2005/Atom','arxiv':'http://arxiv.org/schemas/atom'}
-        for e in x.findall('a:entry', ns):
-            prim = e.find('arxiv:primary_category', ns).attrib['term']
-            if prim != c: continue
-            ax.append(dict(id=e.find('a:id', ns).text.split('/abs/')[-1], text=(e.find('a:title', ns).text+'. '+e.find('a:summary', ns).text).replace('\n',' '),
-                           question='Which research field is this paper from?', options=sorted(CAT.values()), gold=CAT[c],
-                           published=e.find('a:published', ns).text))
-    except Exception as ex: log('arxiv fail', c, repr(ex)[:200])
-    time.sleep(3.5)
-ax = [a for a in ax if a['published'] >= '2026-11-24']
-SETS['arxivfresh'] = strat(ax)
-# A2.2: calibration-fit items (train splits of the Tier 1 sets; never used for accuracy)
-CAL = {}
-d = ld('PolyAI/banking77')['train']; CAL['banking77'] = strat([dict(id=f'bt{i}', text=r['text'], question=Q, options=names, gold=names[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
-d = ld('SetFit/sst5')['train']; CAL['sst5'] = strat([dict(id=f'st{i}', text=r['text'], question=Q, options=L5, gold=L5[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
-d = ld('google/boolq')['train']; CAL['boolq'] = strat([dict(id=f'qt{i}', text=r['passage'], question=r['question'].rstrip('?')+'?', options=['yes','no'], gold='yes' if r['answer'] else 'no') for i,r in enumerate(d)], n=300, seed=SEED+13)
-d = ld('fancyzhx/ag_news')['train'].select(range(20000)); CAL['agnews'] = strat([dict(id=f'at{i}', text=r['text'], question=Q, options=LA, gold=LA[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
+import collections
 LIMIT = int(os.environ.get('DM_LIMIT', '0'))   # smoke test only: N TRAIN items of each Tier 1 set, every code path, no test item is touched
+if not LIMIT:
+    # the item sets are built once by make_sets.py; every arm (lab models and hosted APIs) reads the same two files
+    assert os.path.exists(f'{OUT}/sets.json') and os.path.exists(f'{OUT}/calib_sets.json'), 'copy sets.json and calib_sets.json (make_sets.py) into the output folder first'
+    SETS = json.load(open(f'{OUT}/sets.json')); CAL = json.load(open(f'{OUT}/calib_sets.json')); log('item sets loaded from', OUT)
+else:
+    from datasets import load_dataset
+    import collections, urllib.request, xml.etree.ElementTree as ET
+    import ssl
+    try:
+        import certifi; SSLCTX = ssl.create_default_context(cafile=certifi.where())   # some Python builds ship without a CA bundle
+    except Exception: SSLCTX = None
+    PIN = {'PolyAI/banking77':'1846984189f2bc0ac51c6fc3a600fa9e1714e0c6','SetFit/sst5':'e51bdcd8cd3a30da231967c1a249ba59361279a3',
+           'google/boolq':'35b264d03638db9f4ce671b711558bf7ff0f80d5','fancyzhx/ag_news':'eb185aade064a813bc0b7f42de02595523103ca4',
+           'gililior/WildFrame':'8c21fe356d5020f796f83afaa8af1cb405e7bbc6','yuweiyin/IntentGrasp':'f8d0bdf586aeb64bf9309e6cf3ea3d0bd4b617e6',
+           'brighter-dataset/BRIGHTER-emotion-categories':'419566ac8f46f951b51584be36c13e5363008144'}
+    Q = 'Which option best describes the text?'
+    def strat(items, n=500, seed=SEED):
+        by = collections.defaultdict(list)
+        for it in items: by[it['gold']].append(it)
+        rng = random.Random(seed); keys = sorted(by); [rng.shuffle(by[k]) for k in keys]
+        out = []; i = 0
+        while len(out) < min(n, len(items)):
+            k = keys[i % len(keys)]
+            if by[k]: out.append(by[k].pop())
+            i += 1
+        rng.shuffle(out); return out
+    def ld(repo, *a, **k):
+        # A1.2: load the pinned snapshot from the local cache (works offline); the revision is the SHA in PIN / pins.txt
+        from huggingface_hub import snapshot_download
+        return load_dataset(snapshot_download(repo, revision=PIN[repo], repo_type='dataset'), *a, **k)
+    SETS = {}
+    d = ld('PolyAI/banking77')['test']; names = [n.replace('_',' ') for n in d.features['label'].names]
+    SETS['banking77'] = strat([dict(id=f'b{i}', text=r['text'], question=Q, options=names, gold=names[r['label']]) for i,r in enumerate(d)])
+    d = ld('SetFit/sst5')['test']; L5 = ['very negative','negative','neutral','positive','very positive']
+    SETS['sst5'] = strat([dict(id=f's{i}', text=r['text'], question=Q, options=L5, gold=L5[r['label']]) for i,r in enumerate(d)])
+    d = ld('google/boolq')['validation']
+    SETS['boolq'] = strat([dict(id=f'q{i}', text=r['passage'], question=r['question'].rstrip('?')+'?', options=['yes','no'], gold='yes' if r['answer'] else 'no') for i,r in enumerate(d)])
+    d = ld('fancyzhx/ag_news')['test']; LA = ['world','sports','business','science and technology']
+    SETS['agnews'] = strat([dict(id=f'a{i}', text=r['text'], question=Q, options=LA, gold=LA[r['label']]) for i,r in enumerate(d)])
+    d = ld('gililior/WildFrame')['train']; rows = [r for r in d if (r['majority_confidence'] or 0) >= 0.8 and r['majority_sentiment']]
+    LW = sorted({r['majority_sentiment'] for r in rows})
+    SETS['wildframe'] = strat([dict(id=f'w{r["sentence_id"]}', text=r['reframed_sentence'], question=Q, options=LW, gold=r['majority_sentiment']) for r in rows])
+    d = ld('yuweiyin/IntentGrasp', 'gem')['test']; bad = re.compile(r'banking|clinc|massive|hwu', re.I); its = []
+    for r in d:
+        m = r['metadata']
+        if m.get('intent_type') != 'single' or bad.search(str(m.get('original_task',''))): continue
+        its.append(dict(id=r['id'], text=r['context'], question=r['question'], options=list(r['options']), gold=r['options'][r['answer_index'][0]], task=m.get('original_task')))
+    SETS['intentgrasp'] = strat(its, seed=SEED) if len(set(i['gold'] for i in its)) < 200 else random.Random(SEED).sample(its, min(500, len(its)))
+    d = ld('brighter-dataset/BRIGHTER-emotion-categories', 'eng')['test']; E5 = ['anger','fear','joy','sadness','surprise']
+    SETS['brighter'] = strat([dict(id=r['id'], text=r['text'], question='Which emotion does the text express?', options=E5, gold=[e for e in E5 if r[e]==1][0])
+                              for r in d if sum(1 for e in E5 if r[e]==1) == 1])
+    # arXiv-fresh: first posted from 2026-11-24
+    CAT = {'cs.CV':'computer vision','cs.CL':'computational linguistics','cs.RO':'robotics','cs.CR':'cryptography and security',
+           'quant-ph':'quantum physics','astro-ph.GA':'astrophysics of galaxies','math.OC':'optimization and control','cond-mat.mtrl-sci':'materials science'}
+    ax = []; skipped_pub = []
+    for c in CAT:
+        url = f'http://export.arxiv.org/api/query?search_query=cat:{c}+AND+submittedDate:[202611240000+TO+202612312359]&max_results=200&sortBy=submittedDate'
+        try:
+            x = ET.fromstring(urllib.request.urlopen(url, timeout=60, context=SSLCTX).read()); ns = {'a':'http://www.w3.org/2005/Atom','arxiv':'http://arxiv.org/schemas/atom'}
+            for e in x.findall('a:entry', ns):
+                prim = e.find('arxiv:primary_category', ns).attrib['term']
+                if prim != c: continue
+                if e.find('arxiv:journal_ref', ns) is not None or e.find('arxiv:doi', ns) is not None: skipped_pub.append(e.find('a:id', ns).text.split('/abs/')[-1]); continue
+                ax.append(dict(id=e.find('a:id', ns).text.split('/abs/')[-1], text=(e.find('a:title', ns).text+'. '+e.find('a:summary', ns).text).replace('\n',' '),
+                               question='Which research field is this paper from?', options=sorted(CAT.values()), gold=CAT[c],
+                               published=e.find('a:published', ns).text))
+        except Exception as ex: log('arxiv fail', c, repr(ex)[:200])
+        time.sleep(3.5)
+    ax = [a for a in ax if a['published'] >= '2026-11-24']
+    SETS['arxivfresh'] = strat(ax)
+    # A2.2: calibration-fit items (train splits of the Tier 1 sets; never used for accuracy)
+    CAL = {}
+    d = ld('PolyAI/banking77')['train']; CAL['banking77'] = strat([dict(id=f'bt{i}', text=r['text'], question=Q, options=names, gold=names[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
+    d = ld('SetFit/sst5')['train']; CAL['sst5'] = strat([dict(id=f'st{i}', text=r['text'], question=Q, options=L5, gold=L5[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
+    d = ld('google/boolq')['train']; CAL['boolq'] = strat([dict(id=f'qt{i}', text=r['passage'], question=r['question'].rstrip('?')+'?', options=['yes','no'], gold='yes' if r['answer'] else 'no') for i,r in enumerate(d)], n=300, seed=SEED+13)
+    d = ld('fancyzhx/ag_news')['train'].select(range(20000)); CAL['agnews'] = strat([dict(id=f'at{i}', text=r['text'], question=Q, options=LA, gold=LA[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
 if LIMIT: SETS = {k: v[:LIMIT] for k, v in CAL.items()}; CAL = {}
 TIER = {'banking77':1,'sst5':1,'boolq':1,'agnews':1,'wildframe':2,'intentgrasp':2,'brighter':2,'arxivfresh':2}
-json.dump(SETS, open(f'{OUT}/sets.json','w')); json.dump(CAL, open(f'{OUT}/calib_sets.json','w'))
+if LIMIT: json.dump(SETS, open(f'{OUT}/sets.json','w')); json.dump(CAL, open(f'{OUT}/calib_sets.json','w'))
 for k,v in SETS.items(): log('SET', k, len(v), 'labels', len(set(i['gold'] for i in v)))
 # %%
 import torch, numpy as np
@@ -123,7 +134,7 @@ def run_model(name, fn, sets=None, perms=True):
                     rows.append(dict(id=it['id'], gold=it['gold'], pred=defs.get(pc, pc), kind='swap'))
                 except Exception as ex: rows.append(dict(id=it['id'], error=repr(ex)[:200], kind='swap'))
         record(name, s, rows); ok = [r for r in rows if r['kind']=='main' and r.get('pred')]
-        log(f'DONE {name} {s}: acc={np.mean([r["pred"]==r["gold"] for r in ok]) if ok else None:.3f} n={len(ok)} err={sum(1 for r in rows if "error" in r)} {time.time()-t0:.0f}s')
+        log(f'DONE {name} {s}: acc={np.mean([r["pred"]==r["gold"] for r in ok]) if ok else float("nan"):.3f} n={len(ok)} err={sum(1 for r in rows if "error" in r)} {time.time()-t0:.0f}s')
 # %%
 # Laya (own code, defaults)
 import laya
@@ -173,10 +184,10 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 def qwen_scorer(repo, chat):
     tok = AutoTokenizer.from_pretrained(repo); lm = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.bfloat16).cuda().eval()
     tok.padding_side = 'right'
-    body = lm.base_model; head = lm.get_output_embeddings()
+    trunk = lm.base_model; out_head = lm.get_output_embeddings()
     with torch.no_grad():   # self-check: body + output layer must reproduce the model's own logits
         t_ = tok('Text: a short test. Answer: yes', return_tensors='pt').input_ids.cuda()
-        diff = (lm(t_).logits.float() - head(body(t_).last_hidden_state).float()).abs().max().item()
+        diff = (lm(t_).logits.float() - out_head(trunk(t_).last_hidden_state).float()).abs().max().item()
     log('logit self-check', repo, 'max abs diff', round(diff, 5)); assert diff < 0.05, diff
     def fn(text, q, opts, defs=None):
         body = f'Text: {text}\nQuestion: {q}\nOptions: ' + '; '.join((f'{o} = {defs[o]}' if defs else o) for o in opts) + '\nAnswer:'
@@ -188,10 +199,10 @@ def qwen_scorer(repo, chat):
             for j,s in enumerate(seqs): ids[j,:len(s)] = torch.tensor(s); att[j,:len(s)] = 1
             # Same scores as log_softmax over the full logits, but the output layer is applied only at the option-token
             # positions (the full batch x length x vocabulary tensor does not fit in GPU memory for 77 options).
-            with torch.no_grad(): h = body(ids.cuda(), attention_mask=att.cuda()).last_hidden_state
+            with torch.no_grad(): h = trunk(ids.cuda(), attention_mask=att.cuda()).last_hidden_state
             for j,s in enumerate(seqs):
                 tgt = torch.tensor(s[len(p_ids):]).cuda(); pos = torch.arange(len(p_ids)-1, len(s)-1).cuda()
-                with torch.no_grad(): lp = torch.log_softmax(head(h[j, pos]).float(), -1)
+                with torch.no_grad(): lp = torch.log_softmax(out_head(h[j, pos]).float(), -1)
                 scores.append(lp[torch.arange(len(tgt)).cuda(), tgt].mean().item())
         pr = torch.softmax(torch.tensor(scores), 0).tolist(); return dict(zip(opts, pr))
     return fn, lm, tok

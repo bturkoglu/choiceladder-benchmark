@@ -147,3 +147,14 @@ sentence checked the key. Published price USD 0.10 per million input tokens; spe
 Analysis rule fixed at the same time (no test prediction existed for any model): the hosted services return rounded
 probabilities that can be exactly zero, so for NLL every model's probabilities are clipped below at 0.0001 and renormalised;
 Brier score and ECE use the returned values unchanged.
+
+Note (2026-12-01, about 16:10 +03, before any test-set prediction): the lab machine dropped off the network during the
+smoke test. So that the hosted arms do not depend on it, the item sets are built once on the author's machine with the
+same code and pins (experiment/make_sets.py) and saved (sets.json, calib_sets.json, sets_meta.json). The lab runner now
+reads these files instead of building its own, so every arm sees identical items. One conservative filter is added to
+arXiv-fresh at this point: records that carry a journal reference or a DOI in their arXiv metadata are skipped, because
+their text may have been public before the cut-off date; the number skipped is saved in sets_meta.json.
+The item sets were built at 16:15 +03 on 1 Dec 2026: 3,896 test items (500 per set, 396 for IntentGrasp) and 1,200
+calibration-fit items; arXiv-fresh holds 500 abstracts first submitted 24-30 Nov 2026 (29 records with a journal
+reference or DOI skipped). File hashes are in sets_meta.json. The lab machine is shared: its owner started other GPU work
+on it at 16:09, so the lab run waits until the machine is free again (A1: no other job during the run).
