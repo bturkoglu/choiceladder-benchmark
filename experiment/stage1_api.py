@@ -80,6 +80,8 @@ def call(text, q, opts, defs):
           "choices": [({"value": o, "description": defs[o]} if defs else {"value": o}) for o in opts]}]})
     d = r.json()
     if "answers" not in d: raise RuntimeError(f"{r.status_code} {str(d.get('error'))[:200]}")
+    if d["answers"][0].get("type") == "refusal":            # the service declined to answer: recorded as a refusal, not retried
+        return None, d.get("model", A.model), int(d.get("usage", {}).get("input_tokens", 0))
     return {x["value"]: float(x["probability"]) for x in d["answers"][0]["probabilities"]}, d.get("model", A.model), int(d.get("usage", {}).get("input_tokens", 0))
 def ask(text, q, opts, defs=None):
     """One request. Returns (probabilities over opts, seconds, model id that answered, input tokens)."""
@@ -119,7 +121,8 @@ def run_set(s):
         try:
             p, dt, mid, tok = ask(it['text'], it['question'], opts, defs); pc = max(p, key=p.get) if p else None
             row = dict(id=it['id'], gold=it['gold'], pred=(defs.get(pc, pc) if defs else pc), kind=kind, sec=dt, model=mid, input_tokens=tok)
-            if kind in ('main', 'calib'): row['probs'] = p
+            if p is None: row['refusal'] = True
+            elif kind in ('main', 'calib'): row['probs'] = p
         except CapReached: raise
         except Exception as ex: row = dict(id=it['id'], gold=it['gold'], error=repr(ex)[:300], kind=kind)
         with lock: f.write(json.dumps(row) + "\n"); f.flush()
@@ -134,9 +137,9 @@ def run_set(s):
         if k not in best or 'error' in best[k]: best[k] = r
     with open(final, "w") as g:
         for r in best.values(): g.write(json.dumps(r) + "\n")
-    os.remove(part); ok = [r for r in best.values() if r['kind'] == 'main' and r.get('pred')]
+    os.remove(part); ok = [r for r in best.values() if r['kind'] == 'main' and 'error' not in r]     # a refusal counts as a wrong answer
     acc = sum(r['pred'] == r['gold'] for r in ok) / len(ok) if ok else float('nan')
-    log(f"DONE {A.name} {s}: acc={acc:.3f} n={len(ok)} err={sum(1 for r in best.values() if 'error' in r)} rows={len(best)} "
+    log(f"DONE {A.name} {s}: acc={acc:.3f} n={len(ok)} refusals={sum(1 for r in best.values() if r.get('refusal'))} err={sum(1 for r in best.values() if 'error' in r)} rows={len(best)} "
         f"{time.time()-t0:.0f}s | total calls {spent['calls']} tokens {spent['tok']} cost ${spent['tok']*A.usd_per_mtok/1e6:.3f}")
 
 log(f"start {A.name} model={A.model} sets={list(SETS)} cap=${A.cap_usd}")

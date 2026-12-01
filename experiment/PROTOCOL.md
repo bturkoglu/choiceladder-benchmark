@@ -158,3 +158,9 @@ The item sets were built at 16:15 +03 on 1 Dec 2026: 3,896 test items (500 per s
 calibration-fit items; arXiv-fresh holds 500 abstracts first submitted 24-30 Nov 2026 (29 records with a journal
 reference or DOI skipped). File hashes are in sets_meta.json. The lab machine is shared: its owner started other GPU work
 on it at 16:09, so the lab run waits until the machine is free again (A1: no other job during the run).
+
+Note (2026-12-01, 16:35 +03): gpt-6-luna returned a refusal instead of an answer for a few harmless BANKING77 items (6 of
+the first 1,550 requests), which the runner had treated as a failed request. Rule written at this point, after those
+refusals and the first hosted accuracy figures had been seen: a refusal is recorded as a refusal, counts as a wrong answer
+in accuracy, is left out of the calibration measures, and the refusal rate is reported per model and set. This follows the
+rule fixed in A2 for the generative arm (an invalid answer is wrong). The runner no longer retries refusals.
