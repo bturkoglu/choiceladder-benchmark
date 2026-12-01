@@ -138,3 +138,12 @@ scores are the same quantity; a self-check at model load compares both computati
 Addition (2026-12-01, still before any test item was sent to Gemini): the author supplied a paid-tier key (Tier 1) for the
 Gemini arm, so the run uses that key instead of the free tier and is not held to 50,000 tokens per minute. Nothing else
 changes. One call with a made-up sentence checked the key.
+
+Note to A3 (2026-12-01, before any test item was sent to OpenAI): the OpenAI Decisions API is added under A3.6. Model
+gpt-6-luna (the only model the endpoint supports; the model name returned with each response is logged) through
+POST /v1/decisions; same items and passes; options are sent as choices with the option name as value and no description,
+and in the label-name swap the neutral code is the value and the original name is the description. One call with a made-up
+sentence checked the key. Published price USD 0.10 per million input tokens; spend cap USD 2.
+Analysis rule fixed at the same time (no test prediction existed for any model): the hosted services return rounded
+probabilities that can be exactly zero, so for NLL every model's probabilities are clipped below at 0.0001 and renormalised;
+Brier score and ECE use the returned values unchanged.
