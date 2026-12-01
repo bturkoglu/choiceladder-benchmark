@@ -135,3 +135,6 @@ USD 0.10 per million input tokens; spend cap USD 2.
 Runner fix on the same day (no test prediction existed): the base-LLM label scoring now applies the output layer only at the
 option-token positions, because the full batch x length x vocabulary tensor did not fit in GPU memory for 77 options. The
 scores are the same quantity; a self-check at model load compares both computations and stops the run if they differ.
+Addition (2026-12-01, still before any test item was sent to Gemini): the author supplied a paid-tier key (Tier 1) for the
+Gemini arm, so the run uses that key instead of the free tier and is not held to 50,000 tokens per minute. Nothing else
+changes. One call with a made-up sentence checked the key.
