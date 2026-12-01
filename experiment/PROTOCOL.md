@@ -178,3 +178,5 @@ Note (2026-12-01, about 17:55 +03): Gemini Decision 1 rejects option names longe
 with made-up text). This affects only IntentGrasp items whose options are long sentences. For Gemini, such a name is now
 sent shortened (first 120 characters plus "...") while its full text stays in the option description; all other names
 are sent unchanged. Rejected requests are no longer retried. The rows already stored for the other sets are kept.
+Note to A4 (2026-12-01, 18:29 +03): Colab had no A100 free and assigned an NVIDIA L4, the second GPU named in v1.0
+("Hardware"). The run uses the L4; the GPU name is logged at the start of the run and reported with the latency results.
