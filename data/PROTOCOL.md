@@ -86,3 +86,10 @@ The user offered Gemini 4 Neon (subscription, Antigravity CLI `agy`) as a third 
   majority label (2 of 3 agree; studies with no majority on outcome or on role are left out and counted).
 - Reporting rule (adds to Amendment 2, does not replace it): the builder/independent gap is a headline result only if the
   bootstrap interval excludes zero for coder B, coder C and the majority label. Otherwise the paper calls it coder-dependent.
+Note to Amendments 2-3 (2026-12-01, 22:50, before any coder-B or coder-C label was analysed): coder B (GPT-6 Astra via the
+Codex subscription) hit the subscription usage limit twice and coded 37 of the 619 studies; finishing would take about six
+days, and AWS Bedrock is blocked by a budget stop. Coder B is therefore stopped at 37 studies. Coder C (Gemini 4 Neon) codes
+all 619 and becomes the complete second coder: the Amendment 2 analysis and reporting rule are applied to coder C in place
+of coder B (if C's bootstrap interval for the builder-minus-independent difference includes zero, the association is
+described as coder-dependent). Coder B's 37 labels are reported only as a three-coder agreement check on that subset; no
+majority-label analysis is run on the full frame.
