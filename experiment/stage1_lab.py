@@ -28,7 +28,10 @@ def strat(items, n=500, seed=SEED):
         if by[k]: out.append(by[k].pop())
         i += 1
     rng.shuffle(out); return out
-def ld(repo, *a, **k): return load_dataset(repo, *a, revision=PIN[repo], **k)
+def ld(repo, *a, **k):
+    # A1.2: load the pinned snapshot from the local cache (works offline); the revision is the SHA in PIN / pins.txt
+    from huggingface_hub import snapshot_download
+    return load_dataset(snapshot_download(repo, revision=PIN[repo], repo_type='dataset'), *a, **k)
 SETS = {}
 d = ld('PolyAI/banking77')['test']; names = [n.replace('_',' ') for n in d.features['label'].names]
 SETS['banking77'] = strat([dict(id=f'b{i}', text=r['text'], question=Q, options=names, gold=names[r['label']]) for i,r in enumerate(d)])
@@ -74,9 +77,8 @@ d = ld('PolyAI/banking77')['train']; CAL['banking77'] = strat([dict(id=f'bt{i}',
 d = ld('SetFit/sst5')['train']; CAL['sst5'] = strat([dict(id=f'st{i}', text=r['text'], question=Q, options=L5, gold=L5[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
 d = ld('google/boolq')['train']; CAL['boolq'] = strat([dict(id=f'qt{i}', text=r['passage'], question=r['question'].rstrip('?')+'?', options=['yes','no'], gold='yes' if r['answer'] else 'no') for i,r in enumerate(d)], n=300, seed=SEED+13)
 d = ld('fancyzhx/ag_news')['train'].select(range(20000)); CAL['agnews'] = strat([dict(id=f'at{i}', text=r['text'], question=Q, options=LA, gold=LA[r['label']]) for i,r in enumerate(d)], n=300, seed=SEED+13)
-LIMIT = int(os.environ.get('DM_LIMIT', '0'))   # smoke test only: first N items per set, no perms/swaps
-if LIMIT: SETS = {k: v[:LIMIT] for k, v in SETS.items()}
-if LIMIT: CAL = {k: v[:LIMIT] for k, v in CAL.items()}
+LIMIT = int(os.environ.get('DM_LIMIT', '0'))   # smoke test only: N TRAIN items of each Tier 1 set, every code path, no test item is touched
+if LIMIT: SETS = {k: v[:LIMIT] for k, v in CAL.items()}; CAL = {}
 TIER = {'banking77':1,'sst5':1,'boolq':1,'agnews':1,'wildframe':2,'intentgrasp':2,'brighter':2,'arxivfresh':2}
 json.dump(SETS, open(f'{OUT}/sets.json','w')); json.dump(CAL, open(f'{OUT}/calib_sets.json','w'))
 for k,v in SETS.items(): log('SET', k, len(v), 'labels', len(set(i['gold'] for i in v)))
@@ -108,12 +110,12 @@ def run_model(name, fn, sets=None, perms=True):
         for it in CAL.get(s, []):   # A2.2 calibration-fit pass (train items)
             try: p = fn(it['text'], it['question'], it['options']); rows.append(dict(id=it['id'], gold=it['gold'], pred=max(p, key=p.get) if p else None, probs=p, kind='calib'))
             except Exception as ex: rows.append(dict(id=it['id'], gold=it['gold'], error=repr(ex)[:200], kind='calib'))
-        if perms and not LIMIT:
+        if perms:
             for it in perm_subset(SETS[s]):
                 for sd in (1,2,3):
                     try: p = fn(it['text'], it['question'], permute(it['options'], sd)); rows.append(dict(id=it['id'], gold=it['gold'], pred=max(p, key=p.get), kind=f'perm{sd}'))
                     except Exception as ex: rows.append(dict(id=it['id'], error=repr(ex)[:200], kind=f'perm{sd}'))
-        if s in SWAP_SETS and not LIMIT:
+        if s in SWAP_SETS:
             for it in perm_subset(SETS[s]):
                 codes = {o: f'OPTION_{chr(65+i)}' for i,o in enumerate(it['options'])}; defs = {c: o for o,c in codes.items()}
                 try:

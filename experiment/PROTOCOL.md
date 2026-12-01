@@ -104,3 +104,24 @@ datasets, items, decision models and primary comparators are unchanged.
    a sensitivity result only.
 3. Hosted decision APIs (for example Gemini Decision 1, Jev, OpenAI Decisions API) may be added on the same saved items
    as an extra arm if the author obtains access; that needs its own dated amendment before any call is made.
+
+## Amendment A3 (2026-12-01, before any dataset item was sent to a hosted model)
+The author obtained API access to TypeSafe Jev on 1 Dec 2026, so the hosted arm announced in A2.3 is added.
+1. Model: Jev through the public API, versioned ID jev-1.14.0 (not the alias jev-latest); the model ID returned with
+   each response is logged. One call with a made-up sentence was made on 1 Dec to check access.
+2. Items and passes: exactly the items saved by the lab run (sets.json, calib_sets.json): main pass, three option
+   permutations on the same 250-item subsets, label-name swap on SST-5 and BRIGHTER, calibration-fit items. Same
+   instruction text; each option is passed with its own name as description (the call shape used for Kev).
+   The runner is first tried on a few train items (the lab smoke-test items), never on test items.
+3. Role in the analysis: Jev is closed. It has no same-backbone comparator and its training data is not declared, so
+   it is reported next to the open models as a reference point. The primary endpoint (open decision models minus their
+   base LLMs on Tier 2) is unchanged, and Tier 1 results for Jev carry no statement about training overlap.
+4. Latency: API round-trip time from the author's machine, main pass sent one request at a time. It is reported
+   separately and is not comparable with the local GPU latency.
+5. Spend cap: USD 2 at the published price of USD 0.042 per million input tokens; the runner stops at the cap.
+   Runner: experiment/stage1_api.py.
+6. Other hosted services (OpenAI Decisions API, Gemini Decision 1) may be added under the same rules, each with a dated
+   note here before its first call.
+7. Lab environment note: python3-dev was installed in the lab WSL on 1 Dec after the smoke test showed that Decider's
+   Triton kernels could not be compiled without Python.h and fell back to CPU code. Smoke mode of the lab runner now
+   uses train items only (calibration-fit items of Tier 1), so no test item is predicted before the real run.
