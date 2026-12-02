@@ -189,3 +189,16 @@ inspected. Several gold labels contradict the text, for example "What is the mel
 about other numbers" while "To ask about temperature" is an option. The primary endpoint stays as defined (all four Tier 2
 sets). A sensitivity result without IntentGrasp is added and marked post hoc in the paper, together with the share of
 IntentGrasp items on which all hosted services agree with each other and disagree with the gold label.
+
+Note (2026-12-02, about 15:30 +03, after the open-model run finished; the analysis script was written after the run's log
+lines with per-set accuracies had been seen): analysis details not spelled out above, fixed in experiment/analyze_stage1.py.
+1. Bootstrap: the four Tier 2 sets are fixed; items are resampled with replacement within each set, paired across the two
+   models compared, 2,000 resamples, seed 20261124; the interval is the 2.5th to 97.5th percentile of the resampled mean
+   over sets. The difference-in-differences uses the same resamples.
+2. Option-order flip: an item of the 250-item subset counts as flipped when the chosen option is not the same in the
+   dataset order (main pass) and all three permutations. Items with a refusal or error in any of the four passes are left out.
+3. ECE is top-label ECE (confidence = largest option probability). Temperature: one T per model on a log-spaced grid
+   (0.05 to 20, 301 points) minimising NLL on the calibration items, applied as p^(1/T) renormalised.
+4. Generative arm: compared with the scored readout of the same instruct model and with the decision model of that size.
+5. Deviation: the supervised reference (ModernBERT-large fine-tuned on Tier 1 train splits, "Models and comparators") was
+   not run; the paper says so. Latency was measured on the Colab L4 (A4 note), not on the lab machine.

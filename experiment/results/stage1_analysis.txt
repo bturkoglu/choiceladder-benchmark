@@ -1,0 +1,97 @@
+# main pass: accuracy / macro-F1 / NLL / Brier / ECE (as shipped)
+Beveridge-Large-C                  bankin=0.582 sst5=0.312 boolq=0.838 agnews=0.764 wildfr=0.716 intent=0.187 bright=0.576 arxivf=0.842 | T1 0.624 T2 0.580
+DeBERTa-v3-large NLI               bankin=0.460 sst5=0.394 boolq=0.524 agnews=0.776 wildfr=0.642 intent=0.179 bright=0.536 arxivf=0.710 | T1 0.538 T2 0.517
+Decider-2B                         bankin=0.794 sst5=0.476 boolq=0.842 agnews=0.872 wildfr=0.786 intent=0.101 bright=0.554 arxivf=0.926 | T1 0.746 T2 0.592
+Gemini Decision 1                  bankin=0.802 sst5=0.508 boolq=0.918 agnews=0.872 wildfr=0.802 intent=0.164 bright=0.766 arxivf=0.954 | T1 0.775 T2 0.672
+OpenAI Decisions (gpt-6-luna)      bankin=0.746 sst5=0.456 boolq=0.894 agnews=0.856 wildfr=0.726 intent=0.081 bright=0.760 arxivf=0.944 | T1 0.738 T2 0.628
+Jev (jev-1.14.0)                   bankin=0.776 sst5=0.528 boolq=0.930 agnews=0.878 wildfr=0.808 intent=0.078 bright=0.770 arxivf=0.954 | T1 0.778 T2 0.653
+Kev-0.8B                           bankin=0.804 sst5=0.440 boolq=0.804 agnews=0.890 wildfr=0.788 intent=0.162 bright=0.622 arxivf=0.872 | T1 0.735 T2 0.611
+Kev-4B                             bankin=0.836 sst5=0.506 boolq=0.892 agnews=0.906 wildfr=0.818 intent=0.093 bright=0.698 arxivf=0.928 | T1 0.785 T2 0.634
+Laya                               bankin=0.464 sst5=0.446 boolq=0.692 agnews=0.926 wildfr=0.738 intent=0.169 bright=0.610 arxivf=0.510 | T1 0.632 T2 0.507
+Qwen3.5-0.8B-Base                  bankin=0.014 sst5=0.358 boolq=0.684 agnews=0.468 wildfr=0.586 intent=0.146 bright=0.644 arxivf=0.808 | T1 0.381 T2 0.546
+Qwen3.5-0.8B                       bankin=0.190 sst5=0.298 boolq=0.720 agnews=0.714 wildfr=0.626 intent=0.093 bright=0.522 arxivf=0.622 | T1 0.480 T2 0.466
+Qwen3.5-0.8B (generation)          bankin=0.330 sst5=0.302 boolq=0.744 agnews=0.692 wildfr=0.666 intent=0.043 bright=0.600 arxivf=0.728 | T1 0.517 T2 0.509
+Qwen3.5-2B-Base                    bankin=0.108 sst5=0.372 boolq=0.768 agnews=0.300 wildfr=0.672 intent=0.086 bright=0.570 arxivf=0.698 | T1 0.387 T2 0.506
+Qwen3.5-2B                         bankin=0.378 sst5=0.328 boolq=0.790 agnews=0.592 wildfr=0.782 intent=0.083 bright=0.458 arxivf=0.518 | T1 0.522 T2 0.460
+Qwen3.5-2B (generation)            bankin=0.418 sst5=0.332 boolq=0.840 agnews=0.772 wildfr=0.772 intent=0.048 bright=0.618 arxivf=0.878 | T1 0.591 T2 0.579
+Qwen3.5-4B-Base                    bankin=0.156 sst5=0.394 boolq=0.866 agnews=0.250 wildfr=0.556 intent=0.093 bright=0.616 arxivf=0.698 | T1 0.416 T2 0.491
+Qwen3.5-4B                         bankin=0.646 sst5=0.408 boolq=0.872 agnews=0.428 wildfr=0.792 intent=0.073 bright=0.406 arxivf=0.636 | T1 0.589 T2 0.477
+Qwen3.5-4B (generation)            bankin=0.626 sst5=0.410 boolq=0.884 agnews=0.856 wildfr=0.832 intent=0.043 bright=0.728 arxivf=0.934 | T1 0.694 T2 0.634
+
+# PRIMARY: Tier 2 mean of (decision model - primary comparator), accuracy points, 95% bootstrap; SDI 2 points
+  Kev-0.8B           vs Qwen3.5-0.8B-Base      T2 [6.5, 4.2, 8.7]  (better by more than SDI);  without IntentGrasp (post hoc) [8.1, 5.5, 10.6];  T1 [35.4, 32.9, 37.8];  DiD [28.9, 25.7, 32.2]
+      per set {'banking77': 79.0, 'sst5': 8.2, 'boolq': 12.0, 'agnews': 42.2, 'wildframe': 20.2, 'intentgrasp': 1.5, 'brighter': -2.2, 'arxivfresh': 6.4}
+      secondary (T2): {'vs_instruct_scored': [14.5, 12.1, 16.8], 'vs_instruct_generation': [10.2, 7.8, 12.5], 'vs_jev114': [-4.2, -6.1, -2.2], 'vs_geminidec1': [-6.1, -8.2, -4.0], 'vs_gpt6luna': [-1.7, -3.7, 0.4]}
+  Kev-4B             vs Qwen3.5-4B-Base        T2 [14.4, 12.2, 16.6]  (better by more than SDI);  without IntentGrasp (post hoc) [19.1, 16.3, 21.9];  T1 [36.9, 34.5, 39.3];  DiD [22.5, 19.4, 25.8]
+      per set {'banking77': 68.0, 'sst5': 11.2, 'boolq': 2.6, 'agnews': 65.6, 'wildframe': 26.2, 'intentgrasp': 0.0, 'brighter': 8.2, 'arxivfresh': 23.0}
+      secondary (T2): {'vs_instruct_scored': [15.8, 13.8, 17.8], 'vs_instruct_generation': [0.0, -1.6, 1.7], 'vs_jev114': [-1.8, -3.5, -0.2], 'vs_geminidec1': [-3.7, -5.7, -1.9], 'vs_gpt6luna': [0.7, -1.2, 2.5]}
+  Decider-2B         vs Qwen3.5-2B-Base        T2 [8.5, 6.4, 10.7]  (better by more than SDI);  without IntentGrasp (post hoc) [10.9, 8.3, 13.3];  T1 [35.9, 33.4, 38.3];  DiD [27.4, 24.0, 30.6]
+      per set {'banking77': 68.6, 'sst5': 10.4, 'boolq': 7.4, 'agnews': 57.2, 'wildframe': 11.4, 'intentgrasp': 1.5, 'brighter': -1.6, 'arxivfresh': 22.8}
+      secondary (T2): {'vs_instruct_scored': [13.1, 10.8, 15.4], 'vs_instruct_generation': [1.3, -0.4, 3.1], 'vs_jev114': [-6.1, -8.0, -4.2], 'vs_geminidec1': [-8.0, -10.0, -5.9], 'vs_gpt6luna': [-3.6, -5.6, -1.6]}
+  Laya               vs DeBERTa-v3-large NLI   T2 [-1.0, -3.7, 1.5]  (no clear difference);  without IntentGrasp (post hoc) [-1.0, -4.1, 2.1];  T1 [9.3, 7.0, 11.8];  DiD [10.4, 6.7, 13.9]
+      per set {'banking77': 0.4, 'sst5': 5.2, 'boolq': 16.8, 'agnews': 15.0, 'wildframe': 9.6, 'intentgrasp': -1.0, 'brighter': 7.4, 'arxivfresh': -20.0}
+      secondary (T2): {'vs_jev114': [-14.6, -16.9, -12.3], 'vs_geminidec1': [-16.5, -18.9, -14.1], 'vs_gpt6luna': [-12.1, -14.4, -9.7]}
+  Beveridge-Large-C  vs DeBERTa-v3-large NLI   T2 [6.3, 3.8, 8.8]  (better by more than SDI);  without IntentGrasp (post hoc) [8.2, 5.3, 11.1];  T1 [8.5, 6.2, 10.9];  DiD [2.2, -1.4, 5.6]
+      per set {'banking77': 12.2, 'sst5': -8.2, 'boolq': 31.4, 'agnews': -1.2, 'wildframe': 7.4, 'intentgrasp': 0.8, 'brighter': 4.0, 'arxivfresh': 13.2}
+      secondary (T2): {'vs_jev114': [-7.2, -9.3, -5.1], 'vs_geminidec1': [-9.1, -11.4, -6.9], 'vs_gpt6luna': [-4.7, -6.9, -2.6]}
+
+# generative arm vs scored readout of the same instruct model (T2 mean, points)
+  Qwen3.5-0.8B (generation) minus Qwen3.5-0.8B: {'T2': [4.3, 2.8, 5.8], 'T1': [3.7, 2.0, 5.3]}
+  Qwen3.5-4B (generation) minus Qwen3.5-4B: {'T2': [15.7, 14.0, 17.6], 'T1': [10.5, 8.8, 12.3]}
+  Qwen3.5-2B (generation) minus Qwen3.5-2B: {'T2': [11.9, 9.9, 13.8], 'T1': [6.9, 5.0, 8.8]}
+
+# option-order flips (share of the 250 subset items whose choice differs across main order and 3 permutations)
+  Beveridge-Large-C                  flips mean 0.135  bankin=0.29 sst5=0.10 boolq=0.04 agnews=0.05 wildfr=0.11 intent=0.29 bright=0.11 arxivf=0.08 | swap {'sst5': {'changed': 0.112, 'acc_main': 0.288, 'acc_swap': 0.296, 'n': 250}, 'brighter': {'changed': 0.208, 'acc_main': 0.584, 'acc_swap': 0.692, 'n': 250}}
+  DeBERTa-v3-large NLI               flips mean 0.001  bankin=0.00 sst5=0.00 boolq=0.00 agnews=0.00 wildfr=0.00 intent=0.00 bright=0.00 arxivf=0.00 | swap {'sst5': {'changed': 0.0, 'acc_main': 0.384, 'acc_swap': 0.384, 'n': 250}, 'brighter': {'changed': 0.0, 'acc_main': 0.564, 'acc_swap': 0.564, 'n': 250}}
+  Decider-2B                         flips mean 0.122  bankin=0.20 sst5=0.18 boolq=0.04 agnews=0.06 wildfr=0.13 intent=0.25 bright=0.06 arxivf=0.06 | swap {'sst5': {'changed': 0.092, 'acc_main': 0.484, 'acc_swap': 0.504, 'n': 250}, 'brighter': {'changed': 0.048, 'acc_main': 0.588, 'acc_swap': 0.596, 'n': 250}}
+  Gemini Decision 1                  flips mean 0.000  bankin=0.00 sst5=0.00 boolq=0.00 agnews=0.00 wildfr=0.00 intent=0.00 bright=0.00 arxivf=0.00 | swap {'sst5': {'changed': 0.128, 'acc_main': 0.492, 'acc_swap': 0.532, 'n': 250}, 'brighter': {'changed': 0.096, 'acc_main': 0.788, 'acc_swap': 0.748, 'n': 250}}
+  OpenAI Decisions (gpt-6-luna)      flips mean 0.172  bankin=0.28 sst5=0.31 boolq=0.05 agnews=0.07 wildfr=0.18 intent=0.28 bright=0.18 arxivf=0.03 | swap {'sst5': {'changed': 0.1, 'acc_main': 0.464, 'acc_swap': 0.472, 'n': 250}, 'brighter': {'changed': 0.0913, 'acc_main': 0.7842, 'acc_swap': 0.7593, 'n': 241}}
+  Jev (jev-1.14.0)                   flips mean 0.068  bankin=0.12 sst5=0.12 boolq=0.02 agnews=0.02 wildfr=0.06 intent=0.10 bright=0.08 arxivf=0.02 | swap {'sst5': {'changed': 0.04, 'acc_main': 0.52, 'acc_swap': 0.528, 'n': 250}, 'brighter': {'changed': 0.048, 'acc_main': 0.772, 'acc_swap': 0.768, 'n': 250}}
+  Kev-0.8B                           flips mean 0.119  bankin=0.12 sst5=0.21 boolq=0.04 agnews=0.06 wildfr=0.04 intent=0.28 bright=0.11 arxivf=0.09 | swap {'sst5': {'changed': 0.088, 'acc_main': 0.424, 'acc_swap': 0.464, 'n': 250}, 'brighter': {'changed': 0.124, 'acc_main': 0.648, 'acc_swap': 0.66, 'n': 250}}
+  Kev-4B                             flips mean 0.100  bankin=0.14 sst5=0.19 boolq=0.02 agnews=0.02 wildfr=0.04 intent=0.28 bright=0.08 arxivf=0.02 | swap {'sst5': {'changed': 0.064, 'acc_main': 0.524, 'acc_swap': 0.528, 'n': 250}, 'brighter': {'changed': 0.072, 'acc_main': 0.712, 'acc_swap': 0.724, 'n': 250}}
+  Laya                               flips mean 0.264  bankin=0.71 sst5=0.48 boolq=0.01 agnews=0.01 wildfr=0.05 intent=0.51 bright=0.12 arxivf=0.22 | swap {'sst5': {'changed': 0.528, 'acc_main': 0.396, 'acc_swap': 0.288, 'n': 250}, 'brighter': {'changed': 0.168, 'acc_main': 0.648, 'acc_swap': 0.624, 'n': 250}}
+  Qwen3.5-0.8B-Base                  flips mean 0.361  bankin=0.98 sst5=0.14 boolq=0.34 agnews=0.22 wildfr=0.18 intent=0.47 bright=0.33 arxivf=0.23 | swap {'sst5': {'changed': 0.544, 'acc_main': 0.348, 'acc_swap': 0.34, 'n': 250}, 'brighter': {'changed': 0.304, 'acc_main': 0.68, 'acc_swap': 0.616, 'n': 250}}
+  Qwen3.5-0.8B                       flips mean 0.444  bankin=0.96 sst5=0.46 boolq=0.46 agnews=0.22 wildfr=0.16 intent=0.62 bright=0.22 arxivf=0.46 | swap {'sst5': {'changed': 0.612, 'acc_main': 0.28, 'acc_swap': 0.372, 'n': 250}, 'brighter': {'changed': 0.436, 'acc_main': 0.548, 'acc_swap': 0.58, 'n': 250}}
+  Qwen3.5-2B-Base                    flips mean 0.415  bankin=0.99 sst5=0.41 boolq=0.18 agnews=0.28 wildfr=0.30 intent=0.48 bright=0.36 arxivf=0.31 | swap {'sst5': {'changed': 0.516, 'acc_main': 0.356, 'acc_swap': 0.368, 'n': 250}, 'brighter': {'changed': 0.124, 'acc_main': 0.6, 'acc_swap': 0.632, 'n': 250}}
+  Qwen3.5-2B                         flips mean 0.327  bankin=0.70 sst5=0.29 boolq=0.05 agnews=0.38 wildfr=0.10 intent=0.59 bright=0.23 arxivf=0.28 | swap {'sst5': {'changed': 0.56, 'acc_main': 0.328, 'acc_swap': 0.392, 'n': 250}, 'brighter': {'changed': 0.436, 'acc_main': 0.46, 'acc_swap': 0.6, 'n': 250}}
+  Qwen3.5-4B-Base                    flips mean 0.219  bankin=0.47 sst5=0.13 boolq=0.07 agnews=0.01 wildfr=0.19 intent=0.34 bright=0.24 arxivf=0.30 | swap {'sst5': {'changed': 0.96, 'acc_main': 0.392, 'acc_swap': 0.384, 'n': 250}, 'brighter': {'changed': 0.196, 'acc_main': 0.66, 'acc_swap': 0.7, 'n': 250}}
+  Qwen3.5-4B                         flips mean 0.335  bankin=0.49 sst5=0.74 boolq=0.10 agnews=0.12 wildfr=0.32 intent=0.41 bright=0.21 arxivf=0.28 | swap {'sst5': {'changed': 0.412, 'acc_main': 0.424, 'acc_swap': 0.444, 'n': 250}, 'brighter': {'changed': 0.564, 'acc_main': 0.424, 'acc_swap': 0.728, 'n': 250}}
+
+# temperature scaling: T fitted on the 1,200 calibration items, applied to the test probabilities (T2 / all-set means)
+  Beveridge-Large-C                  T=1.49  T2 {'nll_before': 1.1744, 'nll_after': 1.0575, 'ece_before': 0.1625, 'ece_after': 0.1251}
+  DeBERTa-v3-large NLI               T=1.38  T2 {'nll_before': 1.591, 'nll_after': 1.3681, 'ece_before': 0.2186, 'ece_after': 0.1833}
+  Decider-2B                         T=0.71  T2 {'nll_before': 1.1402, 'nll_after': 1.3195, 'ece_before': 0.2118, 'ece_after': 0.2324}
+  Gemini Decision 1                  T=1.17  T2 {'nll_before': 0.9804, 'nll_after': 0.932, 'ece_before': 0.1746, 'ece_after': 0.185}
+  OpenAI Decisions (gpt-6-luna)      T=1.68  T2 {'nll_before': 1.7159, 'nll_after': 1.2041, 'ece_before': 0.2439, 'ece_after': 0.2008}
+  Jev (jev-1.14.0)                   T=1.52  T2 {'nll_before': 1.5718, 'nll_after': 1.1801, 'ece_before': 0.2159, 'ece_after': 0.1962}
+  Kev-0.8B                           T=0.85  T2 {'nll_before': 1.0033, 'nll_after': 1.0272, 'ece_before': 0.1423, 'ece_after': 0.1357}
+  Kev-4B                             T=0.80  T2 {'nll_before': 0.97, 'nll_after': 1.0293, 'ece_before': 0.1685, 'ece_after': 0.1673}
+  Laya                               T=1.58  T2 {'nll_before': 1.3163, 'nll_after': 1.1972, 'ece_before': 0.1857, 'ece_after': 0.1026}
+  Qwen3.5-0.8B-Base                  T=4.65  T2 {'nll_before': 1.1265, 'nll_after': 1.3613, 'ece_before': 0.1799, 'ece_after': 0.3002}
+  Qwen3.5-0.8B                       T=1.38  T2 {'nll_before': 1.2961, 'nll_after': 1.2695, 'ece_before': 0.1886, 'ece_after': 0.1659}
+  Qwen3.5-2B-Base                    T=2.56  T2 {'nll_before': 1.3061, 'nll_after': 1.3037, 'ece_before': 0.155, 'ece_after': 0.2121}
+  Qwen3.5-2B                         T=1.55  T2 {'nll_before': 1.3665, 'nll_after': 1.3226, 'ece_before': 0.1283, 'ece_after': 0.1387}
+  Qwen3.5-4B-Base                    T=2.88  T2 {'nll_before': 1.2879, 'nll_after': 1.272, 'ece_before': 0.1678, 'ece_after': 0.2227}
+  Qwen3.5-4B                         T=1.13  T2 {'nll_before': 1.3491, 'nll_after': 1.3167, 'ece_before': 0.2046, 'ece_after': 0.2002}
+
+# latency per decision (s), main pass; open models on one NVIDIA L4 at batch 1, hosted = API round trip from the author's machine
+  Beveridge-Large-C                  {'median': 0.0335, 'p95': 0.1363, 'n': 3896, 'banking77_median': 0.1356}
+  DeBERTa-v3-large NLI               {'median': 0.262, 'p95': 4.0505, 'n': 3896, 'banking77_median': 4.0411}
+  Decider-2B                         {'median': 0.0181, 'p95': 0.053, 'n': 3896, 'banking77_median': 0.0527}
+  Gemini Decision 1                  {'median': 0.2401, 'p95': 0.3416, 'n': 3895, 'banking77_median': 0.2624}
+  OpenAI Decisions (gpt-6-luna)      {'median': 0.3239, 'p95': 0.5255, 'n': 3896, 'banking77_median': 0.3362}
+  Jev (jev-1.14.0)                   {'median': 0.2112, 'p95': 0.3424, 'n': 3896, 'banking77_median': 0.2139}
+  Kev-0.8B                           {'median': 0.0304, 'p95': 0.0903, 'n': 3896, 'banking77_median': 0.0896}
+  Kev-4B                             {'median': 0.1056, 'p95': 0.3006, 'n': 3896, 'banking77_median': 0.2999}
+  Laya                               {'median': 0.0384, 'p95': 0.0457, 'n': 3896, 'banking77_median': 0.0455}
+  Qwen3.5-0.8B-Base                  {'median': 0.085, 'p95': 2.4423, 'n': 3896, 'banking77_median': 2.4365}
+  Qwen3.5-0.8B                       {'median': 0.0847, 'p95': 2.5169, 'n': 3896, 'banking77_median': 2.5073}
+  Qwen3.5-0.8B (generation)          {'median': 0.2201, 'p95': 0.5069, 'n': 3896, 'banking77_median': 0.3587}
+  Qwen3.5-2B-Base                    {'median': 0.0948, 'p95': 3.7439, 'n': 3896, 'banking77_median': 3.7319}
+  Qwen3.5-2B                         {'median': 0.0972, 'p95': 3.8493, 'n': 3896, 'banking77_median': 3.8406}
+  Qwen3.5-2B (generation)            {'median': 0.2332, 'p95': 0.534, 'n': 3896, 'banking77_median': 0.3743}
+  Qwen3.5-4B-Base                    {'median': 0.1362, 'p95': 8.1157, 'n': 3896, 'banking77_median': 8.0813}
+  Qwen3.5-4B                         {'median': 0.1273, 'p95': 8.3526, 'n': 3896, 'banking77_median': 8.3348}
+  Qwen3.5-4B (generation)            {'median': 0.3051, 'p95': 0.6912, 'n': 3896, 'banking77_median': 0.4325}
+
+# IntentGrasp (post hoc): {'n': 396, 'hosted_all_agree': 257, 'hosted_agree_and_differ_from_gold': 246, 'share_agree_differ': 0.621, 'chance': 0.1747, 'best_arm': ['beveridge', 0.1869]}
