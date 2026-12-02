@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "PathoJev achieves the highest accuracy among evaluated models in each size group on all three WSI benchmarks. Mean accuracy reaches 77.2% at 9B and 78.1% at 27B, compared with 71.8% for SlideChat and 70.2% for WSI-LLaVA.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.40752",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.7,
+ "usage": {
+  "input_tokens": 29162,
+  "output_tokens": 3502,
+  "thinking_tokens": 3358,
+  "cache_read_tokens": 11636,
+  "total_tokens": 32664
+ }
+}

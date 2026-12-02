@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "11",
+ "outcome_quote": "RouteAlign leads all 27 configurations on both aggregate metrics (Figure 4). The strongest configuration, Decider-4B with ρ = 0, reaches 62.20% Dataset-Avg and 57.85% Sample-Avg.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.08162",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.8,
+ "usage": {
+  "input_tokens": 41481,
+  "output_tokens": 5119,
+  "thinking_tokens": 4988,
+  "cache_read_tokens": 0,
+  "total_tokens": 46600
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Averaged over six families of test sets, Perplexity v1.2 with one question per passage reaches an nDCG@10 of 0.540 (ranking quality, 0 to 1), as do Voyage Rerank 3 and Cohere Rerank 4 Pro.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.35121",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 56.2,
+ "usage": {
+  "input_tokens": 61621,
+  "output_tokens": 4418,
+  "thinking_tokens": 4286,
+  "cache_read_tokens": 11630,
+  "total_tokens": 66039
+ }
+}

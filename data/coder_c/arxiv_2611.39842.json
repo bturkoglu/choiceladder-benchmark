@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Osler-9B ranks first of all 14 models overall (78.0% macro accuracy), beating both the 3× larger pplx-27B by +2.0 points and the slightly larger elephant-1 by +5.4 points.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.39842",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.0,
+ "usage": {
+  "input_tokens": 20579,
+  "output_tokens": 2961,
+  "thinking_tokens": 2833,
+  "cache_read_tokens": 11630,
+  "total_tokens": 23540
+ }
+}

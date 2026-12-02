@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Bespoke-Nimble-9B reaches 70.57%; its 2.56-point lead over the 9B rotation average is an observed system difference, not an isolated estimate of the effect of fine-tuning.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.00831",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.0,
+ "usage": {
+  "input_tokens": 38255,
+  "output_tokens": 3675,
+  "thinking_tokens": 3552,
+  "cache_read_tokens": 0,
+  "total_tokens": 41930
+ }
+}

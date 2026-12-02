@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "With J EV, the chosen combination lost 2.2 points and failed the non-inferiority test. With AGENT D ECISION -4B in place of J EV, it passed at 81.1% lower cost on 500 new tasks.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.21412",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 58.5,
+ "usage": {
+  "input_tokens": 52576,
+  "output_tokens": 5183,
+  "thinking_tokens": 5062,
+  "cache_read_tokens": 0,
+  "total_tokens": 57759
+ }
+}

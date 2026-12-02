@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "outcome_vs_strongest_baseline": "tied",
+ "outcome_page": "13",
+ "outcome_quote": "Fusing the GraphSAGE probability with the System-One probability under Eq. (3) left discrim-\n              ination unchanged (AUROC 0.984; Figure 2, left)",
+ "confidence": "medium",
+ "key": "10.20944_preprints202611.1558.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 11.7
+}

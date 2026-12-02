@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "Perplexity's model was 8.1 points more accurate (6.1–10.1), OpenAI's API and OpenDecider were statistically tied, and the other three were 16 to 22 points behind",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_23293731",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.9,
+ "usage": {
+  "input_tokens": 12001,
+  "output_tokens": 3958,
+  "thinking_tokens": 3840,
+  "cache_read_tokens": 11631,
+  "total_tokens": 15959
+ }
+}

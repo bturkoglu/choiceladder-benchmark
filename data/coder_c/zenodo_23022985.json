@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "basal-1.0-4.5B reaches 0.884 on held-out Polish decisions against 0.780 for the commercial Jev API and 0.779 for the best of eleven open Jev-like systems",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_23022985",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.4,
+ "usage": {
+  "input_tokens": 48384,
+  "output_tokens": 3441,
+  "thinking_tokens": 3315,
+  "cache_read_tokens": 11631,
+  "total_tokens": 51825
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "Table 1: Zero-shot classification performance (%) using English label descriptions and a supervised fine-tuned PhoBERT baseline.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.31422",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 57.5,
+ "usage": {
+  "input_tokens": 31587,
+  "output_tokens": 5959,
+  "thinking_tokens": 5860,
+  "cache_read_tokens": 0,
+  "total_tokens": 37546
+ }
+}

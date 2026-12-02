@@ -1,0 +1,227 @@
+{
+ "agreement": {
+  "outcome_5": {
+   "kappa": 0.588,
+   "agree_pct": 69.6,
+   "n": 592
+  },
+  "outcome_3": {
+   "kappa": 0.595,
+   "agree_pct": 76.9,
+   "n": 592
+  },
+  "compared_vs_not": {
+   "kappa": 0.815,
+   "agree_pct": 96.1,
+   "n": 592
+  },
+  "own_model": {
+   "kappa": 0.855,
+   "agree_pct": 92.7,
+   "n": 592
+  },
+  "builder_vs_not": {
+   "kappa": 0.867,
+   "agree_pct": 93.8,
+   "n": 592
+  },
+  "baseline_class": {
+   "kappa": 0.744,
+   "agree_pct": 80.9,
+   "n": 592
+  }
+ },
+ "crosstab_outcome": {
+  "decision_model_better": {
+   "decision_model_better": 99,
+   "decision_model_worse": 0,
+   "mixed": 61,
+   "no_comparison": 6,
+   "tied": 8
+  },
+  "decision_model_worse": {
+   "decision_model_better": 0,
+   "decision_model_worse": 69,
+   "mixed": 48,
+   "no_comparison": 1,
+   "tied": 1
+  },
+  "mixed": {
+   "decision_model_better": 3,
+   "decision_model_worse": 8,
+   "mixed": 167,
+   "no_comparison": 7,
+   "tied": 10
+  },
+  "no_comparison": {
+   "decision_model_better": 0,
+   "decision_model_worse": 0,
+   "mixed": 7,
+   "no_comparison": 59,
+   "tied": 1
+  },
+  "tied": {
+   "decision_model_better": 1,
+   "decision_model_worse": 0,
+   "mixed": 17,
+   "no_comparison": 1,
+   "tied": 18
+  }
+ },
+ "opposite_labels": [],
+ "main": {
+  "A": {
+   "builder": {
+    "n": 226,
+    "better_pct": 26.5,
+    "worse_pct": 6.2
+   },
+   "independent": {
+    "n": 292,
+    "better_pct": 14.7,
+    "worse_pct": 21.6
+   },
+   "diff_better_pp": [
+    11.8,
+    5.2,
+    18.9
+   ],
+   "diff_worse_pp": [
+    -15.4,
+    -21.2,
+    -9.8
+   ]
+  },
+  "B": {
+   "builder": {
+    "n": 199,
+    "better_pct": 46.2,
+    "worse_pct": 13.6
+   },
+   "independent": {
+    "n": 326,
+    "better_pct": 25.2,
+    "worse_pct": 28.2
+   },
+   "diff_better_pp": [
+    21.0,
+    12.6,
+    29.0
+   ],
+   "diff_worse_pp": [
+    -14.6,
+    -21.5,
+    -7.7
+   ]
+  },
+  "A role + B outcome": {
+   "builder": {
+    "n": 230,
+    "better_pct": 43.0,
+    "worse_pct": 15.2
+   },
+   "independent": {
+    "n": 295,
+    "better_pct": 25.4,
+    "worse_pct": 28.5
+   },
+   "diff_better_pp": [
+    17.6,
+    9.6,
+    25.7
+   ],
+   "diff_worse_pp": [
+    -13.3,
+    -19.9,
+    -6.2
+   ]
+  },
+  "agreed (role and outcome)": {
+   "builder": {
+    "n": 122,
+    "better_pct": 42.6,
+    "worse_pct": 7.4
+   },
+   "independent": {
+    "n": 207,
+    "better_pct": 20.3,
+    "worse_pct": 27.1
+   },
+   "diff_better_pp": [
+    22.3,
+    12.1,
+    32.5
+   ],
+   "diff_worse_pp": [
+    -19.7,
+    -27.4,
+    -12.2
+   ]
+  }
+ },
+ "regression": {
+  "A": {
+   "better": [
+    2.22,
+    1.21,
+    4.07,
+    0.0102,
+    518
+   ],
+   "worse": [
+    0.29,
+    0.14,
+    0.59,
+    0.0008,
+    518
+   ]
+  },
+  "B": {
+   "better": [
+    3.09,
+    1.8,
+    5.28,
+    0.0,
+    525
+   ],
+   "worse": [
+    0.45,
+    0.26,
+    0.79,
+    0.0047,
+    525
+   ]
+  }
+ },
+ "quotes": {
+  "n": 536,
+  "exact": 290,
+  "pct": 54.1
+ },
+ "rule": "second-coder interval excludes zero",
+ "three_coder_subset": {
+  "n": 36,
+  "fleiss_outcome_5": 0.664,
+  "fleiss_outcome_3": 0.754,
+  "fleiss_builder": 0.914,
+  "all_three_agree_outcome": 23,
+  "pairwise_outcome": {
+   "A-B": {
+    "kappa": 0.63,
+    "agree_pct": 72.2,
+    "n": 36
+   },
+   "A-C": {
+    "kappa": 0.773,
+    "agree_pct": 83.3,
+    "n": 36
+   },
+   "B-C": {
+    "kappa": 0.598,
+    "agree_pct": 69.4,
+    "n": 36
+   }
+  }
+ },
+ "second_coder": "gemini-4-neon-medium (agy)"
+}

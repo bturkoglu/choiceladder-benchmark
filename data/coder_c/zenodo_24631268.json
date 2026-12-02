@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "Decider minus GPT-6 Luna: −2.01 points, 95% range −4.96 to +0.80; the pass mark was a lower end above −5.00.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_24631268",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.5,
+ "usage": {
+  "input_tokens": 29241,
+  "output_tokens": 3610,
+  "thinking_tokens": 3498,
+  "cache_read_tokens": 0,
+  "total_tokens": 32851
+ }
+}

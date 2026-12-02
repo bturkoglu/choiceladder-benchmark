@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "11",
+ "outcome_quote": "The 35B is significantly ahead of five open systems (Laya, kev 8B, reflex-4B, SemIf and jqv, the last two untrained) and behind the two frontier LLMs by 17.1 points.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.29052",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.7,
+ "usage": {
+  "input_tokens": 26368,
+  "output_tokens": 2790,
+  "thinking_tokens": 2667,
+  "cache_read_tokens": 11641,
+  "total_tokens": 29158
+ }
+}

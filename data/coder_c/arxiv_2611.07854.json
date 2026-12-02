@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On Decision Bench v4, it beats Jev 1.14 and our other models, is statistically tied with d3-turbo and GPT-6 Sol, and trails Claude Opus 5.5 by 1.6 points",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.07854",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.7,
+ "usage": {
+  "input_tokens": 56825,
+  "output_tokens": 4468,
+  "thinking_tokens": 4350,
+  "cache_read_tokens": 0,
+  "total_tokens": 61293
+ }
+}

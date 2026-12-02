@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "4",
+ "outcome_quote": "reaching 90.8% overall accuracy and achieving the highest Acc., WF1, and MCC in each guideline. Additionally, GDGraph+Jev achieves higher accuracy than both GDGraph+GPT-4o CoT (82.7%) and RAG+GPT-4o CoT (80.1%)",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.40327",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 23.9,
+ "usage": {
+  "input_tokens": 10210,
+  "output_tokens": 2381,
+  "thinking_tokens": 2245,
+  "cache_read_tokens": 11636,
+  "total_tokens": 12591
+ }
+}

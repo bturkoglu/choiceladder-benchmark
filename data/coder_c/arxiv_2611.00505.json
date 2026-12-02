@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "The strongest System-1 judges are viable replacements for a non-reasoning frontier judge on pairwise judgments, particularly when calibrated probabilities are needed, and with a reference generated once per prompt they approach a reasoning judge on correctness and best-of-K selection",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.00505",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.5,
+ "usage": {
+  "input_tokens": 56791,
+  "output_tokens": 3339,
+  "thinking_tokens": 3224,
+  "cache_read_tokens": 0,
+  "total_tokens": 60130
+ }
+}

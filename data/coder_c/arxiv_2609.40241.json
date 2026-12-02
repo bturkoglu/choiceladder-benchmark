@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Statistical significance tests further show that GPT-6-Sol significantly outperforms Decisions in all 12 settings and Jev in six settings after Holm–Bonferroni correction (Appendix C.2).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.40241",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.8,
+ "usage": {
+  "input_tokens": 42572,
+  "output_tokens": 2040,
+  "thinking_tokens": 1932,
+  "cache_read_tokens": 0,
+  "total_tokens": 44612
+ }
+}

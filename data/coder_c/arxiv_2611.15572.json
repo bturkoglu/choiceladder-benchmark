@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "11",
+ "outcome_quote": "On the 500-record Banking77 subset, gpt-4.1-mini scores .918. Paired over the same records, CAPS-Brier’s seed mean is +.014 [−.010, +.037] above it, within noise (per seed, +.008 to +.018).",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.15572",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 56.4,
+ "usage": {
+  "input_tokens": 63634,
+  "output_tokens": 5729,
+  "thinking_tokens": 5586,
+  "cache_read_tokens": 0,
+  "total_tokens": 69363
+ }
+}

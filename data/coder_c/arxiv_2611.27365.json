@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "As reported in Table 3, WePM achieves the highest average score of 61.11, slightly surpassing d3-mini-4.5B at 61.06.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.27365",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.0,
+ "usage": {
+  "input_tokens": 45618,
+  "output_tokens": 3016,
+  "thinking_tokens": 2903,
+  "cache_read_tokens": 0,
+  "total_tokens": 48634
+ }
+}

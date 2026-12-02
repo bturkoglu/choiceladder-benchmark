@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Across all 13 model–dataset settings, JSB consistently achieves the highest HarmBench ASR and StrongREJECT mean score.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.19971",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.5,
+ "usage": {
+  "input_tokens": 19934,
+  "output_tokens": 2099,
+  "thinking_tokens": 2004,
+  "cache_read_tokens": 11636,
+  "total_tokens": 22033
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "On the public test subset (135 decision points from 62 cases), Jev ranks fourth of five models by macro-F1 (0.461) but has the lowest observed multiclass Brier score (0.610)",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.24692",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.9,
+ "usage": {
+  "input_tokens": 17445,
+  "output_tokens": 4563,
+  "thinking_tokens": 4444,
+  "cache_read_tokens": 11641,
+  "total_tokens": 22008
+ }
+}

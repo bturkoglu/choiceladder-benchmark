@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "GPT medium achieves the highest overall accuracy, 97.1%, followed by Qwen3.8 medium at 96.5%, StartLux AutoThink at 95.9%, and StartLux Instant at 95.3% (Table 3).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.32368",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.4,
+ "usage": {
+  "input_tokens": 32505,
+  "output_tokens": 2825,
+  "thinking_tokens": 2699,
+  "cache_read_tokens": 0,
+  "total_tokens": 35330
+ }
+}

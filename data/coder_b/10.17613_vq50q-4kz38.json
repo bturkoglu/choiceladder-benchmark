@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "3",
+ "outcome_quote": "Small and Base beat it after Holm on test Brier and dSCE,\nand Nano on test dSCE only; Nano’s accuracy and Brier measure worse without surviving Holm.",
+ "confidence": "high",
+ "key": "10.17613_vq50q-4kz38",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 17.2
+}

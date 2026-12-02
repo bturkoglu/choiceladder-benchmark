@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "The static analyzer outperforms the decision models on the reconstructed set, and thresholds selected on the main benchmark do not close the gap.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.31421",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.4,
+ "usage": {
+  "input_tokens": 48274,
+  "output_tokens": 3645,
+  "thinking_tokens": 3547,
+  "cache_read_tokens": 0,
+  "total_tokens": 51919
+ }
+}

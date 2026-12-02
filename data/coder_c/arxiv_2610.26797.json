@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "14",
+ "outcome_quote": "The training target matters more than the backbone here: the frozen backbone trained on outcomes has a decision cost lower by 4.2 per 1,000 (0.9 to 7.6) than the LoRA student trained on the teacher.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.26797",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.3,
+ "usage": {
+  "input_tokens": 19554,
+  "output_tokens": 5124,
+  "thinking_tokens": 4999,
+  "cache_read_tokens": 11641,
+  "total_tokens": 24678
+ }
+}

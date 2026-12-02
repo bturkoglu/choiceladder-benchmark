@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "Jev has the highest mean accuracy among the four answerers at every tested budget from 0.5k to 16k tokens (Table 2).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.25768",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 86.7,
+ "usage": {
+  "input_tokens": 49005,
+  "output_tokens": 6272,
+  "thinking_tokens": 6169,
+  "cache_read_tokens": 0,
+  "total_tokens": 55277
+ }
+}

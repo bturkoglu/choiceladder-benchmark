@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Jev separates gold evidence best (Figure 3): AUC 0.942 overall against 0.900 for DeepSeek and 0.853 for gpt-4.1-mini, and 0.939 against 0.872 and 0.798 on LongMemEval-S, whose chat-turn records rarely repeat the question’s words.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.36059",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.3,
+ "usage": {
+  "input_tokens": 32705,
+  "output_tokens": 3907,
+  "thinking_tokens": 3750,
+  "cache_read_tokens": 0,
+  "total_tokens": 36612
+ }
+}

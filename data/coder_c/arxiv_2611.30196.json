@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "System-1 Laya-IsoToken alone (32.40% Micro F1) already surpasses standalone zero-shot Gemma-4-31B-it (30.93% Micro F1, p = 0.007) while running 1,190× faster and avoiding the standalone LLM’s 16.0% hallucinated/non-existent code rate.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.30196",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 60.1,
+ "usage": {
+  "input_tokens": 45235,
+  "output_tokens": 7385,
+  "thinking_tokens": 7228,
+  "cache_read_tokens": 0,
+  "total_tokens": 52620
+ }
+}

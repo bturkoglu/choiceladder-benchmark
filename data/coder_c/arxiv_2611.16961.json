@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "at λ = 0.5 Qwen3.8-27B gives up 0.029 of always thinking’s accuracy on MMLU-Pro for 38% fewer tokens, and 0.035 on AGIEval for 47% fewer.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.16961",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.4,
+ "usage": {
+  "input_tokens": 40745,
+  "output_tokens": 5897,
+  "thinking_tokens": 5769,
+  "cache_read_tokens": 0,
+  "total_tokens": 46642
+ }
+}

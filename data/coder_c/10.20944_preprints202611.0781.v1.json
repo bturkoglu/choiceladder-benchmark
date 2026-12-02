@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "19",
+ "outcome_quote": "This is a selected set of the areas where Vega leads, and the panel’s caption says so; Jev leads on most benchmarks run, particularly reranking and multi-step reasoning.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "10.20944_preprints202611.0781.v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.1,
+ "usage": {
+  "input_tokens": 42130,
+  "output_tokens": 4963,
+  "thinking_tokens": 4856,
+  "cache_read_tokens": 0,
+  "total_tokens": 47093
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "12",
+ "outcome_quote": "The LLM scored items more accurately than Jev (99.0% vs 94.4%; McNemar p < 0.001),",
+ "confidence": "high",
+ "key": "10.64898_2026.10.23.26366376",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 11.9
+}

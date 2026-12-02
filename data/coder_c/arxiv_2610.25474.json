@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "11",
+ "outcome_quote": "StartLux AutoThink, which already spends test-time compute on generated reasoning, offers a useful point of comparison. It is exactly correct on 25/47 puzzles at 25.6 seconds per puzzle, compared with 35/47 at 12.9 seconds for Instant with our search.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.25474",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 74.8,
+ "usage": {
+  "input_tokens": 34036,
+  "output_tokens": 7368,
+  "thinking_tokens": 7229,
+  "cache_read_tokens": 0,
+  "total_tokens": 41404
+ }
+}

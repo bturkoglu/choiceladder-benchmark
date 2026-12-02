@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "PremiseCheck matches holistic GPT-5.5 at about half the cost. With a medium-reasoning decomposer, it is within 0.3 of the reference or above it on all three parts of ReviewFact",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.21046",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.3,
+ "usage": {
+  "input_tokens": 48982,
+  "output_tokens": 5236,
+  "thinking_tokens": 5126,
+  "cache_read_tokens": 0,
+  "total_tokens": 54218
+ }
+}

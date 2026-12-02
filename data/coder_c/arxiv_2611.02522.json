@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "In the calibrated run the gate misses 51–70% of the plain note’s hijacks on the API-served models (87–97% on the NLI encoder and open-bosun) and 99–100% of the certain note’s (Table 4).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.02522",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 116.8,
+ "usage": {
+  "input_tokens": 38692,
+  "output_tokens": 14884,
+  "thinking_tokens": 14748,
+  "cache_read_tokens": 11636,
+  "total_tokens": 53576
+ }
+}

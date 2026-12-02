@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "At matched context, Jev selected as accurately as the gpt-4o-mini reranker (S4) at about a third of the latency, in one request per question.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.34227",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.6,
+ "usage": {
+  "input_tokens": 41202,
+  "output_tokens": 4403,
+  "thinking_tokens": 4299,
+  "cache_read_tokens": 0,
+  "total_tokens": 45605
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Accuracy and coherence rank the configurations differently (Table 2). Kev’s complement residual is 0.5055 versus Jev’s 0.0929; coarsening residuals are 0.3554 and 0.1751. Conversely, Jev’s Event/Choice gap exceeds Kev’s and Posttrained’s.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2609.37470",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.9,
+ "usage": {
+  "input_tokens": 52716,
+  "output_tokens": 5499,
+  "thinking_tokens": 5351,
+  "cache_read_tokens": 0,
+  "total_tokens": 58215
+ }
+}

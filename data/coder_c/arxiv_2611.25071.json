@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "And R1 still trails Laya, which routed 0.85 of the same 60 questions in E1 at about 0.3 s per question in E3.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.25071",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.9,
+ "usage": {
+  "input_tokens": 40922,
+  "output_tokens": 4722,
+  "thinking_tokens": 4614,
+  "cache_read_tokens": 0,
+  "total_tokens": 45644
+ }
+}

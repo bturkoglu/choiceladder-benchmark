@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "On the 224 requests accepted by both PPLX 27B and hosted Jev, both scored 224/224. Hosted Jev also accepted 80 additional cases and answered 77 correctly. Context coverage and accepted-case accuracy must be read together.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_23411129",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.8,
+ "usage": {
+  "input_tokens": 15124,
+  "output_tokens": 4284,
+  "thinking_tokens": 4155,
+  "cache_read_tokens": 11631,
+  "total_tokens": 19408
+ }
+}

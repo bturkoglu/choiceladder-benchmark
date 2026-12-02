@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "General LLMs restricted to the answer options do not close the gap on priority, although they come close to the hosted model on phishing (Table 9).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.11392",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 107.2,
+ "usage": {
+  "input_tokens": 43838,
+  "output_tokens": 11691,
+  "thinking_tokens": 11590,
+  "cache_read_tokens": 0,
+  "total_tokens": 55529
+ }
+}

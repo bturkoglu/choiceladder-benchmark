@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "8",
+ "outcome_quote": "LightDecision-1 27B consistently outperforms both open-weight and proprietary decision baselines across GameWorld and EmbodiedBench, and achieves highly competitive results on VL-RewardBench and visual knowledge tasks.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.37375",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 55.4,
+ "usage": {
+  "input_tokens": 32066,
+  "output_tokens": 6395,
+  "thinking_tokens": 6286,
+  "cache_read_tokens": 11630,
+  "total_tokens": 38461
+ }
+}

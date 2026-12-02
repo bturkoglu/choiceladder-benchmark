@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Its hit rate at ten wells is 0.424, against 0.231 for zero-shot ESM-2, 0.167 for ESM-1v and 0.128 for random selection, so the same ten wells hold 1.8×, 2.5× and 3.3× as many beneficial edits.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.05396",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.3,
+ "usage": {
+  "input_tokens": 32510,
+  "output_tokens": 2937,
+  "thinking_tokens": 2784,
+  "cache_read_tokens": 0,
+  "total_tokens": 35447
+ }
+}

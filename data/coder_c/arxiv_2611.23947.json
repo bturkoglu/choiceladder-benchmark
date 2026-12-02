@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Furthermore, at the measured proposal quality of the local model, intermediate decision gating improves discovery for smaller, error-prone models on small networks, yields no coverage gain at scale, and delays complete coverage for frontier models.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.23947",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 135.1,
+ "usage": {
+  "input_tokens": 12478,
+  "output_tokens": 2728,
+  "thinking_tokens": 2619,
+  "cache_read_tokens": 11636,
+  "total_tokens": 15206
+ }
+}

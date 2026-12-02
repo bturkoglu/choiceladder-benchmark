@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Jev outperforms the evaluated smaller Qwen configurations across the six task scores and is competitive with the larger Qwen models, while remaining below the high, broad accuracy of the GPT baselines.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.06354",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.7,
+ "usage": {
+  "input_tokens": 62606,
+  "output_tokens": 2995,
+  "thinking_tokens": 2888,
+  "cache_read_tokens": 0,
+  "total_tokens": 65601
+ }
+}

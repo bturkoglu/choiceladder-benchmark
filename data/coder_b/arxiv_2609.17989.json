@@ -1,0 +1,11 @@
+{
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "9",
+ "outcome_quote": "Prompt-level mitigation removes the baseline sponsorship bias in both models, but aligns the sponsorship\npenalty with consumer delegation only in Gemini 3.1 Pro (Table 9; Table W8; Table W24).",
+ "confidence": "medium",
+ "key": "arxiv_2609.17989",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 13.9
+}

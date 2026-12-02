@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "2",
+ "outcome_quote": "In this form, it was less accurate than flagship\n     LLMs across all tasks, but was more accurate than some smaller LLMs.",
+ "confidence": "high",
+ "key": "10.64898_2026.10.09.26365130",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 13.3
+}

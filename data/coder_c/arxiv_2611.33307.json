@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "Tuning instead unlocks confidence: untuned Gemma 4 is nearly language-invariant (∆Conf = +0.2; Gap +3.0, non-English ECE 17.1%), whereas plain cross-entropy lowers Gap to +1.1 to +2.1 and ECE to about 10%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.33307",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.6,
+ "usage": {
+  "input_tokens": 63385,
+  "output_tokens": 5290,
+  "thinking_tokens": 5151,
+  "cache_read_tokens": 0,
+  "total_tokens": 68675
+ }
+}

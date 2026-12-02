@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "DMReranker leads by a wide margin on Audience, Format, Length and Source WISE. GPT-4o leads on Keyword and Language WISE and on SICR overall.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.03179",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.8,
+ "usage": {
+  "input_tokens": 29771,
+  "output_tokens": 3844,
+  "thinking_tokens": 3743,
+  "cache_read_tokens": 0,
+  "total_tokens": 33615
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "8",
+ "outcome_quote": "At the default six-block budget, full FastJEV lowers total peak GPU memory in six of the 18 comparisons. It is faster than Original on POPE at all three model scales and slower on the other five datasets.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.11379",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 57.5,
+ "usage": {
+  "input_tokens": 35575,
+  "output_tokens": 5271,
+  "thinking_tokens": 5156,
+  "cache_read_tokens": 0,
+  "total_tokens": 40846
+ }
+}

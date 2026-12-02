@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "8",
+ "outcome_quote": "Pro-35B-A3B achieves 26% lower mean latency than UI-Venus-2-9B [30], with 83.77% mean accuracy versus 84.96%. Both reach 72.04% on ScreenSpot Pro.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.30235",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.1,
+ "usage": {
+  "input_tokens": 44440,
+  "output_tokens": 4436,
+  "thinking_tokens": 4304,
+  "cache_read_tokens": 0,
+  "total_tokens": 48876
+ }
+}

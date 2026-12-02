@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "2",
+ "outcome_quote": "the positive-role micro-averaged F1 score (the precision–recall harmonic mean) is 96.59% for Jev, 95.27% for Clef and 90.36% for ChemBERT.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "10.26434_chemrxiv.15011703_v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.5,
+ "usage": {
+  "input_tokens": 30445,
+  "output_tokens": 5069,
+  "thinking_tokens": 4942,
+  "cache_read_tokens": 0,
+  "total_tokens": 35514
+ }
+}

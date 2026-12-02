@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Forty examples improve Jev by 18.62 percentage points, but leave a 41.53-point gap to RF. Macro-F1 preserves the ordering among RF, ET, and the two Jev configurations.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.00376",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 23.9,
+ "usage": {
+  "input_tokens": 22657,
+  "output_tokens": 2547,
+  "thinking_tokens": 2423,
+  "cache_read_tokens": 0,
+  "total_tokens": 25204
+ }
+}

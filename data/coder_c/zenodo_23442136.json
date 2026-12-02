@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "两者最终都远高于本文其他所有 run：MATH-500 上 87.2% 和 84.6%，AIME24 上 30.6% 和 30.4%。",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23442136",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 80.1,
+ "usage": {
+  "input_tokens": 24327,
+  "output_tokens": 8908,
+  "thinking_tokens": 8786,
+  "cache_read_tokens": 0,
+  "total_tokens": 33235
+ }
+}

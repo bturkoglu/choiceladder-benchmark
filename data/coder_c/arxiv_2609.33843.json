@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "12",
+ "outcome_quote": "Under matched training the run still measures the encoder-capacity gap cleanly, 0.23 accuracy (paired ∆ = −0.2245, p ≤ 2×10−4 ) between ModernBERT-base and the large-encoder specialists.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2609.33843",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.0,
+ "usage": {
+  "input_tokens": 32763,
+  "output_tokens": 4259,
+  "thinking_tokens": 4129,
+  "cache_read_tokens": 11824,
+  "total_tokens": 37022
+ }
+}

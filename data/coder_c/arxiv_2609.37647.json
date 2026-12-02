@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Jev scores higher than Qwen3.8-27B on 27 datasets and lower on 9, with one tie; 11 of Jev’s leads have non-overlapping 95% bootstrap intervals, none of Qwen’s does.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2609.37647",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.8,
+ "usage": {
+  "input_tokens": 46448,
+  "output_tokens": 3317,
+  "thinking_tokens": 3186,
+  "cache_read_tokens": 0,
+  "total_tokens": 49765
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "On the same backbone, decision fine-tuning never makes the better reranker: plain reranker fine-tuning wins by 5 to 29 points nDCG@10 from 0.6B to 9B, and the two tie at 27B.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.32318",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.0,
+ "usage": {
+  "input_tokens": 33541,
+  "output_tokens": 2812,
+  "thinking_tokens": 2679,
+  "cache_read_tokens": 0,
+  "total_tokens": 36353
+ }
+}

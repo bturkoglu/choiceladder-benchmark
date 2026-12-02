@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "With task labels, a fine-tuned DeBERTa-v3-large has the highest observed accuracy on every labeled benchmark but one.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.00346",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.7,
+ "usage": {
+  "input_tokens": 61118,
+  "output_tokens": 3121,
+  "thinking_tokens": 3018,
+  "cache_read_tokens": 0,
+  "total_tokens": 64239
+ }
+}

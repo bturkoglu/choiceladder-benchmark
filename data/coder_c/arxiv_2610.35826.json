@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Jev 1.13 and Jev 1.14 retain 85.0% and 84.4%, respectively. Retention reaches 92.6% for DeepSeek-V4.1-Flash-1017, 96.1% for Claude Sonnet 5.5, 98.4% for GPT-6.1-sol, and 97.7% for Gemini 3.8 Flash.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.35826",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.5,
+ "usage": {
+  "input_tokens": 55895,
+  "output_tokens": 3848,
+  "thinking_tokens": 3678,
+  "cache_read_tokens": 0,
+  "total_tokens": 59743
+ }
+}

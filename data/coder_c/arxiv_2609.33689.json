@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Where its label efficiency exceeds that of a plain encoder (handover at 100–300 labels), Laya is the natural specialist to stand up quickly; otherwise a plain encoder performs as well or better, at approximately half the energy per decision.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2609.33689",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.8,
+ "usage": {
+  "input_tokens": 24288,
+  "output_tokens": 3297,
+  "thinking_tokens": 3173,
+  "cache_read_tokens": 11824,
+  "total_tokens": 27585
+ }
+}

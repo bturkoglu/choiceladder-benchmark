@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "At the same FPR, OLED localizes three additional failures within ±25 frames compared with DoReMi-GPT despite lower BA and recall, highlighting the distinction between failure coverage and temporal agreement.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.40847",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 50.7,
+ "usage": {
+  "input_tokens": 33723,
+  "output_tokens": 5769,
+  "thinking_tokens": 5664,
+  "cache_read_tokens": 11630,
+  "total_tokens": 39492
+ }
+}

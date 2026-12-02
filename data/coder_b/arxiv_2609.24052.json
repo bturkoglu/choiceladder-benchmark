@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "24",
+ "outcome_quote": "The first reaches an 𝐹1 of 0.967 against 0.908 for the\ntyped model, a paired difference of 0.059 with an interval of [0.030, 0.098] over 2,416 judgments, which is a material\nadvantage.",
+ "confidence": "high",
+ "key": "arxiv_2609.24052",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 10.5
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "At thresholds configured for Jev, Clef reached the labelled outcome on 92.3% of calls, Jev on 88.6% and Clef-flash on 82.1%; the 3.7 point difference between Clef and Jev is not statistically significant (95% interval −1.1 to +8.8).",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_24689564",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.2,
+ "usage": {
+  "input_tokens": 28526,
+  "output_tokens": 3709,
+  "thinking_tokens": 3565,
+  "cache_read_tokens": 0,
+  "total_tokens": 32235
+ }
+}

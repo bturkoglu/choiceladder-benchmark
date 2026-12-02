@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "outcome_page": "9",
+ "outcome_quote": "After\nfine-tuning on labelled admission data, pooled agreement increased to 0.735, with task-level values of 0.710–0.760, and the\nAUC pooled across all 600 cases increased from 0.733 to 0.810 (Fig. 3d).",
+ "confidence": "high",
+ "key": "10.21203_rs.3.rs-11605391_v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 13.9
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "tev1:4b alone: 83.3% (20/24) overall, 16.7% (1/6) radar false-positive rate. gemma4-26b alone (control): 95.8% (23/24) overall, 16.7% (1/6) radar false-positive rate (2.0 s median, 10.4 s p95). gemini-decision-1 alone: 95.8% (23/24) overall, 0.0% (0/6) false-positive rate.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_24547766",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.2,
+ "usage": {
+  "input_tokens": 7386,
+  "output_tokens": 3705,
+  "thinking_tokens": 3504,
+  "cache_read_tokens": 11638,
+  "total_tokens": 11091
+ }
+}

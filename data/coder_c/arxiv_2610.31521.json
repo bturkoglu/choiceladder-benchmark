@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "Jev-DLC reaches 44.83% on the full stream, a 5.39-point gain over Frozen and a 2.43-point higher accuracy than Recent-4. It has the highest point estimate among the reported external comparisons on Full and at each reported feedback depth.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.31521",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.5,
+ "usage": {
+  "input_tokens": 40659,
+  "output_tokens": 5168,
+  "thinking_tokens": 5032,
+  "cache_read_tokens": 0,
+  "total_tokens": 45827
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Small decision models achieve results comparable to a frontier LLM and policy-based systems in several cases, though not always within performance targets.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.01463",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.7,
+ "usage": {
+  "input_tokens": 19017,
+  "output_tokens": 2902,
+  "thinking_tokens": 2810,
+  "cache_read_tokens": 11636,
+  "total_tokens": 21919
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "The same VLM fine-tuned to write its point. Ours is more accurate for all twelve models, by 1.9 to 4.4 pp, with every 95% interval above zero (Tab. 2).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.38866",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.3,
+ "usage": {
+  "input_tokens": 66491,
+  "output_tokens": 3730,
+  "thinking_tokens": 3612,
+  "cache_read_tokens": 0,
+  "total_tokens": 70221
+ }
+}

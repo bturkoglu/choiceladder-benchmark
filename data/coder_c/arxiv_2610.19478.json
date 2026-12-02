@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Jev 1.13.0 reached 82.04% on the same descriptive mean. Agricultural adaptation narrowed the original generator’s 12.49-point gap to 6.60 points.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.19478",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 52.0,
+ "usage": {
+  "input_tokens": 33455,
+  "output_tokens": 4966,
+  "thinking_tokens": 4846,
+  "cache_read_tokens": 11636,
+  "total_tokens": 38421
+ }
+}

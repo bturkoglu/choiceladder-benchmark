@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "On SUM, SOMA exceeds AtU on Qwen3-8B (87% vs. 83%) and is one percentage point lower on R1-Distill-Llama-8B (70% vs. 71%), even though AtU trains a probe on SUM for each S2 model",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.26793",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 52.7,
+ "usage": {
+  "input_tokens": 26105,
+  "output_tokens": 5441,
+  "thinking_tokens": 5304,
+  "cache_read_tokens": 11641,
+  "total_tokens": 31546
+ }
+}

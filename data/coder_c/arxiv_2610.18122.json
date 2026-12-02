@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Compared with the LLM judges, the TDMs are more biased than those of 2026 and lie between the two of 2024 (Figure 1), and this order holds for the margins δ = 0.02 and 0.10 (Appendix F.2).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.18122",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.7,
+ "usage": {
+  "input_tokens": 54226,
+  "output_tokens": 3311,
+  "thinking_tokens": 3179,
+  "cache_read_tokens": 0,
+  "total_tokens": 57537
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Its ID-ness scores attain 0.91–0.99 AUROC on open-set evaluation over two datasets, exceeding symbolic confidence (0.38–0.96) in all four open-set settings",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.15742",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 54.8,
+ "usage": {
+  "input_tokens": 31966,
+  "output_tokens": 5397,
+  "thinking_tokens": 5277,
+  "cache_read_tokens": 0,
+  "total_tokens": 37363
+ }
+}

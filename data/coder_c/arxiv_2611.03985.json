@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "Every model whose val-B IC was clearly positive fell: the commercial models’ ICs roughly halved (d1-ultra’s from 0.097 to 0.039), and the generative LLM’s fell from 0.052 to 0.001 on its subsample.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.03985",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.5,
+ "usage": {
+  "input_tokens": 44090,
+  "output_tokens": 5230,
+  "thinking_tokens": 5096,
+  "cache_read_tokens": 11636,
+  "total_tokens": 49320
+ }
+}

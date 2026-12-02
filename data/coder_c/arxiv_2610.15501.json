@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Reasoning remains stronger on the new-schema test, motivating a confidence router for uncertain decisions.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.15501",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.4,
+ "usage": {
+  "input_tokens": 58390,
+  "output_tokens": 4549,
+  "thinking_tokens": 4461,
+  "cache_read_tokens": 0,
+  "total_tokens": 62939
+ }
+}

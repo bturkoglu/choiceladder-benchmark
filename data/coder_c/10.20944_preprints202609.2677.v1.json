@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "",
+ "outcome_quote": "",
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "key": "10.20944_preprints202609.2677.v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 13.3,
+ "usage": {
+  "input_tokens": 21409,
+  "output_tokens": 638,
+  "thinking_tokens": 573,
+  "cache_read_tokens": 0,
+  "total_tokens": 22047
+ }
+}

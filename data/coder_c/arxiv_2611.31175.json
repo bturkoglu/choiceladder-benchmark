@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "18",
+ "outcome_quote": "Needwise-HF ranks above Needwise-H and GPT-6 Sol on GL and Yelp under every rule, and below both on WANDS",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.31175",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 54.2,
+ "usage": {
+  "input_tokens": 51910,
+  "output_tokens": 5901,
+  "thinking_tokens": 5804,
+  "cache_read_tokens": 0,
+  "total_tokens": 57811
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Compared with LlamaRec, the strongest HR@1 baseline, DICE-I achieves absolute HR@1 gains of +6.14%, +2.00%, and +1.17% on Goodreads, LastFM, and Amazon Industrial, respectively.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.34124",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 29.2,
+ "usage": {
+  "input_tokens": 37239,
+  "output_tokens": 3102,
+  "thinking_tokens": 2973,
+  "cache_read_tokens": 0,
+  "total_tokens": 40341
+ }
+}

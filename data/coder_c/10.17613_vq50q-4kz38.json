@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "4",
+ "outcome_quote": "The second, a second read, supports the final Large over Laya-typed on test accuracy, Brier and dSCE, and Small and Base on test Brier and dSCE. On JevBench the smaller tiers trail Laya-typed, Large ties it",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "10.17613_vq50q-4kz38",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.8,
+ "usage": {
+  "input_tokens": 64942,
+  "output_tokens": 3292,
+  "thinking_tokens": 3170,
+  "cache_read_tokens": 0,
+  "total_tokens": 68234
+ }
+}

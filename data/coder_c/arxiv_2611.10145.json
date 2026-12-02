@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "Under a common development-fitted decision correction, the two 27B TrialJev models reach 80.99% and 81.88% accuracy, compared with 81.28% for the proprietary hosted Jev API; paired confidence intervals include zero.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.10145",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 77.5,
+ "usage": {
+  "input_tokens": 47623,
+  "output_tokens": 8119,
+  "thinking_tokens": 7991,
+  "cache_read_tokens": 11636,
+  "total_tokens": 55742
+ }
+}

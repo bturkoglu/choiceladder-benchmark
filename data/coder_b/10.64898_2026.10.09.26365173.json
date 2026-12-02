@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "3",
+ "outcome_quote": "Jev exceeded GPT-4o-mini by 0.025 (95% CI 0.010–0.040) and was 0.011 (0.005–0.019)\n     below Claude Opus 5.5; these results met criterion C2.",
+ "confidence": "high",
+ "key": "10.64898_2026.10.09.26365173",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 13.8
+}

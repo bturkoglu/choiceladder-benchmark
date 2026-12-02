@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "The two kinds of model fail in opposite directions. Most generative LLMs rarely abstain and often pick a wrong holding. Jev abstains often and picks a wrong holding least.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.29961",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.0,
+ "usage": {
+  "input_tokens": 30635,
+  "output_tokens": 4026,
+  "thinking_tokens": 3924,
+  "cache_read_tokens": 0,
+  "total_tokens": 34661
+ }
+}

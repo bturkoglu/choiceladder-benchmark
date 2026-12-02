@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "GLiDE V1.2 achieves a Full score of 71.52, ranking first of 225 models, 1.77 points ahead of Jeffan-31B",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.26509",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.9,
+ "usage": {
+  "input_tokens": 38159,
+  "output_tokens": 3961,
+  "thinking_tokens": 3847,
+  "cache_read_tokens": 0,
+  "total_tokens": 42120
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "The observed gap between Laya and Qwen3.8-27B was 3.5 percentage points in macro-F1 and five correctly classified admissions. Their accuracy difference was not significant (exact McNemar P = 0.50; Holm-adjusted P > 0.99).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "10.20944_preprints202611.0046.v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 66.1,
+ "usage": {
+  "input_tokens": 36940,
+  "output_tokens": 8098,
+  "thinking_tokens": 7967,
+  "cache_read_tokens": 0,
+  "total_tokens": 45038
+ }
+}

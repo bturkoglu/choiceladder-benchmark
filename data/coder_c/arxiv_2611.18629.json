@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Jev leads Overall, Composition, Reading, and Transfer; Lux remains 13.62 points behind it on Composition and 9.56 on Transfer.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.18629",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.8,
+ "usage": {
+  "input_tokens": 12091,
+  "output_tokens": 3289,
+  "thinking_tokens": 3183,
+  "cache_read_tokens": 11636,
+  "total_tokens": 15380
+ }
+}

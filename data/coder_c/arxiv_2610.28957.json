@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "The large coverage gains on QASPER are not accompanied by a clear improvement in answer scores. Jev full scan differs from dense retrieval by −0.011 in paired Answer Accuracy [−0.051, 0.030], and Clef full scan by 0.021 [−0.018, 0.062].",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.28957",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 53.1,
+ "usage": {
+  "input_tokens": 29497,
+  "output_tokens": 5305,
+  "thinking_tokens": 5154,
+  "cache_read_tokens": 0,
+  "total_tokens": 34802
+ }
+}

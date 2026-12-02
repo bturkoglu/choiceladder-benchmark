@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "On clinical decision-making tasks, RetiJev-9B significantly outperforms Qwen-27B and Jev 1.13 across Decision-Unseen (84.9% vs. 79.5% for both baselines) and Decision-Seen (83.9% vs. 77.8% and 77.4%), with improvements of 5.4–6.5 percentage points.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.30947",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.1,
+ "usage": {
+  "input_tokens": 45245,
+  "output_tokens": 4832,
+  "thinking_tokens": 4668,
+  "cache_read_tokens": 0,
+  "total_tokens": 50077
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "4",
+ "outcome_quote": "Topic is below the dedicated classifier of Table 2 because, at 512 tokens, the 12 Burmese option descriptions leave room for only about 550 characters of text.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23094627",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.6,
+ "usage": {
+  "input_tokens": 8331,
+  "output_tokens": 3700,
+  "thinking_tokens": 3586,
+  "cache_read_tokens": 11630,
+  "total_tokens": 12031
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "77-class intent classification (n=40, 4 draws): LLM 0.750–0.900 (the four are 0.750 / 0.900 / 0.875 / 0.875; median 0.875, mean 0.850), judge 0.225 (bit-identical across all 4);",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22901852",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.3,
+ "usage": {
+  "input_tokens": 59362,
+  "output_tokens": 3948,
+  "thinking_tokens": 3785,
+  "cache_read_tokens": 0,
+  "total_tokens": 63310
+ }
+}

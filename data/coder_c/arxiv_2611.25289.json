@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Of the best performing methods in Table 2, Jev 1.13.0 only wins on the top-label Brier score but no model-method combination beats Jev on classification performance and discrimination combined.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.25289",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.1,
+ "usage": {
+  "input_tokens": 47050,
+  "output_tokens": 3752,
+  "thinking_tokens": 3637,
+  "cache_read_tokens": 0,
+  "total_tokens": 50802
+ }
+}

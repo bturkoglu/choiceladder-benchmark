@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "On average over the five benchmarks, DeLoVi-S and DeLoVi-E outperform MERIT by 1.8% and 0.9%, respectively. DeLoVi-E is also 3.8× faster and 3.3× cheaper than MERIT on EgoLifeQA when both use the same LLM (Table 2).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.33368",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.1,
+ "usage": {
+  "input_tokens": 45338,
+  "output_tokens": 3860,
+  "thinking_tokens": 3717,
+  "cache_read_tokens": 0,
+  "total_tokens": 49198
+ }
+}

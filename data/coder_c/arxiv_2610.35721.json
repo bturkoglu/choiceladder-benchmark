@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "In batch mode, JEV and Qwen achieved similar macro-F1 scores on TrialGPT (0.652 vs. 0.660) and MIMIC-IV (0.807 vs. 0.814), whereas JEV substantially outperformed Qwen on MIMIC-III (0.768 vs. 0.534; ∆ = +0.234, 95% CI: 0.187–0.281).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.35721",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.3,
+ "usage": {
+  "input_tokens": 16440,
+  "output_tokens": 3399,
+  "thinking_tokens": 3224,
+  "cache_read_tokens": 11636,
+  "total_tokens": 19839
+ }
+}

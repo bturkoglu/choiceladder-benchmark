@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Claude Opus 5.5 is the most accurate model on every subset (macro-F1 0.890, 0.877, 0.770 against Jev's 0.783, 0.783, 0.640)",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.14112",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.7,
+ "usage": {
+  "input_tokens": 32312,
+  "output_tokens": 2475,
+  "thinking_tokens": 2339,
+  "cache_read_tokens": 0,
+  "total_tokens": 34787
+ }
+}

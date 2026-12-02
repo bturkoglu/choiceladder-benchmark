@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6-7",
+ "outcome_quote": "Compared with GPT-5.5 Routing, a general-purpose strong MLLM baseline, EditJev achieves higher aggregate scores on both benchmarks, improving from 4.380 to 4.592 on ImgEdit and from 7.920 to 8.255 on GEdit-En.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.32635",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 62.3,
+ "usage": {
+  "input_tokens": 27038,
+  "output_tokens": 7095,
+  "thinking_tokens": 6955,
+  "cache_read_tokens": 0,
+  "total_tokens": 34133
+ }
+}

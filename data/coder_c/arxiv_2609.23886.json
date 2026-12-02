@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "The honest summary of the trade is that a frontier model is a better judge and a worse component, and that a great many branches in real systems need a component.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.23886",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.8,
+ "usage": {
+  "input_tokens": 28653,
+  "output_tokens": 5238,
+  "thinking_tokens": 5140,
+  "cache_read_tokens": 0,
+  "total_tokens": 33891
+ }
+}

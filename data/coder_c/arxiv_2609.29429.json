@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "9",
+ "outcome_quote": "On StrongREJECT, the generic question agrees with human labels as well as the reference scorer and ranks responses better.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.29429",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 56.0,
+ "usage": {
+  "input_tokens": 56260,
+  "output_tokens": 6503,
+  "thinking_tokens": 6415,
+  "cache_read_tokens": 11824,
+  "total_tokens": 62763
+ }
+}

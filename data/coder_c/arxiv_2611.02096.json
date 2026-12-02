@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "EarthDial-4B, a remote-sensing model 5 times larger and 8.7 times slower, is 3.5 points more accurate.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.02096",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.0,
+ "usage": {
+  "input_tokens": 30054,
+  "output_tokens": 4903,
+  "thinking_tokens": 4801,
+  "cache_read_tokens": 0,
+  "total_tokens": 34957
+ }
+}

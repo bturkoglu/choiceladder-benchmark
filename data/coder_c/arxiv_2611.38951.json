@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "As shown in Table 3, task-specific fine-tuned encoders outperform both decision models on all three tasks for which they were trained, with accuracy gaps ranging from 5.2 to 14.2 percentage points.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.38951",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 24.9,
+ "usage": {
+  "input_tokens": 16304,
+  "output_tokens": 2428,
+  "thinking_tokens": 2307,
+  "cache_read_tokens": 11630,
+  "total_tokens": 18732
+ }
+}

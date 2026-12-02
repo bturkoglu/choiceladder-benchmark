@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "outcome_page": "7",
+ "outcome_quote": "Jev-Mem achieves\nthe highest overall LLM-as-a-Judge score of 0.777,\ncompared with 0.700 for the strongest baseline,\ncorresponding to an 11.0% relative improvement.",
+ "confidence": "high",
+ "key": "arxiv_2609.23986",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 11.4
+}

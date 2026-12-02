@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "14",
+ "outcome_quote": "A five-member MiniLM deep ensemble [23] trained on the same few examples shows mutual information falling with more data and stays cautious with one example (𝑝 max 0.43–0.54) where Jev, more accurate, is confident (0.83–0.90).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.01006",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 74.4,
+ "usage": {
+  "input_tokens": 38648,
+  "output_tokens": 8277,
+  "thinking_tokens": 8140,
+  "cache_read_tokens": 0,
+  "total_tokens": 46925
+ }
+}

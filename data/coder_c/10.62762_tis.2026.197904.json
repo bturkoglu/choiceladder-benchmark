@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "8",
+ "outcome_quote": "Accuracy and calibration are statistically indistinguishable, while the 1-pass classifier is 2.5× faster on GPU (mean over decision types; 2.0–3.0× per decision) because it needs one forward pass instead of K.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "10.62762_tis.2026.197904",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.1,
+ "usage": {
+  "input_tokens": 35993,
+  "output_tokens": 5857,
+  "thinking_tokens": 5735,
+  "cache_read_tokens": 0,
+  "total_tokens": 41850
+ }
+}

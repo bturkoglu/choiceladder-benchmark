@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "The frozen agent defeats a tuned utility-rule baseline in 17 of 24 side-swapped games (70.8%), issuing exclusively model-originated decisions with zero fallback invocations.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_23567322",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 18.6,
+ "usage": {
+  "input_tokens": 10645,
+  "output_tokens": 1671,
+  "thinking_tokens": 1558,
+  "cache_read_tokens": 11635,
+  "total_tokens": 12316
+ }
+}

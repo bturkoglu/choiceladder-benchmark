@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "GPT achieves a daily Rank IC of 0.0204 (𝑡 = 4.940), and DeepSeek reaches 0.0241 (𝑡 = 5.810). Jev and Qwen achieve Rank ICs of 0.0095 (𝑡 = 2.183) and 0.0130 (𝑡 = 3.046)",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23601426",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.5,
+ "usage": {
+  "input_tokens": 27971,
+  "output_tokens": 3154,
+  "thinking_tokens": 2994,
+  "cache_read_tokens": 11631,
+  "total_tokens": 31125
+ }
+}

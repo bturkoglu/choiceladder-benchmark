@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "On the 50 Quati test queries, reranking the top 1,000 BM25 candidates with Jev increased nDCG@10 from 0.3329 to 0.6331 (+90.2%) and MRR from 0.6852 to 0.9033 (+31.8%).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2610.23346",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 63.1,
+ "usage": {
+  "input_tokens": 15558,
+  "output_tokens": 7125,
+  "thinking_tokens": 6971,
+  "cache_read_tokens": 11641,
+  "total_tokens": 22683
+ }
+}

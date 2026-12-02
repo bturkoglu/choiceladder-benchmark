@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "11",
+ "outcome_quote": "The three leading systems are significantly better than either fine-tuned encoder on BRIGHTER, by 13 to 16 points, and significantly worse on GoEmotions, by 17 to 22 points",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.27721",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 77.4,
+ "usage": {
+  "input_tokens": 64096,
+  "output_tokens": 4141,
+  "thinking_tokens": 4025,
+  "cache_read_tokens": 0,
+  "total_tokens": 68237
+ }
+}

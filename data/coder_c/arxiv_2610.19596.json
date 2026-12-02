@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "Compared with same-model judging, which helps distinguish workflow benefits from judging overhead, JevCoder uses 9.1% fewer tokens with DeepSeek and 23.3% fewer with Qwen.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.19596",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.1,
+ "usage": {
+  "input_tokens": 43273,
+  "output_tokens": 3924,
+  "thinking_tokens": 3808,
+  "cache_read_tokens": 0,
+  "total_tokens": 47197
+ }
+}

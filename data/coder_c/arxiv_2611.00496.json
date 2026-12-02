@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Von flips 0.0% in every category and Jev 0.1–2.1%. gpt-oss-20B flips 2.5–6.4%, Clef-flash 3.2–7.0%, and Clef 5.4–9.5%.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.00496",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.0,
+ "usage": {
+  "input_tokens": 30729,
+  "output_tokens": 4333,
+  "thinking_tokens": 4203,
+  "cache_read_tokens": 11636,
+  "total_tokens": 35062
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "Laya is +21.1 points ahead of a TF-IDF logistic regression trained on the same rows at 5% of the rows, and +0.9 points ahead at 100% (interval -1.5 to +3.4, so no difference can be claimed there).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.16498",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.3,
+ "usage": {
+  "input_tokens": 23077,
+  "output_tokens": 3030,
+  "thinking_tokens": 2896,
+  "cache_read_tokens": 11636,
+  "total_tokens": 26107
+ }
+}

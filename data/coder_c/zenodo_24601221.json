@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "With labels, the fine-tuned 4B matches or beats the universal model everywhere except on the public knowledge benchmark",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_24601221",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 78.7,
+ "usage": {
+  "input_tokens": 37287,
+  "output_tokens": 9288,
+  "thinking_tokens": 9189,
+  "cache_read_tokens": 0,
+  "total_tokens": 46575
+ }
+}

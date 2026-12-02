@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "15",
+ "outcome_quote": "the target-specific distilled baseline matches or exceeds the learned-core route at comparable per-target scale under the preregistered utility test.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_22947926",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.9,
+ "usage": {
+  "input_tokens": 27833,
+  "output_tokens": 4479,
+  "thinking_tokens": 4378,
+  "cache_read_tokens": 11631,
+  "total_tokens": 32312
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Qwen’s code and character contracts yield different Native-correct populations; shared-correct comparisons preserve the Jev/Qwen domain reversal (Appendix D.1). Native ranks direct Qwen above Jev on arithmetic, while Serial reverses that ordering.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.16191",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.2,
+ "usage": {
+  "input_tokens": 47040,
+  "output_tokens": 3433,
+  "thinking_tokens": 3318,
+  "cache_read_tokens": 0,
+  "total_tokens": 50473
+ }
+}

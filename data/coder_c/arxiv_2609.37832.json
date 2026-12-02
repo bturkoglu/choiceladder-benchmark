@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "the joint scorer keeps a statistically significant edge on the short tier (0.861 vs. 0.500; paired CI [+0.167, +0.556]) and a directional, non-significant one on the hard tier (0.655 vs. 0.483, n=29)",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2609.37832",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 77.4,
+ "usage": {
+  "input_tokens": 24108,
+  "output_tokens": 8252,
+  "thinking_tokens": 8105,
+  "cache_read_tokens": 0,
+  "total_tokens": 32360
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "28",
+ "outcome_quote": "The release gains span +2.2 to +24.9 points and the offset gains of the regular releases +2.4 to +10.7 (Table 8).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.39674",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.4,
+ "usage": {
+  "input_tokens": 56569,
+  "output_tokens": 5214,
+  "thinking_tokens": 5101,
+  "cache_read_tokens": 0,
+  "total_tokens": 61783
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Its average accuracy reaches 75.6%, exceeding the runner-up, Gemini-3.5-Flash, by 13.3%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.24481",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 129.2,
+ "usage": {
+  "input_tokens": 38705,
+  "output_tokens": 2555,
+  "thinking_tokens": 2454,
+  "cache_read_tokens": 11636,
+  "total_tokens": 41260
+ }
+}

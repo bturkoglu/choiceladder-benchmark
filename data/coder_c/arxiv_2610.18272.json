@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "JevGPT also achieves the highest observed ranking quality on both metrics in Table 2. Relative to Pi-Serini, the strongest research baseline on this task, it uses substantially fewer System Two tokens and finishes sooner.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.18272",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.6,
+ "usage": {
+  "input_tokens": 29996,
+  "output_tokens": 2921,
+  "thinking_tokens": 2807,
+  "cache_read_tokens": 11636,
+  "total_tokens": 32917
+ }
+}

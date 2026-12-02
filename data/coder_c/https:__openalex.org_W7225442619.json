@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "when slot values are literal spans of the utterance, the tagger alone outperforms the whole pipeline with our proposers (F1 0.83–0.95 against 0.63–0.83), whereas the pipeline wins on multi-turn dialogue",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "https:__openalex.org_W7225442619",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 60.5,
+ "usage": {
+  "input_tokens": 54956,
+  "output_tokens": 4295,
+  "thinking_tokens": 4168,
+  "cache_read_tokens": 0,
+  "total_tokens": 59251
+ }
+}

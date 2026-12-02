@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "Errors fall by 28%: accuracy rises from 90.0% to 92.8%",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_23088659",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.4,
+ "usage": {
+  "input_tokens": 17393,
+  "output_tokens": 3064,
+  "thinking_tokens": 2969,
+  "cache_read_tokens": 0,
+  "total_tokens": 20457
+ }
+}

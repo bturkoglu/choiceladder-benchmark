@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "S100 fine-tuning improves Setwise LM’s accuracy on all five benchmarks. Overall accuracy rises from 32.25% to 85.17% on MetaTool and from 62.19% to 83.64% on BFCL. Trained pointwise methods also outperform untuned Pointwise Yes/No.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.20335",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 83.3,
+ "usage": {
+  "input_tokens": 35936,
+  "output_tokens": 6240,
+  "thinking_tokens": 6091,
+  "cache_read_tokens": 0,
+  "total_tokens": 42176
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "Laya-322M delivers 2.10× lower uncached single-stream latency (21.77 ms vs. 45.78 ms) with a 25× smaller memory footprint, whereas pinning static policy vectors in CLM-8B’s HBM VectorArena enables 6.64 ms/item batched throughput (150.6 QPS at B = 64)",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2609.33671",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 61.5,
+ "usage": {
+  "input_tokens": 32876,
+  "output_tokens": 6898,
+  "thinking_tokens": 6739,
+  "cache_read_tokens": 0,
+  "total_tokens": 39774
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "WinCLIP+ with one normal image and PatchCore with sixteen score above every Clef-flash readout (Table 12).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "arxiv_2611.21995",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.4,
+ "usage": {
+  "input_tokens": 31913,
+  "output_tokens": 2723,
+  "thinking_tokens": 2625,
+  "cache_read_tokens": 0,
+  "total_tokens": 34636
+ }
+}

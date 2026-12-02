@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "4",
+ "outcome_quote": "More notably, using overlap-selected passages and the original question combined with the sub-query, SOARS consistently outperforms RankGPT, the strongest LLM-based reranker, while requiring only 254 ms per query compared to 8.7 seconds.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.32917",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.8,
+ "usage": {
+  "input_tokens": 25417,
+  "output_tokens": 3351,
+  "thinking_tokens": 3229,
+  "cache_read_tokens": 0,
+  "total_tokens": 28768
+ }
+}

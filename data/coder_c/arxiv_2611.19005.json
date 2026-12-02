@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "The top-1 kNN candidate alone is right for 78.7%, 80.6%, 91.1% and 42.6% of queries (Table 3). Letting the model decide among the candidates is significantly better on 18 of 24 pairs and not significantly different on the rest.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "arxiv_2611.19005",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.7,
+ "usage": {
+  "input_tokens": 29220,
+  "output_tokens": 4880,
+  "thinking_tokens": 4738,
+  "cache_read_tokens": 0,
+  "total_tokens": 34100
+ }
+}

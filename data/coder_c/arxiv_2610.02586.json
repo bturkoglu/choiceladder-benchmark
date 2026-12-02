@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "Combined with §5.1, we do not find the typed interface to be better than this baseline on either property we measured: the two are comparable on label dependence and the typed models are worse on polarity.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.02586",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.5,
+ "usage": {
+  "input_tokens": 36781,
+  "output_tokens": 4662,
+  "thinking_tokens": 4545,
+  "cache_read_tokens": 0,
+  "total_tokens": 41443
+ }
+}

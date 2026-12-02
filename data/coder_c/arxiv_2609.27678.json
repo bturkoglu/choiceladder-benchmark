@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Jev achieves 77.38% baseline accuracy at $0.000228 per contract. All seven hosted language-model comparators have higher point estimates. Gemini-3.5-Flash gains 5.16 points (paired 95% interval: 3.49–6.98) at approximately six times the cost.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.27678",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.2,
+ "usage": {
+  "input_tokens": 46344,
+  "output_tokens": 4709,
+  "thinking_tokens": 4561,
+  "cache_read_tokens": 11824,
+  "total_tokens": 51053
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "the general model is twice as form-sensitive on the same four forms; the model trained for complement consistency disagrees on half to two thirds of items; the smaller open typed models and the untyped base on nearly every item.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "zenodo_23745356",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.9,
+ "usage": {
+  "input_tokens": 30754,
+  "output_tokens": 5089,
+  "thinking_tokens": 4974,
+  "cache_read_tokens": 0,
+  "total_tokens": 35843
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "13",
+ "outcome_quote": "On groundedness, dedicated checkers such as MiniCheck remain stronger, particularly on RAG-style claims.",
+ "confidence": "high",
+ "key": "10.62762_tis.2026.197904",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 17.3
+}

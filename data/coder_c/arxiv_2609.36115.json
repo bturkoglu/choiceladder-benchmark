@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Our Koa-decision single-token classifiers sit inside the frontier band on every set (within ∼1–2 points of the best model) and lead the smaller/deployable tier, at a fraction of the serving latency (Figure 2).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.36115",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.5,
+ "usage": {
+  "input_tokens": 37340,
+  "output_tokens": 4750,
+  "thinking_tokens": 4634,
+  "cache_read_tokens": 0,
+  "total_tokens": 42090
+ }
+}

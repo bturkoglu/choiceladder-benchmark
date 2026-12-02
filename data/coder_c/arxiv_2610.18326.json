@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "The 0.36-point gap over SFT has a 95% interval that includes zero, so we claim no accuracy advantage. The SFT median latency is 8.81 times that of Jev-Guard.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.18326",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.6,
+ "usage": {
+  "input_tokens": 39335,
+  "output_tokens": 4061,
+  "thinking_tokens": 3946,
+  "cache_read_tokens": 0,
+  "total_tokens": 43396
+ }
+}

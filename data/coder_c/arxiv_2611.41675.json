@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Before adaptation and with temperature calibration, yes. Once both members of a pair learn the same human choices, the gap largely closes, with the decision checkpoint ahead in six of 18 paired comparisons, the base in four and eight indistinguishable.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.41675",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.3,
+ "usage": {
+  "input_tokens": 24106,
+  "output_tokens": 4551,
+  "thinking_tokens": 4433,
+  "cache_read_tokens": 11630,
+  "total_tokens": 28657
+ }
+}

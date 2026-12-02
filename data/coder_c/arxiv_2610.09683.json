@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Laya-v3, trained on the task but no better than zero-shot Laya on this set, reaches 0.82 when half of its decisions are deferred, close to doomGemma (0.86)",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.09683",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.8,
+ "usage": {
+  "input_tokens": 29351,
+  "output_tokens": 4739,
+  "thinking_tokens": 4621,
+  "cache_read_tokens": 0,
+  "total_tokens": 34090
+ }
+}

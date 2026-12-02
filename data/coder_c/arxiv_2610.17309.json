@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "16",
+ "outcome_quote": "At the default confidence threshold of 0.9, both the 4B and 9B AutoThink models achieve 59.9% pair accuracy, while the 27B model reaches 86.9%, outperforming all evaluated reference systems, including GLM-5.3.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.17309",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.6,
+ "usage": {
+  "input_tokens": 37865,
+  "output_tokens": 3507,
+  "thinking_tokens": 3375,
+  "cache_read_tokens": 11636,
+  "total_tokens": 41372
+ }
+}

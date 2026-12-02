@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "Its differences with JEV-27B (−0.037 [−0.080, +0.013]), pplx-decider-27B (−0.033 [−0.070, +0.005]), Jev (−0.033 [−0.072, +0.006]) and JEV-9B (+0.026 [−0.015, +0.072]) all cover zero.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.38090",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 58.0,
+ "usage": {
+  "input_tokens": 14308,
+  "output_tokens": 7163,
+  "thinking_tokens": 6978,
+  "cache_read_tokens": 11636,
+  "total_tokens": 21471
+ }
+}

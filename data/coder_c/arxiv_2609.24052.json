@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "24",
+ "outcome_quote": "The first reaches an 𝐹1 of 0.967 against 0.908 for the typed model, a paired difference of 0.059 with an interval of [0.030, 0.098] over 2,416 judgments, which is a material advantage.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.24052",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.3,
+ "usage": {
+  "input_tokens": 52743,
+  "output_tokens": 4580,
+  "thinking_tokens": 4440,
+  "cache_read_tokens": 0,
+  "total_tokens": 57323
+ }
+}

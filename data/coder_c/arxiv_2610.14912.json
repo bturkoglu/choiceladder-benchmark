@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Under the default rounded readout every decision model is below it, and no interval contains zero. Jev 1.13 is the best decision model with 0.681, and its difference to the best generative cell is −0.13 [−0.21, −0.05].",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.14912",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.5,
+ "usage": {
+  "input_tokens": 60709,
+  "output_tokens": 4040,
+  "thinking_tokens": 3905,
+  "cache_read_tokens": 0,
+  "total_tokens": 64749
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "11",
+ "outcome_quote": "gemma4-31b agrees with the gold labels on 97.2%, +0.6 points (p=0.804) relative to the best fine-tuned model.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.13843",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.1,
+ "usage": {
+  "input_tokens": 36080,
+  "output_tokens": 3739,
+  "thinking_tokens": 3630,
+  "cache_read_tokens": 0,
+  "total_tokens": 39819
+ }
+}

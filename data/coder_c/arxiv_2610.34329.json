@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1-2",
+ "outcome_quote": "In continual adaptation S HIFT-J EV reaches 70.5% accuracy on Qwen3-0.6B, above replay, LwF, EWC and fine-tuning baselines in every seed, whereas on Qwen3-4B its conservative gate leaves it 0.4–1.4 points behind them.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.34329",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.6,
+ "usage": {
+  "input_tokens": 55138,
+  "output_tokens": 4353,
+  "thinking_tokens": 4214,
+  "cache_read_tokens": 0,
+  "total_tokens": 59491
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "As shown in Table 1, MedJev-4B is the most accurate model on all four benchmarks and the fastest on three of them and on average",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.20992",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.2,
+ "usage": {
+  "input_tokens": 27012,
+  "output_tokens": 2498,
+  "thinking_tokens": 2396,
+  "cache_read_tokens": 11636,
+  "total_tokens": 29510
+ }
+}

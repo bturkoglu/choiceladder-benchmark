@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "outcome_page": "2",
+ "outcome_quote": "Модель рішень меншого розміру після калібрування на кількох сотнях\nрозмічених записів помилялася рідше за всі варіанти генеративних LLM на\nкожному з трьох наборів",
+ "confidence": "high",
+ "key": "10.36074_grail-of-science.30.10.2026.080",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 15.8
+}

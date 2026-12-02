@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "The 4B model achieves a 90.02% unweighted average accuracy across seven evaluation suites, compared with 88.74% for Jev v1.13.0.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.22131",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.2,
+ "usage": {
+  "input_tokens": 19781,
+  "output_tokens": 3584,
+  "thinking_tokens": 3470,
+  "cache_read_tokens": 11641,
+  "total_tokens": 23365
+ }
+}

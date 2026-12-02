@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Local RadMatch achieves stronger agreement on clinically significant errors in both expert datasets and on total errors in the shared RadEvalExpert subset.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.27607",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.2,
+ "usage": {
+  "input_tokens": 37678,
+  "output_tokens": 2865,
+  "thinking_tokens": 2769,
+  "cache_read_tokens": 0,
+  "total_tokens": 40543
+ }
+}

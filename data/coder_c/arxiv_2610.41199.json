@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Both models outperformed reference-matched CLIP across all five applications, although their performance relative to the CLIP baseline using the full reference set varied.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "arxiv_2610.41199",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.4,
+ "usage": {
+  "input_tokens": 17020,
+  "output_tokens": 3168,
+  "thinking_tokens": 3073,
+  "cache_read_tokens": 11636,
+  "total_tokens": 20188
+ }
+}

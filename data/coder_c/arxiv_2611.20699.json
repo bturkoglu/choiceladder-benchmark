@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "11",
+ "outcome_quote": "Qwen3-Embedding probe S2 0.9956 [0.993, 0.997] 0.8678 93.62% 1.42% 0.0066",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "arxiv_2611.20699",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 74.3,
+ "usage": {
+  "input_tokens": 44149,
+  "output_tokens": 8582,
+  "thinking_tokens": 8458,
+  "cache_read_tokens": 0,
+  "total_tokens": 52731
+ }
+}

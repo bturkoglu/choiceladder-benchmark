@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "Gemini achieved higher overall F1 than JEV at every evaluated value of 𝑘. At 𝑘 = 1, for example, Gemini reached an F1 of 0.880, compared with 0.856 for JEV.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.01079",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.8,
+ "usage": {
+  "input_tokens": 29716,
+  "output_tokens": 3563,
+  "thinking_tokens": 3441,
+  "cache_read_tokens": 0,
+  "total_tokens": 33279
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "The LLM judge provides the strongest discrimination and overall probability estimates among the evaluated methods, but at substantially higher latency.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.20907",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.9,
+ "usage": {
+  "input_tokens": 9602,
+  "output_tokens": 2154,
+  "thinking_tokens": 2062,
+  "cache_read_tokens": 11641,
+  "total_tokens": 11756
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "19",
+ "outcome_quote": "The gains are narrower than the headline numbers suggest. The transfer to Banking77 is 3.0 points, the 18-point gap has overlapping confidence intervals, and neither intervention helps Jeva-4B or low-accuracy OpenDecisions queries.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.39947",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 50.3,
+ "usage": {
+  "input_tokens": 43628,
+  "output_tokens": 5506,
+  "thinking_tokens": 5385,
+  "cache_read_tokens": 0,
+  "total_tokens": 49134
+ }
+}

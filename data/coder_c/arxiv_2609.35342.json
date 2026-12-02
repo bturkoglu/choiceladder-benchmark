@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "4",
+ "outcome_quote": "While SemIf appears weaker in general, with an average OVL of 0.629, also Jev’s Choice answers show worse calibration than Noul and Score.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2609.35342",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.0,
+ "usage": {
+  "input_tokens": 24599,
+  "output_tokens": 2227,
+  "thinking_tokens": 2118,
+  "cache_read_tokens": 0,
+  "total_tokens": 26826
+ }
+}

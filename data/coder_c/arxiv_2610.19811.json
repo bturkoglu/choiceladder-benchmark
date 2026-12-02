@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "Fine-tuning does not universally dominate: Jev outperforms Kev-ft on WildGuardMix with a 96.8% utility at this budget, and the PCA-Ridge baseline remains competitive across several tasks.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "arxiv_2610.19811",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 84.5,
+ "usage": {
+  "input_tokens": 57055,
+  "output_tokens": 8819,
+  "thinking_tokens": 8708,
+  "cache_read_tokens": 0,
+  "total_tokens": 65874
+ }
+}

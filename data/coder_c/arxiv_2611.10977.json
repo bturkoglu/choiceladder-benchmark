@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "On API-Bank, performance gains are more limited, with DM-Call achieving competitive results while several baselines perform better on individual generators.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.10977",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.1,
+ "usage": {
+  "input_tokens": 10048,
+  "output_tokens": 2716,
+  "thinking_tokens": 2623,
+  "cache_read_tokens": 11636,
+  "total_tokens": 12764
+ }
+}

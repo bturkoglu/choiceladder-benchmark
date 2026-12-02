@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "13",
+ "outcome_quote": "s6-route, a second look read on 945 fresh requests, reads 0.8868 against 0.8169 for BM25 and 0.9048 for all-MiniLM-L6-v2, and passed, but falls to 0.2497 when the tool names are masked",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "zenodo_24420816",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.5,
+ "usage": {
+  "input_tokens": 32514,
+  "output_tokens": 5250,
+  "thinking_tokens": 5101,
+  "cache_read_tokens": 11631,
+  "total_tokens": 37764
+ }
+}

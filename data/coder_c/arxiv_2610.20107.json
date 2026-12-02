@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "At τ = 0.5 step success on Mind2Web websites unseen in training rises by 3.1 (4B) and 1.8 (8B) points, and the four GUIAct test sets lose 1.0 to 1.9 points.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.20107",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.2,
+ "usage": {
+  "input_tokens": 36221,
+  "output_tokens": 2947,
+  "thinking_tokens": 2824,
+  "cache_read_tokens": 0,
+  "total_tokens": 39168
+ }
+}

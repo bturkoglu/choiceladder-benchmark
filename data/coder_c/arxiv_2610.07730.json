@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "The commercial Jev API, the dashed line in Figure 1, is more accurate than every model that we trained (78.9% on all test items).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.07730",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.9,
+ "usage": {
+  "input_tokens": 62204,
+  "output_tokens": 5286,
+  "thinking_tokens": 5180,
+  "cache_read_tokens": 0,
+  "total_tokens": 67490
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Gleipnir 27B matches the strongest reasoning monitor at a fraction of its cost. It scores 0.951 Mean-OOD pAUROC@20 (95% bootstrap interval 0.941–0.960) and Claude Opus 4.6, the strongest monitor of Sinha et al., scores 0.942.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.35673",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 58.3,
+ "usage": {
+  "input_tokens": 50597,
+  "output_tokens": 6572,
+  "thinking_tokens": 6426,
+  "cache_read_tokens": 11630,
+  "total_tokens": 57169
+ }
+}

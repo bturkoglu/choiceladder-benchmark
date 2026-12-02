@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "These comparisons favor generative models for local assessment and decision models for candidate-answer priors.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.25361",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.3,
+ "usage": {
+  "input_tokens": 28545,
+  "output_tokens": 4450,
+  "thinking_tokens": 4366,
+  "cache_read_tokens": 0,
+  "total_tokens": 32995
+ }
+}

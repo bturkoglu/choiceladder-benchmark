@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "On Trek-Base, finetuned Qwen3.5-4B achieves the highest accuracy at 89.7%, followed by Trail at 86.2%. However, in Trek-Robust, the finetuned generator drops by 19.9 percentage points to 69.8%, while Trail drops by only 0.9 points, making 2.1× fewer errors.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.00610",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.3,
+ "usage": {
+  "input_tokens": 41451,
+  "output_tokens": 4624,
+  "thinking_tokens": 4475,
+  "cache_read_tokens": 0,
+  "total_tokens": 46075
+ }
+}

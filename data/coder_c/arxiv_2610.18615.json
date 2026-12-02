@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "VideoJev-4B is within 0.6 points of Qwen3.5-4B Thinking in mean score, while VideoJev-35B-A3B exceeds Qwen3.6-35B-A3B Thinking by 0.7 points.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.18615",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.7,
+ "usage": {
+  "input_tokens": 42285,
+  "output_tokens": 4211,
+  "thinking_tokens": 4084,
+  "cache_read_tokens": 0,
+  "total_tokens": 46496
+ }
+}

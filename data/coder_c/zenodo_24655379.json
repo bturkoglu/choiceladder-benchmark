@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "Table 4: Per-axis release rates on the battery (head=full vs the composed baseline vs the reference model). The head reads the hard axes fail-closed; note that no system reads all ten.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_24655379",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.4,
+ "usage": {
+  "input_tokens": 21261,
+  "output_tokens": 4979,
+  "thinking_tokens": 4868,
+  "cache_read_tokens": 0,
+  "total_tokens": 26240
+ }
+}

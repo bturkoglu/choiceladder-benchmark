@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "ASOM (F1 0.383) is above every audio-only classifier; only DeepSER, which adds two text streams over its own transcript, is ahead (+0.017); an earlier ASOM reader given a transcript as an extra input reaches 0.402.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.22401",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.5,
+ "usage": {
+  "input_tokens": 13315,
+  "output_tokens": 4558,
+  "thinking_tokens": 4424,
+  "cache_read_tokens": 11641,
+  "total_tokens": 17873
+ }
+}

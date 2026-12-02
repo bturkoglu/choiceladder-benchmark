@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "Against the budget-matched baseline, planning once is not signiﬁcantly diﬀerent on success (88.8% vs. 92.0%; paired diﬀerence −3.2 points, 95% CI −7.7 to +1.2)",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22904594",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.5,
+ "usage": {
+  "input_tokens": 24148,
+  "output_tokens": 4639,
+  "thinking_tokens": 4513,
+  "cache_read_tokens": 0,
+  "total_tokens": 28787
+ }
+}

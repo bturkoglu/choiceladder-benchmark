@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "With up to 2,048 thought tokens per question, the most accurate MLLMs pass the best System-1 models only slightly, and thinking raises the Brier score of most MLLMs.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.29773",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 63.9,
+ "usage": {
+  "input_tokens": 60035,
+  "output_tokens": 6899,
+  "thinking_tokens": 6790,
+  "cache_read_tokens": 0,
+  "total_tokens": 66934
+ }
+}

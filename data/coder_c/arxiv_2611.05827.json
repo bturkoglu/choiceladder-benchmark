@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Among general-purpose models (Table 2; Appendix D.2), Qwen3.8-27B leads with 82.80% DA and 71.88% VA.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.05827",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.7,
+ "usage": {
+  "input_tokens": 30604,
+  "output_tokens": 3044,
+  "thinking_tokens": 2930,
+  "cache_read_tokens": 0,
+  "total_tokens": 33648
+ }
+}

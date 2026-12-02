@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "35",
+ "outcome_quote": "On the topic schema FT is +4.6 points from the classifier (p=0.078); on the HR schema FT+HR is +0.7 (p=0.875).",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.26332",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.5,
+ "usage": {
+  "input_tokens": 54100,
+  "output_tokens": 4925,
+  "thinking_tokens": 4809,
+  "cache_read_tokens": 0,
+  "total_tokens": 59025
+ }
+}

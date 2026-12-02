@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "Our method matches SoG, the strongest of the three, although its LLM reads none of the relation lists and neighbor tables that SoG places in its prompt.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.37204",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.2,
+ "usage": {
+  "input_tokens": 24720,
+  "output_tokens": 5561,
+  "thinking_tokens": 5463,
+  "cache_read_tokens": 11630,
+  "total_tokens": 30281
+ }
+}

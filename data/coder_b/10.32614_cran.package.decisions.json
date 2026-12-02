@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "outcome_page": "",
+ "outcome_quote": "",
+ "confidence": "high",
+ "key": "10.32614_cran.package.decisions",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 13.6
+}

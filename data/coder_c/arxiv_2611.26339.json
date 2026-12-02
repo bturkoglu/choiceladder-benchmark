@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "34",
+ "outcome_quote": "Pooled over these tasks the TF-IDF classifiers score 89.9% [87.9-91.6] and fine-tuned Laya 84.2% [81.8-86.3] (77.5% for the compressed recipe ‘drop 6 layers + 6-bit + vocabulary’).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.26339",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.6,
+ "usage": {
+  "input_tokens": 54580,
+  "output_tokens": 2852,
+  "thinking_tokens": 2702,
+  "cache_read_tokens": 0,
+  "total_tokens": 57432
+ }
+}

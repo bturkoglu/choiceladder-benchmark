@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "On CIFAR-10.1, adapted 2B reaches 95.05 ± 0.13%, improving over frozen 2B’s 93.20% for every seed with paired intervals above zero. The source-task specialist ranking changes: DINOv2 reaches 93.75%.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2609.29283",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 2648.1,
+ "usage": {
+  "input_tokens": 35320,
+  "output_tokens": 11528,
+  "thinking_tokens": 11387,
+  "cache_read_tokens": 58298,
+  "total_tokens": 46848
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Our models consistently outperform the baselines, with the Qwen3.5-4B-based model performing best, by .10 on average over the best baseline (.690 vs. .587).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.21155",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.8,
+ "usage": {
+  "input_tokens": 34174,
+  "output_tokens": 2132,
+  "thinking_tokens": 2016,
+  "cache_read_tokens": 0,
+  "total_tokens": 36306
+ }
+}

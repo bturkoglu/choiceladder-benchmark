@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Gemma-4-31B has the highest available-task mean at 71.81 on the scale multiplied by 100. Jev 1.14.0 scores 69.24, above Jev 1.13.0’s 68.77 and 2.57 points below Gemma. Jev 1.14.0 ranks 6th among all 67 systems.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.10802",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.8,
+ "usage": {
+  "input_tokens": 34314,
+  "output_tokens": 2968,
+  "thinking_tokens": 2797,
+  "cache_read_tokens": 11636,
+  "total_tokens": 37282
+ }
+}

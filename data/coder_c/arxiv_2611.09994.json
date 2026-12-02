@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "However, performance remained strongly task-dependent, and no model family consistently outperformed the others. GPT-6.1 Sol achieved the highest mean macro-F1 on three tasks, whereas XGBoost and TabFM each achieved the highest mean on one task.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.09994",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.0,
+ "usage": {
+  "input_tokens": 28594,
+  "output_tokens": 5691,
+  "thinking_tokens": 5572,
+  "cache_read_tokens": 11636,
+  "total_tokens": 34285
+ }
+}

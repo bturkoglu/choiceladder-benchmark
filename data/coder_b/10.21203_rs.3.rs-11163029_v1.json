@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "outcome_page": "4",
+ "outcome_quote": "typic-bert is 13.2 points more accurate overall.",
+ "confidence": "high",
+ "key": "10.21203_rs.3.rs-11163029_v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 8.0
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Under Cautious, moving from native Luna Decisions to low-effort GPT-6 Luna (∼30 reported reasoning tokens) lifts poisoned accuracy from 38.54% to 95.83% (pooled ASR from 51.04% to 4.17%), while raising mean latency from 0.29 to 1.94 seconds.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.27679",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.8,
+ "usage": {
+  "input_tokens": 38749,
+  "output_tokens": 3172,
+  "thinking_tokens": 3021,
+  "cache_read_tokens": 0,
+  "total_tokens": 41921
+ }
+}

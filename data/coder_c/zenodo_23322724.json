@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "12",
+ "outcome_quote": "In the Vault, Jev made single decisions faster, at lower cost and with more agreement with the oracle than three low-cost reasoning models, and its answers were valid by construction. Its decisions did not keep a direction by themselves.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23322724",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.6,
+ "usage": {
+  "input_tokens": 26668,
+  "output_tokens": 3256,
+  "thinking_tokens": 3142,
+  "cache_read_tokens": 11631,
+  "total_tokens": 29924
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "In receive-antenna selection, Jev provided substantially lower response latency than the evaluated LLMs but could not match the decision quality of stronger numerical and LLM-based baselines.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.04345",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.2,
+ "usage": {
+  "input_tokens": 27888,
+  "output_tokens": 2845,
+  "thinking_tokens": 2745,
+  "cache_read_tokens": 0,
+  "total_tokens": 30733
+ }
+}

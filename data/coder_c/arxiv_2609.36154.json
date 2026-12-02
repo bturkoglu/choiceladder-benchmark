@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Jev R3 achieves macro-F1 0.0378 on WISDM, 0.1184 on UCI341, and 0.0893 on PAMAP2. The corresponding RF values are 0.7057, 0.8899, and 0.8041.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2609.36154",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.4,
+ "usage": {
+  "input_tokens": 40662,
+  "output_tokens": 2059,
+  "thinking_tokens": 1908,
+  "cache_read_tokens": 0,
+  "total_tokens": 42721
+ }
+}

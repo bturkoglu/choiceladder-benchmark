@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "",
+ "outcome_quote": "",
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "key": "zenodo_23897864",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 14.4,
+ "usage": {
+  "input_tokens": 12247,
+  "output_tokens": 990,
+  "thinking_tokens": 925,
+  "cache_read_tokens": 11630,
+  "total_tokens": 13237
+ }
+}

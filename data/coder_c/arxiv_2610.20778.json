@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "On standard benchmarks it beats a matched fine-tuned baseline on MultiRC and loses on RACE and BoolQ, and a zero-shot closed system beats every fine-tuned encoder",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.20778",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 50.2,
+ "usage": {
+  "input_tokens": 33241,
+  "output_tokens": 5431,
+  "thinking_tokens": 5328,
+  "cache_read_tokens": 11641,
+  "total_tokens": 38672
+ }
+}

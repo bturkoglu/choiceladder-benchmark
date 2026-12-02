@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Neither decision model is shown better than rule; both take a model call of hundreds of milliseconds per move against well under a millisecond, and, against the same opponents, the free search outplays them all by the full range.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.28713",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.6,
+ "usage": {
+  "input_tokens": 34763,
+  "output_tokens": 3540,
+  "thinking_tokens": 3423,
+  "cache_read_tokens": 0,
+  "total_tokens": 38303
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "The TDMs tested are neither uniformly better than their backbones nor uniquely fragile under shift; their lead over trained models depends on the task.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.26325",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.5,
+ "usage": {
+  "input_tokens": 52355,
+  "output_tokens": 4578,
+  "thinking_tokens": 4479,
+  "cache_read_tokens": 11636,
+  "total_tokens": 56933
+ }
+}

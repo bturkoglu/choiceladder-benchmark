@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "2",
+ "outcome_quote": "MedJev achieves strong performance on medical knowledge benchmarks and competitive risk discrimination for outcomes such as in-hospital mortality, while supervised models perform better on operational outcomes such as emergency department admission.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.36006",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.0,
+ "usage": {
+  "input_tokens": 40942,
+  "output_tokens": 4771,
+  "thinking_tokens": 4663,
+  "cache_read_tokens": 0,
+  "total_tokens": 45713
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "OmniMed-Jev cuts the error to 0.08, 0.01, 0.04 and 0.09 in the same four families, a reduction of 3× to 26×, and its reported probabilities sit close to the rate at which its decisions are actually correct.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.00381",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.5,
+ "usage": {
+  "input_tokens": 47025,
+  "output_tokens": 3339,
+  "thinking_tokens": 3198,
+  "cache_read_tokens": 0,
+  "total_tokens": 50364
+ }
+}

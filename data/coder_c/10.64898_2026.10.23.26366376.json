@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "12",
+ "outcome_quote": "The LLM scored items more accurately than Jev (99.0% vs 94.4%; McNemar p < 0.001), whereas Jev was about 40 times faster at one third of the cost.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "10.64898_2026.10.23.26366376",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 18.7,
+ "usage": {
+  "input_tokens": 26936,
+  "output_tokens": 1904,
+  "thinking_tokens": 1782,
+  "cache_read_tokens": 0,
+  "total_tokens": 28840
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "The BANKING77 classifier uses approximately 17.7 times fewer parameters than the nominal 7B reference, with accuracy 0.2266 percentage points lower.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.31104",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 90.0,
+ "usage": {
+  "input_tokens": 19778,
+  "output_tokens": 10795,
+  "thinking_tokens": 10688,
+  "cache_read_tokens": 0,
+  "total_tokens": 30573
+ }
+}

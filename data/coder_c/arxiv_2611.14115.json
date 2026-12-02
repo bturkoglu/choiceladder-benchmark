@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "For GPT-6 Astra in simulation, the GPT-6 Luna reviewer achieves the highest SSR, at 88.41%, with no observed harm, but it is too slow (Sec. 4.2).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.14115",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.4,
+ "usage": {
+  "input_tokens": 30390,
+  "output_tokens": 3937,
+  "thinking_tokens": 3822,
+  "cache_read_tokens": 11636,
+  "total_tokens": 34327
+ }
+}

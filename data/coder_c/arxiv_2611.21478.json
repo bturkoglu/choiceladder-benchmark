@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Jev and Qwen3.5-9B both recover 90% of gold exchanges within the top 50 (versus 30% for the BERT-based decision model Laya), yet at rank 1 Jev reaches 85% while Qwen3.5-9B drops to 40%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.21478",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.5,
+ "usage": {
+  "input_tokens": 14260,
+  "output_tokens": 4017,
+  "thinking_tokens": 3874,
+  "cache_read_tokens": 11636,
+  "total_tokens": 18277
+ }
+}

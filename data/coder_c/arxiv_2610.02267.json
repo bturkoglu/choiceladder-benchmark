@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "Once the pre-screen’s own tokens are counted, however, the cost falls by only 4.3% (Fig. 5). At τ =0.05 the two-tier system costs 4.7% more than the reviewer alone.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.02267",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 51.3,
+ "usage": {
+  "input_tokens": 29032,
+  "output_tokens": 4987,
+  "thinking_tokens": 4867,
+  "cache_read_tokens": 0,
+  "total_tokens": 34019
+ }
+}

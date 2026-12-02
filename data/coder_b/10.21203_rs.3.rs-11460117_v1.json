@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "tied",
+ "outcome_page": "9",
+ "outcome_quote": "Decision models were highly repeatable, yet a single added sentence could\n157 redirect them about as often as it redirected the LLM.",
+ "confidence": "medium",
+ "key": "10.21203_rs.3.rs-11460117_v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 17.3
+}

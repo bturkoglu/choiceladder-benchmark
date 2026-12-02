@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "9",
+ "outcome_quote": "Our reward is ahead on MATH500 (+1.30, 95% CI [−0.50, +3.10], 𝑝 = 0.16), which is within evaluation noise for one seed, so we make no claim about which of the two trains a better policy.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.25135",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 79.1,
+ "usage": {
+  "input_tokens": 36685,
+  "output_tokens": 6909,
+  "thinking_tokens": 6773,
+  "cache_read_tokens": 0,
+  "total_tokens": 43594
+ }
+}

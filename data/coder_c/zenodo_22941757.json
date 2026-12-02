@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "engram leads token-matched mem0 at k=3, turning reranking off costs more than that lead, and at k=20 the two systems are indistinguishable.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22941757",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.6,
+ "usage": {
+  "input_tokens": 39218,
+  "output_tokens": 2993,
+  "thinking_tokens": 2892,
+  "cache_read_tokens": 0,
+  "total_tokens": 42211
+ }
+}

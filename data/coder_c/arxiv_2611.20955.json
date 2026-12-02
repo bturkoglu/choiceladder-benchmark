@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "The LLM-V ERDICT condition shares the binary reward form with B INARY but uses gpt-4o-mini as the judge, and its PHR rises without significance in both Llama seeds.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.20955",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 108.0,
+ "usage": {
+  "input_tokens": 38238,
+  "output_tokens": 13392,
+  "thinking_tokens": 13282,
+  "cache_read_tokens": 0,
+  "total_tokens": 51630
+ }
+}

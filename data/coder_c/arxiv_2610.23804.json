@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "17",
+ "outcome_quote": "Even at the 3.5 s deadline with the conservative fallback counted, JEV is correct in 94.4% of the calls against about 80% for both, and none of the control operations it accepted was wrong.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.23804",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.2,
+ "usage": {
+  "input_tokens": 31220,
+  "output_tokens": 4782,
+  "thinking_tokens": 4662,
+  "cache_read_tokens": 11632,
+  "total_tokens": 36002
+ }
+}

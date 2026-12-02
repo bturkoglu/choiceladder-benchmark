@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Task success remains close to baseline levels on ALFWorld and declines more substantially in two mobile agents.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.13092",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.1,
+ "usage": {
+  "input_tokens": 36212,
+  "output_tokens": 4046,
+  "thinking_tokens": 3956,
+  "cache_read_tokens": 0,
+  "total_tokens": 40258
+ }
+}

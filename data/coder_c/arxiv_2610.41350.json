@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "the decision layer lowered cost on SeqQA by 5.8% and agent steps on protocolqa2 by 10.3%, with no measurable score change on five of six benchmarks. On seqqa2, every acting controller lowered the score, the local model least.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.41350",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.2,
+ "usage": {
+  "input_tokens": 57575,
+  "output_tokens": 5773,
+  "thinking_tokens": 5651,
+  "cache_read_tokens": 0,
+  "total_tokens": 63348
+ }
+}

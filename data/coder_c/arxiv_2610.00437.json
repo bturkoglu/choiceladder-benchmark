@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "Against the seven agent baselines, JevSpawn achieves the highest scores on five of eight tasks in Table 1.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.00437",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 86.0,
+ "usage": {
+  "input_tokens": 52353,
+  "output_tokens": 7932,
+  "thinking_tokens": 7839,
+  "cache_read_tokens": 0,
+  "total_tokens": 60285
+ }
+}

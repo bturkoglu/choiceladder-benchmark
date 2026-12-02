@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "gpt-6-sol has the highest pooled BAcc on FC, LI, and II (Table 2). On FF, gpt-6-luna (82.7) edges it (82.0). On CI, pplx, gpt-6-sol, and jev are within 0.2 points of one another at about 82.6.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.37229",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.8,
+ "usage": {
+  "input_tokens": 28373,
+  "output_tokens": 2749,
+  "thinking_tokens": 2605,
+  "cache_read_tokens": 11636,
+  "total_tokens": 31122
+ }
+}

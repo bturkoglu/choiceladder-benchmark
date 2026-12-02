@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "Kev-4B 的 on track 问题并不比被问同样问题、同样大小的 AR 评判更好（256 个词元处，题目内部 0.64 对 0.64，差值 −0.007 [−0.033, 0.020]；95% 区间由按题目重采样得到）。",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "zenodo_23442168",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 51.0,
+ "usage": {
+  "input_tokens": 14617,
+  "output_tokens": 5484,
+  "thinking_tokens": 5332,
+  "cache_read_tokens": 11634,
+  "total_tokens": 20101
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "11",
+ "outcome_quote": "Gaussian Omni-JEV achieves 84.08% audio accuracy and 76.00% macro-F1, with 96.55% text accuracy and 80.56% macro-F1. Both adapted endpoints score higher than the external full-scope systems on these aggregates under this protocol.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.13777",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.0,
+ "usage": {
+  "input_tokens": 33922,
+  "output_tokens": 3305,
+  "thinking_tokens": 3164,
+  "cache_read_tokens": 0,
+  "total_tokens": 37227
+ }
+}

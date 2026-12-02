@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "These results concern these two models under our setup; the reproduced Qwen3-4B LoRA model, at 77.3%, remains more accurate.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.17867",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 62.4,
+ "usage": {
+  "input_tokens": 19854,
+  "output_tokens": 5688,
+  "thinking_tokens": 5583,
+  "cache_read_tokens": 11636,
+  "total_tokens": 25542
+ }
+}

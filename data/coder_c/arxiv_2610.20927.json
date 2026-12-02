@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "SJC improves cross-run reliability in every setting. Pass3 rises over Prompting by 8.9% and 7.1% on AppWorld (GPT-5.6 Luna and MiniMax-M3) and by 5.3% and 2.1% on OfficeBench.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.20927",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.1,
+ "usage": {
+  "input_tokens": 24422,
+  "output_tokens": 3840,
+  "thinking_tokens": 3707,
+  "cache_read_tokens": 11641,
+  "total_tokens": 28262
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "Among unified models, Jeveration is the fastest and achieves higher GenEval and HPSv2.1 than JanusFlow, Show-o, Show-o Turbo, MMaDA and Janus-Pro-1B.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.24738",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.7,
+ "usage": {
+  "input_tokens": 19084,
+  "output_tokens": 4789,
+  "thinking_tokens": 4678,
+  "cache_read_tokens": 11636,
+  "total_tokens": 23873
+ }
+}

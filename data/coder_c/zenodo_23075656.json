@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Jev recall was 90.52% with FPR 3.24%, AP 0.8854 and AUROC 0.9849. Recall in the three encoder conditions ranged from 35.63% to 58.91%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23075656",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.9,
+ "usage": {
+  "input_tokens": 26807,
+  "output_tokens": 3179,
+  "thinking_tokens": 3043,
+  "cache_read_tokens": 11630,
+  "total_tokens": 29986
+ }
+}

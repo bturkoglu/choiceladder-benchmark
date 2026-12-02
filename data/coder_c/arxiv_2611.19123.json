@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "The central hypothesis, that a decision layer in front of code mode beats code mode alone, is not confirmed: pooled over 238 instances the effects are −0.028 (Qwen), +0.099 (Gemma) and +0.109 (Nemotron), none significant after correction",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.19123",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 61.0,
+ "usage": {
+  "input_tokens": 18652,
+  "output_tokens": 6413,
+  "thinking_tokens": 6281,
+  "cache_read_tokens": 11636,
+  "total_tokens": 25065
+ }
+}

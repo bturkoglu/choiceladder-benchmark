@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "8",
+ "outcome_quote": "Clef’s point estimate is below ChemBERT’s on OSPAR,\nreversing their order in the CC comparison.",
+ "confidence": "high",
+ "key": "10.26434_chemrxiv.15011703_v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 11.1
+}

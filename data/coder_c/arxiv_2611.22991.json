@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "A revision informed by trace audits and labelled analysis cut the regression rate from 5.3% to 0.9% on development and from 4.4% to 1.2% on replication as well as improved accuracy even beyond the whole contract read reference.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.22991",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.7,
+ "usage": {
+  "input_tokens": 18737,
+  "output_tokens": 4340,
+  "thinking_tokens": 4215,
+  "cache_read_tokens": 11636,
+  "total_tokens": 23077
+ }
+}

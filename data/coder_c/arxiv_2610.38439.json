@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On 12,438 held-out pairs from 26 ML tasks, it picks the better program 79.4% of the time, while general-purpose LLM judges reach 53–62%, and its probabilities are calibrated.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.38439",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.8,
+ "usage": {
+  "input_tokens": 40666,
+  "output_tokens": 3832,
+  "thinking_tokens": 3708,
+  "cache_read_tokens": 0,
+  "total_tokens": 44498
+ }
+}

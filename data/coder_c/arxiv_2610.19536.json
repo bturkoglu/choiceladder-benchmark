@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "Decision models perform as well as LLMs and better on two of three tasks. Jev verifies TabFact claims best and Kev-27B detects anomalies best, while GPT-6 Luna leads on row classification (Table 3).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.19536",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 57.7,
+ "usage": {
+  "input_tokens": 44111,
+  "output_tokens": 5792,
+  "thinking_tokens": 5679,
+  "cache_read_tokens": 0,
+  "total_tokens": 49903
+ }
+}

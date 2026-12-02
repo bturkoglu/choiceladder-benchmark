@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "The trained baseline detects every class; the most specific zero-shot model (Jev image) shows the characteristic drop on fine, low-contrast particles.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23462164",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 24.7,
+ "usage": {
+  "input_tokens": 9632,
+  "output_tokens": 2454,
+  "thinking_tokens": 2348,
+  "cache_read_tokens": 11634,
+  "total_tokens": 12086
+ }
+}

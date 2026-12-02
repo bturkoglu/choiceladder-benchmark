@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "A uniform reference model ignores the input and scores 89.4 at chance accuracy, exceeding every evaluated model’s coherence score.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.31533",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 56.6,
+ "usage": {
+  "input_tokens": 54205,
+  "output_tokens": 5894,
+  "thinking_tokens": 5799,
+  "cache_read_tokens": 0,
+  "total_tokens": 60099
+ }
+}

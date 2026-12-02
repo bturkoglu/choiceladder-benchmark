@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "B1 achieves the highest accuracy and macro-F1, at 98.75% and 98.60%, exceeding Jev by 6.07 and 6.76 percentage points, respectively.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.24358",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 19.4,
+ "usage": {
+  "input_tokens": 9834,
+  "output_tokens": 2153,
+  "thinking_tokens": 2033,
+  "cache_read_tokens": 11632,
+  "total_tokens": 11987
+ }
+}

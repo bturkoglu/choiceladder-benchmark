@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "At 0.8, Jev accepts 146 records with 142 joint passes, compared with 154 accepted and 141 joint passes for the relaxed rule. The tradeoff is fewer accepted records for one additional joint pass.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2610.08675",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.8,
+ "usage": {
+  "input_tokens": 27574,
+  "output_tokens": 3240,
+  "thinking_tokens": 3119,
+  "cache_read_tokens": 0,
+  "total_tokens": 30814
+ }
+}

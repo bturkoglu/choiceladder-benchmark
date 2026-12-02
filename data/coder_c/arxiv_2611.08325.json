@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "Llama-3.3-70B and DeepSeek V4.1 Flash reach AUROC 0.992 and 0.998 on HTML against Kev’s 0.938.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.08325",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.8,
+ "usage": {
+  "input_tokens": 23255,
+  "output_tokens": 4833,
+  "thinking_tokens": 4717,
+  "cache_read_tokens": 0,
+  "total_tokens": 28088
+ }
+}

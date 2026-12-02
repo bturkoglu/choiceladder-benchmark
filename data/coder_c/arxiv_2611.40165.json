@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "18",
+ "outcome_quote": "A reward built from CLIP similarity and the residual artifact estimate of the localizer makes the judge rate the repairs worse (+0.68 against +0.30 without preference tuning), so the choice of Video Jev as the ranking signal matters.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.40165",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.8,
+ "usage": {
+  "input_tokens": 49515,
+  "output_tokens": 4811,
+  "thinking_tokens": 4685,
+  "cache_read_tokens": 0,
+  "total_tokens": 54326
+ }
+}

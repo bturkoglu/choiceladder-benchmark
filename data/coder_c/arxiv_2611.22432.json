@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "LLM agents achieve higher success rates, with GPT-6.1 Sol exceeding 90% in most settings.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.22432",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.5,
+ "usage": {
+  "input_tokens": 33630,
+  "output_tokens": 3293,
+  "thinking_tokens": 3200,
+  "cache_read_tokens": 0,
+  "total_tokens": 36923
+ }
+}

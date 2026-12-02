@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "18",
+ "outcome_quote": "NDM-Block reaches a lower negative log-likelihood than NDM-Pair on the selection partition, 0.819 against 1.024: the difference is −0.204 [−0.312, −0.107] by a bootstrap over seeds and communications",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.25553",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.6,
+ "usage": {
+  "input_tokens": 25042,
+  "output_tokens": 3230,
+  "thinking_tokens": 3088,
+  "cache_read_tokens": 11641,
+  "total_tokens": 28272
+ }
+}

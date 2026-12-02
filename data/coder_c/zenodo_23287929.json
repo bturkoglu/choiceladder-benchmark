@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "On the same items and replicates, its accuracy was 6.6 points below DeepSeek V4 Flash (95% CI 4.7 to 8.6; 2,263 pairs) and 8.2 points below GPT-6.1 Sol (6.2 to 10.2; 2,377 pairs).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23287929",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.8,
+ "usage": {
+  "input_tokens": 9024,
+  "output_tokens": 2809,
+  "thinking_tokens": 2663,
+  "cache_read_tokens": 11634,
+  "total_tokens": 11833
+ }
+}

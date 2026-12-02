@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On the three single-item judgments, Jev agreed with the labels about as well as the incumbent: 25/26 on contradictions (incumbent LLM 25/26), 28/29 on claim support (27/29), and held-out F1 0.769 on corrections (Haiku 0.800, shipped regex 0.677).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23300550",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 48.4,
+ "usage": {
+  "input_tokens": 33655,
+  "output_tokens": 4255,
+  "thinking_tokens": 4100,
+  "cache_read_tokens": 11630,
+  "total_tokens": 37910
+ }
+}

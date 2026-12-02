@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "achieving similar predictive Validity with greater run-to-run consistency, up to 33× faster inference, and 67× lower costs. However, small but measurable demographic biases persist, particularly through implicit cues such as names.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.04510",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.3,
+ "usage": {
+  "input_tokens": 33539,
+  "output_tokens": 3818,
+  "thinking_tokens": 3704,
+  "cache_read_tokens": 0,
+  "total_tokens": 37357
+ }
+}

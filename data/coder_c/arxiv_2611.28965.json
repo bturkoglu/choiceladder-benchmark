@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "9",
+ "outcome_quote": "MolReJev generally leads forests fitted to 16 or 64 labels per task, while full-pool forests lead in 11 of 16 ROC-AUC groups (Table 14). MolReJev leads on both FS-Mol splits in either setting.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.28965",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 81.5,
+ "usage": {
+  "input_tokens": 36092,
+  "output_tokens": 9455,
+  "thinking_tokens": 9325,
+  "cache_read_tokens": 0,
+  "total_tokens": 45547
+ }
+}

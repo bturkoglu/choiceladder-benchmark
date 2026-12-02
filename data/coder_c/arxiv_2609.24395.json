@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Our results show that trained models on the same features remain clearly ahead in both studies, but that zero-shot classifiers are promising.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2609.24395",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.4,
+ "usage": {
+  "input_tokens": 26034,
+  "output_tokens": 3032,
+  "thinking_tokens": 2931,
+  "cache_read_tokens": 0,
+  "total_tokens": 29066
+ }
+}

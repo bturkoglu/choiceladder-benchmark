@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "The best-performing System One models achieved high accuracy on rheumatology examination questions, but their performance declined on diagnostic vignettes and remained below GPT-6 Sol.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.40318",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 23.3,
+ "usage": {
+  "input_tokens": 34953,
+  "output_tokens": 2136,
+  "thinking_tokens": 2035,
+  "cache_read_tokens": 11636,
+  "total_tokens": 37089
+ }
+}

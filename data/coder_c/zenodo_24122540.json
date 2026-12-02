@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "[Full Nava-HyperLink Pipeline]                     ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■> 73.6%\n   w/o Laya System 1 (Replaced with Regex)      ■■■■■■■■■■■■■■■■■■■■■■> 58.2% (-15.4%)",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_24122540",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.3,
+ "usage": {
+  "input_tokens": 21681,
+  "output_tokens": 4731,
+  "thinking_tokens": 4598,
+  "cache_read_tokens": 0,
+  "total_tokens": 26412
+ }
+}

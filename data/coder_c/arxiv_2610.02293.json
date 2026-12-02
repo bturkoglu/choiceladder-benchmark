@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On a board of 16 rows the leader scores a composite of 0.888 and the lab’s own model is 7th at 0.660.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.02293",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.2,
+ "usage": {
+  "input_tokens": 26143,
+  "output_tokens": 3669,
+  "thinking_tokens": 3560,
+  "cache_read_tokens": 0,
+  "total_tokens": 29812
+ }
+}

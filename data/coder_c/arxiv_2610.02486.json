@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "8",
+ "outcome_quote": "S-PubMedBERT C trained with CE (70.2) and Laya-large (75.0) exceed zero-shot Gemma-4-31B (65.7) and Qwen3.8-27B (57.4), with better calibration (ECE after scaling 3.8–4.3 vs. 8.5–9.1). The LLMs achieve higher accuracy on held-out tasks (Gemma 52.6 vs. 31.0)",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.02486",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 93.1,
+ "usage": {
+  "input_tokens": 46488,
+  "output_tokens": 10702,
+  "thinking_tokens": 10520,
+  "cache_read_tokens": 0,
+  "total_tokens": 57190
+ }
+}

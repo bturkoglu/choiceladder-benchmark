@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "Generative models of the same family were 11 to 76 times slower, with 3 to 5 percentage points higher balanced accuracy.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.31315",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.0,
+ "usage": {
+  "input_tokens": 58765,
+  "output_tokens": 4357,
+  "thinking_tokens": 4258,
+  "cache_read_tokens": 0,
+  "total_tokens": 63122
+ }
+}

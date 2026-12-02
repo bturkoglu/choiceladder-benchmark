@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "Its mean raw accuracy is 85.3%, versus 42.5% for frozen Laya, 40.7% for Qwen generation and 58.6% for OneJev. As cloud accuracy references, original Jev 1.14/1.13 reach 87.4/81.9%.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.38697",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.9,
+ "usage": {
+  "input_tokens": 10966,
+  "output_tokens": 5446,
+  "thinking_tokens": 5299,
+  "cache_read_tokens": 11636,
+  "total_tokens": 16412
+ }
+}

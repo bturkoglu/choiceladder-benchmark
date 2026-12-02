@@ -71,7 +71,7 @@ def reg(df, own, out, base):
     for c in ["stat", "prereg", "order_test"]: d[c] = d[c].astype(int)
     d["closed"] = (d.access == "closed_api").astype(int)
     d["month"] = d.date.astype(str).str[:7].where(d.date.astype(str).str[:7].isin(["2026-09", "2026-10", "2026-11"]), "unk")
-    g = pd.factorize(d.first_author)[0]; out_ = {}
+    fa = d.first_author.astype(object).where(d.first_author.notna(), pd.Series(d.index.astype(str), index=d.index)); g = pd.factorize(fa)[0]; out_ = {}   # studies without a first author form their own cluster
     for y in ["y", "yl"]:
         m = smf.logit(f"{y} ~ builder + C(base3) + stat + prereg + order_test + closed + C(month)", d).fit(disp=0, cov_type="cluster", cov_kwds={"groups": g})
         ci = m.conf_int().loc["builder"]

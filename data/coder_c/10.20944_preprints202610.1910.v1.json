@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Perplexity Decider was the best system overall, at 0.822 locally and 0.819–0.821 through the hosted API.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "10.20944_preprints202610.1910.v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.5,
+ "usage": {
+  "input_tokens": 36178,
+  "output_tokens": 5019,
+  "thinking_tokens": 4909,
+  "cache_read_tokens": 0,
+  "total_tokens": 41197
+ }
+}

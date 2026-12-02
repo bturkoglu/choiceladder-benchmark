@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Jeff-1.1-Large leads Jev by 8.9 ± 2.3, and is slightly ahead of StartLux-27B Instant (0.5 ± 1.6), the best open source model on OpenDecisions we evaluated.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.17205",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.2,
+ "usage": {
+  "input_tokens": 53862,
+  "output_tokens": 4309,
+  "thinking_tokens": 4187,
+  "cache_read_tokens": 0,
+  "total_tokens": 58171
+ }
+}

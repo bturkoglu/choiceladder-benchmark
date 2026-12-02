@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "None of the models predicts the direction of the index over this horizon. Jev overestimates the probability of a decline by about ten percentage points (0.48 on average against an observed frequency of 0.38).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.26716",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.4,
+ "usage": {
+  "input_tokens": 31952,
+  "output_tokens": 4657,
+  "thinking_tokens": 4538,
+  "cache_read_tokens": 0,
+  "total_tokens": 36609
+ }
+}

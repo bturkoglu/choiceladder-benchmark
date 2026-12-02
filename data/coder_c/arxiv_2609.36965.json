@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Chinese-Jev surpasses the closed-source Jev model on general tasks and in medicine, while achieving 92% of its average accuracy across specialized domains.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2609.36965",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.1,
+ "usage": {
+  "input_tokens": 35362,
+  "output_tokens": 2438,
+  "thinking_tokens": 2336,
+  "cache_read_tokens": 0,
+  "total_tokens": 37800
+ }
+}

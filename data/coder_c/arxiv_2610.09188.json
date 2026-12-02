@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "The gains over Hs are +2.8 [−5.5, 11.0] for Jev, +16.7 [9.0, 24.4] for Qwen, and +33.8 [25.2, 42.4] for their combination. The combined evaluator beats Qwen’s in a direct 2,000-game match by 18.1 Elo [10.8, 25.5]",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.09188",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 53.4,
+ "usage": {
+  "input_tokens": 32088,
+  "output_tokens": 5419,
+  "thinking_tokens": 5243,
+  "cache_read_tokens": 0,
+  "total_tokens": 37507
+ }
+}

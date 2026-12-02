@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Every same-size autoregressive judge is far ahead: all ten preregistered H1 differences are significant, and CLM trails the generative judge by 0.136 to 0.324 and the reward model by 0.289 to 0.525.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.07177",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.1,
+ "usage": {
+  "input_tokens": 25237,
+  "output_tokens": 3028,
+  "thinking_tokens": 2892,
+  "cache_read_tokens": 0,
+  "total_tokens": 28265
+ }
+}

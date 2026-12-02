@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "4",
+ "outcome_quote": "Jev is competitive with frontier LLMs on knowledge and commonsense benchmarks but falls behind them on math word problems. It obtains the best score among all models on MMLU-Redux and ARC-Challenge.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.11978",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.5,
+ "usage": {
+  "input_tokens": 27469,
+  "output_tokens": 2410,
+  "thinking_tokens": 2302,
+  "cache_read_tokens": 0,
+  "total_tokens": 29879
+ }
+}

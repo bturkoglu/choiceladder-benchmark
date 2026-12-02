@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "on 1,000 fixed public questions the interface exceeds Qwen3-Omni and Qwen2-Audio on binary FLEURS term detection, while Qwen3-Omni leads on Speech Commands and Common Voice language identification.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.18330",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.1,
+ "usage": {
+  "input_tokens": 13591,
+  "output_tokens": 3990,
+  "thinking_tokens": 3872,
+  "cache_read_tokens": 11636,
+  "total_tokens": 17581
+ }
+}

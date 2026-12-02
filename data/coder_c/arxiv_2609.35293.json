@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Task 2 reaches 52.09 cF1, between the sixth and seventh of the 12 complete-coverage participants, and Task 3 reaches 44.06, between the fifth and sixth of 9. Both exceed the fine-tuned Llama-3.3-70B and GPT-OSS-120B baselines.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.35293",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.5,
+ "usage": {
+  "input_tokens": 32277,
+  "output_tokens": 3815,
+  "thinking_tokens": 3673,
+  "cache_read_tokens": 0,
+  "total_tokens": 36092
+ }
+}

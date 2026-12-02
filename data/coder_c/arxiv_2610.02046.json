@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On SemBench, JEVDB achieves average latency speedups of 72×–89× (with peak query speedups exceeding 100×) and reduces monetary costs by up to 18.7×, while delivering equal or superior quality on 18 of 21 queries.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.02046",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.7,
+ "usage": {
+  "input_tokens": 36353,
+  "output_tokens": 3092,
+  "thinking_tokens": 2958,
+  "cache_read_tokens": 0,
+  "total_tokens": 39445
+ }
+}

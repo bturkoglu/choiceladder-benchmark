@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "11",
+ "outcome_quote": "While FinBERT (ProsusAI/finbert) evaluated News C as positive (P(positive) = 0.884) due to lexical emphasis on «record growth», Jev correctly evaluated the typed proposition core_segment_contracted with P(YES) = 1.0000, executing short orders prior to market repricing.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23047543",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.7,
+ "usage": {
+  "input_tokens": 26377,
+  "output_tokens": 4893,
+  "thinking_tokens": 4743,
+  "cache_read_tokens": 0,
+  "total_tokens": 31270
+ }
+}

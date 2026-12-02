@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "DecisionRAG achieves comparable or higher rank-one accuracy on MultiDoc2Dial and Natural Questions (65.4 versus 60.8). It also improves ConditionalQA R@10 (71.9 versus 64.0) and MTRAG R@5 (34.2 versus 31.8), although GPT-5 achieves higher ConditionalQA Hit@1 (73.4 versus 69.7).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "mixed",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.35868",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 51.8,
+ "usage": {
+  "input_tokens": 41402,
+  "output_tokens": 4801,
+  "thinking_tokens": 4643,
+  "cache_read_tokens": 0,
+  "total_tokens": 46203
+ }
+}

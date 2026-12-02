@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Its accuracy exceeds Jev by 2.77 percentage points and OpenAI Decisions by 5.06, with the lowest NLL.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2609.25845",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.6,
+ "usage": {
+  "input_tokens": 37938,
+  "output_tokens": 2885,
+  "thinking_tokens": 2783,
+  "cache_read_tokens": 0,
+  "total_tokens": 40823
+ }
+}

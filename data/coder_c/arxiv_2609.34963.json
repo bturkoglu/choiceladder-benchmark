@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "GPT-5.6-Sol achieves the highest Top-1 accuracy (0.495) and Macro-F1 (0.360), whereas Jev performs best on Top-3 (0.766) and Top-5 accuracy (0.836).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.34963",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.9,
+ "usage": {
+  "input_tokens": 26720,
+  "output_tokens": 3193,
+  "thinking_tokens": 3066,
+  "cache_read_tokens": 0,
+  "total_tokens": 29913
+ }
+}

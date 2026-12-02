@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Astra’s gain advantage over Jev is 0.064 [-0.048, 0.168]. All three err together on 19.4% [9.6%, 32.9%] of reliable contrasts, versus 3.5% under error independence. Higher distributional fit does not establish a uniform decision advantage.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.27535",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 2740.5,
+ "usage": {
+  "input_tokens": 42447,
+  "output_tokens": 23515,
+  "thinking_tokens": 23372,
+  "cache_read_tokens": 72576,
+  "total_tokens": 65962
+ }
+}

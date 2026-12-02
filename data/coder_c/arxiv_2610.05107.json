@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Both exceed Jev 1.13 on rewriting, while S EARCH J EV-4B also leads on relevance. Jev remains stronger on routing and verification, where S EARCH J EV-4B also underperforms its AR counterpart.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.05107",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.3,
+ "usage": {
+  "input_tokens": 43148,
+  "output_tokens": 5275,
+  "thinking_tokens": 5156,
+  "cache_read_tokens": 0,
+  "total_tokens": 48423
+ }
+}

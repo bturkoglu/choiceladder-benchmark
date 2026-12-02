@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "Across five moderation benchmarks, Jev is competitive with specialized or published reference systems, matching or exceeding them in several policy-grounded and harmful-content settings.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.07953",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.0,
+ "usage": {
+  "input_tokens": 43240,
+  "output_tokens": 4952,
+  "thinking_tokens": 4855,
+  "cache_read_tokens": 0,
+  "total_tokens": 48192
+ }
+}

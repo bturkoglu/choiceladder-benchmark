@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "End to end, the model does not demonstrate a clear aggregate accuracy advantage over a two-stage rule pipeline, and it fails outright on a held-out thermal conflict family; its observed advantage is confined to order and concurrency decisions",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.30253",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 69.8,
+ "usage": {
+  "input_tokens": 26853,
+  "output_tokens": 5703,
+  "thinking_tokens": 5589,
+  "cache_read_tokens": 0,
+  "total_tokens": 32556
+ }
+}

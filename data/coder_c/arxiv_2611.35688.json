@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Table 1 reports 57.3% mean success for MemJev over three seeds, against 33.8% for Qwen-VL subgoals and 42.5% for MemER with the same low-level policy and test episodes",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.35688",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.8,
+ "usage": {
+  "input_tokens": 37345,
+  "output_tokens": 3158,
+  "thinking_tokens": 3034,
+  "cache_read_tokens": 0,
+  "total_tokens": 40503
+ }
+}

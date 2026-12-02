@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "an AI research agent statement lowers the rating significantly for Jev, Sonnet and Argon.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.30410",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 50.3,
+ "usage": {
+  "input_tokens": 27691,
+  "output_tokens": 5664,
+  "thinking_tokens": 5576,
+  "cache_read_tokens": 0,
+  "total_tokens": 33355
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "In the primary full-text experiment, unfiltered Clef recovered the complete reference in 183/199 top-five results, compared with 168/199 for baseline. Filtering changed baseline hits by −6 and Clef hits by −24.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_24123260",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.2,
+ "usage": {
+  "input_tokens": 24400,
+  "output_tokens": 3909,
+  "thinking_tokens": 3783,
+  "cache_read_tokens": 0,
+  "total_tokens": 28309
+ }
+}

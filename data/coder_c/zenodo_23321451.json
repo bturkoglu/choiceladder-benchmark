@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "On all test users, Clef-27B alone ranks worse than the retriever, yet fusing the two (Splice) improves NDCG@10 by 12–13%, above the published FENRec and BSARec results on the same data",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23321451",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 71.3,
+ "usage": {
+  "input_tokens": 25660,
+  "output_tokens": 8734,
+  "thinking_tokens": 8609,
+  "cache_read_tokens": 11631,
+  "total_tokens": 34394
+ }
+}

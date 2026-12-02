@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Removing native controls reverses Jev’s lead over GPT-3.5, leaving 69.1% against 70.9%. The comparison thus depends partly on which task demands enter the aggregate.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.18610",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.4,
+ "usage": {
+  "input_tokens": 47509,
+  "output_tokens": 3919,
+  "thinking_tokens": 3810,
+  "cache_read_tokens": 0,
+  "total_tokens": 51428
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "14",
+ "outcome_quote": "This investment bought accuracy that no zero-shot system matched on\n              Bitext and that only the two Clef models exceeded on BANKING77.",
+ "confidence": "high",
+ "key": "10.20944_preprints202610.1480.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 15.1
+}

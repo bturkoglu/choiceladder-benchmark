@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "2",
+ "outcome_quote": "Experiments on ten models and five datasets, where Runoff removes the order dependence of every deterministic model with accuracy close to cyclic averaging, and falls behind it only on reasoning questions.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.18233",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 88.5,
+ "usage": {
+  "input_tokens": 23663,
+  "output_tokens": 9313,
+  "thinking_tokens": 9211,
+  "cache_read_tokens": 11636,
+  "total_tokens": 32976
+ }
+}

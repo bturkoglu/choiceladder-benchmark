@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Kev-27B achieves competitive performance: with GPT-4.1 as the agent, it reaches 70.0% success, compared with 67.3–72.0% for generative judges; with Haiku 4.5, it reaches 68.0%, compared with 64.7–66.0%.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.38620",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 41.9,
+ "usage": {
+  "input_tokens": 33472,
+  "output_tokens": 4043,
+  "thinking_tokens": 3901,
+  "cache_read_tokens": 0,
+  "total_tokens": 37515
+ }
+}

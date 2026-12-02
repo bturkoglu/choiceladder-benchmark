@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "24",
+ "outcome_quote": "The honest reading is a trade-off: Jev-single saves 1.78 s of DiT time [−2.20, −1.37] and 7.39 s of total time [−12.39, −3.16]—both significant—at a small significant loss of −0.0202 [−0.0304, −0.0103] in CLIP subject consistency",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_23395413",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 29.4,
+ "usage": {
+  "input_tokens": 33996,
+  "output_tokens": 2974,
+  "thinking_tokens": 2806,
+  "cache_read_tokens": 11631,
+  "total_tokens": 36970
+ }
+}

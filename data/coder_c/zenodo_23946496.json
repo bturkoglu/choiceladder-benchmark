@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "The main result is a 1.53% improvement in mean six-goal NDCG@3 over matched EMER, together with a clear quality loss under direct Kev substitution.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23946496",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.5,
+ "usage": {
+  "input_tokens": 31695,
+  "output_tokens": 5219,
+  "thinking_tokens": 5107,
+  "cache_read_tokens": 0,
+  "total_tokens": 36914
+ }
+}

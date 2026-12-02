@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "The decision model trails the per-task best LLM on 14 of 15 evaluation tasks, with a median deficit of 11.6 macro-F1 points, at a median 44 times lower measured cost.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.24574",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 23.6,
+ "usage": {
+  "input_tokens": 60804,
+  "output_tokens": 2435,
+  "thinking_tokens": 2317,
+  "cache_read_tokens": 11824,
+  "total_tokens": 63239
+ }
+}

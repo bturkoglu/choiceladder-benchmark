@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "11",
+ "outcome_quote": "DeepSeek-V4.1-Flash is then\n32.3–40.3 points more accurate for about 0.2 s of additional\nlatency.",
+ "confidence": "high",
+ "key": "arxiv_2609.22753",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 14.5
+}

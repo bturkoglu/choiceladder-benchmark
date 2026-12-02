@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "For latency-sensitive interaction, GUI-JEV provides a 5.32× relative speedup over the dense Qwen3.8-27B under the reported timing metric; their completion scores are 48.84 and 53.50, respectively.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.35786",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.1,
+ "usage": {
+  "input_tokens": 33628,
+  "output_tokens": 4327,
+  "thinking_tokens": 4203,
+  "cache_read_tokens": 0,
+  "total_tokens": 37955
+ }
+}

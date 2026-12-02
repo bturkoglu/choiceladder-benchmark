@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "8",
+ "outcome_quote": "The largest benefit of Jev-based prediction occurs at B=8, where the mean throughput gap to the best configuration’s throughput decreases from 10.76% to 1.82%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.22296",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.0,
+ "usage": {
+  "input_tokens": 41969,
+  "output_tokens": 5653,
+  "thinking_tokens": 5536,
+  "cache_read_tokens": 0,
+  "total_tokens": 47622
+ }
+}

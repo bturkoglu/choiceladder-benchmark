@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "On the 3,614 matched units, Jev averaged 66.1%, against 65.0% for Opus and 60.7% for Sol (Figure 2), and in each benchmark's own measure it was non-inferior to both frontier judges on four of six tasks (Table 2).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "10.64898_2026.10.30.26366939",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.1,
+ "usage": {
+  "input_tokens": 31193,
+  "output_tokens": 4003,
+  "thinking_tokens": 3867,
+  "cache_read_tokens": 0,
+  "total_tokens": 35196
+ }
+}

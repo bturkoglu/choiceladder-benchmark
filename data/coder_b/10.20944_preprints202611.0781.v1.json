@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "18",
+ "outcome_quote": "43-task public menu (3,841 decisions per system), the 4B scores 0.717 against Jev’s 0.836, winning 12\n              of 43 tasks;",
+ "confidence": "high",
+ "key": "10.20944_preprints202611.0781.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 14.9
+}

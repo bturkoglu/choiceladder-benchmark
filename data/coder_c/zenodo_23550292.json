@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "JEPA outscored frozen Laya on 41 of 42 individual asset/metric comparisons across the fleet.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_23550292",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.0,
+ "usage": {
+  "input_tokens": 13939,
+  "output_tokens": 2868,
+  "thinking_tokens": 2769,
+  "cache_read_tokens": 11634,
+  "total_tokens": 16807
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "15",
+ "outcome_quote": "Model                                                       JevBench accuracy (%)        Decision Index 0.2.1\n Jev v1.13                                                                      86.58                    57.93\n Clover-Decision                                                                88.31                    58.23",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.24636",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.0,
+ "usage": {
+  "input_tokens": 25743,
+  "output_tokens": 2246,
+  "thinking_tokens": 2116,
+  "cache_read_tokens": 11636,
+  "total_tokens": 27989
+ }
+}

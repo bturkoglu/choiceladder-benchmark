@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "In AUC, the best supervised model is better than JevRisk from 3,000 labels for AML and Home Credit, and from 10,000 for Lending Club.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.26999",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.8,
+ "usage": {
+  "input_tokens": 46127,
+  "output_tokens": 4671,
+  "thinking_tokens": 4556,
+  "cache_read_tokens": 0,
+  "total_tokens": 50798
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "On individual accuracy, Jev trails the all-car baseline by 2.6 points (95 % interval 1.1 to 4.1), while its composite reaches the range of the reference models (Section 4.4).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.22407",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 44.5,
+ "usage": {
+  "input_tokens": 28711,
+  "output_tokens": 4586,
+  "thinking_tokens": 4460,
+  "cache_read_tokens": 0,
+  "total_tokens": 33297
+ }
+}

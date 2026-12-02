@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "4",
+ "outcome_quote": "Jev was less accurate than both comparators on the 1,000-case synthetic set and alone assigned zero\n   probability to correct diagnoses there, but it matched them on the ophthalmic complaints and was the\n   best calibrated model on that set.",
+ "confidence": "high",
+ "key": "10.64898_2026.10.09.26365153",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 12.0
+}

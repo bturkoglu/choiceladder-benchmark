@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Claude Opus 5.5 achieves the highest overall accuracy (81.1%) and the lowest Brier score, leading in 9 of the 13 domains. The five most accurate models are closed LLMs, three of which reason before answering.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.21244",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.2,
+ "usage": {
+  "input_tokens": 57599,
+  "output_tokens": 2631,
+  "thinking_tokens": 2509,
+  "cache_read_tokens": 0,
+  "total_tokens": 60230
+ }
+}

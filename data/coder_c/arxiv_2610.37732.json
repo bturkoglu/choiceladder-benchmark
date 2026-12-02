@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "17",
+ "outcome_quote": "Qwen3.5-27B’s gate cannot be told apart from either (p = 0.754 and p = 1.000), nor can Qwen3.8-27B’s (226; p = 1.000 and p = 1.000).",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.37732",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 64.4,
+ "usage": {
+  "input_tokens": 33576,
+  "output_tokens": 7051,
+  "thinking_tokens": 6912,
+  "cache_read_tokens": 11636,
+  "total_tokens": 40627
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On a frozen suite of 16 text-classification cells (1,176 bundles, 1,440 questions) the fine-tuned engine reaches 0.8620 macro against 0.7950 for a converged same-backbone per-cell classifier",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_24552592",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 29.0,
+ "usage": {
+  "input_tokens": 29978,
+  "output_tokens": 3113,
+  "thinking_tokens": 2978,
+  "cache_read_tokens": 11631,
+  "total_tokens": 33091
+ }
+}

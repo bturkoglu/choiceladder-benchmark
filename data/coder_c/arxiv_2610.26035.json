@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "18",
+ "outcome_quote": "With the Kev-4B decision model it is 25% above SASRecF on Video Games and 36% on Musical Instruments, and with the Kev-0.8B model 19% and 26% (all p < 0.001).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.26035",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 101.5,
+ "usage": {
+  "input_tokens": 37539,
+  "output_tokens": 11051,
+  "thinking_tokens": 10915,
+  "cache_read_tokens": 11641,
+  "total_tokens": 48590
+ }
+}

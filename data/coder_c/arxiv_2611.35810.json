@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "They reach F1 scores between 0.93 and 0.95 and an AUROC of 0.99, and their expected calibration error lies between 0.02 and 0.07. The best LLM, GPT-6.2 Sol, is in the same range (F1 0.94, AUROC 0.99, ECE 0.03).",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.35810",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.4,
+ "usage": {
+  "input_tokens": 25744,
+  "output_tokens": 4245,
+  "thinking_tokens": 4092,
+  "cache_read_tokens": 11630,
+  "total_tokens": 29989
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "Standard Jev achieves 62.93% average macro-F1, compared with 67.28% for the strongest generative configuration, Gemini under IO, at a 96.41% lower inference cost.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.08829",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 30.5,
+ "usage": {
+  "input_tokens": 25145,
+  "output_tokens": 2501,
+  "thinking_tokens": 2382,
+  "cache_read_tokens": 0,
+  "total_tokens": 27646
+ }
+}

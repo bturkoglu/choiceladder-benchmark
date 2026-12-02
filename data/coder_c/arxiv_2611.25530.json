@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Each row with the Keystone score is significantly above its procedure with every other verifier.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.25530",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.3,
+ "usage": {
+  "input_tokens": 60662,
+  "output_tokens": 4965,
+  "thinking_tokens": 4874,
+  "cache_read_tokens": 0,
+  "total_tokens": 65627
+ }
+}

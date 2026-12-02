@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "At FP32 precision, SecGen reaches 90.02/94.35% task-macro accuracy at 0.8B/4B, versus SecJev’s 90.34/94.51%; balanced macro is 87.79/92.30% versus 88.00/92.42%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.03073",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.5,
+ "usage": {
+  "input_tokens": 35611,
+  "output_tokens": 3684,
+  "thinking_tokens": 3529,
+  "cache_read_tokens": 0,
+  "total_tokens": 39295
+ }
+}

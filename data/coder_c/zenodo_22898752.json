@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "CROW found the right note in 89.2% of asks against 61.8% for the baseline (exact McNemar p = 1.2 × 10−21 )",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22898752",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.9,
+ "usage": {
+  "input_tokens": 21242,
+  "output_tokens": 3220,
+  "thinking_tokens": 3105,
+  "cache_read_tokens": 11635,
+  "total_tokens": 24462
+ }
+}

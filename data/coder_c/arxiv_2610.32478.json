@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "9",
+ "outcome_quote": "The calibration advantage of PathJev-P over the generative model therefore holds for the read-out used by OmniMed-Jev and fixed in our plan, but not in general; its accuracy advantage holds for every read-out.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.32478",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 76.7,
+ "usage": {
+  "input_tokens": 41324,
+  "output_tokens": 9111,
+  "thinking_tokens": 8993,
+  "cache_read_tokens": 0,
+  "total_tokens": 50435
+ }
+}

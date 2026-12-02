@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "2",
+ "outcome_quote": "Encoders were best internally (English 0.9853; radiologist-checked Japanese 0.9576) and exceeded Jev\n (differences 0.0367, 95% CI 0.0258-0.0484; 0.0336, 0.0215-0.0464). Externally, Jev (0.8844) lay within the\n encoder seed range (0.8656-0.9144),",
+ "confidence": "high",
+ "key": "10.64898_2026.11.18.26368388",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 13.3
+}

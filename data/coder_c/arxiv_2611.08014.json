@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "In the full-corpus pipeline, nDCG@10 increases from 0.641277 for dense retrieval to 0.754474 with OpenAI and 0.780478 with Jev at Top-50. Recall@5 changes from 0.719889 to 0.802778 and 0.826111, respectively.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "key": "arxiv_2611.08014",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.9,
+ "usage": {
+  "input_tokens": 30249,
+  "output_tokens": 5405,
+  "thinking_tokens": 5237,
+  "cache_read_tokens": 0,
+  "total_tokens": 35654
+ }
+}

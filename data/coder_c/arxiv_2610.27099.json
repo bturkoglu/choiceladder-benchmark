@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "CS1-4B scored 86.7, against 81.7 for its initialization, Nox-4B, and 88.6 for Vega-27B, the strongest open model, while answering 6.4 times faster; it was above Vega-27B on patient timelines, outcome forecasting and questions over notes.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.27099",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 62.3,
+ "usage": {
+  "input_tokens": 49297,
+  "output_tokens": 6891,
+  "thinking_tokens": 6750,
+  "cache_read_tokens": 0,
+  "total_tokens": 56188
+ }
+}

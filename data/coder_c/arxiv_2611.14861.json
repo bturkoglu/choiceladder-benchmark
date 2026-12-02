@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "At approximately 1/31 to 1/61 of GPT-6.1’s evaluation cost, Jev is competitive on most multilingual judging tasks, but falls behind GPT-6.1 on knowledge-intensive answer verification.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.14861",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.6,
+ "usage": {
+  "input_tokens": 33625,
+  "output_tokens": 2518,
+  "thinking_tokens": 2403,
+  "cache_read_tokens": 0,
+  "total_tokens": 36143
+ }
+}

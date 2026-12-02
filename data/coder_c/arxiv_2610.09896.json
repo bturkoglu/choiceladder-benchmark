@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Chip achieved the highest question accuracy among the compared systems, reaching 95.90%, and also achieved the highest FFD exact match at 99.32%.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.09896",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.7,
+ "usage": {
+  "input_tokens": 25498,
+  "output_tokens": 2731,
+  "thinking_tokens": 2624,
+  "cache_read_tokens": 11634,
+  "total_tokens": 28229
+ }
+}

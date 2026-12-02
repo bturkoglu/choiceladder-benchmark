@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "On Clean Visual WSI-VQA, JevNavAgent reaches 51.57% multi-scale (50.43% terminal-step) overall and 51.39% focal accuracy, outperforming frontier VLM agents and 4B–11B open-source cascades while running nearly 12× faster than frontier API agents (5.63 s vs. 66.64–70.04 s).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.28766",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.0,
+ "usage": {
+  "input_tokens": 45103,
+  "output_tokens": 3384,
+  "thinking_tokens": 3215,
+  "cache_read_tokens": 0,
+  "total_tokens": 48487
+ }
+}

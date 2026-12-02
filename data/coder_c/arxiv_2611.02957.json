@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "Crucially, while biased ablations in the middle block of Table III (such as source logit adjustment at 0.825 AUROC) achieve high macroscopic scores, they collapse on T271 patch pairs (28.4%); Cyber-JEV combines strong global ranking with improved patch sensitivity.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.02957",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 72.2,
+ "usage": {
+  "input_tokens": 28220,
+  "output_tokens": 8000,
+  "thinking_tokens": 7865,
+  "cache_read_tokens": 0,
+  "total_tokens": 36220
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "a TF-IDF plus logistic-regression classifier trained on the same rows reaches 88% on hw_test, 91% on urg_test, 84% on json_test, 88% on many_test, and it matches or beats the fine-tuned Maya-v1 checkpoint on 1 of 5 sets (ml_test).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.16499",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 60.9,
+ "usage": {
+  "input_tokens": 38755,
+  "output_tokens": 6521,
+  "thinking_tokens": 6373,
+  "cache_read_tokens": 0,
+  "total_tokens": 45276
+ }
+}

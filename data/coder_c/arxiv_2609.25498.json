@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "ablation demonstrates that procedural fractal boundaries provide a +31.0% unweighted macro gain (from 62.1% to 93.1%) and +28.8% sample-weighted micro gain (from 63.8% to 92.6%) over linear baselines (N = 326)",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2609.25498",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.8,
+ "usage": {
+  "input_tokens": 16700,
+  "output_tokens": 3680,
+  "thinking_tokens": 3534,
+  "cache_read_tokens": 11824,
+  "total_tokens": 20380
+ }
+}

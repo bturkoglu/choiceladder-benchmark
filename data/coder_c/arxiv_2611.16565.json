@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "None separates a vulnerable function from its patch better (Table 2): AUC against the patched version ranged from 0.50 to 0.62. Against benign code, xLAM-2-1B (0.77) and Intern (0.73) scored highest.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.16565",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 57.3,
+ "usage": {
+  "input_tokens": 46608,
+  "output_tokens": 6615,
+  "thinking_tokens": 6483,
+  "cache_read_tokens": 0,
+  "total_tokens": 53223
+ }
+}

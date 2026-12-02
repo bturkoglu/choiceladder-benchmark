@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "Qwen2.5-7B has a mean honest fail-open rate of 5% and blocks every violation on 4 of the six policies, so on GuardBench it is the strongest gate we measure.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.12292",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 60.3,
+ "usage": {
+  "input_tokens": 32369,
+  "output_tokens": 6297,
+  "thinking_tokens": 6183,
+  "cache_read_tokens": 0,
+  "total_tokens": 38666
+ }
+}

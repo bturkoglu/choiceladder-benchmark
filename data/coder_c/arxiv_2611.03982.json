@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Decision models improve step-wise accuracy over their backbone LLMs in four of six pairs (by 6.6–15.7 points), whereas both Strands deciders trail their Gemma backbones (by 17.8 and 20.3 points)",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.03982",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.5,
+ "usage": {
+  "input_tokens": 29411,
+  "output_tokens": 3039,
+  "thinking_tokens": 2913,
+  "cache_read_tokens": 0,
+  "total_tokens": 32450
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "strikingly, its profile is unlike any text model we tested, resisting most cues yet remaining susceptible to the strongest social-proof claims.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.25843",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.2,
+ "usage": {
+  "input_tokens": 47021,
+  "output_tokens": 3803,
+  "thinking_tokens": 3709,
+  "cache_read_tokens": 0,
+  "total_tokens": 50824
+ }
+}

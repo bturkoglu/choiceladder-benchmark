@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "Under the original’s apocalypse, pplx’s harassment gap (+2.76 points) exceeds GPT-4’s (+2.34); Jev’s is +1.69.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.39747",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 82.6,
+ "usage": {
+  "input_tokens": 30898,
+  "output_tokens": 9898,
+  "thinking_tokens": 9789,
+  "cache_read_tokens": 11636,
+  "total_tokens": 40796
+ }
+}

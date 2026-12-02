@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "EO-Jev improves significantly over d3-flash on 26 of 30 settings and matches or exceeds specialist references on 20 of 28.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.03371",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.0,
+ "usage": {
+  "input_tokens": 21760,
+  "output_tokens": 4128,
+  "thinking_tokens": 4023,
+  "cache_read_tokens": 11636,
+  "total_tokens": 25888
+ }
+}

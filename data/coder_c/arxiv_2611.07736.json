@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Looping improves accuracy in every test group for all six models and lowers their mean Brier score, most on longer reasoning, where the encoders gain 10 to 15 points and extend their reasoning horizon by 2 to 3.5 statements.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.07736",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 52.0,
+ "usage": {
+  "input_tokens": 46774,
+  "output_tokens": 4324,
+  "thinking_tokens": 4200,
+  "cache_read_tokens": 11636,
+  "total_tokens": 51098
+ }
+}

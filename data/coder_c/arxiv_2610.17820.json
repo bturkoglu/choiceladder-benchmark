@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "On input moderation no forgery gets a request through it, and it passes far fewer A5a messages than the GPT judges. On phishing detection, where it already trails the GLM judges without attack, the same forgeries reach 19–29%",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.17820",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.6,
+ "usage": {
+  "input_tokens": 46682,
+  "output_tokens": 3770,
+  "thinking_tokens": 3652,
+  "cache_read_tokens": 0,
+  "total_tokens": 50452
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Under the extended execution budget, ScopeAct achieves 96.3% mean task success, outperforming all ten baselines, including the strongest competitors, Minitap (92.8%) and MobileWorld PE (91.4%).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.30186",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 2501.0,
+ "usage": {
+  "input_tokens": 42746,
+  "output_tokens": 7207,
+  "thinking_tokens": 7088,
+  "cache_read_tokens": 73174,
+  "total_tokens": 49953
+ }
+}

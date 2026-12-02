@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "2",
+ "outcome_quote": "It is not a claim to be more accurate than a frontier\nmodel: on the harder half of our suite it is not",
+ "confidence": "medium",
+ "key": "arxiv_2609.23886",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 16.5
+}

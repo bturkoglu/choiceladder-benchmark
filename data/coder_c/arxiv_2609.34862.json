@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "JEV attains a benchmark-averaged positive-class F1 of 77.8, compared with 74.1 for the strongest generative configuration, GLM-5.2, with valid-result coverage of 95.5% and 94.4%, respectively.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.34862",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.7,
+ "usage": {
+  "input_tokens": 27925,
+  "output_tokens": 2810,
+  "thinking_tokens": 2681,
+  "cache_read_tokens": 0,
+  "total_tokens": 30735
+ }
+}

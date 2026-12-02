@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "On 3 of the 13 systems, both types make detectably more wrong decisions than the base-rate rule.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.40528",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.2,
+ "usage": {
+  "input_tokens": 27369,
+  "output_tokens": 3924,
+  "thinking_tokens": 3831,
+  "cache_read_tokens": 0,
+  "total_tokens": 31293
+ }
+}

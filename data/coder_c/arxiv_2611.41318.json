@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "achieves the highest AP overall at 97.39%. Overall, ForensicJev outperforms all specialist detectors, conventional backbones, and SigLIP2 on every metric, while matching DINOv3 in ACC and fake-F1.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.41318",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.3,
+ "usage": {
+  "input_tokens": 19930,
+  "output_tokens": 3716,
+  "thinking_tokens": 3595,
+  "cache_read_tokens": 0,
+  "total_tokens": 23646
+ }
+}

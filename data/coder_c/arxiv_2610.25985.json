@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "two feature readouts on the same decisions reach 32.8% and 32.3%, an ordering the paired test does not resolve, so the typed layer is chosen for cost rather than for a separated accuracy lead.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.25985",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 68.3,
+ "usage": {
+  "input_tokens": 44870,
+  "output_tokens": 7657,
+  "thinking_tokens": 7539,
+  "cache_read_tokens": 11641,
+  "total_tokens": 52527
+ }
+}

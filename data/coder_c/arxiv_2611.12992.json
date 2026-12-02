@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "ZeroPoint reaches 53.6% correct decisions. Strands Decider is ahead at 58.6%, and the six hosted models reach 57.0% to 60.3%. Every one of these differences excludes zero (Table 2).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.12992",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 21.9,
+ "usage": {
+  "input_tokens": 30623,
+  "output_tokens": 2177,
+  "thinking_tokens": 2051,
+  "cache_read_tokens": 0,
+  "total_tokens": 32800
+ }
+}

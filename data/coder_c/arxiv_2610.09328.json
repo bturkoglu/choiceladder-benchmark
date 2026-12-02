@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "Relative to direct 27B rewards, the largest category gain is on HOI (+1.75); De&Re is slightly lower (−0.09). Results are observations from one run per method, without a claim of statistical significance.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.09328",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 94.5,
+ "usage": {
+  "input_tokens": 23330,
+  "output_tokens": 9076,
+  "thinking_tokens": 8959,
+  "cache_read_tokens": 0,
+  "total_tokens": 32406
+ }
+}

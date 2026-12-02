@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "pass4 , the share of tasks solved on all four tries, rose on all three models, by 10.7 points on average, and nearly doubled on the weakest model, Gemma 4 26B A4B (0.220 to 0.420).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_24501210",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.3,
+ "usage": {
+  "input_tokens": 14500,
+  "output_tokens": 5031,
+  "thinking_tokens": 4900,
+  "cache_read_tokens": 11630,
+  "total_tokens": 19531
+ }
+}

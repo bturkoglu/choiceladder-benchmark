@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Our 8B student improves over the strongest baseline, listwise DirectRank, by 1.42 points on TREC DL and 2.20 points on BEIR.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.42128",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.7,
+ "usage": {
+  "input_tokens": 42519,
+  "output_tokens": 3537,
+  "thinking_tokens": 3429,
+  "cache_read_tokens": 0,
+  "total_tokens": 46056
+ }
+}

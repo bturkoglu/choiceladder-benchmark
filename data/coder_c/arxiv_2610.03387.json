@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Artificial omission gives D/F = 86.0%/27.7% for Laya, 63.7%/3.3% for Jev and 45.0%/3.7% for Qwen on 300 matched queries at k = 5.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.03387",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.7,
+ "usage": {
+  "input_tokens": 43963,
+  "output_tokens": 5054,
+  "thinking_tokens": 4926,
+  "cache_read_tokens": 0,
+  "total_tokens": 49017
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "Method A includes 87 single-authored papers (out of 166), whereas B-native filters out the noise—reducing the number of resolved papers to 98 while increasing the number of edges from 237 to 247.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_23917913",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.6,
+ "usage": {
+  "input_tokens": 27077,
+  "output_tokens": 3684,
+  "thinking_tokens": 3558,
+  "cache_read_tokens": 0,
+  "total_tokens": 30761
+ }
+}

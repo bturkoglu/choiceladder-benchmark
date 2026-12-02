@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "17",
+ "outcome_quote": "When each question is asked once, JEV’s probabilities are also better calibrated than GPT-6 Luna’s token probabilities, though not consistently better than those of Qwen3.8-27B. As such, the choice to use JEV over other LLMs is task dependent.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.06625",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.0,
+ "usage": {
+  "input_tokens": 56842,
+  "output_tokens": 5408,
+  "thinking_tokens": 5281,
+  "cache_read_tokens": 0,
+  "total_tokens": 62250
+ }
+}

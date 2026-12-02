@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "On YFCC, which consists of everyday photos, the open-weight models reach 62.8–64.4% and outperform the supervised TorchSpatial image classifier (50.1%), but this advantage does not extend to the satellite (fMoW) and fine-grained species (iNat) images.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.30564",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.3,
+ "usage": {
+  "input_tokens": 40346,
+  "output_tokens": 4097,
+  "thinking_tokens": 3960,
+  "cache_read_tokens": 0,
+  "total_tokens": 44443
+ }
+}

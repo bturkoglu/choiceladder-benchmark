@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Table 1 shows that FaceJev achieves the highest Seen Mean BACC of 97.53% and an Unseen Mean BACC of 84.23%, outperforming the strongest baseline on Unseen methods by 7.25 percentage points.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.21604",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 29.4,
+ "usage": {
+  "input_tokens": 29643,
+  "output_tokens": 2449,
+  "thinking_tokens": 2318,
+  "cache_read_tokens": 0,
+  "total_tokens": 32092
+ }
+}

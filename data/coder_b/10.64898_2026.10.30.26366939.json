@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "9",
+ "outcome_quote": "Jev agreed with experts\n      more often than both frontier judges on HealthBench and Real-POCQi and more often\n      than Sol on When Rubrics Fail, while Opus agreed more often on MedVAL.",
+ "confidence": "high",
+ "key": "10.64898_2026.10.30.26366939",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 12.7
+}

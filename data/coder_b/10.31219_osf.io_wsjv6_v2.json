@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "9",
+ "outcome_quote": "Astra exceeded P03 by 45 judgments (10.49\npoints) and the best Jev vote by 31 (7.23 points), with lower score difference (4.57 against 7.47\nand 7.55).",
+ "confidence": "high",
+ "key": "10.31219_osf.io_wsjv6_v2",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 14.2
+}

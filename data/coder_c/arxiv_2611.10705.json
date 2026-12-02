@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "On the six single-choice tasks it averages 62.0, above every small LLM under IO (48.3–59.3) but below every large one (64.7–74.5).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.10705",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.1,
+ "usage": {
+  "input_tokens": 55977,
+  "output_tokens": 2390,
+  "thinking_tokens": 2272,
+  "cache_read_tokens": 0,
+  "total_tokens": 58367
+ }
+}

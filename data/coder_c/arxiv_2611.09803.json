@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "13",
+ "outcome_quote": "where the LLM flips on a few percent of items and the base Laya on several times more, the encoder is clearly the less order-robust of the two",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.09803",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.8,
+ "usage": {
+  "input_tokens": 32452,
+  "output_tokens": 4959,
+  "thinking_tokens": 4856,
+  "cache_read_tokens": 0,
+  "total_tokens": 37411
+ }
+}

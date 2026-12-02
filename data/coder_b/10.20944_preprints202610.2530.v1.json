@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "outcome_page": "",
+ "outcome_quote": "",
+ "confidence": "high",
+ "key": "10.20944_preprints202610.2530.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 9.1
+}

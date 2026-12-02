@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "2",
+ "outcome_quote": "Encoders were best internally (English 0.9853; radiologist-checked Japanese 0.9576) and exceeded Jev (differences 0.0367, 95% CI 0.0258-0.0484; 0.0336, 0.0215-0.0464). Externally, Jev (0.8844) lay within the encoder seed range (0.8656-0.9144)",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "10.64898_2026.11.18.26368388",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.5,
+ "usage": {
+  "input_tokens": 26882,
+  "output_tokens": 4159,
+  "thinking_tokens": 3965,
+  "cache_read_tokens": 0,
+  "total_tokens": 31041
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Reranker-8B leads by 1.6 hit@1 on natural images and by 1.0 nDCG@10 on ViDoRe V3, where Qwen3.8-27B is higher on energy only (Table 9). JEV-27B-VL is the best reranker on both visual-document benchmarks (85.42 nDCG@5 and 62.03 nDCG@10).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.28435",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 29.2,
+ "usage": {
+  "input_tokens": 34020,
+  "output_tokens": 3557,
+  "thinking_tokens": 3385,
+  "cache_read_tokens": 0,
+  "total_tokens": 37577
+ }
+}

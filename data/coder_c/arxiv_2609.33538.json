@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "The data therefore support equivalence rather than superiority: across both models and both protocols the 95% intervals exclude a Jev deficit larger than 0.20 points.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2609.33538",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.7,
+ "usage": {
+  "input_tokens": 8981,
+  "output_tokens": 2961,
+  "thinking_tokens": 2856,
+  "cache_read_tokens": 11828,
+  "total_tokens": 11942
+ }
+}

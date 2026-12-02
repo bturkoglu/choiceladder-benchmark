@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "DeFT-RAG achieves the highest score on all three metrics in all six settings",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.37826",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 52.2,
+ "usage": {
+  "input_tokens": 25151,
+  "output_tokens": 5349,
+  "thinking_tokens": 5263,
+  "cache_read_tokens": 11636,
+  "total_tokens": 30500
+ }
+}

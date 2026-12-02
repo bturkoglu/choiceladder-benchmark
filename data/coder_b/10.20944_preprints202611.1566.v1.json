@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "outcome_page": "5",
+ "outcome_quote": "The resulting ROC-AUC exceeds that of REVEL, the\n              strongest published comparator in the pooled evaluation",
+ "confidence": "medium",
+ "key": "10.20944_preprints202611.1566.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 12.9
+}

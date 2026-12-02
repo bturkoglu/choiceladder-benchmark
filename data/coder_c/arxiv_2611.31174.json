@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "The model d3-mini achieves higher average accuracy, but its advantage vanishes under the worst-case order, where the two models are not significantly different.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.31174",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.5,
+ "usage": {
+  "input_tokens": 58003,
+  "output_tokens": 3976,
+  "thinking_tokens": 3877,
+  "cache_read_tokens": 0,
+  "total_tokens": 61979
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "先推理的评判更好，但有代价。在随机抽取的 1000 次尝试上，先推理再作答的 AR 模型达到 AUROC 0.92（在该子集中两种结果都有的 82 道题内部为 0.91），同样这些尝试上 Kev-4B 的 correct 为 0.88 和 0.88。",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23441430",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.5,
+ "usage": {
+  "input_tokens": 32820,
+  "output_tokens": 4220,
+  "thinking_tokens": 4066,
+  "cache_read_tokens": 0,
+  "total_tokens": 37040
+ }
+}

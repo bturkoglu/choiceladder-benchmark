@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Surpassing the strongest baseline in Table II by 5.8–6.4 percentage points in Macro-F1 and ranking first in class-wise F1 across all response states establishes the effectiveness of S1Pert for unseen-target response prediction.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.17705",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.1,
+ "usage": {
+  "input_tokens": 29973,
+  "output_tokens": 4164,
+  "thinking_tokens": 4038,
+  "cache_read_tokens": 11636,
+  "total_tokens": 34137
+ }
+}

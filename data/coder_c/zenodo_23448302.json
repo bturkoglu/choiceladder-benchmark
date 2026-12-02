@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "within 0.9 points of Gemma on Banking77 and CLINC150 (90% intervals; no margin was pre-speciﬁed). It is 4.0 points ahead on the conﬁrmatory MASSIVE draw (p = .0001), but not on the three further draws (+0.5, −0.8, −3.5).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23448302",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 49.4,
+ "usage": {
+  "input_tokens": 25682,
+  "output_tokens": 5018,
+  "thinking_tokens": 4871,
+  "cache_read_tokens": 11634,
+  "total_tokens": 30700
+ }
+}

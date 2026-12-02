@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "On iNews (Table 2), our 9B models are competitive with the evaluated frontier LLMs in predicting individual affective responses, achieving lower MAEs than their best results on Arousal and Dominance.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.33282",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.5,
+ "usage": {
+  "input_tokens": 39117,
+  "output_tokens": 4333,
+  "thinking_tokens": 4226,
+  "cache_read_tokens": 11824,
+  "total_tokens": 43450
+ }
+}

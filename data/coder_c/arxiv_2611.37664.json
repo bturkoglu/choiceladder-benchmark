@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "On BEIR datasets like TREC-COVID, SciFact, and FiQA, Jev-Score consistently outperforms GPT-4o-mini Score. Conversely, GPT-4o-mini retains a strong advantage on reasoning-intensive BRIGHT datasets (e.g., Earth Science and Biology)",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.37664",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.6,
+ "usage": {
+  "input_tokens": 29205,
+  "output_tokens": 4047,
+  "thinking_tokens": 3922,
+  "cache_read_tokens": 0,
+  "total_tokens": 33252
+ }
+}

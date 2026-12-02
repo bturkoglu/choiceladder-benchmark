@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "Perplexity Decider Flash v1.2    70.9 1.57 69.3 23.0       12.5   93.2 1.09 92.1 10.7    2.5 1,662 2,761 0.11\n    Gemini 3.5 Flash-Lite            69.5 0.97 68.5 11.9       10.0   92.5 1.24 91.2 16.3    1.3 1,392 1,835 2.03",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.02155",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 64.9,
+ "usage": {
+  "input_tokens": 23912,
+  "output_tokens": 7519,
+  "thinking_tokens": 7297,
+  "cache_read_tokens": 11636,
+  "total_tokens": 31431
+ }
+}

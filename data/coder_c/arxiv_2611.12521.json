@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "24",
+ "outcome_quote": "Across both e-SNLI and HANS, ≥ 4B System 1 models (Tev1-4B, Clef-Flash-9B, Nimble-9B, Clef-27B) outperform both System 2 modes in accuracy (0.883–0.937 on e-SNLI; 0.893–0.940 on HANS) and raw calibration (ECEw = 0.024–0.087).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.12521",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.4,
+ "usage": {
+  "input_tokens": 57538,
+  "output_tokens": 4592,
+  "thinking_tokens": 4408,
+  "cache_read_tokens": 0,
+  "total_tokens": 62130
+ }
+}

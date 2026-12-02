@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "On the same pooled judgments JEV ranks eighth of the fifteen LLM judges, 1.7 points behind GPT-6 and 2.8 behind GPT-5.6.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.26550",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 53.9,
+ "usage": {
+  "input_tokens": 45755,
+  "output_tokens": 6420,
+  "thinking_tokens": 6314,
+  "cache_read_tokens": 11824,
+  "total_tokens": 52175
+ }
+}

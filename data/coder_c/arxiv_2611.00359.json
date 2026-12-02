@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Jev’s AUROC was higher than that of Binoculars by 0.211 (0.132–0.294), than that of Fast-DetectGPT by 0.176 (0.099–0.256) and, in the post-hoc comparison, than that of RADAR by 0.215 (0.157–0.264).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.00359",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 43.6,
+ "usage": {
+  "input_tokens": 27436,
+  "output_tokens": 4785,
+  "thinking_tokens": 4617,
+  "cache_read_tokens": 0,
+  "total_tokens": 32221
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "Compared with Jev, it improves accuracy and Macro-F1 by 2.16 and 2.37 percentage points, respectively, adds 21 correctly classified instances, and reduces false negatives by 17 and false positives by 4.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.31056",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.8,
+ "usage": {
+  "input_tokens": 7514,
+  "output_tokens": 2551,
+  "thinking_tokens": 2426,
+  "cache_read_tokens": 11634,
+  "total_tokens": 10065
+ }
+}

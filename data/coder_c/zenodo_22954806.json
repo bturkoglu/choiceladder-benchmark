@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "The Jev reading is the weakest of the three, since its margin over the threshold is at most 0.04, and in the earlier design deepseek-chat did not declare Order-0 under either wording.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22954806",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 35.9,
+ "usage": {
+  "input_tokens": 8668,
+  "output_tokens": 3918,
+  "thinking_tokens": 3807,
+  "cache_read_tokens": 11631,
+  "total_tokens": 12586
+ }
+}

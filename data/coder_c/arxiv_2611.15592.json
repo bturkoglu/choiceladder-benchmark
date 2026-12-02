@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "19",
+ "outcome_quote": "all five readouts lie between 81.3% and 82.0% in-domain, and the 0.5M-parameter cosine head matches the 27M-parameter joint schema head in-domain at half its inference time.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.15592",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 57.3,
+ "usage": {
+  "input_tokens": 36363,
+  "output_tokens": 5487,
+  "thinking_tokens": 5364,
+  "cache_read_tokens": 0,
+  "total_tokens": 41850
+ }
+}

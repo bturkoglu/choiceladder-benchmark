@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "15",
+ "outcome_quote": "In agreement with physicians, Jev matched or exceeded seven of the 12 LLM judges in use case 1 with either reading, including Claude Opus 5.5 and GPT-6; in use case 2, it matched or exceeded four of six.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.28826",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.8,
+ "usage": {
+  "input_tokens": 29836,
+  "output_tokens": 4733,
+  "thinking_tokens": 4613,
+  "cache_read_tokens": 11641,
+  "total_tokens": 34569
+ }
+}

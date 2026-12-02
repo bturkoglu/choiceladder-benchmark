@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "1",
+ "outcome_quote": "We also report the negative results. An always-on plug forgets. A plug for a skill the body already has adds nothing. Small, skewed training data only teaches the majority label. Detectors can leak to similar tasks.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_24138942",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 61.2,
+ "usage": {
+  "input_tokens": 8006,
+  "output_tokens": 7143,
+  "thinking_tokens": 7031,
+  "cache_read_tokens": 11631,
+  "total_tokens": 15149
+ }
+}

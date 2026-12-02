@@ -1,0 +1,11 @@
+{
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "outcome_page": "14",
+ "outcome_quote": "Laya-Med reached 81.1% macro-F1 on the four-diagnosis task, compared with 84.6% for\n              Qwen3.8-27B, while reducing mean processing time from 0.60 s to 10.8 ms per case.",
+ "confidence": "high",
+ "key": "10.20944_preprints202611.0046.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 12.0
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "However, this competitive performance does not extend to ZS-CSD. Jev achieves 58.43% macro-F1, falling 15.19 and 13.99 points behind GPT-5.6 and Claude Sonnet 5, respectively.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.11901",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 39.7,
+ "usage": {
+  "input_tokens": 24278,
+  "output_tokens": 3475,
+  "thinking_tokens": 3347,
+  "cache_read_tokens": 0,
+  "total_tokens": 27753
+ }
+}

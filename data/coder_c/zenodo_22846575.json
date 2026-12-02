@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Las reglas obtuvieron 96,7% y 100%; Kev, 20% y 80%; Jev, 60% y 96,7%.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "zenodo_22846575",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 21.3,
+ "usage": {
+  "input_tokens": 17539,
+  "output_tokens": 2127,
+  "thinking_tokens": 2014,
+  "cache_read_tokens": 0,
+  "total_tokens": 19666
+ }
+}

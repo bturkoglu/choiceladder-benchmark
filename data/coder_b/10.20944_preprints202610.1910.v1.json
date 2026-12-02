@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "outcome_vs_strongest_baseline": "mixed",
+ "outcome_page": "9",
+ "outcome_quote": "Perplexity Decider\n                      Perplexity Decider (API)\n                                     Clef 27B\n                            Qwen3.8 readout\n                                 Clef-flash 9B\n                                      Jev 1.13",
+ "confidence": "high",
+ "key": "10.20944_preprints202610.1910.v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 19.7
+}

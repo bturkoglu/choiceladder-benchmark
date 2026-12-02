@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "The top of the range, however, belonged to LLMs. Astra exceeded P03 by 45 judgments (10.49 points) and the best Jev vote by 31 (7.23 points), with lower score difference (4.57 against 7.47 and 7.55).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "10.31219_osf.io_wsjv6_v2",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 23.8,
+ "usage": {
+  "input_tokens": 27516,
+  "output_tokens": 2130,
+  "thinking_tokens": 1990,
+  "cache_read_tokens": 0,
+  "total_tokens": 29646
+ }
+}

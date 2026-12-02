@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "As shown in Table 2, Kev-Bio achieves the lowest average error on both metrics among the reported methods, with 22.50 pixels MRE and 15.38 MAE, compared with 23.88 and 17.47 for the strongest respective baselines.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.03360",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 20.8,
+ "usage": {
+  "input_tokens": 23633,
+  "output_tokens": 1996,
+  "thinking_tokens": 1858,
+  "cache_read_tokens": 0,
+  "total_tokens": 25629
+ }
+}

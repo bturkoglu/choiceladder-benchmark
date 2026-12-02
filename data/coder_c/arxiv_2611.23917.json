@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "12",
+ "outcome_quote": "Vanguard is ahead of every other judge on both tasks, except for a tie with the 32B asked the same question on Mind2Web.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.23917",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 138.1,
+ "usage": {
+  "input_tokens": 46803,
+  "output_tokens": 3737,
+  "thinking_tokens": 3631,
+  "cache_read_tokens": 11636,
+  "total_tokens": 50540
+ }
+}

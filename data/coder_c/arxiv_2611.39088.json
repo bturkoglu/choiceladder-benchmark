@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "Jev can narrow capability gaps, but delegation gains depend on the host and workflow. The same decision can help one host and hurt another, and its effect can reverse across workflows.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.39088",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.4,
+ "usage": {
+  "input_tokens": 32567,
+  "output_tokens": 2574,
+  "thinking_tokens": 2472,
+  "cache_read_tokens": 0,
+  "total_tokens": 35141
+ }
+}

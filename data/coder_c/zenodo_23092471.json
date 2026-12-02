@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "38",
+ "outcome_quote": "it reaches 0.850 tactic [0.815, 0.884] / 0.629 exact [0.583, 0.674], above its development score (0.782 [0.655, 0.891] / 0.582) and +0.089 tactic over the strongest same-convention baseline (zero-shot Kev-4B, 0.761)",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_23092471",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 48.5,
+ "usage": {
+  "input_tokens": 35598,
+  "output_tokens": 5748,
+  "thinking_tokens": 5567,
+  "cache_read_tokens": 11631,
+  "total_tokens": 41346
+ }
+}

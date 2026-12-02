@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Figure 5 shows that Qwen reaches 100% present and absent menu accuracy on both arithmetic and purchase totals.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.39496",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.4,
+ "usage": {
+  "input_tokens": 24657,
+  "output_tokens": 2610,
+  "thinking_tokens": 2515,
+  "cache_read_tokens": 0,
+  "total_tokens": 27267
+ }
+}

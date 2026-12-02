@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "M7 reaches .399 accuracy against a .366 majority class, Brier .751 against M6’s .084, and confidence-vs-error AUROC .655 against .932.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "zenodo_22918573",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.3,
+ "usage": {
+  "input_tokens": 17471,
+  "output_tokens": 2652,
+  "thinking_tokens": 2526,
+  "cache_read_tokens": 11630,
+  "total_tokens": 20123
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "The trained classifiers were nearly perfect on the synthetic Bitext data: ModernBERT reached 99.8% and TF-IDF 99.9%. ModernBERT was also strong on BANKING77 (93.9%), but on CLINC150 it reached only 90.8%, below both Clef models",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "10.20944_preprints202610.1480.v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.6,
+ "usage": {
+  "input_tokens": 42624,
+  "output_tokens": 3906,
+  "thinking_tokens": 3766,
+  "cache_read_tokens": 0,
+  "total_tokens": 46530
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "",
+ "outcome_quote": "",
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "key": "arxiv_2611.07934",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 75.1,
+ "usage": {
+  "input_tokens": 21373,
+  "output_tokens": 7886,
+  "thinking_tokens": 7821,
+  "cache_read_tokens": 11636,
+  "total_tokens": 29259
+ }
+}

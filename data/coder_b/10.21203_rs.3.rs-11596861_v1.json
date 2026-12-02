@@ -1,0 +1,11 @@
+{
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "outcome_vs_strongest_baseline": "tied",
+ "outcome_page": "6",
+ "outcome_quote": "Under the planned utterance bootstrap, both agreement-difference intervals between the typed\nmodel and Claude Opus 5.5 included zero and allowed Claude Opus 5.5 to agree better by up\nto 0.079 and 0.089.",
+ "confidence": "medium",
+ "key": "10.21203_rs.3.rs-11596861_v1",
+ "coder": "gpt-6-astra/codex-exec",
+ "sec": 14.4
+}

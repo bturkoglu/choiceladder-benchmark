@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "PACT matches the published recipe in accuracy (84.6 vs. 85.2%; McNemar p ≥ 0.50 at every seed) while giving the lowest position bias of all runs (answer flips under relabelling 9.8 vs. 13.8%)",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2609.35865",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 55.2,
+ "usage": {
+  "input_tokens": 34882,
+  "output_tokens": 5405,
+  "thinking_tokens": 5274,
+  "cache_read_tokens": 0,
+  "total_tokens": 40287
+ }
+}

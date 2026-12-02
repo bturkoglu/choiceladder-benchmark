@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "All nine rungs, both families, land at 0.370–0.383 (prior baseline 0.379); the directional (noul) subtask never exceeds the always-up baseline meaningfully (0.501–0.521 vs. 0.519).",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2611.03755",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 75.7,
+ "usage": {
+  "input_tokens": 28748,
+  "output_tokens": 9031,
+  "thinking_tokens": 8896,
+  "cache_read_tokens": 0,
+  "total_tokens": 37779
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "10",
+ "outcome_quote": "On “is this rule in force?” it scores 0.51 without the official text and 0.81 with it, the same pattern as the generative models.",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23911637",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 60.7,
+ "usage": {
+  "input_tokens": 44565,
+  "output_tokens": 7126,
+  "thinking_tokens": 7023,
+  "cache_read_tokens": 0,
+  "total_tokens": 51691
+ }
+}

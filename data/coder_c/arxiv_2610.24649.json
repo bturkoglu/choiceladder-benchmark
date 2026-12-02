@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "Jev increased cost per attempt by 19% (geometric-mean ratio 1.19, 95% CI 1.02–1.36; Table 2). The pass rate was identical, 73.0% in both arms (difference +0.0 pp, 95% CI −11.1 to +12.7).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.24649",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 52.4,
+ "usage": {
+  "input_tokens": 11486,
+  "output_tokens": 5798,
+  "thinking_tokens": 5646,
+  "cache_read_tokens": 11641,
+  "total_tokens": 17284
+ }
+}

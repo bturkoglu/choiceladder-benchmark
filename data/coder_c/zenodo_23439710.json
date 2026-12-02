@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "在同一任务上，一个 kev_gated run 胜过一个 ar_gated run 的概率为 0.78；分任务看，Hopper 上为 1.00，HalfCheetah 上为 1.00，Walker2d 上为 0.88，而 Swimmer（0.52）和 Reacher（0.48）上接近持平。",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "zenodo_23439710",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 40.7,
+ "usage": {
+  "input_tokens": 15672,
+  "output_tokens": 4433,
+  "thinking_tokens": 4273,
+  "cache_read_tokens": 11634,
+  "total_tokens": 20105
+ }
+}

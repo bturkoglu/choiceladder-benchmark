@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Piccolo-27B ranks first on Vision Full (75.59) and Private (70.97), with 80.22 Public (Table 3a).",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2611.24651",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.3,
+ "usage": {
+  "input_tokens": 28015,
+  "output_tokens": 3524,
+  "thinking_tokens": 3411,
+  "cache_read_tokens": 11636,
+  "total_tokens": 31539
+ }
+}

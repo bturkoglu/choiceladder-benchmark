@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Generic selection succeeds on 296 annotations (29.3%) and direct Qwen3.5-27B on 322 (31.8%). The SFT pipelines exceed direct generation by 20.8 percentage points at 4B and 20.3 at 1.7B.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.36595",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 34.8,
+ "usage": {
+  "input_tokens": 25994,
+  "output_tokens": 3635,
+  "thinking_tokens": 3496,
+  "cache_read_tokens": 0,
+  "total_tokens": 29629
+ }
+}

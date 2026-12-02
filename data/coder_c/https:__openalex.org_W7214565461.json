@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Jev is more accurate than -c in every cell on both tasks, and less accurate than the task-exposed checkpoint in every cell on AG News, whereas on SST-2 no cell resolves a difference from the task-exposed checkpoint.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "https:__openalex.org_W7214565461",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.8,
+ "usage": {
+  "input_tokens": 27249,
+  "output_tokens": 3724,
+  "thinking_tokens": 3601,
+  "cache_read_tokens": 0,
+  "total_tokens": 30973
+ }
+}

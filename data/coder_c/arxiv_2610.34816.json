@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "Yet which model ranks better depends on the workload, and the gains can come with higher latency and far greater GPU memory use.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.34816",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 27.5,
+ "usage": {
+  "input_tokens": 23933,
+  "output_tokens": 2647,
+  "thinking_tokens": 2551,
+  "cache_read_tokens": 11636,
+  "total_tokens": 26580
+ }
+}

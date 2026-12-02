@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "7",
+ "outcome_quote": "Table 1 shows that Jeva leads seven of eight slices in full-coverage accuracy, exceeding 90% on BANKING77 and MASSIVE at both candidate counts.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "arxiv_2610.18773",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 31.5,
+ "usage": {
+  "input_tokens": 37113,
+  "output_tokens": 3290,
+  "thinking_tokens": 3182,
+  "cache_read_tokens": 0,
+  "total_tokens": 40403
+ }
+}

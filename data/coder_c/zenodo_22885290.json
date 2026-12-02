@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "8",
+ "outcome_quote": "Claude Sonnet 4.6 beats Jev on the two tasks that require chaining inferences—ANLI-R3 (-0.060 accuracy) and dialogue-grounded hallucination (-0.029 AUROC)—while tying on the other five, at 42–97× the cost",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22885290",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 28.6,
+ "usage": {
+  "input_tokens": 32284,
+  "output_tokens": 2707,
+  "thinking_tokens": 2573,
+  "cache_read_tokens": 0,
+  "total_tokens": 34991
+ }
+}

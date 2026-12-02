@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "Tron-1B is ahead on all four benchmarks, by 2.9 points on AG News, 6.9 on typed-decisions, 7.0 on Banking77 and 44.9 on Emotion, for a mean of 90.1 against 74.7.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "key": "zenodo_23066521",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 24.5,
+ "usage": {
+  "input_tokens": 18170,
+  "output_tokens": 2330,
+  "thinking_tokens": 2195,
+  "cache_read_tokens": 11631,
+  "total_tokens": 20500
+ }
+}

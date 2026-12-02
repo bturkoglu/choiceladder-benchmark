@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "On ALFWorld and MapReader, mean success rates are only 0.2 and 0.6 percentage points below those under full LLM control, respectively, while LLM requests are substantially reduced (Figure 3).",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.25363",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.8,
+ "usage": {
+  "input_tokens": 33017,
+  "output_tokens": 3418,
+  "thinking_tokens": 3308,
+  "cache_read_tokens": 0,
+  "total_tokens": 36435
+ }
+}

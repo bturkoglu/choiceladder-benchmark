@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "1",
+ "outcome_quote": "VX-One wins clearly under temporal drift on CIC-IDS2017 (0.734±0.022 vs. 0.639±0.027, paired Δ=+0.095), but calibrated XGBoost wins multi-class attribution on all three benchmarks",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.30090",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 36.7,
+ "usage": {
+  "input_tokens": 32165,
+  "output_tokens": 3449,
+  "thinking_tokens": 3312,
+  "cache_read_tokens": 11636,
+  "total_tokens": 35614
+ }
+}

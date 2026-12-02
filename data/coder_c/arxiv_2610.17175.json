@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "At 24 layers, FunDM and FunDM+1T score 0.747 and 0.750 versus the teacher’s 0.757, retaining 98.7% and 99.2% of its mean accuracy.",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.17175",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 47.8,
+ "usage": {
+  "input_tokens": 32097,
+  "output_tokens": 4828,
+  "thinking_tokens": 4695,
+  "cache_read_tokens": 0,
+  "total_tokens": 36925
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "5",
+ "outcome_quote": "On MetaMedQA, Jev was 7.9 percentage points less accurate (74.8% vs 82.7%). On the diagnostic benchmarks, the difference reached 22.6 points on DiagnosisArena-MCQ (59.8% vs 82.4%) and 20.6 points on the NEJM cases (61.8% vs 82.4%).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.34024",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.2,
+ "usage": {
+  "input_tokens": 38258,
+  "output_tokens": 2698,
+  "thinking_tokens": 2542,
+  "cache_read_tokens": 0,
+  "total_tokens": 40956
+ }
+}

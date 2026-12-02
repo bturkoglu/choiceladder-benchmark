@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "6",
+ "outcome_quote": "NavDecision achieves performance comparable to the strong autoregressive baseline FutureNav-4B [50], with only a 0.80% lower SR on R2R-CE and a 3.67% higher SR on the more challenging RxR-CE benchmark.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.28796",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 42.0,
+ "usage": {
+  "input_tokens": 31730,
+  "output_tokens": 4914,
+  "thinking_tokens": 4792,
+  "cache_read_tokens": 0,
+  "total_tokens": 36644
+ }
+}

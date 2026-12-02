@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "13",
+ "outcome_quote": "Where the access-policy, placement and forwarding tasks define complete feasibility and cost predicates, the full rule satisfies every measured condition with sub-millisecond computation (Tables 8, 12 and 11).",
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2610.06425",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 45.3,
+ "usage": {
+  "input_tokens": 57294,
+  "output_tokens": 4560,
+  "thinking_tokens": 4444,
+  "cache_read_tokens": 0,
+  "total_tokens": 61854
+ }
+}

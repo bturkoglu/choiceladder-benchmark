@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "25",
+ "outcome_quote": "A System 1 decision head added little discrimination over its own backbone on report text, MR safety and MRI sequences, gained on chest radiograph lines and CT findings, and lost on MRI motion.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2611.01631",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.8,
+ "usage": {
+  "input_tokens": 19972,
+  "output_tokens": 2857,
+  "thinking_tokens": 2748,
+  "cache_read_tokens": 11636,
+  "total_tokens": 22829
+ }
+}

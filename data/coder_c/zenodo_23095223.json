@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "7",
+ "outcome_quote": "yielding 50.0% standalone accuracy (Wilson 95% CI: [36.6%, 63.4%]). As demonstrated in Section VI, cascading Laya with Qwen3.8-27B resolves this trade-off, elevating joint system accuracy to 96.0% (Wilson 95% CI: [86.5%, 98.9%]) with 0 false negatives.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_23095223",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 38.0,
+ "usage": {
+  "input_tokens": 20943,
+  "output_tokens": 4421,
+  "thinking_tokens": 4262,
+  "cache_read_tokens": 11631,
+  "total_tokens": 25364
+ }
+}

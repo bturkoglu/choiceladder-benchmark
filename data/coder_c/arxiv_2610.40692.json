@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "5",
+ "outcome_quote": "Across the 500 synthetic tasks, CausalGrade records 272 hits, achieving a hit rate of 54.4%. This exceeds the 19.6% achieved by CDFM and the 48.4% achieved by κG by 34.8 and 6.0 percentage points, respectively.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "key": "arxiv_2610.40692",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.4,
+ "usage": {
+  "input_tokens": 21816,
+  "output_tokens": 3137,
+  "thinking_tokens": 2995,
+  "cache_read_tokens": 0,
+  "total_tokens": 24953
+ }
+}

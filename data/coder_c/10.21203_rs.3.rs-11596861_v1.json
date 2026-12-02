@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "3",
+ "outcome_quote": "Jev showed high panel agreement, although Claude Opus 5.5 had higher point estimates on both tasks. Against the ten-expert plurality, its estimated calibration error was lower than both LLMs', clearly so only against Claude Opus 5.5.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "10.21203_rs.3.rs-11596861_v1",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 32.5,
+ "usage": {
+  "input_tokens": 30398,
+  "output_tokens": 3741,
+  "thinking_tokens": 3624,
+  "cache_read_tokens": 0,
+  "total_tokens": 34139
+ }
+}

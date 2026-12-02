@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "10",
+ "outcome_quote": "Task-specific EEGNet achieved higher joint accuracy on paired questions, and EEGJev’s refusal head outperformed EEGNet’s confidence rule.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2611.32100",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 33.9,
+ "usage": {
+  "input_tokens": 44305,
+  "output_tokens": 3419,
+  "thinking_tokens": 3318,
+  "cache_read_tokens": 0,
+  "total_tokens": 47724
+ }
+}

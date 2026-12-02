@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "6",
+ "outcome_quote": "With WEV as its System One, jev-ultrafast completes as many held-out tasks as with its teacher (Table 6). The differences between rows are within noise",
+ "outcome_vs_strongest_baseline": "tied",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "zenodo_22941163",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 25.5,
+ "usage": {
+  "input_tokens": 17248,
+  "output_tokens": 2640,
+  "thinking_tokens": 2537,
+  "cache_read_tokens": 11631,
+  "total_tokens": 19888
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "22",
+ "outcome_quote": "Jev is 1.5 points lower on CFB and 3.4 higher on FinTrace, CLM is 4.7 and 0.6 points lower",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "key": "arxiv_2610.18497",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 53.0,
+ "usage": {
+  "input_tokens": 43743,
+  "output_tokens": 6971,
+  "thinking_tokens": 6864,
+  "cache_read_tokens": 11632,
+  "total_tokens": 50714
+ }
+}

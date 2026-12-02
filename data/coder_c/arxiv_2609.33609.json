@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "9",
+ "outcome_quote": "Jev-LDE reaches 65.6% accuracy, improving over Keep by 12.8 points and the directly prompted Meta-Llama-3-8B-Instruct editor by 7.8 points.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2609.33609",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 46.1,
+ "usage": {
+  "input_tokens": 30135,
+  "output_tokens": 5474,
+  "thinking_tokens": 5358,
+  "cache_read_tokens": 11824,
+  "total_tokens": 35609
+ }
+}

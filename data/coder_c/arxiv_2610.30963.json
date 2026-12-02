@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "9",
+ "outcome_quote": "ReDence achieves an F1 score of 0.97, substantially outperforming Mentor (0.82) and all baseline detectors.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2610.30963",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 37.1,
+ "usage": {
+  "input_tokens": 42217,
+  "output_tokens": 3561,
+  "thinking_tokens": 3461,
+  "cache_read_tokens": 0,
+  "total_tokens": 45778
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "confidence": "medium",
+ "outcome_page": "4",
+ "outcome_quote": "Two hundred labels and a logistic regression have the highest point accuracy on every field, but no significant lead over the best hosted model on any—and never predict the two rarest classes.",
+ "outcome_vs_strongest_baseline": "mixed",
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "key": "arxiv_2610.32955",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 56.6,
+ "usage": {
+  "input_tokens": 37122,
+  "output_tokens": 6147,
+  "thinking_tokens": 6040,
+  "cache_read_tokens": 0,
+  "total_tokens": 43269
+ }
+}

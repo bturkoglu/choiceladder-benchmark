@@ -1,0 +1,18 @@
+{
+ "confidence": "high",
+ "outcome_page": "3",
+ "outcome_quote": "On fully correct requests, System 1 was significantly ahead in 73 pairs and the LLM in 11, with no significant difference in 24. pplx-decider-27b-based agent was ahead of all 18 LLM-based agents and OpenJev-based agent of 17.",
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "key": "arxiv_2611.21053",
+ "coder": "gemini-4-neon-medium/agy",
+ "sec": 26.5,
+ "usage": {
+  "input_tokens": 24828,
+  "output_tokens": 2395,
+  "thinking_tokens": 2257,
+  "cache_read_tokens": 11636,
+  "total_tokens": 27223
+ }
+}
