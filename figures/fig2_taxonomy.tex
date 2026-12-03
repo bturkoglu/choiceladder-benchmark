@@ -3,7 +3,7 @@
 \input{figstyle}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\useasboundingbox (0,0.70) rectangle (18.19,7.56);
+\useasboundingbox (0,0.36) rectangle (18.19,7.56);
 \shadow{(6.45,6.92)}{(11.74,7.50)}
 \draw[card,draw=cInk,fill=cInk] (6.45,6.92) rectangle (11.74,7.50);
 \node[font=\fs{7.6}\bfseries,text=white,inner sep=0pt] at (9.095,7.21) {LLM decision models\enspace·\enspace 704 studies};
@@ -56,7 +56,7 @@
 \node[font=\fs{6.8}\bfseries,text=cBlueD,inner sep=0pt,anchor=east] at (6.975,2.710) {3};
 \fill[cGreyL] (3.845,2.440) rectangle (6.975,2.505);
 \fill[cBlue] (3.845,2.440) rectangle (3.875,2.505);
-\node[mut,anchor=west,font=\fs{6}] at (3.845,2.060) {144 other or unclear};
+\node[mut,anchor=base west,font=\fs{6.5}] at (3.845,0.870) {144 other or unclear};
 \draw[cLine,line width=0.6pt,rounded corners=2pt] (9.095,6.74) -| (9.095,6.52);
 \shadow{(7.370,2.820)}{(10.820,6.52)}
 \draw[card,draw=cBlue,line width=0.6pt] (7.370,2.820) rectangle (10.820,6.52);
@@ -83,7 +83,7 @@
 \node[font=\fs{6.8}\bfseries,text=cBlueD,inner sep=0pt,anchor=east] at (10.660,3.270) {6};
 \fill[cGreyL] (7.530,3.000) rectangle (10.660,3.065);
 \fill[cBlue] (7.530,3.000) rectangle (7.560,3.065);
-\node[mut,anchor=west,font=\fs{6}] at (7.530,2.620) {37 prompting only or unclear};
+\node[mut,anchor=base west,font=\fs{6.5}] at (7.530,0.870) {37 prompting only or unclear};
 \draw[cLine,line width=0.6pt,rounded corners=2pt] (9.095,6.74) -| (12.780,6.52);
 \shadow{(11.055,2.260)}{(14.505,6.52)}
 \draw[card,draw=cBlue,line width=0.6pt] (11.055,2.260) rectangle (14.505,6.52);
@@ -114,7 +114,7 @@
 \node[font=\fs{6.8}\bfseries,text=cBlueD,inner sep=0pt,anchor=east] at (14.345,2.710) {84};
 \fill[cGreyL] (11.215,2.440) rectangle (14.345,2.505);
 \fill[cBlue] (11.215,2.440) rectangle (11.588,2.505);
-\node[mut,anchor=west,font=\fs{6}] at (11.215,2.060) {several per study possible};
+\node[mut,anchor=base west,font=\fs{6.5}] at (11.215,0.870) {several per study possible};
 \draw[cLine,line width=0.6pt,rounded corners=2pt] (9.095,6.74) -| (16.465,6.52);
 \shadow{(14.740,1.140)}{(18.190,6.52)}
 \draw[card,draw=cBlue,line width=0.6pt] (14.740,1.140) rectangle (18.190,6.52);
@@ -153,7 +153,7 @@
 \node[font=\fs{6.8}\bfseries,text=cBlueD,inner sep=0pt,anchor=east] at (18.030,1.590) {13};
 \fill[cGreyL] (14.900,1.320) rectangle (18.030,1.385);
 \fill[cBlue] (14.900,1.320) rectangle (14.958,1.385);
-\node[mut,anchor=west,font=\fs{6}] at (14.900,0.940) {several per study possible};
-\node[mut,anchor=west,font=\fs{6.2}] at (0,0.94) {Number of studies in each class; bars show the share of all 704 studies.};
+\node[mut,anchor=base west,font=\fs{6.5}] at (14.900,0.870) {several per study possible};
+\node[mut,anchor=base west,font=\fs{6.5}] at (0,0.50) {Number of studies in each class; bars show the share of all 704 studies.};
 \end{tikzpicture}
 \end{document}

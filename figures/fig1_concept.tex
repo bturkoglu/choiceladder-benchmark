@@ -42,7 +42,7 @@
 \node[pill,anchor=west] (o2) at ($(o1.east)+(0.12,0)$) {Shipping};
 \node[pill,anchor=west] (o3) at ($(o2.east)+(0.12,0)$) {Technical};
 \node[pill,anchor=west] (o4) at (0.28,1.72) {Other};
-\node[mut,anchor=west,font=\fs{6}] at (0.28,1.22) {same input for both models};
+\node[mut,anchor=west,font=\fs{6.5}] at (0.28,1.22) {same input for both models};
 
 % branch from the card to the two lanes
 \draw[flow,-] (4.40,3.15) -- (4.72,3.15);
@@ -51,42 +51,41 @@
 \fill[cLine] (4.72,3.15) circle (0.045);
 
 % ---------------- (a) generative lane ----------------
-\shadow{(5.42,3.85)}{(7.72,5.25)}
-\draw[card] (5.42,3.85) rectangle (7.72,5.25);
+\shadow{(5.42,3.80)}{(7.98,5.30)}
+\draw[card] (5.42,3.80) rectangle (7.98,5.30);
 \iconlayers{(5.80,4.55)}{cMuted}
-\node[txt,anchor=west,align=left] at (6.12,4.55) {writes the\\answer token\\by token};
-\draw[flow] (7.72,4.55) -- (8.26,4.55);
+\node[txt,anchor=west,align=left] at (6.14,4.55) {writes the\\answer token\\by token};
+\draw[flow] (7.98,4.55) -- (8.42,4.55);
 % speech bubble with the generated text
-\shadow{(8.30,3.95)}{(12.86,5.22)}
-\draw[card] (8.30,3.95) -- (8.30,5.22) -- (12.86,5.22) -- (12.86,3.95) -- (9.25,3.95) -- (8.98,3.70) -- (8.98,3.95) -- cycle;
-\node[txt,anchor=west,font=\fs{7}\itshape,text width=4.2cm] at (8.50,4.60) {``This looks like a payment issue, so the best team is Billing.''};
-\node[mut,anchor=west,font=\fs{6.2}] at (9.40,3.70) {about 40 output tokens};
+\shadow{(8.46,3.95)}{(12.86,5.22)}
+\draw[card] (8.46,3.95) -- (8.46,5.22) -- (12.86,5.22) -- (12.86,3.95) -- (9.41,3.95) -- (9.14,3.70) -- (9.14,3.95) -- cycle;
+\node[txt,anchor=west,font=\fs{7}\itshape,text width=4.1cm] at (8.66,4.60) {``This looks like a payment issue, so the best team is Billing.''};
 \draw[flow] (12.86,4.55) -- (13.42,4.55);
 \shadow{(13.46,3.98)}{(15.46,5.12)}
 \draw[card] (13.46,3.98) rectangle (15.46,5.12);
 \node[txt,align=center,anchor=center] at (14.46,4.76) {parse the text};
-\node[mut,align=center,anchor=center,font=\fs{6.2}] at (14.46,4.34) {rules, a regex or\\a second call};
+\node[mut,align=center,anchor=center,font=\fs{6.5}] at (14.46,4.32) {rules, a regex or\\a second call};
 \draw[flow] (15.46,4.55) -- (16.02,4.55);
-\node[pill,minimum width=1.55cm,minimum height=0.46cm,font=\fs{7}\bfseries] (ra) at (16.98,4.72) {Billing};
-\node[font=\fs{6.2},text=cOrangeD,inner sep=0pt] at (16.98,4.25) {no probability};
-\node[mut,anchor=east,font=\fs{6.2}] at (17.92,3.60) {the text does not always parse};
+\node[pill,minimum width=1.55cm,minimum height=0.46cm,font=\fs{7}\bfseries] (ra) at (16.90,4.72) {Billing};
+\node[font=\fs{6.5},text=cOrangeD,inner sep=0pt] at (16.90,4.25) {no option probabilities};
+\node[mut,anchor=east,font=\fs{6.5}] at (17.92,3.60) {the text does not always parse};
 
 % ---------------- (b) decision lane ----------------
-\shadow{(5.42,0.72)}{(7.72,2.12)}
-\draw[cardb] (5.42,0.72) rectangle (7.72,2.12);
+\shadow{(5.42,0.67)}{(7.98,2.17)}
+\draw[cardb] (5.42,0.67) rectangle (7.98,2.17);
 \iconlayers{(5.80,1.42)}{cBlue}
-\node[txt,anchor=west,align=left] at (6.12,1.42) {scores only\\the listed\\options};
-\draw[flowb] (7.72,1.42) -- (8.26,1.42);
+\node[txt,anchor=west,align=left] at (6.14,1.42) {returns a\\probability for\\each listed\\option};
+\draw[flowb] (7.98,1.42) -- (8.42,1.42);
 % probability card
-\shadow{(8.30,0.50)}{(12.86,2.34)}
-\draw[cardb] (8.30,0.50) rectangle (12.86,2.34);
+\shadow{(8.46,0.50)}{(12.86,2.34)}
+\draw[cardb] (8.46,0.50) rectangle (12.86,2.34);
 \foreach \lab/\p/\y/\c in {Billing/0.86/2.02/cBlue,Shipping/0.07/1.62/cBlueM,Technical/0.05/1.22/cBlueM,Other/0.02/0.82/cBlueM}{
-  \node[txt,anchor=east,font=\fs{6.8}] at (9.62,\y) {\lab};
-  \fill[cGreyL,rounded corners=1.2pt] (9.74,\y-0.105) rectangle (12.14,\y+0.105);
-  \fill[\c,rounded corners=1.2pt] (9.74,\y-0.105) rectangle ({9.74+2.4*\p+0.03},\y+0.105);
+  \node[txt,anchor=east,font=\fs{6.8}] at (9.70,\y) {\lab};
+  \fill[cGreyL,rounded corners=1.2pt] (9.82,\y-0.105) rectangle (12.14,\y+0.105);
+  \fill[\c,rounded corners=1.2pt] (9.82,\y-0.105) rectangle ({9.82+2.32*\p+0.03},\y+0.105);
   \node[txt,anchor=west,font=\fs{6.8}] at (12.22,\y) {\p};
 }
-\node[mut,anchor=west,font=\fs{6.2}] at (8.42,0.26) {0 output tokens, probabilities sum to 1};
+\node[mut,anchor=west,font=\fs{6.5}] at (8.58,0.26) {0 output tokens, probabilities sum to 1};
 \draw[flowb] (12.86,1.42) -- (13.42,1.42);
 % threshold gate
 \shadow{(13.46,0.85)}{(15.46,1.99)}
@@ -100,6 +99,5 @@
 \node[pill,draw=cBlue,fill=cBlue,text=white,minimum width=1.75cm,minimum height=0.44cm,font=\fs{6.8}\bfseries] at (16.98,2.05) {act:\ Billing};
 \node[pill,draw=cBlueM,minimum width=1.75cm,minimum height=0.44cm,text=cMuted] at (16.98,1.42) {abstain};
 \node[pill,draw=cBlueM,minimum width=1.75cm,minimum height=0.44cm,text=cMuted] at (16.98,0.79) {escalate};
-\node[mut,anchor=east,font=\fs{6.2},text=cBlueD] at (17.92,0.26) {numbers are illustrative};
 \end{tikzpicture}
 \end{document}

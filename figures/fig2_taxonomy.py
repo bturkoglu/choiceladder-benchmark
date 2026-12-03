@@ -29,6 +29,7 @@ L.append(r"\shadow{(6.45,6.92)}{(11.74,7.50)}")
 L.append(r"\draw[card,draw=cInk,fill=cInk] (6.45,6.92) rectangle (11.74,7.50);")
 L.append(rf"\node[font=\fs{{7.6}}\bfseries,text=white,inner sep=0pt] at (9.095,7.21) {{LLM decision models\enspace·\enspace {tot} studies}};")
 L.append(r"\draw[cLine,line width=0.6pt] (9.095,6.92) -- (9.095,6.74);")
+NOTE_Y = min(TOP - len(c[2]) * RH - 0.10 for c in cols) - 0.27
 for i, (head, sub, rows, note) in enumerate(cols):
     x = i * (CW + GAP); xc = x + CW / 2; yb = TOP - len(rows) * RH - 0.10
     L.append(rf"\draw[cLine,line width=0.6pt,rounded corners=2pt] (9.095,6.74) -| ({xc:.3f},6.52);")
@@ -43,14 +44,14 @@ for i, (head, sub, rows, note) in enumerate(cols):
         L.append(rf"\node[font=\fs{{6.8}}\bfseries,text=cBlueD,inner sep=0pt,anchor=east] at ({x + CW - 0.16:.3f},{y + 0.07:.3f}) {{{n}}};")
         L.append(rf"\fill[cGreyL] ({x + 0.16:.3f},{y - 0.20:.3f}) rectangle ({x + CW - 0.16:.3f},{y - 0.135:.3f});")
         L.append(rf"\fill[cBlue] ({x + 0.16:.3f},{y - 0.20:.3f}) rectangle ({x + 0.16 + max(w, 0.03):.3f},{y - 0.135:.3f});")
-    if note: L.append(rf"\node[mut,anchor=west,font=\fs{{6}}] at ({x + 0.16:.3f},{yb - 0.20:.3f}) {{{note}}};")
-L.append(rf"\node[mut,anchor=west,font=\fs{{6.2}}] at (0,0.94) {{Number of studies in each class; bars show the share of all {tot} studies.}};")
+    if note: L.append(rf"\node[mut,anchor=base west,font=\fs{{6.5}}] at ({x + 0.16:.3f},{NOTE_Y:.3f}) {{{note}}};")   # one baseline for all column notes
+L.append(rf"\node[mut,anchor=base west,font=\fs{{6.5}}] at (0,0.50) {{Number of studies in each class; bars show the share of all {tot} studies.}};")
 TEX = r"""% Fig. taxonomy: written by fig2_taxonomy.py, do not edit by hand.
 \documentclass[tikz,border=0pt]{standalone}
 \input{figstyle}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\useasboundingbox (0,0.70) rectangle (18.19,7.56);
+\useasboundingbox (0,0.36) rectangle (18.19,7.56);
 """ + "\n".join(L) + r"""
 \end{tikzpicture}
 \end{document}

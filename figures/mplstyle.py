@@ -20,6 +20,11 @@ plt.rcParams.update({
     "hatch.linewidth": 0.5, "savefig.transparent": False,
 })
 
+def half_up(v, nd=0):
+    """Round half up (26.5 -> 27), as a string; avoids Python's round-half-to-even."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(round(float(v), 6))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
 def bare(ax, keep=("bottom",)):
     """Drop the axis box except the named spines."""
     for s in ("top", "right", "left", "bottom"): ax.spines[s].set_visible(s in keep)
