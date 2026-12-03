@@ -31,7 +31,7 @@ R.append(f"ModernBERT-large, supervised & -- & -- & -- & -- & -- & {100 * S['sum
 ch = " & ".join(f"{100 * M['laya'][s]['chance']:.1f}" for s in T2)
 R.append(r"\midrule " + f"Chance & {ch} & & & & & & \\\\")
 tex = r"""\begin{table*}[t]\centering
-\caption{Benchmark results on the same items (500 per set; 396 for IntentGrasp). Columns: accuracy (\%) on the four Tier~2 sets, the Tier~2 and Tier~1 means, the Tier~2 lead of each open decision model over its declared comparator (points, 95\% CI), mean ECE on Tier~2 as shipped, share of items whose answer changes when the options are reordered (\%), and median time per decision (ms). Generation rows return no probabilities. The supervised reference was trained and tested on Tier~1 only}\label{tab:exp}
+\caption{ChoiceLadder results on the same items (500 per set; 396 for IntentGrasp). Columns: accuracy (\%) on the four Tier~2 sets, the Tier~2 and Tier~1 means, the Tier~2 lead of each open decision model over its declared comparator (points, 95\% CI), mean ECE on Tier~2 as shipped, share of items whose answer changes when the options are reordered (\%), and median time per decision (ms). Generation rows return no probabilities. The supervised reference was trained and tested on Tier~1 only}\label{tab:exp}
 \footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{@{}X r r r r r r c r r r@{}}\toprule
 \dmhead Model & WildFrame & IntentGr. & BRIGHTER & arXiv-fresh & Tier 2 & Tier 1 & $\Delta$ Tier 2 [95\% CI] & ECE & Flips & ms\\\midrule
