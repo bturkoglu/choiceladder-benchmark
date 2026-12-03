@@ -222,3 +222,8 @@ review of the draft (GPT-6.1 Sol, 3 Dec) asked for it. The recipe below is fixed
   GPU is reported. Option order does not apply (fixed label head) and is not measured.
 - Role in the paper: a reference for what a small supervised model reaches where labelled training data exist; it is not a
   competitor and enters no primary endpoint.
+
+### A5 run record (2026-12-03)
+Ran on Colab, NVIDIA L4, 10:13-12:12 UTC, without changes to the recipe above (runner `experiment/colab_sup.py`, sets.json
+hash verified at start). All 12 (seed, set) prediction files are complete (500 rows each; archive md5 72622807efc47c8dd3f90ebf2a329fea).
+Analysis: `experiment/analyze_sup.py` -> `results/sup_analysis.json`. The comparison with stage-1 arms on Tier 1 is descriptive.
