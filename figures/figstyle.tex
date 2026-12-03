@@ -1,0 +1,29 @@
+% Shared look for the TikZ figures (fig1_concept, fig_overview, fig2_taxonomy). Colours follow tex/dmstyle.tex.
+\usepackage{fontspec}
+\setsansfont{Helvetica Neue}[BoldFont={Helvetica Neue Bold},ItalicFont={Helvetica Neue Italic},BoldItalicFont={Helvetica Neue Bold Italic}]
+\newfontfamily\medfont{Helvetica Neue Medium}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric,shapes.misc}
+\definecolor{cBlue}{HTML}{2A78D6}\definecolor{cBlueD}{HTML}{1B5AA8}\definecolor{cBlueL}{HTML}{EAF2FC}\definecolor{cBlueM}{HTML}{A9C8EE}
+\definecolor{cOrange}{HTML}{EB6834}\definecolor{cOrangeD}{HTML}{B8481B}\definecolor{cOrangeL}{HTML}{FDEEE6}
+\definecolor{cAqua}{HTML}{1BAF7A}\definecolor{cAquaD}{HTML}{0F7D56}\definecolor{cAquaL}{HTML}{E2F5EE}
+\definecolor{cInk}{HTML}{1B1B1A}\definecolor{cMuted}{HTML}{5F5D57}\definecolor{cLine}{HTML}{8D8A83}
+\definecolor{cGreyL}{HTML}{F4F2EE}\definecolor{cGreyM}{HTML}{DAD7D0}\definecolor{cGreyD}{HTML}{A8A59D}\definecolor{cShadow}{HTML}{D9D6CF}
+\newcommand{\fs}[1]{\fontsize{#1}{\dimexpr#1pt*118/100\relax}\selectfont}
+\tikzset{
+  every picture/.style={line cap=round,line join=round},
+  >={Stealth[length=1.9mm,width=1.5mm]},
+  flow/.style={->,line width=0.7pt,draw=cLine},
+  flowb/.style={->,line width=0.7pt,draw=cBlue},
+  card/.style={draw=cLine,line width=0.55pt,fill=white,rounded corners=2.5pt},
+  cardb/.style={draw=cBlue,line width=0.65pt,fill=white,rounded corners=2.5pt},
+  lane/.style={draw=none,rounded corners=4pt},
+  pill/.style={draw=cLine,line width=0.5pt,fill=white,rounded corners=3.2pt,inner xsep=3.2pt,inner ysep=1.6pt,font=\fs{6.5},text=cInk},
+  txt/.style={font=\fs{7},text=cInk,align=left,inner sep=0pt},
+  mut/.style={font=\fs{6.5},text=cMuted,align=left,inner sep=0pt},
+  tagc/.style={font=\fs{5.8}\bfseries,text=cMuted,inner sep=0pt},
+  plab/.style={font=\fs{8}\bfseries,text=cInk,inner sep=0pt,anchor=west},
+}
+% soft offset shadow under a rounded rectangle: \shadow{(x1,y1)}{(x2,y2)}
+\newcommand{\shadow}[2]{\fill[cShadow,opacity=0.55,rounded corners=2.5pt] ($#1+(0.045,-0.055)$) rectangle ($#2+(0.045,-0.055)$);}
