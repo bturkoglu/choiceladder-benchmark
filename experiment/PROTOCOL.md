@@ -202,3 +202,23 @@ lines with per-set accuracies had been seen): analysis details not spelled out a
 4. Generative arm: compared with the scored readout of the same instruct model and with the decision model of that size.
 5. Deviation: the supervised reference (ModernBERT-large fine-tuned on Tier 1 train splits, "Models and comparators") was
    not run; the paper says so. Latency was measured on the Colab L4 (A4 note), not on the lab machine.
+
+## Amendment A5 (2026-12-03, about 13:00 +03, before any supervised model is trained or any of its predictions exists)
+Reason: v1.0 named a supervised reference ("ModernBERT-large fine-tuned on the train split, fixed recipe, 3 seeds, only for
+Tier 1 sets with a train split") but did not write the recipe, and it was not run in stage 1 (stated in the paper). A
+review of the draft (GPT-6.1 Sol, 3 Dec) asked for it. The recipe below is fixed before training; nothing is tuned on test items.
+- Model: answerdotai/ModernBERT-large, revision 45bb4654a4d5aaff24dd11d4781fa46d39bf8c13, sequence-classification head.
+- Sets: BANKING77, SST-5, BoolQ, AG News (the Tier 1 sets; Tier 2 sets have no train split that fits the protocol).
+- Training data: the train split of the pinned dataset revision (same label names as in make_sets.py). AG News is capped at
+  20,000 items drawn by a seeded stratified sample (seed 20261124); the other train splits are used in full. Items in the
+  frozen test sets come from test/validation splits and are never used.
+- Input: text only for BANKING77, SST-5, AG News (max 128 tokens); question as first segment and passage as second for BoolQ
+  (max 512 tokens, passage truncated).
+- Recipe: AdamW, learning rate 2e-5, weight decay 0.01, linear schedule with 6% warm-up, 3 epochs, batch size 32 (BoolQ 16),
+  bf16, no early stopping, no validation-based selection; the last checkpoint is used. Seeds 1, 2, 3.
+- Evaluation: the 500 frozen test items of each set (sets.json, sha256 ae7b7fde...); per seed: accuracy, macro-F1, NLL,
+  Brier, top-label ECE (same code as analyze_stage1.py); reported as mean and range over seeds. Latency: median and p95 at
+  batch size one after 20 warm-up calls, seed 1, on the same Colab GPU type as stage 1 (NVIDIA L4) if available, else the
+  GPU is reported. Option order does not apply (fixed label head) and is not measured.
+- Role in the paper: a reference for what a small supervised model reaches where labelled training data exist; it is not a
+  competitor and enters no primary endpoint.
