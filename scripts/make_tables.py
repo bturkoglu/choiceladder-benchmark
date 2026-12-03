@@ -18,7 +18,7 @@ Rafe \& Das \cite{prior_rafe} & web & 29 Oct 2026 & 248 studies & Risk-of-bias g
 Sun \cite{c_1020944preprints2026110760v1} & Preprints.org & 6 Nov 2026 & 129 studies & Survey of typed decision models, from Jev to open decision LLMs\\
 Gao et al. \cite{c_1020944preprints2026112129v1} & Preprints.org & 20 Nov 2026 & 260 references & Decision models as parts of agent and decision systems\\
 Chen et al. \cite{prior_chen} & SIGKDD Explor. & 2026 (accepted) & -- & Prior research, adaptation costs and evidence of System One models\\\midrule
-\rowcolor{cHi}\textbf{This survey} & arXiv & cut-off 30 Nov 2026 & """ + f"{cs['studies']} studies ({cs['full_text']} full text)" + r""" & Outcome against the strongest baseline each study tested, coded by two LLMs from different families; who reports wins; independent benchmark of 5 open models and 3 hosted services on fresh data; coded corpus public\\\bottomrule
+\rowcolor{cHi}\textbf{This article} & arXiv & cut-off 30 Nov 2026 & """ + f"{cs['studies']} studies ({cs['full_text']} full text)" + r""" & Outcome against the strongest baseline each study tested, coded by two LLMs from different families; who reports wins; independent benchmark of 5 open models and 3 hosted services on fresh data; coded corpus public\\\bottomrule
 \end{tabularx}\end{table*}""")
 # ---- Table II: neighbours (hand-written, conceptual)
 W("tab_neighbours", r"""

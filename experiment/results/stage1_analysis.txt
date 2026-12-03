@@ -21,13 +21,13 @@ Qwen3.5-4B (generation)            bankin=0.626 sst5=0.410 boolq=0.884 agnews=0.
 # PRIMARY: Tier 2 mean of (decision model - primary comparator), accuracy points, 95% bootstrap; SDI 2 points
   Kev-0.8B           vs Qwen3.5-0.8B-Base      T2 [6.5, 4.2, 8.7]  (better by more than SDI);  without IntentGrasp (post hoc) [8.1, 5.5, 10.6];  T1 [35.4, 32.9, 37.8];  DiD [28.9, 25.7, 32.2]
       per set {'banking77': 79.0, 'sst5': 8.2, 'boolq': 12.0, 'agnews': 42.2, 'wildframe': 20.2, 'intentgrasp': 1.5, 'brighter': -2.2, 'arxivfresh': 6.4}
-      secondary (T2): {'vs_instruct_scored': [14.5, 12.1, 16.8], 'vs_instruct_generation': [10.2, 7.8, 12.5], 'vs_jev114': [-4.2, -6.1, -2.2], 'vs_geminidec1': [-6.1, -8.2, -4.0], 'vs_gpt6luna': [-1.7, -3.7, 0.4]}
+      secondary (T2): {'vs_instruct_scored': [14.5, 12.1, 16.8], 'vs_instruct_generation': [10.2, 7.8, 12.5], 'vs_instruct_generation_without_intentgrasp_POSTHOC': [9.6, 6.7, 12.3], 'vs_jev114': [-4.2, -6.1, -2.2], 'vs_geminidec1': [-6.1, -8.2, -4.0], 'vs_gpt6luna': [-1.7, -3.7, 0.4]}
   Kev-4B             vs Qwen3.5-4B-Base        T2 [14.4, 12.2, 16.6]  (better by more than SDI);  without IntentGrasp (post hoc) [19.1, 16.3, 21.9];  T1 [36.9, 34.5, 39.3];  DiD [22.5, 19.4, 25.8]
       per set {'banking77': 68.0, 'sst5': 11.2, 'boolq': 2.6, 'agnews': 65.6, 'wildframe': 26.2, 'intentgrasp': 0.0, 'brighter': 8.2, 'arxivfresh': 23.0}
-      secondary (T2): {'vs_instruct_scored': [15.8, 13.8, 17.8], 'vs_instruct_generation': [0.0, -1.6, 1.7], 'vs_jev114': [-1.8, -3.5, -0.2], 'vs_geminidec1': [-3.7, -5.7, -1.9], 'vs_gpt6luna': [0.7, -1.2, 2.5]}
+      secondary (T2): {'vs_instruct_scored': [15.8, 13.8, 17.8], 'vs_instruct_generation': [0.0, -1.6, 1.7], 'vs_instruct_generation_without_intentgrasp_POSTHOC': [-1.7, -3.5, 0.2], 'vs_jev114': [-1.8, -3.5, -0.2], 'vs_geminidec1': [-3.7, -5.7, -1.9], 'vs_gpt6luna': [0.7, -1.2, 2.5]}
   Decider-2B         vs Qwen3.5-2B-Base        T2 [8.5, 6.4, 10.7]  (better by more than SDI);  without IntentGrasp (post hoc) [10.9, 8.3, 13.3];  T1 [35.9, 33.4, 38.3];  DiD [27.4, 24.0, 30.6]
       per set {'banking77': 68.6, 'sst5': 10.4, 'boolq': 7.4, 'agnews': 57.2, 'wildframe': 11.4, 'intentgrasp': 1.5, 'brighter': -1.6, 'arxivfresh': 22.8}
-      secondary (T2): {'vs_instruct_scored': [13.1, 10.8, 15.4], 'vs_instruct_generation': [1.3, -0.4, 3.1], 'vs_jev114': [-6.1, -8.0, -4.2], 'vs_geminidec1': [-8.0, -10.0, -5.9], 'vs_gpt6luna': [-3.6, -5.6, -1.6]}
+      secondary (T2): {'vs_instruct_scored': [13.1, 10.8, 15.4], 'vs_instruct_generation': [1.3, -0.4, 3.1], 'vs_instruct_generation_without_intentgrasp_POSTHOC': [-0.1, -2.1, 2.0], 'vs_jev114': [-6.1, -8.0, -4.2], 'vs_geminidec1': [-8.0, -10.0, -5.9], 'vs_gpt6luna': [-3.6, -5.6, -1.6]}
   Laya               vs DeBERTa-v3-large NLI   T2 [-1.0, -3.7, 1.5]  (no clear difference);  without IntentGrasp (post hoc) [-1.0, -4.1, 2.1];  T1 [9.3, 7.0, 11.8];  DiD [10.4, 6.7, 13.9]
       per set {'banking77': 0.4, 'sst5': 5.2, 'boolq': 16.8, 'agnews': 15.0, 'wildframe': 9.6, 'intentgrasp': -1.0, 'brighter': 7.4, 'arxivfresh': -20.0}
       secondary (T2): {'vs_jev114': [-14.6, -16.9, -12.3], 'vs_geminidec1': [-16.5, -18.9, -14.1], 'vs_gpt6luna': [-12.1, -14.4, -9.7]}

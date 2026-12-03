@@ -1685,6 +1685,11 @@
     7.8,
     12.5
    ],
+   "vs_instruct_generation_without_intentgrasp_POSTHOC": [
+    9.6,
+    6.7,
+    12.3
+   ],
    "vs_jev114": [
     -4.2,
     -6.1,
@@ -1712,6 +1717,11 @@
     -1.6,
     1.7
    ],
+   "vs_instruct_generation_without_intentgrasp_POSTHOC": [
+    -1.7,
+    -3.5,
+    0.2
+   ],
    "vs_jev114": [
     -1.8,
     -3.5,
@@ -1738,6 +1748,11 @@
     1.3,
     -0.4,
     3.1
+   ],
+   "vs_instruct_generation_without_intentgrasp_POSTHOC": [
+    -0.1,
+    -2.1,
+    2.0
    ],
    "vs_jev114": [
     -6.1,

@@ -1,0 +1,17 @@
+{
+ "accuracy_worse_pct": {
+  "builder": [
+   16.4,
+   226
+  ],
+  "independent": [
+   33.6,
+   292
+  ]
+ },
+ "builders_own_only": {
+  "n": 189,
+  "better_pct": 29.6,
+  "worse_pct": 4.8
+ }
+}

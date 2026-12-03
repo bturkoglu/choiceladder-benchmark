@@ -95,7 +95,7 @@ for a in DM:
     P(f"  {NAMES[a]:18s} vs {NAMES[c]:22s} T2 {e}  ({verdict});  without IntentGrasp (post hoc) {e_noig};  T1 {out['primary'][a]['tier1_diff']};  DiD {out['primary'][a]['did_tier1_minus_tier2']}")
     P(f"      per set {per}")
     sec = {}
-    if a in INSTRUCT: sec["vs_instruct_scored"] = diff(a, INSTRUCT[a], T2)[0]; sec["vs_instruct_generation"] = diff(a, GEN[a], T2)[0]
+    if a in INSTRUCT: sec["vs_instruct_scored"] = diff(a, INSTRUCT[a], T2)[0]; sec["vs_instruct_generation"] = diff(a, GEN[a], T2)[0]; sec["vs_instruct_generation_without_intentgrasp_POSTHOC"] = diff(a, GEN[a], [x for x in T2 if x != "intentgrasp"])[0]   # post hoc (3 Dec, after review)
     for h in HOSTED: sec[f"vs_{h}"] = diff(a, h, T2)[0]
     out["secondary"][a] = sec; P(f"      secondary (T2): {sec}")
 P("\n# generative arm vs scored readout of the same instruct model (T2 mean, points)")
