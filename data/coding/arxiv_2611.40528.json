@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.40528",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "version_drift_reproducibility",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "ChaosNLI",
+  "MNLI"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

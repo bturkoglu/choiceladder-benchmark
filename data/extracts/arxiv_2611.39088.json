@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2611.39088",
+ "title": "When Jev Helps and Hurts: Delegating High-Level Decisions in LLM Agent Workflows",
+ "authors": [
+  "Tongxi Wu",
+  "Kai Chen",
+  "Yukun Wang",
+  "Xinfeng Li",
+  "Yanqi Bao",
+  "Yang Gao"
+ ],
+ "date": "2026-11-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-latest backend)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "OfficeQA Pro (133 questions)",
+  "ALFWorld (134 unseen tasks)",
+  "SpreadsheetBench (280 tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On ALFWorld, delegating search (#6) plus held-object progression (#2) to Jev raised GPT-5.4 mini's success from 79.85% (full-history host control) to 97.01%, while Jev result verification on SpreadsheetBench lowered success for five of six hosts (e.g. GPT-6.1 Sol 87.86% to 81.07%).",
+  "page": "5",
+  "quote": "(#6+#2) reaches 97.01% (Table 4). This 17.16"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "For the same delegated verification decision, success on SpreadsheetBench fell for every host except GPT-5.4 mini.",
+   "page": "5",
+   "quote": "beyond the pair: verification lowers success for all"
+  },
+  {
+   "claim": "Jev verification lowered GPT-6.1 Sol's SpreadsheetBench success from 87.86% to 81.07%.",
+   "page": "5",
+   "quote": "87.86% to 81.07% (Figure 2). This reversal extends"
+  },
+  {
+   "claim": "On OfficeQA Pro, most of the EM gain came from adding a code recomputation step, not from Jev's verification judgment (host-LLM and Jev verification both reach 29 correct).",
+   "page": "6",
+   "quote": "Most of the EM increase appears"
+  },
+  {
+   "claim": "Gains from single delegated decisions do not predict the effect of combining them; some combinations hurt.",
+   "page": "6",
+   "quote": "Individual gains do not reliably predict how"
+  },
+  {
+   "claim": "Higher task success does not imply fewer host tokens: ALFWorld #6+#2 cut mini's host tokens, but SpreadsheetBench verification nearly doubled them.",
+   "page": "7",
+   "quote": "Higher task success does not guarantee lower"
+  },
+  {
+   "claim": "For GPT-5.4 mini on ALFWorld, the #6+#2 configuration reduced host tokens per task from 88.65k to 12.53k, while using about 36k Jev tokens.",
+   "page": "7",
+   "quote": "while reducing host tokens from 88.65k to 12.53k"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only three benchmarks were evaluated, and not all ten decision functions apply to each workflow.",
+   "page": "8",
+   "quote": "three benchmarks, and not all ten candidate"
+  },
+  {
+   "text": "Substitutions were manually selected and fixed rather than determined automatically.",
+   "page": "8",
+   "quote": "Second, we examine manually"
+  },
+  {
+   "text": "Jev and host LLMs were not compared on decision-level accuracy and robustness under identical states; evaluation is end-to-end only.",
+   "page": "8",
+   "quote": "Jev and host LLMs on decision-level accuracy and"
+  }
+ ],
+ "failure_modes_found": [
+  "host-dependent effect reversal (same decision helps one host, hurts another)",
+  "workflow-dependent reversal for the same host",
+  "verification rejection prompting wrong revisions (filling cells that must stay blank)",
+  "added gate blocking required actions (pickup judgment repeatedly selects none until step limit)",
+  "non-additive interactions between delegated decisions",
+  "increased host token use under verification",
+  "gains confounded with workflow or context changes (extra recomputation step, full history)"
+ ],
+ "notes_for_review": "An end-to-end study of delegating bounded agent decisions (choice/yes-no/score) to the Jev API across six host LLMs and three agent benchmarks, with host-LLM decision controls and workflow controls that separate Jev's judgment from workflow changes. Results are mixed: large gains appear mainly for the weakest host (GPT-5.4 mini), while stronger hosts often lose a few points. No repeated runs, seeds, confidence intervals or significance tests are reported, so many differences of 1-5 points on 133-280 tasks may be noise. Token cost is reported per task, but latency, calibration and decision-level accuracy are not."
+}

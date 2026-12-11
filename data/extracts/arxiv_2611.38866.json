@@ -1,0 +1,198 @@
+{
+ "key": "arxiv_2611.38866",
+ "title": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
+ "authors": [
+  "Geewook Kim"
+ ],
+ "date": "2026-11-28",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model (ReadPoint-style decision model; Qwen3.5-0.8B/2B/4B/9B, Qwen3-VL-2B/4B, InternVL3.5-1B/2B/4B/8B, Gemma-4-E4B, LFM2.5-VL-3B, LFM3-VL-2B, Rex-Omni-3B, LLaVA-1.5-7B)",
+   "access": "own",
+   "params": "0.8B to 9B",
+   "base_model": "Qwen3.5, Qwen3-VL, InternVL3.5, Gemma-4-E4B, LFM2.5-VL, LFM3-VL, Rex-Omni (Qwen2.5-VL-3B), LLaVA-1.5"
+  },
+  {
+   "name": "d3-nano",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "d3-lite",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-flash-v1.2",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "MJev-Spatial",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "GUI-Decisions",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3-VL-2B"
+  },
+  {
+   "name": "Intern-Decision",
+   "access": "open_weights",
+   "params": "0.8B, 2B, 4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OneJev / OneJev1.5",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JPT",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tacit",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "imajev",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kanana-2-v-decide",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "visual grounding / pointing for agents (GUI agents, drone control, robotics)",
+ "tasks_benchmarks": [
+  "Point-Bench",
+  "ScreenSpot-v2",
+  "Where2Place",
+  "RoboRefIt",
+  "RefCOCO val",
+  "RefCOCO/+/g box Acc@0.5",
+  "DroneCATS (simulator, Raspberry Pi 5 timing)",
+  "Multimodal-Mind2Web",
+  "MiniWoB++ single-click tasks",
+  "20 multiple-choice benchmarks incl. ImajevBench, JevBench, MMStar, MMMU-Pro"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 seeds for Qwen3.5 0.8B/2B/4B (2 at 0.8B and 4B for some rows); single for other models; 3 drone runs",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across twelve VLMs up to 4B, the trained one-pass decision model is 1.9 to 4.4 pp more accurate at pointing than the same VLM fine-tuned to write its point, and the Qwen3.5 full map is read 1.9–2.1 times faster than the point is generated in vLLM.",
+  "page": "1",
+  "quote": "Across twelve VLMs of up to 4B parameters, the resulting model is 1.9 to 4.4 pp more accurate than the same VLM fine-tuned to write its point"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Read off the shelf from its digit logits, a VLM's most probable point matches its generated point within 1.1 pp, and for Qwen3.5 the read is 2.4 to 2.8 times faster.",
+   "page": "2",
+   "quote": "in the eight VLMs we read, the most probable point is as accurate as the generated one, within 1.1 percentage points (pp), and Qwen3.5 reads it 2.4 to 2.8 times faster than it generates it"
+  },
+  {
+   "claim": "Released option-style decision models do poorly on fine grids, finding at most 40.6% of 10x10 cells versus 75.0% for the off-the-shelf Qwen3.5-2B read this way.",
+   "page": "6",
+   "quote": "at best they find 40.6% of 10×10 cells (46.2% when pplx-decider is asked in one round of 100 options, Sec. S12), against 75.0% for the off-the-shelf Qwen3.5-2B read our way"
+  },
+  {
+   "claim": "After training, the Qwen3.5 decision models read the full map about twice as fast as the point-writing models generate the point.",
+   "page": "6",
+   "quote": "On an A100, the Qwen3.5 decision models up to 4B read the full map 1.9–2.1 times faster than the point-writing models write the point in vLLM"
+  },
+  {
+   "claim": "Training boxes as label sets removes the box-centre bias: on 305 images whose box centre is off the object, accuracy rises from 43.3% to 64.9%.",
+   "page": "9",
+   "quote": "the point-writing 2B points at the object on 43.3% and ours on 64.9% (+21.6 pp, 95% CI +15.4 to +27.9), as Prop. 1 predicts."
+  },
+  {
+   "claim": "The trained self-check reduces confident errors relative to the point-writing model ranked by its best training-free confidence score.",
+   "page": "7",
+   "quote": "Even against the point-writing model ranked by its best training-free score, ours is wrong 18–32% less often in relative terms"
+  },
+  {
+   "claim": "At Raspberry Pi 5 decision times in a drone simulator, the 0.8B decision model reaches more targets than the same backbone writing JSON.",
+   "page": "8",
+   "quote": "With each decision held back to its Pi time, the writer falls from 20 to 13 episodes and ours does not."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The read returns one point per question, which caps the counting category of Point-Bench.",
+   "page": "10",
+   "quote": "Our read returns one point per question, which caps the counting category of Point-Bench, where several points are asked for"
+  },
+  {
+   "text": "Only one edge device was tested and the drone was flown only in simulation; larger models and video are left open.",
+   "page": "10",
+   "quote": "We leave three things to future work: larger models, video, and more edge devices, since we tested one, a Raspberry Pi 5, and flew the drone only in a simulator."
+  },
+  {
+   "text": "At 2B on the Pi the read is still too slow and the decision model reaches fewer drone targets than the writer.",
+   "page": "8",
+   "quote": "At 2B even the read takes over 2 s, and ours reaches fewer than the writer."
+  }
+ ],
+ "failure_modes_found": [
+  "box-centre bias in point-writing (generative) fine-tuning",
+  "option-based decision models collapse on fine grids",
+  "self-check often answers no after a correct click, so re-reading lowers MiniWoB++ success for some models (e.g. Qwen3.5-4B, InternVL3.5 from 2B up, Gemma-4-E4B)",
+  "independent-axis product puts mass on crossed cells between objects",
+  "untrained models lose accuracy when x and y are asked separately (up to 18.7 pp at 4B)",
+  "weak confidence before training (AUROC 0.55 to 0.71)",
+  "bf16 logits create exact ties among coordinate values",
+  "one-pass read not exact for sliding-window attention (Gemma-4-E4B)",
+  "P(yes) is used for ranking, not as a calibrated probability that the point is right"
+ ],
+ "notes_for_review": "New readout: coordinate digits written by a VLM are read for all 111 prefixes per axis in one tree-masked forward pass, giving a full probability map without a new head, plus a partial-label (set) training loss and a self-labelled yes/no self-check. Evidence is broad (twelve to fifteen base models, paired bootstrap CIs, decontamination, three seeds for Qwen3.5, pre-specified adoption rules) but single-author preprint, most rows single-seed, and the strongest comparison is to the same VLM fine-tuned to write; GUI-specific models (GUI-Owl-1.5, MJev-Spatial-4B) beat it on MiniWoB++ and MJev-Spatial-4B beats the 2B at the point. Many cited decision models (Jev, OneJev, d3, pplx-decider) are model cards or blogs, and the drone baseline DroneCATS comes from a benchmark the author co-authored. A code link is given on page 1, but the text also says code and models 'will' be released, so release status should be checked."
+}

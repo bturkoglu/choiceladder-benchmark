@@ -1,0 +1,15 @@
+{
+ "key": "zenodo_24653873",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "adversarial_attack"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

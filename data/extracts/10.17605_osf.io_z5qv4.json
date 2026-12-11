@@ -1,0 +1,98 @@
+{
+ "key": "10.17605_osf.io_z5qv4",
+ "title": "Specialty Homes in Emergency General Surgery Research Literature, 2001 to 2025: Amendment to a Registered Evidence Map",
+ "authors": [],
+ "date": "2026-09-28",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "prompting_only",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "science (bibliometric evidence map of emergency general surgery literature; author-affiliation coding)",
+ "tasks_benchmarks": [
+  "author-affiliation specialty-home coding of PubMed emergency general surgery records, 2001-2025"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a protocol amendment with no new results; the earlier phase's two-way comparison did not support the claim that trauma or acute care surgery produced most EGS scholarship.",
+  "page": "abstract",
+  "quote": "The resulting two-way comparison of trauma or acute care surgery with minimally invasive surgery did not support a claim that trauma or acute care surgery produced most EGS scholarship."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Affiliation strings will be coded by two models under frozen prompts, with model versions recorded before the audit.",
+   "page": "abstract",
+   "quote": "Affiliation coding will use System One and a second model under frozen prompts, with exact model versions recorded before the audit draw."
+  },
+  {
+   "claim": "Humans review cases where the two models disagree, with a Neither or Unclear option.",
+   "page": "abstract",
+   "quote": "Humans will review discordant labels using A, B, Neither, or Unclear."
+  },
+  {
+   "claim": "Cases where the models agree are checked by a separate blinded audit sample.",
+   "page": "abstract",
+   "quote": "A blinded audit of model-agree strings will be sampled separately from the prior development labels."
+  },
+  {
+   "claim": "Prior human grades are used only for codebook development, not as an accuracy reference standard.",
+   "page": "abstract",
+   "quote": "The approximately 340 prior human grades may inform development of the codebook, but they are not an accuracy reference standard."
+  },
+  {
+   "claim": "The primary estimand is fractional author-slot share across specialty homes.",
+   "page": "abstract",
+   "quote": "The primary estimand is fractional author-slot share, with each paper contributing one unit divided equally among authors with a usable affiliation string."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The audit sample size and the second model version are not yet fixed.",
+   "page": "abstract",
+   "quote": "The AUDIT sample size and second model version are later protocol items and will be frozen before the relevant draw."
+  },
+  {
+   "text": "The earlier phase found large general-surgery and unclear affiliation shares.",
+   "page": "abstract",
+   "quote": "Large general surgery and unclear affiliation shares were present."
+  },
+  {
+   "text": "The study does not address clinical outcomes or mandate claims.",
+   "page": "abstract",
+   "quote": "This study does not test clinical outcomes superiority or make a mandate claim."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF registration amendment for a bibliometric evidence map of emergency general surgery authorship, not a study of decision models. Models ('System One' and an unnamed second model) are used only as dual coders of affiliation strings, with human review of disagreements and a blinded audit of agreements; no model accuracy, calibration or comparison results are reported. The validation design (dual-model coding, human adjudication with a Neither option, blinded audit of agreements, prior labels not used as gold standard) may be worth citing as an example of model-as-coder hygiene, but it gives no evidence on decision-model performance. Likely exclude from the core corpus.",
+ "evidence_level": "abstract_only"
+}

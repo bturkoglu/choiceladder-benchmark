@@ -1,0 +1,69 @@
+{
+ "key": "zenodo_24398007",
+ "title": "MedDec_Utility_router_no_references",
+ "authors": [
+  "Faraz Masood"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No research result is reported in the supplied text, which holds only a similarity-report cover page and integrity overview showing 3% overall similarity.",
+  "page": "2",
+  "quote": "3% Overall Similarity"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The report refers to a file whose name mentions a MedDec utility router without references.",
+   "page": "1",
+   "quote": "MedDec_Utility_router_no_references.pdf"
+  },
+  {
+   "claim": "The submitted document is listed as having 3,482 words.",
+   "page": "1",
+   "quote": "3,482 Words"
+  },
+  {
+   "claim": "The similarity report shows no integrity flags for review.",
+   "page": "2",
+   "quote": "0 Integrity Flags for Review"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "The supplied text contains only pages 1 and 2 of an 8-page similarity report (cover page and integrity overview), with none of the manuscript body. It gives no evidence that a decision model is built, used or studied; the false flag reflects the supplied text and not a judgement on the manuscript itself. Check the source file or text extraction and re-read this record before excluding it."
+}

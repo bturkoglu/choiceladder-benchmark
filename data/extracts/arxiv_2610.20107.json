@@ -1,0 +1,133 @@
+{
+ "key": "arxiv_2610.20107",
+ "title": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+ "authors": [
+  "Chengguang Gan",
+  "Yunhao Liang",
+  "Hanjun Wei",
+  "Qinghao Zhang",
+  "Zhixi Cai",
+  "Shiwen Ni"
+ ],
+ "date": "2026-10-14",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model: plug-in decision heads (type, target-box, argument heads) on frozen Qwen3-VL 4B generator",
+   "access": "own",
+   "params": "6.0M heads (on 4B backbone)",
+   "base_model": "Qwen3-VL-4B-Instruct + rank-16 LoRA"
+  },
+  {
+   "name": "own model: plug-in decision heads on frozen Qwen3-VL 8B generator",
+   "access": "own",
+   "params": "9.2M heads (on 8B backbone)",
+   "base_model": "Qwen3-VL-8B-Instruct + rank-16 LoRA"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (web agents)",
+ "tasks_benchmarks": [
+  "Multimodal-Mind2Web (cross-task, cross-website, cross-domain)",
+  "GUIAct web single/multi step and extended versions",
+  "MiniWoB++ (119 tasks via BrowserGym)",
+  "WebArena (174 test tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At a strict threshold (0.9) the head-plus-generator cascade stays within -0.3 to +1.4 points of the generator on seven offline test sets while the heads decide 12-64% of steps; at 0.5 WebArena task success rises from 12.5 to 13.8% (4B) and 13.6 to 14.6% (8B).",
+  "page": "2",
+  "quote": "At τ = 0.9 the cascade matches its generator on all seven offline test sets, from 0.3 points below to 1.4 above, while the heads decide 12 to 64% of the steps."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The WebArena gain comes entirely from test tasks whose intent template also appears in the replayed training tasks.",
+   "page": "6",
+   "quote": "The whole gain comes from the 47 seen tasks, where the 4B cascade completes 41.8% against 34.8% and the 8B cascade 36.9% against 33.3%."
+  },
+  {
+   "claim": "The looser threshold costs accuracy on GUIAct at both model sizes.",
+   "page": "6",
+   "quote": "On GUIAct it costs 1.0 to 1.9 points at both scales."
+  },
+  {
+   "claim": "Heads used alone on every step are clearly worse than the generator.",
+   "page": "6",
+   "quote": "Heads only trails the generator by 1.4 to 8.7 points;"
+  },
+  {
+   "claim": "The cascade is modestly faster per step than the generator on MiniWoB++.",
+   "page": "6",
+   "quote": "The 4B cascade is 1.13 times faster than its generator at τ = 0.9 and 1.39 times at τ = 0.5;"
+  },
+  {
+   "claim": "Training the heads jointly with the generator in one adapter makes the generator's own outputs worse.",
+   "page": "7",
+   "quote": "The joint adapter generates worse on all seven offline sets at both scales, by up to 4.9 points,"
+  },
+  {
+   "claim": "On a generator that writes a thought before each action, the heads save the most time.",
+   "page": "8",
+   "quote": "and cut the time per step from 1.56 to 0.70 seconds."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The heads depend on numbered boxes and do not work for agents that act through raw screen coordinates.",
+   "page": "9",
+   "quote": "Our heads choose among numbered boxes, so agents that act through raw screen coordinates would need a different target head."
+  },
+  {
+   "text": "All experiments use one backbone family and one action grammar.",
+   "page": "9",
+   "quote": "All experiments use Qwen3-VL backbones and a"
+  },
+  {
+   "text": "How low the threshold can safely go depends on the test distribution.",
+   "page": "7",
+   "quote": "while on GUIAct it should stay at 0.8 or above."
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy loss at loose threshold on GUIAct and MiniWoB++",
+  "WebArena gains limited to seen intent templates (no gain on new templates)",
+  "hover steps fail because of the type mask (5.4% vs 10.9%)",
+  "heads-only weak on typing because of the WRITE fallback",
+  "joint training degrades generation by up to 4.9 points",
+  "patch-attention target head biased toward enclosing candidates on M2W"
+ ],
+ "notes_for_review": "This is a clear case of a decision-head readout: small heads (about 0.1% of parameters) read action type, target box and text option from the prefill hidden states of a frozen VLM agent, and a confidence cascade passes uncertain steps back to the generator through the same KV cache. The evidence comes from three training seeds on public benchmarks, with per-seed tables, but there are no CIs or significance tests, and gains are small (about 1-3 points) and mixed across benchmarks. The WebArena improvement comes only from tasks whose template was seen in training. GPT-5.5 is used both to judge fuzzy answers and to provide the expert trajectories, and no code release is stated."
+}

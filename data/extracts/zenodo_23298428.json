@@ -1,0 +1,110 @@
+{
+ "key": "zenodo_23298428",
+ "title": "Decision Theory and Artificial Intelligence: An Anatomical Review of Output Contracts, Acquisition Geometries, and Epistemic Verticals",
+ "authors": [
+  "Syed Muntasir Mamun"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": false,
+ "doc_type": "audit_or_critique",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "decision theory / LLM cascade routing (general, finance-adjacent examples)",
+ "tasks_benchmarks": [
+  "retrospective study of 27,241 LLM cases on cost-aware replacement routing (reported second-hand from the reviewed paper)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The source is a review of a theory paper; its only empirical reference is a retrospective study of 27,241 LLM cases on cost-aware replacement routing, and no accuracy, cost or latency numbers are given.",
+  "page": "1",
+  "quote": "A retrospective empirical study of 27,241 LLM cases evaluates cost-aware replacement routing."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Typed decision outputs such as JEV Choice/Noul/Score and LLM generations are treated as interfaces that must be mapped to the statistic the reward actually needs.",
+   "page": "2",
+   "quote": "typed outputs (JEV Choice, Noul, Score) and LLM generations are interpreted as interfaces that must be mapped to the required reward statistics."
+  },
+  {
+   "claim": "Different reward families need different minimal outputs: binary weighted errors need the full posterior, signed linear actions need the conditional mean.",
+   "page": "2",
+   "quote": "Binary weighted errors require the full posterior probability η; signed linear actions require the conditional mean m"
+  },
+  {
+   "claim": "Under a capacity limit, the optimal escalation gate thresholds the net advantage of the slower source against a shadow price.",
+   "page": "2",
+   "quote": "Theorem 7.1 characterises the optimal gate under capacity constraint E[g] ≤ ρ by thresholding ∆ against a shadow price λ with complementary slackness."
+  },
+  {
+   "claim": "Extra information is most valuable near the action boundary for discrete decisions but not for quadratic sizing.",
+   "page": "2",
+   "quote": "discrete decisions favour boundaries, while unbounded costless quadratic sizing yields value proportional to residual variance independent of m"
+  },
+  {
+   "claim": "A probability vector over action labels is not by itself knowledge of the reward-relevant quantity; a validated mapping is required.",
+   "page": "5",
+   "quote": "a probability vector over labels named “buy”, “sell”, “hold” does not automatically constitute knowledge of expected returns."
+  },
+  {
+   "claim": "The reviewed paper reports transfer failures in its empirical component instead of hiding them.",
+   "page": "3",
+   "quote": "the empirical component retains observed transfer failures rather than suppressing them."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The empirical study is retrospective and limited to LLM replacement; external validity is open.",
+   "page": "3",
+   "quote": "The empirical study is retrospective and confined to LLM replacement; external validity to medical, trading, or operational settings remains open."
+  },
+  {
+   "text": "The location-refinement assumption is strong; real refinement kernels can flatten or reverse the boundary peak.",
+   "page": "3",
+   "quote": "Location refinement with an independent additive innovation is strong; many real refinement kernels are heteroscedastic or state-dependent"
+  },
+  {
+   "text": "No new identification strategies for selective-observation settings.",
+   "page": "3",
+   "quote": "it does not supply new identification strategies for the most common selective-observation settings."
+  }
+ ],
+ "failure_modes_found": [
+  "representation sensitivity in routing (second-hand)",
+  "transfer reversals of routing policies (second-hand)",
+  "terminal-sufficient posterior losing all acquisition value when source reliability varies by regime (Example 7.7, theoretical)"
+ ],
+ "notes_for_review": "This is a secondary review of Noguer i Alonso (2026, Zenodo 10.5281/zenodo.23048160), not a decision-model study; it has no own data, models or experiments and reports no numbers from the 27,241-case LLM study. Its useful content for the survey is the framing that typed decision outputs (JEV) must match the statistic the reward requires, which should be cited from the primary paper instead. The review is uniformly favourable, not peer-reviewed, and cites vendor documents (TypeSafe AI 2026a/b) and a 'Li et al. (2026)' technical report whose existence was not checked here; the author's date is not stated in the text."
+}

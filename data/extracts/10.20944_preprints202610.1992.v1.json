@@ -1,0 +1,115 @@
+{
+ "key": "10.20944_preprints202610.1992.v1",
+ "title": "The Small-Encoder Crossover Is a Prompted-Baseline Artefact: A Fine-Tuned Encoder Head Loses to a Fine-Tuned 4B Decision Model by 0.33 and to a Majority-Class Control",
+ "authors": [],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "own model (fine-tuned 4B decider)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "sealed typed-single-label decision fixture"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The best fine-tuned encoder head scores 0.3474 versus 0.6789 for the fine-tuned 4B decider (difference -0.3316, exact McNemar p = 4.167e-09).",
+  "page": "abstract",
+  "quote": "The best fine-tuned encoder head scores 0.3474 and loses to the fine-tuned 4B decider at 0.6789"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Public small-encoder-wins results the authors found in their corpus all compare the encoder against a prompted LLM, not a fine-tuned generative decider.",
+   "page": "abstract",
+   "quote": "Every public “a small encoder wins” result we were able to locate inside the target corpus compares that encoder against a prompted (zero- or few-shot) LLM, never against a fine-tuned generative decider"
+  },
+  {
+   "claim": "The gap between the fine-tuned decider and the best encoder head is significant on a paired McNemar test.",
+   "page": "abstract",
+   "quote": "paired McNemar b = 27, c = 90, ψ = 0.616, ∆ = −0.3316, exact p = 4.167e−09"
+  },
+  {
+   "claim": "A majority-class control beats every fine-tuned encoder head.",
+   "page": "abstract",
+   "quote": "majority-class returns 0.4526, beating every fine-tuned encoder head by +0.1053"
+  },
+  {
+   "claim": "The shuffled-label control falls below the chance floor, arguing against a spurious win.",
+   "page": "abstract",
+   "quote": "it returns 0.2316, below the fixture’s 0.2911 chance floor"
+  },
+  {
+   "claim": "An 8-gram leak check found no overlap between training and fixture rows and did fire on deliberately seeded copies.",
+   "page": "abstract",
+   "quote": "flagged 0 of 152,000 training↔fixture pairs"
+  },
+  {
+   "claim": "Defect corrections did not move all arms in the same direction: SetFit-MPNet went down while ModernBERT-base went up.",
+   "page": "abstract",
+   "quote": "The universal claim “every correction moved the affected arm down” is false"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No fair latency comparison is possible because encoders and the 4B model were timed in different settings.",
+   "page": "abstract",
+   "quote": "the tree cannot support a fair latency comparison"
+  },
+  {
+   "text": "Fixture labels come from two model readers, so agreement is machine reproducibility, not human agreement; a human labeller is still needed.",
+   "page": "abstract",
+   "quote": "both labellers were models, so this is machine reproducibility of the fixture, not human agreement"
+  },
+  {
+   "text": "The published pre-registered baseline cannot be re-scored from the code tree.",
+   "page": "abstract",
+   "quote": "which cannot be re-scored from the tree"
+  }
+ ],
+ "failure_modes_found": [
+  "fine-tuned encoder heads score below a majority-class control",
+  "prompted-LLM baselines inflate apparent encoder advantage",
+  "correction effects not monotone across arms",
+  "fixture labels produced by models, not humans"
+ ],
+ "notes_for_review": "Single-fixture comparison of fine-tuned encoder heads (SetFit-MPNet, ModernBERT-base) against a fine-tuned 4B generative decider, with majority-class, shuffled-label and n-gram leak controls and a McNemar test. The authors claim no priority for the direction and frame the contribution as the fixture, controls and diagnosis. Fixture size, domain, base model, readout and author affiliations are not stated in the abstract, and the labels are model-generated, so evidence is narrow. The framing is unusual: the claim and its audit trail are said to be internal to the corpus, and two baselines (0.6789 primary, 0.6684 pre-registered) are reported side by side.",
+ "evidence_level": "abstract_only"
+}

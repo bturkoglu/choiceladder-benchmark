@@ -1,0 +1,96 @@
+{
+ "key": "10.17605_osf.io_fd3ct",
+ "title": "The Global Landscape of Reirradiation Trials, 2000–2025: A Preregistered Cross-Sectional Study of ClinicalTrials.gov",
+ "authors": [],
+ "date": "2026-11-25",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "TypeSafe AI Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decisions",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "clinical (trial-registry screening and classification, radiation oncology)",
+ "tasks_benchmarks": [
+  "Classification of ClinicalTrials.gov reirradiation candidate records: eligibility, explicit definition of reirradiation, mention of cumulative dose or dose constraints"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a preregistered protocol with data extraction planned for 26 November 2026.",
+  "page": "abstract",
+  "quote": "Data extraction is planned for 26 November 2026."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Two decision models will classify each candidate record independently using frozen questions.",
+   "page": "abstract",
+   "quote": "Each candidate will be classified independently by two decision models (TypeSafe AI Jev and Gemini Decisions) using frozen questions covering (a) eligibility (radiotherapy delivered to a previously irradiated target)"
+  },
+  {
+   "claim": "The primary cohort requires both models to agree on eligibility; inter-model agreement is reported per item and discordant records enter sensitivity analyses.",
+   "page": "abstract",
+   "quote": "The primary cohort comprises records classified as eligible by both models; inter-model agreement will be reported for every item, and sensitivity analyses will include discordant records."
+  },
+  {
+   "claim": "Candidate records are first found with a pre-specified keyword dictionary before the decision models are applied.",
+   "page": "abstract",
+   "quote": "Candidate records will be identified by a pre-specified dictionary screen (reirradiation, re-irradiation, reirradiated, and related retreatment terms) applied to titles, conditions, interventions, and summaries."
+  },
+  {
+   "claim": "The study is a cross-sectional census of ClinicalTrials.gov covering trials starting 2000–2025.",
+   "page": "abstract",
+   "quote": "Cross-sectional census of ClinicalTrials.gov. Eligible studies are interventional studies with a study start date from 1 January 2000 to 31 December 2025"
+  },
+  {
+   "claim": "Analysis uses descriptive statistics, Poisson trend estimation and 95% confidence intervals.",
+   "page": "abstract",
+   "quote": "descriptive statistics; annual counts with Poisson trend estimation, benchmarked against annual counts of all interventional oncology trials on ClinicalTrials.gov; proportions with 95% confidence intervals."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a study registration, not a results paper: two decision models (TypeSafe AI Jev, Gemini Decisions) serve as dual independent screeners/extractors for a radiation-oncology registry census. The only stated check on the models is inter-model agreement plus sensitivity analysis on discordant records; no human reference standard, accuracy measure, or model access details are mentioned in the abstract. Useful as an example of decision models being preregistered as a screening instrument, but it provides no evidence on their performance."
+}

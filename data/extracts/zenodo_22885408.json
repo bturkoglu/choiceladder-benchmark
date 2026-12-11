@@ -1,0 +1,101 @@
+{
+ "key": "zenodo_22885408",
+ "title": "Decision Without Generation: benchmark software and reproducibility materials",
+ "authors": [],
+ "date": "2026-09-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "unclear (calibrated non-generative decision model; name not stated)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "content moderation, hallucination detection, NLI, safety (prompt injection)",
+ "tasks_benchmarks": [
+  "Moderation",
+  "Hallucination",
+  "NLI",
+  "Prompt-Injection"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical results are stated; the record is the benchmark harness, analysis scripts and archived per-item predictions for the companion paper.",
+  "page": "abstract",
+  "quote": "Benchmark harness, analysis scripts, and archived per-item predictions accompanying Decision Without Generation"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The archived predictions allow the numerical results to be recomputed, but full historical LLM responses are not included.",
+   "page": "abstract",
+   "quote": "it supports recomputation of numerical results but does not contain complete historical LLM responses."
+  },
+  {
+   "claim": "Archived LLM responses are truncated to excerpts of at most 200 characters.",
+   "page": "abstract",
+   "quote": "The historical prediction archive retains response excerpts of up to 200 characters"
+  },
+  {
+   "claim": "The original software is MIT-licensed and paper materials are CC BY 4.0.",
+   "page": "abstract",
+   "quote": "The MIT license applies to original software."
+  },
+  {
+   "claim": "A generative model was used to draft the manuscript and generate experimental code.",
+   "page": "abstract",
+   "quote": "Fable 5.1 was used for manuscript drafting and experimental code generation."
+  },
+  {
+   "claim": "An AI coding tool helped organize the repository and check offline reproducibility.",
+   "page": "abstract",
+   "quote": "OpenAI Codex assisted with organizing this repository, preparing release documentation, and checking offline reproducibility."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Complete historical LLM responses are not archived; only short excerpts are kept.",
+   "page": "abstract",
+   "quote": "does not contain complete historical LLM responses"
+  },
+  {
+   "text": "Third-party dataset labels and text remain under upstream rights, limiting redistribution.",
+   "page": "abstract",
+   "quote": "Third-party dataset labels and any third-party text remain subject to upstream rights"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is the software and data companion to a paper that benchmarks a calibrated non-generative decision model against LLM judges on moderation, hallucination, NLI and prompt-injection tasks; the record itself reports no results. Its value for the review is as evidence of released code and per-item predictions, and the companion paper should be extracted separately for findings. The record discloses that a generative model drafted the manuscript and generated experimental code, and that truncated LLM responses limit full re-audit of the judge outputs. Single author per the text; the stated institution is a company, but whether it is the vendor of the evaluated model is not stated."
+}

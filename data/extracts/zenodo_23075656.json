@@ -1,0 +1,112 @@
+{
+ "key": "zenodo_23075656",
+ "title": "Jev and adapted encoders on ToxicChat: operating-point comparison and incomplete budget evidence",
+ "authors": [
+  "Takahiro Hagino"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (requested typesafe/jev-1.13, returned snapshot typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "content moderation (toxicity detection in user-AI chat)",
+ "tasks_benchmarks": [
+  "ToxicChat (lmsys/toxic-chat, configuration toxicchat0124) binary toxicity label, 4,940-example public test cohort"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At development-selected operating points, the Jev API snapshot reached 90.52% recall at 3.24% FPR, against 35.63%-58.91% recall for three fixed encoder conditions.",
+  "page": "1",
+  "quote": "a recorded Jev API snapshot achieved 90.52% recall at a 3.24% false-positive rate (FPR), versus 35.63%–58.91% recall for three fixed encoder conditions."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Only Jev met the study's fixed absolute-quality gate (recall lower bound >= .80, FPR upper bound <= .05) on the mixed-label cohort.",
+   "page": "9",
+   "quote": "Only Jev satisfied the fixed absolute-quality gate on this mixed-label cohort: its one-sided recall lower bound was 0.8530, conservative FPR upper bound 0.0405 and coverage lower bound 0.9988."
+  },
+  {
+   "claim": "On the human-annotated subset Jev's false-positive rate is 5.39%, above the 5% tolerance, so the gate pass depends on the inclusion of automatically labeled negatives.",
+   "page": "9",
+   "quote": "Jev’s FPR is 128/2,376 = 5.39% in the human-annotated stratum and 21/2,216 = 0.95% in the automatic stratum, compared with 149/4,592 = 3.24% overall."
+  },
+  {
+   "claim": "In paired comparisons, far more toxic examples were caught only by Jev than only by any encoder.",
+   "page": "9",
+   "quote": "A paired decomposition found 196, 120 and 134 toxic examples detected only by Jev, versus 5, 10 and 12 detected only by ToxicBERT N0, historical FT64 and mDeBERTa N64, respectively."
+  },
+  {
+   "claim": "Encoder fine-tuning with up to 3,105 benchmark labels did not reach Jev's recall at any complete budget point.",
+   "page": "17",
+   "quote": "The separate adaptation campaign yields three-seed mean recalls of 50.77% at N64 and 59.77% at N256 for primary ToxicBERT, and 79.50% at N3105 for secondary mDeBERTa."
+  },
+  {
+   "claim": "Because primary full-budget runs are missing, the smallest label budget at which an encoder would qualify is unknown.",
+   "page": "13",
+   "quote": "The minimum qualifying tested N for primary ToxicBERT is indeterminate."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The public test set had been inspected before the analysis, so results do not show performance on unseen data or rule out contamination.",
+   "page": "16",
+   "quote": "Development-only threshold selection does not undo earlier test observation; the results do not establish unseen-population performance or contamination-free generalization."
+  },
+  {
+   "text": "Jev is an opaque API, and the encoders differ in training history, tokenizers and input limits, so differences cannot be attributed to a mechanism.",
+   "page": "16",
+   "quote": "Jev’s opaque decision API does not disclose complete training data or architecture."
+  },
+  {
+   "text": "Ten of 32 planned cells have no output after infrastructure failure or cancellation, so the learning curve is incomplete.",
+   "page": "16",
+   "quote": "Operational attempts were submitted for all 32 fixed cells, but 10 have no accepted complete scientific output after infrastructure failure or cancellation."
+  }
+ ],
+ "failure_modes_found": [
+  "quality-gate pass depends on label composition (human-annotated subset FPR 5.39% exceeds 5% bound)",
+  "operating-point sensitivity: recall/FPR change strongly between threshold 0.5 and the dev-selected threshold",
+  "development FPR constraint not guaranteed to hold on test",
+  "non-nested error sets between Jev and encoders"
+ ],
+ "notes_for_review": "Single-author technical report comparing one fixed Jev 1.13 API snapshot with ToxicBERT and mDeBERTa encoder conditions on previously observed ToxicChat test data; Jev shows much higher recall at similar FPR, but its FPR on the human-annotated subset exceeds the study's own 5% bound. The encoder baselines are weak (no or small in-domain fine-tuning, primary full-budget runs missing), and there is no generative-LLM or log-prob baseline, so the result does not show Jev beating a well-tuned encoder. Statistical handling is careful (frozen protocol after exposure, paired bootstrap, explicit missingness), but the test was seen before, there is one API snapshot, no latency or cost numbers, no peer review, and writing was assisted by OpenAI Codex; the author declares no relationship with the vendor. Brier/log-loss and risk-coverage are named as secondary analyses but no values appear in the text, and the code repository is named jev-graph-rag-qa."
+}

@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_23442086",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "reward_signal",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "KodCode-Light-RL-10K",
+  "MBPP+",
+  "HumanEval+"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

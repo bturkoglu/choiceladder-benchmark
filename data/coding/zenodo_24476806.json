@@ -1,0 +1,17 @@
+{
+ "key": "zenodo_24476806",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

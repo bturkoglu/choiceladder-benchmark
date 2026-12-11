@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.40523",
+ "title": "SCAPE: Condition-Checked Story Graphs for Interactive Video World Models",
+ "authors": [
+  "Chanyeong Lim",
+  "Sumin Lee",
+  "Eunji Lee",
+  "Hyuk-Jae Lee",
+  "Nam-Joon Kim"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Perplexity Decider V1.1 (pplx-decider-v1.1-27b)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "categorical"
+ ],
+ "domain": "interactive video world models / agents gating (scene-transition condition checks in generated frames)",
+ "tasks_benchmarks": [
+  "47 generated story worlds (32 linear, 15 branching), own",
+  "five-step landmark arrival scale (not visible / far / approaching / arrived / passed)",
+  "branch selection among outgoing edges",
+  "167 development clips labeled by three-judge majority (static-frame agreement)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 32 linear worlds (130 planned transitions), SCAPE with the decision-model check reached a grounded share of 79% of planned edges, vs. 62% for a timer and 48% for a VLM director alone.",
+  "page": "4",
+  "quote": "SCAPE also raises the grounded share of planned edges to 79% (91% of its 113 completed transitions), compared with 62% for Timer and 48% for Director only"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The decision model answers the five-step arrival scale as one multiple-choice question and returns option probabilities in about 0.9 s.",
+   "page": "2",
+   "quote": "choice question and returns option probabilities in about 0.9 s."
+  },
+  {
+   "claim": "Gating commits with the condition check cut premature transitions to 10 of 130, 0.31 lower than the timer.",
+   "page": "4",
+   "quote": "SCAPE transitions prematurely on 10 of 130 planned transitions, lowering the premature share by 0.31 relative to Timer"
+  },
+  {
+   "claim": "Replacing the decision model with a generative VLM (Gemini 3.8 Flash) gave fewer grounded and more premature transitions in live play, with slower checks (5.2 s vs 0.9 s).",
+   "page": "5",
+   "quote": "Gemini 3.8 Flash yields fewer grounded and more premature transitions in live play"
+  },
+  {
+   "claim": "At branches, SCAPE took the player's branch at its landmark in 21 of 30 sessions vs 5 of 30 for the director alone.",
+   "page": "5",
+   "quote": "SCAPE takes the player’s branch with the player at its landmark in 21 of 30 sessions, compared with 5 of 30 for Director only"
+  },
+  {
+   "claim": "The VLM director alone always took the first-listed edge, regardless of where the player turned.",
+   "page": "5",
+   "quote": "it took the first edge listed in the graph whichever way the player turned"
+  },
+  {
+   "claim": "The generative director nearly always claimed in its rationale that the landmark had been reached when committing.",
+   "page": "4",
+   "quote": "In 91 of its 92 commit calls across both world sets, the director claimed in its rationale that the landmark already met the arrived criteria"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only scripted inputs; no human playtests or subjective ratings.",
+   "page": "5",
+   "quote": "It does not include human playtests or subjective ratings."
+  },
+  {
+   "text": "The runtime check and the evaluation judges are both VLMs reading the same five-step scale.",
+   "page": "5",
+   "quote": "Both the runtime check and the evaluation judges use vision-language models to interpret the same five-step scale"
+  },
+  {
+   "text": "Single video backbone; check latency tuned to its chunk duration.",
+   "page": "6",
+   "quote": "Our evaluation uses a single video backbone (LingBot-World 2.0 14B), with 0.9 s checks matched to its 1.9 s chunk duration"
+  }
+ ],
+ "failure_modes_found": [
+  "generative VLM director commits prematurely and overclaims landmark arrival in its rationale",
+  "first-listed-option bias of the generative director at branches (confirmed by reversed edge order run)",
+  "decision-model premature transitions after video drift/collapse or at a nearby non-target doorway",
+  "looser probability threshold (P >= 0.35) tripled premature transitions",
+  "17 of 130 planned transitions never completed, mostly because the generator did not reach the landmark"
+ ],
+ "notes_for_review": "An application paper that uses an existing open-weights decision model (Perplexity Decider V1.1, 27B) as a runtime gate on scene transitions in an interactive video world, reading option probabilities on a five-step ordinal scale. The direct decision-model vs generative-VLM comparison (Table V) is a single run on 65 edges with small differences (54 vs 49 grounded, 3 vs 6 premature) but a clear latency gap (0.9 s vs 5.2 s); the main system-level comparisons use two runs, bootstrap CIs and sign-flip tests, with two primary comparisons specified before evaluation (not a registered protocol). Ground truth comes from three VLM judges (kappa 0.59-0.76), not humans, and the order-bias test applies to the generative director baseline, not to the decision model; no code release is mentioned."
+}

@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2611.28766",
+ "title": "JevNavAgent: A Single-Forward Visual Navigation Agent with Trajectory-Level RL for Gigapixel Pathology",
+ "authors": [
+  "Yonghuang Wu",
+  "Zhenyang Liang",
+  "Pengfei Wang",
+  "Yize Ma",
+  "Guoqing Wu",
+  "Jinhua Yu"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "JevNavAgent (own model, Jev/System One style single-forward heads)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "Qwen3-VL-2B-Instruct"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical (computational pathology, whole-slide image navigation and VQA, metastasis screening)",
+ "tasks_benchmarks": [
+  "Clean Visual WSI-VQA (TCGA-BRCA, 351 held-out questions; authors' own curated benchmark)",
+  "CAMELYON16 lymph-node metastasis screening and localization (46 Dev, 129 Official Test slides)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The 2B agent reaches 50.43% Step-T (51.57% multi-scale) accuracy on 351 WSI-VQA questions at 5.63 s per episode, about 12x faster than frontier API agents (66.64–70.04 s).",
+  "page": "14",
+  "quote": "Agent reaches 50.43% Step-T (51.57% multi-scale) overall"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Each navigation step uses one multimodal forward pass that outputs stop, candidate-view and answer distributions with no generated tokens. Deterministic code handles the navigation.",
+   "page": "3",
+   "quote": "backbone [30]: at each step, a single multimodal forward pass"
+  },
+  {
+   "claim": "Removing autoregressive decoding gives 5.63 s per episode, 11.8–12.4x faster than the frontier multi-turn agents.",
+   "page": "14",
+   "quote": "inference (5.63 s per episode, 11.8 × –12.4× faster than"
+  },
+  {
+   "claim": "On the 89 focal presence/exclusion questions (Bucket D), the agent reaches 61.80%, while all baselines stay below 48%.",
+   "page": "9",
+   "quote": "Agent + Traj-GRPO reaches 61.80% (55/89, +32.59 pp over"
+  },
+  {
+   "claim": "Simple 2B navigators with the same answer head (Random-Nav to PLIP-Nav) already recover most of the gain over thumbnail-only answering.",
+   "page": "9",
+   "quote": "the gap over static thumbnails (39.89% → 48.43%–49.00%)."
+  },
+  {
+   "claim": "On CAMELYON16 Official Test, Stage-2 RL with online orchestration achieves the highest Strict Loc+Spec.",
+   "page": "10",
+   "quote": "specificity, achieving the highest Strict Loc+Spec of 67.44%"
+  },
+  {
+   "claim": "The baseline shallow answer head almost never changed its answer after zooming, so it relied on the overview thumbnail.",
+   "page": "12",
+   "quote": "at Step 0 on 98.58% of all 351 test episodes (346/351), with a"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation is limited to breast cohorts.",
+   "page": "14",
+   "quote": "limitations include breast-only cohorts (TCGA-BRCA and"
+  },
+  {
+   "text": "Separate task-specialized Stage-2 checkpoints are needed for VQA and for screening.",
+   "page": "14",
+   "quote": "CAMELYON16), two task-specialized Stage-2 checkpoints,"
+  },
+  {
+   "text": "Micrometastases are never localized within the 12-read budget.",
+   "page": "11",
+   "quote": "12 patches remains the primary physical bottleneck (0.00%"
+  }
+ ],
+ "failure_modes_found": [
+  "thumbnail/overview shortcut (answers unchanged after zooming)",
+  "trajectory-kinematics shortcuts (search depth and panning leak the label)",
+  "reading past a visited tumor without stopping",
+  "collapse to all-Negative when the backbone is frozen",
+  "weaker on long multi-finding descriptive questions (Bucket E 34.55% vs 45–56% for 7B–8B models)",
+  "affirmative bias in baseline VLMs on unresolved findings",
+  "task-specialization trade-off between VQA and screening checkpoints"
+ ],
+ "notes_for_review": "The authors build a 2B model on Qwen3-VL-2B. It has three classification heads (stop, candidate view, answer letter) read from one forward pass, trained with LoRA SFT and then trajectory-level GRPO. They borrow the TypeSafe Jev 'System One' idea but do not use the Jev product. The margins on VQA are small (about 1 point over MedGemma-4B+PLIP, tied under pure Step-T on 351 questions), with single runs and no CIs. Stopping thresholds and the RL checkpoint (update 45) seem to be chosen by the authors, and on the Dev split RL is worse than SFT. The speed gain holds against the frontier API agents only; the open cascade baselines are faster (about 1.8–2.5 s vs 5.63 s). Construction also includes RL (Stage-2 GRPO), not only LoRA fine-tuning."
+}

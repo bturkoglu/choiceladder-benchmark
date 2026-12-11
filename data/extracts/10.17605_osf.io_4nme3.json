@@ -1,0 +1,113 @@
+{
+ "key": "10.17605_osf.io_4nme3",
+ "title": "Jev Judge Bias: Position and Structured-Format Affinity",
+ "authors": [],
+ "date": "2026-09-23",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "multi_question"
+ ],
+ "domain": "LLM-as-judge evaluation (general)",
+ "tasks_benchmarks": [
+  "MTBench",
+  "HANNA",
+  "SummEval"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results yet: this is a preregistration of an audit of Jev on 872 stimuli from 212 held-out tasks; main-study collection had not begun.",
+  "page": "abstract",
+  "quote": "Pilot tasks are excluded from confirmatory analyses, and main-study collection has not begun."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study hypothesises that Jev's order sensitivity depends on the quality gap between candidates and is largest near ties.",
+   "page": "abstract",
+   "quote": "Its central hypothesis is that order sensitivity depends on the quality difference between candidates, with larger effects near ties."
+  },
+  {
+   "claim": "Candidate quality gaps are defined from existing human annotations in MTBench, HANNA and SummEval.",
+   "page": "abstract",
+   "quote": "Candidate quality differences are defined independently using existing human annotations from MTBench, HANNA, and SummEval."
+  },
+  {
+   "claim": "The main Jev sample is 872 stimuli from 212 held-out tasks.",
+   "page": "abstract",
+   "quote": "The main Jev allocation contains 872 stimuli from 212 held-out tasks."
+  },
+  {
+   "claim": "Stability is judged against preset decision-change budgets of 1% overall and 5% among contested pairs.",
+   "page": "abstract",
+   "quote": "Operational stability will be assessed directly against decision-change budgets of 1% overall and 5% among independently screened contested pairs."
+  },
+  {
+   "claim": "Jev's scores and the reference judges' sampling frequencies are treated as separate observables, not assumed to be calibrated.",
+   "page": "abstract",
+   "quote": "These sampling frequencies and Jev’s returned scores will be treated as distinct observables, without assuming that either is calibrated to correctness on the study tasks."
+  },
+  {
+   "claim": "The authors commit to reporting positive, contrary, null and inconclusive findings.",
+   "page": "abstract",
+   "quote": "Positive, contrary, null, and inconclusive findings will all be reported."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "A format effect would not by itself show self-preference, training-data familiarity, or an architectural mechanism.",
+   "page": "abstract",
+   "quote": "Any observed difference will be interpreted as an effect of the specified presentation; it will not, by itself, establish self-preference, training-data familiarity, or a mechanism attributable to model architecture."
+  },
+  {
+   "text": "Conclusions apply to the defined audit population, not to production traffic.",
+   "page": "abstract",
+   "quote": "These conclusions will concern the defined audit population under stated assumptions, rather than unknown production traffic."
+  },
+  {
+   "text": "The generative reference judges see only a subset of 80 stimuli across 40 tasks.",
+   "page": "abstract",
+   "quote": "Two generative reference judges: Claude Haiku 4.5 through Anthropic and a dated DeepSeek V4 Flash model through Together.ai, will evaluate matched conditions from a subset of 80 stimuli across 40 tasks."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF preregistration of a bias audit of Jev (position/order sensitivity and structured-format affinity), not a results paper, so it supplies no evidence on whether Jev is biased. The design is careful: held-out tasks, exact-copy controls, quality gaps from human annotations, task-level dependence, multiplicity corrections and preset decision-change budgets. Claude Haiku 4.5 and DeepSeek V4 Flash serve as generative reference judges (20 constrained verdict samples per condition, on an 80-stimulus subset); the number of repeated Jev requests is not stated. Authors and any vendor affiliation are not given in the abstract; code and data are promised but not yet released.",
+ "evidence_level": "abstract_only"
+}

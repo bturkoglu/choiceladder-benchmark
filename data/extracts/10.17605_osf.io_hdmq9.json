@@ -1,0 +1,94 @@
+{
+ "key": "10.17605_osf.io_hdmq9",
+ "title": "Bayesian investigation agent on real Kafka faults",
+ "authors": [],
+ "date": "2026-10-05",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "IT operations / fault diagnosis (Kafka platform)",
+ "tasks_benchmarks": [
+  "120 injected real faults on a purpose-built Kafka lab (six causes, 20 per cause, seven checks of unequal cost), replayed offline"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a preregistration and no analysis had been run at registration time.",
+  "page": "abstract",
+  "quote": "no check output had been read by a person or a model, and no analysis had been run, at registration time"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The language model only reads raw check output; an explicit Bayesian belief and a value-of-information rule choose the next check and when to stop.",
+   "page": "abstract",
+   "quote": "a language model (Jev, Haiku) only reads the raw output of each check, while an explicit Bayesian belief and a value-of-information rule choose the next check and when to stop"
+  },
+  {
+   "claim": "The dataset is 120 real faults injected on a purpose-built Kafka lab, with the raw output of all seven checks recorded for offline replay.",
+   "page": "abstract",
+   "quote": "120 real faults (20 per cause, six causes, seed 2026) are injected on a purpose-built Kafka lab and recorded with the raw output of all seven checks"
+  },
+  {
+   "claim": "H1: a language-model likelihood table corrected by closed incidents is hypothesised to beat the language model's table alone.",
+   "page": "abstract",
+   "quote": "(H1) a likelihood table elicited from a language model and corrected by closed incidents (empirical-Bayes weight) beats the language model's table alone"
+  },
+  {
+   "claim": "H2: a value-of-information stopping rule is hypothesised to beat the HESP controller's stopping rule with the same tables and ranking.",
+   "page": "abstract",
+   "quote": "(H2) stopping when no check is worth its price in information (λ = 12 min/bit) beats the stopping rule of the HESP controller (Liu and Wang 2026) with the same tables and ranking"
+  },
+  {
+   "claim": "H3: the hybrid agent is hypothesised to beat a language model alone (Claude Sonnet).",
+   "page": "abstract",
+   "quote": "(H3) the hybrid agent beats a language model alone (Claude Sonnet)"
+  },
+  {
+   "claim": "The planned analysis uses two-fold cross-fitting and a paired bootstrap with Bonferroni-adjusted intervals.",
+   "page": "abstract",
+   "quote": "Two-fold cross-fitting, paired bootstrap over episodes, 10,000 resamples, 98.33 % intervals (Bonferroni for three)"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration (frozen protocol) with no results, so it gives no evidence on decision-model performance. A language model (Jev or Haiku) is used only as a reader of diagnostic check output inside a Bayesian value-of-information agent; Jev's access type, size and readout are not stated, and Haiku is a general generative model rather than a decision model. Data are a single purpose-built lab set of 120 injected faults; the abstract does not say whether data or code are released, and authors are not listed in the record."
+}

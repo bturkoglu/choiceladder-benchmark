@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2611.30564",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "bias_fairness",
+  "option_order_or_wording",
+  "ordinal_or_score_collapse",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "fMoW",
+  "YFCC",
+  "iNat2017",
+  "iNat2018",
+  "LocBench",
+  "GeoDecisions"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

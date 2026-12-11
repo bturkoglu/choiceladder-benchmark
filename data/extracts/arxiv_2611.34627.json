@@ -1,0 +1,251 @@
+{
+ "key": "arxiv_2611.34627",
+ "title": "DecisionReplay: A Corpus and Offline Simulator for Ensembling Decision Models",
+ "authors": [
+  "Dean Ariel",
+  "Seffi Cohen"
+ ],
+ "date": "2026-11-25",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "cloudflare/clef",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen/Qwen3.8-27B"
+  },
+  {
+   "name": "cloudflare/clef-flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen/Qwen3.5-9B"
+  },
+  {
+   "name": "cloudflare/clef-omni",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+  },
+  {
+   "name": "liquid/d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "liquid/d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "liquid/d1.1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "liquid/d1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "liquid/d1.2-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "microsoft/microsoft-decision-1.1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "nace-ai/drex-max",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "nace-ai/drex-max-finance",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "nace-ai/drex-v1.5",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B"
+  },
+  {
+   "name": "nace-ai/drex-v2.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "perplexity/pplx-decider-flash-v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen/Qwen3.5-4B"
+  },
+  {
+   "name": "perplexity/pplx-decider-v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen/Qwen3.8-27B"
+  },
+  {
+   "name": "typesafe/jev-1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "typesafe/jev-1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "general (multi-domain: knowledge, language, retrieval/intent classification, tools, arts); ensembling, routing and cascades of decision models",
+ "tasks_benchmarks": [
+  "GPQA Diamond",
+  "WinoGrande",
+  "GSM8K (multiple-choice tracks)",
+  "ChessBench",
+  "MuSR",
+  "SATA-Bench",
+  "CRUXEval",
+  "CLadder",
+  "MMLU-Pro",
+  "BBH fixed-option tasks",
+  "ContractNLI",
+  "ANLI",
+  "HellaSwag",
+  "ACOS",
+  "FinEntity",
+  "iSarcasmEval",
+  "VAST",
+  "NLI4CT",
+  "BANKING77",
+  "CLINC150+OOS",
+  "BRIGHT",
+  "Amazon ESCI",
+  "PhishNChips",
+  "HoVer",
+  "BFCL",
+  "ToolRet",
+  "API-Bank",
+  "Home appliance simulator",
+  "When2Call MCQ",
+  "BPoMP",
+  "Humicroedit",
+  "POP909-CL",
+  "cfcolor",
+  "Habermas Machine",
+  "New Yorker caption matching"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Over 35 benchmarks, the equal-weight pool of all 17 decision models is 2.7 accuracy points below the best model per benchmark (86.3%), while stacking is about 1.0 point above it (87.2%) at 3.4 times its cost.",
+  "page": "5",
+  "quote": "equal-weight pool of all models is 2.7 accuracy"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Stacking calibrated decision models beats the best model per benchmark by about 1.0 accuracy point but at 3.4 times its cost.",
+   "page": "5",
+   "quote": "perature is 1.0 points ahead at 3.4 times its cost,"
+  },
+  {
+   "claim": "The decision models make correlated errors (mean error correlation 0.45), and two models that are both wrong choose the same wrong option in 72% of cases versus 26% expected under a uniform choice.",
+   "page": "5",
+   "quote": "the same wrong option in 72% of cases, against"
+  },
+  {
+   "claim": "A ridge router on sentence embeddings is as accurate as the best model per benchmark at 64% of its cost.",
+   "page": "7",
+   "quote": "at 64% of its cost, and no variant of it is more"
+  },
+  {
+   "claim": "Much of a router's gain over a single global model can come from knowing which benchmark the request belongs to.",
+   "page": "6",
+   "quote": "A router’s gain over one global model"
+  },
+  {
+   "claim": "Certified early exit returns the stacked panel's answers with 54% fewer calls and 43% less cost, but higher latency because calls are sequential.",
+   "page": "8",
+   "quote": "the answers of the stacked panel with 54% fewer"
+  },
+  {
+   "claim": "Cost per request differs by a factor of 22 between models, and neither cost nor latency is clearly related to accuracy (Spearman 0.01 and 0.13).",
+   "page": "6",
+   "quote": "Cost and latency vary widely and are only"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The pool is 17 endpoints of one product type on one gateway, collected once in autumn 2026; models' training data are unknown and may include the benchmarks.",
+   "page": "8",
+   "quote": "and the training data of the models is unknown"
+  },
+  {
+   "text": "All benchmarks were cast as closed-option questions, so the corpus says nothing about free-text generation and cannot replay methods needing generated text, samples or internals.",
+   "page": "8",
+   "quote": "so the corpus says nothing about free text"
+  },
+  {
+   "text": "Models, a benchmark and requests were removed after results were seen and folds were reused from earlier analyses, so results are a benchmark rather than confirmatory tests.",
+   "page": "23",
+   "quote": "ports a benchmark, not confirmatory tests."
+  }
+ ],
+ "failure_modes_found": [
+  "correlated errors across decision models (same wrong option chosen in 72% of shared errors)",
+  "on hard questions correct models are less confident than wrong ones (mean probability 0.55 vs 0.59), so confidence-based pooling and cascades fail there",
+  "returned probability vectors not normalised (2.9% do not sum to one) and exact zeros on accepted options",
+  "reported choice differs from decoded argmax in exact ties (971 cases)",
+  "selection by log loss can pick models with low benchmark-native F1 (e.g. iSarcasmEval)",
+  "calibration error (ECE) ranges 0.049 to 0.118 across models"
+ ],
+ "notes_for_review": "New released corpus of per-option probability vectors from 17 commercial decision-model APIs on 35 benchmarks, with billed cost and measured latency, plus a deterministic offline simulator for ensembles, routers and cascades. Evidence is careful: five-fold protocol, paired bootstrap intervals at two levels, Holm-adjusted contrasts fixed in advance in a settings file (not a public preregistration), 20 fold redraws, and the authors openly label most analyses as descriptive because models and requests were removed after results were seen. It compares decision models with each other and with ensembling policies, not with generative LLMs or fine-tuned classifiers, so it gives no decision-model-versus-other-approach verdict. Author list is printed as 'Dean Ariel Seffi Cohen' on one line; the split into two authors is our reading and should be checked against the arXiv record."
+}

@@ -1,0 +1,81 @@
+{
+ "key": "zenodo_22992077",
+ "title": "sievesafe: zero-shot title/abstract screening that auto-excludes only below a pre-specified threshold",
+ "authors": [],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "SYNERGY+",
+  "CLEF TAR"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result is given; the record describes a zero-shot screening tool with an exclusion threshold fixed before evaluation, developed on SYNERGY+ and tested on CLEF TAR.",
+  "page": "abstract",
+  "quote": "a exclusion threshold fixed before evaluation, developed on SYNERGY+ and tested with pre-specified plans on CLEF TAR"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The tool auto-excludes records only when the model score is below a threshold set in advance.",
+   "page": "abstract",
+   "quote": "zero-shot title/abstract screening that auto-excludes only below a pre-specified threshold"
+  },
+  {
+   "claim": "Screening uses a zero-shot probabilistic model named TypeSafe Jev.",
+   "page": "abstract",
+   "quote": "Title/abstract screening for systematic reviews with a zero-shot probabilistic model (TypeSafe Jev)"
+  },
+  {
+   "claim": "The method was developed on SYNERGY+ and tested on CLEF TAR under pre-specified plans.",
+   "page": "abstract",
+   "quote": "developed on SYNERGY+ and tested with pre-specified plans on CLEF TAR"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Zenodo software record; only a one-sentence description is available, with no results, metrics, baselines or authors. Its design point (threshold fixed before evaluation, separate development and test collections, pre-specified test plans) is relevant to evaluation hygiene, but 'pre-specified plans' is not stated to be a public preregistration, so preregistered is coded 'no'. Access type, readout and whether the model was used as-is are not stated.",
+ "evidence_level": "abstract_only"
+}

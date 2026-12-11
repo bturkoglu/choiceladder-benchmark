@@ -1,0 +1,122 @@
+{
+ "key": "zenodo_24501210",
+ "title": "System-1 Orchestration for Enterprise Conversational Agents: Typed Decisions Beside the LLM on τ2-Bench Airline",
+ "authors": [
+  "Sai Vamshi Atukuri"
+ ],
+ "date": "2026-11",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (~typesafe/jev-latest, TypeSafe, via OpenRouter decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (customer-service airline agent)",
+ "tasks_benchmarks": [
+  "τ2-Bench Airline (v1.0.1, 50 tasks × 4 trials; Gemini 2.5 Flash as simulated customer)",
+  "τ2-Bench Airline with four 30–35B open models (50 tasks × 1 trial)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4 trials per task (main three models); single trial (four open models)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Placing Jev beside the agent LLM raised pass^4 on all three main models by 10.7 points on average (Gemma 4 26B A4B: 0.220 to 0.420), while code issued 77–84% of tool calls and policy-forbidden-write conversations fell from 43 to 10.",
+  "page": "1",
+  "quote": "pass4 , the share of tasks solved on all four tries, rose on all three models, by 10.7 points on average, and"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Inside the harness, code issued most tool calls and the agent model made fewer calls per turn on every model.",
+   "page": "6",
+   "quote": "On every model, code issued 77–84% of all tool calls and the model made 24–37% fewer calls per customer turn."
+  },
+  {
+   "claim": "Conversations with a policy-forbidden write dropped on all three main models, most on Gemma.",
+   "page": "7",
+   "quote": "Conversations with a policy-forbidden write fell on all three models, from 43 to 10 in total, with the largest drop on Gemma (29 to 7)."
+  },
+  {
+   "claim": "Agent cost fell 17% and 25% on the two Gemini models including Jev, and was about the same on Gemma.",
+   "page": "7",
+   "quote": "The harness was 17% and 25% cheaper on the two Gemini models, including Jev; on Gemma, whose calls cost little, cost was about the same (+5%)."
+  },
+  {
+   "claim": "On Gemini 3.5 Flash-Lite the harness reduced reply latency at every percentile.",
+   "page": "7",
+   "quote": "On Flash-Lite the harness was faster at every percentile: median −31%, mean −33%, p90 −44%, and total wait per conversation −35%."
+  },
+  {
+   "claim": "On four smaller open models, tool-using turns became faster on all four.",
+   "page": "8",
+   "quote": "tool-using turns were 22–41% faster on all four models, the median reply wait fell by 8–22%"
+  },
+  {
+   "claim": "The Jev call itself was fast and cheap.",
+   "page": "3",
+   "quote": "In our runs it answered the per-turn call in a median 0.53–0.56 s and cost $0.0006–0.0009 per conversation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single benchmark domain, few agent models, one cloud provider, 50 tasks.",
+   "page": "10",
+   "quote": "We study one benchmark domain (airline), three agent models and one cloud provider, with 50 tasks."
+  },
+  {
+   "text": "No ablation, so gains cannot be attributed to individual components (including the removed calculate tool).",
+   "page": "10",
+   "quote": "We did not ablate the harness’s components, so we cannot attribute the accuracy, write and latency changes to any one of them"
+  },
+  {
+   "text": "Jev is a closed black box with undisclosed architecture and training data.",
+   "page": "3",
+   "quote": "Its architecture and training data are not public; we treat it as a black box"
+  }
+ ],
+ "failure_modes_found": [
+  "pass^1 fell on Gemini 3.5 Flash-Lite (0.760 to 0.735) and its write-tool selection rate fell from 86.2% to 69.9%",
+  "tool-selection rate fell on all three main models",
+  "slowest 15% of turns got slower on Gemini 3.8 Flash (unexplained extra thinking tokens inside the harness)",
+  "abandoned speculative calls were 11% of harness calls, adding endpoint load",
+  "Jev latency close to Gemma's TTFT, so it can delay turns on fast models",
+  "write gate may invite simulated customer to confirm-and-end the chat, causing failures",
+  "abuse/injection guardrails never fired, so they are effectively untested"
+ ],
+ "notes_for_review": "This is a system/harness paper that uses an existing closed decision model (Jev) for per-turn typed routing, argument choice and a write gate beside an LLM agent; Jev's own decision accuracy or calibration is never measured, and no alternative decision model or LLM-based decision baseline is compared, so the evidence concerns the whole harness rather than the decision model. Evidence is one public benchmark with a simulated customer, 4 trials (1 for the open models), no confidence intervals and no ablation, and the harness also removes the calculate tool, which confounds attribution. The author is independent and declares no affiliation with TypeSafe; code and transcripts are released. The preprint gives only a month (November 2026), not a day."
+}

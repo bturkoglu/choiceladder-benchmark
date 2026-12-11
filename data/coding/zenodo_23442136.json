@@ -1,0 +1,24 @@
+{
+ "key": "zenodo_23442136",
+ "domain_cat": "llm_eval_judge",
+ "use_pattern": [
+  "reward_signal"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "MATH",
+  "MATH-500",
+  "GSM8K",
+  "AMC23",
+  "AIME24",
+  "AIME25"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

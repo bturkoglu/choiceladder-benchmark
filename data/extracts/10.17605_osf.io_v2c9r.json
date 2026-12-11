@@ -1,0 +1,86 @@
+{
+ "key": "10.17605_osf.io_v2c9r",
+ "title": "Can AI Decision Models Forecast Business Earnings? A Look-Ahead-Free Test Using a Post-Release Evaluation Window",
+ "authors": [],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unclear (AI decision models, not named in abstract)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "Sign of year-over-year change in US firms' quarterly diluted EPS from the last eight quarterly financial statements",
+  "CY2026Q3 post-release evaluation window (3,420 firms)",
+  "CY2024Q3 and CY2025Q3 comparison years (possibly memorised)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results yet: the registration freezes 152,571 predictions for 3,420 firms made on 26 October 2026, before the CY2026Q3 outcomes were disclosed.",
+  "page": "abstract",
+  "quote": "This registration freezes, with SHA-256 hashes, 152,571 predictions made on 26 October 2026 for 3,420 firms that had not yet disclosed CY2026Q3 earnings (attached), before any of those outcomes exist."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study tests whether AI decision models and LLMs can forecast the sign of the year-over-year change in quarterly diluted EPS.",
+   "page": "abstract",
+   "quote": "forecast the sign of the year-over-year change in a US firm's quarterly diluted earnings per share (EPS) from its last eight quarterly financial statements"
+  },
+  {
+   "claim": "All evaluated systems were released or frozen before the evaluation window, so later-disclosed outcomes cannot be in training data.",
+   "page": "abstract",
+   "quote": "outcomes disclosed after the window start (12 October 2026) cannot be in any system's training data (a post-release evaluation window)"
+  },
+  {
+   "claim": "Look-ahead bias is measured by comparing earlier, possibly memorised years with CY2026Q3 under named, anonymised and digit-scaled inputs.",
+   "page": "abstract",
+   "quote": "Comparing the same firms in earlier, possibly memorised years (CY2024Q3, CY2025Q3) with CY2026Q3, under named, anonymised and digit-scaled inputs, measures look-ahead bias."
+  },
+  {
+   "claim": "Predictions were frozen with SHA-256 hashes before outcomes existed and are attached to the registration.",
+   "page": "abstract",
+   "quote": "This registration freezes, with SHA-256 hashes, 152,571 predictions made on 26 October 2026 for 3,420 firms that had not yet disclosed CY2026Q3 earnings (attached), before any of those outcomes exist."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF study registration, not a results paper: it freezes hashed predictions before CY2026Q3 earnings outcomes were disclosed, giving a contamination-free test design. The abstract does not name the decision models or LLMs, their readout, or any metric, and reports no results. The design (post-release window plus named/anonymised/digit-scaled inputs to measure look-ahead bias) is a useful evaluation-hygiene template; outcomes should be checked for a follow-up report.",
+ "evidence_level": "abstract_only"
+}

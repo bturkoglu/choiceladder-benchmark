@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.31421",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "GHA-SmellFix"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

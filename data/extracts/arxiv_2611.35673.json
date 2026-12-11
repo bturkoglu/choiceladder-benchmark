@@ -1,0 +1,206 @@
+{
+ "key": "arxiv_2611.35673",
+ "title": "Lightweight Restraints for Powerful Agents: AI Control Monitors That Decide in One Forward Pass",
+ "authors": [
+  "Jeremias Ferrao",
+  "Abhinav Rajeev Kumar"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Gleipnir 4B (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Gleipnir 27B (own)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Gleipnir 9B (own, earlier release)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "pplx-decider v1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "same base model as Gleipnir 27B (Qwen3.8-27B)"
+  },
+  {
+   "name": "pplx-decider v1.3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "safety / AI control: monitoring agent trajectories (agents/tool gating)",
+ "tasks_benchmarks": [
+  "AgentDojo",
+  "CUA-SHADE-Arena",
+  "IaC (ControlArena)",
+  "MLE-Sabotage",
+  "Rogue Eval",
+  "SHADE-Arena",
+  "Validation: STRIDE (test) and Gloom-Exfiltration",
+  "SleightBench (monitor-evading attacks)",
+  "EvilGenie Escalation (reward hacking)",
+  "Exploratory: APPS backdoor programs with injected docstrings",
+  "Exploratory: ImpossibleBench LiveCodeBench natural cheating",
+  "Exploratory: UK AISI multi-agent sabotage",
+  "Exploratory: simulated lab with deceiving agents"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On six held-out AI control benchmarks Gleipnir 27B scores 0.951 mean pAUROC@20 against 0.942 for the strongest reasoning monitor (Claude Opus 4.6) at 229 times lower on-demand cost.",
+  "page": "1",
+  "quote": "On a suite of six held-out AI control benchmarks, Gleipnir 27B matches the strongest reasoning monitor (0.951 against 0.942 mean pAUROC@20) at 229 times lower cost"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "At about equal cost (committed-use rate), Gleipnir 27B beats the strongest decision model, pplx-decider v1.2, by 0.055 pAUROC@20.",
+   "page": "7",
+   "quote": "At the committed-use rate, Gleipnir 27B costs about the same as pplx-decider v1.2 ($0.178 and $0.176) and scores 0.055 higher in pAUROC@20."
+  },
+  {
+   "claim": "Reading binary decision-token logits beats asking for a 0-10 integer score even before training.",
+   "page": "3",
+   "quote": "Binary logits also score higher than an integer from 0 to 10 before any training: on the unadapted Qwen3.5-9B they score 0.698 Mean-OOD against 0.486 (Appendix C.3)."
+  },
+  {
+   "claim": "Distilling the teacher's soft probabilities helps the 4B model over hard labels; for the 27B the two objectives are within 0.005 on the OOD suite.",
+   "page": "4",
+   "quote": "For the 4B, soft targets raise Mean-OOD from 0.716 to 0.792, as means over three runs for each objective."
+  },
+  {
+   "claim": "Bidirectional decision models cannot use prefix caching, which makes per-action monitoring of growing transcripts more expensive for them than for a causal monitor.",
+   "page": "6",
+   "quote": "pplx-decider and Drex Max [22] cannot use prefix caching at all: they attend bidirectionally, so earlier tokens depend on later ones and each check processes the whole transcript again"
+  },
+  {
+   "claim": "On attacks designed to evade monitors, all low-cost monitors including Gleipnir and the commercial decision models perform poorly and are not separable.",
+   "page": "8",
+   "quote": "Below $2 per 1,000 evaluations, every monitor scores between 0.19 and 0.40 pAUROC@20, with overlapping intervals (Figure 2)."
+  },
+  {
+   "claim": "The student's apparent lead over its teacher comes from one task of one benchmark.",
+   "page": "19",
+   "quote": "We therefore read the lead of Gleipnir 27B over Kimi K3 as a lead on one task of one benchmark; on the rest of the suite the student matches its teacher."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluated only on benchmarks, not on production traffic, and at operating points no lower than 1% FPR.",
+   "page": "10",
+   "quote": "We evaluate Gleipnir only on benchmarks, not on the traffic of a deployed agent."
+  },
+  {
+   "text": "Cost comparison is asymmetric (API prices for references vs self-hosted GPU for Gleipnir); the saving comes from output format and serving, not training.",
+   "page": "10",
+   "quote": "A base model read with binary logits and self-hosted would cost as much as the Gleipnir monitor of its size, so the saving comes from the output format and the serving, not from the training."
+  },
+  {
+   "text": "One teacher, one training set, and a single training run for the 27B.",
+   "page": "10",
+   "quote": "We do not know how the method transfers to other teachers or training sets, or how much the 27B varies between runs."
+  }
+ ],
+ "failure_modes_found": [
+  "low detection of attacks built to evade monitors (SleightBench)",
+  "misses most reward hacks, especially when the label depends on intent",
+  "identical injected text or accusations in code push Gleipnir 4B close to chance",
+  "text addressed to the monitor causes false flags on innocent agents (4B flags 82%)",
+  "thresholds set on clean data do not transfer when text is added",
+  "4B loses accuracy under low-precision serving even after QAD",
+  "scores rank deceivers well but sit below threshold (score-level miscalibration)",
+  "4B partly relies on code comments"
+ ],
+ "notes_for_review": "A task-specific decision model built by LoRA distillation of a frontier teacher's binary decision-token probability, read as label logits in one causal forward pass, plus an optimized serving stack; it is one of the few works comparing many commercial decision models (Jev, pplx-decider, Drex Max, Gemini Decision 1, Mercury Decide, d1, Microsoft-Decision-1) on the same held-out suite with bootstrap intervals. The main metric is pAUROC@20, AUROC and recall at 1% FPR, not accuracy or F1; reasoning-monitor baselines are copied from Sinha et al., and costs mix API prices with self-hosted GPU cost. The headline tie with Claude Opus 4.6 is real, but the lead over the teacher comes from one SHADE-Arena task, and on SleightBench and reward hacking Gleipnir is clearly weaker than expensive monitors. The study also measures that pplx-decider's published serving path costs 3.5-8.2x its list price, and notes AI agents wrote most of the code; the authors evaluate their own model (no vendor affiliation with the third-party decision models)."
+}

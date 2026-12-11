@@ -1,0 +1,101 @@
+{
+ "key": "zenodo_24400724",
+ "title": "The engine behind Agentic DOOM",
+ "authors": [
+  "Alexander Chernov"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": false,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "System One (own model)",
+   "access": "own",
+   "params": "linear model over 51 features (parameter count not stated)",
+   "base_model": "none (not a language model)"
+  }
+ ],
+ "readout": "other",
+ "construction": "from_scratch",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "game AI (non-player monster behaviour in a browser DOOM engine)",
+ "tasks_benchmarks": [
+  "Nine held-out maps of DOOM episode 4 (Freedoom data), 1,800 one-minute runs per arm, System One vs the scripted monster behaviour"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "1800 runs per arm",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On held-out episode 4 maps, a monster out of the player's sight was stuck in 37.2% of five-second windows under System One versus 58.4% under the script, with damage to the player about the same (982.3 vs 1,003.8 per run).",
+  "page": "2",
+  "quote": "A monster out of the player's sight got nowhere in 37.2% of five-second windows, against 58.4% under the script."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "System One is a linear model over 51 features compiled into the engine; it picks among contract-allowed choices when confident enough, otherwise the script picks.",
+   "page": "2",
+   "quote": "System One (experimental, off until J ) is a linear model over 51 features, compiled into the engine."
+  },
+  {
+   "claim": "Damage to the player stayed within the pre-set bar compared with the script.",
+   "page": "2",
+   "quote": "The challenge stays: 982.3 damage to the player per run, against the script's 1,003.8, inside the bar set in advance."
+  },
+  {
+   "claim": "System One made the decision itself in 85.8% of out-of-sight decisions (the rest fell back to the script).",
+   "page": "2",
+   "quote": "System One made the pick in 85.8% of the 194,254 decisions taken out of the player's sight."
+  },
+  {
+   "claim": "The browser (WebAssembly) build reproduces the native picks exactly on all held-out decisions.",
+   "page": "2",
+   "quote": "In the browser it makes the same pick as natively on all 196,026 decisions kept from the held-out runs."
+  },
+  {
+   "claim": "Rules and acceptance bars were fixed and hashed before labelling, training or play.",
+   "page": "2",
+   "quote": "The rules and their bars were written and hashed before anything was labeled, trained or played."
+  },
+  {
+   "claim": "Every proposed action is checked against a declared contract and logged in a SHA-256-chained ledger; no prohibited action was executed.",
+   "page": "1",
+   "quote": "Every decision goes into a ledger chained with SHA-256"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "System One is labelled experimental and is off by default.",
+   "page": "2",
+   "quote": "System One (experimental, off until J )"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a project web page archived on Zenodo for a browser DOOM engine, not a study of LLM decision models: 'decision model' here means a small linear scorer over 51 hand-built game features, so it is a terminology collision and should probably be excluded or cited only as such. The evaluation is a single held-out comparison against the scripted behaviour (1,800 runs per arm) with no confidence intervals, seeds or statistical tests; the pre-commitment is a self-hashed rule file, not a public registration. The author is the developer, the page is not peer reviewed, code release is not stated, and no publication date is given beyond the 2026 copyright line."
+}

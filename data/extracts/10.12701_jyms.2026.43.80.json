@@ -1,0 +1,134 @@
+{
+ "key": "10.12701_jyms.2026.43.80",
+ "title": "Referring uncertain answers by decision-model confidence: an exploratory in silico study of Jev, OpenAI Decisions, and Clef on Korean and United States medical licensing examination questions",
+ "authors": [
+  "Sangzin Ahn"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical (medical licensing examinations, Korean and English)",
+ "tasks_benchmarks": [
+  "KorMedMCQA doctor test set 2022-2024 (435 questions, 5 options)",
+  "MedQA 4-option test set (1,273 questions)",
+  "MedQA physician relabelling ratings (Saab et al.)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The least confident 20% of each decision model's answers held 56-91% (Korean) and 62-72% (English) of its errors; referring them to GPT-6.1 Sol raised accuracy by 6.2-9.4 points at a quarter to a third of Sol's estimated cost.",
+  "page": "8",
+  "quote": "The least confident 20% of answers contained 56% to 91% of Korean and 62% to 72% of English errors"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Generative models were more accurate than the decision models (decision models 83.4-92.0% Korean, 84.8-87.7% English).",
+   "page": "7",
+   "quote": "The generative models were more accurate, ranging from 89.4% to 98.9%."
+  },
+  {
+   "claim": "OpenAI Decisions ranked its errors better than the answer-letter log-probabilities of its base model GPT-6 Luna.",
+   "page": "7",
+   "quote": "OpenAI Decisions ranked its errors better than the letter probabilities of its base model, with an AUROC higher by 0.091 (95% CI, 0.007–0.180)"
+  },
+  {
+   "claim": "Referral of the least confident fifth cost a quarter to a third of using GPT-6.1 Sol alone.",
+   "page": "8",
+   "quote": "The estimated cost of this referral was a quarter to a third of that of GPT-6.1 Sol alone"
+  },
+  {
+   "claim": "Cyclic rotation of options changed answers of all three decision models on about 5-10% of rotations.",
+   "page": "8",
+   "quote": "Rotating the options changed the answers of all three models on 4.8% to 10.1% of rotations"
+  },
+  {
+   "claim": "Questions depending on Korean law or administration were over-represented among errors.",
+   "page": "9",
+   "quote": "Questions whose answers depended on Korean law or administration accounted for 16% of Korean questions but 33% to 54% of the decision model errors"
+  },
+  {
+   "claim": "Referral did not beat the stronger model alone, and a max-effort generative model matched it at similar cost; the gain was speed.",
+   "page": "12",
+   "quote": "Referral did not exceed the accuracy of that model alone, and a generative model at maximum reasoning effort reached a similar accuracy at a similar cost; therefore, the main advantage was speed."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Referral share and thresholds were chosen retrospectively on the same questions; results are exploratory, not a validated policy.",
+   "page": "10",
+   "quote": "Because the share and the corresponding confidence thresholds (0.63 to 0.80 across models) were selected retrospectively on the same questions"
+  },
+  {
+   "text": "Possible training-data contamination and outdated historical answer keys.",
+   "page": "11",
+   "quote": "Public questions may have appeared in the model training data, and historical answer keys do not always reflect current practice or clinical consensus."
+  },
+  {
+   "text": "Referral was simulated with another model, not clinicians.",
+   "page": "12",
+   "quote": "The simulation shows the potential of confidence-based referral but does not establish its benefit when clinicians review the referred answers."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (4.8-10.1% of answers, 7.1-16.4% of referral decisions changed under rotation)",
+  "confident errors that are stable under rotation and pass a confidence threshold",
+  "weakness on jurisdiction-specific (Korean law/administration) questions",
+  "probability saturation at exactly 1 (17-43% of answers for Jev and OpenAI Decisions)",
+  "refusals by OpenAI Decisions counted as errors",
+  "Jev non-determinism on identical repeats (answer changed on about 2% of repeats)",
+  "one Jev response where the selected option lacked the highest probability",
+  "separately reported confidence systematically lower and less calibrated than selected-option probability"
+ ],
+ "notes_for_review": "Single-author, peer-reviewed, vendor-independent evaluation of three decision models from different vendors on two public medical MCQ sets, with Wilson/bootstrap CIs, option-rotation and repeat tests, and released code and outputs. Decision models were less accurate than generative models but far cheaper and faster (0.4-0.6 s vs 1.4-10.1 s per question); their probabilities ranked errors well (AUROC 0.856-0.935), and OpenAI Decisions beat its base model's letter log-probabilities on AUROC, though implementation differences prevent attributing this to the decision interface. The 20% referral share, oracle comparison and error analyses were defined after seeing results, and collection dates differed (Jev on Sep 17, others Oct 7), so cross-model comparisons are approximate; outcome coded 'mixed' because accuracy is worse than generative models while error ranking beats the log-prob baseline."
+}

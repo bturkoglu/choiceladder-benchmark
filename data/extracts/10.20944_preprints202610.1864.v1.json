@@ -1,0 +1,122 @@
+{
+ "key": "10.20944_preprints202610.1864.v1",
+ "title": "Does Evidence Routing Help? Attributing the Gains of Richer Decision Heads on a Frozen 0.8B Model",
+ "authors": [],
+ "date": "2026-10-20",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Kev-0.8B (released backbone and adapter, frozen; heads retrained)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (27B, another group; design inspiration only, not evaluated)",
+   "access": "unclear",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (intent classification), multilingual",
+ "tasks_benchmarks": [
+  "CLINC150",
+  "MASSIVE en-US",
+  "MASSIVE id-ID",
+  "CLINC150 out-of-scope test utterances"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On a frozen Kev-0.8B backbone, scaled Clef-inspired head packages raise mean intent accuracy over a retrained pointer head by 2.3 to 3.7 pp, but one of these gains (H1 on CLINC150) does not pass the registered corrected test.",
+  "page": "abstract",
+  "quote": "Scaled head packages improve mean intent accuracy over a retrained pointer by 2.3 to 3.7 pp (H1 on CLINC150 does not pass the registered corrected test)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Richer head packages beat a retrained pointer head by 2.3 to 3.7 pp mean intent accuracy, with one comparison failing the registered corrected test.",
+   "page": "abstract",
+   "quote": "Scaled head packages improve mean intent accuracy over a retrained pointer by 2.3 to 3.7 pp (H1 on CLINC150 does not pass the registered corrected test)"
+  },
+  {
+   "claim": "Size-matched zero-gated MLP heads on the same inputs do not show the gain, so extra capacity alone does not explain it.",
+   "page": "abstract",
+   "quote": "whereas size-matched zero-gated MLP heads on the same inputs do not"
+  },
+  {
+   "claim": "A simple document-pooling head matches the richer heads on MASSIVE and trails them by about one point on CLINC150.",
+   "page": "abstract",
+   "quote": "A document-pooling head reaches similar mean accuracy on MASSIVE and trails the richer packages by about one point on CLINC150."
+  },
+  {
+   "claim": "Access to document states, not lexical vectors alone, appears to carry most of the gain.",
+   "page": "abstract",
+   "quote": "so document-state access appears to be the main carrier and the lexical vectors help only together with it"
+  },
+  {
+   "claim": "The evidence-routing layer adds nothing within the richest package.",
+   "page": "abstract",
+   "quote": "within the H3 package, the H2 routing layer brings no benefit"
+  },
+  {
+   "claim": "Adding hash-derived identifier prefixes to option text drops the richer heads below document pooling in exploratory English runs.",
+   "page": "abstract",
+   "quote": "hash-derived identifier prefixes added to option text push the richer heads below document pooling"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Under-training of the zero-gated MLP control path cannot be excluded.",
+   "page": "abstract",
+   "quote": "we cannot exclude under-training of the zero-gated path"
+  },
+  {
+   "text": "Inputs are single short utterances, so long-document routing and multi-field extraction are not tested.",
+   "page": "abstract",
+   "quote": "The documents here are single short utterances, so routing over long documents and multi-field extraction are not tested."
+  },
+  {
+   "text": "The backbone is frozen, so conclusions are limited to head form at a fixed backbone.",
+   "page": "abstract",
+   "quote": "The backbone is frozen throughout, so the conclusions concern head form at a fixed backbone."
+  }
+ ],
+ "failure_modes_found": [
+  "option-text wording sensitivity (identifier prefixes degrade richer heads)",
+  "no out-of-scope detection at the registered 0.5 cutoff (0 of 1,000 CLINC150 out-of-scope utterances detected by any head)"
+ ],
+ "notes_for_review": "An ablation study of decision-head design on a frozen 0.8B decision model, with 99 head instances over 3 seeds and 3 conditions and a registered test plan. The main result is that document-state access, not evidence routing or lexical priors on their own, carries most of the gain, and a simple pooling head comes close. Several component and perturbation results are labelled exploratory and unadjusted, the tasks are short-utterance intent classification only, and the out-of-scope result (no detections) is uninformative about head form. Abstract-only reading; authors, affiliations and code availability are not stated in the text given.",
+ "evidence_level": "abstract_only"
+}

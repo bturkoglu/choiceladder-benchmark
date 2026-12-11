@@ -1,0 +1,123 @@
+{
+ "key": "zenodo_24522955",
+ "title": "補足資料 実行条件と検証記録（日本語 MD&A センチメント・アノテーションの測定手続き依存性：生成型 LLM と選択型モデルにおける反復再現性・手続き間一致性・confidence）",
+ "authors": [],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe Choice; requested jev-latest, returned jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (/v1/decisions, gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "finance (Japanese MD&A sentence sentiment annotation)",
+ "tasks_benchmarks": [
+  "3-class sentiment (Positive/Neutral/Negative) of 2,799 Japanese annual-report MD&A sentences from 3 firms, FY2020-FY2026, with one sentence of context on each side; 3 runs per procedure; 6 procedures (GPT, Gemini, Claude, Qwen local, Jev, Decisions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With Run 1 confidence used to rank units by six-procedure disagreement (base rate 0.3544), Jev reached ROC-AUC 0.9187 / AP 0.8465, ahead of GPT (0.8313), Decisions (0.8198), Claude, Gemini and Qwen (0.5795), and this order held in all three runs.",
+  "page": "15",
+  "quote": "ROC-AUC の順序は 3 回とも Jev、GPT、Decisions、Claude、Gemini、Qwen であった。"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "All six procedures gave the same Run 1 label for 1,807 of 2,799 units (64.56%).",
+   "page": "11",
+   "quote": "全員一致は 1,807/2,799 単位（64.56％）"
+  },
+  {
+   "claim": "Decisions (and local Qwen at temperature 0) returned identical labels in all three runs, whereas Jev changed labels on 30-41 units between run pairs (1.96% of units varied at least once).",
+   "page": "31",
+   "quote": "Qwen と Decisions は 3 回で同一。"
+  },
+  {
+   "claim": "The confidence returned by Jev and Decisions can be almost exactly reproduced as (3·q_max − 1)/2 from the top label probability; this was inferred from outputs, not from API documentation.",
+   "page": "9",
+   "quote": "保存出力から見る限り、confidence は、最も高い確率q ( 1 )（確率の合計で割った値）を"
+  },
+  {
+   "claim": "Confidence levels differ by chosen label (strongly for Qwen and Gemini, also Decisions), so a shared threshold versus per-label thresholds could change which units are flagged for review.",
+   "page": "20",
+   "quote": "これらの結果は、confidence の閾値を全ラベルに共通で設定するか、ラベルごとに設定する"
+  },
+  {
+   "claim": "Most pairwise disagreements are adjacent shifts through Neutral; Qwen–Decisions is the least concordant pair (linear weighted kappa 0.6664) and Gemini–Jev the most (0.8504).",
+   "page": "21",
+   "quote": "全 15 ペアの値は 0.6664～0.8504 であり、Qwen–Decisions が最も低く、Gemini–Jev が最"
+  },
+  {
+   "claim": "740 rows (26.44%) repeat earlier sentence strings, mostly boilerplate labelled Neutral, which inflates overall agreement.",
+   "page": "25",
+   "quote": "は、こうした定型的な文を繰り返し数えている分だけ高めに出ている。"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The analysis is descriptive association with cross-procedure disagreement only; no human gold labels, calibration, significance, causal effects or generalization were tested.",
+   "page": "18",
+   "quote": "本分析は保存ラベル間の不一致との記述的関連を示す。"
+  },
+  {
+   "text": "No tests of differences or confidence intervals were computed; some label strata are small.",
+   "page": "20",
+   "quote": "差の検定や信頼区間の算出は行っていない。"
+  },
+  {
+   "text": "The nine disagreement types were coded by an AI agent (Codex) without independent human validation.",
+   "page": "10",
+   "quote": "独立した人間の評定者による分類の検証は行っていない。"
+  }
+ ],
+ "failure_modes_found": [
+  "run-to-run label variation for Jev (55 units, 1.96%) despite structured choice output",
+  "Jev chosen label differed from its own highest-probability label in 2 outputs",
+  "Jev probability vectors summing to 0.99 in 9 outputs",
+  "label-dependent confidence levels that weaken cross-label ranking (strongest for Qwen; also Gemini and Decisions)",
+  "identical sentences labelled differently depending on surrounding context (Decisions, Qwen) and even with fully identical input (GPT, Gemini, Claude, Jev)",
+  "low agreement between Decisions and the local generative model (Qwen–Decisions 75.71%, kappa 0.6133)",
+  "provenance gap: Decisions Run 1 manifest lacks input_path"
+ ],
+ "notes_for_review": "This is the supplementary material of a Japanese-language study comparing four generative LLMs with two decision-model APIs (Jev, OpenAI Decisions) on MD&A sentiment, with careful provenance, hashes, leave-one-procedure-out, duplicate and leave-one-firm-out sensitivity checks. There is no human ground truth: 'better' here means a procedure's confidence ranks cross-procedure disagreement well, and the reference partition includes the procedure's own label (self-exclusion lowers Jev to 0.9110 and Decisions to 0.7762 AUC). Decisions was perfectly repeatable across three runs while Jev was not, and both APIs' confidence appears to be a fixed transform of the top probability. The persona wording test covered only GPT, Gemini and Claude, run once, and cost and latency were not compared."
+}

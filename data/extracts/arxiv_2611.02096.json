@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.02096",
+ "title": "EarthJev: Calibrated, Non-Generative Answers to Natural-Language Questions about Sentinel-2 Land Cover",
+ "authors": [
+  "Domenico Benfenati",
+  "Antonio Maria Rinaldi",
+  "Cristian Tommasino"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "EarthJev (OneJev recipe, 12-band input layer)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "remote sensing / Earth observation visual question answering (Sentinel-2 land cover)",
+ "tasks_benchmarks": [
+  "Typed CORINE questions generated from BigEarthNet v2.0 (reBEN) masks: 36,028 test questions, seen and unseen templates",
+  "RSVQAxBEN (29,501 presence questions, transfer)",
+  "BigEarthNet.txt benchmark split (6,927 binary, 5,550 four-option questions, transfer)",
+  "EuroSAT-MS (ablation only)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "EarthJev reaches 86.0% accuracy on 36,028 CORINE test questions, 0.6-1.2 points below the 2B multimodal LLMs and 3.5 below EarthDial-4B, while answering a question in 19.9 ms (4.3-8.7x faster than the multimodal LLMs, 6.8x faster than its own backbone used generatively).",
+  "page": "1",
+  "quote": "On 36,028 test questions it reaches 86.0% accuracy (three seeds), 0.6 and 1.2 points below the two 2B multimodal models and 3.5 points below the remote-sensing EarthDial-4B"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "With the same backbone, images and data, reading the option letters at one position is 6.8 times faster than generative decoding.",
+   "page": "8",
+   "quote": "the only difference is that EarthJev reads the option letters at one position instead of decoding the answer, and this makes it 6.8 times faster (134.7 ms)."
+  },
+  {
+   "claim": "EarthJev's probabilities are calibrated even before temperature scaling.",
+   "page": "9",
+   "quote": "The probabilities of EarthJev are calibrated without temperature scaling (ECE 0.006)."
+  },
+  {
+   "claim": "On a benchmark with unseen option sets, the generatively fine-tuned same backbone answered outside the options for 45.9% of multiple-choice questions, while the one-pass readout cannot.",
+   "page": "10",
+   "quote": "the same backbone fine-tuned to generate answers with a text that matches none of the four options for 45.9% of the multiple-choice questions"
+  },
+  {
+   "claim": "The model uses the non-RGB bands: replacing them with their mean costs 4.5 points.",
+   "page": "9",
+   "quote": "replacing the nine non-RGB bands with their training mean lowers the CORINE accuracy of EarthJev by 4.5 points (95% interval 4.2–4.9; all three seeds)"
+  },
+  {
+   "claim": "Held-out question templates do not change accuracy.",
+   "page": "9",
+   "quote": "Rephrasing the questions with templates never seen in training does not change the accuracy of EarthJev (86.0% on both sets)."
+  },
+  {
+   "claim": "In a single-seed ablation, training the whole vision encoder raises accuracy to 88.4% at the same inference cost.",
+   "page": "10",
+   "quote": "Training the whole vision encoder, not only its input layer, raises CORINE accuracy by 2.5 points to 88.4%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Pre-registered equivalence (vs multimodal LLMs) and superiority (vs fixed-vocabulary VQA) hypotheses were not supported.",
+   "page": "11",
+   "quote": "The pre-specified hypotheses of equivalence with the multimodal language models and of superiority over the fixed-vocabulary models are not supported."
+  },
+  {
+   "text": "Generative baselines were run without an optimised serving engine, which would narrow the latency gap.",
+   "page": "12",
+   "quote": "the generative models run generate from Transformers without an optimised serving engine, which would narrow the gap."
+  },
+  {
+   "text": "EarthDial's training data include BigEarthNet, so it may have seen test images.",
+   "page": "12",
+   "quote": "so EarthDial may have seen our test images; this would favour it."
+  }
+ ],
+ "failure_modes_found": [
+  "poor transfer to question types not seen in training (about 60% binary, 40% four-option on BigEarthNet.txt, shared by all models)",
+  "frozen vision encoder limits accuracy",
+  "weak location (quadrant) questions (66.1%)",
+  "less accurate than a small fixed-vocabulary ResNet-50 on in-vocabulary questions",
+  "generative baseline produces out-of-option answers on new option sets (45.9%)"
+ ],
+ "notes_for_review": "Applies the open OneJev one-pass label-logit recipe to 12-band Sentinel-2 imagery by widening the vision input layer, with a pre-specified analysis plan, three seeds, paired bootstrap and Holm-corrected tests. The evidence is unusually careful and the authors report that their equivalence and superiority hypotheses failed: the model is 0.6-3.5 points less accurate than generative multimodal baselines but 4.3-8.7x faster, with ECE 0.006 matching the LoRA-tuned LLMs. Latency baselines use plain Transformers generate, the multimodal LLMs see only RGB, and the benchmark questions are template-generated from the authors' own masks, so the speed gap is likely an upper bound and accuracy comparisons are partly confounded by input."
+}

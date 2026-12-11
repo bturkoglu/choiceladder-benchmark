@@ -1,0 +1,15 @@
+{
+ "key": "zenodo_22971412",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [
+  "ChaosNLI"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

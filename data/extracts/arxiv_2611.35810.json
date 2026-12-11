@@ -1,0 +1,209 @@
+{
+ "key": "arxiv_2611.35810",
+ "title": "Detecting Churn Intent in Customer Chatbots: Typed Decision Models Compared with Language Models and Trained Classifiers",
+ "authors": [
+  "Christoph Weisser",
+  "Fabian Lukassen"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1.1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions (OpenAI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna (same model offered as TDM, per paper)"
+  },
+  {
+   "name": "Decider V1.3 (Perplexity)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1.2-ultra (Liquid AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max (Nace.AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Solar Decide (Upstage)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Classify-1 (ScaleDown)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Reflex (Morph)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "HeyGen Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef Flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Mammoth-1 (Baseten)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5-27B"
+  },
+  {
+   "name": "Elephant-1 (Baseten)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Span-02 (Respan)",
+   "access": "open_weights",
+   "params": "26B total, 4B active (base model)",
+   "base_model": "Gemma 4 26B-A4B"
+  },
+  {
+   "name": "Kev-4B (Jared Palmer)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "customer service (churn intent in chatbot messages)",
+ "tasks_benchmarks": [
+  "Swisscom churn-intent corpus, English chatbot messages (Abbet et al., 2018): 317 rows, 231 distinct messages, 81 brand-dependent rows"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The six best of 16 typed decision models reach F1 0.93-0.95, matching the best prompted LLM (GPT-6.2 Sol, F1 0.94) with similar calibration, and can decide 96-100% of messages automatically at 95% accuracy.",
+  "page": "1",
+  "quote": "The six best typed decision models reach F1 scores of 0.93 to 0.95, as high as the best language model, with similar calibration, and they can decide 96 to 100% of the messages automatically at 95% accuracy."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The best TDM on cost, d1.2-ultra, matches GPT-6.2 Sol in F1 and automation share at about 1/78 of its cost and 1/5 of its latency.",
+   "page": "9",
+   "quote": "d1.2-ultra matches GPT-6.2 Sol in F1 and in the share of automated rows at about one seventy-eighth of its cost (0.009 against 0.68 dollars) and one fifth of its latency."
+  },
+  {
+   "claim": "As a class, TDMs are not better calibrated than prompted LLMs (median ECE 0.05 vs 0.06), though the best TDMs are among the best calibrated systems.",
+   "page": "7",
+   "quote": "As a class, the TDMs are therefore not better calibrated than the LLMs, although their best members are among the best calibrated systems."
+  },
+  {
+   "claim": "Decision tuning helped the two small open models on ordinary messages relative to their Qwen3.5-9B base.",
+   "page": "9",
+   "quote": "On other messages, decision tuning helps the two small models: Elephant-1 is more likely to be correct than Qwen3.5-9B by 0.13 (0.04 to 0.21) and Clef Flash by 0.10 (0.01 to 0.18)."
+  },
+  {
+   "claim": "On brand-dependent messages every open TDM was less accurate than its base LLM, significantly so for Mammoth-1 and Clef Flash.",
+   "page": "10",
+   "quote": "every open TDM was less accurate than its own base model on brand-dependent messages, clearly so for Mammoth-1 and Clef Flash."
+  },
+  {
+   "claim": "Trained bag-of-words/embedding classifiers decide brand-dependent messages near chance.",
+   "page": "10",
+   "quote": "A classifier that only counts words cannot tell who gains and who loses the customer, and it decides these messages close to chance."
+  },
+  {
+   "claim": "Vendor cost claims hold only in part: leading paid TDMs are 14-78 times cheaper than the best LLM, not the advertised factor of 444.",
+   "page": "10",
+   "quote": "The leading paid TDMs are 14 to 78 times cheaper than GPT-6.2 Sol, the most accurate LLM, which is far below the factor of 444 on TypeSafe’s home page."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Crowd-written messages from a game-like setting, not real traffic; small corpus.",
+   "page": "10",
+   "quote": "The messages were written by crowd workers in a game-like setting and are not real customer traffic, and the corpus is small: 317 rows from 231 messages."
+  },
+  {
+   "text": "Possible training-data contamination since the corpus has been public since 2018.",
+   "page": "10",
+   "quote": "The corpus has been public since 2018, so some models may have seen it during training, and the very high accuracy of the best systems may partly reflect this."
+  },
+  {
+   "text": "Single run through one gateway on one day; latency, prices and versions may change.",
+   "page": "10",
+   "quote": "Each system was run once, through one gateway, on one day in November 2026, so latency includes the network and the provider’s load, and prices and model versions may change."
+  }
+ ],
+ "failure_modes_found": [
+  "loss of target/brand-dependent reasoning after decision tuning (open TDMs worse than base LLMs on brand-dependent messages)",
+  "large quality variance between vendors and model sizes (F1 0.73 to 0.95)",
+  "a few confident errors sharply reduce automation share at 95% accuracy",
+  "latency tail for Solar Decide (95th percentile 7.5 s)",
+  "Gemini Decision 1 rejected all requests via OpenRouter (terms-of-service error), so not evaluated",
+  "invalid outputs for prompted LLMs (malformed numbers from Qwen3.5-27B, one refusal by GPT-6.2 Sol)"
+ ],
+ "notes_for_review": "First evaluation of TDMs on churn intent, covering 16 vendor flagships (seven not previously evaluated) against seven prompted LLMs and two trained classifiers, with cluster-bootstrap intervals and mixed-effects logistic regression on per-decision correctness. The evidence is limited by a small, public, crowd-written corpus (317 rows, contamination possible), a single run per system, and automation shares computed in-sample. Prompted LLMs gave verbalised JSON probabilities rather than token log-probabilities, so the LLM calibration comparison is against verbalised confidence. The planned base-model contrasts (open TDM vs its Qwen base) are a useful, uncommon design that shows decision tuning can hurt target-dependent judgements."
+}

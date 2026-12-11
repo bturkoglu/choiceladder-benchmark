@@ -1,0 +1,153 @@
+{
+ "key": "arxiv_2611.35786",
+ "title": "GUI-JEV: Grounded Action Selection for Fast GUI Automation",
+ "authors": [
+  "Shuai Dong",
+  "Ziyue Wang",
+  "Ji Zhao",
+  "Yongfu Zhu",
+  "Wenzheng Chang",
+  "Caoyuan Ma",
+  "Haiyuan Wan",
+  "Taiqiang Wu",
+  "Xuehui Wang",
+  "Kanghui Tian",
+  "Xiangnan Wu",
+  "Congcong Wang",
+  "Kaiwen Tuo",
+  "Hongrui Wu",
+  "Siyuan Wang",
+  "Wenqi Shao",
+  "Zhongyu Wei",
+  "Jiaqi Wang"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "GUI-JEV (own model)",
+   "access": "own",
+   "params": "35B total, 3B active",
+   "base_model": "Qwen3.5-35B-A3B"
+  },
+  {
+   "name": "VideoJev",
+   "access": "open_weights",
+   "params": "35B-A3B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Visual Jev",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SII-DECISION-4B-Full",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "SII-DECISION-27B-Full",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CUA-S1 (cua-s1-4b-0.2)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (GUI computer-use automation)",
+ "tasks_benchmarks": [
+  "ScreenSpot-v2",
+  "ScreenSpot-Pro",
+  "OSWorld-G",
+  "OSWorld-Verified",
+  "OSWorld-JEV (new, 129 type-free tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "GUI-JEV completes 48.84% of OSWorld-JEV tasks at 1.65 s per step, 5.44 points above Qwen-CUA at 4.30x relative speed, and scores 97.72 and 79.95 on ScreenSpot-v2 and ScreenSpot-Pro.",
+  "page": "1",
+  "quote": "On OSWorld-JEV, it reaches 48.84 at 1.65 s per step, exceeding Qwen-CUA by 5.44 points with a 4.30× relative speedup."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On grounding, GUI-JEV beats every compared model, including the API model Qwen3.8-Max, on ScreenSpot-v2 and ScreenSpot-Pro.",
+   "page": "8",
+   "quote": "GUI-JEV leads the compared models on ScreenSpot-v2 and ScreenSpot-Pro with 97.72 and 79.95, outperforming Qwen3.8-Max (2.4T) by 4.95 and 6.52 points."
+  },
+  {
+   "claim": "Earlier structured decision models used as baselines score far lower on GUI grounding than GUI-JEV.",
+   "page": "8",
+   "quote": "outperforms the strongest grounding-only structured baseline, SII-DECISION-27B, by 46.30, 69.39, and 50.93 points across the three benchmarks."
+  },
+  {
+   "claim": "On OSWorld-JEV, GUI-JEV is about five times faster per step than Qwen3.8-27B but completes fewer tasks (48.84 vs 53.50).",
+   "page": "9",
+   "quote": "GUI-JEV provides a 5.32× relative speedup over the dense Qwen3.8-27B under the reported timing metric; their completion scores are 48.84 and 53.50, respectively."
+  },
+  {
+   "claim": "On OSWorld-Verified, with an external GPT-5.6 Sol writer for TYPE actions, GUI-JEV is 2.72x faster than Qwen-CUA with slightly lower completion.",
+   "page": "8",
+   "quote": "GUI-JEV delivers 2.72× relative speed over Qwen-CUA, with completion scores of 62.33 and 63.40"
+  },
+  {
+   "claim": "The 8x8 within-patch offset head accounts for a large share of grounding accuracy, especially on ScreenSpot-Pro (bootstrap CIs reported).",
+   "page": "17",
+   "quote": "Within-patch refinement improves grounding over the patch center by 3.22, 39.41, and 24.69 percentage points on ScreenSpot-v2, ScreenSpot-Pro, and OSWorld-G, respectively"
+  },
+  {
+   "claim": "On the shopping category of OSWorld-JEV, GUI-JEV has the highest completion of all evaluated models.",
+   "page": "9",
+   "quote": "GUI-JEV achieves the highest completion rate among evaluated models at 77.78%"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "0% completion on OSWorld-JEV visual editing (12 tasks)",
+  "large gap to Qwen3.8-Max on office editing (21.74 vs 82.6) and overall OSWorld-JEV (48.84 vs 78.29)",
+  "lower OSWorld-JEV completion than Qwen3.8-27B despite speed advantage",
+  "patch-only localization fails on small targets (16.16% on smallest ScreenSpot-Pro quartile without refinement)",
+  "prior general decision models (CUA-S1, Visual Jev, SII-DECISION) near zero on interactive GUI tasks"
+ ],
+ "notes_for_review": "New is a multi-slot decision-head readout (4 ordered action slots, length head, shared visual pointer plus 8x8 offset classifier) on Qwen3.5-35B-A3B, predicting whole GUI action blocks in one pass without reasoning text, plus a new 129-task type-free benchmark (OSWorld-JEV). Headline comparisons are chosen against Qwen-CUA; against the strongest baselines (Qwen3.8-Max, Qwen3.8-27B) GUI-JEV is faster but less accurate on both interactive benchmarks, while it is better on grounding. The authors built OSWorld-JEV and also trained on about 100,000 OSWorld-JEV type-free examples, with no stated check for train/test task overlap; baselines are allowed TYPE while GUI-JEV is not, timing units differ across benchmarks, and interactive results appear to be single runs without intervals (CIs only in the grounding ablation). Authors are the model's developers (JD.com and partners); not peer reviewed."
+}

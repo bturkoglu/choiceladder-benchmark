@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.28947",
+ "title": "Don’t Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
+ "authors": [
+  "Jiaqi Su",
+  "Jie-Jing Shao",
+  "Yichen Liu",
+  "Long-Kai Huang",
+  "Haiyan Yin"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "NightWatch-0.8B (own, fine-tuned from d3-lite)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "d3-lite (vLLM Semantic Router Team)"
+  },
+  {
+   "name": "d3-lite (without fine-tuning, ablation)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "D3-27B (FP8)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev (API watcher; also hosted Jev teacher for labels)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (computer-use agents: perception timing, interrupt/void/wake decisions)",
+ "tasks_benchmarks": [
+  "OSWorld-Verified (random 100-task sample)",
+  "DynaCU-Bench (49 dynamic non-audio tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With the large VLM agent on OSWorld-Verified, the 0.8B watcher keeps task success on par (68.0% vs 66.3% Vanilla, 67.3% PUSV) while non-reasoning time falls 33% (197.4 s to 132.7 s); on DynaCU-Bench success rises from 39.5% to 44.2%.",
+  "page": "9",
+  "quote": "success is 68.0% against 66.3% for Vanilla and 67.3% for PUSV, while non-reasoning time falls from 197.4 s to 132.7 s (−33%)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "As the watcher, the fine-tuned 0.8B decision model was faster end to end than fixed wait, pixel rules, a Jev API watcher and D3-27B, and also had higher success.",
+   "page": "10",
+   "quote": "NightWatch-0.8B takes the least time per task, 113.4 s against 124.3–132.0 s for the other schemes, and the least time outside reasoning, 29.8 s against 33.1–54.7 s."
+  },
+  {
+   "claim": "In the design, the decision model only reads the screen state; fixed thresholds in code make the decision.",
+   "page": "2",
+   "quote": "small models read states reliably but decide poorly, so the watcher only reads the screen while code makes the decision."
+  },
+  {
+   "claim": "On dynamic web tasks with the large agent, success improved over Vanilla and AOI.",
+   "page": "9",
+   "quote": "NightWatch reaches 44.2% with the large VLM agent on DynaCU-Bench, 4.7 points above Vanilla (39.5%) and 6.8 above AOI (37.4%)"
+  },
+  {
+   "claim": "Agent API cost stays close to Vanilla, while the passive-watching baseline AOI raises cost a lot.",
+   "page": "9",
+   "quote": "agent API cost stays within 3% of Vanilla, whereas AOI’s keyframes enlarge each call from about 4.5k to 7k input tokens and raise the cost by 52% and 37%."
+  },
+  {
+   "claim": "Per-call latency of larger or API decision models is much higher than that of the small watcher.",
+   "page": "10",
+   "quote": "D3-27B, more than 30× larger, takes 7.6 s per call, and the Jev API watcher 0.59 s per check before dispatch against 0.25 s."
+  },
+  {
+   "claim": "Task-specific fine-tuning helps: the base d3-lite without fine-tuning spends more time outside reasoning.",
+   "page": "10",
+   "quote": "With the same controller, d3-lite without fine-tuning spends 35.0 s outside reasoning against 28.8 s in the same runs."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The method changes only when the agent perceives, not what the agent can do; tasks the agent cannot solve stay unsolved.",
+   "page": "12",
+   "quote": "NightWatch changes when the agent perceives, not what it can do"
+  },
+  {
+   "text": "On interfaces that change faster than the agent can generate one response, no observation is still valid when the action is dispatched.",
+   "page": "12",
+   "quote": "on interfaces that change faster than one generation, such as the fastest toasts and games of DynaCU-Bench, no observation is still valid when the action is dispatched."
+  },
+  {
+   "text": "Vanilla agent scores are below the vendor-reported OSWorld-Verified scores, because the vendors' harnesses are not public.",
+   "page": "20",
+   "quote": "The scores that the model vendors report on OSWorld-Verified are higher than those of our Vanilla agents"
+  }
+ ],
+ "failure_modes_found": [
+  "stale actions and premature observations in time-triggered agent loops",
+  "a pixel-level pre-dispatch check (PUSV) cannot tell a benign refresh from an invalidating change, which lowers success on dashboards and transient notifications",
+  "general-purpose decision models are weak at temporal judgments such as whether a screen is settled",
+  "agent reasoning latency longer than the interface change rate"
+ ],
+ "notes_for_review": "Uses a small System-1 decision model (d3-lite, LoRA-tuned with distilled Jev-teacher labels, gold labels and hindsight labels, plus a Brier calibration term) as a multi-question screen watcher, with fixed thresholds deciding interrupt, void and wake for an unchanged computer-use agent. The comparison between decision models (NightWatch-0.8B vs D3-27B vs Jev API vs pixel rules, Table 3) is run on DynaCU-Bench only, with one agent and three runs. The main gains are in time; success is on par on OSWorld and tied with the small agent on DynaCU. Strengths: the paired permutation test on OSWorld time, the training-task filter against benchmark contamination, and the public code, weights and data. Calibration is used for thresholds (settledness AUROC 0.917) but is not reported as ECE."
+}

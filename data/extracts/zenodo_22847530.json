@@ -1,0 +1,114 @@
+{
+ "key": "zenodo_22847530",
+ "title": "Cognitive Architecture and Accountability: A Critique of the “Intuitive Decision” Paradigm from the Jev Route",
+ "authors": [],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "binary"
+ ],
+ "domain": "general (automated workflows: security alerts, agent review, invoice processing, customer service; AI accountability)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No empirical result; the central argument is that calibrated confidence from a decision model like Jev does not guarantee correct decisions and that removing natural-language output weakens auditing and accountability.",
+  "page": "3",
+  "quote": "a well-calibrated probability distribution can still produce completely erroneous decisions."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The paper repeats the vendor's claim that Jev is about 194 times faster than Claude Sonnet 5 and about 445 times cheaper than Claude Opus 5 on four workflow scenarios; it does not test this.",
+   "page": "2",
+   "quote": "Jev is approximately 193.6× faster than Claude Sonnet 5 and approximately 444.6× cheaper than Claude Opus 5"
+  },
+  {
+   "claim": "RLCD, the training method attributed to Jev, targets calibrated probabilities rather than correct decisions.",
+   "page": "3",
+   "quote": "RLCD optimizes the correctness of probabilities, not the correctness of decisions."
+  },
+  {
+   "claim": "Without a natural-language reasoning trace, debugging a decision model reduces to black-box testing of inputs and outputs.",
+   "page": "4",
+   "quote": "you can measure errors, but it is difficult to diagnose their logical root at low cost."
+  },
+  {
+   "claim": "Dropping chain-of-thought mainly hurts technical interpretability and only indirectly weakens legal and organizational accountability.",
+   "page": "4",
+   "quote": "mainly impacts technical interpretability, and thereby indirectly weakens the operability of legal accountability and organizational responsibility allocation"
+  },
+  {
+   "claim": "Detecting alignment faking would become harder for a model with no natural-language scratchpad when internal activations are not accessible.",
+   "page": "5",
+   "quote": "if internal activations are inaccessible, detection difficulty will increase significantly."
+  },
+  {
+   "claim": "The author proposes Logographic AI with Morpho-Root hard constraints as the alternative, where constrained reasoning paths are blocked at generation time.",
+   "page": "6",
+   "quote": "When a reasoning path touches a hard-constraint marker, that path is logically blocked at the generation stage"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Concedes that chain-of-thought explanations may themselves be post hoc and unfaithful.",
+   "page": "3",
+   "quote": "The chain of thought may be fabricated after the fact, but it at least provides a testable explanatory framework."
+  },
+  {
+   "text": "Concedes that typed-output verification, logs, probes, selective prediction and System 2 review can partly mitigate the problem.",
+   "page": "6",
+   "quote": "These mechanisms can indeed alleviate the problem to some extent, but they cannot fundamentally solve the structural difficulties of accountability."
+  },
+  {
+   "text": "The proposed alternative (Morpho-Root theory) is not derived or tested here; it is cited from other works.",
+   "page": "6",
+   "quote": "This paper cites its core conclusions and does not restate the derivations."
+  }
+ ],
+ "failure_modes_found": [
+  "argued, not tested: loss of a textual audit trail for debugging",
+  "argued, not tested: confident but wrong outputs on out-of-distribution inputs despite calibration",
+  "argued, not tested: harder detection of alignment faking without a scratchpad",
+  "argued, not tested: diffuse responsibility attribution for automated decisions"
+ ],
+ "notes_for_review": "This is a conceptual critique of Jev with no experiments, data or code; every performance number comes from TypeSafe's blog and press coverage. The abstract gives 40–400× cost reductions while the body cites 444.6×, so the reported vendor figures are inconsistent within the text. The second half promotes the Logographic AI / Morpho-Root framework, supported only by ChinaXiv preprints by one author (Liu S., refs 11–14); the extracted text names no author or date, so self-citation cannot be confirmed. Useful only as an example of the accountability and auditability objection to decision models, not as evidence about their accuracy or calibration."
+}

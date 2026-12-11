@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_e4vgs",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [],
+ "benchmarks": [
+  "DiagnosisArena"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

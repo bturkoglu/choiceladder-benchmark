@@ -1,0 +1,113 @@
+{
+ "key": "10.12701_jyms.2026.43.80",
+ "results": [
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 91.7,
+   "page": "29",
+   "quote": "Jev 1.13.0 91.7 0.917 81.9 96.9 92.9 98.6"
+  },
+  {
+   "model": "OpenAI Decisions",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 90.3,
+   "page": "29",
+   "quote": "OpenAI Decisions 90.3 0.916 83.7 96.2 91.7 98.1"
+  },
+  {
+   "model": "Clef",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 87.8,
+   "page": "29",
+   "quote": "Clef 87.8 0.879 71.2 95.2 89.7 98.7"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "other:error_auroc",
+   "value": 0.917,
+   "page": "29",
+   "quote": "Jev 1.13.0 91.7 0.917 81.9 96.9 92.9 98.6"
+  },
+  {
+   "model": "OpenAI Decisions",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "other:error_auroc",
+   "value": 0.916,
+   "page": "29",
+   "quote": "OpenAI Decisions 90.3 0.916 83.7 96.2 91.7 98.1"
+  },
+  {
+   "model": "Clef",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "other:error_auroc",
+   "value": 0.879,
+   "page": "29",
+   "quote": "Clef 87.8 0.879 71.2 95.2 89.7 98.7"
+  },
+  {
+   "model": "Jev 1.13.0",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "other:errors_caught_at_20pct_referral",
+   "value": 81.9,
+   "page": "29",
+   "quote": "Jev 1.13.0 91.7 0.917 81.9 96.9 92.9 98.6"
+  },
+  {
+   "model": "OpenAI Decisions",
+   "family": "openai",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "other:errors_caught_at_20pct_referral",
+   "value": 83.7,
+   "page": "29",
+   "quote": "OpenAI Decisions 90.3 0.916 83.7 96.2 91.7 98.1"
+  },
+  {
+   "model": "Clef",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "MedQA",
+   "subset": "1,081 English test questions without quality issues",
+   "setting": "zero_shot",
+   "metric": "other:errors_caught_at_20pct_referral",
+   "value": 71.2,
+   "page": "29",
+   "quote": "Clef 87.8 0.879 71.2 95.2 89.7 98.7"
+  }
+ ]
+}

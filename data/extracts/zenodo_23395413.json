@@ -1,0 +1,124 @@
+{
+ "key": "zenodo_23395413",
+ "title": "Jev-Routed Adaptive Temporal Granularity with Recovery and Hysteresis for Efficient Causal Video Generation",
+ "authors": [
+  "Md Jisan Hossen"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe API, jev-latest), System One decision model",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "ordinal",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "video generation (per-segment compute routing for causal diffusion video models)",
+ "tasks_benchmarks": [
+  "Causal-rCM Wan2.1-T2V-1.3B rollouts on Tesla T4 and A100-80GB",
+  "prediction of coarse-unsafe segments (80-segment T4 audit, 8 VBench-derived prompts)",
+  "online fine/coarse/hold routing on 8 (T4) and 12 (A100) fresh prompts",
+  "24-prompt paired A100 evaluation with prompt-paired bootstrap",
+  "hysteresis/recovery controller ablation"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 24 fresh A100 prompts the single-query Jev policy saves 1.78 s of DiT time and 7.39 s of total time against fixed fine generation, at a small significant CLIP subject-consistency loss of 0.0202.",
+  "page": "24",
+  "quote": "is a trade-off: Jev-single saves 1.78 s of DiT time [−2.20, −1.37] and 7.39 s of"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The pre-specified hand-crafted pre-generation signal fails on locked held-out data (AUROC 0.491).",
+   "page": "17",
+   "quote": "the residual signal’s held-out AUROC is 0.491"
+  },
+  {
+   "claim": "On a separate 80-segment T4 audit, Jev difficulty has the highest AUROC (0.788) but intervals overlap with hand-crafted signals and it is a same-set estimate.",
+   "page": "17",
+   "quote": "highest point estimate, AUROC 0.788 [0.575, 0.946], versus 0.703 [0.472, 0.873] for"
+  },
+  {
+   "claim": "The Jev oracle answers in 0.672 s per decision on the T4, far cheaper than the ~111 s VAE decode needed for the warp signal.",
+   "page": "17",
+   "quote": "answers before generation in 0.672 s on the T4, versus a ≈111 s VAE decode for the"
+  },
+  {
+   "claim": "Whether the coarse mode is cheaper depends on the GPU: it is slower on the T4 and faster on the A100.",
+   "page": "31",
+   "quote": "of the GPU: the chunk-3 coarse mode of Causal-rCM is slower than frame-wise fine"
+  },
+  {
+   "claim": "Hysteresis plus recovery cuts mode switches by 45% under injected signal noise on the T4.",
+   "page": "25",
+   "quote": "1.12 → 0.62 (9 → 5 events, −45%)"
+  },
+  {
+   "claim": "On the A100 online split the Jev difficulty signal shows no monotone relation to the fine-versus-coarse benefit.",
+   "page": "27",
+   "quote": "(diagnostic) split, however, the same Jev signal gives ρ = +0.059 (AUROC 0.451):"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Samples are small and single-seeded (3 to 24 prompts per study).",
+   "page": "30",
+   "quote": "Several limitations bound the claims. (i) Samples are small and single-seeded: three"
+  },
+  {
+   "text": "The Jev oracle is external, proprietary and versioned, so results depend on its continued behaviour.",
+   "page": "30",
+   "quote": "(ii) The Jev oracle is external, proprietary, and"
+  },
+  {
+   "text": "The motion-class rule and the Jev gate are fitted on the same eight prompts used for the AUROC, so the AUROC is not an independent held-out estimate.",
+   "page": "30",
+   "quote": "the reported AUROC is a calibration-set estimate"
+  }
+ ],
+ "failure_modes_found": [
+  "calibration fitted on the evaluation set (same-set AUROC)",
+  "difficulty-gated Jev variant is the worst Jev policy (slower than fixed fine, lower CLIP)",
+  "signal not monotone on A100 split (AUROC 0.451)",
+  "dependence on noisy BLIP caption input",
+  "quality loss in subject consistency when routing to coarse"
+ ],
+ "notes_for_review": "Uses a closed-API decision model (Jev) as a pre-generation router for compute allocation in video diffusion, an unusual application domain; the decision model is only compared with hand-crafted signals and fixed/random policies, not with other LLMs or decision models. The Jev AUROC (0.788) is a same-set estimate on 80 segments from 8 prompts with wide overlapping CIs, while the hand-crafted negative result is on a locked held-out split, so the comparison is asymmetric. The A100 24-prompt paired evaluation on fresh prompts is the strongest evidence and shows a significant time saving at a small significant quality cost; a trivial fixed-hold policy beats all Jev variants on the A100 arms on cost and CLIP, which the author attributes to the CLIP endpoint favouring static content. Single author, single seed, Zenodo preprint, code released; 'locked protocol' is internal, not an external preregistration."
+}

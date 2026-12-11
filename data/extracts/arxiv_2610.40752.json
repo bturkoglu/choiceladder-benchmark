@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2610.40752",
+ "title": "PathoJev: Efficient Pathology Decisions from Shared Visual Context",
+ "authors": [
+  "Chengyang Zhang",
+  "Wenchuan Zhang",
+  "Bo Li",
+  "Xinyu Liu",
+  "Jiaming Yang",
+  "Mengran Li",
+  "Jie Chen",
+  "Wei Ju",
+  "Yuhao Yi",
+  "Hong Bu",
+  "Jiancheng Lv"
+ ],
+ "date": "2026-10-29",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "PathoJev-9B (own model)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B (initialized from JEV-9B)"
+  },
+  {
+   "name": "PathoJev-27B (own model)",
+   "access": "own",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B (initialized from JEV-27B-VL)"
+  },
+  {
+   "name": "JEV-9B (zero-shot baseline)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "JEV-27B-VL (zero-shot baseline)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "clinical (computational pathology, whole-slide and region-of-interest VQA)",
+ "tasks_benchmarks": [
+  "WSI-VQA",
+  "WSI-Bench (closed-ended)",
+  "SlideBench-TCGA",
+  "PathMMU-tiny",
+  "PathVQA (yes/no)",
+  "Quilt-VQA (closed-ended)",
+  "OmniMedVQA (pathology)",
+  "MedXpertQA (pathology)",
+  "CF-Path (own TCGA-derived binary statements)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Mean whole-slide accuracy is 77.2% (9B) and 78.1% (27B) versus 71.8% for SlideChat and 70.2% for WSI-LLaVA, with the 9B model 9.1x faster than SlideChat on WSI-Bench.",
+  "page": "6",
+  "quote": "Mean accuracy reaches 77.2% at 9B and 78.1% at 27B, compared with 71.8% for SlideChat and 70.2% for WSI-LLaVA."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Against a same-data autoregressive fine-tuned control, PathoJev-9B is more accurate on six of eight benchmarks and 3.0x/2.4x faster on WSI/ROI.",
+   "page": "2",
+   "quote": "achieves higher accuracy on six of eight benchmarks, with 3.0× lower WSI latency and 2.4× lower ROI latency."
+  },
+  {
+   "claim": "Sharing the slide prefix across 64 questions cuts total time from 7.63 to 0.68 s (9B) and from 17.86 to 2.01 s (27B).",
+   "page": "7",
+   "quote": "sharing reduces total time from 7.63 to 0.68 seconds at 9B and from 17.86 to 2.01 seconds at 27B."
+  },
+  {
+   "claim": "Compared with thinking-mode backbones, PathoJev improves mean ROI accuracy by 7.9 and 6.5 points while being several hundred times faster.",
+   "page": "7",
+   "quote": "improve mean ROI accuracy by 7.9 and 6.5 points, with approximately 658× and 369× speedups"
+  },
+  {
+   "claim": "Keeping the 80% most confident answers raises 9B accuracy on WSI-Bench from 90.4% to 97.0%.",
+   "page": "8",
+   "quote": "raises 9B accuracy from 90.4% to 97.0% on WSI-Bench"
+  },
+  {
+   "claim": "On MedXpertQA pathology items the model does slightly better without the image than with it.",
+   "page": "15",
+   "quote": "accuracy is 25.6% with images and 28.9% without them."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only categorical and binary answers over supplied candidates are supported; no continuous or spatial outputs.",
+   "page": "20",
+   "quote": "PathoJev currently predicts categorical and binary answers to questions with supplied candidates."
+  },
+  {
+   "text": "CF-Path labels are automatically generated silver-standard labels without manual verification.",
+   "page": "12",
+   "quote": "annotations produced automatically from reports, without statement-level manual verification."
+  },
+  {
+   "text": "The memory advantage over a softmax-only model appears only at longer slide contexts.",
+   "page": "16",
+   "quote": "The memory advantage therefore emerges at longer contexts rather than holding across all measured lengths."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration on ROI benchmarks (ECE 14.0 and 18.1 points on PathMMU-tiny and Quilt-VQA)",
+  "strong text-only shortcut on some benchmarks (27B keeps 86.2% on PathVQA without image; MedXpertQA better without image)",
+  "collapse to a single class without image (all slides predicted well differentiated)",
+  "lower accuracy than autoregressive SFT on PathMMU-tiny"
+ ],
+ "notes_for_review": "Adapts the Jev decision-head interface to whole-slide pathology with a shared slide prefix and hybrid recurrent backbone, giving per-question latency in tens of milliseconds. The same-data autoregressive control is useful but confounded: PathoJev starts from JEV-9B while the control starts from plain Qwen3.5-9B, and paired-bootstrap CIs include or touch zero on several benchmarks. Results are single-seed, zero-shot baselines get only slide thumbnails (a handicap), and ROI calibration is notably worse than WSI calibration. Option-order robustness is not tested."
+}

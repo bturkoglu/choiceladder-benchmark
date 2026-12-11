@@ -1,0 +1,79 @@
+{
+ "key": "zenodo_22893165",
+ "title": "Ephemeral Cognition, Persistent Continuation: A Cognitive Interrupt Architecture for Durable AI Workflows",
+ "authors": [],
+ "date": "2026-09-22",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No empirical result is reported; the release is a specification only, and the reference implementation and live provider integrations are left for future work.",
+  "page": "abstract",
+  "quote": "This release is spec-first; the kill/restart/resume reference implementation and live provider integrations remain explicit future milestones."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The report defines an architecture built on Persistent Continuation / Ephemeral Cognition, Cognitive Interrupts, Continuation-Complete Cognition and cycle-aware planning.",
+   "page": "abstract",
+   "quote": "Architectural technical report v1.0.0 defining Persistent Continuation / Ephemeral Cognition, Cognitive Interrupts, Continuation-Complete Cognition, cycle-aware planning"
+  },
+  {
+   "claim": "The specification includes Jev semantic operations, Braintrust-based empirical accounting and adaptive cost metrics.",
+   "page": "abstract",
+   "quote": "Jev semantic operations, Braintrust empirical accounting, adaptive cost metrics"
+  },
+  {
+   "claim": "It defines a security and provenance boundary for a Google ADK reference mapping.",
+   "page": "abstract",
+   "quote": "the security and provenance boundary for a Google ADK reference mapping"
+  },
+  {
+   "claim": "The release is specification-first rather than an implemented and evaluated system.",
+   "page": "abstract",
+   "quote": "This release is spec-first"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The kill/restart/resume reference implementation and live provider integrations are not yet built.",
+   "page": "abstract",
+   "quote": "the kill/restart/resume reference implementation and live provider integrations remain explicit future milestones"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a spec-only architectural technical report on durable AI workflows. It mentions 'Jev semantic operations' as one component, but the abstract does not describe building, using or evaluating a decision model, and no data, baselines or results are reported. It is a self-published Zenodo record with no stated peer review and no authors in the given text, so at most it shows that Jev is being named in agent-workflow designs. Exclude it from the evidence synthesis, or mention it only as grey literature.",
+ "evidence_level": "abstract_only"
+}

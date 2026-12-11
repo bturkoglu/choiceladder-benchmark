@@ -1,0 +1,157 @@
+{
+ "key": "zenodo_23598999",
+ "title": "Certified Microsecond Answers for an LLM's Repeated Fixed-Choice Decisions",
+ "authors": [
+  "Gaurav Chauhan"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "shad0w hashed bag-of-items table (own student, linear and deep variants)",
+   "access": "own",
+   "params": "unknown (2^22 hashed buckets, 8-bit weight per option)",
+   "base_model": "none (trained from scratch on teacher logs)"
+  },
+  {
+   "name": "Julia-1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya 421M",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiNER2.5-Decide",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "intent classification / routing, topic classification, sentiment, spam and prompt-injection detection (safety); also image classification",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "AG News",
+  "SST-2",
+  "SMS spam",
+  "prompt injection",
+  "Fashion-MNIST",
+  "CIFAR-10"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With gpt-4.1-mini as teacher and alpha = 5%, the hashed table answered 60.8%, 66.8% and 85.5% of fresh traffic on BANKING77, CLINC150 and AG News with realised disagreement of 3.0%, 6.0% and 4.7%.",
+  "page": "1",
+  "quote": "the table answered 60.8%, 66.8% and 85.5% of fresh traﬃc on BANKING77, CLINC150 and AG News, with realised disagreement of 3.0%, 6.0% and 4.7%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A table decision takes about one to ten microseconds on a CPU versus about 1.4 s for a hosted LLM call.",
+   "page": "1",
+   "quote": "A decision costs about one to ten microseconds on a CPU, against roughly 1.4 s for a hosted LLM call."
+  },
+  {
+   "claim": "Against five open decision models answering zero-shot on six public tasks, the task-trained table was the most accurate on four.",
+   "page": "1",
+   "quote": "a CPU-only comparison with ﬁve open decision models on six public tasks, the table was the most accurate on four"
+  },
+  {
+   "claim": "Putting the table in front of the most accurate decision model matched or exceeded that model's accuracy on every text task while running 2.5 to 7.8 times faster.",
+   "page": "1",
+   "quote": "placing it in front of the most accurate model matched or exceeded that model’s accuracy on every text task at 2.5–7.8× its speed."
+  },
+  {
+   "claim": "On BANKING77 under the same certifier, embedding kNN and a fine-tuned head on bge-small certified more traffic than the table, at millisecond rather than microsecond cost.",
+   "page": "4",
+   "quote": "embedding-based methods certify somewhat more traﬃc than the table, at a cost of milliseconds per decision and an embedding model"
+  },
+  {
+   "claim": "In simulation with delta = 0.1, the combined certification procedure exceeded alpha in at most 4.5% of calibration sets.",
+   "page": "4",
+   "quote": "The observed share was at most 4.5% for the combined procedure, 0.5% for Bonferroni alone and 8.1% for the ﬁxed sequence alone."
+  },
+  {
+   "claim": "The linear student certified nothing on SST-2 sentiment because a sum of item scores cannot express negation.",
+   "page": "3",
+   "quote": "The linear student certiﬁes nothing on sentiment, where label-relevant negation is not expressible as a sum of item scores"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "On CLINC150 the test split has far more out-of-scope inputs than the logs, breaking exchangeability; realised disagreement exceeded alpha on every seed.",
+   "page": "5",
+   "quote": "the test split contains far more out-of-scope messages than the training split from which the logs are drawn, the table exceeded α on every seed"
+  },
+  {
+   "text": "A change of teacher model or prompt invalidates the certificate and is not detected automatically.",
+   "page": "5",
+   "quote": "A new model or prompt invalidates the certiﬁcate and is not detected automatically."
+  },
+  {
+   "text": "The decision-model comparison uses dataset labels as teacher and favours the table, which trains on each task.",
+   "page": "5",
+   "quote": "the decision-model comparison uses labels as the teacher and favours the table, which trains on each task."
+  }
+ ],
+ "failure_modes_found": [
+  "distribution shift (out-of-scope inputs) breaks the exchangeability assumption and the certified bound (CLINC150: 6.0% vs alpha 5%)",
+  "out-of-scope messages answered with an in-scope intent",
+  "linear student cannot represent negation (SST-2 certifies nothing)",
+  "nothing certified on CIFAR-10",
+  "similarity caches certify nothing",
+  "teacher/prompt changes silently invalidate the certificate",
+  "many-option tasks need thousands of logged answers before serving"
+ ],
+ "notes_for_review": "New element is a Learn-then-Test certificate on disagreement with the teacher LLM, applied uniformly to a microsecond hashed student, caches, embedding routers, a fine-tuned head and five open decision models. Evidence for the shadowing setting is one hosted teacher (gpt-4.1-mini), three datasets and three seeds; the decision-model comparison is a single run of 500 rows (150 for models slower than 1 s) where the table trains on task labels and the decision models are zero-shot, so its accuracy advantage is not like-for-like (the author says so). Latencies for the same model differ between Figure 2 (Kev-0.8B 271 ms) and Table 3 (Kev-0.8B 2.6 s on BANKING77), apparently from different call setups; single-author Zenodo preprint, not peer reviewed, with code and all predictions released."
+}

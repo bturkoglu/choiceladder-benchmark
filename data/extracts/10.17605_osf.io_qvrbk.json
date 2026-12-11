@@ -1,0 +1,98 @@
+{
+ "key": "10.17605_osf.io_qvrbk",
+ "title": "Addendum 1 to \"Can decision models code patient testimonials as well as generative large language models?\" (DOI 10.17605/OSF.IO/KFS5J)",
+ "authors": [],
+ "date": "2026-11-29",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unclear (unnamed decision model arms, one of them local)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "clinical (coding of patient testimonials)",
+ "tasks_benchmarks": [
+  "coding of patient testimonials (held-out test testimonials, not yet run)",
+  "synthetic tuning set",
+  "synthetic validation set"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No test results are reported; the addendum fixes the final question set (v0), the tuning results and one exploratory analysis before any run on the test testimonials.",
+  "page": "abstract",
+  "quote": "Addendum 1 to the preregistration at DOI 10.17605/OSF.IO/KFS5J, filed before any run on the test testimonials."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The registered study asks whether decision models can code patient testimonials as well as generative LLMs.",
+   "page": "abstract",
+   "quote": "Can decision models code patient testimonials as well as generative large language models?"
+  },
+  {
+   "claim": "The addendum was filed before any run on the test testimonials.",
+   "page": "abstract",
+   "quote": "filed before any run on the test testimonials"
+  },
+  {
+   "claim": "The final question set (v0) was chosen by the registered rule, and both tuners' results and the final check on the synthetic validation set are recorded.",
+   "page": "abstract",
+   "quote": "It records the final question set (v0, chosen by the registered rule), both tuners' tuning results, the final check on the synthetic validation set"
+  },
+  {
+   "claim": "One exploratory analysis was added before testing: a calibrated yes/no cutoff for each decision model, fitted on the synthetic tuning set.",
+   "page": "abstract",
+   "quote": "one exploratory analysis added before any test run (a calibrated yes/no cutoff for each decision model, fitted on the synthetic tuning set)"
+  },
+  {
+   "claim": "A planned connection fix for one local arm is stated to change run time only.",
+   "page": "abstract",
+   "quote": "a planned connection fix for one local arm that changes run time only"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The calibrated cutoff analysis is labelled exploratory and is fitted on synthetic tuning data.",
+   "page": "abstract",
+   "quote": "one exploratory analysis added before any test run (a calibrated yes/no cutoff for each decision model, fitted on the synthetic tuning set)"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration addendum, not a results report: it locks the question set, tuning outcomes and an exploratory threshold-calibration analysis before the test run. It is useful as an example of preregistered, held-out evaluation of decision models against generative LLMs in a clinical text-coding task. Model names, sizes, readouts and metrics are not stated in the abstract. Released files (addendum_1.pdf/.zip with SHA-256 manifest) are listed, but their contents beyond the tuning records are not described."
+}

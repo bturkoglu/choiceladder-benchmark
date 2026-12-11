@@ -1,0 +1,112 @@
+{
+ "key": "10.64898_2026.10.20.26366028",
+ "title": "Non-generative readout with few-label calibration versus LoRA fine-tuning of a large language model for ASA physical status classification: accuracy, speed, cost and label efficiency in three data sources",
+ "authors": [],
+ "date": "2026-10-22",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "own non-generative option-probability readout on Qwen3.5-9B (with and without few-label cutpoint calibration)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "categorical"
+ ],
+ "domain": "clinical (perioperative anesthesia, ASA physical status)",
+ "tasks_benchmarks": [
+  "four-class ASA-PS classification (I, II, III, IV–V)",
+  "MOVER (57,473 operations, development)",
+  "local hospital 2025–2026 operations (n = 2,753, temporally external validation)",
+  "VitalDB (n = 6,242, second site)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the local validation set the non-generative readout reached quadratic-weighted kappa 0.460 versus 0.227 for generative zero-shot prompting with a rationale, and ran about 64 times faster.",
+  "page": "abstract",
+  "quote": "In the local validation set the readout reached κ = 0.460 versus 0.227 for generative zero-shot prompting with a requested rationale"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The non-generative readout beat generative zero-shot prompting with a rationale on quadratic-weighted kappa in the local validation set.",
+   "page": "abstract",
+   "quote": "In the local validation set the readout reached κ = 0.460 versus 0.227 for generative zero-shot prompting with a requested rationale"
+  },
+  {
+   "claim": "The readout needs no training and was about 64 times faster than generative prompting with a rationale.",
+   "page": "abstract",
+   "quote": "The non-generative readout needs no training and ran about 64 times faster than generative prompting with a rationale."
+  },
+  {
+   "claim": "With a few hundred local labels for cutpoint calibration, the readout comes close to LoRA in kappa without a per-site adapter.",
+   "page": "abstract",
+   "quote": "A few hundred local labels bring it close to LoRA in κ without training and storing a per-site adapter"
+  },
+  {
+   "claim": "LoRA keeps higher kappa and higher exact agreement once several hundred or more labels are available.",
+   "page": "abstract",
+   "quote": "LoRA keeps a higher κ once several hundred or more labels are available, and higher exact agreement."
+  },
+  {
+   "claim": "Non-inferiority to LoRA holds in prespecified analyses but only at the margin in stricter sensitivity analyses.",
+   "page": "abstract",
+   "quote": "Non-inferiority holds for the prespecified analyses and sits at the margin in stricter sensitivity analyses, so it should be read as conditional."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Retrospective design, not preregistered.",
+   "page": "abstract",
+   "quote": "Retrospective study, not preregistered."
+  },
+  {
+   "text": "Kappa of 0.52–0.58 does not show human-level performance.",
+   "page": "abstract",
+   "quote": "κ of 0.52–0.58 is not evidence of human-level performance"
+  },
+  {
+   "text": "Non-inferiority is conditional; it sits at the margin in stricter sensitivity analyses.",
+   "page": "abstract",
+   "quote": "sits at the margin in stricter sensitivity analyses, so it should be read as conditional"
+  }
+ ],
+ "failure_modes_found": [
+  "lower kappa and exact agreement than LoRA once several hundred or more labels are available",
+  "non-inferiority to LoRA only at the margin under stricter sensitivity analyses"
+ ],
+ "notes_for_review": "Clinical head-to-head on one open base model (Qwen3.5-9B) comparing generative prompting, a one-pass option-probability readout, the readout with few-label cutpoint calibration, and task LoRA, with a temporally external set and a second site plus cluster-bootstrap intervals. The readout clearly beats generative prompting on kappa and speed, but LoRA stays ahead once several hundred labels exist, so the result versus the strongest baseline is mixed; speed versus LoRA is not stated in the abstract (the cost advantage is no training and no per-site adapter). The abstract is truncated mid-result, so the full set of numbers and the readout's exact mechanism are not available here. Authors and affiliations are not given in the record.",
+ "evidence_level": "abstract_only"
+}

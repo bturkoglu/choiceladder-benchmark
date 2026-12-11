@@ -1,0 +1,60 @@
+{
+ "key": "zenodo_24185234",
+ "title": "ct-findings-typed-decision-benchmark",
+ "authors": [],
+ "date": "2026-11-13",
+ "is_decision_model_study": false,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [
+  "ct-findings-typed-decision-benchmark"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is reported; the record supplied contains only a repository title and a date.",
+  "page": "abstract",
+  "quote": "ct-findings-typed-decision-benchmark"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record names itself as a benchmark; nothing else about its content, models or results is stated.",
+   "page": "abstract",
+   "quote": "ct-findings-typed-decision-benchmark"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "The supplied text has no abstract or repository description, only the slug-style title 'ct-findings-typed-decision-benchmark' and a date, although the source line says 'openalex/arxiv abstract'. Whether 'CT' means computed tomography or something else, whether any decision model is built or evaluated, and who the authors are cannot be determined from the text, so is_decision_model_study is set to false and doc_type follows only the word 'benchmark' in the title. Only one key claim is given because the text supports no more; the record should be re-fetched (Zenodo 24185234 description or files) before it is included or excluded.",
+ "evidence_level": "abstract_only"
+}

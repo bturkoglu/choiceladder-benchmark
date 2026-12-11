@@ -1,0 +1,24 @@
+{
+ "key": "zenodo_23329430",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "typed-decisions",
+  "SST-5",
+  "WANLI",
+  "Banking77",
+  "CLINC150"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,133 @@
+{
+ "key": "zenodo_23176957",
+ "title": "Context as a Cellular Automaton: A Survey of Local-Rule Memory and Context Management for LLM Agents",
+ "authors": [
+  "Gong ZhengQin"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Laya (Convai Innovations typed decision models)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev (TypeSafe AI System One Models)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "ms-marco-MiniLM-L-6-v2 cross-encoder (used as gate in pilot; not a typed decision model)",
+   "access": "open_weights",
+   "params": "22M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "ranking",
+  "binary"
+ ],
+ "domain": "agents/tool gating (LLM agent memory selection and write-path update gating)",
+ "tasks_benchmarks": [
+  "MemHop scenarios 1-3 (300 multi-hop questions with per-hop labels)",
+  "Write-path state-change injection on MemHop stores (12 injections, 89 affected cells)",
+  "Distractor variant: merged 442-cell store"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 300 MemHop questions, a one-shot 22M-parameter cross-encoder at matched budget selected better memory cells than ProGraph's iterated threshold rule (+0.15 chain recall, 95% CI +0.11 to +0.19) with no measurable difference in answer accuracy.",
+  "page": "1",
+  "quote": "at matched budget a 22M-parameter cross-encoder applied once selects better cells than the iterated rule (+0.15 chain recall, 95% CI [+0.11, +0.19]) with no measurable diﬀerence in answer accuracy"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The author relays that the vendor's own zero-shot accuracy for Laya-class typed decision models on its typed-decision benchmark is below the per-question majority-class baseline.",
+   "page": "10",
+   "quote": "vendor-reported zero-shot accuracy on their own typed-decision benchmark is below the per-question majority-class baseline"
+  },
+  {
+   "claim": "Typed decision models have no peer-reviewed description, and the cited comparison baseline is an undisclosed commercial API, so the author treats them as software artefacts, not results.",
+   "page": "10",
+   "quote": "No peer-reviewed description of these models exists as of this writing, and the comparison baseline they cite is a commercial API whose architecture is undisclosed [52]; we treat both as software artefacts rather than as results."
+  },
+  {
+   "claim": "The author argues that small non-generative decision models fit the role of a cheap, batched, calibrated per-cell transition rule in agent memory.",
+   "page": "10",
+   "quote": "For the Context-CA these models satisfy the constraints on f exactly."
+  },
+  {
+   "claim": "At matched budget, a one-shot cross-encoder ranker beats the iterated threshold rule by 15 points of chain recall.",
+   "page": "16",
+   "quote": "the one-shot ranker leads the iterated rule by 15 points of recall at the same budget"
+  },
+  {
+   "claim": "An untrained cross-encoder that reads the seed's text about the candidate (edge-conditioned pair gate) beats the one-shot ranker on multi-hop questions.",
+   "page": "19",
+   "quote": "multi-hop subset the pair gate leads the one-shot ranker by 0.218 [0.147, 0.289] at k = 40."
+  },
+  {
+   "claim": "On the write path, the released ProGraph rule leaves most cells holding an outdated relationship untouched.",
+   "page": "18",
+   "quote": "Sixty-one percent of the cells that held the old relationship were never touched, because they were not named in the session"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Scenarios are synthetic five-person social networks; real dialogue may give a sparser co-mention graph.",
+   "page": "16",
+   "quote": "The scenarios are synthetic, ﬁve-person social networks; the co-mention graph of real dialogue may be sparser."
+  },
+  {
+   "text": "No learned rule (and no decision model) is tested; the pilot only shows the hand-set threshold rule is dominated by a one-shot reader.",
+   "page": "16",
+   "quote": "Nothing here tests a learned rule; the pilot only establishes that the hand-set threshold rule is dominated by a one-shot reader"
+  },
+  {
+   "text": "Answer accuracy relies on a single LLM judge.",
+   "page": "16",
+   "quote": "Accuracy is a single LLM judge with the ProGraph prompt."
+  }
+ ],
+ "failure_modes_found": [
+  "zero-shot typed decision model below majority-class baseline (vendor-reported, relayed by author)",
+  "hand-set threshold rule percolates to most of the store (all-or-nothing fan-out)",
+  "string co-mention neighbourhood amplifies cross-scenario distractors",
+  "stale facts persist after updates (unvisited cells, append-only residuals)",
+  "untrained cross-encoder gate removes almost no collateral rewrites on the write path"
+ ],
+ "notes_for_review": "A single-author Zenodo survey of LLM agent memory that recasts memory systems as graph cellular automata; typed decision models (Laya, Jev) are discussed only as candidate transition rules and are not run, so it supplies no decision-model evidence of its own but relays the vendor caveat that zero-shot Laya is below the majority baseline and that no peer-reviewed description exists. The pilot uses an off-the-shelf 22M cross-encoder and cosine ranking on synthetic MemHop data, with bootstrap CIs over 300 questions, a single LLM (gpt-5.6-luna) as writer and judge, and released code. The trained gate and second benchmark are described as in progress; the 'pre-registered failure condition' refers to future work only. Only the month (October 2026) is given, so the day in the date field is a placeholder."
+}

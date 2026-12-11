@@ -1,0 +1,108 @@
+{
+ "key": "zenodo_24466721",
+ "title": "Online appendix for paper \"Are Decision APIs the Silver Bullet for Vulnerability Detection? Comparing Decision APIs and Chat LLMs on Vulnerable/Fixed Java Method Pairs\"",
+ "authors": [
+  "Gábor Antal"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "24 decision models (Decision APIs; individual names not given in this text)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "software security (vulnerability detection in Java code)",
+ "tasks_benchmarks": [
+  "CWE-Bench-Java (90 vulnerable/fixed pairs)",
+  "JavaVulBench (50 vulnerable/fixed pairs)",
+  "binary vulnerable/benign classification",
+  "CWE classification of the vulnerable versions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No result numbers are given in this text; the main experiment ran 28,560 requests (24 decision models, 9 chat models and GPT-6 Luna without reasoning, 3 runs) on 140 Java method pairs for USD 35.68.",
+  "page": "abstract",
+  "quote": "binary_main 28,560 35.68 vulnerable/benign task, main prompt (24 decision models, 9 chat models and GPT-6 Luna chat without reasoning; 3 runs)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package holds the inputs, prompts and every answer of the 24 decision models, 9 chat models and two static analyzers, plus scripts to rerun everything.",
+   "page": "abstract",
+   "quote": "the prompts, every answer of the 24 decision models, the 9 chat models and the two static analyzers, the analysis results, and the scripts to rerun everything"
+  },
+  {
+   "claim": "The inputs are 140 vulnerable/fixed Java method pairs, 90 from CWE-Bench-Java and 50 from JavaVulBench.",
+   "page": "abstract",
+   "quote": "the 140 vulnerable/fixed Java method pairs (90 from CWE-Bench-Java and 50 from JavaVulBench) exactly as the models saw them"
+  },
+  {
+   "claim": "A paraphrased second prompt was run as a robustness check.",
+   "page": "abstract",
+   "quote": "binary_prompt_b 24,640 8.35 vulnerable/benign task, paraphrased prompt B (robustness check)"
+  },
+  {
+   "claim": "The static analyzers CodeQL and Semgrep were run once on the same inputs for comparison.",
+   "page": "abstract",
+   "quote": "static_analyzers 1,120 – CodeQL and Semgrep on the same inputs (1 run)"
+  },
+  {
+   "claim": "A CWE classification task was run on the vulnerable versions over three runs.",
+   "page": "abstract",
+   "quote": "cwe 13,020 18.82 CWE classification of the vulnerable versions (3 runs)"
+  },
+  {
+   "claim": "The analysis includes a probability misreading and correction step for model probabilities.",
+   "page": "abstract",
+   "quote": "Probability misreading and correction 4_results/binary_main/probability_semantics.csv; columns probability_as_given and probability_vulnerable of 3_answers/binary_main.csv"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Semgrep rule packs are not included for licence reasons; only rule IDs and checksums are listed.",
+   "page": "abstract",
+   "quote": "The Semgrep registry rule packs are not included (Semgrep Rules License); semgrep_rules_manifest.csv lists the rule IDs and checksums of the packs we used."
+  }
+ ],
+ "failure_modes_found": [
+  "probability misreading that required correction (whose misreading, and how often, is not stated in this text)"
+ ],
+ "notes_for_review": "This is a replication package, not the paper: it describes a comparison of 24 decision APIs, 9 chat LLMs and CodeQL/Semgrep on 140 vulnerable/fixed Java pairs, with calibration, cost, runtime, a two-stage cascade and a paraphrased-prompt check, but reports no result numbers. The decision model names are not listed here (they are in 2_prompts/README.md), so the decision_models entry is a placeholder. File names suggest paired comparisons, recency tests and a publication-date analysis (RQ5), which may address contamination and statistics, but the text does not state methods or results, so those fields are marked unclear/no. The full paper should be retrieved before this source is used for any claim about outcomes.",
+ "evidence_level": "abstract_only"
+}

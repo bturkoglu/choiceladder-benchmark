@@ -1,0 +1,15 @@
+{
+ "key": "zenodo_24655537",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "guardrail_filter"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

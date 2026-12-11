@@ -1,0 +1,101 @@
+{
+ "key": "10.17605_osf.io_jhkyu",
+ "title": "Reporting Quality of Published Imaging Artificial Intelligence Articles: A Preregistered Cross-Sectional Audit of CLAIM 2024 Adherence, External Validation, and Effective Data and Code Availability",
+ "authors": [],
+ "date": "2026-11-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decisions",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "multi_question"
+ ],
+ "domain": "meta-research / reporting quality of medical imaging AI articles",
+ "tasks_benchmarks": [
+  "CLAIM 2024 Update adherence classification (44 items) of published imaging AI articles",
+  "cross-cutting variables: external validation, data/code/model availability (link reachability), failure analysis"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a study registration with no results; it plans to classify articles with two decision models and check them against a human-rated validation subsample.",
+  "page": "abstract",
+  "quote": "no outcome data had been seen at the time of registration"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study is a cross-sectional meta-research audit of published imaging AI original articles.",
+   "page": "abstract",
+   "quote": "Cross-sectional meta-research audit of published imaging artificial intelligence (AI) original articles."
+  },
+  {
+   "claim": "Articles are classified by two decision models, Jev and Gemini Decisions, blinded to journal, with verbatim evidence quotes required for positive classifications.",
+   "page": "abstract",
+   "quote": "by two decision models (Jev and Gemini Decisions), journal-blinded, with verbatim evidence quotes required for positive classifications"
+  },
+  {
+   "claim": "A stratified validation subsample rated independently by two blinded human raters serves as the reference standard.",
+   "page": "abstract",
+   "quote": "A stratified validation subsample (15–20%, minimum 80–100 articles) is rated independently by two human raters (Takashi Kawanaka and Akiko Kubo) blinded to model outputs as the reference standard"
+  },
+  {
+   "claim": "Classifier accuracy will be reported following STARD-AI.",
+   "page": "abstract",
+   "quote": "classifier accuracy is reported under STARD-AI"
+  },
+  {
+   "claim": "The primary outcome is article-level CLAIM 2024 adherence.",
+   "page": "abstract",
+   "quote": "Primary outcome: article-level CLAIM 2024 adherence."
+  },
+  {
+   "claim": "The registration was made before any outcome data were seen.",
+   "page": "abstract",
+   "quote": "Frame counts and journal policies were measured before registration; no outcome data had been seen at the time of registration."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "OSF preregistration of a planned audit that uses two decision models (Jev and Gemini Decisions) as classifiers for CLAIM 2024 reporting items, validated against blinded human raters under STARD-AI. No results are reported, so it offers design evidence only, not performance evidence. It is a useful example of decision models used in meta-research with a human reference standard and a verbatim-quote requirement. Authors, model access, size, readout and the exact decision format are not stated in the record.",
+ "evidence_level": "abstract_only"
+}

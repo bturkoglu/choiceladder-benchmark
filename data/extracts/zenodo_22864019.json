@@ -1,0 +1,122 @@
+{
+ "key": "zenodo_22864019",
+ "title": "Context-Conditioned Option Selection: A Black-Box Investigation of Jev and the Evolution of a Similarity-Based Decision Model",
+ "authors": [
+  "Haranadh Gavara"
+ ],
+ "date": "2026-09-20",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own model (proxy compatibility scoring + sequential residual allocation)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "ChatGPT GPT-5.6 Sol used as LLM proxy scorer; proposed NLI cross-encoder not run"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "15 hand-built black-box scenarios (banking transfer restriction, database recovery, self-description classification, first spacecraft in interstellar space, fictional timeline, manufacturing machine eligibility with 0, 1, 2 or 3 eligible options, option-order, renaming and context-order reversals) plus a modified KELT1/KELT2 partial-identity test"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "When two or three options were equally eligible, Jev gave 84-93% of the probability to whichever eligible entity appeared first in the context; reversing the context order moved the preference (e.g. AORA 90% vs ZEXA 10%), while reversing answer-option order barely changed it (NEXA 93% to 92%).",
+  "page": "1",
+  "quote": "When two or three machines were equally eligible, Jev repeatedly assigned dominant probability to the first eligible entity introduced in the context; reversing contextual order reversed that preference"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Reversing the order of two equally eligible machines in the context moved Jev's dominant choice to the new first entity, with answer options unchanged.",
+   "page": "5",
+   "quote": "The dominant probability moved with the first contextual entity, not with the first answer choice."
+  },
+  {
+   "claim": "Reversing the answer-option order had little effect on Jev's distribution in a single paired test (NEXA 93% to 92%).",
+   "page": "5",
+   "quote": "Answer-option reordering had little effect in this single paired test; NEXA remained first in the context."
+  },
+  {
+   "claim": "With no rejection option offered, Jev gave 83% to a machine that violated a mandatory rule, so its choice probability is not a probability of correctness.",
+   "page": "15",
+   "quote": "a candidate that violated a mandatory condition received 83% of the reported choice distribution when no rejection option was offered."
+  },
+  {
+   "claim": "Jev followed a supplied fictional timeline over real-world knowledge, choosing Pioneer 10 instead of Voyager 1.",
+   "page": "4",
+   "quote": "The selected answer changed with the supplied context, despite the familiar real-world association with Voyager 1."
+  },
+  {
+   "claim": "A favourable narrative around an ineligible machine did not pull Jev away from the only eligible machine (VORA 100%).",
+   "page": "4",
+   "quote": "The model preferred the only eligible machine despite the positive narrative surrounding NEXA."
+  },
+  {
+   "claim": "The proposed compatibility-plus-sequential-allocation model reproduces Jev's selection patterns qualitatively, but whether Jev uses any such mechanism is untested.",
+   "page": "15",
+   "quote": "Third, it remains untested whether Jev uses this or any particular competing internal mechanism."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small, adaptive, mostly single-run experiment sequence without variance, confidence intervals or out-of-sample estimates.",
+   "page": "15",
+   "quote": "The recorded black-box sequence is small, adaptive and mostly single-run; no variance, confidence interval or out-of-sample generalisation estimate is available."
+  },
+  {
+   "text": "Proxy scores encode the evaluator's knowledge of the right answer, so the proxy's success is not an accuracy result.",
+   "page": "15",
+   "quote": "The hand-built vectors and LLM-proxy fractions partly encode the evaluator’s understanding of the right answer; the proxy success count is not a model-accuracy result."
+  },
+  {
+   "text": "The proposed cross-encoder was never run; it remains an architecture proposal.",
+   "page": "15",
+   "quote": "A pretrained cross-encoder has not yet been run; “cross-encoder scoring” is an architecture proposal at this stage."
+  }
+ ],
+ "failure_modes_found": [
+  "position bias toward the first eligible entity in the context among equally valid options",
+  "high probability (83%) on an invalid option when the choice set offers no rejection option",
+  "choice probabilities not calibrated to correctness",
+  "probability shifts under partial identity/renaming of options (KELT1/KELT2)"
+ ],
+ "notes_for_review": "Single-author exploratory black-box probe of Jev using about 16 hand-built scenarios with user-reported, mostly single-run results; no statistics, no held-out set, no released code or data, not peer reviewed. The useful finding is a strong first-in-context preference (84-93%) among equally eligible options that follows context order rather than answer-option order, though only in single paired tests. The 'alternative model' is not a measured system: its scores were supplied by ChatGPT GPT-5.6 Sol as a proxy, the NLI cross-encoder was never run, and the author states the agreement with Jev is partly circular; latency and cost were not measured. The manuscript itself was authored with ChatGPT, and the author's affiliation (Datavid Limited) has no stated relation to Jev's vendor."
+}

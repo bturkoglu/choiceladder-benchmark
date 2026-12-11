@@ -1,0 +1,13 @@
+{
+ "key": "10.3390_fi18120649",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

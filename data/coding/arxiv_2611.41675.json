@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.41675",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "model-vs-human",
+  "ImageNet16H"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

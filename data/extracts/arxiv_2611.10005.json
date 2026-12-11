@@ -1,0 +1,157 @@
+{
+ "key": "arxiv_2611.10005",
+ "title": "EarthJev: Efficient Visual Evidence Acquisition and Decision for UHR Remote Sensing Understanding",
+ "authors": [
+  "Pengyu Dai",
+  "Yao Zhang",
+  "Jian Song",
+  "Junjue Wang",
+  "Yafei Ou",
+  "Yuzeng Chen",
+  "Junshi Xia",
+  "Hongruixuan Chen",
+  "Naoto Yokoya"
+ ],
+ "date": "2026-11-04",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "EarthJev (own: EDM region decision head + SPV pointer verifier + CAS Platt-calibrated answer selection) on frozen Qwen3.5-9B",
+   "access": "own",
+   "params": "9B frozen answering model plus lightweight heads (head size unclear)",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "EarthJev with frozen Qwen3.5-4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "EarthJev with frozen Qwen3-VL-8B",
+   "access": "own",
+   "params": "8B",
+   "base_model": "Qwen3-VL-8B"
+  },
+  {
+   "name": "EarthJev with frozen Intern-S1-mini",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "Intern-S1-mini"
+  },
+  {
+   "name": "EarthJev with frozen LLaVA-OneVision-2-8B",
+   "access": "own",
+   "params": "8B",
+   "base_model": "LLaVA-OneVision-2-8B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking",
+  "categorical"
+ ],
+ "domain": "remote sensing visual question answering (ultra-high-resolution images)",
+ "tasks_benchmarks": [
+  "LRS-VQA (FAIR, Bridge, STAR)",
+  "MME-RealWorld-RS",
+  "LRS-GRO",
+  "RSHR-Bench (single-turn subset)",
+  "XLRS-Bench-lite",
+  "LRS-VQA pointer perturbation test"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With frozen Qwen3.5-9B, EarthJev reaches 53.06% mean accuracy over five UHR remote sensing VQA benchmarks, 4.70 pp above the strongest competitor (GazeEarth, Qwen3-VL-8B), at 1.67 s per question versus 11.30 s for ZoomSearch.",
+  "page": "8",
+  "quote": "EarthJev achieves an average accuracy of 53.06% across the five benchmarks, outperforming the strongest competing method, GazeEarth, by 4.70 percentage points."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A trained region decision head on frozen representations (EDM) beats the answering model's own Yes/No probabilities for region scoring: 47.24% vs 46.92% mean accuracy, at 1.93 vs 4.81 s per question.",
+   "page": "10",
+   "quote": "EDM achieves an average accuracy of 47.24% across the five benchmarks, with an average inference time of 1.93 seconds per question."
+  },
+  {
+   "claim": "With Qwen3.5-9B, mean latency falls from 11.30 s/q (ZoomSearch) and 11.34 s/q (Zoom-Refine) to 1.67 s/q.",
+   "page": "11",
+   "quote": "Jev reduces mean latency from 11.30 s/q for ZoomSearch"
+  },
+  {
+   "claim": "Pointer verification shrinks the accuracy loss from wrong spatial boxes from 8.47 pp to 3.41 pp and keeps the +4.75 pp gain from correct boxes.",
+   "page": "11",
+   "quote": "incorrect cues is reduced to 3.41 percentage points."
+  },
+  {
+   "claim": "With four other frozen answering models the framework adds 3.41 to 6.53 pp mean accuracy over single-pass use of the same model (e.g. +6.53 for Qwen3.5-4B, +4.99 for Qwen3-VL-8B).",
+   "page": "9",
+   "quote": "average accuracy across the five benchmarks by 6.53 and 4.99"
+  },
+  {
+   "claim": "Platt scaling lowers held-out ECE from 0.131 to 0.012 for evidence presence, from 0.100 to 0.038 for pointer reliability, and from 0.194 to 0.029 for answer confidence.",
+   "page": "11",
+   "quote": "scores and spatial cue reliability scores decrease from 0.131"
+  },
+  {
+   "claim": "In the pilot diagnostics, correct spatial cues help and wrong cues hurt, and answer confidence separates correct from incorrect answers better than region evidence scores (AUROC 0.684 vs 0.508).",
+   "page": "2",
+   "quote": "(a) Spatial cues: valid cues aid perception whereas wrong cues degrade it;"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Calibrated answer selection adds only about 0.3 pp over memory-only on average, and it trails simpler rules on some benchmarks.",
+   "page": "10",
+   "quote": "The gain is not uniform: CAS trails memory only"
+  },
+  {
+   "text": "The 460 calibration questions come from the evaluation sets. The authors report that excluding them changes accuracy by at most 0.09 pp.",
+   "page": "7",
+   "quote": "VQA and XLRS-Bench-lite are part of the evaluation sets;"
+  },
+  {
+   "text": "RSHR-Bench has no calibration questions, so it reuses mappings fitted on other benchmarks.",
+   "page": "6",
+   "quote": "no calibration questions, reuses the mappings fitted on MME-"
+  }
+ ],
+ "failure_modes_found": [
+  "wrong spatial pointers still reduce accuracy (-3.41 pp even with verification)",
+  "raw answer confidence and region scores are miscalibrated before Platt scaling (answer ECE 0.194)",
+  "the correct answer depends on evidence presentation (memory vs canvas), and selection gains differ by benchmark",
+  "region evidence-presence scores predict answer correctness poorly (AUROC 0.508)",
+  "zero-shot Yes/No region probing often misses evidence and is slow"
+ ],
+ "notes_for_review": "This is a Jev-style method for remote sensing VQA. Lightweight binary decision heads read frozen MLLM hidden states to score regions and verify pointers, and per-format Platt scaling picks the final answer. The answering model is never fine-tuned. Each result comes from a single run with no CIs, and the main comparison mixes backbones: only ZoomSearch and Zoom-Refine share Qwen3.5-9B, and GazeEarth beats EarthJev on LRS-GRO (61.00 vs 59.27) while GeoEyes nearly ties on XLRS-lite. There is also an internal inconsistency: the text says single-pass baselines 'remain faster' at 3.30 and 3.41 s/q, but Table VI shows EarthJev faster (1.67 and 1.68 s/q). Fig. 7(a) compares against Vision-Jev only as a plotted point with no numbers given, and the abstract's '2.3–6.8×' speedup claim mixes different baseline comparisons."
+}

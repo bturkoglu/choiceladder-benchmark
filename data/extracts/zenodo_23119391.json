@@ -1,0 +1,100 @@
+{
+ "key": "zenodo_23119391",
+ "title": "csisc/MeSH2WikidataDelete: How well does a Pointwise Mutual Information threshold identify questionable Wikidata Biomedical Relations",
+ "authors": [],
+ "date": "2026-10-03",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "science (biomedical knowledge-graph curation, Wikidata relation validation)",
+ "tasks_benchmarks": [
+  "Wikidata biomedical relations flagged by PMI between MeSH keywords (Turki et al. 2024): 15,925 relations with PMI < 2 and 24,800 relations with no PubMed association"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Jev judged 65.3% (95% CI 64.6-66.1) of relations with PMI < 2 and 69.9% (69.3-70.4) of relations with no PubMed association to be accurate.",
+  "page": "abstract",
+  "quote": "Jev judged 65.3% (95% CI 64.6–66.1) of relations with PMI < 2 and 69.9% (69.3–70.4) of relations with no PubMed association to be accurate."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Each relation received a single true/maybe/false verdict from Jev, which saw only the three English labels of the triple.",
+   "page": "abstract",
+   "quote": "Each had received one verdict (true, maybe or false) from a TypeSafe SDK call (Jev) that saw only the three English labels of the triple."
+  },
+  {
+   "claim": "Within relation type, each additional PMI unit raised the odds of a true verdict by 1.37, and negative PMI halved the odds relative to PMI 0-2.",
+   "page": "abstract",
+   "quote": "Within relation type, each additional PMI unit raised the odds of a true verdict by a factor of 1.37 (1.32–1.42), against 1.08 unadjusted, and negative PMI halved the odds relative to PMI 0–2 (OR 0.50)."
+  },
+  {
+   "claim": "PMI discriminates the judge's verdicts only modestly within relation type.",
+   "page": "abstract",
+   "quote": "Discrimination was modest (within-property AUC 0.60)."
+  },
+  {
+   "claim": "Relations with no PubMed association were judged accurate more often than weakly associated ones.",
+   "page": "abstract",
+   "quote": "Relations with no PubMed association were judged accurate more often than weakly associated ones (69.2% vs 56.6% among biomedical properties; adjusted OR 1.61)."
+  },
+  {
+   "claim": "Pooled results are confounded by non-biomedical relation types that are judged accurate more often and concentrate at low PMI.",
+   "page": "abstract",
+   "quote": "Pooled over relation types, the accuracy rate is almost flat above PMI −1, because non-biomedical relations such as diplomatic relations are judged accurate far more often and are concentrated at low PMI."
+  },
+  {
+   "claim": "The authors conclude that the PMI flag is better used as a review queue than as an error list.",
+   "page": "abstract",
+   "quote": "Under this judge, most flagged relations are not wrong, so the flag is better used as a review queue than as an error list."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The data contain no relations above PMI 2, so the study cannot test whether 2 is a meaningful threshold.",
+   "page": "abstract",
+   "quote": "The supplied data contain no relations above PMI 2 and therefore cannot show whether 2 is a meaningful boundary."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Jev is used as the sole automated judge of Wikidata biomedical relation correctness; the study is about the PMI flag, not about the decision model itself. The abstract reports no human labels or other check of the judge's own accuracy, so every 'accurate' rate is agreement with Jev, with one verdict per relation from labels only. Statistics are careful (Wilson intervals, fixed-effects logistic regression with clustered errors, bootstrap AUCs), but no baselines or alternative judges are compared. The record is a Zenodo software release with no listed authors in the supplied text and no sign of peer review.",
+ "evidence_level": "abstract_only"
+}

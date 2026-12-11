@@ -1,0 +1,109 @@
+{
+ "key": "zenodo_23910820",
+ "title": "Decision Making for Autonomous Resource Management: Observability, AI-Based Root Cause Analysis, Orchestration and Jev",
+ "authors": [
+  "Tanishq Nanavati",
+  "Harshal More",
+  "Mustansir Agashiwala",
+  "Shreyas Chavare"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "cloud infrastructure / autonomous resource management (AIOps)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No experiments are reported; the survey concludes that a hybrid control plane is most defensible, with deterministic rules enforcing safety and Jev only evaluated for bounded semantic decisions.",
+  "page": "4",
+  "quote": "most defensible architecture is therefore hybrid: multilevel"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is publicly described as a fast, low-cost model for choices, binary judgments and scoring, which differs from asking a general LLM for long-form text.",
+   "page": "3",
+   "quote": "Public descriptions position it as a fast, low-cost model for"
+  },
+  {
+   "claim": "Citing an ecosystem study of 2,170 GitHub projects, the survey says Jev is being used as a reusable decision component across domains.",
+   "page": "3",
+   "quote": "evidence that Jev is being used as a reusable decision"
+  },
+  {
+   "claim": "Ecosystem adoption does not show that Jev is more accurate, safer or better calibrated than rules, ML models or LLMs for infrastructure control.",
+   "page": "3",
+   "quote": "does not establish that Jev is more accurate, safer or better"
+  },
+  {
+   "claim": "High-risk infrastructure actions should not depend on a single model output and should be constrained by deterministic guard-rails and human approval.",
+   "page": "3",
+   "quote": "High-risk actions should not depend on a"
+  },
+  {
+   "claim": "The proposed evaluation would give the same decision cases to rules and the candidate decision model, measuring accuracy, latency, abstention/escalation, calibration and safety violations.",
+   "page": "4",
+   "quote": "The same decision cases should be supplied to rules"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The comparison table lists limited infrastructure evidence as the main limitation of Jev / System One models.",
+   "page": "4",
+   "quote": "Limited infrastructure evidence"
+  },
+  {
+   "text": "LLM-based root cause analysis is kept outside the project scope because it would substantially expand it.",
+   "page": "2",
+   "quote": "would substantially expand the project’s scope, which is why"
+  },
+  {
+   "text": "One supplied IEEE reference (11102712) could not be resolved to reliable metadata, so its content is not described.",
+   "page": "2",
+   "quote": "this document, so this survey does not invent its title, authors or"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a student project literature survey (PICT, Pune) on cloud resource management that discusses Jev conceptually; it builds, runs or tests no decision model and reports no numbers. Its statements about Jev rest on two press articles (DigitalOcean, VKTR) and one arXiv ecosystem study (Jev in the Wild, arXiv:2609.30216), and it explicitly says adoption is not evidence of accuracy. The proposed evaluation plan (same cases to rules and Jev; accuracy, latency, abstention, calibration, fallback) is a useful template but is not executed. One bibliography entry is a placeholder IEEE document number without metadata, and no publication date is given in the text."
+}

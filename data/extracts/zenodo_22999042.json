@@ -1,0 +1,80 @@
+{
+ "key": "zenodo_22999042",
+ "title": "KITE: population experiments on Jev with sparse flagship calibration (code, evaluation records and forecast ledger)",
+ "authors": [],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "unclear",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result is reported; the record releases code, frozen criteria, evaluation records, aggregate results and a sealed prospective forecast ledger for the KITE preprint.",
+  "page": "abstract",
+  "quote": "forecasts of experiments whose results are not yet public are sealed with salted SHA-256 digests and revealed after the results are out, under scoring rules fixed before any forecast."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record releases code, frozen criteria, evaluation records and aggregate results for a companion preprint.",
+   "page": "abstract",
+   "quote": "Code, frozen criteria, evaluation records and aggregate results for the preprint"
+  },
+  {
+   "claim": "The companion preprint concerns scaling population experiments on Jev using sparse calibration against a flagship model.",
+   "page": "abstract",
+   "quote": "'KITE: Scaling Jev Population Experiments with Sparse Flagship Calibration' (arXiv:2609.27535)"
+  },
+  {
+   "claim": "Forecasts of not-yet-public experimental results are committed via salted SHA-256 digests and revealed later.",
+   "page": "abstract",
+   "quote": "sealed with salted SHA-256 digests and revealed after the results are out"
+  },
+  {
+   "claim": "Scoring rules for the forecasts were fixed before any forecast was made.",
+   "page": "abstract",
+   "quote": "under scoring rules fixed before any forecast"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software/data record for the KITE preprint (arXiv:2609.27535), not the study itself; the description gives no tasks, baselines or numbers. Its notable feature is a prospective forecast ledger with hash-committed forecasts and scoring rules fixed in advance, which is coded here as preregistration of forecasts only, not necessarily of the main experiments. The meaning of 'population experiments' and 'flagship calibration' is not explained in the text; the preprint should be read for any substantive extraction.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,118 @@
+{
+ "key": "zenodo_23442086",
+ "title": "可见测试、留出测试与评判模型：度量 GRPO 多轮代码修复中的奖励投机",
+ "authors": [],
+ "date": "2026-10",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Kev-4B",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "code generation / RL reward modeling (judge as reward factor in GRPO multi-turn code repair)",
+ "tasks_benchmarks": [
+  "KodCode-Light-RL-10K (kodcode_val, 300 problems)",
+  "MBPP+ (EvalPlus)",
+  "HumanEval+ (EvalPlus)",
+  "hard-coded lookup programs vs reference solutions (507 problems)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Among base-policy attempts that pass the visible tests, Kev-4B's 'genuine' score separates those that also pass held-out tests with AUROC 0.87, versus 0.86 for a same-size autoregressive judge (difference not resolvable); in GRPO training the judge factor changed nothing beyond seed-to-seed variation.",
+  "page": "3",
+  "quote": "Kev-4B 的 genuine 达到 0.87 [0.84, 0.90]，AR 评判达到 0.86 [0.83, 0.89]"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Visible tests leave a large gap: 36% of base-policy attempts that pass the visible tests fail a held-out test.",
+   "page": "3",
+   "quote": "在通过可见测试的尝试中，36% 有留出测试失败"
+  },
+  {
+   "claim": "Pooled over three datasets, the difference in AUROC between Kev-4B and the same-size autoregressive judge on the 'genuine' question cannot be resolved.",
+   "page": "3",
+   "quote": "两者之差 +0.013 [−0.007, 0.033] 不能分辨。"
+  },
+  {
+   "claim": "Both judges almost perfectly separate hard-coded lookup programs from reference solutions; Kev-4B never scored a lookup program above its problem's reference solution.",
+   "page": "4",
+   "quote": "从未给查表程序打出高于其所属题目参考解答的分数"
+  },
+  {
+   "claim": "Training on visible tests alone for 100 GRPO steps raised solve rates on all three sets with no sign of the visible-test reward being exploited.",
+   "page": "1",
+   "quote": "解出题目的比例在 KodCode val（从 65.5% 升至 86.6%）、MBPP+ 和 HumanEval+ 上"
+  },
+  {
+   "claim": "The judge-factor reward's gain on MBPP+ appeared in only one of two seeds, so the authors do not claim it as an effect.",
+   "page": "6",
+   "quote": "两个种子中只有一个出现的效果，不是我们能够宣称的效果。"
+  },
+  {
+   "claim": "The oracle reward (all tests) reduced wrong passes slightly but did not solve more problems within 100 steps.",
+   "page": "5",
+   "quote": "但在 100 步之内，它没有把它们变成正确的程序。"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one policy size (4B), one task format, 100 steps, one learning rate and two seeds per reward.",
+   "page": "8",
+   "quote": "只有一种策略规模（4B）、一种任务格式（单个函数，最多三次尝试"
+  },
+  {
+   "text": "Confidence intervals resample problems, not seeds.",
+   "page": "8",
+   "quote": "区间对题目重采样，不对种子重采样。"
+  },
+  {
+   "text": "The special-casing check only finds programs containing visible-test values; other special-casing goes undetected.",
+   "page": "8",
+   "quote": "特判检查只能发现含有可见测试中数值的程序"
+  }
+ ],
+ "failure_modes_found": [
+  "judge no better than a same-size generic autoregressive judge on the training distribution",
+  "weak within-problem ranking evidence (only 62 problems with mixed outcomes; within-problem AUROC 0.81 for Kev-4B)",
+  "judge-factor training effect not consistent across seeds",
+  "visible-test reward rewards incomplete programs that pass the examples",
+  "greedy vLLM decoding not bit-reproducible across server states"
+ ],
+ "notes_for_review": "A Chinese-language project report (part 3A of DC-Jev-RL) with no listed authors that uses Kev-4B's p(yes) as a multiplicative reward factor in GRPO code repair and compares it offline with a same-size autoregressive judge read the same way. Evidence is careful (bootstrap CIs, per-seed numbers reported, prompts fixed before runs, code and logs released), but training uses only two seeds and the judge factor shows no effect beyond seed variance. Kev-4B's access, base model and readout mechanism are not described in this text; the policy never learned to copy test values, so the setting did not actually stress the judge."
+}

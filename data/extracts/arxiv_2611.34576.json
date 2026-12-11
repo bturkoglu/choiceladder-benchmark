@@ -1,0 +1,116 @@
+{
+ "key": "arxiv_2611.34576",
+ "title": "Procedure Inference as Memory: Learning Recruiter Decision Procedures from OKF-Structured Episodes in Multi-Session Hiring Assistants",
+ "authors": [
+  "Praveen Kumar Bodigutla",
+  "Yizhi Zhang",
+  "Sai Vivek Kanaparthy",
+  "Arupe De"
+ ],
+ "date": "2026-11-25",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "H2O-Lightning-4B (Jev-class)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ranking"
+ ],
+ "domain": "agents/tool gating (memory retrieval anchor selection for a multi-session hiring assistant)",
+ "tasks_benchmarks": [
+  "Simulated multi-session recruiter interactions (30 recruiters, 150 trajectories, low/medium/high project overlap): EOD Low-/High-priority F1, average turns",
+  "Day-15 long-horizon behavior inference (20 cases per arm, low overlap): correct abstention and exact-field identification",
+  "PersonaMem-v2 (255 held-out questions, 97 personas; decision model not evaluated here)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Replacing GPT-5.4 index navigation with H2O-Lightning-4B event scoring cut Days 6–14 turns by 25–31% and generative calls from 1.725 to 0.916 per memory invocation, but Low-priority F1 fell from 0.891–0.945 to 0.824–0.882 and Day-15 exact-field identification dropped to 0% (with 90% correct abstention).",
+  "page": "2",
+  "quote": "it achieves 0% long-horizon field identification despite 90% correct abstention."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "An off-the-shelf open-weight 4B decision model replaces the generative LLM that selects OKF index entries; lineage expansion and downstream retrieval are unchanged.",
+   "page": "13",
+   "quote": "H2O-Lightning-4B (4B parameters); replaces LLM anchor selection"
+  },
+  {
+   "claim": "The decision model makes a binary true/false relevance choice per event and the top 40 events by returned score become retrieval anchors.",
+   "page": "13",
+   "quote": "Binary choice: the event can at least partly answer the query (true/false); rank by returned"
+  },
+  {
+   "claim": "Decision-model selection reduced conversational turns by 25–31% relative to LLM-navigated OKF retrieval during Days 6–14.",
+   "page": "7",
+   "quote": "selection reduces conversational turns by 25–31% relative to"
+  },
+  {
+   "claim": "Decision-model selection reduced generative requests per memory invocation from 1.725 to 0.916, while retrieved context grew from 19,968 to 25,555 tokens.",
+   "page": "7",
+   "quote": "also reduces average generative requests from 1.725 to 0.916"
+  },
+  {
+   "claim": "Evidence-selection misses made up 90.5% of errors in the decision-model arms versus 42.1% in the LLM-navigated arms.",
+   "page": "8",
+   "quote": "constitute 90.5% (19/21) of errors in Jev-class model arms,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Token and call counts exclude decision-model scoring and do not measure end-to-end latency or full cost.",
+   "page": "6",
+   "quote": "neural invocations, end-to-end latency, or the full cost of"
+  },
+  {
+   "text": "All hiring results come from a controlled simulation, not a production setting.",
+   "page": "2",
+   "quote": "trolled simulation, rather than a production-equivalent setup,"
+  },
+  {
+   "text": "The decision model's higher selection-error rate means efficient selection alone is insufficient; task-specific training is left to future work.",
+   "page": "8",
+   "quote": "selection-error rates indicate that efficient selection alone is"
+  }
+ ],
+ "failure_modes_found": [
+  "misses temporally/indirectly relevant evidence (selection misses)",
+  "bias toward high-priority predictions at the expense of flexible (low-priority) preference inference",
+  "over-abstention on long-horizon task (0% exact-field identification without procedures)"
+ ],
+ "notes_for_review": "A LinkedIn memory-retrieval paper in which H2O-Lightning-4B is used zero-shot as a binary relevance scorer replacing GPT-5.4 index navigation; the decision model is one arm among many, not the main contribution. The evidence is a simulation (10 recruiters per overlap level, recruiter-level permutation tests) plus a 20-case Day-15 diagnostic, so the long-horizon numbers are small. The 29 ms latency figure is quoted from a vendor blog and was not measured, and decision-model scoring is excluded from the call counts. The result is a clear efficiency–accuracy trade-off: fewer generative calls and turns, but worse low-priority F1 and many more selection misses."
+}

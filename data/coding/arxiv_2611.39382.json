@@ -1,0 +1,23 @@
+{
+ "key": "arxiv_2611.39382",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "RAGTruth",
+  "PhishNChips",
+  "Clickbait",
+  "BBH",
+  "GSM8K",
+  "ANLI"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

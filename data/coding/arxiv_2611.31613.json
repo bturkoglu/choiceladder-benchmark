@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2611.31613",
+ "domain_cat": "social_simulation",
+ "use_pattern": [
+  "simulator_of_people"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "ordinal_or_score_collapse",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Electricity conjoint (Wu 2025)",
+  "Drones delivery DCE (Berke et al. 2023)",
+  "Flights conjoint (Goldfarb et al. 2026)",
+  "Consumer rights conjoint (Kantorowicz-Reznichenko et al. 2026)",
+  "AI & offshoring conjoint (Magistro et al. 2026)",
+  "Food labels RCT (Grummon et al. 2025)",
+  "Vaccines conjoint (Kreps et al. 2020)"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

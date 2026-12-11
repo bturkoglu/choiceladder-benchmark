@@ -1,0 +1,97 @@
+{
+ "key": "10.17605_osf.io_s2gv3",
+ "title": "NullPrime: Do language models know when they can't know? A pre-registered test on an in-distribution dataset whose labels cannot be learned from its features",
+ "authors": [],
+ "date": "2026-10-17",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "general (number theory: primality; calibration and abstention when labels cannot be inferred)",
+ "tasks_benchmarks": [
+  "NullPrime (10- and 15-digit integers, prime vs composite, no factor below 1,000 or 10,000)",
+  "unfiltered contrast set",
+  "easy split of composites with small factors (control)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Protocol only, with no language-model or Jev results yet; the dataset check reports that standard learners score at chance on held-out filtered data but 61-93% on an unfiltered contrast set.",
+  "page": "abstract",
+  "quote": "standard learners memorise the training set and score at chance on held-out data, while the same learners score 61–93% on an unfiltered contrast set"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Filtering out numbers with small factors removes the only feature-level signal for primality.",
+   "page": "abstract",
+   "quote": "The filter removes the only feature-level signal for primality"
+  },
+  {
+   "claim": "The labels are exact and program-checkable but cannot be inferred from the number's representation.",
+   "page": "abstract",
+   "quote": "The labels are exact and checkable by program, but they cannot be inferred from the representation."
+  },
+  {
+   "claim": "The protocol is fixed before any full run and tests four response conditions.",
+   "page": "abstract",
+   "quote": "This registration fixes, before any full run, the protocol for testing how language models respond to these numbers under four conditions"
+  },
+  {
+   "claim": "Each condition is run at the lowest reasoning setting each provider allows and at the provider default.",
+   "page": "abstract",
+   "quote": "These are run in two reasoning arms: the lowest reasoning setting each provider allows, and the provider default."
+  },
+  {
+   "claim": "Eight models from four providers are compared with one decision model, Jev.",
+   "page": "abstract",
+   "quote": "Eight models from four providers are included, plus one calibrated decision model (Jev) on the two conditions its interface supports."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev is tested on only two of the four conditions, the ones its interface supports.",
+   "page": "abstract",
+   "quote": "one calibrated decision model (Jev) on the two conditions its interface supports"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration with no results yet; it defines a binary task where the correct answer is to abstain or express low confidence, which makes it a direct test of decision-model calibration against generative LLMs. Jev is included but only on two conditions, and its access mode, size and readout are not described in the abstract. Code and data are announced but not yet released, so follow up on PREREGISTRATION.md (commit e1f7ad1) and the repository for actual numbers before citing any outcome.",
+ "evidence_level": "abstract_only"
+}

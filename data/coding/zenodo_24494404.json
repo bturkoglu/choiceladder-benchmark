@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_24494404",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "guardrail_filter",
+  "judge_evaluator"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "input_length_or_context",
+  "miscalibration_overconfidence"
+ ],
+ "benchmarks": [
+  "pi-warden judge-bench",
+  "pi-warden rules-bench"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

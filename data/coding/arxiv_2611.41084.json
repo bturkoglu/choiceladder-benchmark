@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2611.41084",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "Amazon Reviews 2014 Tools and Home Improvement",
+  "Amazon Industrial and Scientific"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

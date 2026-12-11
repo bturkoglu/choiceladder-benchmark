@@ -1,0 +1,27 @@
+{
+ "key": "zenodo_23598999",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation",
+  "guardrail_filter"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "AG News",
+  "SST-2",
+  "SMS Spam",
+  "Fashion-MNIST",
+  "CIFAR-10"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

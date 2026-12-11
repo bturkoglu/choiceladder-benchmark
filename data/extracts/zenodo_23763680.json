@@ -1,0 +1,82 @@
+{
+ "key": "zenodo_23763680",
+ "title": "amozo-es/system-one-bias-protocol: v1.0.0 — first release",
+ "authors": [],
+ "date": "2026-10-29",
+ "is_decision_model_study": false,
+ "doc_type": "data_or_tool",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "BBQ",
+  "CrowS-Pairs",
+  "SilverSpoon"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Software release of a bias-audit protocol: a harness and evaluator covering 13 configurations on BBQ, CrowS-Pairs and SilverSpoon; no results are reported in the record.",
+  "page": "abstract",
+  "quote": "execution/: harness and canonical evaluator (13 configurations; BBQ, CrowS-Pairs, SilverSpoon)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record is the first release of code for an audit protocol.",
+   "page": "abstract",
+   "quote": "First release of the audit protocol code."
+  },
+  {
+   "claim": "The harness and evaluator cover 13 configurations on three bias benchmarks.",
+   "page": "abstract",
+   "quote": "execution/: harness and canonical evaluator (13 configurations; BBQ, CrowS-Pairs, SilverSpoon)"
+  },
+  {
+   "claim": "Analysis scripts regenerate every aggregate CSV of the accompanying paper.",
+   "page": "abstract",
+   "quote": "analysis/: scripts that regenerate every aggregate CSV of the paper"
+  },
+  {
+   "claim": "An adapted dataset is released on Hugging Face under CC BY-SA 4.0.",
+   "page": "abstract",
+   "quote": "Adapted dataset: https://huggingface.co/datasets/amozo/system-one-bias-audit (CC BY-SA 4.0)"
+  },
+  {
+   "claim": "The accompanying paper is titled 'Swap, Replicate, Read the Mass' and its arXiv link was not yet available.",
+   "page": "abstract",
+   "quote": "Paper: Swap, Replicate, Read the Mass (arXiv link pending)"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software record (code release), not a paper; it names no decision model, readout, or results. The linked paper title ('Swap, Replicate, Read the Mass') hints at option-swap tests and probability-mass readouts, which could make it relevant to decision-model auditing, but the record does not state this. Recheck once the arXiv paper is available and extract from that instead.",
+ "evidence_level": "abstract_only"
+}

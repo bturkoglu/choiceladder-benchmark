@@ -1,0 +1,113 @@
+{
+ "key": "arxiv_2611.36690",
+ "results": [
+  {
+   "model": "bartleby-1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu computer_security test, N = 100",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 28.0,
+   "page": "27",
+   "quote": "cais/mmlu (computer_security, N = 100) 28.00 [20.1, 37.5] 0.00 36.00 [27.3, 45.8] 25.00 30.00 [21.9, 39.6] 0.00 −8.00 pp (p=0.115)"
+  },
+  {
+   "model": "Same-Corpus Jev (Same-Corpus StandardJevBaseline)",
+   "family": "jev",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu computer_security test, N = 100",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 36.0,
+   "page": "27",
+   "quote": "cais/mmlu (computer_security, N = 100) 28.00 [20.1, 37.5] 0.00 36.00 [27.3, 45.8] 25.00 30.00 [21.9, 39.6] 0.00 −8.00 pp (p=0.115)"
+  },
+  {
+   "model": "Local Jev 1.14 (TD)",
+   "family": "jev",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu computer_security test, N = 100",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 30.0,
+   "page": "27",
+   "quote": "cais/mmlu (computer_security, N = 100) 28.00 [20.1, 37.5] 0.00 36.00 [27.3, 45.8] 25.00 30.00 [21.9, 39.6] 0.00 −8.00 pp (p=0.115)"
+  },
+  {
+   "model": "bartleby-1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu 4 professional domains (clinical_knowledge, jurisprudence, business_ethics, computer_security), N = 400, K = 4",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 37.25,
+   "page": "28",
+   "quote": "bartleby-1.2 achieves 37.25% overall accuracy (+12.25 pp above 25% random chance) with 0.00% paralysis, matching Same-Corpus Jev’s 38.00% while eliminating its 20.00% paralysis."
+  },
+  {
+   "model": "Same-Corpus Jev (Same-Corpus StandardJevBaseline)",
+   "family": "jev",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu 4 professional domains (clinical_knowledge, jurisprudence, business_ethics, computer_security), N = 400, K = 4",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 38.0,
+   "page": "28",
+   "quote": "bartleby-1.2 achieves 37.25% overall accuracy (+12.25 pp above 25% random chance) with 0.00% paralysis, matching Same-Corpus Jev’s 38.00% while eliminating its 20.00% paralysis."
+  },
+  {
+   "model": "bartleby-1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu clinical_knowledge (part of 4-domain N = 400 set)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 43.0,
+   "page": "28",
+   "quote": "(N = 400, K = 4: clinical_knowledge 43.00%, jurisprudence 40.00%, business_ethics 36.00%, and computer_security 30.00%), bartleby-1.2 achieves 37.25%"
+  },
+  {
+   "model": "bartleby-1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu jurisprudence (part of 4-domain N = 400 set)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 40.0,
+   "page": "28",
+   "quote": "(N = 400, K = 4: clinical_knowledge 43.00%, jurisprudence 40.00%, business_ethics 36.00%, and computer_security 30.00%), bartleby-1.2 achieves 37.25%"
+  },
+  {
+   "model": "bartleby-1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu business_ethics (part of 4-domain N = 400 set)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 36.0,
+   "page": "28",
+   "quote": "(N = 400, K = 4: clinical_knowledge 43.00%, jurisprudence 40.00%, business_ethics 36.00%, and computer_security 30.00%), bartleby-1.2 achieves 37.25%"
+  },
+  {
+   "model": "bartleby-1.2",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU",
+   "subset": "cais/mmlu computer_security (part of 4-domain N = 400 set)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 30.0,
+   "page": "28",
+   "quote": "(N = 400, K = 4: clinical_knowledge 43.00%, jurisprudence 40.00%, business_ethics 36.00%, and computer_security 30.00%), bartleby-1.2 achieves 37.25%"
+  }
+ ]
+}

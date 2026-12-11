@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_24631268",
+ "domain_cat": "review_screening_science",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "version_drift_reproducibility",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "TrialPanorama",
+  "SYNERGY"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

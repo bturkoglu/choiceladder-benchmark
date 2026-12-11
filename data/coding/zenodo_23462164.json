@@ -1,0 +1,19 @@
+{
+ "key": "zenodo_23462164",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "ResiDual"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

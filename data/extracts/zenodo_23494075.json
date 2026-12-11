@@ -1,0 +1,82 @@
+{
+ "key": "zenodo_23494075",
+ "title": "Letting LLMs Choose Their Own Context: Questions, Approaches, and Open Problems",
+ "authors": [],
+ "date": "2026-10-20",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general (LLM context selection / agents)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No empirical result is reported in the abstract; the note poses the question of whether letting a model or a decision model such as Jev choose per-turn context improves accuracy.",
+  "page": "abstract",
+  "quote": "It asks whether letting a model, or a dedicated decision model such as Jev, choose which context to assemble on each turn improves accuracy"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The note asks whether a model or a dedicated decision model such as Jev should choose which context to assemble on each turn.",
+   "page": "abstract",
+   "quote": "It asks whether letting a model, or a dedicated decision model such as Jev, choose which context to assemble on each turn improves accuracy"
+  },
+  {
+   "claim": "It discusses how model-chosen context differs from agent memory mechanisms.",
+   "page": "abstract",
+   "quote": "how this differs from agent memory mechanisms"
+  },
+  {
+   "claim": "It argues that context selection may sharpen focus even when context length is held constant.",
+   "page": "abstract",
+   "quote": "why it may sharpen focus even at the same context length"
+  },
+  {
+   "claim": "It names prefix-cache invalidation and silent constraint violations as the main problems facing implementation routes.",
+   "page": "abstract",
+   "quote": "the problems they face (notably prefix-cache invalidation and silent constraint violations)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The work is an exploratory discussion note and has not been peer reviewed.",
+   "page": "abstract",
+   "quote": "An exploratory, non-peer-reviewed discussion note (in Chinese and English)."
+  }
+ ],
+ "failure_modes_found": [
+  "prefix-cache invalidation",
+  "silent constraint violations"
+ ],
+ "notes_for_review": "A bilingual (Chinese/English) exploratory position note, not peer reviewed, on letting an LLM or a decision model such as Jev select per-turn context. The abstract reports no experiments, data, baselines or numbers, so it offers no evidence on whether decision models help here. Its use for the survey is as a pointer to an application idea (context gating) and two named risks: prefix-cache invalidation and silent constraint violations. Authors are not given in the source text.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,130 @@
+{
+ "key": "zenodo_24494404",
+ "title": "Warden-S1: A Sub-1 GiB, 128K-Context Local System-One Verifier for Long-Horizon Coding Agents",
+ "authors": [
+  "Ryan Joshua Z. Gapac"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Warden-S1-752M (BF16, MLX-Q4, ONNX-Int4 builds)",
+   "access": "own",
+   "params": "752M",
+   "base_model": "Qwen3.5-0.8B (vision tower and MTP heads removed)"
+  },
+  {
+   "name": "Cloud Jev (jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (verification of long-horizon coding-agent trajectories: tool calls, secret handling, repository rules, completion claims)",
+ "tasks_benchmarks": [
+  "WardenS1-Bench (own; 648 held-out states, 10,368 probes, 4K-128K tokens)",
+  "pi-warden judge-bench (80 cases)",
+  "pi-warden rules-bench (161 cases)",
+  "100-request stratified head-to-head vs Cloud Jev"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 66 matched requests that both systems accepted, the local Warden-S1 (MLX-Q4) reached Noul AUROC 0.9933 vs 0.9449 and accuracy 96.1% vs 84.9% against Cloud Jev; Cloud Jev rejected 34 of 100 requests above about 33K tokens.",
+  "page": "1",
+  "quote": "In a 100-request stratified head-to-head against commercial Cloud Jev , local Warden-S1 wins matched Noul AUROC ( 0.9933 vs. 0.9449 ), accuracy ( 96.1% vs. 84.9% )"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The backbone is Qwen3.5-0.8B with the vision tower and multi-token prediction heads removed, with exact logit parity on text inputs.",
+   "page": "1",
+   "quote": "built by surgically stripping the vision tower and multi-token prediction heads from Qwen3.5-0.8B (exact 0.000000 logit parity)"
+  },
+  {
+   "claim": "Removing counterfactual contrast training lowers Choice F1 from 0.8726 to 0.6174 and Locus Top-1 from 0.9297 to 0.6265.",
+   "page": "3",
+   "quote": "counterfactual contrast drops Choice F1 from 0.8726 to"
+  },
+  {
+   "claim": "Noul AUROC stays flat across context length, from 0.9957 at 4K-16K to 0.9947 at 80K-128K.",
+   "page": "4",
+   "quote": "Stage 3.5 Warden-S1 holds flat Noul AUROC ( 0.9957 at 4K-16K to 0.9947 at 80K-128K )"
+  },
+  {
+   "claim": "Cloud Jev rejected 42% of 16K-48K and all 50K-128K payloads, while the local model accepted all 100 requests up to 117,899 tokens.",
+   "page": "5",
+   "quote": "Cloud Jev rejects 42% of 16K-48K and 100% of 50K-128K payloads ( HTTP 400 ), while local Warden-S1 accepts 100/100 up to 117,899 tokens."
+  },
+  {
+   "claim": "On the short (<4K) pi-warden slice (n = 28), Warden-S1 Noul AUROC (0.6872) remains below Cloud Jev (0.7718).",
+   "page": "5",
+   "quote": "narrowing the gap to Cloud Jev ( 0.7718 )"
+  },
+  {
+   "claim": "On matched requests Cloud Jev is slightly ahead on the choice head (accuracy 88.6% vs 84.3%, F1 0.800 vs 0.780).",
+   "page": "5",
+   "quote": "Choice Acc / F1                   84.3% / 0.780   88.6% / 0.800"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Short static rule evaluation (41.9% recall at 0.5 on unseen pi-warden rules) still trails frontier cloud models.",
+   "page": "6",
+   "quote": "unseen pi-warden rules) still trails frontier cloud models on"
+  },
+  {
+   "text": "A single cold prefill at 128K on laptop Metal takes 152.4 s; it is amortized only by incremental caching.",
+   "page": "6",
+   "quote": "Cold prefills at 128K on laptop Metal ( 152.4 s"
+  },
+  {
+   "text": "All training and benchmark trajectories are synthesized, not real agent sessions.",
+   "page": "6",
+   "quote": "trajectories are synthesized from permissively licensed repos"
+  }
+ ],
+ "failure_modes_found": [
+  "weak transfer to short (<4K) out-of-distribution rule checks (rules-bench recall 41.9% at 0.5)",
+  "large drop in choice and locus accuracy without counterfactual training",
+  "cloud baseline context ceiling (~33K tokens) causing HTTP 400 rejections",
+  "cloud baseline abstention overconfidence (100% on abstention probes)",
+  "miscalibration of zero-shot small LLMs (ECE 0.3451 for Qwen3.5-0.8B)"
+ ],
+ "notes_for_review": "A single-author Zenodo preprint (no affiliation, not peer reviewed) that builds a 752M multi-head decision model on a stripped Qwen3.5-0.8B and compares it with the closed Cloud Jev API; it is one of few sources that reports calibration, abstention, latency and cost together. The main comparison is on the author's own synthetic benchmark, where Warden-S1 is trained in-distribution, and the matched set (n = 66) contains only requests under Jev's ~33K limit; on short out-of-distribution cases and on the choice head Jev is equal or better, so the outcome is mixed rather than a clean win. Table 2 mixes evaluation slices (Stage 3.5 models on a 64-state/1,032-probe slice, baselines and ablation on the full 648-state split, ONNX on a 36-state slice), there are no confidence intervals or repeated runs, and the open release of weights and benchmark is announced but no link is given. Speed versus cost: local inference costs $0.00 vs $0.0276 for 100 Jev calls, but no matched latency comparison with Jev is reported."
+}

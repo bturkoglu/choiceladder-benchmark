@@ -1,0 +1,18 @@
+{
+ "key": "zenodo_23075656",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "guardrail_filter"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "ToxicChat"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

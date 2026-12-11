@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2611.30196",
+ "title": "Laya-IsoToken: Day-One Clinical Codebook Switching via Closed-Form Operator Compilation",
+ "authors": [
+  "Zeqiang Wang"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Laya-IsoToken (own model; Qwen3-Embedding-0.6B / pplx-embed-v1-0.6B / Qwen3-Embedding-4B frozen codebook vectorizers)",
+   "access": "own",
+   "params": "unknown (22-layer mmBERT-base reader; 0 trainable per-code label parameters)",
+   "base_model": "mmBERT-base (convaiinnovations/laya-multilingual)"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "clinical (ICD-9/ICD-10/MS-DRG medical coding, multilingual: Spanish, Greek, Chinese)",
+ "tasks_benchmarks": [
+  "MIMIC-IV ICD-9 locked test (Edin et al. 6,150-code split, n=32,804)",
+  "MIMIC-IV ICD-10 patient-disjoint locked test (n=13,783, 26,085 codes)",
+  "MIMIC-IV MS-DRG locked test (n=11,869, 1,581 labels)",
+  "CLEF 2020 CodiEsp Spanish gold test (n=250)",
+  "BioASQ ElCardioCC Greek (non-test train cohort, n=2,500)",
+  "CBLUE CHIP-CDN Chinese (dev cohort, n=2,000)",
+  "Full-note System-1 to System-2 cascade on MIMIC-IV ICD-10 (Gemma-4-31B-it n=1,000; Qwen3.5-9B n=300)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With zero target training notes, Laya-IsoToken reaches 32.20% Micro F1 (50.82% on 3-character categories) on MIMIC-IV ICD-10, +5.36 points over the best trained crosswalk baseline; a Gemma-4-31B verifier cascade lifts this to 40.55%.",
+  "page": "4",
+  "quote": "three-seed Laya-IsoToken reaches 32.20 ± 0.26% overall Micro F1 and 50.82 ± 0.37% on 3-character clinical diagnosis categories."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On the in-domain ICD-9 benchmark the zero-label-parameter model ties the published supervised PLM-ICD on Micro F1.",
+   "page": "3",
+   "quote": "Laya-IsoToken matches published RoBERTa-PM PLM-ICD in Micro F1 (62.60 ± 0.06% with the bidirectional pplx vectorizer; 62.36 ± 0.10% with causal Qwen3)"
+  },
+  {
+   "claim": "On ICD-10 with zero target notes the model beats official CMS GEMs crosswalks after span deduplication.",
+   "page": "4",
+   "quote": "zero-crosswalk Laya-IsoToken wins overall by +3.53 points (p < 0.001)."
+  },
+  {
+   "claim": "The fast encoder alone is slightly more accurate than a standalone 31B generative LLM, much faster, and produces no invalid codes.",
+   "page": "7",
+   "quote": "System-1 Laya-IsoToken alone (32.40% Micro F1) already surpasses standalone zero-shot Gemma-4-31B-it (30.93% Micro F1, p = 0.007) while running 1,190× faster and avoiding the standalone LLM’s 16.0% hallucinated/non-existent code rate."
+  },
+  {
+   "claim": "Feeding the encoder's shortlist and evidence spans to Gemma-4-31B raises ICD-10 Micro F1 to 40.55% with no invalid codes.",
+   "page": "7",
+   "quote": "zero-training coding jumps to 40.55% Micro F1, 56.96% 3-character clinical category F1, and 7.50% PCS procedure F1 (2.8× System-1 alone) with 0.0% invalid codes."
+  },
+  {
+   "claim": "A standalone 9B generative LLM mostly fails on the large catalog; grounding it with the encoder removes invalid codes.",
+   "page": "8",
+   "quote": "Standalone Qwen3.5-9B collapses on the 26,085-code catalog (12.48% Micro F1, 70.3% invalid codes); System-1 grounding eliminates all hallucinations and lifts performance 2.5× to 31.82% under confidence-anchored verification (p ≥ 0.50)."
+  },
+  {
+   "claim": "When inputs share verbatim strings with catalog titles (Chinese, Spanish), plain BM25 beats the neural span reader.",
+   "page": "5",
+   "quote": "lexical matching outperforms English-trained span representations"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Zero-training coding remains well below fully supervised target-schema models.",
+   "page": "9",
+   "quote": "day-one zero-training coding remains below fully supervised models trained on tens of thousands of target-labeled records (58.5% frequent-code F1 [3])"
+  },
+  {
+   "text": "Many false positives come from negated mentions the fast reader cannot handle.",
+   "page": "9",
+   "quote": "10.3% of System-1 false positives arise inside local clinical negation windows"
+  },
+  {
+   "text": "English-only fine-tuning causes cross-lingual drift.",
+   "page": "9",
+   "quote": "fine-tuning transformer layers solely on English discharge summaries introduces mild cross-lingual drift on non-English notes"
+  }
+ ],
+ "failure_modes_found": [
+  "negation scope errors (ruled-out diagnoses coded as present)",
+  "very weak on 7-character ICD-10-PCS procedure codes, injury/trauma and obstetrics chapters",
+  "loses to BM25 on verbatim short-phrase inputs (Chinese CHIP-CDN 1.11% vs 35.62%; Spanish CodiEsp 5.44% vs 12.76%)",
+  "low exact MS-DRG Top-1 accuracy (6.36%) because severity tiers depend on structured data",
+  "unlocked label embeddings erode non-English transfer and calibration",
+  "compilation operators raise ICD-10 F1 but worsen Active ECE (0.0537 to 0.1341)",
+  "standalone generative LLMs hallucinate invalid codes (16.0% for 31B, 70.3% for 9B)"
+ ],
+ "notes_for_review": "An encoder-based clinical coder (built on the Laya multilingual mmBERT-base) that scores every code in one pass against frozen label embeddings, so new codebooks can be swapped in without retraining; it is a non-generative decision model compared directly with generative Gemma-4-31B and Qwen3.5-9B and used as a front-end for them. Evaluation is extensive (locked test splits, patient-disjoint cohorts, 3 seeds, clustered bootstrap, code released), but it is a single-author, non-peer-reviewed preprint, the LLM cascade uses one seed and greedy decoding, CodiEsp has only 250 test documents, and LLM pretraining contamination of MIMIC is not discussed. Some reported numbers do not line up: in Table S6 several 95% CIs exclude their own point estimates (e.g. +5.36 with CI [+4.39, +4.80]; +0.74 with CI [+0.84, +1.01]), explained only as 3-seed means vs seed-42 CIs, and the 32% calibration gain is in-domain while compiled ICD-10 ECE gets worse."
+}

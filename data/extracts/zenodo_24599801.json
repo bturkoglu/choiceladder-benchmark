@@ -1,0 +1,96 @@
+{
+ "key": "zenodo_24599801",
+ "title": "Diagnostic Accuracy and Cost of Keyword, Decision Model, and Large Language Model Classifiers for Identifying Imaging AI Trials: A Preregistered Validation Study — data and code",
+ "authors": [],
+ "date": "2026-11-27",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decisions",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "clinical (clinical-trial registry classification, radiological imaging AI trials)",
+ "tasks_benchmarks": [
+  "identifying radiological imaging AI trials in ClinicalTrials.gov (registry frozen 2026-11-18)",
+  "post-hoc N2 extension"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No accuracy or cost numbers are given in this record; it only describes a preregistered validation of a keyword dictionary, one generative LLM and two decision models against a human reference standard.",
+  "page": "abstract",
+  "quote": "a preregistered diagnostic accuracy study validating a keyword dictionary, a generative large language model (Gemini 4 Carbon), and two non-generative decision models (Jev, Gemini Decisions)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The classifiers are validated against a human reference standard for identifying radiological imaging AI trials in a frozen ClinicalTrials.gov snapshot.",
+   "page": "abstract",
+   "quote": "against a human reference standard for identifying radiological imaging AI trials in ClinicalTrials.gov (frozen 2026-11-18)"
+  },
+  {
+   "claim": "The deposit releases analysis code, frozen prompts and question schemas, both raters' pre-consensus labels, record-level classifier outputs and landscape probabilities.",
+   "page": "abstract",
+   "quote": "Analysis code, frozen prompts and question schemas, adjudication labels (including both raters' pre-consensus labels), record-level classifier outputs, and landscape probabilities"
+  },
+  {
+   "claim": "A sealed holdout sample is kept, and its record identifiers are withheld from the deposit.",
+   "page": "abstract",
+   "quote": "Record identifiers of the sealed holdout sample are excluded."
+  },
+  {
+   "claim": "The study is preregistered on OSF.",
+   "page": "abstract",
+   "quote": "Preregistration: OSF, DOI 10.17605/OSF.IO/AQ8NT."
+  },
+  {
+   "claim": "The deposit also covers an analysis extension that was added after preregistration.",
+   "page": "abstract",
+   "quote": "including the post-hoc N2 extension"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Repository record (data and code) for a preregistered diagnostic accuracy study that pits a keyword dictionary, a generative LLM (Gemini 4 Carbon) and two non-generative decision models (Jev, Gemini Decisions) against a dual-rater human reference on ClinicalTrials.gov records; the record states no results, so it cannot support any performance claim until the paper itself is read. Design hygiene looks strong on paper (OSF preregistration, frozen prompts, sealed holdout, pre-consensus labels released), but the N2 extension is post-hoc and should be kept apart from the preregistered analysis. Authors, vendor affiliation, readout method and model access are not given in the record; note that the LLM arm and one decision-model arm come from the same vendor family (Gemini)."
+}

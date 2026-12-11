@@ -1,0 +1,87 @@
+{
+ "key": "zenodo_23186873",
+ "title": "kfchow-llm-value-router: Jev-driven per-turn model routing for Hermes Agent, resolved from the KFChow AI Lab value leaderboard",
+ "authors": [],
+ "date": "2026-10-06",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating (per-turn LLM model routing)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the record describes middleware that labels each agent turn once as routine or strategic and routes it across a 4-tier model ladder.",
+  "page": "abstract",
+  "quote": "classifies each turn once (routine vs strategic) and routes it down a 4-tier ladder"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Each Hermes Agent turn is classified once as routine or strategic and routed to one of four tiers.",
+   "page": "abstract",
+   "quote": "classifies each turn once (routine vs strategic) and routes it down a 4-tier ladder"
+  },
+  {
+   "claim": "Escalation to the premium tier is checked against available credit and fails closed.",
+   "page": "abstract",
+   "quote": "escalate to premium (credit-probed, fail-closed)"
+  },
+  {
+   "claim": "The router as a whole fails open and is rolled out in shadow mode by default.",
+   "page": "abstract",
+   "quote": "a fail-open contract, shadow-by-default rollout"
+  },
+  {
+   "claim": "Per-provider model tiers come from a live value leaderboard feed instead of fixed model identifiers.",
+   "page": "abstract",
+   "quote": "per-provider rungs derived from a live value leaderboard feed rather than hardcoded model ids"
+  },
+  {
+   "claim": "Routing stays within the default model's provider and never rewrites a turn onto the model it already uses.",
+   "page": "abstract",
+   "quote": "a turn is never rewritten onto the model it is already on"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "A software record (Zenodo) that uses Jev as a per-turn routine-vs-strategic gate for cost-aware model routing in an agent framework. The abstract reports no evaluation, no accuracy or cost numbers, and no baselines, so it is evidence of deployment use only, not of performance. Authors, Jev version, and how Jev is accessed are not stated in the text given."
+}

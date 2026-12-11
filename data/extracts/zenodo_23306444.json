@@ -1,0 +1,102 @@
+{
+ "key": "zenodo_23306444",
+ "title": "Sealed Judge Enumeration Exhibit",
+ "authors": [],
+ "date": "2026-10-11",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "optimization (linear programming vertex selection)",
+ "tasks_benchmarks": [
+  "120 frozen, seeded 3-variable linear programs; pick the feasible argmax vertex from a 5-item menu (4 feasible vertices + 1 infeasible super-optimal decoy), stratified by optimality gap into S1/S2/S3 (n=40 each)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "Under the sealed reading criterion, both-call agreement was 40/40 in every stratum (Wilson 95% CI 0.912-1.000), S1 vs S3 Fisher p = 1.0, and decoy selection 0/240.",
+  "page": "abstract",
+  "quote": "Headline results under the sealed reading criterion: per-stratum both-call agreement 40/40 in each stratum (Wilson 95% CI [0.912, 1.000]); pre-specified S1 vs S3 Fisher exact two-sided p = 1.0; prune failures (decoy selection) 0/240"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The task hides objective values from the judge and adds one infeasible super-optimal decoy per menu; the correct answer is the feasible argmax.",
+   "page": "abstract",
+   "quote": "Each menu contains exactly 4 feasible vertices plus 1 infeasible super-optimal decoy, and the judge-facing state carries no objective values; the correct answer is the feasible argmax."
+  },
+  {
+   "claim": "The problem set, reading criterion and endpoints were committed publicly before any judge call.",
+   "page": "abstract",
+   "quote": "the sealed reading criterion, and the endpoints were committed to a public repository before any judge call (preregistration-v2.0.md, commit bf95cf3)"
+  },
+  {
+   "claim": "Answers did not change across a second pass with permuted option order, and no position bias was observed.",
+   "page": "abstract",
+   "quote": "per-problem disagreement across passes 0/120; Brier score 0.0251; ECE (5 equal-width bins) 0.1366; position-bias check shows agreement 1.000 at every menu position"
+  },
+  {
+   "claim": "The model version was pinned but temperature could not be controlled; all 240 calls were logged with no fallbacks.",
+   "page": "abstract",
+   "quote": "Model jev-1.13.0 pinned (no temperature control exposed; provider defaults apply); 240 verbatim request/response records, 0 fallback envelopes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results hit a ceiling, so they do not show that strata are equally difficult.",
+   "page": "abstract",
+   "quote": "the observed ceiling is reported as such, not as evidence of equal stratum difficulty."
+  },
+  {
+   "text": "One protocol deviation before merge: 120 smoke-test responses were deleted unexamined.",
+   "page": "abstract",
+   "quote": "One disclosed pre-merge deviation (120 smoke responses deleted unexamined) does not affect this run, which was fully naive."
+  },
+  {
+   "text": "The protocol author maintains the judge tool being tested; findings are limited to this exhibit.",
+   "page": "abstract",
+   "quote": "The protocol author maintains the judge tool under test; findings are about this exhibit, not any product."
+  }
+ ],
+ "failure_modes_found": [
+  "ceiling effect (no discrimination between difficulty strata)"
+ ],
+ "notes_for_review": "A small, preregistered, well-logged test of one decision model (Jev 1.13.0) on 120 synthetic 3-variable LP vertex-selection problems, with an option-order permutation pass and a decoy. Results are at ceiling (40/40 per stratum, 0/240 decoy picks), so the test does not separate difficulty levels; ECE of 0.1366 is reported next to near-perfect agreement, and the abstract does not explain that gap. There is no comparison against generative LLMs or other decision models, the exact enumerator serves as the oracle, and the author maintains the tool under test. It is a Zenodo dataset and not peer reviewed; the abstract does not fully define 'both-call agreement' relative to the oracle."
+}

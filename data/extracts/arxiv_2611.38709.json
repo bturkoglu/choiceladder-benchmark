@@ -1,0 +1,149 @@
+{
+ "key": "arxiv_2611.38709",
+ "title": "Fast Decisions, Hidden Risks: Measuring the Security Portrait of System One Model Applications from Jev and Beyond",
+ "authors": [
+  "Bo Li",
+  "Yue Yang",
+  "Xin Zheng",
+  "David Lemphers",
+  "Shirui Pan",
+  "Xingliang Yuan",
+  "Yujin Huang"
+ ],
+ "date": "2026-11-28",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef / Clef-flash (Cloudflare)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna / OpenAI Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Other System One models used as GitHub search keywords (27 in total, e.g. Kev, Laya, Elephant-1, Gemini Decision 1, Decision 1.0, Microsoft-Decision-1)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "safety (security of applications that use decision models for agents/tool gating, routing, content screening)",
+ "tasks_benchmarks": [
+  "1359 vulnerabilities from 523 GitHub repositories integrating System One models (GitHub Advisory Database + GitHub Issues, 15 Sep - 26 Nov 2026)",
+  "manual coding into 17 vulnerability types, 34 root causes across 5 workflow stages, 6 mitigation classes"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Of 1359 vulnerabilities in 523 decision-model applications, 276 (20.3%) have High impact in at least one dimension, and 468 (34.4%) lack an effective resolution.",
+  "page": "10",
+  "quote": "468 of the 1359 vulnerabilities (34.4%) lack an effective resolution."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study classifies the collected vulnerabilities into 17 types and 34 root causes across five workflow stages.",
+   "page": "1",
+   "quote": "identify 17 vulnerability types and 34 distinct root causes across five"
+  },
+  {
+   "claim": "About one fifth of the vulnerabilities have High impact in at least one of confidentiality, integrity or availability.",
+   "page": "6",
+   "quote": "at least one Low but no High impact, whereas 276 (20.3%) have High"
+  },
+  {
+   "claim": "Unsafe continuation when the model call fails (fail-open handling) is the dominant root cause in the routing and escalation stage.",
+   "page": "8",
+   "quote": "or unavailability, with 77 cases (91.7% of R4). These mechanisms"
+  },
+  {
+   "claim": "Developers start mitigation for most reported vulnerabilities, and about 69% of mitigated ones have the reported exploitation path blocked.",
+   "page": "10",
+   "quote": "Of those receiving mitigation, 755 (69.3%) have their"
+  },
+  {
+   "claim": "Applications that use decision models as security controls account for a large share of vulnerabilities that stay exploitable after mitigation, because developers trade security against false rejections.",
+   "page": "10",
+   "quote": "models as security controls, which account for 90 of the 198 vulner-"
+  },
+  {
+   "claim": "The authors conclude that correct model judgments are not enough for secure application behaviour.",
+   "page": "12",
+   "quote": "model judgments alone do not ensure secure application behav-"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No CVE records were found, probably because the ecosystem is too new for formal disclosure.",
+   "page": "3",
+   "quote": "the limited time for formal vulnerability disclosure at this early"
+  },
+  {
+   "text": "Impact ratings are given instead of CVSS scores because reports do not document exploitation conditions consistently.",
+   "page": "4",
+   "quote": "rather than CVSS scores as the available reports do not consistently"
+  },
+  {
+   "text": "Some mitigations depend on production configurations that cannot be checked from the repository.",
+   "page": "9",
+   "quote": "pend on production configurations that cannot be verified from"
+  }
+ ],
+ "failure_modes_found": [
+  "fail-open handling when the model call errors or is unavailable",
+  "sensitive data and credentials sent to model providers (incomplete redaction)",
+  "request redirected to an unauthorized recipient",
+  "application misinterprets the meaning of a returned choice (lock/unlock inversion)",
+  "deterministic pre-checks approve commands before model evaluation (prefix-match bypass)",
+  "approval reuse without revalidation",
+  "confidence in a NOT_SUPPORTED verdict read as support",
+  "shared SDK defaults (e.g. low risk score on failure) propagating across applications"
+ ],
+ "notes_for_review": "This is the first large measurement study of security weaknesses in applications built on decision models; it does not measure model accuracy and has no baselines. The evidence is a single manual coding of 1359 GitHub-reported issues collected over about ten weeks, with no inter-rater agreement, statistics or released dataset reported. Its main point for the survey is that most failures come from the integration code around the model (context building, error handling, enforcement), not from the model's judgment itself."
+}

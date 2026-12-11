@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.28635",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "Video-MME",
+  "MLVU",
+  "LongVideoBench",
+  "LVBench",
+  "CG-Bench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

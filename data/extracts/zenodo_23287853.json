@@ -1,0 +1,73 @@
+{
+ "key": "zenodo_23287853",
+ "title": "JEV AND THE GEOMETRY OF LLM NETWORKS Mapping Distributed Reasoning Architectures.",
+ "authors": [],
+ "date": "2026-10-10",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": false,
+ "doc_type": "theory",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the text describes the work as a geometric, dynamical-systems framing of LLM internals.",
+  "page": "abstract",
+  "quote": "Overall it’s a coherent, visually ambitious framing of LLM internals as geometric dynamical systems."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work frames LLM internals as geometric dynamical systems.",
+   "page": "abstract",
+   "quote": "Overall it’s a coherent, visually ambitious framing of LLM internals as geometric dynamical systems."
+  },
+  {
+   "claim": "Hallucination is described in terms of attractor basins.",
+   "page": "abstract",
+   "quote": "The attractor-basin language for hallucination"
+  },
+  {
+   "claim": "Tool use and memory are described as jumps between manifolds.",
+   "page": "abstract",
+   "quote": "the manifold-jump language for tool use and memory"
+  },
+  {
+   "claim": "Multi-agent LLM systems are described as synchronized attractors.",
+   "page": "abstract",
+   "quote": "the multi-agent synchronized-attractors idea are particularly generative"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "The available text reads like a reviewer's comment on the work rather than an author abstract, and it gives no methods, data, models or results. The word 'Jev' appears only in the title; the text does not show that it refers to the Jev decision model or that any decision model is built, used or evaluated. This is a conceptual framing piece posted on Zenodo without peer review and should be treated as out of scope unless the full text shows otherwise."
+}

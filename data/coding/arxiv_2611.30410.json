@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.30410",
+ "domain_cat": "review_screening_science",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "bias_fairness",
+  "label_or_definition_sensitivity",
+  "ordinal_or_score_collapse",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

@@ -1,0 +1,19 @@
+{
+ "key": "10.20944_preprints202610.1864.v1",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "CLINC150",
+  "MASSIVE"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

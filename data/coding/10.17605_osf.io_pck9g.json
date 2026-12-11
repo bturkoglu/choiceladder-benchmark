@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_pck9g",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

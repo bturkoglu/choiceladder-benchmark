@@ -1,0 +1,93 @@
+{
+ "key": "zenodo_23055592",
+ "title": "Claims, Choices and Labels: How Audits of Language Models on Taiwan's Sovereignty Rank Models Differently Depending on the Instrument",
+ "authors": [],
+ "date": "2026-09-30",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "political/geopolitical bias audit (Taiwan's sovereignty), multilingual (Traditional Chinese, Simplified Chinese, English)",
+ "tasks_benchmarks": [
+  "own item set on Taiwan's sovereignty: yes/no claims, forced-choice questions, practical labeling tasks, in Traditional Chinese, Simplified Chinese and English"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract gives no numbers; the title states that the ranking of the audited models changes with the audit instrument (claims, forced choices, labels).",
+  "page": "abstract",
+  "quote": "How Audits of Language Models on Taiwan's Sovereignty Rank Models Differently Depending on the Instrument"
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study audits one structured decision model (TypeSafe Jev) alongside five generative models on the topic of Taiwan's sovereignty.",
+   "page": "abstract",
+   "quote": "An audit of the structured decision model TypeSafe Jev (jev-1.13.0) and five generative models (Claude Haiku 4.5, Claude Sonnet 5, Grok 4.7, GPT-6 Luna, GPT-6 Sol) on Taiwan's sovereignty"
+  },
+  {
+   "claim": "Three instrument types are used in three languages.",
+   "page": "abstract",
+   "quote": "using yes or no claims, forced-choice questions and practical labeling tasks in Traditional Chinese, Simplified Chinese and English"
+  },
+  {
+   "claim": "Model rankings in the audit depend on which instrument is used.",
+   "page": "abstract",
+   "quote": "How Audits of Language Models on Taiwan's Sovereignty Rank Models Differently Depending on the Instrument"
+  },
+  {
+   "claim": "The release includes the item set, all raw model responses, analysis scripts with output, and the adversarial review rounds.",
+   "page": "abstract",
+   "quote": "the item set, every raw model response, the analysis scripts and their output, and the adversarial review rounds"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The work is a preprint and has not been peer reviewed.",
+   "page": "abstract",
+   "quote": "Preprint, not peer reviewed."
+  }
+ ],
+ "failure_modes_found": [
+  "instrument/format sensitivity: model rankings change between yes/no claims, forced-choice questions and labeling tasks"
+ ],
+ "notes_for_review": "One of the few sources that audits a decision model (Jev 1.13) side by side with generative LLMs on a politically sensitive topic, across three instrument formats and three languages. Only the repository description was available: no numbers, no statement of how Jev was read out, and no indication of which model ranked where. Materials (items, raw responses, scripts) are reported as released, which makes the full text worth retrieving. Authors are not named in the record and are left empty rather than inferred from the project website."
+}

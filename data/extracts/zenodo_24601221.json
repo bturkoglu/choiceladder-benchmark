@@ -1,0 +1,150 @@
+{
+ "key": "zenodo_24601221",
+ "title": "Decisions Without Generation: What Universal Decision Models Changed About Classification, and Where a Fine-Tuned 4B Model Still Wins",
+ "authors": [
+  "Sai Vamshi Atukuri"
+ ],
+ "date": "2026-11-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe jev-1.13 via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own model: Qwen3.5-4B with LoRA + linear heads / [CLS] option scorer / LM answer slots (Arms 2a, 2b, 3)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Qwen3.5-4B zero-shot logprob readout and frozen-backbone linear head (Arms 1, 2a-frozen)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (browser-step selection, tool selection, agent-trajectory judging), content moderation, intent routing, fact verification, general (reading, knowledge)",
+ "tasks_benchmarks": [
+  "banking77",
+  "CLINC150 plus (with out-of-scope)",
+  "MASSIVE en-US",
+  "MetaTool",
+  "BoolQ",
+  "ANLI R1-R3",
+  "SST-5",
+  "WildGuardMix",
+  "xLAM (train) / BFCL v3 (cal/test)",
+  "Mind2Web (cross-task, cross-website, cross-domain)",
+  "AgentRewardBench",
+  "MMLU-Pro",
+  "VitaminC (+ no-evidence, swapped-evidence, decomposed)",
+  "ObscureWikiQA (own; closed-book and open-book)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With a few thousand labels, a LoRA-tuned Qwen3.5-4B matched or beat Jev on every agentic decision measured, at 55-85 ms per decision versus about 250 ms for the API and $1-9 versus $10-144 per million decisions; Jev was the strongest zero-label model.",
+  "page": "1",
+  "quote": "a fine-tuned 4B model matches or beats the universal model on every agentic decision we measured, at 55–85 ms per decision against roughly 250 ms for the API"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The amount of fine-tuning matters, not the head design: the three LoRA arms are within 0.8 points of each other on fixed-catalogue classification.",
+   "page": "9",
+   "quote": "Training is the lever and the head is not: the three LoRA arms sit within 0.8 points of each other and all beat the strong embedding floor"
+  },
+  {
+   "claim": "On fixed catalogues Jev is weak and expensive: on MetaTool it sends 3,422 tokens and scores 51.6% while a LoRA head sends 60 tokens and scores 83.7%.",
+   "page": "10",
+   "quote": "with 180 bare tool names serialised into every request, Jev sends 3,422 tokens per decision and answers 51.6 %, while a LoRA head holding the catalogue in its parameters sends 60 tokens and answers 83.7 %."
+  },
+  {
+   "claim": "Without labels Jev beats the same-interface zero-shot 4B everywhere except fixed catalogues; LoRA overtakes Jev on VitaminC only from about 1,000 labels.",
+   "page": "12",
+   "quote": "Jev beat our same-interface zero-shot 4B on every task except the fixed catalogues"
+  },
+  {
+   "claim": "When evidence is removed, Jev answers 'not enough information' 78% of the time, whereas the 10k-label LoRA model guesses with confidence.",
+   "page": "13",
+   "quote": "When the evidence is absent, Jev escalates (“not enough information”) 78 % of the time."
+  },
+  {
+   "claim": "Jev's 19-point MMLU-Pro lead disappears on the uncontaminated ObscureWikiQA probe (48.6% vs 45.5% closed-book, within the CI).",
+   "page": "15",
+   "quote": "Its MMLU-Pro number therefore reflects that benchmark, not a general knowledge advantage over small open models."
+  },
+  {
+   "claim": "Decomposing the VitaminC decision into three boolean sub-questions recombined by fixed rules did not help any model.",
+   "page": "14",
+   "quote": "no model gains from recombining them; when the decomposition is close to a relabelling of the original question it adds noise"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single seed on the agentic sets and on every LoRA point of the label-efficiency curve.",
+   "page": "24",
+   "quote": "Single seed on the agentic sets and on every LoRA point of the label curve"
+  },
+  {
+   "text": "Jev is non-deterministic and every Jev number comes from one draw.",
+   "page": "24",
+   "quote": "Jev is non-deterministic (2 of 987 identical answers on re-query) and every Jev number is one draw."
+  },
+  {
+   "text": "Jev received only bare option strings as criteria; richer criteria or tool descriptions might help it, especially on MetaTool.",
+   "page": "24",
+   "quote": "Jev’s criteria were the bare option strings, which is the information our arms received, but richer criteria and tool descriptions might help it, particularly on MetaTool."
+  }
+ ],
+ "failure_modes_found": [
+  "prompt-wording sensitivity of zero-shot logprob readout (one system line drops banking77 calibration-split accuracy from 63% to 21%; CLINC test to 14.4%)",
+  "fine-tuned model learns claim-only priors and does not abstain when evidence is missing (NEI on 5% of evidence-removed rows)",
+  "universal model weak on fixed catalogues and on 'none' detection (MetaTool 51.6%, none-recall 0.13)",
+  "over-confidence under source shift (xLAM-trained tool model on BFCL needed temperature ~2.7)",
+  "temperature scaling made zero-shot readout test ECE worse on banking77 and MetaTool",
+  "short LoRA runs collapse to chance below ~1,000 labels (200 labels -> 49.8% on VitaminC)",
+  "benchmark contamination suspicion on MMLU-Pro",
+  "ECE artefact from flooring rounded API probabilities (CLINC raw ECE 0.36 corrected to 0.014)",
+  "no model beats majority class on rare side-effect labels (6% positive)",
+  "unmerged LoRA adapter adds ~60 ms latency; static batching throughput collapses beyond 16 clients"
+ ],
+ "notes_for_review": "Single-author, independent, non-peer-reviewed Zenodo preprint comparing Jev against four one-pass designs on Qwen3.5-4B, an embedding floor, and a zero-shot logprob readout on 16 datasets, with all systems scored on the same rows and temperature fitted on a shared calibration split; it also builds its own contamination-resistant knowledge probe. Evidence is broad but mostly single-seed with single Jev draws, Jev received only bare option strings, and ObscureWikiQA is model-generated and model-verified. Results are genuinely mixed: tuned 4B wins with labels on accuracy, latency and cost, while Jev wins zero-label, escalates better and is better calibrated as shipped. Only the month (November 2026) is given, so the day in 'date' is a placeholder; the paper's arms span several readouts (heads, [CLS] scorer, LM slot logits, API black box), hence readout 'other'."
+}

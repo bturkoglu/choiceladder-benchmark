@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2611.30157",
+ "title": "UUBench: Understanding the Unspoken toward Full-Duplex Multimodal Interaction",
+ "authors": [
+  "Ye Pan",
+  "Chenfei Liao",
+  "Bin Ren",
+  "Hanqian Li",
+  "Haocong He",
+  "Jialei Chen",
+  "Jinlin He",
+  "Kunyu Peng",
+  "Mengyu Jin",
+  "Shijie Li",
+  "Wenqian Cui",
+  "Yuanqi Yao",
+  "Yuqian Fu",
+  "Kailong Ruan",
+  "Yuan Gao",
+  "Wei Wang",
+  "Xuming Hu",
+  "Irwin King",
+  "Nicu Sebe",
+  "Xu Zheng"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score"
+ ],
+ "domain": "multimodal digital-human / avatar response evaluation (decision model used as automated judge)",
+ "tasks_benchmarks": [
+  "UUBench (216 user clips curated from TalkVerse, TalkCuts, TalkVid, SpeakerVid-5M; 9 digital human systems; 1,944 responses)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Scored by Jev, all nine avatar systems had positive overall audiovisual quality (Q = 1.01 to 2.03) but negative mean scores on all four visual-cue dimensions (-0.35 to -0.02).",
+  "page": "14",
+  "quote": "All nine systems received positive overall audiovisual quality scores (Q = 1.01 to 2.03)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Every outcome and primitive score in the benchmark is produced by the Jev 1.14.0 decision model on a seven-point -3 to +3 scale, one target per request.",
+   "page": "13",
+   "quote": "returns the final rating from jev-1.14.0 on the [−3, +3] scale."
+  },
+  {
+   "claim": "The leaderboard ranks nine avatar systems by Jev-derived intent fulfillment S and outcome quality Q on 216 shared inputs.",
+   "page": "2",
+   "quote": "The leaderboard ranks nine systems by evidence-weighted intent fulfillment S and outcome quality Q on 216 shared inputs."
+  },
+  {
+   "claim": "Speech received higher human-likeness ratings than visible behavior for all nine systems.",
+   "page": "14",
+   "quote": "Across all nine systems, speech received higher human-likeness ratings than visible behavior."
+  },
+  {
+   "claim": "Most systems scored positively on addressing the purpose of an utterance (speech function).",
+   "page": "15",
+   "quote": "Eight of the nine systems had positive means for speech function (A3)"
+  },
+  {
+   "claim": "Higher API spend by the avatar systems did not consistently give better replies.",
+   "page": "17",
+   "quote": "Higher API expenditure did not consistently correspond to better replies among the closed-source systems."
+  },
+  {
+   "claim": "A generative VLM (Qwen3-VL-32B) was used only for initial clip screening before human review.",
+   "page": "7",
+   "quote": "Qwen3-VL-32B-Instruct (Bai et al., 2025) rated five aspects of each clip."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev judge and the evidence weighting have not been validated against independent human ratings.",
+   "page": "18",
+   "quote": "The automated judge Jev and the evidence-weighting mechanism have not yet been systematically validated against independent human ratings."
+  },
+  {
+   "text": "Small evaluation set of 216 clips with limited coverage.",
+   "page": "18",
+   "quote": "The current evaluation set comprises 216 user clips, with limited scale and coverage of communicative intents, interaction contexts, and multimodal cues."
+  },
+  {
+   "text": "No ablations isolating observation types or the weighting scheme.",
+   "page": "18",
+   "quote": "The current study also lacks systematic ablations that isolate the"
+  }
+ ],
+ "failure_modes_found": [
+  "evaluated avatar systems miss needs conveyed by facial behavior, gaze, head movements and gestures (negative means on all visual primitives)",
+  "judge (Jev) agreement with humans not quantified",
+  "quality and intent-fulfillment rankings disagree across systems"
+ ],
+ "notes_for_review": "This is a benchmark paper for digital-human replies, not a study of decision models; Jev 1.14.0 is used as the closed-API automated scorer for all 19 reported values per system, fed with text observations produced by Qwen models. Jev itself is not compared with any baseline (generative LLM judge, humans, or other scorer) and the authors state it is unvalidated against human ratings, so the paper is evidence of adoption of a decision model as a judge, not of its accuracy. Latency and cost figures refer to the avatar systems, not to Jev. It is a v0.1 work-in-progress preprint with no released code or data and a single scoring run."
+}

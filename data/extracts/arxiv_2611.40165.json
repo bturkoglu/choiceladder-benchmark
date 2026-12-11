@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2611.40165",
+ "title": "ArtiFix: Localizing and Repairing Artifacts in AI-Generated Videos",
+ "authors": [
+  "Henry Kam",
+  "Jenna Kang",
+  "Niall L. Williams",
+  "Sai Qian Zhang",
+  "Qi Sun"
+ ],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Video Jev (Retina)",
+   "access": "open_weights",
+   "params": "unknown (Fig. 2 places the label Qwen3-Omni-30B next to Video JEV)",
+   "base_model": "unclear (Fig. 2 label suggests Qwen3-Omni-30B; not stated in text)"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question",
+  "score",
+  "ranking"
+ ],
+ "domain": "AI-generated video quality / artifact repair (ranking candidates to build preference pairs for Diffusion-DPO)",
+ "tasks_benchmarks": [
+  "BrokenVideos (103 held-out test clips)",
+  "580-clip example pool (Wan2.2, Wan2.1, CogVideoX generations + 60 BrokenVideos clips)",
+  "300 held-out real DeeptraceReward clips (false positives)",
+  "perceptual study: 11 observers, 10 clips, 1,100 ratings",
+  "blind 2AFC follow-up: 6 observers, 30 clips"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single seed for main results; 3 seeds in supplement (Tab. 4)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Preference tuning on pairs ranked by Video Jev raised the observer fixing rating from 3.32 to 3.63 (p = .039, 10 clips) with no detected loss in preservation.",
+  "page": "7",
+  "quote": "clips (3.63 against 3.32, p = .039). Preservation shows no"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Video Jev is used as a ranker that answers yes/no questions (AI-generated? visual artifacts?) with probabilities; the score is the product of the two 'no' probabilities.",
+   "page": "4",
+   "quote": "video model that answers yes-or-no questions about a video"
+  },
+  {
+   "claim": "As a whole-video score, Video Jev (like the VLM judge) favors full regeneration and is not reliable for comparing methods, though observers rate regeneration lowest.",
+   "page": "6",
+   "quote": "the VLM judge and Video Jev rate regeneration as the cleanest,"
+  },
+  {
+   "claim": "Within candidates of the same local repair, picking the best of four seeds by Jev score lowers the judge severity change from +0.41 (random seed) to 0.00, at four times the cost.",
+   "page": "7",
+   "quote": "samples by Jev score reaches a lower judge ∆ (0.00, against"
+  },
+  {
+   "claim": "A reward built from CLIP similarity plus the localizer's residual artifact estimate made tuned repairs worse than no tuning, whereas Video Jev ranking improved them.",
+   "page": "18",
+   "quote": "judge rate the repairs worse (+0.68 against +0.30 without"
+  },
+  {
+   "claim": "ArtiFix was rated better than Gemini Omni 1.1 Flash on preservation on 9 of 10 study clips.",
+   "page": "7",
+   "quote": "on 9 of the 10 clips (4.36 against 3.40, p = .012)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Video Jev rates realism of the whole video, so it cannot be used to compare methods with different preservation behavior.",
+   "page": "4",
+   "quote": "not reliable for comparing methods, since a method that"
+  },
+  {
+   "text": "The perceptual study is small: ten randomly drawn clips accepted by the commercial model and eleven observers.",
+   "page": "8",
+   "quote": "without artifacts. The study used ten randomly drawn clips"
+  },
+  {
+   "text": "The localizer proposes a repair region on 12% of real videos without artifacts.",
+   "page": "8",
+   "quote": "and the localizer proposes a region on 12% of real videos"
+  }
+ ],
+ "failure_modes_found": [
+  "decision model scores favor whole-video regeneration over faithful repair (realism, not fidelity)",
+  "risk that preferred samples rewrite the region (mitigated with a CLIP-similarity filter)",
+  "VLM judge (Qwen2.5-VL-72B) tracks observer fixing ratings only moderately (rho = 0.43)"
+ ],
+ "notes_for_review": "Video Jev is not the object of study; it is used off-the-shelf as a yes/no probability ranker to build Diffusion-DPO preference pairs for a video inpainter, and is only trusted when candidates share the same unedited surroundings. Evidence for its usefulness comes from automatic judge deltas on 103 clips and a small observer study (10 clips, p = .039 for the fixing gain). The paper explicitly shows the same model misranks methods when compared across different edit scopes, which is a useful caution for decision-model-as-evaluator claims. The readout mechanism and base model of Video Jev are not described in the text."
+}

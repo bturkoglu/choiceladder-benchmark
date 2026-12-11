@@ -1,0 +1,15 @@
+{
+ "key": "10.6084_m9.figshare.34618188",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

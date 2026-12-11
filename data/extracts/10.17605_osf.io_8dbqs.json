@@ -1,0 +1,77 @@
+{
+ "key": "10.17605_osf.io_8dbqs",
+ "title": "CRD420261385959 - AI-assisted screening materials",
+ "authors": [],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev (version not stated in text)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "title/abstract screening for systematic review PROSPERO CRD420261385959 (blinded pilot of 6 November 2026)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; the record lists screening materials (criteria, prompt, model versions, Jev threshold, scripts, blinded pilot) fixed before screening, with AI used only as a safety net behind human reviewers.",
+  "page": "abstract",
+  "quote": "AI systems act only as a safety net; all inclusion decisions are made by human reviewers."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Screening materials, including the prompt, model versions and a Jev threshold, were fixed before screening for the registered systematic review.",
+   "page": "abstract",
+   "quote": "Materials fixed before screening for the systematic review PROSPERO CRD420261385959 (Amendment 1, change 11): eligibility criteria, prompt, model versions, Jev threshold, scripts, and the blinded pilot of 6 November 2026."
+  },
+  {
+   "claim": "The AI systems serve only as a safety net in screening.",
+   "page": "abstract",
+   "quote": "AI systems act only as a safety net"
+  },
+  {
+   "claim": "All inclusion decisions are made by human reviewers.",
+   "page": "abstract",
+   "quote": "all inclusion decisions are made by human reviewers."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF study-registration record for AI-assisted screening materials attached to a PROSPERO protocol amendment, not an evaluation. It names a Jev threshold, so a decision model is used, but the text gives no model version, readout, access type, pilot results or metrics. Useful only as an example of pre-registering decision-model thresholds and prompts before screening, with humans keeping final authority; it provides no performance evidence.",
+ "evidence_level": "abstract_only"
+}

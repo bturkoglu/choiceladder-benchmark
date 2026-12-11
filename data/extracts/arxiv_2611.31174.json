@@ -1,0 +1,208 @@
+{
+ "key": "arxiv_2611.31174",
+ "title": "Reducing Order Sensitivity in Decision Models",
+ "authors": [
+  "Bodong Liu",
+  "Dongyoung Go",
+  "Sofian Zalouk",
+  "Kilian Q. Weinberger"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own baseline decision model (cosine read-out head)",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B-Base"
+  },
+  {
+   "name": "own tree attention 1.7B",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B-Base"
+  },
+  {
+   "name": "own tree attention 4B",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B-Base"
+  },
+  {
+   "name": "Tacit 1.7B",
+   "access": "open_weights",
+   "params": "1.7B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Tacit 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-nano",
+   "access": "open_weights",
+   "params": "2.2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-mini",
+   "access": "open_weights",
+   "params": "4.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Intern-Decision 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jeva 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Elephant-1",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mammoth-1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev API 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (default model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "general (multiple-choice QA, intent classification, agents/web navigation)",
+ "tasks_benchmarks": [
+  "ARC-Challenge",
+  "MMLU",
+  "MMLU-Pro",
+  "BANKING77",
+  "CLINC150",
+  "MASSIVE",
+  "Mind2Web",
+  "QuALITY (latency only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "All ten tested decision models lose 13.5-64.2% of their average accuracy under the worst-case option order on hard knowledge questions; tree attention removes the drop (0.0 points) while matching the 1.7B baseline's mean accuracy (67.9 vs 67.9), or losing 1.1 points when applied without retraining.",
+  "page": "1",
+  "quote": "On challenging knowledge questions, all models we evaluate lose 13.5–64.2% of their average accuracy in the worst case"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Order sensitivity grows with the number of options; the OpenAI Decisions API's worst-case loss rises from 2.2% at 4 options to 55.8% at 151 options on CLINC150.",
+   "page": "1",
+   "quote": "the OpenAI Decisions API’s worst-case loss jumps from 2.2% to 55.8% as the number of options increases from 4 to 151."
+  },
+  {
+   "claim": "Order sensitivity compounds over multi-step web tasks; even the most robust model keeps only about half its average task success by step 5.",
+   "page": "3",
+   "quote": "Mammoth 27B, retains 88.8% of its average task success at step 1 but only 53.8% by step 5."
+  },
+  {
+   "claim": "Test-time random-permutation ensembles reduce the accuracy drop roughly in proportion to extra passes but do not remove it.",
+   "page": "6",
+   "quote": "With 2, 4, and 8 passes, the random ensemble reduces the accuracy drop from 10.4 points down to 7.0, 5.0, and 3.5 points, respectively."
+  },
+  {
+   "claim": "Post-hoc calibration does not help; PriDe applied to positions makes the drop larger.",
+   "page": "6",
+   "quote": "PriDe raises the drop to 12.5."
+  },
+  {
+   "claim": "Separate option encoding (Jeva-style) is order-invariant but costs substantial average accuracy.",
+   "page": "6",
+   "quote": "It performs 7.4 points lower than the baseline on all sets and 10.7 points lower on the OOD sets"
+  },
+  {
+   "claim": "A tree-attention model has the best or statistically tied best worst-case accuracy in each size group against released decision models.",
+   "page": "8",
+   "quote": "Tree attention, in contrast, attains the highest worst-case accuracy in each size group, or one statistically indistinguishable from it."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Controlled comparison uses one base model family and one training recipe.",
+   "page": "8",
+   "quote": "Our controlled comparison uses one base model family and one training recipe, so the size of each effect may differ for other settings."
+  },
+  {
+   "text": "Latency measured on a single GPU type, without encoding caching for separate encoding.",
+   "page": "8",
+   "quote": "Our latency measurements cover a single GPU type and do not enable the encoding caching offered by separate encoding"
+  },
+  {
+   "text": "Tree attention assumes a standard attention mask; linear or hybrid attention backbones need their own implementation.",
+   "page": "8",
+   "quote": "backbones with non-conventional attention layers, such as linear or hybrid attention, require their own implementation."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in all sequential-readout decision models, including closed APIs",
+  "order sensitivity grows with option count (e.g. Intern-Decision 4B keeps 7.5% of accuracy at K=60 on MASSIVE)",
+  "path flips compounding over multi-step web navigation",
+  "separate option encoding fails on negated questions and confuses same-domain intents",
+  "position-prior calibration (PriDe) harmful on small sets due to noisy prior",
+  "rare bf16 rounding flips in nominally order-invariant models",
+  "OpenAI Decisions API failed to answer 1.3% of questions, mostly long option lists"
+ ],
+ "notes_for_review": "Controlled comparison of eight order-sensitivity remedies on one shared 1.7B decision model, plus an audit of ten released and hosted decision models across seven public sets with Latin-square orders, 3 training seeds, paired intervals and an n-gram contamination check. Tree attention gives exact order invariance at one forward pass with no average-accuracy loss when trained, but the comparison uses one base family, and the worst-case estimate over K Latin-square orders understates the true worst case by 2-5 points (Table 9). Table 9 lists a 'Kev 9B' that is not introduced elsewhere, Mind2Web task success is very low for all models (1-14%), and hosted-API metrics are computed only on questions the API answered. No code release is stated."
+}

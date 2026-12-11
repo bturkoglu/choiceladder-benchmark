@@ -1,0 +1,29 @@
+{
+ "key": "arxiv_2611.29519",
+ "results": [
+  {
+   "model": "learned dispatcher for the Qwen3-0.6B target (Qwen3-8B source, layer-level continue/exit/stitch)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "231-item public JevBench v1.2 subset",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 71.86,
+   "page": "3",
+   "quote": "the learned dispatcher for the Qwen3-0.6B target achieves 166/231 correct answers (71.86%), compared with 163/231 (70.56%) for full Qwen3-8B inference"
+  },
+  {
+   "model": "learned dispatcher for the Qwen3-1.7B target (Qwen3-8B source, layer-level continue/exit/stitch)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "231-item public JevBench v1.2 subset",
+   "setting": "other",
+   "metric": "accuracy",
+   "value": 69.7,
+   "page": "4",
+   "quote": "gives 161/231 correct answers (69.70%), compared with 163/231 (70.56%) for full Qwen3-8B inference"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "key": "zenodo_24552592",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "input_length_or_context",
+  "miscalibration_overconfidence",
+  "ordinal_or_score_collapse",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "AG News",
+  "Amazon Reviews",
+  "Banking77",
+  "BoolQ",
+  "DBpedia-14",
+  "IMDb",
+  "MNLI",
+  "SST-5",
+  "TREC",
+  "Yelp",
+  "JEVal"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

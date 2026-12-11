@@ -1,0 +1,39 @@
+{
+ "key": "arxiv_2611.29773",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier",
+  "judge_evaluator",
+  "guardrail_filter",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "input_length_or_context",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "S1Arena-MM",
+  "MVBench",
+  "NExT-QA",
+  "TempCompass",
+  "EgoSchema",
+  "VSI-Bench",
+  "VizWiz",
+  "GQA",
+  "NaturalBench",
+  "ScienceQA",
+  "OK-VQA",
+  "A-OKVQA",
+  "MMMU",
+  "BALROG",
+  "GameWorld",
+  "VS-Bench",
+  "Full-Duplex-Bench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "better_calibration_similar_accuracy"
+}

@@ -1,0 +1,50 @@
+{
+ "key": "arxiv_2611.30162",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "MATH-500",
+  "ChartQA",
+  "MMLU-Pro",
+  "HumanEval+",
+  "IFEval",
+  "MathBench",
+  "KOR-Bench",
+  "OCRBench",
+  "FollowBench",
+  "LLMRouterBench",
+  "MMR-Bench",
+  "RobustRouteBench",
+  "SimpleQA",
+  "FinQA",
+  "MELD",
+  "RealWorldQA",
+  "CharXiv",
+  "MathVerse",
+  "BLINK",
+  "HallusionBench",
+  "HellaSwag",
+  "C-Eval",
+  "AI2D",
+  "Omni-MATH",
+  "BBEH",
+  "HLE",
+  "IFBench",
+  "AA-LCR",
+  "LongBench v2",
+  "MMMU-Pro",
+  "ChartQAPro",
+  "Design2Code",
+  "LiveCodeBench-Pro"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

@@ -1,0 +1,111 @@
+{
+ "key": "zenodo_22971412",
+ "title": "Preregistration: A bias-corrected, entropy-stratified test of whether TypeSafe AI's Jev lowers its confidence when humans disagree (ChaosNLI)",
+ "authors": [],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (natural language inference; calibration against human label disagreement)",
+ "tasks_benchmarks": [
+  "ChaosNLI (SNLI subset)",
+  "ChaosNLI (MNLI subset)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results are reported in this record; it states the preregistered primary endpoint, a bias-corrected hard-minus-easy difference in top-label ECE tested with a parametric Monte Carlo test.",
+  "page": "abstract",
+  "quote": "Primary endpoint: bias-corrected difference in top-label expected calibration error (hard minus easy), with a parametric Monte Carlo test."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study asks whether Jev's calibration error, scored against the share of 100 ChaosNLI annotators choosing its label, increases on items where annotators disagree.",
+   "page": "abstract",
+   "quote": "Question: does Jev's calibration error, scored against the share of 100 ChaosNLI annotators who chose the model's label, increase on items where annotators disagree?"
+  },
+  {
+   "claim": "The design compares 750 low-entropy items with 750 high-entropy items from ChaosNLI.",
+   "page": "abstract",
+   "quote": "750 items from the lowest quartile of annotator entropy versus 750 from the highest (equal n)"
+  },
+  {
+   "claim": "A three-way verdict rule (tracks / holds / inconclusive) was fixed in advance with numeric thresholds on corrected ΔECE.",
+   "page": "abstract",
+   "quote": "Verdict rule: \"tracks\" if corrected ΔECE ≥ 0.09 and p < 0.05; \"holds\" if ΔECE ≥ 0.09 is rejected one-sided and corrected ΔECE ≤ 0.02; otherwise \"inconclusive\"."
+  },
+  {
+   "claim": "The plan was timestamped via OpenTimestamps before the scored run began the same day.",
+   "page": "abstract",
+   "quote": "the frozen plan and its checksums were submitted to OpenTimestamps at 2026-09-25 06:29:11 UTC"
+  },
+  {
+   "claim": "The author committed to publishing results regardless of direction.",
+   "page": "abstract",
+   "quote": "Results were committed to be published regardless of direction."
+  },
+  {
+   "claim": "The study is independent of the model vendor.",
+   "page": "abstract",
+   "quote": "Independent study. Not affiliated with or endorsed by TypeSafe AI."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The record itself was deposited after data collection; precedence of the plan rests on the OpenTimestamps proofs.",
+   "page": "abstract",
+   "quote": "This record is deposited after data collection."
+  },
+  {
+   "text": "ChaosNLI sentence text is not redistributed because of its licence and must be fetched separately.",
+   "page": "abstract",
+   "quote": "ChaosNLI sentence text is not included (CC BY-NC 4.0)"
+  },
+  {
+   "text": "Code was written with AI assistance and reviewed by the author.",
+   "page": "abstract",
+   "quote": "Code was written with AI assistance (Cursor and Claude); the author reviewed the design, code changes and all hashes."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration of an independent calibration test of Jev 1.13.0 on ChaosNLI, comparing top-label ECE on low- versus high-annotator-entropy items; the record contains no results. The design is unusually well documented (frozen and binding commits, dataset hashes, Bitcoin-anchored timestamps, a fixed verdict rule), but the deposit was made after data collection and the plan went through at least 11 amendments before binding. It is useful as evidence of evaluation hygiene for decision models, not as evidence of performance; the companion results record should be looked up.",
+ "evidence_level": "abstract_only"
+}

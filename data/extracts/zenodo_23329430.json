@@ -1,0 +1,143 @@
+{
+ "key": "zenodo_23329430",
+ "title": "Metrología y transferencia del campo confidence en modelos de decisión de pesos abiertos tipo Jev",
+ "authors": [
+  "Arbués Enrique Pérez Villegas"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya (convaiinnovations/laya, base checkpoint)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large + decision head"
+  },
+  {
+   "name": "Laya typed-decisions (fine-tuned to the benchmark)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large + decision head"
+  },
+  {
+   "name": "Laya multilingual",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown (multilingual encoder)"
+  },
+  {
+   "name": "Kev-0.8B (jaredpalmer/kev-0.8b)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Qwen3.5-0.8B-Base (raw control, not trained for decisions)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "LocalLLaMA/typed-decisions (n = 2, 4, 5)",
+  "SetFit/sst5",
+  "alisawuffles/WANLI",
+  "mteb/banking77",
+  "clinc/clinc_oos (plus, clinc150)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Porting a confidence threshold unchanged between definitions gives a mean absolute coverage error of 0.2337 versus 0.0021 when the closed-form map is used (312 tie-free cells, raw level, q = 0.80), roughly 100 times worse.",
+  "page": "7",
+  "quote": "el porte directo del umbral (sin transformar) se equivoca del orden de cien veces más que el porte con el mapa cerrado cuando este"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On the same output distribution, the highest and lowest confidence definitions differ by a median of 0.288 over 65,185 measured decisions (max 0.848).",
+   "page": "6",
+   "quote": "sobre las 65 185 decisiones medidas, la definición más alta y la más baja de confidence difieren con mediana 0.288 y alcance"
+  },
+  {
+   "claim": "Copying a threshold between definitions is about 100 times worse than translating it with the closed-form map, where such a map exists.",
+   "page": "7",
+   "quote": "el porte directo del umbral (sin transformar) se equivoca del orden de cien veces más que el porte con el mapa cerrado cuando este"
+  },
+  {
+   "claim": "Between order-equivalent definitions (pmax and Jev), the raw number does not transfer, but the map does.",
+   "page": "8",
+   "quote": "El número no viaja (|∆| mediano de 0.20 a 0.31 en el par pmax ↔ jev), pero el mapa sí transfiere (0.0025)."
+  },
+  {
+   "claim": "The same model and data give ECE 0.216 or 0.577 depending on the confidence definition, so self-reported ECE depends on the definition, not just the model.",
+   "page": "9",
+   "quote": "en laya-typed-decisions el ECE va de 0.216 con pmáx a 0.577 con la entropía normalizada, un factor 2.7×."
+  },
+  {
+   "claim": "Self-reported ECE is a property of the chosen definition rather than of the model.",
+   "page": "9",
+   "quote": "El ECE auto-reportado no es una propiedad del modelo sino de la definición elegida."
+  },
+  {
+   "claim": "At high cardinality (Banking77, n = 77), Kev-0.8B reaches 0.813 accuracy against 0.377 for the base Laya checkpoint.",
+   "page": "6",
+   "quote": "(0.813) duplica al mejor checkpoint de Laya (0.378) y triplica al checkpoint"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only five configurations up to 0.8B were measured (those fitting in 6 GB VRAM); the 4B–9B ecosystem models (Jeff-1, SemIf, jev-lite, Nimble-9B) are left as an extension.",
+   "page": "5",
+   "quote": "no caben en 6 GB de VRAM; quedan como extensión"
+  },
+  {
+   "text": "Two of 25 model–dataset groups are missing: clinc150 does not fit the base Laya checkpoint's context window, and kev-suites failed to load from the Hub.",
+   "page": "5",
+   "quote": "su ventana de 512 tokens solo admite 126"
+  }
+ ],
+ "failure_modes_found": [
+  "same-named confidence field has mathematically incompatible definitions across implementations",
+  "threshold porting across definitions can drop coverage from 80% to 0% with no warning",
+  "ECE value depends on the confidence definition (2.7x on the same data)",
+  "context-window limit on option count (Laya base fits 126 of 151 options)",
+  "output_tokens field has inconsistent meanings across implementations",
+  "saturated outputs / threshold ties in the untrained raw control"
+ ],
+ "notes_for_review": "The paper measures what decision-model confidence numbers mean, not how accurate the models are: it formalises five confidence definitions, proves which are order-equivalent, and builds a 3,564-cell threshold-transfer matrix over 23 model–dataset groups with pre-registration, bootstrap CIs, BH-FDR and released code. The evidence is limited to small open-weight models (≤0.8B, mostly Laya checkpoints plus Kev-0.8B and an untrained Qwen control); the Jev API itself and larger derivatives were not measured. The '~100x' headline depends on the cell subset (20.5x over all 348 mapped cells, 109x without dominant ties), and the Figure 1 caption says 'triplica' although 0.813 vs 0.377 is about 2.2x. Publication date is not stated; it is a thesis-type Zenodo deposit and postdates the 2026-10-08 runs. doc_type could equally be data_or_tool, since the author frames the contribution as the instrument."
+}

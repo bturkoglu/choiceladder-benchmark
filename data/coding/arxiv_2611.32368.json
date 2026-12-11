@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2611.32368",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "other"
+ ],
+ "benchmarks": [
+  "BANKING77",
+  "TNEWS",
+  "OCNLI",
+  "PAWS-X",
+  "BoolQ",
+  "C3",
+  "ContractNLI",
+  "ESCI",
+  "When2Call",
+  "AQuA",
+  "DecisionRobust",
+  "AI2D",
+  "ScienceQA",
+  "MMMU"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

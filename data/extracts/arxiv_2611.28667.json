@@ -1,0 +1,127 @@
+{
+ "key": "arxiv_2611.28667",
+ "title": "When to Test, Repair, or Regenerate: Decision-Guided Efficient RTL Generation",
+ "authors": [
+  "Feiyang Pan",
+  "Shenghe Zheng",
+  "Pengfei Xiao",
+  "Chunyan Yin",
+  "Guangbin Dou"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (LLM-based RTL/Verilog hardware code generation)",
+ "tasks_benchmarks": [
+  "VerilogEval v1-Human",
+  "VerilogEval v2",
+  "RTLLM v2.0",
+  "MAEDA error categorization (preliminary)",
+  "MAGE early-stop transfer on VerilogEval v2"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A Jev-guided harness raised mean Pass@1 by 5.4–7.1 points over single-shot DeepSeek generation and cut aggregate estimated inference cost by 11.0–14.3% versus a testbench-guided repair baseline with the same candidate cap.",
+  "page": "2",
+  "quote": "the adaptive harness improves mean Pass@1 by 5.4–7.1 percentage points over single- shot and reduces aggregate estimated inference cost by 11.0–14.3% relative to a testbench-guided repair"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On 312 VerilogEval tasks the decision-model early-stop gate accepted 56.4% of initial implementations without a testbench, and 96.0% of those passed the official tests.",
+   "page": "7",
+   "quote": "for acceptance without testbench generation, and 96.0% of"
+  },
+  {
+   "claim": "At threshold 0.80, both decision models (Jev and OpenAI Decisions) gave higher early-stop precision at lower cost per scoring call than a DeepSeek LLM judge.",
+   "page": "2",
+   "quote": "harness threshold of 0.80, both decision models achieve higher"
+  },
+  {
+   "claim": "Replacing Jev with the OpenAI decision model or the DeepSeek LLM judge raised early-stop coverage and lowered cost but reduced mean Pass@1 by 1.5 and 4.7 points.",
+   "page": "6",
+   "quote": "Pass@1 falls by 1.5 and 4.7 percentage points, respectively."
+  },
+  {
+   "claim": "Score-dependent routing reached 82.3% Pass@1 on VerilogEval v2, beating regeneration-only by 3.1 points and repair-only by 1.7 points.",
+   "page": "6",
+   "quote": "only by 3.1 percentage points and repair only by 1.7 points,"
+  },
+  {
+   "claim": "Inserting the Jev early-stop gate into MAGE cut DeepSeek calls per task by 14.8%, with a 1.1-point Pass@1 decrease.",
+   "page": "6",
+   "quote": "mean DeepSeek calls per task from 3.327 to 2.833 (14.8%),"
+  },
+  {
+   "claim": "On RTLLM the cost reduction over the testbench-guided baseline came with a small Pass@1 drop.",
+   "page": "6",
+   "quote": "reduction with a 0.3-point decrease in mean Pass@1."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The repair/regeneration routing rule was motivated by an exploratory analysis of only 56 initial failures.",
+   "page": "3",
+   "quote": "exploratory analysis of 56 initial RTL failures. At intermediate"
+  },
+  {
+   "text": "Prior systems with higher scores (MAGE, COEVO) are reported from their papers under different inference settings, so the comparison is not controlled.",
+   "page": "5",
+   "quote": "report 95.7% and 97.5%, respectively, under different in-"
+  }
+ ],
+ "failure_modes_found": [
+  "general LLM judge over-accepts candidates and its coverage barely changes across thresholds",
+  "about 4% of early-accepted implementations fail official tests",
+  "early-stop gate lowers Pass@1 slightly on RTLLM (-0.3) and in MAGE transfer (-1.1)",
+  "generated testbenches can yield invalid verdicts"
+ ],
+ "notes_for_review": "Uses closed decision models (Jev, OpenAI Decisions) as scorers inside an RTL-generation agent to decide when to skip testbench generation, how to split repair vs regeneration, and to rank defect categories; it is a clear agents/tool-gating application with a direct comparison against an LLM judge. Evidence is three-run means on public benchmarks with no confidence intervals or significance tests; the 0.80 threshold and routing rule appear to be chosen on analyses of the same VerilogEval instances used for evaluation, so there is no clean held-out tuning split. Cost gains are small in absolute dollars and Pass@1 effects of the gate itself are mixed (better on VerilogEval, slightly worse on RTLLM and MAGE). Authors are academic and not affiliated with TypeSafe AI or OpenAI."
+}

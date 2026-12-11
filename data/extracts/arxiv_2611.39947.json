@@ -1,0 +1,135 @@
+{
+ "key": "arxiv_2611.39947",
+ "title": "Clone-Invariant Choice Heads: Eliminating Option-Splitting Bias in Single-Pass Typed Decision Models",
+ "authors": [
+  "Farjan Ahmmed",
+  "Izaz Ahmmed Tuhin"
+ ],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Laya-421M (convaiinnovations/laya)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT (24-layer)"
+  },
+  {
+   "name": "Qwen3-0.6B-RLCD (anthonym21/qwen3-0.6b-rlcd-decision)",
+   "access": "open_weights",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B"
+  },
+  {
+   "name": "Jeva-4B (LIQIIIII/Jeva-4B)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (intent routing: customer support, banking, triage)",
+ "tasks_benchmarks": [
+  "CLINC150-based Controlled Stress Test (900 paired queries: paraphrase cloning and taxonomic sub-splitting, m in {0,1,2,3,5})",
+  "Banking77 routing (200 queries, m in {0,5})",
+  "OpenDecisions (200 queries, 11 task families, m in {0,5})",
+  "Positive-target cloning check (100 queries, m=5)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On Laya-421M with five paraphrased distractor clones, gated Variant B (parallel-mask LoRA + OSA + Gram head) raises accuracy from 56.0% to 74.0% and cuts flip rate from 40.0% to 22.0%, while clean accuracy stays at 88.0% via routing.",
+  "page": "12",
+  "quote": "Variant B changes the encoder pass and recovers 18.0 points at m = 5 (56.0% to 74.0%), cuts DFR from 40.0% to 22.0%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Adding five paraphrased copies of a wrong option drops Laya-421M accuracy from 88% to 56%, and readout-only fixes do not change this.",
+   "page": "11",
+   "quote": "Option splitting cuts Laya-421M top-1 accuracy from 88.0% to 56.0% at m = 5 (Table 2), a 40.0% decision flip rate, and readout-only fixes do not move it."
+  },
+  {
+   "claim": "Temperature scaling cannot fix option-splitting errors because it preserves logit order.",
+   "page": "11",
+   "quote": "Temperature scaling leaves accuracy and DFR unchanged at every m, as Proposition 1 requires; it only rescales confidence."
+  },
+  {
+   "claim": "On the independent-suffix scorer Qwen3-0.6B-RLCD, the training-free Gram head alone recovers 24 points at m=3 on CLINC150 (63% to 87%).",
+   "page": "12",
+   "quote": "On Qwen3-0.6B-RLCD, the Level-1 head alone recovers 24.0 points at m = 3"
+  },
+  {
+   "claim": "A pre-attention similarity gate sends all clean queries to the unmodified path and all cloned queries to Variant B, so clean accuracy is preserved by construction.",
+   "page": "12",
+   "quote": "The similarity gate removes that cost: all 100 clean queries route to the unmodified path (88.0%, DFR 0.0%), and all 400 cloned queries route to Variant B."
+  },
+  {
+   "claim": "Transfer of gated Variant B to Banking77 gives only a 3-point accuracy gain.",
+   "page": "13",
+   "quote": "That is a 3-point gain over Softmax, much smaller than the 18-point gain on CLINC150."
+  },
+  {
+   "claim": "Jeva-4B degrades sharply under cloning and the Gram head does not help it.",
+   "page": "13",
+   "quote": "Jeva-4B falls from 32.0% to 13.0% on OpenDecisions and from 30.0% to 11.0% on Banking77 with its native prompt, and the Gram head changes neither (13.0%, 12.0%)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Gains are narrower than headline numbers: small transfer, overlapping CIs, no help for Jeva-4B or low-accuracy OpenDecisions.",
+   "page": "19",
+   "quote": "The gains are narrower than the headline numbers suggest. The transfer to Banking77 is 3.0 points, the 18-point gap has overlapping confidence intervals, and neither intervention helps Jeva-4B or low-accuracy OpenDecisions queries."
+  },
+  {
+   "text": "Seed variance is a sizeable share of the reported gain.",
+   "page": "15",
+   "quote": "The seed spread (2.65 points at m = 5) is a sizeable fraction of the 18-point gain."
+  },
+  {
+   "text": "The routing gate uses lexical token-embedding similarity, so paraphrases sharing no subword tokens could bypass it (untested).",
+   "page": "16",
+   "quote": "The cost is that the score is lexical."
+  }
+ ],
+ "failure_modes_found": [
+  "option-splitting / IIA dilution of target probability under duplicated distractors",
+  "cross-option attention entanglement in joint encoders and matrix stacks",
+  "decision flips (DFR up to 47-72%) under paraphrased distractor clones",
+  "calibration degradation under cloning (Laya ECE 0.0899 to 0.1756)",
+  "target-mass inflation under positive-target cloning",
+  "always-on adapter lowers clean accuracy and calibration",
+  "low base competence (Jeva-4B 30-32%, OpenDecisions 27-41% clean)"
+ ],
+ "notes_for_review": "New contribution is a named robustness axis for decision models: invariance to redundant or split options, with a training-free similarity-discounted readout and a LoRA/adapter fix for joint encoders. Evidence is small (100 queries per cell, one fine-tuned backbone, CIs overlapping at the main comparison, 3 seeds only for the adapter), Gram hyperparameters differ per benchmark, and the 78.0% always-on clean figure comes from a separate run above the 74.33% seed mean. Clean-accuracy preservation comes from the gate by construction, latency is motivated but not measured, and no generative-LLM baseline is included; the authors are candid about these limits."
+}

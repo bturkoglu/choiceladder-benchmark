@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.28667",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "VerilogEval v1-Human",
+  "VerilogEval v2",
+  "RTLLM v2.0"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

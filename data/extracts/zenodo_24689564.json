@@ -1,0 +1,137 @@
+{
+ "key": "zenodo_24689564",
+ "title": "Compatible APIs, Incompatible Thresholds: A Drop-In Replacement Study of Clef and Jev on an Agent's Decision Specifications",
+ "authors": [
+  "Ankush Singh",
+  "Nischal Naik"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8"
+  },
+  {
+   "name": "Clef-flash",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Private synthetic agent decision set, 117 cases: entity match (30), email triage (15), memory extract gate (24), notification priority (24), tool-call risk (24)",
+  "Seven entity-match calibration probes re-run 20 times per route (temporal stability)",
+  "Cache-control probes (HTTP-level perturbations) on both Clef models"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At thresholds configured for Jev, Clef reached the labelled outcome on 92.3% of calls, Jev on 88.6% and Clef-flash on 82.1%; the Clef-Jev gap (3.7 points, 95% interval -1.1 to +8.8) is not significant, while Jev's outputs varied across identical calls on 100 of 117 cases and Clef's never did.",
+  "page": "1",
+  "quote": "At thresholds configured for Jev, Clef reached the labelled outcome on 92.3% of calls, Jev on 88.6% and Clef-flash on 82.1%"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Both Clef models returned identical output on every repeated call.",
+   "page": "8",
+   "quote": "Clef and Clef-flash returned byte-identical answers across the three repetitions of all 117 cases."
+  },
+  {
+   "claim": "Jev's outputs varied between identical calls even on TypeSafe's own endpoint with the version pinned.",
+   "page": "8",
+   "quote": "on TypeSafe's own endpoint with the version pinned, answers differed on 104 of 117 cases (88.9%, interval 81.9 to 93.4)"
+  },
+  {
+   "claim": "Jev's probabilities on the entity-match calibration probes dropped below the configured 0.70 threshold two weeks later under the same version identifier.",
+   "page": "9",
+   "quote": "On 4 October the same three true-match requests returned 0.49, 0.43 and 0.59 on average in the main run, again served as jev-1.13.0"
+  },
+  {
+   "claim": "The authors do not claim Clef is more accurate than Jev, since the paired difference is not significant.",
+   "page": "8",
+   "quote": "We therefore do not claim that Clef is more accurate than Jev, on this workload or in general."
+  },
+  {
+   "claim": "Thresholds did not transfer between models; retuning thresholds on held-out cases raised Clef-flash from 82.1% to 90.6%.",
+   "page": "12",
+   "quote": "Retuning helped every model, and helped Clef-flash most: from 82.1% at Jev's thresholds to 90.6% held-out (94.9% in-sample), level with Jev's 90.9%."
+  },
+  {
+   "claim": "The API's confidence field is not comparable across vendors and changed meaning on Jev between September and October.",
+   "page": "4",
+   "quote": "There, Jev's confidence in this run equals the margin in all 45 calls where the two differ"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Labels were drafted by an AI assistant and not independently adjudicated by humans.",
+   "page": "1",
+   "quote": "Labels were drafted with an AI assistant and have not been independently adjudicated."
+  },
+  {
+   "text": "Small sample with wide intervals; per-decision differences are only indicative.",
+   "page": "15",
+   "quote": "117 cases, 15 to 30 per decision. Intervals are wide, and per-decision differences should be read as indicative."
+  },
+  {
+   "text": "Cases are synthetic and boundary-heavy, not a sample of real traffic.",
+   "page": "15",
+   "quote": "The set over-represents hard cases and is not a sample of real traffic."
+  }
+ ],
+ "failure_modes_found": [
+  "thresholds not transferable across models (score-scale mismatch despite high AUROC)",
+  "probability drift under an unchanged pinned version identifier (Jev)",
+  "non-repeatable outputs across identical calls (Jev)",
+  "confidence field semantics inconsistent across vendors and over time",
+  "prompt injection in phishing email not caught by any model",
+  "tool-call argument-vs-intent mismatches (wrong recipient, public post) missed by all models",
+  "high match probabilities on distinct entity pairs (Clef-flash)"
+ ],
+ "notes_for_review": "A practitioner migration study comparing three decision models (closed Jev vs open-weight Clef and Clef-flash) on 117 private synthetic cases from one agent, with bootstrap intervals, McNemar tests, held-out threshold selection and label-sensitivity checks; there are no generative-LLM or classifier baselines, so the comparison is among decision models only. Its main contributions are evidence of non-repeatability and two-week probability drift in Jev under a pinned version (reproduced on the vendor's own endpoint), and that thresholds did not transfer across models although ranking (AUROC 0.93-1.00) was similar. Evidence is limited: AI-drafted labels without human adjudication, one day of calls, a September drift baseline of one unlogged call per probe, and no released data; it is an unreviewed technical report (v2 omits details of the authors' own systems), and the authors declare that their company builds on Cloudflare's platform."
+}

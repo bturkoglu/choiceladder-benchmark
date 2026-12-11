@@ -1,0 +1,91 @@
+{
+ "key": "zenodo_23266794",
+ "title": "Metrología y transferencia del campo confidence (pre-registro)",
+ "authors": [],
+ "date": "2026-10-09",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "open-weight Jev-type decision models (not named in abstract)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "unclear (metrology of the decision model confidence field; selective prediction)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No confirmatory results are reported; the record preregisters the analysis plan (K=5 cross-fitting with fixed seed, target coverages 0.80/0.50/0.95, item bootstrap B=2000, Benjamini-Hochberg FDR) before the confirmatory run.",
+  "page": "abstract",
+  "quote": "La corrida confirmatoria, sobre el conjunto completo de ítems, se ejecutarádespués de este registro."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record is a preregistration of a thesis study on the metrology and transfer of the confidence field in open-weight Jev-type decision models.",
+   "page": "abstract",
+   "quote": "metrología y transferencia del campo«confidence» en modelos de decisión de pesos abiertos tipo Jev"
+  },
+  {
+   "claim": "It fixes the confidence measures to be compared, including p_max, the Jev score, normalized entropy and margin.",
+   "page": "abstract",
+   "quote": "lasdefiniciones que entran en la matriz (p_max, Jev, entropía normalizada, margeny noul)"
+  },
+  {
+   "claim": "The analysis uses 5-fold cross-fitting with a fixed seed, target coverages of 0.80, 0.50 and 0.95, an item bootstrap with 2000 resamples and Benjamini-Hochberg FDR correction.",
+   "page": "abstract",
+   "quote": "cross-fitting K=5 con semilla fija, coberturas objetivoq = 0.80 / 0.50 / 0.95, bootstrap de ítems B = 2000 y corrección FDR deBenjamini-Hochberg"
+  },
+  {
+   "claim": "A verification step and a pilot on dataset subsets were already run before registration, and their results are declared.",
+   "page": "abstract",
+   "quote": "el paso 0 de verificación y un piloto sobre subconjuntos de losdatasets, cuyos resultados se declaran explícitamente"
+  },
+  {
+   "claim": "Code, raw measurements with per-row hashes, and the result matrix are linked in a public repository.",
+   "page": "abstract",
+   "quote": "Artefactos asociados (código, mediciones crudas con hash por fila y matriz):https://github.com/Arbues/tesis1-jev-confidence"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The study explicitly excludes human annotation, cloud runs, and adjusting the method after seeing results.",
+   "page": "abstract",
+   "quote": "Declara además qué no se hará (anotación humana, nube,ajuste del método después de ver los resultados)"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration of a thesis study on how well the confidence output of open-weight Jev-type decision models supports selective prediction at fixed coverage targets; it reports no confirmatory results. The analysis plan is unusually explicit (cross-fitting, bootstrap, FDR correction) and artifacts are on GitHub, but the models, datasets and authors are not named in the abstract. A pilot on data subsets was run before registration, so the plan is not fully blind to data. Not peer reviewed; useful mainly as a methods reference for confidence metrology, not as evidence of performance.",
+ "evidence_level": "abstract_only"
+}

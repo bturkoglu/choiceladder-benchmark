@@ -1,0 +1,139 @@
+{
+ "key": "zenodo_24345142",
+ "title": "Cevra Reasoning Decisions 4B System Card: How Does Reference-Based Assessment Compare with Jev?",
+ "authors": [
+  "Evgenii Evstafev"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Cevra Reasoning Decisions 4B (merged BF16 and Ollama Q4_K_M)",
+   "access": "own",
+   "params": "approx. 4.206B text-path",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Cevra Reasoning Decisions 0.6B (Qwen3 Decision 0.6B, decision head + LoRA)",
+   "access": "own",
+   "params": "approx. 0.628B",
+   "base_model": "Unsloth Qwen3-0.6B"
+  },
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "reference-based answer grading (scoring a candidate answer and rationale against a reference; multilingual synthetic HLE-derived data)",
+ "tasks_benchmarks": [
+  "held-out synthetic HLE-Diamond-derived test split (113 examples)",
+  "selected original HLE examples (51, all target 1)",
+  "complete-case subsets (36 synthetic, 19 original-HLE)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 113 held-out synthetic examples the trained 4B model reached MAE 0.0145 (BF16) and 0.0091 (Q4), against 0.0111 for a constant score of 1 and 0.0066 for the untrained generated-score Qwen3.5-4B baseline.",
+  "page": "1",
+  "quote": "On 113 held-out synthetic HLE-derived examples, the trained 4B BF16 and Q4 representations achieved MAE 0.0145 and 0.0091, respectively, each with 113/113 coverage"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The trained 4B model reached MAE 0.0145 (BF16) and 0.0091 (Q4) on the 113-example synthetic test split.",
+   "page": "1",
+   "quote": "On 113 held-out synthetic HLE-derived examples, the trained 4B BF16 and Q4 representations achieved MAE 0.0145 and 0.0091, respectively, each with 113/113 coverage"
+  },
+  {
+   "claim": "Because 110 of 113 targets were 1, a constant score of 1 reached MAE 0.0111, better than the BF16 4B model.",
+   "page": "1",
+   "quote": "consequently, a constant score of 1 achieved MAE 0.0111 on 113/113 examples."
+  },
+  {
+   "claim": "The untrained Qwen3.5-4B base model with generated scores reached lower MAE (0.0066) than both trained 4B versions, under a different scoring protocol.",
+   "page": "1",
+   "quote": "the generated-score Qwen3.5-4B baseline achieved MAE 0.0066 on 113/113 examples under a different scoring protocol."
+  },
+  {
+   "claim": "Jev with a decision head reached MAE 0.0420 on the synthetic test, worse than the trained 4B and 0.6B systems.",
+   "page": "2",
+   "quote": "Jev with a decision head achieved MAE 0.0420 with"
+  },
+  {
+   "claim": "The BF16 and Q4 versions of the same 4B model gave different scores (mean absolute difference 0.0192, maximum 0.8878 on the synthetic test).",
+   "page": "3",
+   "quote": "mean absolute score difference of 0.0192 and a max-"
+  },
+  {
+   "claim": "The ranking of systems depends on the scoring procedure used to produce the decision score.",
+   "page": "2",
+   "quote": "that the reported aggregate ordering is sensitive to the"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Training data were derived from HLE Diamond, so the original-HLE evaluation is not an independent generalization test.",
+   "page": "1",
+   "quote": "Because training data were derived from HLE Diamond, the selected original-HLE evaluation is not an independent generalization test."
+  },
+  {
+   "text": "Results describe agreement with skewed target scores, not reasoning ability or the ability to detect incorrect answers.",
+   "page": "1",
+   "quote": "These results characterize agreement with the available target scores under differing scoring procedures and coverage, rather than general reasoning ability or reliable discrimination of incorrect answers."
+  },
+  {
+   "text": "No uncertainty estimates, confidence intervals or hypothesis tests were reported.",
+   "page": "2",
+   "quote": "No statistical uncertainty estimates, confidence"
+  }
+ ],
+ "failure_modes_found": [
+  "test targets almost all 1, so a constant baseline matches or beats the trained models",
+  "results sensitive to scoring protocol (generated-score vs token-scoring)",
+  "large score discrepancies between BF16 and Q4 representations of the same model (max 0.8878)",
+  "context-limit failures (0.6B model on 3 original-HLE examples)",
+  "incomplete coverage for comparators (Laya 36/113, 19/51)",
+  "training/evaluation overlap with HLE source data",
+  "training labels not independently human-verified"
+ ],
+ "notes_for_review": "A self-authored system card for a LoRA-adapted Qwen3.5-4B grader (plus a 0.6B decision-head variant) that scores answers against a reference on a 0-1 scale; it is unusually candid that the evidence does not show a benefit. The test set is almost all positive (110/113 targets = 1; original-HLE subset all 1), so a constant score of 1 is near-perfect, and the untrained generated-score base model beats both trained versions on the synthetic split; the trained models do beat Jev (synthetic MAE 0.0420; original-HLE 0.0912 vs 0.0817/0.0717), but under differing protocols and without statistics. Jev's provider revision is not established, and no date is printed in the text (references accessed 2026-11-18). Model weights are on Hugging Face/Ollama, but evaluation records are not released."
+}

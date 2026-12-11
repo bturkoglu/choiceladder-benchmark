@@ -1,0 +1,178 @@
+{
+ "key": "arxiv_2611.39674",
+ "title": "One Offset, Many Models: A Weight-Space Audit of Decision Models",
+ "authors": [
+  "Quy-Anh Dang",
+  "Chris Ngo"
+ ],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "31 third-party decision-model releases from 26 groups (Hub tag decision-model)",
+   "access": "open_weights",
+   "params": "2B to 4B",
+   "base_model": "Qwen3.5-4B, Qwen3.5-2B, Gemma-4-E4B"
+  },
+  {
+   "name": "H2O-Lightning-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "StartLux-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "d3-mini",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "rycerzes-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "joey-1",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "StartLux-2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "d3-nano",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "H2O-Lightning-E4B",
+   "access": "open_weights",
+   "params": "E4B",
+   "base_model": "Gemma-4-E4B"
+  },
+  {
+   "name": "Smaug-Decisions",
+   "access": "open_weights",
+   "params": "E4B",
+   "base_model": "Gemma-4-E4B"
+  },
+  {
+   "name": "own rank-64 label-only LoRA adapters (LoRA-8k, -Varied, -Clean, -Exposed, -Distill)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Decision Index public suite 0.3 (36 benchmarks, DI average)",
+  "JevBench (223 items)",
+  "private two-task classification set (topic, tax type)",
+  "ANLI, HellaSwag, WinoGrande (reported separately as trained tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The average weight-space offset of several groups' releases, added to an untouched base with no training, gains +8.8 to +10.5 points on the Decision Index average, against at most +1.2 for a bias fitted on the label logits.",
+  "page": "2",
+  "quote": "Shared Offset adds +8.8 to +10.5 points to the untouched"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A prompt-independent constant offset taken from each release reaches a plateau of +4.5 to +10.7 points in 20 of the 22 releases gaining 8 to 25 points, yet releases keep a median 94% of their gain without it.",
+   "page": "22",
+   "quote": "the Remainder model alone reaches a median 94% of the release gain of the releases that gain 8 points or more, while the Offset model alone reaches +4.5 to +10.7 points in 20 of them"
+  },
+  {
+   "claim": "The training-free Shared Offset outperforms output-level corrections; a bias fitted on label logits gains at most +1.2 points.",
+   "page": "2",
+   "quote": "base with no training, against at most +1.2 for a bias"
+  },
+  {
+   "claim": "Offsets from twelve non-decision fine-tunes of the same bases do not help, so the offset comes from decision tuning.",
+   "page": "7",
+   "quote": "have offset gains between −2.4 and +2.0 points (Figure 5b),"
+  },
+  {
+   "claim": "The authors' own label-only LoRA adapters land on the same plateau regardless of data scale, variety, benchmark exposure or distillation.",
+   "page": "2",
+   "quote": "points, and our label-only adapters stay at +9.0 to +11.3,"
+  },
+  {
+   "claim": "The strongest releases add an input-dependent part that differs from release to release and is worth +11.6 to +16.1 points beyond their offset.",
+   "page": "2",
+   "quote": "dependent part, different in each release, worth +11.6 to"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Offsets were exchanged only on the untouched base, not placed inside another release.",
+   "page": "8",
+   "quote": "place another group’s offset inside a release (its Remainder"
+  },
+  {
+   "text": "No random constants of matched norm were tested as controls; controls are real fine-tunes and output corrections.",
+   "page": "8",
+   "quote": "not add random constants of matched norm at the same"
+  },
+  {
+   "text": "All models are read through a single prompt and label logits, so the offset found is the one visible under this prompt.",
+   "page": "8",
+   "quote": "Every model is read through one prompt and its label logits;"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (both-order scoring changes the regression list for 11 of 31 releases)",
+  "prompt-format dependence (four releases fall 7 to 15 points below base under the common prompt)",
+  "label prior skew in base models",
+  "large dense updates whose offsets lose accuracy (joey-1, karpo-2B)",
+  "task-specific losses on a private classification set",
+  "partial train-test text overlap concentrated in seven benchmarks"
+ ],
+ "notes_for_review": "Weight-space audit of 31 open-weight decision-model releases on three bases, splitting each update into a constant offset and an input-dependent remainder with no training. Much of the gain of weaker releases is reproducible by an averaged offset added to the base, which the authors propose as a reference baseline for new releases. Evidence is fairly careful (paired bootstrap CIs, option-order reversal, 13-gram overlap checks, non-decision controls), but uses one shared prompt, single-seed adapters, a post-hoc exception rule (stated as such), and a non-peer-reviewed preprint; no latency, cost or calibration results are given."
+}

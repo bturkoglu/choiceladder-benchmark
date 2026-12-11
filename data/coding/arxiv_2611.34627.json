@@ -1,0 +1,52 @@
+{
+ "key": "arxiv_2611.34627",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "GPQA Diamond",
+  "WinoGrande",
+  "GSM8K",
+  "ChessBench",
+  "MuSR",
+  "SATA-Bench",
+  "CRUXEval",
+  "CLadder",
+  "MMLU-Pro",
+  "BBH",
+  "ContractNLI",
+  "ANLI",
+  "HellaSwag",
+  "ACOS",
+  "FinEntity",
+  "iSarcasmEval",
+  "VAST",
+  "NLI4CT",
+  "BANKING77",
+  "CLINC150",
+  "BRIGHT",
+  "Amazon ESCI",
+  "PhishNChips",
+  "HoVer",
+  "BFCL",
+  "ToolRet",
+  "API-Bank",
+  "When2Call",
+  "BPoMP",
+  "Humicroedit",
+  "POP909-CL",
+  "cfcolor",
+  "Habermas Machine",
+  "New Yorker caption matching"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

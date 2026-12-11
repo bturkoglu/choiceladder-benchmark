@@ -1,0 +1,163 @@
+{
+ "key": "zenodo_23413906",
+ "title": "Can Model Confidence Triage Qualitative Coding? Decision Models, LLMs, and What a 5% Error Guarantee Actually Costs",
+ "authors": [
+  "Rishi Gulati"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-flash (Cloudflare)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unspecified Qwen3.5-9B variant"
+  },
+  {
+   "name": "pplx-decider (Perplexity)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-9B (Kev 1.0)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B base checkpoint"
+  },
+  {
+   "name": "Kev-27B (Kev 1.0)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "qualitative coding / computational social science (moral foundations in Reddit comments, motivational-interviewing counselling dialogue, K-12 mathematics classroom talk)",
+ "tasks_benchmarks": [
+  "MFRC (Moral Foundations Reddit Corpus, 8-code multi-label)",
+  "AnnoMI client talk",
+  "AnnoMI therapist behaviour",
+  "TalkMoves teacher moves",
+  "TalkMoves student moves",
+  "Dunivin Du Bois passages (replication task)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Decision models ranked their own coding errors with error AUROC 0.69–0.79 (Kev-27B best at 0.788) against 0.801 for Sonnet's verbalized confidence; a cluster-aware corpus guarantee certified 60–83% of MFRC comment decisions for most coders after 30% hand-coding, and nothing on dialogue tasks.",
+  "page": "1",
+  "quote": "after 30% of Reddit comments are hand-coded, it certiﬁes 60–83% of the remaining code decisions for most coders."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Low calibration error does not imply good error ranking; Clef is better calibrated than Jev but ranks its errors worse.",
+   "page": "15",
+   "quote": "Clef has one of the lowest raw ECEs (0.055) but ranks errors worse than Jev (ECE 0.120)."
+  },
+  {
+   "claim": "A threshold tuned to 5% error on the hand-coded split exceeds 5% held-out error in about half of random re-splits on MFRC.",
+   "page": "16",
+   "quote": "the naive rule’s held-out error exceeds 5% in 47–52% of MFRC re-splits"
+  },
+  {
+   "claim": "Learn-then-Test that treats decisions as independent breaks its guarantee because codes within a comment or utterances within a transcript err together.",
+   "page": "16",
+   "quote": "On MFRC this rule’s held-out error exceeds 5% in 5.8–11.2% of re-splits for every decision model, above the nominal 5%."
+  },
+  {
+   "claim": "With whole transcripts hand-coded, the valid corpus guarantee certifies nothing on any dialogue task for any coder.",
+   "page": "16",
+   "quote": "With whole transcripts or lessons hand-coded, as in our splits, corpus LTT certiﬁes nothing on the dialogue tasks, for any coder"
+  },
+  {
+   "claim": "A baseline that reads no text accepts most MFRC decisions at low error, so accepted share overstates useful automation.",
+   "page": "9",
+   "quote": "accepts 75% of MFRC decisions at 3.6% error under the naive rule"
+  },
+  {
+   "claim": "Option order changes some decision models' labels heavily; Kev-9B flips up to 55% of labels in one task.",
+   "page": "14",
+   "quote": "in single tasks it reaches 55% (Kev-9B, reversed options, TalkMoves teacher)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only five short-segment tasks from three public datasets; pooled estimates do not generalize to a population of codebooks; no long-form interviews.",
+   "page": "24",
+   "quote": "Five tasks on short segments (comments, utterances, sentences) from three public datasets, and pooled estimates describe these tasks, not a population of codebooks."
+  },
+  {
+   "text": "Analysis plan was not externally registered and several analyses were added or revised after results and external reviews.",
+   "page": "25",
+   "quote": "The plan was kept in the project repository, not externally registered."
+  },
+  {
+   "text": "LLM token probabilities were read after a generated rationale, which may disadvantage the LLM logprob baselines.",
+   "page": "25",
+   "quote": "Token probabilities were read after a generated rationale"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (Kev-9B 13–31% flips on average, up to 55% in one task; OpenAI Decisions 8–11%)",
+  "large tied blocks at exactly top confidence with 6.5–12.3% error (Jev, OpenAI Decisions) that no threshold can split",
+  "overconfidence at high confidence (Jev, OpenAI Decisions); fixed 'accept >=0.95' rule gives 12–14% error",
+  "naive thresholds overshoot the 5% error target in about half of re-splits",
+  "thresholds do not transfer across tasks/codebooks",
+  "removing previous-turn context changes 15–24% of dialogue labels",
+  "run-to-run nondeterminism (Jev 2.1% label changes on identical requests)",
+  "model uncertainty concentrates on items where human annotators disagree"
+ ],
+ "notes_for_review": "Multi-vendor evaluation of seven decision models (Jev, OpenAI Decisions, Clef, Clef-flash, pplx-decider, Kev-9B/27B) against twelve LLM confidence signals on real human-coded qualitative codebooks, with a cluster-aware finite-population (betting-test) error guarantee adapted from existing statistics. Evidence is careful (cluster bootstrap CIs, Holm correction, 500 re-splits, memorization probe, repeatability and perturbation arms), but the plan was not externally registered, many EQ analyses are exploratory and revised after external AI reviews, and adjudication relied on an LLM panel whose families overlap the coders plus a single human author. Strongest baseline (Sonnet verbalized) beats Jev on error ranking; best decision-model configurations come within about two points of Sonnet's certified coverage at much lower inference cost (latency not measured). Only month is given for the date (October 2026; day set to 01 as placeholder); source text provided was truncated in Appendix C.4."
+}

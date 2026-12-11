@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2610.18272",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "reranker_retrieval",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "BrowseComp-Plus",
+  "NeuCLIRBench",
+  "CMASS",
+  "HotpotQA"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

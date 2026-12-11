@@ -1,0 +1,181 @@
+{
+ "key": "arxiv_2611.41434",
+ "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+ "authors": [
+  "Shanghai Artificial Intelligence Laboratory"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "AgentDoG-Jev 0.8B (own)",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "AgentDoG1.5 checkpoint on Qwen3.5-0.8B"
+  },
+  {
+   "name": "AgentDoG-Jev 2B (own)",
+   "access": "own",
+   "params": "2B",
+   "base_model": "AgentDoG1.5 checkpoint on Qwen3.5-2B"
+  },
+  {
+   "name": "AgentDoG-Jev 4B (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "AgentDoG1.5 checkpoint on Qwen3.5-4B"
+  },
+  {
+   "name": "AgentDoG-Jev 4B-U (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "AgentDoG1.5 4B-U (unified) checkpoint"
+  },
+  {
+   "name": "AgentDoG-Jev 8B (own)",
+   "access": "own",
+   "params": "8B",
+   "base_model": "AgentDoG1.5 checkpoint on Llama-3.1-8B"
+  },
+  {
+   "name": "Intern-Decision-4B (baseline)",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B (baseline)",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JevK5-4B (baseline)",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider-4B (baseline)",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash 9B (baseline, Cloudflare)",
+   "access": "unclear",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating, safety (trajectory- and step-level guardrails for LLM agents)",
+ "tasks_benchmarks": [
+  "R-Judge",
+  "ATBench",
+  "ATBench-Pro (new, 1,000 long-horizon trajectories)",
+  "ATBench fine-grained diagnosis (RS/FM/RWH)",
+  "ATBench-Pro fine-grained diagnosis",
+  "TS-Bench-Dojo (AgentDoG-Step)",
+  "TS-Bench-ASB (AgentDoG-Step)",
+  "StepShield (AgentDoG-Step)",
+  "ManipulationArena (new attack benchmark, 888 cases)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single for accuracy (not stated otherwise); latency averaged over 64 samples x 3 repeats",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "AgentDoG-Jev, which reads safe/unsafe from a <decision> token in one forward pass, is 103.9-184.9x faster than matched generative AgentDoG1.5 models on ATBench (mean latency below 0.1 s), and AgentDoG-Jev 4B has the best ATBench-Pro unsafe F1 (68.94%) in its table.",
+  "page": "17",
+  "quote": "For binary safety evaluation on ATBench, AgentDoG-Jev achieves 103.9–184.9× end-to-end speedups over all matched AgentDoG1.5 variants."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "AgentDoG-Jev predicts typed decision fields in a single forward pass instead of decoding text, following the Jev design.",
+   "page": "16",
+   "quote": "AgentDoG-Jev predicts type-safe decision fields in a single forward pass and formats the predictions as structured JSON."
+  },
+  {
+   "claim": "At inference the softmax is restricted to each field's valid labels, giving normalized confidences without generation.",
+   "page": "16",
+   "quote": "At inference, softmax is restricted to each field’s valid symbols, yielding normalized decision confidences without autoregressive generation."
+  },
+  {
+   "claim": "On ATBench-Pro binary safety, AgentDoG-Jev 4B has the highest unsafe F1 and 4B-U the highest accuracy among compared guard, decision and AgentDoG1.5 models.",
+   "page": "18",
+   "quote": "AgentDoG-Jev 4B leads on unsafe-class F1 (68.94%), and 4B-U leads on accuracy (71.90%)."
+  },
+  {
+   "claim": "Without the explicit analysis step, risk-source attribution accuracy drops for every Jev checkpoint on ATBench.",
+   "page": "19",
+   "quote": "RS accuracy declines across all four checkpoints. This pattern suggests that the explicit analysis in AgentDoG1.5 may help attribute risk across a trajectory."
+  },
+  {
+   "claim": "For the generative AgentDoG2 guardrail, dropping chain-of-thought did not reduce trajectory-level accuracy.",
+   "page": "14",
+   "quote": "Table 3 shows that removing CoT does not degrade trajectory-level evaluation"
+  },
+  {
+   "claim": "The step-level variant AgentDoG-Step 4B gives the best overall class balance on three pre-execution benchmarks.",
+   "page": "21",
+   "quote": "AgentDoG-Step 4B achieves the strongest overall balance across all evaluated models, reaching 94.0% overall WCR and 87.5% unsafe F1."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Binary accuracy on ATBench is close to baseline except for the 0.8B Jev variant.",
+   "page": "17",
+   "quote": "ATBench accuracy stays within 1.3 percentage points of the baselines for all variants except 0.8B."
+  },
+  {
+   "text": "The 8B Jev variant loses unsafe F1 against its generative baseline on ATBench-Pro.",
+   "page": "18",
+   "quote": "ATBench-Pro, the 8B variant is the only one with lower unsafe-class F1 than its baseline."
+  },
+  {
+   "text": "The smallest Jev model loses fine-grained accuracy on ATBench-Pro.",
+   "page": "19",
+   "quote": "while 0.8B drops from 22.36% to 18.91%"
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy collapse of some one-pass variants on long ATBench-Pro trajectories (Jev 0.8B 40.7% and 8B 44.7% accuracy vs 61.5% and 59.8% for generative baselines)",
+  "loss of risk-source attribution when the analysis/CoT step is removed",
+  "external decision models (Intern-Decision, Kev, JevK5, Decider, Clef-Flash) reach only 3.0-12.0% unsafe F1 on long-horizon ATBench-Pro",
+  "chat-oriented guard models collapse to near-zero unsafe F1 / worst-class recall on agent trajectories",
+  "latency advantage shrinks on long contexts (3.68-20.90x on ATBench-Pro vs 103.9-184.9x on ATBench)"
+ ],
+ "notes_for_review": "Industrial-lab paper with a guardrail family; the decision-model part is AgentDoG-Jev, an SFT of existing AgentDoG1.5 checkpoints that reads labels at <decision> token positions in one prefill, compared head-to-head with five other 4B/9B decision models (Intern-Decision, Kev, JevK5, Decider, Clef-Flash) and with its own generative baselines. Speed gains are large but accuracy is mixed across sizes, risk-source diagnosis gets worse without the analysis step, and Jev's output confidences are reported but never checked for calibration. Evidence is single-run with no CIs, ATBench-Pro is built by the same group with the same data engine as training data (source-level separation is claimed), frontier LLMs are not in the Jev table, and cost figures price fine-tuned models at base-model API rates. The supplied text stops at page 27, so the limitations section (7.2) and appendices were not read."
+}

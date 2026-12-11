@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2611.30253",
+ "title": "VOYAG: Joint Multi-Intent Detection and Execution-Relation Classification for In-Vehicle Voice Assistants",
+ "authors": [
+  "Sen Luo"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "VOYAG (own model: mmBERT-base encoder + typed choice head + GroupCalibration relation head)",
+   "access": "own",
+   "params": "323.5M (checkpoint 323,520,866; encoder 306.9M; relation head 1.61M)",
+   "base_model": "jhu-clsp/mmBERT-base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "in-vehicle voice assistants (multi-intent detection and execution arbitration; agents/tool gating)",
+ "tasks_benchmarks": [
+  "V8 synthetic Chinese vehicle-life benchmark (ten-slot intent detection + three-way execution relation: parallel/sequential/mutually exclusive)",
+  "held-out thermal conflict probe (window.open x hvac.defrost)",
+  "V7 test split (earlier iteration)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "End to end, VOYAG reaches 0.8530 relation accuracy and 0.8464 macro-F1 (gold-intent conditioned 0.8548 / 0.8473), with 0.9893 slot accuracy; its +1.3-point gain over a two-stage rule pipeline is borderline (95% CI -0.3 to +2.9).",
+  "page": "8",
+  "quote": "VOYAG reaches 0.8530 accuracy and 0.8464 macro-F1, a 0.18-point drop from the gold-conditioned figure."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Against a two-stage rule pipeline on the same predicted intents, the end-to-end accuracy gain is not clearly significant.",
+   "page": "8",
+   "quote": "We therefore do not claim a clear aggregate end-to-end accuracy advantage over the rule pipeline; the effect is borderline under this resampling."
+  },
+  {
+   "claim": "The learned head beats the surface rule on sequential and parallel recall but the rule has far higher mutex recall by construction.",
+   "page": "8",
+   "quote": "VOYAG reaches 0.9610 sequential recall against R2’s 0.7689"
+  },
+  {
+   "claim": "The intent head reaches 0.9893 slot accuracy over 50,000 decisions with ECE 0.0526 and is mildly under-confident.",
+   "page": "7",
+   "quote": "Overall slot accuracy is 0.9893 with ECE 0.0526 [4], mean confidence 0.9455, and Brier score 0.0165."
+  },
+  {
+   "claim": "Relation-only fine-tuning with an unfrozen encoder tail destroyed the intent head in an earlier iteration (a case study, not a controlled ablation).",
+   "page": "10",
+   "quote": "relation accuracy stayed acceptable (0.848) but slot accuracy collapsed to 0.5143, because the shared encoder tail drifted without intent supervision and destroyed the typed choice head."
+  },
+  {
+   "claim": "The model fails almost completely on the held-out thermal conflict family.",
+   "page": "11",
+   "quote": "0.977 on display mutex (444 pairs), 0.733 on audio mutex (445 pairs) and 0.106 on the held-out thermal family (444 pairs)."
+  },
+  {
+   "claim": "An instrumented runtime confirms one encoder call per utterance for all slot and pair decisions.",
+   "page": "11",
+   "quote": "the counter reports encoder_calls = 1 per utterance while producing all ten slot argmax decisions and every pair relation"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All results come from synthetic Chinese data, not real users or vehicles.",
+   "page": "12",
+   "quote": "All numbers are from synthetic Chinese data; they are not real-user, real-vehicle, or on-device production metrics."
+  },
+  {
+   "text": "The relation head was only trained on two-intent groups.",
+   "page": "12",
+   "quote": "the relation head has never seen a group of three or more co-active intents"
+  },
+  {
+   "text": "No on-device latency was measured.",
+   "page": "12",
+   "quote": "Single-forward is verified by instrumentation in Python; Android/edge latency is future work."
+  }
+ ],
+ "failure_modes_found": [
+  "no generalization to a held-out conflict family (thermal mutex accuracy 0.106)",
+  "low mutex recall (0.61) with sequential over-prediction",
+  "catastrophic forgetting of intent head under relation-only fine-tuning",
+  "media slot errors on uncovered commentary utterances",
+  "validation split lacks the failing conflict family, so selection could not detect it"
+ ],
+ "notes_for_review": "A compact encoder-plus-heads decision model that predicts ten intent slots and pairwise execution relations in one forward pass. Evaluation is single-author, single-run, on a synthetic benchmark whose labels come from the same ontology the rule baselines use; the author openly discloses this tautology and reports a borderline, non-significant aggregate gain over rules. No LLM or other learned baselines, no latency numbers, and code, data and checkpoint are withheld for commercial reasons. The paper is unusually candid about negative results (held-out thermal failure, case study rather than ablation)."
+}

@@ -1,0 +1,189 @@
+{
+ "key": "arxiv_2611.39712",
+ "title": "Rules of Thumb for Decision Models: What Makes Performance Better (or Worse)",
+ "authors": [
+  "Benjamin Jacob Bodner"
+ ],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14 (TypeSafe; Run 10 via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.2",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna (shared with the chat model)"
+  },
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "Qwen3.5 generation (per paper, partly secondary sources)"
+  },
+  {
+   "name": "Liquid d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-4B (open Jev clone)",
+   "access": "open_weights",
+   "params": "unclear (name suggests 4B)",
+   "base_model": "Qwen3.5 generation (per paper, partly secondary sources)"
+  },
+  {
+   "name": "Upstage Solar Decide (failed Run 5 pilot, dropped)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev-0.8B, OpenJev-1.7B (local pilot, appendix H.3)",
+   "access": "open_weights",
+   "params": "0.8B; 1.7B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "general (intent routing, financial-news topics, consumer complaints, legal clauses, toxicity, tool choice, ticket routing)",
+ "tasks_benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "MASSIVE",
+  "financial-news tweets",
+  "CFPB complaints (incl. 2023/2024 and 2025/2026 time splits)",
+  "LEDGAR",
+  "ToxicChat",
+  "MetaTool",
+  "KitchenOps-80 (private synthetic)",
+  "OpsDeck-24 (private synthetic)",
+  "ScotLease-25 (private synthetic)",
+  "BeamDesk-14 (private synthetic)",
+  "300 author-written support tickets (security)",
+  "development light battery (When2Call, BFCL v3 gate, FOMC, UNFAIR-ToS, NVD, PhraseBank, PubMedQA, BoolQ, Enron)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Retrieved nearest-neighbour examples raised Jev 1.13 accuracy by 7.7 points on fresh items, while 30% confusable wrong labels in the example pool cost Jev 7.0 points and six other decision models 12.6 points on average.",
+  "page": "1",
+  "quote": "If the pool of examples used for nearest-neighbour input enrichment is contaminated with 30% incorrectly labelled samples, Jev lost 7.0 points and six other models lost 12.6 on average."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Benign wording wrappers (personas, politeness) stayed within 2 accuracy points of the bare call on Jev 1.13 fresh items.",
+   "page": "7",
+   "quote": "Persona moved accuracy by −0.3 [−1.0, +0.3] points and politeness by −0.1 [−0.5, +0.4], both within ±2 (confirmed)"
+  },
+  {
+   "claim": "With invented brand-only option names Jev fell to near the cryptic-id floor, and a one-line description recovered 25 points.",
+   "page": "9",
+   "quote": "The brand word alone (Mossgate) fell to 5.8% accuracy, close to the 2.8% of cryptic ids, and a description added 25.0 points."
+  },
+  {
+   "claim": "Wrong labels concentrated on one rival class cost about 13 points more than wrong labels spread across rivals.",
+   "page": "10",
+   "quote": "Pointing every wrong label at one rival cost more than spreading them, by 13.2 points (13.8 on fresh items in Run 8)."
+  },
+  {
+   "claim": "Pool-noise and one-rival harms carried over to all six other decision models on fresh items, more consistently than the retrieval gain.",
+   "page": "13",
+   "quote": "Confusable pool noise and the one-rival penalty hurt on all six models, as context attacks carried over between decision systems [53]."
+  },
+  {
+   "claim": "One model (Decider Flash) collapsed on long private texts when shown correct examples and did better with wrong ones.",
+   "page": "15",
+   "quote": "On ScotLease, Decider Flash fell from 98.9% to 28.0% when shown three correctly labelled examples, yet scored 96.9% when the same examples carried wrong labels"
+  },
+  {
+   "claim": "Item-level confidence intervals over-reject badly on clustered evaluation data; class-level resampling is needed.",
+   "page": "6",
+   "quote": "At a nominal 5% level, item-level intervals then rejected 38 to 46% of the time and the class bootstrap 8.5 to 8.8%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Techniques were screened on Jev 1.13 only and the runs were sequential and adaptive, so cross-model counts describe Jev's levers.",
+   "page": "16",
+   "quote": "We screened techniques on Jev 1.13 alone and re-tested the ones that mattered there, so the cross-model counts describe Jev’s levers, not every lever"
+  },
+  {
+   "text": "Only top-1 accuracy was scored; no calibration metrics were reported.",
+   "page": "17",
+   "quote": "We report no log-loss, Brier score or calibration, although the probabilities are cached"
+  },
+  {
+   "text": "A single author planned and ran everything, with AI agents running the analyses.",
+   "page": "17",
+   "quote": "One author planned, approved and ran all ten runs; AI agents ran the analyses."
+  }
+ ],
+ "failure_modes_found": [
+  "majority-label / one-rival pull from wrong example labels",
+  "label copying from noisy example pools",
+  "following stale or shuffled class shares",
+  "planted-claim prompt injection defeating wording-only defences",
+  "model steering away from correctly labelled examples on long texts (Decider Flash, d1-ultra)",
+  "version drift (Jev 1.14 lost more to wrong labels than 1.13)",
+  "refusals (OpenAI Decisions) and API failures (Solar Decide HTTP 422)",
+  "cascade losing rare-class precision while keeping accuracy",
+  "placement sensitivity differing by model"
+ ],
+ "notes_for_review": "A large, carefully pre-planned prompting-lever study across eight hosted decision models, one chat model read via log-probabilities and local classifiers, with private synthetic sets to probe leakage. The new part is a cross-vendor map of non-adversarial harms (noisy pools, one-rival penalty, placement); gains from retrieval transfer less reliably than the harms. Evidence is strong on statistics (class-cluster bootstrap, Holm within runs, archived plan for Run 3) but it is an unreviewed single-author preprint, adaptive across runs, accuracy-only, and the private sets were written by language models. The supplied text was truncated in Appendix H (page 37)."
+}

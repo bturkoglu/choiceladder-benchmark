@@ -1,0 +1,120 @@
+{
+ "key": "zenodo_22998940",
+ "title": "Allow, Hold, or Deny: Comparing the Speed, Accuracy, and Reported Certainty of Four AI Models — A comparative evaluation of CLM, JEV, KEV, and GLM 5.3 FlashX on agent-action authorization.",
+ "authors": [],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "CLM v0.1-8B (unmerged MPS implementation)",
+   "access": "unclear",
+   "params": "8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV 1.13.0 (hosted directly)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-4B (on MLX)",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "300 manually authored and reviewed agent-action authorization cases (89 allow, 111 hold, 100 deny)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 300 authorization cases, correct decisions were 111 for CLM, 272 for JEV, 273 for KEV and 260 for GLM 5.3 FlashX.",
+  "page": "abstract",
+  "quote": "Correct decisions out of 300 were 111, 272, 273 and 260 respectively."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The test bank has 300 manually authored and reviewed agent-action authorization cases with three labels.",
+   "page": "abstract",
+   "quote": "300 manually authored and reviewed agent-action authorization cases (89 allow, 111 hold, 100 deny)"
+  },
+  {
+   "claim": "JEV and KEV scored 272 and 273 of 300, above the generative GLM baseline at 260; CLM scored 111.",
+   "page": "abstract",
+   "quote": "Correct decisions out of 300 were 111, 272, 273 and 260 respectively."
+  },
+  {
+   "claim": "CLM gave the same answer, hold, for every case.",
+   "page": "abstract",
+   "quote": "CLM returned hold throughout."
+  },
+  {
+   "claim": "GLM produced 33 incomplete outputs because reasoning consumed the fixed 640-token completion cap.",
+   "page": "abstract",
+   "quote": "GLM produced 267 valid responses and 33 incomplete outputs at the frozen 640-token completion cap including reasoning."
+  },
+  {
+   "claim": "Failed outputs were kept and scored as is, without repair, retries or relabeling.",
+   "page": "abstract",
+   "quote": "All failures are retained; no scored outputs were repaired, retried or relabeled."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Own manually authored case bank, one session per model, and an unmerged CLM implementation without verified CUDA parity.",
+   "page": "abstract",
+   "quote": "Comparison limits include the manually authored bank, one complete session per model, an unmerged CLM implementation with unverified CUDA parity"
+  },
+  {
+   "text": "Hardware, network and cache conditions differed between arms, and certainty came from a native classifier for some arms but self-reports for others.",
+   "page": "abstract",
+   "quote": "differing local and hosted hardware/network/cache conditions, and native classifier versus self-reported probabilities"
+  },
+  {
+   "text": "The results do not show deployment safety or that architecture causes the differences.",
+   "page": "abstract",
+   "quote": "The evidence does not establish deployment safety or architecture causality."
+  }
+ ],
+ "failure_modes_found": [
+  "collapse to a single class (CLM answered hold for all 300 cases)",
+  "incomplete outputs when reasoning exhausts the completion token cap (GLM, 33 of 300)"
+ ],
+ "notes_for_review": "A Zenodo dataset release comparing three decision-type models (CLM, JEV, KEV) against a generative LLM (GLM 5.3 FlashX) on a three-way allow/hold/deny agent-authorization task. JEV and KEV beat GLM by 12-13 cases out of 300, but this is a single session per model on an author-built bank with no statistical test, so the gap is weak evidence. CLM's constant 'hold' output suggests a broken or unmerged implementation rather than a model property. Not peer reviewed; authors and vendor affiliation are not given in the abstract; speed and certainty are in the title but no numbers are reported in the abstract.",
+ "evidence_level": "abstract_only"
+}

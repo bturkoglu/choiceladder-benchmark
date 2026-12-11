@@ -1,0 +1,103 @@
+{
+ "key": "10.64898_2026.11.27.769672",
+ "title": "Pretrained Decision Models in Bioinformatics: Comparable to Active-Learning Screening, Baseline-Dependent in Cell-Type Annotation, Behind a Trained Mass-Spectrometry Re-scorer",
+ "authors": [],
+ "date": "2026-11-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-ultra",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "science (bioinformatics/biomedical): systematic-review screening, drug-trial claim contradiction, cell-type annotation, mass-spectrometry peptide identification",
+ "tasks_benchmarks": [
+  "screening for 39 systematic reviews (vs ASReview)",
+  "detection of contradictory drug-trial claims (vs published benchmark results)",
+  "cell-type annotation from gene names in pancreas and heart (vs curated marker database)",
+  "peptide-spectrum match acceptance at 1% estimated error on one mass-spectrometry run (vs run-trained re-scorer)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Without task training, the two decision models matched ASReview in screening 39 systematic reviews and came close to the best published contradiction model, but on mass-spectrometry data accepted 30 to 55% fewer matches at 1% estimated error than a run-trained re-scorer.",
+  "page": "abstract",
+  "quote": "On numbers from one mass-spectrometry run they accepted 30 to 55% fewer matches at 1% estimated error than a re-scorer trained on that run."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "In screening for 39 systematic reviews, the decision models' reading order was not detectably different from ASReview at the ideal stopping point.",
+   "page": "abstract",
+   "quote": "in screening for 39 systematic reviews, their reading order showed no detectable difference from the active-learning screener ASReview at the ideal stopping point"
+  },
+  {
+   "claim": "On contradictory drug-trial claims the models scored close to the best published model.",
+   "page": "abstract",
+   "quote": "In detecting contradictory drug-trial claims, they scored close to the best published model."
+  },
+  {
+   "claim": "In cell-type annotation the models trailed a curated marker database in pancreas and led it in heart, with the margin depending on how the database was applied.",
+   "page": "abstract",
+   "quote": "they trailed it in pancreas and led it in heart, by a margin that depended strongly on how the database was applied"
+  },
+  {
+   "claim": "On numeric mass-spectrometry input the models accepted 30 to 55% fewer matches at 1% estimated error than a re-scorer trained on that run.",
+   "page": "abstract",
+   "quote": "On numbers from one mass-spectrometry run they accepted 30 to 55% fewer matches at 1% estimated error than a re-scorer trained on that run."
+  },
+  {
+   "claim": "The authors conclude the models are a practical first pass for text decisions but no substitute for a tool trained on the experiment's own numbers.",
+   "page": "abstract",
+   "quote": "Pretrained decision models are therefore a practical first pass for text-based decisions and worth trying where curated knowledge is thin, but no substitute for a tool trained on the experiments own numbers."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "lower yield than a run-specific trained re-scorer on numeric (mass-spectrometry) input",
+  "cell-type annotation advantage depends on tissue and on how the comparison database is applied"
+ ],
+ "notes_for_review": "One of few studies testing named decision models (Jev, d3-ultra) against established domain tools rather than against generative LLMs, across text-to-numeric tasks. Evidence is abstract-only: model access, readout, number of runs, statistical tests, and author affiliations are not stated. The mass-spectrometry result rests on a single run, and the contradiction-task comparison is against published results rather than a rerun baseline. Treating the curated marker database as a rules baseline and the active-learning screener and re-scorer as trained classifiers is a classification judgment from the abstract wording.",
+ "evidence_level": "abstract_only"
+}

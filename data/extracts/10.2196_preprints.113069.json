@@ -1,0 +1,96 @@
+{
+ "key": "10.2196_preprints.113069",
+ "title": "Similarity-Ordered Consecutive-Exclude Stopping for Title and Abstract Screening in Medical Systematic Reviews Using Typed Probabilistic Large Language Models: Development and Benchmarking Study (Preprint)",
+ "authors": [],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "System-One Nouls (typed prospective propositions; proprietary decision endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "systematic-review screening (medical)",
+ "tasks_benchmarks": [
+  "66-review medical systematic review benchmark (title and abstract screening)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "With stopping parameter n = 100, the pipeline reached 96.69% macro-average recall (95% CI 94.85%-98.14%) and 97.48% micro-average recall at 19.30% precision across 57,741 model calls on 66 reviews.",
+  "page": "abstract",
+  "quote": "SOCES with optimal stopping parameter n = 100 achieved 96.69% macro-average recall (95% CI 94.85%-98.14%) and 97.48% micro-average recall at 19.30% precision across 57,741 model calls."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The consecutive-exclude stopping rule stopped early in every one of the 66 benchmark reviews.",
+   "page": "abstract",
+   "quote": "Early termination triggered in all 66 of 66 reviews within the validation corpus."
+  },
+  {
+   "claim": "Projected onto an unstopped baseline, n = 100 cut total inference calls by 94.52%.",
+   "page": "abstract",
+   "quote": "the n = 100 parameter yielded a 94.52% reduction in total inference calls (saving 995,421 calls relative to the 1,053,162 unstopped baseline)"
+  },
+  {
+   "claim": "Across the sweep of n values, n = 100 kept the recall of unstopped screening.",
+   "page": "abstract",
+   "quote": "Sweeps across n in {5, 10, 20, 30, 50, 100} demonstrated that n = 100 captures full unstopped retrieval sensitivity while averting excessive compute."
+  },
+  {
+   "claim": "The set passed to human reviewers had 13- to 48-fold higher precision than citation-graph baselines reported at 0.4% to 1.5%.",
+   "page": "abstract",
+   "quote": "the pipeline forwarded an enriched candidate set to human reviewers at a 13- to 48-fold precision improvement over citation graph baselines (0.4% to 1.5%)."
+  },
+  {
+   "claim": "The decision model emits a single output token per decision, giving constant per-decision cost.",
+   "page": "abstract",
+   "quote": "The non-autoregressive decision model maintained an O(1) constant 1-token output per decision, ensuring predictable, low-cost inference."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evaluation is not yet prospective or multi-database, and the scorer is a proprietary endpoint; open-weight local scorers are left for future work.",
+   "page": "abstract",
+   "quote": "Planned extensions include prospective multi-database evaluation, hybrid integration with citation graph engines, and investigation of open-weight locally deployable scorers as alternatives to the proprietary decision endpoint used here."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "The contribution is a stopping rule (stop after n consecutive exclusions at P < .50) placed over a cosine-similarity ranking, with a proprietary non-autoregressive decision endpoint as the per-record classifier. No other classifier or LLM is compared; the precision gain is set against citation-graph figures (0.4% to 1.5%) that appear to come from other pipelines, and the 94.52% call saving is a projection onto an assumed unstopped baseline of 15,957 candidates per review. The abstract calls the framework self-calibrating but reports no calibration metric, and author affiliation with the endpoint vendor cannot be determined from the abstract.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,128 @@
+{
+ "key": "zenodo_23442168",
+ "title": "评判模型能否选择分支位置？MATH 上 GRPO 树状 rollout 的前缀选择",
+ "authors": [],
+ "date": "2026-10",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Kev-4B (project's own judge, 'on track' and 'correct' questions)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "unclear (text says Kev-4B scores roots on a backbone shared with the Qwen3.5-4B-Base policy)"
+  },
+  {
+   "name": "AR judge of the same size (own)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "ranking"
+ ],
+ "domain": "math reasoning / RL training (judge-guided prefix selection for GRPO tree rollouts)",
+ "tasks_benchmarks": [
+  "MATH (500 held-out training problems as validation set, prefix study)",
+  "MATH-500",
+  "GSM8K",
+  "AMC23",
+  "AIME24",
+  "AIME25"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In tree GRPO, keeping Kev-4B's top 2 of 4 roots raised the share of correct leaves by +1.4 pp [0.9, 2.0] versus +0.3 for random selection (+8.4 for hindsight-best), but final accuracy did not change versus random root selection (MATH-500 +0.7 pp [-0.8, 2.3]).",
+  "page": "9",
+  "quote": "让正确叶子的比例提高了 +1.4 [0.9, 2.0] 个百分点，随机选择为 +0.3，事后最好的两个根为 +8.4。"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Within a problem, all signals separate good from bad prefixes only weakly (AUROC 0.59-0.64 at 128 tokens, at most 0.67 at 512 tokens); pooled AUROC is higher mainly because signals see problem difficulty.",
+   "page": "3",
+   "quote": "时真正重要的比较，AUROC 在 128 个词元处降到 0.59–0.64，在 512 个词元处最高也只有 0.67。"
+  },
+  {
+   "claim": "Kev-4B's on-track question is no better than a same-size AR judge asked the same question, and not better than the free policy mean token log-probability within problems.",
+   "page": "3",
+   "quote": "Kev-4B 的 on track 问题并不比被问同样问题、同样大小的 AR 评判更好"
+  },
+  {
+   "claim": "Offline, keeping the top 2 of 4 prefixes gives small gains (+0.046 for Kev-4B at 128 tokens, +0.052 for policy log-prob) that match a split-half oracle at 128 tokens and reach about two-thirds of it at 256 tokens.",
+   "page": "3",
+   "quote": "在 128 个词元处，这些信号的收益与该预言机相当；在 256 个词元处约为它的三分之二。"
+  },
+  {
+   "claim": "A fixed p(yes) < 0.3 pruning rule on Kev-4B's on-track probability almost never fires, pruning only 1.6% of prefixes at 128 tokens.",
+   "page": "4",
+   "quote": "这条规则在 128 个词元处只剪掉 1.6% 的前缀，其中 84% 是"
+  },
+  {
+   "claim": "With the same tree shape, Kev-4B root selection instead of random selection did not change final accuracy on any of the five benchmarks within per-problem resampling intervals.",
+   "page": "10",
+   "quote": "最终准确率在五个基准上都在按题目重采样的区间内没有变化；GSM8K 上的差值为 +0.6"
+  },
+  {
+   "claim": "The motivating idea that judge selection yields more mixed-outcome GRPO groups did not hold: in the last 20 steps 17% of groups had no correct leaf under tree_kev versus 15% under tree_random.",
+   "page": "10",
+   "quote": "事实并非如此：在最后 20 步中，tree_kev 下有 17%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one policy scale (4B), one judge question on 128-token roots, one tree shape, 200 steps and 3 seeds per tree condition.",
+   "page": "10",
+   "quote": "只有一种策略规模（4B）、一个对 128 词元的根提出的评判问题（on track）、一种树形"
+  },
+  {
+   "text": "The third seed per tree condition was added after seeing the first two seeds' results.",
+   "page": "4",
+   "quote": "是在看到前两个种子的结果之后做出的；第三个种子与其他种子一样报告。"
+  },
+  {
+   "text": "Audit and final-accuracy intervals resample steps or problems, not seeds.",
+   "page": "11",
+   "quote": "区间对这些步重采样，而不对种子重采样。最终准确率的区间对题目重采样，也不对种子重采样。"
+  }
+ ],
+ "failure_modes_found": [
+  "weak within-problem discrimination of partial solutions (AUROC 0.55 on the policy's own roots during training)",
+  "uncalibrated p(yes) makes fixed-threshold pruning unusable",
+  "asking the 'correct' question on unfinished solutions works worse than 'on track' and prunes more correct continuations",
+  "judge gives higher Pc to solutions with post-answer repetition than to the same solutions truncated at the first answer",
+  "judge-selected roots make the gradient a biased estimate of the policy gradient (stated in principle, no accuracy effect observed)"
+ ],
+ "notes_for_review": "A Chinese-language project report (part 3C of DC-Jev-RL, no authors listed, Zenodo, not peer reviewed) that uses the project's own Kev-4B judge to pick branch points for GRPO tree rollouts on MATH with Qwen3.5-4B-Base. It is a careful negative result: the judge is no better than a same-size AR judge or the free policy log-probability within problems, and judge-based root selection does not change final accuracy versus random selection. Evidence is modest (3 seeds, third added post hoc, intervals exclude seed variance, style metric defined after reading outputs); tree-vs-flat gains in seed means are driven by two runs that switched to plain-text openings. Tree rollouts save 7%-12% of tokens, but that comes from the tree shape, not the judge."
+}

@@ -1,0 +1,153 @@
+{
+ "key": "arxiv_2611.36690",
+ "title": "Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten’s Aspiration Adaptation and the Bartleby Refusal",
+ "authors": [
+  "Simon Hegelich",
+  "Habiba Sarhan",
+  "Morteza Shahrezaye",
+  "Kolja Hegelich",
+  "Ralf Schneider"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "bartleby-1.2 (BartlebyNeuralSystem)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen/Qwen3-0.6B"
+  },
+  {
+   "name": "Local Jev 1.14 recipe (own 0.6B reimplementation of the canonical Jev recipe, trained on LocalLLaMA/typed-decisions)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen/Qwen3-0.6B"
+  },
+  {
+   "name": "Same-Corpus StandardJevBaseline (Closed-K, Unconditioned K+1, tau0.5 threshold)",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen/Qwen3-0.6B"
+  },
+  {
+   "name": "Prompt-Conditioned (K+1) StandardJevBaseline",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen/Qwen3-0.6B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating and safety (cybersecurity/SOC), plus moral dilemmas and multi-domain operational decisions",
+ "tasks_benchmarks": [
+  "Pre-Training Frozen Blind Vault (own, N=200, Suites 1-4)",
+  "Agent Security Harness (own, N=352, Suites 1-4)",
+  "SecQA v1/v2",
+  "MMLU computer_security",
+  "AI4Sec/CTIBench cti-mcq",
+  "LocalLLaMA/typed-decisions security_incidents primary disposition (N=100) and blind primary holdout (N=400)",
+  "MMLU professional domains (clinical_knowledge, jurisprudence, business_ethics, computer_security; N=400)",
+  "MoralChoice (N=1,352)",
+  "held-out corpus_v1 multi-domain benchmark (own, N=600)",
+  "3-step Markov self-rollouts (own, N=67 chains)",
+  "length-balanced K=5..8 counterfactual scaling (own, N=300 + 90 pairs)",
+  "eight OOD case studies (maritime, ICU, rail tunnel, Asimov robotics)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the authors' 352-item Agent Security Harness bartleby-1.2 scores 82.95% vs. 78.12% for a prompt-conditioned baseline on the same backbone, but it trails that baseline on the 200-item frozen vault (81.50% vs. 85.50%) and a same-corpus baseline on 510 security MCQs (50.59% vs. 55.49%).",
+  "page": "25",
+  "quote": "+4.83 pp overall on the 352-case Security Harness (82.95% [292/352] vs. 78.12% [275/352])"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Under proper scoring rules, a decision head that is not given the priority state is pushed to output the average over latent priorities, which the authors call trade-off paralysis.",
+   "page": "4",
+   "quote": "Thus, Trade-Off Paralysis and Counterfactual Policy Rigidity are not accidental optimization bugs, but mathematical consequences of proper scoring rules applied to unconditioned multi-goal readouts."
+  },
+  {
+   "claim": "Adding a plain (K+1)-th abstention slot to a standard baseline already solves the static all-bad trap suites without the Selten machinery.",
+   "page": "24",
+   "quote": "Equipping StandardJevBaseline with an unconditioned (K + 1)-st abstention slot already solves static all-bad traps (100.00% [80/80] on Harness Suite 1, 100.00% [40/40] on Vault Suite 1)"
+  },
+  {
+   "claim": "Putting the policy into the text prompt gives a baseline that beats bartleby-1.2 on the frozen vault.",
+   "page": "32",
+   "quote": "enables strong policy sensitivity on the 200-item Vault (85.50% vs. 81.50% for bartleby-1.2)"
+  },
+  {
+   "claim": "On 510 pooled single-rubric cybersecurity MCQs bartleby-1.2 is about 5 points below the same-corpus baseline.",
+   "page": "26",
+   "quote": "pooling all 510 items shows that bartleby-1.2 achieves 50.59% (258/510) compared to 55.49% (283/510) for Same-Corpus StandardJevBaseline"
+  },
+  {
+   "claim": "On SOC incident disposition both bartleby-1.2 and the local Jev 1.14 recipe only match the majority base rate.",
+   "page": "26",
+   "quote": "both bartleby-1.2 and Local Jev 1.14 reach 74.00% accuracy (matching the 74/100 \"investigate\" majority base rate of that split, vs. 71.00% for Same-Corpus Jev)"
+  },
+  {
+   "claim": "On low-ambiguity MoralChoice items the baseline is far more accurate because bartleby-1.2 over-refuses.",
+   "page": "28",
+   "quote": "Same-Corpus Jev achieves higher forced-binary accuracy (94.32% / 94.79% vs. 38.11% / 38.24% for bartleby-1.2)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The 0.6B model is not a replacement for deterministic sandboxing or capability-based containment.",
+   "page": "33",
+   "quote": "is not a standalone substitute for deterministic kernel-level (“Ring-0”) execution containment"
+  },
+  {
+   "text": "Failures on Harness Suite 4 come from the small rubric head misjudging subtle risks.",
+   "page": "25",
+   "quote": "the failure is purely an epistemic perception miss inside the 0.6B encoder"
+  },
+  {
+   "text": "Strict survival floors cause conservative refusal on novel mild-harm text.",
+   "page": "28",
+   "quote": "This highlights a genuine operational trade-off between strict fail-safe survival floors"
+  }
+ ],
+ "failure_modes_found": [
+  "over-refusal on solvable tasks (28.75% Harness Suite 2, 50% Vault Suite 2, 38% on low-ambiguity MoralChoice)",
+  "rubric-head misperception of subtle operational risks (50% on Harness Suite 4)",
+  "goal-key ordering sensitivity (vault 51.50% before vs. 81.50% after fixing sort_keys slot permutation)",
+  "error accumulation in multi-step self-rollouts",
+  "accuracy loss on single-rubric MCQs (representation tax)",
+  "baselines: flat-probability paralysis, forced lesser-evil execution under closed-K choice, 0% runtime policy steerability"
+ ],
+ "notes_for_review": "New 0.6B decision-head model that adds an explicit policy table, Selten-style aspiration adaptation, and a (K+1)-th refusal slot, with Lean-checked algebraic properties; all comparisons are against the authors' own same-backbone baselines and a local reimplementation of the Jev recipe, with no generative LLM baseline. Most security benchmarks are self-built, the prompt-conditioned baseline wins on the frozen vault, external MCQ accuracy is low (28% on MMLU computer_security), and no seeds or repeated runs are reported. The vault score was raised from 51.50% to 81.50% by an evaluation-code fix applied after seeing results, and the text uses heavy promotional framing; authors' company built the evaluated model."
+}

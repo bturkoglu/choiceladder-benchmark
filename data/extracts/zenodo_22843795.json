@@ -1,0 +1,124 @@
+{
+ "key": "zenodo_22843795",
+ "title": "The Agent Harness Playground v2: Bounded Multi-Agent Delegation, Structured Classification, and Embedded Quantitative Equity Research",
+ "authors": [
+  "Amardeep"
+ ],
+ "date": "2026-11-03",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "run routing (tool profile, root agent, research depth)",
+  "tool-search reranking",
+  "side-effect guardrail before tool calls (allow / confirm / block)",
+  "memory recall gate",
+  "advisory judging of deep-research reports",
+  "head-to-head on 12 labeled states against a 31B LLM control (smoke test)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 12 labeled states Jev was about 5.9x faster at p50 and about 2.5x cheaper per call than a 31B LLM control, with comparable schema validity; warm p50 latency was about 382 ms over 194 calls costing $0.0056 in total.",
+  "page": "20",
+  "quote": "In a head-to-head on 12 labeled states, Jev was ∼ 5.9× faster at p50 and ∼ 2.5× cheaper per call than the LLM control, with comparable schema validity and better urgency calibration on that small set."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jev is used as a classifier that returns probabilities over typed questions and generates no text.",
+   "page": "18",
+   "quote": "TypeSafe Jev is a “System One” model: it generates no prose."
+  },
+  {
+   "claim": "Several questions are answered in one forward pass, so extra questions add input cost but not latency.",
+   "page": "19",
+   "quote": "Questions are sampled in parallel in one forward pass, so adding a question raises input tokens and therefore cost, but not wall-clock latency."
+  },
+  {
+   "claim": "Raising the question count from 1 to 25 left Jev latency unchanged, while a 31B LLM control slowed from 2.3 s to 12.8 s for 1 to 10 questions.",
+   "page": "20",
+   "quote": "Going from 1 to 25 questions left p50 latency unchanged (∼ 0.95×), while a 31B LLM control went from 2.3 s to 12.8 s for 1 to 10 questions"
+  },
+  {
+   "claim": "Over 194 calls Jev had a warm p50 latency of about 382 ms and a total cost of $0.0056.",
+   "page": "20",
+   "quote": "On 194 calls with no failures, warm p50 latency was ∼ 382 ms and p90 ∼ 430 ms; a cold start was ∼ 900 ms; all 194 calls cost $0.0056."
+  },
+  {
+   "claim": "Every use of the classifier falls back to the behaviour that existed before it, so a failure never produces a guessed answer.",
+   "page": "19",
+   "quote": "The fallback is always the behaviour that preceded the classiﬁer, never a guessed answer."
+  },
+  {
+   "claim": "Increasing input size 21-fold raised latency by only about 11%, so the limit on state size is billing rather than speed.",
+   "page": "20",
+   "quote": "a 21× increase in input tokens moved latency by roughly 11%."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The accuracy comparison uses only 12 labeled states and is a smoke test, not a benchmark.",
+   "page": "20",
+   "quote": "The caveat is the sample: twelve states is a smoke test, not an accuracy benchmark."
+  },
+  {
+   "text": "The classifier can be confidently wrong; fallbacks limit damage but do not make it correct.",
+   "page": "32",
+   "quote": "A classiﬁer can be conﬁdently wrong; the design limits the damage"
+  },
+  {
+   "text": "The guardrail is fail-open: if the classifier is unreachable the tool call is allowed.",
+   "page": "33",
+   "quote": "The guardrail is fail-open by default: an unreachable classiﬁer allows the call."
+  }
+ ],
+ "failure_modes_found": [
+  "unreliable at counting (citation resolution moved to code)",
+  "possible confident errors (stated, not measured)",
+  "fail-open guardrail when the classifier is unavailable",
+  "cold-start latency about 900 ms vs 382 ms warm"
+ ],
+ "notes_for_review": "A single-author, non-peer-reviewed system description in which a closed-API decision model (TypeSafe Jev) serves as a sidecar for routing, tool reranking, a side-effect guardrail, memory recall and report judging inside an agent harness. The evidence is latency and cost on 194 calls plus a 12-state head-to-head against an unnamed 31B LLM; no accuracy figures, no ECE/Brier and no statistical test are reported, and the author calls it a smoke test. The claimed better 'urgency calibration' is given without a metric, and 'urgency' is not one of the six described uses. The paper is useful as a deployment pattern (multi-question single pass, explicit fail-soft fallback) rather than as accuracy evidence."
+}

@@ -1,0 +1,15 @@
+{
+ "key": "10.20944_preprints202611.2945.v1",
+ "domain_cat": "other",
+ "use_pattern": [
+  "reranker_retrieval",
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

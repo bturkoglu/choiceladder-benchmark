@@ -1,0 +1,17 @@
+{
+ "key": "zenodo_22898752",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

@@ -1,0 +1,75 @@
+{
+ "key": "zenodo_23189583",
+ "title": "Jev Runtime-Governance PoC",
+ "authors": [],
+ "date": "2026-10-06",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (version unclear)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "agents/tool gating (runtime governance)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the record describes a bounded proof of concept that places a probabilistic semantic decision component inside a deterministic governance shell.",
+  "page": "abstract",
+  "quote": "how a probabilistic semantic decision component can be integrated into a deterministic governance shell"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record is a bounded proof of concept for runtime governance.",
+   "page": "abstract",
+   "quote": "A bounded runtime-governance proof of concept"
+  },
+  {
+   "claim": "It examines integrating a probabilistic semantic decision component into a deterministic governance shell.",
+   "page": "abstract",
+   "quote": "how a probabilistic semantic decision component can be integrated into a deterministic governance shell"
+  },
+  {
+   "claim": "The decision component is not treated as permission, governance authority, or an autonomous runtime controller.",
+   "page": "abstract",
+   "quote": "without treating the component as permission, governance authority, or an autonomous runtime controller"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "A Zenodo software record describing an architectural pattern: the decision model's output is advisory and a deterministic shell keeps authority. The abstract reports no tasks, baselines, metrics or results, so it supports only a design-pattern statement, not any performance claim. Authors, Jev version and the exact role of Jev are not stated in the available text; the full repository would need checking before citing it for anything beyond the pattern."
+}

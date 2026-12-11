@@ -1,0 +1,85 @@
+{
+ "key": "zenodo_23089854",
+ "title": "rerank-bench: rerankers compared on MIRACL and BRIGHT StackOverflow",
+ "authors": [],
+ "date": "2026-10-01",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "System One classifier",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "ranking"
+ ],
+ "domain": "information retrieval / reranking, multilingual",
+ "tasks_benchmarks": [
+  "MIRACL (six languages)",
+  "BRIGHT StackOverflow"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The repository description reports no numerical results; it describes a comparison of a System One classifier, LLM relevance judges and dedicated rerankers, each reordering 24 candidates per question on MIRACL and BRIGHT StackOverflow.",
+  "page": "abstract",
+  "quote": "Each reorders 24 candidates per question from MIRACL (six languages) and BRIGHT StackOverflow"
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A System One classifier, LLMs used as relevance judges, and hosted and local dedicated rerankers are compared on identical candidates.",
+   "page": "abstract",
+   "quote": "Rerankers compared on identical candidates: a System One classifier, LLMs used as relevance judges, and dedicated rerankers, hosted and local."
+  },
+  {
+   "claim": "Each system reorders 24 candidates per question drawn from MIRACL (six languages) and BRIGHT StackOverflow.",
+   "page": "abstract",
+   "quote": "Each reorders 24 candidates per question from MIRACL (six languages) and BRIGHT StackOverflow"
+  },
+  {
+   "claim": "Candidates are presented to each system in the same way Stuga's judge sees them.",
+   "page": "abstract",
+   "quote": "seeing them the way Stuga's judge does"
+  },
+  {
+   "claim": "Code, candidates and the result of every call are released with the package.",
+   "page": "abstract",
+   "quote": "Code, candidates and every call's result are included."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Zenodo software record for a reranker benchmark that includes a 'System One classifier' alongside LLM judges and dedicated rerankers on public benchmarks (MIRACL, BRIGHT StackOverflow). The description gives no metrics, results, authors or model details, so it cannot support any performance claim. The reference to 'Stuga's judge' suggests a link to a product (Stuga), but vendor affiliation is not stated. Value for the review is mainly as a released, reusable artifact (code, candidates and per-call outputs); outcome_vs_strongest_baseline set to 'unclear' because a comparison exists but no result is reported."
+}

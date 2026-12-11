@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2611.37664",
+ "title": "A Comparative Reproducibility Study of Jev and Leading Reranking Models",
+ "authors": [
+  "Sajad Ebrahimi",
+  "Alireza Mirrokni",
+  "Negar Arabzadeh",
+  "Ebrahim Bagheri"
+ ],
+ "date": "2026-11-27",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ordinal",
+  "categorical",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "information retrieval (zero-shot document reranking)",
+ "tasks_benchmarks": [
+  "TREC DL19",
+  "TREC DL20",
+  "DL-Hard",
+  "BEIR TREC-COVID",
+  "BEIR SciFact",
+  "BEIR DBpedia-Entity",
+  "BEIR FiQA",
+  "BEIR ArguAna",
+  "BRIGHT AoPS",
+  "BRIGHT Biology",
+  "BRIGHT Economics",
+  "BRIGHT Earth Science",
+  "BRIGHT Psychology",
+  "BRIGHT StackOverflow"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev's pointwise graded mode (Score) reaches nDCG@10 comparable to GPT-4o-mini with the same prompts (about 0.43 average for both across 14 datasets) at up to 28x lower latency and up to 80% lower cost.",
+  "page": "11",
+  "quote": "Jev delivers up to a 28× speedup and up to an 80% cost reduction compared to GPT-4o-mini while matching or exceeding its ranking effectiveness."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Jev-Score is significantly better than BM25 on 10 of 14 datasets.",
+   "page": "8",
+   "quote": "Jev-Score significantly outperforms the BM25 baseline on 10 of the 14 datasets."
+  },
+  {
+   "claim": "Jev-Score is statistically indistinguishable from the strongest per-dataset baseline on only 6 of 14 datasets.",
+   "page": "8",
+   "quote": "on 6 of the 14 datasets, the performance difference between Jev-Score and the absolute strongest baseline for that dataset (either GPT-4o-mini or the best neural model) is not statistically significant"
+  },
+  {
+   "claim": "GPT-4o-mini stays clearly ahead on the reasoning-heavy BRIGHT datasets.",
+   "page": "9",
+   "quote": "retains a strong advantage on reasoning-intensive BRIGHT datasets (e.g., Earth Science and Biology)"
+  },
+  {
+   "claim": "List-based Choice selection performs poorly for generative models too, sometimes below BM25.",
+   "page": "9",
+   "quote": "The GPT-4o-mini Choice baseline exhibits similarly poor performance across the board, scoring lower than BM25 on ArguAna, AoPS, and Economics"
+  },
+  {
+   "claim": "Tournament decomposition helps Choice somewhat but still fails on long-passage datasets.",
+   "page": "10",
+   "quote": "tournament decomposition successfully completed on 10 of the 14 datasets, providing a modest effectiveness boost over both truncation and the native approach."
+  },
+  {
+   "claim": "Jev's per-query latency is lower than heavier local neural rerankers.",
+   "page": "11",
+   "quote": "Jev outpaces heavier neural models like RankZephyr-7B (21.65s) and Setwise FLAN-T5 (7.16s)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev is closed with undisclosed training data, so test contamination cannot be ruled out.",
+   "page": "13",
+   "quote": "We cannot definitively rule out test contamination on public datasets like MS MARCO, BEIR, or BRIGHT, though this threat applies equally to the GPT-4o-mini baseline."
+  },
+  {
+   "text": "Only BM25 top-100 candidate lists were reranked.",
+   "page": "13",
+   "quote": "we evaluate reranking strictly over a BM25 top-100 candidate list; results may differ when reranking deeper pools or candidates sourced from dense retrievers."
+  },
+  {
+   "text": "Latency comparisons between local GPUs and hosted APIs are noisy.",
+   "page": "13",
+   "quote": "latency comparisons between GPUs and hosted APIs are inherently noisy, as API latency is subject to network overhead, rate pacing, and parallel worker configurations."
+  }
+ ],
+ "failure_modes_found": [
+  "context-limit overflow on long-passage datasets (native Choice failed on 10 of 14 datasets)",
+  "first-option bias in Choice probabilities",
+  "Noul probabilities saturate near 0 and 1",
+  "listwise degradation consistent with lost-in-the-middle",
+  "weaker than GPT-4o-mini on reasoning-intensive retrieval (BRIGHT)"
+ ],
+ "notes_for_review": "Independent academic benchmark of one closed decision-model API (Jev 1.13.0) for reranking on 14 public datasets, with paired t-tests and Holm correction, same prompts for GPT-4o-mini, and released code; single run and only one generative LLM baseline (GPT-4o-mini), not a frontier model. Jev-Score roughly ties GPT-4o-mini on average nDCG@10, loses on BRIGHT and to supervised rerankers on TREC DL, and is significantly below the best baseline on up to 8 of 14 datasets, so 'matching or exceeding' is stronger than the tables support. Calibration is asserted but never measured; latency/cost figures in the text (7-50 s, $0.88-$4.78 vs $3.94-$24.41) do not match the medians in Table 3. Not peer reviewed; BM25 serves as the non-learned reference baseline."
+}

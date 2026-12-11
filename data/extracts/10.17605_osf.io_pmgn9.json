@@ -1,0 +1,87 @@
+{
+ "key": "10.17605_osf.io_pmgn9",
+ "title": "Reasoning effort and context fill in LLM code review: a preregistered study on real pull requests in Nim and Gleam",
+ "authors": [],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unclear (panel of three decision models from three different vendors, used as scorers)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "software engineering / automated code review (decision models used as judges)",
+ "tasks_benchmarks": [
+  "44 review units from 24 real pull requests in two public repositories (Nim and Gleam), 89 confirmed defects"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a study registration; it reports no results, only the design: 44 review units from 24 pull requests with 89 defects, with detection scored by three decision models.",
+  "page": "abstract",
+  "quote": "The material is 44 review units drawn from 24 real pull requests in two public repositories written in niche languages (Nim and Gleam), with 89 defects"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Defect detection in the study is scored by a panel of three decision models from three vendors.",
+   "page": "abstract",
+   "quote": "Detection is scored by a panel of three decision models from three different vendors."
+  },
+  {
+   "claim": "The study measures how two flash-tier LLMs' ability to find confirmed defects depends on configured reasoning effort and context fill.",
+   "page": "abstract",
+   "quote": "This study measures how the ability of two \"flash\"-tier LLMs to find real, confirmed defects in pull requests depends on (a) the configured reasoning effort"
+  },
+  {
+   "claim": "Prior benchmarks report that code-review quality degrades with more context and that larger models do not reliably beat smaller ones.",
+   "page": "abstract",
+   "quote": "Recent benchmarks show that review quality degrades as more context is supplied and that larger models do not reliably outperform smaller ones"
+  },
+  {
+   "claim": "Prior benchmarks held reasoning effort fixed or did not report it.",
+   "page": "abstract",
+   "quote": "they hold reasoning effort fixed or leave it unreported."
+  },
+  {
+   "claim": "Ground-truth defects were flagged by a commercial automated reviewer and later fixed by the pull-request author.",
+   "page": "abstract",
+   "quote": "89 defects that were flagged by a commercial automated reviewer and subsequently fixed by the author."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "OSF preregistration of a code-review study; decision models appear only as a three-vendor scoring panel, not as the object of study. No results, model names, readout method or agreement figures for the judge panel are given in the abstract. Relevant to the survey mainly as an example of decision models used as evaluators in a preregistered design; the ground truth depends on defects flagged by one commercial reviewer, so recall against all defects is not measured.",
+ "evidence_level": "abstract_only"
+}

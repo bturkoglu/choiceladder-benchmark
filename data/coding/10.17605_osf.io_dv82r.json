@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_dv82r",
+ "domain_cat": "other",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [],
+ "benchmarks": [
+  "Meta-World"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

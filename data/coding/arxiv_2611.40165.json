@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.40165",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "reward_signal",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "embedding_or_knn",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "BrokenVideos",
+  "DeeptraceReward"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

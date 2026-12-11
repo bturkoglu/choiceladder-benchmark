@@ -16,4 +16,11 @@ X["logprob_baseline"] = dict(n=int((G.base == "llm_logprob_readout").sum()), bet
 X["role_counts_all"] = D.role.value_counts().to_dict(); X["own_mixed"] = int((D.own == "mixed").sum())
 X["full_no_comparison"] = int(F.outcome.isin(["no_comparison", "unclear"]).sum()); X["full_attack"] = int((F.role == "attack").sum())
 X["speed_other_examples"] = F[F.speed == "other"].outcome.value_counts().to_dict()
+import glob as _g
+L_ = os.path.join(H, "..", "lit"); run = {"all": [0, 0], "builder": [0, 0], "independent": [0, 0]}
+for _, r in F.iterrows():
+    e = json.load(open(f"{L_}/extract/{r.key}.json")); y = e.get("baselines", {}).get("llm_logprob_readout") == "yes"
+    for g in ["all", r.role]:
+        if g in run: run[g][0] += int(y); run[g][1] += 1
+X["logprob_baseline_run"] = {g: dict(n=v[0], of=v[1], pct=round(100 * v[0] / v[1])) for g, v in run.items()}
 json.dump(X, open(f"{H}/extra.json", "w"), indent=1); print(json.dumps(X, indent=1))

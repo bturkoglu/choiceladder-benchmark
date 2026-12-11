@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.40847",
+ "title": "OLED: Online Latent Exception Detector via Semantic Rules and Jev for Embodied Tasks",
+ "authors": [
+  "Xueliang Sun",
+  "Ziyi Liu",
+  "Bo Liu",
+  "Wanyou Wang",
+  "Qichen Tan",
+  "Jiajie Xu",
+  "He Huang",
+  "Min Zhang",
+  "Zhijun Li"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (version not stated; accessed via TypeSafe official API, frozen)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question",
+  "binary"
+ ],
+ "domain": "robotics / embodied manipulation failure monitoring",
+ "tasks_benchmarks": [
+  "LIBERO-Pro",
+  "ViFailBack",
+  "SAFE-WidowX",
+  "SAFE-Franka",
+  "R1 real-world Cube/Block cross-task transfer (supplement)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across four task-disjoint robot datasets, the OLED pipeline built on frozen Jev raises balanced accuracy over ViFailback-8B by 3.1 to 10.3 points, and on ViFailBack raises strict ±25-frame accuracy from 23.75% to 38.75%.",
+  "page": "1",
+  "quote": "Across four simulation and real-robot datasets with task-disjoint evaluation, OLED improves balanced accuracy over ViFailback-8B by 3.1–10.3 percentage points."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Asked a single direct detection question, Jev almost never raises an alarm, so the gains come from the rule generation and temporal logic around it.",
+   "page": "7",
+   "quote": "Direct Jev assessment yields BA close to 50% on the three real-world datasets, with failure recall no higher than 7.69%."
+  },
+  {
+   "claim": "All event, goal and manipulation questions are answered in one Jev call per monitoring window.",
+   "page": "2",
+   "quote": "All judgments are collected in a single model call per monitoring window, reducing online inference overhead."
+  },
+  {
+   "claim": "Jev requests are faster than all generative API assessors tested but slower than local detectors.",
+   "page": "9",
+   "quote": "historical successful Jev request P50/P95 of 0.328/0.581 s, below all API alternatives but above the local detectors."
+  },
+  {
+   "claim": "A DoReMi-style monitor using GPT-6.1 Sol has higher BA and recall than OLED on ViFailBack, though OLED localizes more failures within the ±25-frame window.",
+   "page": "9",
+   "quote": "At the same FPR, OLED localizes three additional failures within ±25 frames compared with DoReMi-GPT despite lower BA and recall"
+  },
+  {
+   "claim": "On ViFailBack, OLED raises strict ±25-frame window accuracy over ViFailback-8B.",
+   "page": "1",
+   "quote": "On ViFailBack, it increases strict ±25-frame window accuracy from 23.75% to 38.75%."
+  },
+  {
+   "claim": "Removing the goal-monitoring route causes the largest drop in balanced accuracy on every dataset.",
+   "page": "9",
+   "quote": "Removing goal monitoring yields the largest BA decrease on all four datasets"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "On SAFE-Franka, OLED flags most successful executions as failures.",
+   "page": "7",
+   "quote": "OLED achieves 68.21% recall, but its 60.00% FPR means that more than half of successful executions are incorrectly classified as failures."
+  },
+  {
+   "text": "Latency comparisons across methods are not like-for-like.",
+   "page": "9",
+   "quote": "Differences in workload and timing scope limit direct latency comparisons."
+  },
+  {
+   "text": "False alarms under visual ambiguity and closed-loop recovery are left for future work.",
+   "page": "10",
+   "quote": "Future work will focus on reducing false exception reports under visual ambiguity and evaluating the monitor within closed-loop recovery."
+  }
+ ],
+ "failure_modes_found": [
+  "direct Jev querying is overly conservative (near-zero failure recall)",
+  "high false-positive rate on SAFE-Franka (60% FPR; 86.67% in one task group)",
+  "recall–FPR trade-off varies strongly across datasets",
+  "within the same pipeline, a generative assessor (GPT-6.1 Sol) gives higher BA than Jev"
+ ],
+ "notes_for_review": "Applies frozen, closed-API Jev as a multi-question categorical evidence assessor inside a robot failure monitor; the LLM-induced rule families and hand-built temporal logic do most of the work, since Jev queried directly scores near chance with almost no recall. The most relevant comparison for the survey is Table 5: swapping Jev for generative API models in the same pipeline, GPT-6.1 Sol gives higher BA (75.64 vs 71.03) and DoReMi-GPT higher still (78.72), while Jev is about 27 times faster at P50 and leads on ±25-frame accuracy; cost is not reported. Results are averaged over three runs with no confidence intervals, and ViFailBack has only 15 held-out successes, so its FPR moves in 6.67-point steps. The paper has no vendor authors and is not peer reviewed; a code link is listed but its contents could not be checked."
+}

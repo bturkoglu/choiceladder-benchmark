@@ -1,0 +1,129 @@
+{
+ "key": "arxiv_2611.31056",
+ "title": "DKnown-Jev-2: Article-Level Answer-Evidence Classification and Efficient Inference with a Pre-trained Language Model",
+ "authors": [
+  "Qi Li",
+  "Jianjun Xu",
+  "Jiu Li",
+  "Pingtao Wei"
+ ],
+ "date": "2026-11-27",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "DKnown-Jev-2 (own model)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decision (OpenAI Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "normative knowledge question answering / RAG evidence selection (applicability of rules and policies)",
+ "tasks_benchmarks": [
+  "DKnown-Jev-2 article-level Answer Evidence vs Non-answer Evidence test set (972 manually annotated instances, 317 multi-paragraph; public on Hugging Face CaiZhiTech/DKnown-Jev-2)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 972 test instances DKnown-Jev-2 reaches 91.77% accuracy and 91.28% macro-F1, versus 89.61%/88.92% for Jev and 83.74%/83.00% for OpenAI Decision.",
+  "page": "1",
+  "quote": "On a manually annotated test set of 972 evaluation instances, DKnown-Jev-2 achieves 91.77% accuracy and 91.28% macro-F1, outperforming Jev by 2.16 and 2.37 percentage points,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The model is a Qwen3.5-9B backbone with a pointer-style head that scores AE/NE from hidden states at marker tokens.",
+   "page": "4",
+   "quote": "DKnown-Jev-2 is built on Qwen3.5-9B [9] and uses a pointer-style decision structure."
+  },
+  {
+   "claim": "Both label scores come from one forward pass and are turned into a probability distribution without autoregressive decoding.",
+   "page": "5",
+   "quote": "AE and NE scores are produced simultaneously and converted with Softmax into a probability distribution;"
+  },
+  {
+   "claim": "The model beats both Jev and OpenAI Decision on every reported classification metric.",
+   "page": "6",
+   "quote": "DKnown-Jev-2 outperforms both baselines on all reported classification metrics."
+  },
+  {
+   "claim": "The model has the highest accuracy in the single, 2-3 and 4+ paragraph groups.",
+   "page": "6",
+   "quote": "DKnown-Jev-2 has the highest accuracy in all three groups"
+  },
+  {
+   "claim": "Average response time is about 118 ms on one RTX 4090 at concurrency one; no latency is reported for the baselines.",
+   "page": "6",
+   "quote": "the model has an average response time of approximately 118 ms with concurrency set to one"
+  },
+  {
+   "claim": "A trivial always-NE baseline already reaches 62.76% accuracy because of class imbalance.",
+   "page": "3",
+   "quote": "an always-NE majority baseline has 62.76% accuracy"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The contribution of the optional RLCD auxiliary loss is not isolated.",
+   "page": "5",
+   "quote": "We do not attribute performance gains to RLCD alone."
+  },
+  {
+   "text": "Paragraph-count stratification is confounded with question content, class balance and applicability conditions.",
+   "page": "6",
+   "quote": "performance is also affected by question content, class distribution, and applicability conditions."
+  },
+  {
+   "text": "The classifier does not settle completeness, conflicts or citation support for downstream generation.",
+   "page": "3",
+   "quote": "In downstream answer generation, completeness, evidence conflicts, and citation support must still be checked."
+  }
+ ],
+ "failure_modes_found": [
+  "non-evidence false positives (OpenAI Decision 101 FP vs 49 for DKnown-Jev-2)",
+  "evidence misses / false negatives (Jev 48 FN vs 31)"
+ ],
+ "notes_for_review": "A vendor-built Qwen3.5-9B decision model with a pointer head and single-pass readout, extending the earlier single-paragraph DKnown-Jev to whole articles; the 972-item test set is public but training data, its size, and any test/train separation are not described. The 2.16-point gain over Jev (21 instances) comes from a single run with no confidence interval or significance test, and 'Jev' is not identified precisely (version, access). Latency is given only for the authors' model, so no speed comparison with the baselines is possible; calibration is not evaluated even though probabilities are output."
+}

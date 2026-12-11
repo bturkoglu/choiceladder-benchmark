@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.41675",
+ "title": "HumanDec: Are System One Decision Models Better Predictors of Human Visual Choices?",
+ "authors": [
+  "Dengzhe Hou"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "d1-3B (Liquid AI)",
+   "access": "open_weights",
+   "params": "3B",
+   "base_model": "LFM2.5-VL-3B (language backbone averaged with LFM2.5-2.6B)"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "cognitive science / prediction of human visual recognition choices (vision-language)",
+ "tasks_benchmarks": [
+  "model-vs-human (low-pass, uniform-noise, sketch held-out folds)",
+  "ImageNet16H (cross-experiment transfer and within-dataset control)",
+  "16-class degraded-image recognition"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With source-validation temperature calibration the two decision checkpoints start ahead of their bases in human-choice NLL in all six external settings, but after fine-tuning both on the same human choices this advantage shrinks or reverses in 16 of 18 paired contrasts.",
+  "page": "9",
+  "quote": "advantage shrinks or reverses in 16 of 18 comparisons, so a"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Before adaptation and after temperature calibration, both decision checkpoints predict external human choices better than their base models.",
+   "page": "9",
+   "quote": "model pairs, the decision checkpoints lead after calibration,"
+  },
+  {
+   "claim": "After matched human-choice fine-tuning the decision checkpoints' advantage shrinks or reverses in 16 of 18 comparisons; afterwards the decision checkpoint is ahead in six, the base in four, and eight are indistinguishable.",
+   "page": "9",
+   "quote": "advantage shrinks or reverses in 16 of 18 comparisons, so a"
+  },
+  {
+   "claim": "The starting advantage depends on calibration: without calibration Intern-Decision is worse than Qwen in all three folds.",
+   "page": "4",
+   "quote": "input. Without calibration, Intern is worse than Qwen in all"
+  },
+  {
+   "claim": "On source tests, training on human choices predicts held-out human choices better than correct-label training.",
+   "page": "4",
+   "quote": "Human training predicts held-out human choices better than"
+  },
+  {
+   "claim": "On the independent ImageNet16H experiment, correct-label training gives lower overall NLL in most comparisons.",
+   "page": "6",
+   "quote": "On source-nonoverlapping ImageNet16H, 29 of 36 paired"
+  },
+  {
+   "claim": "Human-choice training matches the observer's specific wrong category 2.15 to 2.71 percentage points more often on ImageNet16H error trials.",
+   "page": "6",
+   "quote": "specific wrong category 2.15 to 2.71 percentage points more"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The external test changes images, observers and procedure at once, so the transfer result cannot be attributed to a single change.",
+   "page": "9",
+   "quote": "ages, observers and procedure at once, so the transfer result"
+  },
+  {
+   "text": "All fits use one adaptation recipe on one 16-class recognition task; other recipes or tasks could change effect sizes.",
+   "page": "9",
+   "quote": "six or seven in ImageNet16H. All fits use one adaptation"
+  },
+  {
+   "text": "Model pretraining may have included the test images.",
+   "page": "11",
+   "quote": "are used where no source is available. We cannot rule out"
+  }
+ ],
+ "failure_modes_found": [
+  "starting advantage depends on temperature calibration",
+  "Intern-Decision advantage persists with visual content removed (output prior rather than visual evidence)",
+  "decision-checkpoint advantage erodes after fine-tuning on human data",
+  "human-label NLL benefit does not reliably transfer across experiments"
+ ],
+ "notes_for_review": "Rare paired design: two open-weight decision models are compared with their own base checkpoints under identical label-logit readout and identical LoRA adaptation, with 3 seeds, option-order averaging and paired bootstrap intervals. The main finding is a cautionary one: decision post-training gives a calibrated head start in predicting human visual choices, but it is largely lost once both checkpoints are fine-tuned on the same human data. Evidence is careful but narrow (one 16-class task, one recipe, 3-4B models, single author, arXiv preprint). The paper uses both 'HumanDec' (title) and 'HuDec' (body) for the same benchmark, and no latency or cost data are reported."
+}

@@ -1,0 +1,93 @@
+{
+ "key": "zenodo_24644287",
+ "title": "Indonesian meme moderation: anonymized code and experimental outputs for peer review",
+ "authors": [],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "System-One decision model",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "content moderation (Indonesian memes, multimodal)",
+ "tasks_benchmarks": [
+  "IndoMeme"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result is given; the record only states that a System-One decision model is compared with seven generative vision-language models on IndoMeme.",
+  "page": "abstract",
+  "quote": "Anonymized reproducibility package comparing a System-One decision model with seven generative vision-language models on IndoMeme."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package compares a System-One decision model with seven generative vision-language models on the IndoMeme corpus.",
+   "page": "abstract",
+   "quote": "Anonymized reproducibility package comparing a System-One decision model with seven generative vision-language models on IndoMeme."
+  },
+  {
+   "claim": "The package contains analysis scripts, saved per-call model outputs, split identifiers, labels, result tables and figures.",
+   "page": "abstract",
+   "quote": "Includes analysis scripts, saved per-call model outputs, split identifiers, labels, result tables and figures."
+  },
+  {
+   "claim": "The experiments were run on 22-25 November 2026.",
+   "page": "abstract",
+   "quote": "Experiments were conducted on 22–25 November 2026."
+  },
+  {
+   "claim": "Code is released under MIT and model outputs, tables and figures under CC BY 4.0.",
+   "page": "abstract",
+   "quote": "Code is licensed under MIT; model outputs, tables and figures under CC BY 4.0; see the included LICENSE."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The IndoMeme images and OCR text are not included; the corpus must be obtained from its original authors.",
+   "page": "abstract",
+   "quote": "The original IndoMeme images and OCR text are not redistributed; obtain the corpus from its authors (aiatums/INDOMEME)."
+  },
+  {
+   "text": "The record is a review copy of code and outputs, not a paper or preprint.",
+   "page": "abstract",
+   "quote": "It is not a manuscript or preprint."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an anonymized reproducibility package for a manuscript under peer review, not a paper; it reports no results, metrics or model details in the description. It signals a multimodal content-moderation comparison of one decision model against seven generative VLMs on Indonesian memes, which is a domain not otherwise common in the corpus. Author names are masked, so vendor affiliation cannot be judged; cite only as evidence that such a comparison exists, and look for the companion paper.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,65 @@
+{
+ "key": "arxiv_2611.37375",
+ "results": [
+  {
+   "model": "Jev 1.14",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "Tool selection, 1,694 cases",
+   "setting": "zero_shot",
+   "metric": "other:case_exact_accuracy",
+   "value": 96.4,
+   "page": "24",
+   "quote": "Jev 1.14 67.17 22.12 0.1101 80.31 96.40†"
+  },
+  {
+   "model": "Perplexity Decider-V1",
+   "family": "perplexity",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "Tool selection, 1,694 cases",
+   "setting": "zero_shot",
+   "metric": "other:case_exact_accuracy",
+   "value": 97.99,
+   "page": "24",
+   "quote": "Perplexity Decider-V1 62.38 21.48 0.1555 78.64 97.99"
+  },
+  {
+   "model": "Clef-Omni",
+   "family": "clef",
+   "authors_built_it": false,
+   "benchmark": "BFCL",
+   "subset": "Tool selection, 1,694 cases",
+   "setting": "zero_shot",
+   "metric": "other:case_exact_accuracy",
+   "value": 98.47,
+   "page": "24",
+   "quote": "Clef-Omni 56.91 14.85 0.2761 61.88 98.47"
+  },
+  {
+   "model": "LightDecision-1 4B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BFCL",
+   "subset": "Tool selection, 1,694 cases",
+   "setting": "zero_shot",
+   "metric": "other:case_exact_accuracy",
+   "value": 85.89,
+   "page": "24",
+   "quote": "LightDecision-1 4B 60.72 20.06 0.3442 73.04 85.89"
+  },
+  {
+   "model": "LightDecision-1 27B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "BFCL",
+   "subset": "Tool selection, 1,694 cases",
+   "setting": "zero_shot",
+   "metric": "other:case_exact_accuracy",
+   "value": 95.87,
+   "page": "24",
+   "quote": "LightDecision-1 27B 76.41 36.33 0.0565 85.07 95.87"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "key": "arxiv_2611.39947",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "CLINC150",
+  "Banking77",
+  "OpenDecisions"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

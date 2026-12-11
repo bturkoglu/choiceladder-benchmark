@@ -1,0 +1,144 @@
+{
+ "key": "zenodo_22947926",
+ "title": "DecPort: Distinguishing Cross-Backbone Decision-Behavior Transfer from Frozen-Core Portability",
+ "authors": [
+  "Lorenzo Suffritti"
+ ],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Open-Jev-2B (teacher/source system)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B (LoRA rank 8)"
+  },
+  {
+   "name": "own model: DecPort adapter + frozen Open-Jev linear core or learned nonlinear DecisionCore (1,118,977-parameter core) on SmolLM2-360M-Instruct",
+   "access": "own",
+   "params": "360M frozen backbone; adapter 386,944 trainable (0007)",
+   "base_model": "SmolLM2-360M-Instruct"
+  },
+  {
+   "name": "own model: DecPort adapter + DecisionCore on Gemma 3 270M Instruct",
+   "access": "own",
+   "params": "270M frozen backbone; adapter 345,344 trainable (0007)",
+   "base_model": "gemma-3-270m-it"
+  },
+  {
+   "name": "own model: DecPort adapter + DecisionCore on TinyLlama-1.1B-Chat",
+   "access": "own",
+   "params": "1.1B frozen backbone; adapter 528,384 trainable (0007)",
+   "base_model": "TinyLlama-1.1B-Chat-v1.0"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "ARC-Easy",
+  "BoolQ",
+  "Yelp Review Full",
+  "OpenBookQA (OOD)",
+  "QNLI (OOD)",
+  "Amazon Reviews Multi (OOD)",
+  "JevBench v1.4.0 public subset (231/534 tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In the preregistered final gate (decision 0007), the learned shared DecisionCore did not beat a scale-matched random core (mean A-B ID accuracy differences from -0.0145 to +0.0147), while correct- vs mismatched-teacher distillation gained +0.10 to +0.17 ID accuracy in 5/5 seeds on all three targets; the mechanical verdict was NO-SHIP.",
+  "page": "12",
+  "quote": "The learned nonlinear core does not produce the preregistered accuracy advantage over the scale-matched random nonlinear core on any target."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Small adapters on frozen target backbones learned input-specific decision behavior from the Open-Jev decision model without target labels.",
+   "page": "7",
+   "quote": "lightweight target adapters learned input-specific decision behavior from a real external Open-Jev system across three heterogeneous frozen language-model backbones without access to target ground-truth labels"
+  },
+  {
+   "claim": "With a scalar linear decision head, the trainable adapter can absorb the readout, so a random head works about as well as the learned one.",
+   "page": "8",
+   "quote": "The adapter can learn an input-dependent mapping whose projection through either the learned or random scalar readout matches the teacher distribution."
+  },
+  {
+   "claim": "A target-specific distilled head without a shared core matched or beat the shared learned-core route on almost all splits.",
+   "page": "13",
+   "quote": "It matches or exceeds A in mean accuracy on every listed split except SmolLM2 OOD, where A is higher by 0.0041."
+  },
+  {
+   "claim": "On the JevBench public subset the ported students were only modestly above uniform guessing and far below the teacher.",
+   "page": "9",
+   "quote": "Thus the ported targets are modestly above the uniform expectation but substantially below the teacher."
+  },
+  {
+   "claim": "Binary (Noul) decisions did not transfer; students reproduced only the marginal label rate, already on training inputs.",
+   "page": "8",
+   "quote": "This is a marginal-behavior collapse, not simply an OOD generalization failure, because it is already present on the training decisions."
+  },
+  {
+   "claim": "Better latent-space alignment did not imply better decision accuracy.",
+   "page": "2",
+   "quote": "improved latent reconstruction did not monotonically translate into improved decision accuracy"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only three small target families and one Open-Jev/Qwen source representation were tested.",
+   "page": "14",
+   "quote": "It should not be extrapolated to arbitrary architectures, scales, or representation boundaries."
+  },
+  {
+   "text": "Reproduction was bit-exact but in the same hardware/software environment only.",
+   "page": "14",
+   "quote": "There is no cross-hardware replication and no independent research-group replication."
+  },
+  {
+   "text": "OOD gains are smaller and OOD calibration is poor.",
+   "page": "14",
+   "quote": "Input-specific accuracy gains shrink OOD, and final-gate OOD calibration remains poor"
+  }
+ ],
+ "failure_modes_found": [
+  "binary (Noul) marginal collapse: near-constant false in 0006, near-constant true in 0007",
+  "poor OOD calibration (TinyLlama OOD NLL 3.54 +/- 1.35, OOD ECE up to 0.31)",
+  "adapter absorbs/reparameterizes linear decision head (identifiability confound)",
+  "Choice transfer does not generalize uniformly under dataset shift",
+  "context-length refusals (TinyLlama refused 37 JevBench tasks)",
+  "latent alignment improves geometry without preserving decisions"
+ ],
+ "notes_for_review": "Single-author, AI-assisted Zenodo technical report (not peer reviewed) that uses the open Open-Jev-2B decision model as a teacher and distills its typed Choice/Boolean/Score outputs into adapters on three small frozen LLMs. The central portability hypothesis fails under a preregistered gate (learned core no better than a scale-matched random core or a target-specific head), while label-free input-specific distillation is supported against a mismatched-teacher control. Hygiene is unusually strong (5 seeds, preregistered thresholds, audits with tamper tests, bit-exact same-environment rerun), but models are tiny, JevBench is the public subset only, and students stay far below the teacher (73-89 vs 137/231, uniform 73.4). Cost is reported only as trainable-parameter counts; no latency numbers; the 0006 teacher replay scored 151/231 versus the published 150/231."
+}

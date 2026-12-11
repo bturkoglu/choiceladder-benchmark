@@ -1,13 +1,153 @@
-{"_note": "Hand-checked groups (2026-11-24). primary = record used in counts; others are versions, translations, preregistrations or data/code companions of the same study.",
+{
+ "_note": "Hand-checked groups (2026-11-24). primary = record used in counts; others are versions, translations, preregistrations or data/code companions of the same study.",
  "groups": [
-  {"primary": "zenodo_23293731", "others": {"10.17605_osf.io_xh7qu": "earlier version/preregistration"}},
-  {"primary": "10.26434_chemrxiv.15011703_v1", "others": {"zenodo_23951383": "data and code"}},
-  {"primary": "zenodo_23745356", "others": {"zenodo_23336906": "reproducibility package"}},
-  {"primary": "arxiv_2610.33389", "others": {"zenodo_23604730": "dataset and reproduction artifact"}},
-  {"primary": "zenodo_22901852", "others": {"zenodo_22901248": "abstract record of same study", "zenodo_22902024": "Chinese translation"}},
-  {"primary": "zenodo_23224941", "others": {"zenodo_23224891": "record of same study"}},
-  {"primary": "10.13140_rg.2.2.10117.92645", "others": {"10.13140_rg.2.2.17189.26084": "version", "10.13140_rg.2.2.26941.01760": "version", "10.13140_rg.2.2.24109.86240": "version"}},
-  {"primary": "zenodo_24242881", "others": {"zenodo_24431369": "raw answers, results and code"}}
+  {
+   "primary": "zenodo_23293731",
+   "others": {
+    "10.17605_osf.io_xh7qu": "earlier version/preregistration"
+   }
+  },
+  {
+   "primary": "10.26434_chemrxiv.15011703_v1",
+   "others": {
+    "zenodo_23951383": "data and code"
+   }
+  },
+  {
+   "primary": "zenodo_23745356",
+   "others": {
+    "zenodo_23336906": "reproducibility package"
+   }
+  },
+  {
+   "primary": "arxiv_2610.33389",
+   "others": {
+    "zenodo_23604730": "dataset and reproduction artifact"
+   }
+  },
+  {
+   "primary": "zenodo_22901852",
+   "others": {
+    "zenodo_22901248": "abstract record of same study",
+    "zenodo_22902024": "Chinese translation"
+   }
+  },
+  {
+   "primary": "zenodo_23224941",
+   "others": {
+    "zenodo_23224891": "record of same study"
+   }
+  },
+  {
+   "primary": "10.13140_rg.2.2.10117.92645",
+   "others": {
+    "10.13140_rg.2.2.17189.26084": "version",
+    "10.13140_rg.2.2.26941.01760": "version",
+    "10.13140_rg.2.2.24109.86240": "version"
+   }
+  },
+  {
+   "primary": "zenodo_24242881",
+   "others": {
+    "zenodo_24431369": "raw answers, results and code"
+   }
+  },
+  {
+   "primary": "zenodo_23329430",
+   "others": {
+    "zenodo_23328988": "code (same title)"
+   },
+   "added": "2026-12-01"
+  },
+  {
+   "primary": "10.17605_osf.io_fd3ct",
+   "others": {
+    "zenodo_24565065": "data and code"
+   },
+   "added": "2026-12-01"
+  },
+  {
+   "primary": "zenodo_23322724",
+   "others": {
+    "zenodo_23323116": "data and code"
+   },
+   "added": "2026-12-01"
+  },
+  {
+   "primary": "https:__openalex.org_W7214565461",
+   "others": {
+    "zenodo_22935042": "code and data"
+   },
+   "added": "2026-12-01"
+  },
+  {
+   "primary": "arxiv_2610.28826",
+   "others": {
+    "zenodo_23491932": "code and model outputs"
+   },
+   "added": "2026-12-01"
+  },
+  {
+   "primary": "10.12701_jyms.2026.43.80",
+   "others": {
+    "10.21203_rs.3.rs-11311906_v1": "earlier preprint of the journal article"
+   },
+   "added": "2026-12-01"
+  }
  ],
- "artifacts_only": {"zenodo_23976191": "model checkpoint without a study"}
+ "artifacts_only": [
+  "zenodo_22783170",
+  "zenodo_22860054",
+  "zenodo_22866246",
+  "zenodo_22885408",
+  "zenodo_22895303",
+  "zenodo_22992077",
+  "zenodo_22998940",
+  "zenodo_22999042",
+  "zenodo_23036350",
+  "zenodo_23050541",
+  "zenodo_23089854",
+  "zenodo_23094449",
+  "zenodo_23116241",
+  "zenodo_23118991",
+  "zenodo_23119391",
+  "zenodo_23131952",
+  "zenodo_23149206",
+  "zenodo_23156289",
+  "zenodo_23178216",
+  "zenodo_23186873",
+  "zenodo_23189583",
+  "zenodo_23238023",
+  "zenodo_23306444",
+  "zenodo_23322276",
+  "zenodo_23386768",
+  "zenodo_23407397",
+  "zenodo_23451476",
+  "zenodo_23467666",
+  "zenodo_23598813",
+  "zenodo_23624698",
+  "zenodo_23812798",
+  "zenodo_23838133",
+  "zenodo_23874577",
+  "zenodo_23968114",
+  "zenodo_23976191",
+  "zenodo_24012854",
+  "zenodo_24133966",
+  "zenodo_24452361",
+  "zenodo_24466721",
+  "zenodo_24503355",
+  "zenodo_24517231",
+  "zenodo_24522955",
+  "zenodo_24544095",
+  "zenodo_24550254",
+  "zenodo_24562228",
+  "zenodo_24599801",
+  "zenodo_24644287"
+ ],
+ "prior_syntheses": [
+  "arxiv_2609.32160",
+  "arxiv_2610.33775"
+ ],
+ "_note_prior": "2026-12-01: earlier syntheses leave the primary count (protocol); kept in the related-work table.",
+ "_note_2026_12_01": "Update for the 30 Nov cut-off: 6 groups added from a title-similarity check (ratio>0.85, checked by hand); standalone software/dataset records added to artifacts_only; preregistrations without a paper are kept as studies."
 }

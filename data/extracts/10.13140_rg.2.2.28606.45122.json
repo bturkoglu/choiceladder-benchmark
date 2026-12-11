@@ -1,0 +1,75 @@
+{
+ "key": "10.13140_rg.2.2.28606.45122",
+ "title": "WaterSheep 0.1.0: Typed Decisions with Calibrated Probabilities from a Single Encoder Pass",
+ "authors": [],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "WaterSheep 0.1.0",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result is reported in the available text; only the title is given, which describes typed decisions with calibrated probabilities from a single encoder pass.",
+  "page": "abstract",
+  "quote": "Typed Decisions with Calibrated Probabilities from a Single Encoder Pass"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The model outputs typed decisions.",
+   "page": "abstract",
+   "quote": "Typed Decisions"
+  },
+  {
+   "claim": "The decisions come with calibrated probabilities.",
+   "page": "abstract",
+   "quote": "Calibrated Probabilities"
+  },
+  {
+   "claim": "The decision is produced from a single encoder pass.",
+   "page": "abstract",
+   "quote": "from a Single Encoder Pass"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Only the title and date were available (no abstract text was supplied despite the source label), so every study detail is unclear. The title presents WaterSheep 0.1.0 as an encoder-based decision model claiming calibrated probabilities from one pass, but no calibration metric, benchmark, baseline or number is given. The ResearchGate DOI suggests a non-peer-reviewed preprint; the full text or abstract should be retrieved before this record carries any weight in the survey.",
+ "evidence_level": "abstract_only"
+}

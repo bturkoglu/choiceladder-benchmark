@@ -1,0 +1,129 @@
+{
+ "key": "zenodo_23009471",
+ "title": "Cloudflare で AI モデルを使う 初心者のための実践ガイド ― 構造化評価モデル Jev の徹底解説つき ―",
+ "authors": [
+  "河合 勝彦"
+ ],
+ "date": "2026-09-22",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (typesafe/jev, jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (customer-support routing, stock-direction reading, survey free-text coding, systematic-review screening, LLM guardrails, central-bank statement scoring, RAG filtering, multilingual Japanese/English)",
+ "tasks_benchmarks": [
+  "own 18-message complaint set with human labels (experiment 6)",
+  "own 3-message refund borderline set (experiment 1)",
+  "own 3-report bug-severity set (experiment 3)",
+  "5 repeated identical requests on one ambiguous ticket (experiment 5)",
+  "latency vs number of questions 1/4/16/64 (experiment 7)",
+  "12-word fruit counting (experiment 8)",
+  "language check: Japanese/English text and instructions on one ticket",
+  "600 synthetic messages (300 English, 300 Japanese), reported via cross-reference to section 12.3",
+  "stock-direction stance for 7203.T and AAPL (illustrative, no ground truth)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 600 synthetic messages (300 English, 300 Japanese), the 0.3/0.7 band rule auto-processed 515 of the 517 labelled messages and all 515 were correct in both languages; 2 Japanese complaints went to a human.",
+  "page": "52",
+  "quote": "同じ質問にかけたところ、正解のある 517 件のうち自動で処理された 515 件は、両言語とも全問"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On the 18-message complaint set, the band rule (<=0.3 auto-no, >=0.7 auto-yes, rest to a human) auto-processed 16 messages, all correct, and sent 2 to a human.",
+   "page": "47",
+   "quote": "自動処理 16 件（うち正解 16 件）、人手に回す 2 件"
+  },
+  {
+   "claim": "A single 0.5 threshold was unstable: in an earlier run one message scored 0.51 instead of 0.50, which dropped accuracy to 0.94 (17/18) and precision to 0.89.",
+   "page": "47",
+   "quote": "0.50 ではなく 0.51 だった。そのときは閾値 0.5 で誤って苦情と判定され、正解率は 0.94（18 件中"
+  },
+  {
+   "claim": "Without an 'other' option, an out-of-scope message was forced into 'sales' with confidence 0.86, so confidence did not flag the bad option set.",
+   "page": "43",
+   "quote": "しかも押し込んだ答えの confidence が低く出るとは限らない。"
+  },
+  {
+   "claim": "Five identical requests always returned the same choice, but probabilities varied (p(returns) 0.64 to 0.68).",
+   "page": "46",
+   "quote": "選ばれた部署は 5 回とも returns で変わらなかった。ただし確率は完全には一致しない。"
+  },
+  {
+   "claim": "Response time stayed at about 0.6 s whether 1 or 64 questions were asked in one request; only input tokens grew.",
+   "page": "48",
+   "quote": "質問が 1 個でも 64 個でも、応答時間は約 0.6 秒でほぼ変わらなかった。1 問あたりに直すと、"
+  },
+  {
+   "claim": "Batching 12 questions in one request instead of 12 separate requests was 5.7x cheaper and 10.3x faster with identical answers.",
+   "page": "42",
+   "quote": "自分で行った（第 8.8 節）。12 問で 5.7 倍安く、10.3 倍速く、答えは 12 問すべて一致した。"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Japanese-language check covers only one text and one question set; readers must test on their own data.",
+   "page": "52",
+   "quote": "つまり「日本語だから使えない」わけではない。だが、この結果はこの文・この質問についての"
+  },
+  {
+   "text": "Identical values cannot be re-obtained later, so returned probabilities must be stored for research use.",
+   "page": "46",
+   "quote": "研究では、返ってきた確率そのものを保存する。あとから同じ値を再取得できる保証はない。"
+  },
+  {
+   "text": "Calibration is an aggregate property and does not guarantee that any single answer is correct.",
+   "page": "28",
+   "quote": "個々の答えが必ず正しいことを保証するものではない。"
+  }
+ ],
+ "failure_modes_found": [
+  "forced choice with high confidence when the option set lacks 'other'",
+  "run-to-run probability jitter (up to ~0.04 on choice, 0.06 at scale) flipping single-threshold decisions",
+  "low confidence when score levels are bare numbers instead of described situations",
+  "counting/arithmetic weakness (probability leaks to neighbouring counts)",
+  "Japanese vs English shifts of 0.1-0.2 on borderline items, direction not consistent",
+  "vendor-listed weaknesses: literal reading, date comparison, indirection, irrelevant state, susceptibility to embedded instructions"
+ ],
+ "notes_for_review": "A Japanese-language practitioner guide (Zenodo, not peer-reviewed) by an economics academic with no stated TypeSafe affiliation, using Jev 1.13.0 through the TypeSafe API and Cloudflare AI Gateway. It is independent user-side evidence on run-to-run jitter, overconfidence when the option set is incomplete, band thresholds for selective automation, and latency/cost of batching, but the test sets are tiny, self-made or synthetic, and pages 1-60 contain no comparison with a generative LLM or classifier baseline. The supplied text stopped at page 60 of about 150 pages, so chapters 10-15 (LLM bot vs Jev bot, the 600-message batch, the overall assessment) were not read directly; the headline 515/517 figure comes from a forward summary on page 52."
+}

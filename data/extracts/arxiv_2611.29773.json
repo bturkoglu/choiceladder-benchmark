@@ -1,0 +1,194 @@
+{
+ "key": "arxiv_2611.29773",
+ "title": "S1Arena-MM: Which Multimodal Decisions Can Be Left to System 1?",
+ "authors": [
+  "Lang Lin",
+  "Tianyu Chen",
+  "Yi Gu",
+  "Yang Zhao",
+  "Xinran Song",
+  "Xinyang Liu",
+  "Jianpeng Cheng",
+  "Mingyuan Zhou"
+ ],
+ "date": "2026-11-22",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "d3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "OneJev-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "OneJev-9B",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "OneJev-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "OneJev-0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "Clef-Omni",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3-Omni-30B-A3B-Instruct"
+  },
+  {
+   "name": "Jev-Omni (own head and separately released head v3)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Gemma 4 12B"
+  },
+  {
+   "name": "Xor-26B-A4B",
+   "access": "open_weights",
+   "params": "26B-A4B",
+   "base_model": "Gemma 4 26B-A4B"
+  },
+  {
+   "name": "Raya-Decision-v1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen3.5-2B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general multimodal (image, video, audio): moderation/safety, driving, medical images, quality control, model-as-judge, routing, embodied/robotics, games/agents, spoken dialogue turn-taking",
+ "tasks_benchmarks": [
+  "S1Arena-MM (51,060 questions, 94 tasks: 40 image, 35 video, 19 audio)",
+  "MVBench, NExT-QA, TempCompass, EgoSchema, VSI-Bench subsets",
+  "7 standard image benchmarks (VizWiz, GQA, NaturalBench, ScienceQA, OK-VQA, A-OKVQA, MMMU)",
+  "BALROG",
+  "GameWorld (paused and real-time)",
+  "VS-Bench",
+  "Full-Duplex-Bench streaming environments"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the image tasks the best System-1 model (d3) reaches 69.7% accuracy vs 64.8% for the best MLLM (Qwen3.8-27B), while on static video and audio the lead is only 0.9 and 0.4 points.",
+  "page": "5",
+  "quote": "models, led by d3 at 69.7%, compared with 64.8% for the"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Post-training for decisions mainly improves probabilities: on static video the System-1 model has a lower Brier score than its base MLLM in 10 of 12 pairs, while accuracy moves in both directions.",
+   "page": "2",
+   "quote": "In 10 of 12 pairs, the System-1 model has a lower Brier score than its base, while its accuracy changes by −6.9 to +5.6 points."
+  },
+  {
+   "claim": "Static accuracy does not predict closed-loop performance: the four most accurate static models differ widely in BALROG progression.",
+   "page": "2",
+   "quote": "The four models with the highest static accuracy (65.8–66.9%) reach 7.0–33.3% progression in BALROG."
+  },
+  {
+   "claim": "Thinking (up to 2,048 thought tokens) raises MLLM accuracy but worsens their Brier scores for most models.",
+   "page": "7",
+   "quote": "thinking raises the Brier score of 10 of the 13 MLLMs on"
+  },
+  {
+   "claim": "The media reading policy matters: on long videos OneJev-27B (1 fps) is 17.0 points more accurate than Jev-Omni (16 fixed frames).",
+   "page": "7",
+   "quote": "videos, OneJev-27B is 17.0 points more accurate. The gap"
+  },
+  {
+   "claim": "Physical-outcome prediction stays near chance for every model, with none exceeding 61% on balanced yes/no questions.",
+   "page": "8",
+   "quote": "model exceeds 61% on balanced yes/no questions about"
+  },
+  {
+   "claim": "Offline accuracy does not carry over to live conversation: Clef-Omni separates backchannels from interruptions offline but stops speaking for most backchannels in the loop.",
+   "page": "8",
+   "quote": "Clef-Omni stops speaking in 77% of the episodes in which"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Labels come from public sources, so label noise carries over and some media may have been seen in training.",
+   "page": "19",
+   "quote": "noise carries over, and many sources are public, so some"
+  },
+  {
+   "text": "Real-time mode charges median H100 latency; slower hardware or single slow decisions could cost progress not shown.",
+   "page": "19",
+   "quote": "or single slow decisions could cost progress that these"
+  },
+  {
+   "text": "Thinking runs sample one thought per question and cap it at 2,048 tokens, which many thoughts reach.",
+   "page": "19",
+   "quote": "thought per question and stop it at 2,048 tokens, which up"
+  }
+ ],
+ "failure_modes_found": [
+  "near-chance physical outcome prediction",
+  "poor repetition counting",
+  "fixed frame budgets miss brief evidence in long videos",
+  "closed-loop gains from post-training only in 3 of 12 pairs; several System-1 models score below base in VS-Bench",
+  "stopping for backchannels in spoken conversation despite high offline accuracy",
+  "thinking worsens calibration",
+  "context overflow / rejected inputs scored as failures"
+ ],
+ "notes_for_review": "A large open benchmark that compares 12 open-weight decision (System-1) models with 21 MLLMs read via one-pass answer-token label probabilities, extending the text-only System1-Arena to image, video, audio and closed-loop games. System-1 models use their own decision heads or label logits, so the readout is one forward pass for all models; thinking-on MLLM runs are reported separately. The clearest finding is better Brier scores from decision post-training at similar accuracy; closed-loop gains are concentrated in the three 27B-based models. Each request gets a single sample, no option-order test is run for static tasks, and no closed-API decision models (e.g. OpenAI Decisions API, Jev) are evaluated."
+}

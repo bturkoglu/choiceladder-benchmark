@@ -1,0 +1,107 @@
+{
+ "key": "zenodo_24550254",
+ "title": "Intelligent-Agents-Experience-Lab/soap-gen-bench: v1.0.0 – Code for the PeerJ Computer Science revision",
+ "authors": [],
+ "date": "2026-11-26",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev v1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev v2 (six defect checks)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "adesouza1/soap_notes (558 train / 62 test rows)",
+  "ACI-BENCH (120 official test encounters)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The text reports no result numbers; it describes code for a held-out evaluation of six generation arms on a 62-row test split and 120 ACI-BENCH encounters, scored by GPT judges and TypeSafe Jev.",
+  "page": "abstract",
+  "quote": "Held-out evaluation (main dataset). Mistral-7B-Instruct-v0.3 (4-bit, greedy decoding) is trained and retrieves on the 558-row train split of adesouza1/soap_notes and is evaluated on the 62-row test split."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Generated SOAP notes are scored by generative LLM judges and by the TypeSafe Jev decision model in two versions.",
+   "page": "abstract",
+   "quote": "Scoring by several judges: gpt-4o-mini, gpt-5.6-luna, and TypeSafe Jev (v1 and v2, the latter with six defect checks)"
+  },
+  {
+   "claim": "The pipeline includes a train/test contamination audit.",
+   "page": "abstract",
+   "quote": "Data preparation and a train/test contamination audit (revision_prepare.py)"
+  },
+  {
+   "claim": "A judge-free numeric audit checks for measurements absent from the source conversation.",
+   "page": "abstract",
+   "quote": "A judge-free numeric audit of measurements that never appear in the source conversation"
+  },
+  {
+   "claim": "Comparisons use paired tests, bootstrap intervals and multiplicity adjustment.",
+   "page": "abstract",
+   "quote": "Paired statistics: exact McNemar tests, case-bootstrap intervals, Holm adjustment and the RAG×LoRA interaction"
+  },
+  {
+   "claim": "The same arms and judges are replicated on ACI-BENCH under a decision rule fixed before the run.",
+   "page": "abstract",
+   "quote": "The decision rule was fixed before the run (revision/protocol/aci_analysis_plan.md)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The earlier exploratory phases evaluated rows that were also in the retrieval corpus and fine-tuning data, so they do not estimate held-out performance.",
+   "page": "abstract",
+   "quote": "Those analyses evaluated rows that were also in the retrieval corpus and the fine-tuning data. They therefore do not estimate held-out performance."
+  },
+  {
+   "text": "The release contains no dataset text, generated notes, judge outputs or rater files.",
+   "page": "abstract",
+   "quote": "This release contains no dataset text, generated notes, judge outputs or rater files."
+  }
+ ],
+ "failure_modes_found": [
+  "LLM-judge leniency (named in the article title only; no numbers in the text)"
+ ],
+ "notes_for_review": "This is a code release for a PeerJ CS article on SOAP note generation, in which TypeSafe Jev (v1, v2) is used only as one of several judges alongside gpt-4o-mini and gpt-5.6-luna; the decision model is not itself the object of comparison in the text. The evaluation design looks careful (held-out split, contamination audit, three LoRA seeds, McNemar/bootstrap/Holm, reference-note control, two student raters, ACI-BENCH replication), but no results are given here. The analysis plan was fixed before the ACI-BENCH run in a repository file, not a public registry, so preregistered is set to no. Judge agreement with the student raters may make the paired data (Supplemental S1/S2) useful for checking Jev against human labels."
+}

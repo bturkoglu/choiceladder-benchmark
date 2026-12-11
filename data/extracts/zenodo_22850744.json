@@ -1,0 +1,117 @@
+{
+ "key": "zenodo_22850744",
+ "title": "Bend 3 + Arkhe: documentação técnica completa — especificação com provas, governança auditável e decisão calibrada em um pipeline de agentes de IA",
+ "authors": [
+  "Rafael Oliveira"
+ ],
+ "date": "2026-09-20",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe, System One model)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating, safety (prompt-injection input sanitization), semantic caching of LLM calls",
+ "tasks_benchmarks": [
+  "Gate 0 prompt-injection / intent classification (specified, not evaluated)",
+  "jevcache same_intent cache decision (100 internal fixtures mentioned, not reported in detail)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No measured result: the document specifies Jev as the Gate 0 risk scorer, with block at risk >= 0.9, human review between 0.7 and 0.9, and allow below 0.7, and treats all Jev performance numbers as vendor claims or illustrative values.",
+  "page": "17",
+  "quote": "bloquear a partir de 0,9 de risco, escalar para revisão humana entre 0,7 e 0,9 e permitir abaixo de 0,7"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev takes unstructured state plus typed questions and returns typed answers with calibrated probabilities in one parallel pass, without generating text.",
+   "page": "5",
+   "quote": "recebem estado não estruturado mais perguntas tipadas (Boolean, Choice, Score) e devolvem, em uma única passada paralela, respostas tipadas com probabilidades calibradas e escores de confiança"
+  },
+  {
+   "claim": "According to the vendor, Jev is trained with RLCD rather than RLHF/RLVR.",
+   "page": "5",
+   "quote": "O treinamento usa RLCD (Reinforcement Learning for Calibrated Decisions) em vez de RLHF/RLVR"
+  },
+  {
+   "claim": "The 193.6x speed and 444.6x cost figures come from the vendor's own workflow evals, and the vendor acknowledges methodological bias in them.",
+   "page": "5",
+   "quote": "os claims de 193,6× de velocidade e 444,6× de custo vêm dos workflow evals do fabricante, que próprio reconhece vieses metodológicos"
+  },
+  {
+   "claim": "The Gate 0 thresholds must be calibrated on the user's own samples because Jev is domain-sensitive.",
+   "page": "17",
+   "quote": "os limiares devem ser calibrados com amostras próprias, pois o Jev é sensível ao domínio"
+  },
+  {
+   "claim": "The expected cache hit rate (40–60%) and the per-hit savings are project targets, not measurements.",
+   "page": "18",
+   "quote": "O ganho esperado de cache é de 40–60% das chamadas em fluxos repetitivos, com economia de ordem de centésimo de dólar por acerto; ambos são alvos do projeto, não medições independentes"
+  },
+  {
+   "claim": "The end-to-end pipeline traces, including Jev confidences of 0.98 and 0.97, are illustrative values, not independent measurements.",
+   "page": "21",
+   "quote": "os números dos traços são valores ilustrativos do projeto, não medições independentes"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All Jev performance numbers cited (latency, price, speed and cost multipliers, zero false positives in 100 fixtures) come from vendor material or the author's internal corpus, not from independent evaluation.",
+   "page": "24",
+   "quote": "vêm do material primário da TypeSafe ou do corpus interno, não de avaliações independentes"
+  },
+  {
+   "text": "Zero type errors is a structural property of the output schema, not an empirical result.",
+   "page": "24",
+   "quote": "a ausência de erro de tipo é garantia estrutural do schema, não resultado empírico"
+  },
+  {
+   "text": "Without the calibration phase (J5) run on domain data, the 0.7/0.9 thresholds are untested hypotheses.",
+   "page": "24",
+   "quote": "sem a fase J5 executada com dados do domínio, são hipóteses calibráveis, não constantes validadas"
+  }
+ ],
+ "failure_modes_found": [
+  "none measured; stated risks only: domain sensitivity of thresholds, calibration not portable across providers (lock-in), dependence on an early-access commercial API"
+ ],
+ "notes_for_review": "This is a single-author design and specification document (Zenodo, not peer reviewed) for an agent-governance stack. It places the closed-API Jev decision model at an input-sanitization gate and in a semantic cache. It contains no evaluation of Jev: every number is either a vendor claim or an illustrative value, and the author says so explicitly. It is useful only as an example of a practitioner's proposed architectural use of a decision model (typed questions driving control flow with HITL thresholds). It provides no evidence about accuracy or calibration, and it relies heavily on unpublished internal documents."
+}

@@ -1,0 +1,80 @@
+{
+ "key": "zenodo_23050541",
+ "title": "titan-sr-jev-replication: TypeSafe Jev screening of the TITAN-SR external validation set (22 Cochrane reviews)",
+ "authors": [],
+ "date": "2026-09-30",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "TypeSafe jev-1.13.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "TITAN-SR temporal external validation set (22 Cochrane reviews, 142,504 records)",
+  "Chan et al. 2025 public dataset (CC BY 4.0)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The description reports no performance numbers; it is a replication package that scores 142,504 records from 22 Cochrane reviews with the jev-1.13.0 screening model.",
+  "page": "abstract",
+  "quote": "scores the 22-review, 142,504-record temporal external validation set of TITAN-SR (Pitre et al., J Clin Epidemiol 2026) with the TypeSafe jev-1.13.0 screening model"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package scores the TITAN-SR external validation set with the same Jev model version used by the TiAb Review Plugin.",
+   "page": "abstract",
+   "quote": "with the TypeSafe jev-1.13.0 screening model, as used by the TiAb Review Plugin"
+  },
+  {
+   "claim": "The package releases code, per-record output ledgers, compressed scores and a generated report.",
+   "page": "abstract",
+   "quote": "Includes the code, the per-record output ledgers, the compressed scores and the generated report."
+  },
+  {
+   "claim": "Input data are rebuilt from a public CC BY 4.0 dataset and checked by SHA-256 hashes.",
+   "page": "abstract",
+   "quote": "Input data are rebuilt from the public Chan et al. 2025 dataset (CC BY 4.0) and verified by SHA-256."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "A software/replication deposit, not a paper: it applies an existing closed-source screening decision model (Jev 1.13.0) to a large public temporal external validation set of 22 Cochrane reviews. The description gives no results, metrics or baseline comparison, so it supports only the existence of a reproducible per-record scoring run. Useful as a pointer to released per-record outputs; any performance claims would have to come from the generated report inside the package, which was not read. Authors and vendor affiliation are not stated in the record.",
+ "evidence_level": "abstract_only"
+}

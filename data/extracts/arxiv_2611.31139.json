@@ -1,0 +1,146 @@
+{
+ "key": "arxiv_2611.31139",
+ "title": "Deneb-Vritra: Descriptions, Edges and Names Examined by Blocking Via Restoring Token Representations and Attention",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Akhil P",
+  "Shahina Shaik"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Laya (released checkpoint convaiinnovations/laya)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya typed-decisions release (behaviour only)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "own fine-tune v1 (plus 3 seeds)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (released)"
+  },
+  {
+   "name": "own fine-tune v1-rename, name-randomised (plus 2 seeds, shift-only and neutral-only variants)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (released)"
+  },
+  {
+   "name": "own pair A fine-tuned and pair A name-randomised (trained without failure and sentiment schemas)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (released)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (synthetic routing/classification schemas: department, topic, hardware failure, sentiment); mechanistic interpretability",
+ "tasks_benchmarks": [
+  "951-question synthetic conflict pool on four schemas (department 439, topic 270, hardware failure 115, sentiment 127)",
+  "name-description conflict operators: cyclic swap, pair swap, random derangement",
+  "controls: description deletion (nodesc), letters as names",
+  "320-item shared intervention sample (attention knockouts, head/layer ablation, residual patching, linear probes, layer grafting, option-head removal)",
+  "training-free name-blind attention mask on full pools"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4 seeds of v1 and 3 of v1-rename for behaviour; single run per intervention",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Blocking attention from each option marker to its own name tokens in layers 14-17 cuts v1's name-shortcut rate from 67% to 16% (19% on held-out schemas) while original-name accuracy stays at about 90%.",
+  "page": "1",
+  "quote": "blocking attention from each marker to its own name tokens in layers 14 to 17 of 28 cuts v1's shortcut from 67% to 16%"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Fine-tuning Laya on the study's schemas raises accuracy by about 17 points but does not change how often the option name wins a name-description conflict.",
+   "page": "6",
+   "quote": "Fine-tuning on our schemas thus lifts accuracy by about 17 points, but it does not change who wins a conflict."
+  },
+  {
+   "claim": "Blocking the marker's attention to the question, other options or the input text has no effect on the name shortcut; only marker-to-name and marker-to-description edges matter.",
+   "page": "3",
+   "quote": "Blocking the marker’s edges to the question, the other options or the state does nothing."
+  },
+  {
+   "claim": "The name read is spread over many heads; the largest single-head effect is 8.8 points.",
+   "page": "13",
+   "quote": "No head is responsible alone. The largest single-head effect on the shortcut rate is 8.8 points"
+  },
+  {
+   "claim": "Name-randomised fine-tuning leaves the name-reading wiring in place and adds a stronger description channel; blocking description edges brings the shortcut back to 56-58%.",
+   "page": "18",
+   "quote": "In these two checkpoints, then, name randomisation added a stronger competitor and did not remove the read."
+  },
+  {
+   "claim": "Name randomisation only partly transfers to schemas not seen in training (27.3% vs 9.2% residual shortcut).",
+   "page": "8",
+   "quote": "Name randomisation therefore transfers to new schemas, but only partly: the residual shortcut is about 3.0 times larger on schemas it never saw."
+  },
+  {
+   "claim": "Attention weights predict causal importance across layers (Spearman 0.73) but not across heads (0.01).",
+   "page": "9",
+   "quote": "Attention mass is a fair guide at the level of layers and a poor one at the level of heads"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All items are short synthetic texts on four familiar schemas; real or longer inputs may behave differently.",
+   "page": "24",
+   "quote": "Real tickets, longer texts and rubric-style descriptions may route differently, and in a longer input the local-attention layers would not see the whole sequence."
+  },
+  {
+   "text": "Only one architecture (Laya/ModernBERT with a two-layer head) was opened; other models may differ.",
+   "page": "24",
+   "quote": "A different encoder, or a model that renders options without the name [3], can have a different circuit."
+  },
+  {
+   "text": "Pre-run predictions were not independently time-stamped.",
+   "page": "24",
+   "quote": "The predictions are in a file written before the runs (in the code repository), but they were not time-stamped by a third party."
+  }
+ ],
+ "failure_modes_found": [
+  "label/name shortcut: option name overrides the bound description (53-59% under swap for released and fine-tuned checkpoints)",
+  "descriptions add little evidence (deleting them costs v1 2.6 points), so original-name accuracy hides the shortcut",
+  "residual name shortcut about 3x larger on schemas unseen in fine-tuning after name randomisation",
+  "name-blind attention edit sharply lowers accuracy when descriptions are absent (e.g. v1 83.8% to 61.5%)"
+ ],
+ "notes_for_review": "First mechanistic (layer/edge/head) analysis of a typed-decision encoder we have seen; it localises Laya's name shortcut to marker-to-own-name attention in middle layers 14-19 and shows that name-randomised fine-tuning adds a competing description read rather than removing the name read. Evidence is causal (knockouts, patching, grafting) with Wilson/bootstrap intervals and selection/held-out schema splits, but runs on 320 synthetic LLM-labelled items, one architecture, and 'held-out' means unseen in fine-tuning only for pair A. The authors report that 9 of 12 informal pre-run predictions failed, and the probe-erasure test was too weak to conclude anything. Odd details: limitations say 'The author could not review them in advance' for a three-author paper, the coverage note says 'Missing: nothing' while key finding 8 says not every checkpoint got every experiment, and no public URL for their own code or fine-tunes is given."
+}

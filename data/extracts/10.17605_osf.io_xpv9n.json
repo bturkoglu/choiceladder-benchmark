@@ -1,0 +1,96 @@
+{
+ "key": "10.17605_osf.io_xpv9n",
+ "title": "Comparing three AI judgment services as title and abstract screening assistants for literature reviews: a preregistered evaluation against human decisions",
+ "authors": [],
+ "date": "2026-10-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions API (gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "systematic-review screening",
+ "tasks_benchmarks": [
+  "SYNERGY dataset (four to six reviews)",
+  "one review screened in SLReviewFlow"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no results; it specifies the primary outcome as recall of human inclusions with a bar of 0.95 on every dataset.",
+  "page": "abstract",
+  "quote": "The primary outcome is recall of human inclusions, with a bar of 0.95 on every dataset."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Three services (Jev, OpenAI Decisions API, Claude Haiku 5.5) each suggest advance, exclude or unsure for a record given its metadata and coded eligibility criteria.",
+   "page": "abstract",
+   "quote": "Each service sees a record's title, abstract, keywords, year and venue with the review's coded eligibility criteria, and suggests advance, exclude or unsure."
+  },
+  {
+   "claim": "Suggestions are compared with human screening decisions in SYNERGY reviews and separately in one SLReviewFlow review.",
+   "page": "abstract",
+   "quote": "Suggestions are compared with human screening decisions in four to six reviews from the SYNERGY dataset and, separately, in one review screened in SLReviewFlow."
+  },
+  {
+   "claim": "The primary outcome is recall of human inclusions against a 0.95 bar on every dataset.",
+   "page": "abstract",
+   "quote": "The primary outcome is recall of human inclusions, with a bar of 0.95 on every dataset."
+  },
+  {
+   "claim": "Thresholds and wording are tuned on one random half of each dataset and headline results come from the other half.",
+   "page": "abstract",
+   "quote": "Thresholds and wording are tuned on a random half of each dataset; all headline results come from the other half."
+  },
+  {
+   "claim": "Secondary outcomes include work saved, precision, specificity, kappa, unsure rate, output validity, stability, cost and latency.",
+   "page": "abstract",
+   "quote": "Secondary outcomes are work saved, precision, specificity, kappa, criterion agreement, unsure rate, output validity, stability, cost and latency."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistered protocol-style evaluation of two decision-model APIs (Jev, OpenAI Decisions API) against a small generative model (Claude Haiku 5.5) for title/abstract screening, with human decisions as reference. The abstract gives no results, and the phrase 'four to six reviews' suggests the dataset set was not yet fixed, so it may be a registered plan rather than a completed study. The design (split-half tuning, recall bar of 0.95, RAISE 2 / TRIPOD-LLM reporting) is sound on paper; authors, affiliations and any vendor ties are not given in the text."
+}

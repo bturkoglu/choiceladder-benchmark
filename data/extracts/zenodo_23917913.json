@@ -1,0 +1,116 @@
+{
+ "key": "zenodo_23917913",
+ "title": "Screening as a Modeling Choice: How Deterministic and System-One Semantic Gates Shape Reconstructed Co-authorship Networks",
+ "authors": [
+  "Jacopo Peracchio"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "System-One-style classifier trained and fine-tuned by Rizzo S. (rizzo-flow)",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "Spark-X2.5-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "computational social science: screening of bibliographic web strings for co-authorship before network reconstruction",
+ "tasks_benchmarks": [
+  "Own corpus of 1,848 publication strings scraped from three department websites of one Asian university (Sociology 734, Psychology 423, Public Policy and Administration 691); question: does the string indicate two or more distinct human authors (TRUE / FALSE / INSUFFICIENT)",
+  "Downstream co-authorship network metrics after OpenAlex/ORCID work and identity resolution (works, nodes, edges, components, LCC, fixed-identity transitions)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In the Public Policy and Administration department the regex gate admitted 87 single-authored papers among 166 resolved works, while the decision-model gate cut resolved works to 98 and raised network edges from 237 to 247; no ground-truth accuracy is reported.",
+  "page": "1",
+  "quote": "Method A includes 87 single-authored papers (out of 166), whereas B-native filters out the noise—reducing the number of resolved papers to 98"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The System-One model labels each string with probabilities over a fixed set of choices instead of generating text.",
+   "page": "1",
+   "quote": "output probabilities across a fixed set of choices—in our case, TRUE, FALSE, and INSUFFICIENT"
+  },
+  {
+   "claim": "A post-hoc abstention rule on the model's probabilities (B-selective) relabels low-margin or high-INSUFFICIENT cases.",
+   "page": "1",
+   "quote": "introduce a new policy called Method B-selective to isolate low-confidence or ambiguous decisions"
+  },
+  {
+   "claim": "In the PPA department the abstention rule raised INSUFFICIENT labels from 25 (3.6%) to 188 (27.2%) strings.",
+   "page": "7",
+   "quote": "from 25 (3.6%) under Method B-native to 188"
+  },
+  {
+   "claim": "In Sociology and PPA a single regex rule ('&' or 'and' before the year) produced over 93% of the regex gate's TRUE labels, which let non-authorial conjunctions and edited volumes through.",
+   "page": "8",
+   "quote": "rule accounts for over 93%"
+  },
+  {
+   "claim": "In Psychology the reconstructed network was identical under all three gates.",
+   "page": "8",
+   "quote": "showed no changes in the reconstructed"
+  },
+  {
+   "claim": "Fixed-identity diagnostics showed local connectivity losses that global network metrics did not show.",
+   "page": "1",
+   "quote": "fixed-identity diagnostics reveal local fractures (one component split and 15 disconnected author pairs) that remain invisible to global graph metrics."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All strings were labelled automatically, with no human validation.",
+   "page": "9",
+   "quote": "without human validation"
+  },
+  {
+   "text": "The B-selective thresholds were chosen post hoc.",
+   "page": "9",
+   "quote": "were chosen as a post-hoc operation"
+  },
+  {
+   "text": "The scraped strings do not represent each person's full publication record.",
+   "page": "9",
+   "quote": "set of bibliographic strings does not represent"
+  }
+ ],
+ "failure_modes_found": [
+  "regex baseline reads conjunctions in titles and edited volumes (eds.) as co-authorship",
+  "decision-model errors not measured: no human-labelled ground truth",
+  "abstention thresholds set post hoc, so selective gain is not validated"
+ ],
+ "notes_for_review": "Single-author working paper on Zenodo that applies a third-party 4B logit-readout classifier (fine-tuned by Rizzo S. on Spark-X2.5-4B) as a screening gate and compares it only with a regex parser through downstream network statistics. There is no labelled ground truth, so statements that the model 'filters out the noise' are interpretation, not measured accuracy. Jev and TypeSafe AI are cited as inspiration but Jev itself is not used; GPT 6.1-SOL and DeepSeek were used only to write code. Thresholds are post hoc, there is a single university corpus, and code and data are available only on request."
+}

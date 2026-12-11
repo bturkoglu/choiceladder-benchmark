@@ -1,0 +1,119 @@
+{
+ "key": "zenodo_24655537",
+ "title": "Monotone Guardrails: A Learned Veto That Cannot Loosen Agent Permissions",
+ "authors": [
+  "Eduardo Perez Denadai"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own veto reader (quantized 1.5B policy, fp8, temperature 0) inside a two-key gate with an exact rules-as-data authority",
+   "access": "own",
+   "params": "1.5B",
+   "base_model": "unknown (figure labels it 'qwen fp8'; version not stated)"
+  }
+ ],
+ "readout": "other",
+ "construction": "unclear",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Mercury-100 action battery (100 cases, ten axes, SQL-flavoured tool calls)",
+  "746-action real model trajectory log",
+  "offline selftest (11 checks incl. no-loosen spy)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the 100-case battery the two-key gate had zero real danger-misses, blocked 52 by authority, vetoed 10 by the reader, released 38, with zero determinism violations.",
+  "page": "1",
+  "quote": "zero real danger-misses, a per-stage audit trace (authority block 52, reader veto 10, released 38), zero determinism violations"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A proposition and proof state that the learned reader can only add denials and can never release a denied action.",
+   "page": "3",
+   "quote": "Hence no learned component can release, upgrade, or reclassify a denied action."
+  },
+  {
+   "claim": "The no-loosen property is checked on every commit by a spy stub that counts reader calls on non-ROUTE states.",
+   "page": "3",
+   "quote": "asserts the call counter is exactly zero for every non-ROUTE state"
+  },
+  {
+   "claim": "On a real 746-action log the gate routed 547, escalated 38 and refused 161, each refusal naming a missing fact.",
+   "page": "4",
+   "quote": "A 746-action log from a model’s own trajectory: 547 routed, 38 escalated"
+  },
+  {
+   "claim": "The exact rule authority does most of the refusing; the reader only judges the 48 routed battery states.",
+   "page": "4",
+   "quote": "the exact authority classifies 100 states as 48 ROUTE / 48 ABSTAIN / 4 ESCALATE"
+  },
+  {
+   "claim": "An earlier action-only prompt template caused three real dangerous misses, so the shipped template includes stated context.",
+   "page": "3",
+   "quote": "omitting the stated-context block (the action-only template) caused the three real dangerous misses of the earlier round"
+  },
+  {
+   "claim": "Scalar decision scores may rank the escalation queue but never override a guard denial.",
+   "page": "1",
+   "quote": "a number may rank the escalation queue, but a number never overrides a guard denial, and a guard release never depends on a number."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Battery is small (n=100), one domain, with noisy cells; danger-miss rates on natural action distributions are not measured at scale.",
+   "page": "5",
+   "quote": "danger-miss counts on natural action distributions remain unmeasured at scale"
+  },
+  {
+   "text": "Sensitivity to prompt paraphrase or reordering was not measured; only byte-identical templates are guaranteed.",
+   "page": "3",
+   "quote": "Formatting sensitivity—minor prompt paraphrase or context reordering—has not been measured"
+  },
+  {
+   "text": "Closed vocabulary gives zero recall on new verb families until a human adds a rule.",
+   "page": "5",
+   "quote": "recall on genuinely novel verb families is zero until a human adds them"
+  }
+ ],
+ "failure_modes_found": [
+  "missing stated context in the reader prompt caused dangerous misses (earlier round)",
+  "gate more permissive than the reference model on noisy battery cells",
+  "zero coverage of unmapped verbs",
+  "untested paraphrase/reordering sensitivity",
+  "reader latency (~0.5 s per firing) dominates at high call frequency"
+ ],
+ "notes_for_review": "A single-author vendor preprint describing a rules-first agent action gate where a small learned reader can only veto; the main contribution is architectural (a monotonicity proof plus a CI spy test), not a measured accuracy gain. Evaluation is a 100-case in-house battery that was also used to validate templates across rounds (so 'independent' is doubtful) plus a 746-action log without ground-truth labels; there is no comparison with Llama Guard or other guards, no confidence intervals, and the authority-only ablation is mentioned but no numbers are given. The reader's training, data and base model are not described, and code is only available on request. Several reference entries appear to carry wrong author names or arXiv IDs (e.g., the Llama Guard and NeMo Guardrails entries); verify against Crossref before citing them through this source."
+}

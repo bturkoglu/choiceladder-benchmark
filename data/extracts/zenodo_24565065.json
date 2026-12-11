@@ -1,0 +1,101 @@
+{
+ "key": "zenodo_24565065",
+ "title": "Data and code for: The Global Landscape of Reirradiation Trials, 2000–2025: A Preregistered Cross-Sectional Study of ClinicalTrials.gov",
+ "authors": [],
+ "date": "2026-11-26",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "TypeSafe AI Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Gemini Decisions",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "unclear"
+ ],
+ "domain": "clinical (trial-registry record classification)",
+ "tasks_benchmarks": [
+  "classification of 1,307 candidate ClinicalTrials.gov records as reirradiation trials (start dates 2000–2025)",
+  "233-record human validation sample with blinded dual-rater labels and adjudicated reference standard"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The deposit contains classifications of 1,307 candidate records by two decision models, a 186-trial primary cohort, and a 233-record human validation sample; no accuracy or agreement figures are given in this record.",
+  "page": "abstract",
+  "quote": "classifications of all 1,307 candidate records by two independent decision models (TypeSafe AI Jev; Gemini Decisions); the 186-trial primary cohort with analysed registry fields"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study is a preregistered cross-sectional census of reirradiation trials on ClinicalTrials.gov with start dates 2000–2025.",
+   "page": "abstract",
+   "quote": "Dataset and analysis code for a preregistered cross-sectional census of reirradiation trials registered on ClinicalTrials.gov with start dates 2000–2025 (extracted 26 November 2026)."
+  },
+  {
+   "claim": "Two independent decision models classified all 1,307 candidate records.",
+   "page": "abstract",
+   "quote": "classifications of all 1,307 candidate records by two independent decision models (TypeSafe AI Jev; Gemini Decisions)"
+  },
+  {
+   "claim": "A 233-record human validation sample with blinded dual-rater labels and adjudication forms the reference standard.",
+   "page": "abstract",
+   "quote": "the 233-record human validation sample with blinded dual-rater labels, adjudications, and the reference standard"
+  },
+  {
+   "claim": "The analysis code and the frozen classification questions are released.",
+   "page": "abstract",
+   "quote": "the full analysis code with the frozen classification questions"
+  },
+  {
+   "claim": "The study was preregistered on OSF.",
+   "page": "abstract",
+   "quote": "Preregistration: Open Science Framework, DOI 10.17605/OSF.IO/FD3CT."
+  },
+  {
+   "claim": "Only public registry records are used; no patient-level data are included.",
+   "page": "abstract",
+   "quote": "All source data are public registry records; no patient-level data are included."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo data-and-code deposit for a clinical registry census in which two named decision models (TypeSafe AI Jev, Gemini Decisions) classify trial records, checked against a blinded dual-rater human reference standard on 233 records. The record reports no agreement, accuracy or error figures, so model performance cannot be judged from it; the linked paper or the OSF preregistration (10.17605/OSF.IO/FD3CT) should be located. It is a useful applied example of decision models used for registry screening with frozen questions and a preregistered human validation design. Authors, model access type and readout are not stated in the record."
+}

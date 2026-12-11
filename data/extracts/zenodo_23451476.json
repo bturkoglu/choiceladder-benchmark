@@ -1,0 +1,95 @@
+{
+ "key": "zenodo_23451476",
+ "title": "Data and offline reproduction code for: Can JEV predict reasoning benefit before answer generation? A held-out comparison with Fast-error forecasting",
+ "authors": [
+  "Naruki Shirahama"
+ ],
+ "date": "2026-10-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "JEV",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "math reasoning (GSM8K); predicting reasoning benefit before answer generation",
+ "tasks_benchmarks": [
+  "GSM8K (200-item main sample, 100-item pilot)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no results; it describes an archive with a 200-item main sample and a 100-item pilot from GSM8K plus 900 completed-call records.",
+  "page": "abstract",
+  "quote": "The archive contains a 200-item main sample and a separate 100-item pilot from GSM8K, 900 selected completed-call records"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The deposit includes offline reproduction code that uses only the Python standard library.",
+   "page": "abstract",
+   "quote": "Python 3.12 standard-library offline reproduction code"
+  },
+  {
+   "claim": "The archive includes exact prompt templates, a fixed configuration and protocol, and saved results.",
+   "page": "abstract",
+   "quote": "exact prompt templates, fixed configuration and protocol, saved results and curves"
+  },
+  {
+   "claim": "The deposit is a byte-for-byte copy of the original dataset and nothing was rerun.",
+   "page": "abstract",
+   "quote": "The original S1_Dataset.zip is preserved byte-for-byte; no experiments or analyses were rerun for this deposit."
+  },
+  {
+   "claim": "The record is a data and code archive, not the manuscript itself.",
+   "page": "abstract",
+   "quote": "This is a data/code archive, not a publication or preprint of the manuscript."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Raw API responses and hidden reasoning traces are not part of the archive.",
+   "page": "abstract",
+   "quote": "Complete raw transport responses, database files, authentication information, and hidden reasoning traces are not included."
+  },
+  {
+   "text": "The associated manuscript is not published through this deposit.",
+   "page": "abstract",
+   "quote": "The associated manuscript has not been published by this deposit."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a single-author data/code deposit for an unpublished manuscript that compares JEV with Fast-error forecasting for predicting whether reasoning helps on GSM8K items. The abstract gives sample sizes (200 main, 100 pilot, 900 call records) but no results, metrics, or model details. It is useful as evidence that reproduction material exists; any outcome would need the manuscript or the archive's saved results."
+}

@@ -1,0 +1,34 @@
+{
+ "key": "arxiv_2611.39842",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "MedDecide-Bench",
+  "MedConceptsQA",
+  "MedExpQA",
+  "MedExQA",
+  "Medical Question Pairs",
+  "MedXpertQA",
+  "MMLU-Pro",
+  "Symptom-to-Diagnosis",
+  "MedMCQA",
+  "MedQA",
+  "MedNLI",
+  "MIMIC-IV",
+  "DDXPlus",
+  "CodiEsp",
+  "PMC-Patients",
+  "MTSamples"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

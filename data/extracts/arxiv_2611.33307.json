@@ -1,0 +1,293 @@
+{
+ "key": "arxiv_2611.33307",
+ "title": "Lost in Translation, Not in Confidence: Benchmarking and Calibrating Multilingual Decision Models",
+ "authors": [
+  "Mingzhe Du",
+  "Thong Thanh Nguyen",
+  "Nguyen Tran Cong Duy",
+  "See-Kiong Ng",
+  "Luu Anh Tuan"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "karpo-decision-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "GLiDE-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "Logits-Sigma-1-Duo",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ensemble of Gemma-based and Qwen-based models"
+  },
+  {
+   "name": "Copernicus-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "KnowLine-31B-Gen1.5",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B (LoRA)"
+  },
+  {
+   "name": "Copernicus-57B",
+   "access": "open_weights",
+   "params": "57B",
+   "base_model": "ensemble of Gemma-based and Qwen-based models"
+  },
+  {
+   "name": "FlexDM-LoRA-v2.1",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B (LoRA)"
+  },
+  {
+   "name": "Sieve-31B-v3",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "OneJev1.6g-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Turion-JEV-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B (LoRA)"
+  },
+  {
+   "name": "eshbar-lulilla",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Jeffan-27B-1211",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "d3-ultra",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "H2O-Lightning-31B",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Jeffan-31B-1710",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Logits-Sigma-1",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "liquamen",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "Cerno-27B-v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "WeMM-JEV",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "mammoth-1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5 27B"
+  },
+  {
+   "name": "Piccolo-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.5 27B"
+  },
+  {
+   "name": "Ainvest-Decision-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "oenogarum",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma 4 31B"
+  },
+  {
+   "name": "pplx-decider-v1.2",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B"
+  },
+  {
+   "name": "AutoTrust-JEV-27B-v1.1",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8 27B (via d3-ultra)"
+  },
+  {
+   "name": "own controlled fine-tunes (74 LoRA adapters, 7 full-parameter runs)",
+   "access": "own",
+   "params": "26.9B-31B",
+   "base_model": "Gemma 4 31B, Qwen3.8 27B, Qwen3.5 27B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "multilingual",
+ "tasks_benchmarks": [
+  "75 benchmarks in 17 sub-categories and 14 languages",
+  "XNLI",
+  "Global-MMLU / MMLU-ProX",
+  "Belebele",
+  "BelebeleRetrieval",
+  "SIB-200",
+  "MASSIVE",
+  "MASSIVE-Tools (own)",
+  "When2Call",
+  "XCOPA",
+  "MGSM",
+  "PAWS-X",
+  "XStoryCloze",
+  "mLogiQA",
+  "Cross-LogiQA",
+  "MultiJail",
+  "RTP-LX",
+  "PolyGuardPrompts",
+  "SEA-SafeguardBench",
+  "Decision Index leaderboard (2026-11-12 snapshot)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 25 open-weight decision models, accuracy falls 3.5 points outside English (1.6 in Malay to 7.8 in Tamil) while confidence falls 1.8, so a threshold set for 95% accuracy in English gives 92.6% overall and 90.0% in Tamil.",
+  "page": "5",
+  "quote": "Tamil (Table 1): in Tamil, accepted errors double"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Confidence falls about half as much as accuracy outside English (1.8 vs 3.5 points on parallel items).",
+   "page": "4",
+   "quote": "Across all 325 pairs, confidence drops only 1.8"
+  },
+  {
+   "claim": "Over-confidence grows relative to English in 301 of 325 model-language pairs.",
+   "page": "4",
+   "quote": "The Gap is positive in 301 of 325 pairs, including"
+  },
+  {
+   "claim": "Base model drives the loss: all eight Qwen3.8-based models lose 13.6-17.8 points in Tamil versus 2.9-5.7 for the other 17 models.",
+   "page": "5",
+   "quote": "13.6–17.8 points versus 2.9–5.7 for the other 17,"
+  },
+  {
+   "claim": "Leaderboard rank only moderately predicts 14-language accuracy.",
+   "page": "5",
+   "quote": "14-language accuracy (Spearman ρ = 0.67;"
+  },
+  {
+   "claim": "Per-language temperature scaling on 500 labelled items lowers pooled ECE from 4.1% to 2.9% without changing accuracy.",
+   "page": "5",
+   "quote": "averaged across sub-categories) from 4.1% to 2.9%"
+  },
+  {
+   "claim": "On identical items, LLM-translated versions are answered more accurately than human translations in all 23 benchmark-language pairs, so LLM-translated test sets understate the gap.",
+   "page": "6",
+   "quote": "score higher on the LLM version in all 23"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The paired translation control covers only two benchmark families and one LLM translator.",
+   "page": "9",
+   "quote": "our paired translation control isolates it on only two"
+  },
+  {
+   "text": "The model sample is only top open-weight entries of one leaderboard, 26B-57B, from three base families; smaller or proprietary models may differ.",
+   "page": "9",
+   "quote": "weight entries of a single leaderboard, all between"
+  },
+  {
+   "text": "LLM translations were not reviewed by native speakers or back-translated, and PAWS-X/XNLI labels were not re-verified.",
+   "page": "25",
+   "quote": "No translation was reviewed by a native speaker or back-translated, and the labels of PAWS-X and XNLI were not re-verified after translation."
+  }
+ ],
+ "failure_modes_found": [
+  "over-confidence growth in lower-resource languages",
+  "English-calibrated thresholds do not transfer (Tamil precision 95% -> 90%)",
+  "confidence ranks errors worse outside English (AUROC 88.9 -> 85.3 in Tamil)",
+  "base-model-specific collapse in Tamil (Qwen3.8)",
+  "English temperature reused across languages leaves models under-confident",
+  "English-only tuning degrades cross-lingual retrieval (Tamil 93.7% -> 67.0%)",
+  "LLM-translated test sets understate cross-lingual loss"
+ ],
+ "notes_for_review": "Large, careful audit of 25 leaderboard decision models on parallel multilingual items, with paired bootstrap CIs, a nested variance decomposition, and 81 controlled fine-tuning runs (three seeds only for eight configurations; evaluation itself is a single sampled pass of up to 100 items per cell). Main finding is that confidence lags accuracy outside English, breaking English thresholds, and that base model rather than leaderboard rank sets the size of the loss. Untuned bases read out via option-key logits serve as a logprob baseline; published models beat them on accuracy and calibration but not on cross-lingual loss. No generative-LLM or encoder baselines, no latency/cost, and option-order effects are not tested; translations by GPT-6 Astra were only machine-checked."
+}

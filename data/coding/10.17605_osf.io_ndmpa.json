@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_ndmpa",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "reward_signal"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [],
+ "benchmarks": [
+  "Meta-World"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

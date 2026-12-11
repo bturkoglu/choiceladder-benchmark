@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.30235",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "ScreenSpot",
+  "ScreenSpot-V2",
+  "ScreenSpot-Pro",
+  "OSWorld-G"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

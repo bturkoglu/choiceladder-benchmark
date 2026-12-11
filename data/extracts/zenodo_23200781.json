@@ -1,0 +1,119 @@
+{
+ "key": "zenodo_23200781",
+ "title": "Evaluating Typed Per-Turn Supervision for Software-Engineering Agents",
+ "authors": [
+  "Omar Ramadan",
+  "Tidjane Tall"
+ ],
+ "date": "2026-10-07",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (question revision jev-swe-v1, control revision control-v2)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (per-turn supervision of software-engineering coding agents)",
+ "tasks_benchmarks": [
+  "SWE-bench Verified (90 held-out tasks from nine repositories; 10 separate development tasks)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 69 paired SWE-bench Verified tasks, the coding agent with active Jev supervision resolved 62.3% versus 55.1% without supervision (+7.2 pp, 95% CI −4.3 to +18.8, exact p = .332), and a no-message shadow arm was a similar +8.5 pp above no supervision.",
+  "page": "1",
+  "quote": "Active Jev resolves 62.3% of tasks versus 55.1% with no supervisor, a difference of +7.2 percentage points (task-bootstrap 95% CI [−4.3, +18.8];"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev answers eight fixed typed questions after each tool turn, and a frozen deterministic policy maps the resulting probabilities to one of four controls.",
+   "page": "2",
+   "quote": "A frozen policy maps the resulting probabilities to one of four controls: continue, verify, replan, or block an attempted finish."
+  },
+  {
+   "claim": "Intervention thresholds were set by the researchers rather than fitted to development outcomes.",
+   "page": "3",
+   "quote": "The thresholds were set by explicit researcher input rather than fit to development outcomes."
+  },
+  {
+   "claim": "Even when no supervisor message reaches the agent in either arm, 14% of paired tasks have discordant outcomes.",
+   "page": "5",
+   "quote": "Thus 10 of 71 paired tasks, or 14%, have discordant outcomes across two conditions in which no supervisor message is delivered."
+  },
+  {
+   "claim": "The observed active-versus-none gain cannot be attributed to the intervention, because a shadow arm with no messages shows a similar gap.",
+   "page": "6",
+   "quote": "Taken together, the results show that the observed +7.2-point active-versus-none difference is not specific to intervention in this run."
+  },
+  {
+   "claim": "With one unseeded run per cell, the experiment cannot separate an effect of several points from run-to-run variation.",
+   "page": "6",
+   "quote": "this experiment does not distinguish an active-supervision effect of several percentage points from the variation visible between independently sampled cells."
+  },
+  {
+   "claim": "The authors recommend repeated candidates per task and condition when deterministic sampling is unavailable.",
+   "page": "7",
+   "quote": "Future evaluations should use repeated candidates per task and condition whenever deterministic sampling is unavailable."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small paired samples give wide confidence intervals.",
+   "page": "7",
+   "quote": "The effective paired samples are modest: 69 tasks for active versus none, 71 for shadow versus none, and 62 for active versus shadow."
+  },
+  {
+   "text": "The shadow-versus-none contrast was chosen after seeing the data and is exploratory.",
+   "page": "7",
+   "quote": "The shadow-versus-none analysis was specified after inspection of the frozen data."
+  },
+  {
+   "text": "Only one coding model, one supervisor revision, one context construction and one benchmark family were tested.",
+   "page": "7",
+   "quote": "the evaluation covers one coding model, one supervisor revision, one context construction, one benchmark family, and tasks from nine repositories."
+  }
+ ],
+ "failure_modes_found": [
+  "no effect detectable beyond between-run variation under a single unseeded sample per cell",
+  "fewer analyzable outcomes under supervision (81 of 90 none, 73 shadow, 71 active), so complete-pair estimates may be selection-biased",
+  "no-message shadow arm differs from no supervision by +8.5 pp, confounding attribution of the active-arm gain"
+ ],
+ "notes_for_review": "Jev is used as a typed per-turn supervisor (five probabilistic Booleans, one four-way Choice, two 0–3 Scores) gating a claude-sonnet-5 coding agent on SWE-bench Verified; the underlying judge model, its size, and how probabilities are read out are not described, and the judgments themselves are never scored for accuracy or calibration — the only outcome is downstream Resolve@1. The evidence is weak by the authors' own account: one unseeded run per cell, 62–71 paired tasks, all CIs touch or cross zero, the shadow contrast is post hoc, and no per-cell data or code is released. One internal inconsistency: page 3 says thresholds were set by researcher input rather than fit to development outcomes, while page 4 describes ten development tasks 'used for threshold selection'. Both authors list sapiom.ai addresses and state they implemented the system, but the paper does not say who makes Jev, so vendor affiliation is marked unclear; the paper is useful mainly as a candid null result and a case for shadow controls and repeated sampling."
+}

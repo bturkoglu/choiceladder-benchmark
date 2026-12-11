@@ -1,0 +1,177 @@
+{
+ "key": "arxiv_2611.36493",
+ "title": "Jevidence: Evidence for System One Model Decisions",
+ "authors": [
+  "Andrew Cheng",
+  "Jonathan Geuter",
+  "David Alvarez-Melis",
+  "Adityanarayanan Radhakrishnan"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jeff-1.1-Large",
+   "access": "open_weights",
+   "params": "31B (backbone)",
+   "base_model": "Gemma-4-31B-it"
+  },
+  {
+   "name": "Jeff-1.1-Medium",
+   "access": "open_weights",
+   "params": "12B (backbone)",
+   "base_model": "Gemma-4-12B-it"
+  },
+  {
+   "name": "Jeff-1.1-Qwen-27B",
+   "access": "open_weights",
+   "params": "27B (backbone)",
+   "base_model": "Qwen3.6-27B"
+  },
+  {
+   "name": "Jeff-1.1-Qwen-4B",
+   "access": "open_weights",
+   "params": "4B (backbone)",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Perplexity Decider v1.3 (with Locate)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B (fine-tune, as stated for Locate)"
+  },
+  {
+   "name": "Perplexity Decider-Flash v1.3",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-v1.1-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "basal-omni-1.0-ultra",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (evidence attribution for decisions; datasets span reading comprehension, science claims, contracts/legal, finance, clinical trials, government guidance)",
+ "tasks_benchmarks": [
+  "MultiRC (ERASER)",
+  "SciFact",
+  "ContractNLI",
+  "HotpotQA (distractor)",
+  "FinQA",
+  "Evidence Inference",
+  "ConditionalQA",
+  "FinQA-CF (own counterfactual variant, 550 base inputs)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 (probe fit is deterministic, so the three seeds give the same probe)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 3,279 questions from seven datasets, Jevidence reaches the highest Hit@1 on 6 of 8 models (e.g. 90.3% on Jeff-1.1-Large vs 86.4% for ContextCite-128 and 78.4% for leave-one-out) while adding only 2-7% to decision latency and being 68-88x faster than ContextCite-128.",
+  "page": "1",
+  "quote": "Jevidence outperforms nine existing baselines in accurately recovering human-annotated evidence relevant for classification while being nearly two orders of magnitude faster than the second best method."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Evidence retrieval with Jevidence adds only a small share to the decision pass latency.",
+   "page": "7",
+   "quote": "adds only 2-7% to the median inference latency of the base decision model"
+  },
+  {
+   "claim": "Perturbation-based attribution is far slower than Jevidence.",
+   "page": "7",
+   "quote": "LOO is 33 to 36 times slower than Jevidence, and ContextCite-128 is 68 to 88 times slower."
+  },
+  {
+   "claim": "Jevidence beats leave-one-out on most of 24 LLM-based classifiers, including the outside decision models.",
+   "page": "7",
+   "quote": "Jevidence has a higher Hit@1 than LOO on 20 of the 24 models, including all four outside decision models."
+  },
+  {
+   "claim": "Jevidence and Perplexity's Locate give comparable retrieval accuracy, with Jevidence faster.",
+   "page": "9",
+   "quote": "In all cases, we also found that Jevidence and Locate have comparable retrieval accuracy"
+  },
+  {
+   "claim": "Decision-tuned Jeff-1.1 models answer more questions correctly than their prompted base LLMs.",
+   "page": "32",
+   "quote": "Every Jeff-1.1 model answers more of the marked questions correctly than its base LLM (89.3–94.2% against 78.0–91.1%)."
+  },
+  {
+   "claim": "Jevidence finds relevant evidence even when the decision model answers wrongly.",
+   "page": "10",
+   "quote": "Jevidence is more accurate than LOO in retrieving accurate evidence for answering the question than LOO, regardless of whether the answer produced by the decision model was correct or incorrect."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "ContextCite-128 beats Jevidence on Hit@1 for the two Qwen-27B models.",
+   "page": "32",
+   "quote": "ContextCite-128 is higher on Jeff-1.1-Qwen-27B (87.1 against 85.1) and on Qwen3.6-27B (81.2 against 77.9)."
+  },
+  {
+   "text": "A single fixed segmentation rule set may not suit every dataset.",
+   "page": "25",
+   "quote": "We note that using one segmentation method may not cover the intricacies of all datasets."
+  },
+  {
+   "text": "The probe is trained on short documents; training on longer documents is left for future work.",
+   "page": "41",
+   "quote": "We leave training Jevidence on longer documents with more units for future work."
+  }
+ ],
+ "failure_modes_found": [
+  "perturbation-based attribution (LOO) drops sharply when a wrong or placeholder proposed answer is inserted in the prompt",
+  "Jevidence sensitive to the window K on some model-dataset pairs (FinQA on Jeff-1.1-Qwen-27B: 69.3 vs 93.5 Hit@1)",
+  "training-free attention sums work on Gemma but fail on Qwen models (12.6–45.3% Hit@1)",
+  "decision tuning lowers accuracy on ContractNLI for three of four Jeff models",
+  "Locate's default threshold returns no spans for most questions (76.2% on Decider)",
+  "attribution probe trained on short contexts; long documents need a 64-unit cap"
+ ],
+ "notes_for_review": "This is a method paper about attaching evidence attribution to decision (System One) models, not about decision accuracy itself; a linear probe on attention features is trained on leave-one-out targets and read in the same forward pass. Evaluation is reasonably careful (3,279 held-out questions, nine baselines, 95% CIs, ablations, 24 models), but the Jeff-1.1 models are the authors' own, the Locate comparison picks Locate's best prompt on the evaluation data, and the 'three seeds' give an identical deterministic probe. A useful side result for the survey: decision-tuned Jeff models beat their prompted base LLMs on decision accuracy, mostly because of FinQA. The supplied text ends partway through Appendix B.7, so later appendix results were not read."
+}

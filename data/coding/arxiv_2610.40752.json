@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2610.40752",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "WSI-VQA",
+  "WSI-Bench",
+  "SlideBench",
+  "PathMMU",
+  "PathVQA",
+  "Quilt-VQA",
+  "OmniMedVQA",
+  "MedXpertQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

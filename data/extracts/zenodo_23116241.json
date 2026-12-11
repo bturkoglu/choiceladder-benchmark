@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_23116241",
+ "title": "Scaffold Fading in a Dual-Model Teaching Agent: Constructed-Trajectory, Judgment, and Mechanism Dataset",
+ "authors": [],
+ "date": "2026-10-03",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "unnamed single commercial non-generative decision model",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "education",
+ "tasks_benchmarks": [
+  "60 constructed ability-growth trajectories (eight growth families, 903 turns)",
+  "four single-change control sub-runs",
+  "single-action leak probes",
+  "injection-robustness probes",
+  "mechanism-verification layer"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "One main run over 60 constructed trajectories sent 2,159 judgment requests to a single commercial non-generative decision model with zero failures; the judgment working point was fixed at 0.8092 by a prior validation run.",
+  "page": "abstract",
+  "quote": "one main experimental run over all 60 trajectories with 2,159 judgment requests to a single commercial non-generative decision model (zero failures)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The dataset is the experimental record for a manuscript on making scaffold fading in a dual-model teaching agent decidable, reversible, and calibrated.",
+   "page": "abstract",
+   "quote": "making scaffold fading a decidable, reversible, and calibrated property of a dual-model teaching agent"
+  },
+  {
+   "claim": "The test material is a library of 60 constructed ability-growth trajectories with constructed student utterances and ground truth per turn.",
+   "page": "abstract",
+   "quote": "a library of 60 constructed ability-growth trajectories (eight growth families, 903 turns) with per-turn constructed student utterances and ground truth"
+  },
+  {
+   "claim": "The decision threshold (working point) was fixed beforehand by an archived prior validation run at 0.8092.",
+   "page": "abstract",
+   "quote": "the archived prior validation run fixing the judgment working point (0.8092)"
+  },
+  {
+   "claim": "The package includes control sub-runs, leak probes, injection-robustness probes, and a mechanism-verification layer.",
+   "page": "abstract",
+   "quote": "four single-change control sub-runs; single-action leak probes and injection-robustness probes; a mechanism-verification layer"
+  },
+  {
+   "claim": "An independent script recomputes every headline number from the raw model readouts.",
+   "page": "abstract",
+   "quote": "A self-contained independent verification script (verify-independent.py) recomputes every headline quantity directly from the raw readouts."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Verbatim examination text is not included for rights reasons; only per-question sources are cited.",
+   "page": "abstract",
+   "quote": "Verbatim examination text is excluded for rights reasons; per-question sources are cited in the package."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo dataset deposit, not a paper; it supports a manuscript that uses one unnamed commercial non-generative decision model as the judge deciding when a teaching agent fades scaffolding. All trajectories and student utterances are constructed, not from real learners, and the record describes a single main run with no stated baseline comparison. Leak and injection-robustness probes are included, but their results are not given in the description. Reproducibility packaging (results manifest, independent verification script) is unusually thorough; authors and the model's identity are not stated.",
+ "evidence_level": "abstract_only"
+}

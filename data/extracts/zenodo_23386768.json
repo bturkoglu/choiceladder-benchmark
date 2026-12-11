@@ -1,0 +1,106 @@
+{
+ "key": "zenodo_23386768",
+ "title": "Data and code for: Jev 1.13 for Evaluating Clinical Policy Execution: Decision-Boundary Auditing and LLM-Generated Rule Verification in Synthetic Intensive Care Cases",
+ "authors": [],
+ "date": "2026-10-15",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "spontaneous breathing trial readiness (synthetic ICU cases)",
+  "high-flow nasal cannula failure risk (synthetic ICU cases)",
+  "sepsis recognition (synthetic ICU cases)",
+  "policy verification, refusal and repair (stage 2)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record reports no results; it describes a data and code deposit for a two-stage evaluation of Jev 1.13 on synthetic ICU cases.",
+  "page": "abstract",
+  "quote": "two-stage evaluation of the Jev 1.13 policy executor on synthetic intensive care cases"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The deposit holds synthetic cases, generated and repaired clinical policies, model outputs, execution ledgers, analysis code and prompts for a two-stage evaluation of Jev 1.13 as a policy executor.",
+   "page": "abstract",
+   "quote": "Synthetic cases, generated and repaired clinical policies, model outputs, execution ledgers, analysis code and prompts for a two-stage evaluation of the Jev 1.13 policy executor on synthetic intensive care cases"
+  },
+  {
+   "claim": "The evaluation covers three ICU tasks: spontaneous breathing trial readiness, high-flow nasal cannula failure risk and sepsis recognition.",
+   "page": "abstract",
+   "quote": "(spontaneous breathing trial readiness, high-flow nasal cannula failure risk, sepsis recognition)"
+  },
+  {
+   "claim": "Stage 1 was preregistered on OSF.",
+   "page": "abstract",
+   "quote": "Stage 1 was preregistered on OSF (doi:10.17605/OSF.IO/Q94A6)"
+  },
+  {
+   "claim": "Stage 2 (policy verification, refusal and repair) was frozen locally before evaluation but not publicly registered.",
+   "page": "abstract",
+   "quote": "stage 2 (policy verification, refusal and repair) was frozen locally before evaluation and was not publicly registered"
+  },
+  {
+   "claim": "All cases are synthetic and the deposit contains no patient data.",
+   "page": "abstract",
+   "quote": "All cases are synthetic; the deposit contains no patient data."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only synthetic cases are used; no real patient data.",
+   "page": "abstract",
+   "quote": "All cases are synthetic; the deposit contains no patient data."
+  },
+  {
+   "text": "Stage 2 was not publicly registered.",
+   "page": "abstract",
+   "quote": "was frozen locally before evaluation and was not publicly registered"
+  },
+  {
+   "text": "Log exports were redacted; unprocessed first-stage logs are only available on request.",
+   "page": "abstract",
+   "quote": "Unprocessed first-stage logs are available from the corresponding author on reasonable request."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo data and code deposit for an evaluation of Jev 1.13 as an executor of clinical policies on synthetic ICU cases, with a stage that verifies, refuses or repairs LLM-generated rules. The description gives no results, metrics, baselines, model details or authors, so it cannot support any performance claim. Stage 1 is preregistered on OSF while stage 2 was only frozen locally. The linked paper, if one exists, should be located to obtain results."
+}

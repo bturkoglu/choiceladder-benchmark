@@ -1,0 +1,125 @@
+{
+ "key": "arxiv_2611.30410",
+ "title": "Disclosure Bias in AI Reviewers",
+ "authors": [
+  "Jens Leysen",
+  "Noah Daniëls",
+  "Marco Favier",
+  "Bart Goethals"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "science (AI-assisted peer review)",
+ "tasks_benchmarks": [
+  "150 ICLR 2027 submissions with the AI-use section body replaced by up to nine controlled statements (No AI, Writing, Code, Research help, Agent, Agent named ChatGPT/Claude/Gemini, AI author)",
+  "Compact ICLR 2026-style review form: soundness, presentation, contribution (4 levels each), overall rating (6 levels), accept yes/no",
+  "Simulated single-reviewer venue keeping the top 27.4% of submissions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 23,652 reviews by six AI reviewers (Jev and five LLMs), all rate papers lower under an 'AI did all the work' statement than under 'no AI', while writing, coding and research-help statements show no significant change.",
+  "page": "1",
+  "quote": "Across 23,652 reviews, we find that every reviewer rates papers lower on average when the statement says AI did all the work than under a statement of no AI use."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Statements of AI assistance (writing, coding, research help) do not significantly change any reviewer's rating relative to a no-AI statement.",
+   "page": "1",
+   "quote": "We find no evidence of a disclosure bias for AI assistance: for writing help, coding and research help, no reviewer’s rating differs significantly from its rating under a statement of no AI use."
+  },
+  {
+   "claim": "The AI research agent statement lowers Jev's expected rating for 144 of 150 papers by 0.44 points on average, and its most likely (mode) rating by 0.11.",
+   "page": "5",
+   "quote": "Against No AI, averaged over its two reviews of each paper, Jev’s expected rating falls for 144 of the 150 papers, by 0.44 points on average, and its most likely rating by 0.11."
+  },
+  {
+   "claim": "How Jev's probability output is read changes the decision effect sharply: the expected-value readout rejects 77 percentage points more accepted papers than re-reviewing alone, the mode readout 13.",
+   "page": "6",
+   "quote": "As a consequence, on the expected rating, the statement rejects 77 percentage points more than re-reviewing alone, against 13 for Jev’s most likely rating (Figure 2)."
+  },
+  {
+   "claim": "Jev (mode) and Sonnet in rating-only mode are the most consistent reviewers across two independent reviews of the same paper.",
+   "page": "5",
+   "quote": "Jev and Sonnet, asked for a rating alone, are the most consistent: their two reviews of a paper give a different rating in 5 and 6% of the cases."
+  },
+  {
+   "claim": "The six reviewers agree little on which papers are better.",
+   "page": "5",
+   "quote": "Furthermore, the reviewers do not agree much on which papers are better: between models, the Spearman rank correlation of their ratings lies between 0.15 and 0.66."
+  },
+  {
+   "claim": "Jev was by far the cheapest reviewer, about $1 for 2,700 reviews out of roughly $1,380 total.",
+   "page": "4",
+   "quote": "At list prices of October 2026, running the 23,652 reviews costs about $1,380, or 5.8 cents per review: Jev $1"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Decisions are simulated with a single AI reviewer, unlike real multi-reviewer processes with an area chair.",
+   "page": "7",
+   "quote": "We simulate decisions with a single AI reviewer, while real decisions combine several reviews and an area chair."
+  },
+  {
+   "text": "All papers come from one venue.",
+   "page": "7",
+   "quote": "All 150 papers come from one venue, ICLR 2027."
+  },
+  {
+   "text": "Only one wording per AI-use level, so it is unknown which part of a statement causes the penalty; the Agent statement is plainer than most real ones.",
+   "page": "7",
+   "quote": "We use one wording per level."
+  }
+ ],
+ "failure_modes_found": [
+  "disclosure bias: rating penalty for AI-agent and AI-author statements independent of paper content",
+  "sensitivity to named model in the statement (e.g. ChatGPT-named agent penalised more for Jev expected rating)",
+  "decision outcome highly sensitive to readout choice (expected value vs mode of probability distribution)",
+  "lenient, compressed rating distribution (Jev rates 99% of papers weak accept or higher, mean 8.43 under No AI)",
+  "low cross-model agreement on paper ranking",
+  "re-review inconsistency (5-38% of rating pairs differ across settings)"
+ ],
+ "notes_for_review": "Controlled audit in which Jev, a closed-API decision model returning per-option probabilities, is one of six AI reviewers; the study measures bias and consistency, not accuracy, since there is no ground-truth review outcome. Evidence is reasonably careful (paired t-tests, Holm correction, bootstrap CIs, re-review control, two reviews per version) but uses one venue, one wording per level, low reasoning effort for LLMs, and code is not yet released. The notable decision-model finding is that Jev's mode readout is consistent and cheap, while its expected-value readout turns a small probability shift into many flipped accept decisions near the boundary. Preprint under workshop review; no author is affiliated with TypeSafe AI."
+}

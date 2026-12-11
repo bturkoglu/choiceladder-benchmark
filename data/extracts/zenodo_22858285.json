@@ -1,0 +1,110 @@
+{
+ "key": "zenodo_22858285",
+ "title": "TRAJEXAからJev型付き質問案へ：利用者管理の判断支援エクスポートに関する方法論ノート",
+ "authors": [
+  "Ryoko Sakakibara"
+ ],
+ "date": "2026-09-20",
+ "is_decision_model_study": false,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0 named only for a separate editorial consultation, not as study evidence)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "personal decision support / personal informatics",
+ "tasks_benchmarks": [
+  "14 author-written synthetic tests of the TRAJEXA export and decision-support packet contract (no participant data, no Jev calls)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The only reported result is that all 14 author-written synthetic software tests passed; Jev was never called, so no decision quality was measured.",
+  "page": "1",
+  "quote": "本統合の評価には参加者データを含めず、著者作成の合成テスト14件はすべて通過した。"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Compressing personal exploration data into one person score risks treating non-answers as low ability, past choices as current wishes, and imagination as achievement.",
+   "page": "1",
+   "quote": "未回答を低能力へ、過去の選択を現在の希望へ、想像を実績へ読み替える"
+  },
+  {
+   "claim": "The question drafts restrict Choice to one pick from user-confirmed finite options, Score to a shared concrete ordinal scale, and Noul to an independently checked binary condition.",
+   "page": "1",
+   "quote": "Choiceを本人確認済みの有限候補からの一択、Scoreを 候補間で共通する具体的な順序尺度、Noulを独立に確かめる二値条件に限定する。"
+  },
+  {
+   "claim": "Jev output is kept in a separate layer as an auxiliary signal; it adds no evidence and does not settle the person's decision.",
+   "page": "2",
+   "quote": "Jevの信号は第二層にのみ置く。"
+  },
+  {
+   "claim": "Missing, untried, outdated or conflicting records are not imputed as low ability, dislike, no constraint or failure.",
+   "page": "2",
+   "quote": "欠落、null、未回答、未試行、古い情報、衝突する記録は、低能力、嫌い、制約なし、失敗へ補完しない。"
+  },
+  {
+   "claim": "The tests show conformance to a software contract only, not that Jev's judgments are correct or that the question drafts are optimal.",
+   "page": "4",
+   "quote": "以上はソフトウェア契約への適合であり、Jevの判断が正しいこと、質問案が最適であること、外部モデル"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev API was not called in this evaluation and compatibility with the current API is unconfirmed.",
+   "page": "5",
+   "quote": "本統合の評価ではJev実APIを呼び出しておらず、現行APIとの互換性は未確認である。"
+  },
+  {
+   "text": "The tests cover the software contract and do not show psychological validity of the questions or any decision effect.",
+   "page": "5",
+   "quote": "判断支援v1のテストはソフトウェア契約を扱い、質問の心理的妥当性や意思決定効果を証明しない。"
+  },
+  {
+   "text": "Default exclusion of free text does not guarantee absence of personal information; the user must check before sending.",
+   "page": "5",
+   "quote": "既定除外は個人情報の不在を保証しない。本人による送信前確認が必要である。"
+  }
+ ],
+ "failure_modes_found": [
+  "none measured (no Jev runs); risks only named, not observed: treating model confidence as truth or permission, over-reliance, privacy leakage through user-selected free text"
+ ],
+ "notes_for_review": "A single-author, non-peer-reviewed methods note describing how a personal exploration app (TRAJEXA) exports user-selected data into human-reviewed Choice/Score/Noul question drafts intended for the Jev decision model. Jev is never run, so there is no evidence about decision quality, calibration, cost or latency; the only result is 14 passing author-written synthetic software tests. Useful for the survey only as an example of how typed decision-model interfaces are being framed for human-in-the-loop personal use and of careful scoping language; it should not be counted as an empirical decision-model study."
+}

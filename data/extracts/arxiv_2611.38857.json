@@ -1,0 +1,124 @@
+{
+ "key": "arxiv_2611.38857",
+ "title": "BeliefNav: Deferred-Commitment Beliefs with a Structured Decision Model for Recoverable Vision-and-Language Navigation",
+ "authors": [
+  "Shenyan Guo",
+  "Yuming Huang",
+  "Yu Zhang"
+ ],
+ "date": "2026-11-28",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (text-based, TypeSafe AI System One)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Visual Jev",
+   "access": "closed_api",
+   "params": "4B",
+   "base_model": "Qwen3-VL-4B-Instruct (with decision adapter)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "ranking"
+ ],
+ "domain": "robotics / vision-and-language navigation (embodied agents)",
+ "tasks_benchmarks": [
+  "R2R-CE validation-unseen, 100-episode Open-Nav subset (ON-100, ten scenes)",
+  "offline step-wise evaluation on 1,054 fixed movement decisions (oracle-optimal waypoint hits)",
+  "deviation recovery rate (strict 0-hop reentry within five actions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 100 R2R-CE episodes the full system with Jev reaches 50.0% success and 29.8% SPL; the state-based controller adds 12 points of success with Jev versus 4 points with VLM option-token logits.",
+  "page": "1",
+  "quote": "State-based control raises success by 4 percentage points with VLM logits and 12 with Jev."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Swapping VLM logits for Jev as the semantic evaluator raises closed-loop success, and the belief-based controller helps more with Jev (+12 points) than with VLM logits (+4 points).",
+   "page": "1",
+   "quote": "State-based control raises success by 4 percentage points with VLM logits and 12 with Jev."
+  },
+  {
+   "claim": "On fixed observations, the pairwise ray-guided comparison adds 16 oracle-optimal waypoint hits over the mixture alone.",
+   "page": "7",
+   "quote": "GMM only matches score-based control at 313 oracle-optimal waypoint hits. Restoring the pairwise comparison gives 329 hits."
+  },
+  {
+   "claim": "Strict route reentry after a deviation is more frequent than with history-based backtracking (26.5% vs 7.5%), with a scene-bootstrap CI excluding zero.",
+   "page": "7",
+   "quote": "BeliefNav recovers in 13 of 49 deviated episodes (26.5%) and backtracking in 4 of 53 (7.5%)."
+  },
+  {
+   "claim": "The looser one-hop recovery criteria do not show a significant difference.",
+   "page": "7",
+   "quote": "The three one-hop intervals include zero"
+  },
+  {
+   "claim": "Success matches the published P2DNav result with Qwen3-VL-32B on the same subset, though P2DNav-32B has higher OSR and SPL.",
+   "page": "8",
+   "quote": "BeliefNav matches the 50.0% SR of P2DNav with Qwen3-VL-32B."
+  },
+  {
+   "claim": "Latency is dominated by the Qwen captioning step, not by the Jev decisions or the belief update.",
+   "page": "9",
+   "quote": "Across 1,167 high-level decisions, Qwen perception accounts for 94.4% of mean service time"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Corrective backtracking adds path length; joint estimation raises SR but lowers SPL.",
+   "page": "9",
+   "quote": "Corrective backtracking can add distance."
+  },
+  {
+   "text": "Decisions depend on the semantic evaluator and caption lexical matches, so errors shared by both assessments persist.",
+   "page": "9",
+   "quote": "Local decisions depend on the semantic evaluator and on lexical matches in the captions, so an error shared by both assessments can persist."
+  }
+ ],
+ "failure_modes_found": [
+  "shared judgment error where both assessments prefer the wrong continuation (4 of 10 audited failures)",
+  "instruction ambiguity about stopping point",
+  "execution and compound failures (repeated collisions, native STOP backtracking out of the success radius)",
+  "lower SPL/nDTW from corrective backtracking",
+  "high-entropy VLM logits leave the gate mostly inactive"
+ ],
+ "notes_for_review": "Uses Jev and Visual Jev as frozen black-box evaluators inside a probabilistic navigation controller; the decision model is a component, not the object of study, but there is a controlled crossed comparison against the same base VLM read via option-token logits. In closed loop Jev is clearly better (38 vs 30 SR score-based, 50 vs 34 state-based), yet on 1,054 fixed decisions the score-based hit rates are nearly equal (313 vs 311), so much of the gain arises from interaction with the controller. Evidence is a single run on 100 episodes from ten scenes; Table 6 mixes full-split supervised results (up to 65% SR) with subset zero-shot results. Whether Visual Jev runs as an API or locally is not fully clear; Jev latency is reported (0.289 s per call) but not compared with the logit evaluator."
+}

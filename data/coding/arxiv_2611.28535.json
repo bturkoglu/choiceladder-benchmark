@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2611.28535",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "option_order_or_wording",
+  "label_or_definition_sensitivity",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "A-OKVQA",
+  "ScienceQA",
+  "CV-Bench",
+  "EuroSAT",
+  "Oxford-IIIT Pets",
+  "MMMU"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,111 @@
+{
+ "key": "zenodo_23968114",
+ "title": "TRIAGE: Reliability- and Load-Conditioned Escalation for Two-Tier LLM Serving with a Semantic Evidence Judge",
+ "authors": [
+  "Basavaraj R M",
+  "Aryan Bharat Kumar"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (judge, TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "agents/tool gating (LLM serving: small-to-large model escalation, answer verification)",
+ "tasks_benchmarks": [
+  "RGB (corrupted vs clean evidence pairs)",
+  "HallusionBench (edited image pairs)",
+  "RouterBench (n = 1,708)",
+  "Qwen2.5-7B -> Qwen2.5-32B (AWQ) serving under vLLM on one NVIDIA A40"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The pre-registered reliability state detected corrupted RGB evidence at only 0.571 (target 0.70); the semantic evidence judge reached 0.846 (0.926 on unserved items) and flagged wrong answers at AUROC 0.922.",
+  "page": "abstract",
+  "quote": "the pre-registered reliability state detected corrupted RGB evidence at only 0.571 (target 0.70); a semantic evidence judge reached 0.846, and 0.926 on items never served, and flagged wrong answers at AUROC 0.922."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "When a corrupted copy shares the exact question of its clean copy, any prompt-only router is at chance (AUROC 0.500), verified on RGB and HallusionBench pairs.",
+   "page": "abstract",
+   "quote": "when a corrupted copy shares the exact question of its clean copy, any prompt-only router scores AUROC exactly 0.500 (Proposition 1)"
+  },
+  {
+   "claim": "On RouterBench, post-generation judging detected wrong answers at AUROC 0.898-0.955 versus 0.599-0.681 for prompt-only routing.",
+   "page": "abstract",
+   "quote": "wrong-answer AUROC 0.898–0.955 vs 0.599–0.681 for prompt-only routing"
+  },
+  {
+   "claim": "For GPT-3.5 to GPT-4 the cascade stays within about 3 pp of GPT-4 at 79.5% lower API cost, but open-model pairs with 2-3x price ratios fall below random routing.",
+   "page": "abstract",
+   "quote": "for GPT-3.5 → GPT-4 the cascade stays within about 3 pp of GPT-4 at 79.5% lower API cost, but open-model pairs with 2–3× price ratios fall below random routing"
+  },
+  {
+   "claim": "On HallusionBench the judge detects answers no longer supported by an edited image at AUROC 0.834.",
+   "page": "abstract",
+   "quote": "on HallusionBench the judge detects answers no longer supported by an edited image at AUROC 0.834 (tables 0.944, charts 0.928)"
+  },
+  {
+   "claim": "The GPU cost of one escalation rose 21.9x from 1 to 10 requests/s, while KV-cache headroom had no monotone effect.",
+   "page": "abstract",
+   "quote": "the GPU cost of one escalation rose 21.9× from 1 to 10 requests/s, while KV-cache headroom had no monotone effect (a replicated null)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The pre-registered prediction was falsified; the semantic evidence judge was added as a post-hoc repair.",
+   "page": "abstract",
+   "quote": "A falsified prediction, then a post-hoc repair"
+  },
+  {
+   "text": "On held-out data the 7B to 32B gap was small with a CI crossing zero, and a 66-item pre-launch gate had overstated it.",
+   "page": "abstract",
+   "quote": "on held-out data the 7B → 32B gap was only +2.88 pp [−0.80, +6.55], so the allocator correctly declined to escalate; a 66-item pre-launch gate had overstated that gap at +13.6 pp"
+  }
+ ],
+ "failure_modes_found": [
+  "prompt-only routers blind to corrupted evidence when the question text is identical (AUROC 0.500)",
+  "pre-registered reliability state missed its detection target (0.571 vs 0.70)",
+  "small pre-launch gate overstated the model gap (+13.6 pp vs +2.88 pp held out)",
+  "cascade falls below random routing for open-model pairs with 2-3x price ratios"
+ ],
+ "notes_for_review": "The paper uses the Jev judge as a paid third-party API inside a training-free escalation controller that decides after the small model answers; the link between the 'semantic evidence judge' and Jev comes only from the disclosure line. The judge clearly beats prompt-only routing on detection AUROC, but it was a post-hoc repair after the pre-registered state failed, and the cascade loses to random routing for open-model pairs with low price ratios, hence 'mixed'. Strengths are pre-registration with null and falsified results kept, a held-out CI, 157 tests and offline-reproducible tables; evidence here is abstract/repository text only, on one A40 and two Qwen sizes, and not peer reviewed.",
+ "evidence_level": "abstract_only"
+}

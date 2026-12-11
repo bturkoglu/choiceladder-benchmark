@@ -1,0 +1,140 @@
+{
+ "key": "arxiv_2611.31613",
+ "title": "Training decision models for simulating human respondents",
+ "authors": [
+  "Davood Wadi",
+  "Yu Ma"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "KEV-0.8B (off-the-shelf and choice-trained with LoRA)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-4B (off-the-shelf and choice-trained with LoRA)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "KEV-9B (off-the-shelf and choice-trained with LoRA)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "marketing research / synthetic survey respondents (conjoint and randomized experiments, econometric treatment-effect recovery)",
+ "tasks_benchmarks": [
+  "Electricity conjoint (Wu 2025, training)",
+  "Drones delivery discrete-choice experiment (Berke et al. 2023, training)",
+  "Flights conjoint (Goldfarb et al. 2026, validation)",
+  "Consumer rights conjoint (Kantorowicz-Reznichenko et al. 2026, test)",
+  "AI & offshoring five-point rating conjoint (Magistro et al. 2026, test)",
+  "Food labels randomized trial (Grummon et al. 2025, test)",
+  "Vaccines conjoint (Kreps et al. 2020, test)",
+  "OLS treatment-effect error MSE_beta and held-out cross-entropy"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Choice training of KEV decision models on two pooled historical choice studies lowers treatment-effect error by 22% to 89% and cross-entropy in all 12 held-out test cells relative to the off-the-shelf checkpoints.",
+  "page": "8",
+  "quote": "pooled choice training (Drones + Electricity) lowers both MSEβ and CE in all 12 held-out test cells, reducing MSEβ by 22% to 89% (Table 2)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Off-the-shelf decision models, despite returning exact option probabilities, still show high treatment-effect error on the Vaccines subsample.",
+   "page": "2",
+   "quote": "Despite this architectural advantage, off-the-shelf decision models still incur high treatment-effect error (Figure 1)."
+  },
+  {
+   "claim": "Proprietary generative LLMs and higher reasoning effort do not reliably reduce treatment-effect error and can increase it.",
+   "page": "1",
+   "quote": "Contrary to common expectation, using proprietary models or increasing reasoning effort can exacerbate this error (Figure 1)."
+  },
+  {
+   "claim": "Training on binary-choice data alone transfers to three-option choices and five-point ordinal ratings in unseen studies.",
+   "page": "8",
+   "quote": "In particular, although the training data contain only binary choices, pooled models still transfer to three-option choices and five-point ordinal ratings."
+  },
+  {
+   "claim": "A choice-trained 0.8B model beats the off-the-shelf 9B model on three of four test studies.",
+   "page": "1",
+   "quote": "A small choice-trained model outperforms a much larger off-the-shelf model on three of the four studies."
+  },
+  {
+   "claim": "Single-dataset training lowers cross-entropy everywhere yet can raise treatment-effect error, so lower CE does not imply better slope recovery.",
+   "page": "8",
+   "quote": "These failures arise even though single-dataset training lowers CE in all 24 held-out test cells."
+  },
+  {
+   "claim": "Pooled choice training reduces but does not remove the gap to human estimates.",
+   "page": "10",
+   "quote": "Despite these improvements, pooled choice training narrows but does not close the gap to human estimates."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Pooled training uses more tasks than single-dataset training, so diversity and data volume are confounded.",
+   "page": "12",
+   "quote": "matched-volume ablations are needed to separate dataset diversity from data volume."
+  },
+  {
+   "text": "Generative LLMs were not choice-trained, so architecture effects are not separated from training-data effects.",
+   "page": "12",
+   "quote": "Similarly, choice-training generative LLMs and comparing with decision models would isolate architectural advantages of decision models from training-data gains."
+  },
+  {
+   "text": "The cross-entropy objective does not directly target treatment effects.",
+   "page": "11",
+   "quote": "Lower cross-entropy therefore does not guarantee more accurate experimental slope estimation."
+  }
+ ],
+ "failure_modes_found": [
+  "off-the-shelf decision models collapse choice distributions (treat respondent disagreement as error)",
+  "single-dataset training raises treatment-effect error on the five-point ordinal AI & offshoring study despite lower cross-entropy",
+  "largest human effects remain attenuated or over-estimated after training",
+  "scaling model size does not consistently reduce treatment-effect error (e.g., Food labels 9B pooled 14.82 vs 0.8B pooled 2.30)",
+  "price slopes worsen for pooled KEV-9B on AI & offshoring (21.31 to 50.56)",
+  "generative LLM refusals and opt-out rate distortion"
+ ],
+ "notes_for_review": "New contribution is pre-inference LoRA fine-tuning of open KEV decision models on respondent-level choice microdata, evaluated by OLS slope recovery on four unseen studies; gains over untrained KEV are consistent across 12 cells but rest on a single seed with no confidence intervals or released code. The main off-the-shelf baselines in Table 2 run at unit temperature, while the Figure 1 baselines use each checkpoint's shipped calibration temperature (2.19-2.41), so part of the reported gain may reflect the uncalibrated baseline. Generative LLMs are compared only on a 200-respondent Vaccines subsample, never against the choice-trained models; there, Qwen3.5-9B and 4B with reasoning off (MSE 1.49, 1.94) beat all off-the-shelf KEV models (2.77-5.85), which the 'decision models are better' framing does not highlight."
+}

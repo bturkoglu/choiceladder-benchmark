@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2611.31139",
+ "domain_cat": "other",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

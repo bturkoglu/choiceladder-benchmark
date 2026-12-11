@@ -1,0 +1,103 @@
+{
+ "key": "10.17605_osf.io_ahxn9",
+ "title": "Semantic content of prospective ICU notes for 12-hour deterioration prediction beyond physiology, treatment state, and documentation behavior: post-review analysis plan (MIMIC-III)",
+ "authors": [],
+ "date": "2026-09-25",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Open-Jev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "score",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MIMIC-III ICU: invasive ventilation within 12 h after a 12-hour ICU landmark",
+  "MIMIC-III ICU: renal-replacement therapy within 12 h after a 12-hour ICU landmark",
+  "MIMIC-III ICU: ICU death within 12 h after a 12-hour ICU landmark"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a registered analysis plan for the rebuilt v2.1 analysis, registered before any v2.1 predictive performance was examined.",
+  "page": "abstract",
+  "quote": "No v2.1 predictive performance had been examined when this plan was registered."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study asks whether semantic information from bedside ICU notes adds discrimination for three 12-hour deterioration outcomes.",
+   "page": "abstract",
+   "quote": "We ask whether semantic information extracted from bedside clinical notes adds discrimination for three outcomes within 12 hours after a 12-hour ICU landmark"
+  },
+  {
+   "claim": "The primary text representation is eight clinician-interpretable scores produced by a locally run language-model instrument, Open-Jev, from a pre-landmark note with treatment language removed.",
+   "page": "abstract",
+   "quote": "The primary semantic representation is a set of eight clinician-interpretable scores produced by a locally run language-model instrument (Open-Jev) from a fixed pre-landmark note with direct treatment language removed."
+  },
+  {
+   "claim": "The comparator already contains structured physiology, laboratory values, treatment and respiratory-support state, and documentation-behavior metadata.",
+   "page": "abstract",
+   "quote": "The comparison is made against a comparator that already includes structured physiology and laboratory values, treatment and respiratory-support state, and documentation-behavior metadata."
+  },
+  {
+   "claim": "Cohorts, features and the text pipeline were rebuilt after an external code review.",
+   "page": "abstract",
+   "quote": "After an external code review the cohorts, features, and text pipeline were rebuilt (v2.1)."
+  },
+  {
+   "claim": "Code and configuration are frozen at a specific public repository commit.",
+   "page": "abstract",
+   "quote": "The frozen code and configuration state is repository https://github.com/vafaei-ar/mimic-semantic-signals at commit 873897e6c934cea3d558b6518ac1e399f9f75387"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The registration is not an inception-stage preregistration.",
+   "page": "abstract",
+   "quote": "This is not an inception-stage preregistration."
+  },
+  {
+   "text": "An earlier v1 analysis was already completed and reviewed before this plan was registered.",
+   "page": "abstract",
+   "quote": "An earlier version of the analysis (v1) was completed and reviewed, and its results are disclosed in the attached plan."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF analysis-plan registration, not a results paper: it uses Open-Jev as a local scoring instrument that turns ICU notes into eight interpretable scores, then tests their added value over a strong structured comparator in MIMIC-III. No v2.1 performance numbers are given, and the v1 results are only said to be in the attached plan, so there is no evidence on decision-model accuracy here. The disclosure of a prior completed v1 analysis and the code-review-driven rebuild is unusually transparent; access is coded open_weights only because the abstract says the instrument is locally run, and readout, construction and model size are not stated.",
+ "evidence_level": "abstract_only"
+}

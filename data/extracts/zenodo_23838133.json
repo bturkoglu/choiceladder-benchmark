@@ -1,0 +1,72 @@
+{
+ "key": "zenodo_23838133",
+ "title": "yeyeyeyeyechu4/jev-llm: Jev versus a reasoning LLM for structured clinical record classification",
+ "authors": [],
+ "date": "2026-10-31",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "structured clinical record classification"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result or number is reported; the record only states that the analysis code was added to the repository.",
+  "page": "abstract",
+  "quote": "The analysis code has been added to the repository."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The repository compares the Jev decision model with a reasoning LLM on structured clinical record classification.",
+   "page": "abstract",
+   "quote": "Jev versus a reasoning LLM for structured clinical record classification"
+  },
+  {
+   "claim": "The analysis code for the comparison is available in the repository.",
+   "page": "abstract",
+   "quote": "The analysis code has been added to the repository."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software record whose only text is a title and a one-line note that analysis code was added; the author is given only as a GitHub handle. It indicates a Jev versus reasoning-LLM comparison on clinical record classification, but no dataset, metric, result or model details are stated, so outcome_vs_strongest_baseline is set to no_comparison only because no comparison result is reported. Only two key claims could be supported by the text. Worth checking the repository itself for results before citing it as evidence.",
+ "evidence_level": "abstract_only"
+}

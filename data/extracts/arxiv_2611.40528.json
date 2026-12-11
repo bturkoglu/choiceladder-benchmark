@@ -1,0 +1,203 @@
+{
+ "key": "arxiv_2611.40528",
+ "title": "Typed Decision Probabilities Can Fail Silently",
+ "authors": [
+  "Junwei Yao",
+  "Yongxi Zhou",
+  "Wenbo Ye",
+  "Yanxian Chen",
+  "Jianan Liu",
+  "Zike Yang"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "gpt-6-luna (OpenAI Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "jev-1.13 (TypeSafe, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "jev-1.14 (TypeSafe, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "clef (Cloudflare, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "clef-flash (Cloudflare, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.2 (Perplexity, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-flash-v1.2 (Perplexity, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1 (Liquid, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-ultra (Liquid, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "microsoft-decision-1 (Microsoft, via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-decider (Mapika decider-2b)",
+   "access": "open_weights",
+   "params": "2B (nominal)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-bosun (Hanno-Labs bosun-v3.1-1.7b)",
+   "access": "open_weights",
+   "params": "1.7B (nominal)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "open-lumma (FrontiersMind Lumma-fev-0.6b)",
+   "access": "open_weights",
+   "params": "0.6B (nominal)",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (synthetic stated-count probability tasks: token bags, review histograms, chat logs; natural language inference with human label distributions)",
+ "tasks_benchmarks": [
+  "synthetic four-colour token bags (100 items)",
+  "synthetic 1-5 star review histograms (100 items)",
+  "synthetic chat logs with first-anger turn (100 items)",
+  "bags with unequal base rates (100 bags, 50 scored)",
+  "bag partition check (2 x 80 bags)",
+  "ChaosNLI (800 MNLI pairs with 100-annotator label distributions, dev/test halves)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single for most analyses; 9 OpenRouter systems re-run about 11 days later (2-3 runs)",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the synthetic tasks, both question types (Boolean and Choice) make detectably more wrong threshold decisions than an input-ignoring base-rate rule on 3 of 13 systems, and the more accurate type changes across tasks, versions and runs.",
+  "page": "1",
+  "quote": "often than decisions from the base rate on 3 of 13 systems. For A2,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On gpt-6-luna the Boolean is wrong on 0.1% of threshold decisions while the Choice is wrong on 16.5%, worse than the base-rate rule (13.9%).",
+   "page": "3",
+   "quote": "cisions are wrong and 16.5% of the Choice’s; the base-rate rule is"
+  },
+  {
+   "claim": "On 3 of the 13 systems, both question types make detectably more wrong decisions than the base-rate rule.",
+   "page": "3",
+   "quote": "types make detectably more wrong decisions than the base-rate"
+  },
+  {
+   "claim": "For d1-ultra the more accurate type reverses between runs under the same model identifier about 11 days apart.",
+   "page": "4",
+   "quote": "difference in one run and favors the Choice in the other [cf. 1]; from"
+  },
+  {
+   "claim": "Two versions of one model (jev-1.13, jev-1.14) differ sharply in Choice error on the bags while their Booleans stay similar.",
+   "page": "4",
+   "quote": "jev-1.14 answered the same items and have Choice errors of 0.210 and 0.037 on the bags, while their Booleans stay similar."
+  },
+  {
+   "claim": "Using the label-free partition check as a selector does not improve on always using the Boolean.",
+   "page": "4",
+   "quote": "Router systems, the selection has a pooled MAE of 0.121 against 0.120 on the bags (95% interval of the difference [0.0003, 0.0017])"
+  },
+  {
+   "claim": "Rebuilding the Choice from normalized Booleans helps 10 of 13 systems on the bags but worsens 5 on ChaosNLI, where a temperature fitted on labels helps all 13.",
+   "page": "5",
+   "quote": "pooled MAE of the original Choice from 0.201 to 0.163, and lowers"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Inputs are short English texts and the exact-probability tasks are stated-count arithmetic with 100 items per family.",
+   "page": "6",
+   "quote": "The states are short English texts. The exact-probability tasks are"
+  },
+  {
+   "text": "Hosted systems have undocumented architectures and training, so results describe behaviour as served.",
+   "page": "6",
+   "quote": "chitectures and training recipes are undocumented, so the mea-"
+  },
+  {
+   "text": "The re-measurement cannot separate a model change from a serving-stack change.",
+   "page": "6",
+   "quote": "cannot separate a change of the model from a change of the serving"
+  }
+ ],
+ "failure_modes_found": [
+  "threshold decisions worse than an input-ignoring base rate",
+  "probabilities on the wrong scale despite correct ranking (miscalibration)",
+  "more accurate question type flips across task families",
+  "run-to-run nondeterminism under an unchanged model identifier",
+  "large behaviour change between model versions",
+  "per-option answers not summing to one (incoherence across interfaces)",
+  "label-free repair that helps on synthetic tasks hurts on human-label data",
+  "refusal of one Choice question (gpt-6-luna)"
+ ],
+ "notes_for_review": "An audit of 13 typed decision systems (10 hosted, 3 open-weight) testing whether reliability measured in one setting (question type, task, version, run, synthetic vs human labels) carries over to the next; each of the three assumptions fails on some systems. Evidence is careful (exact-probability synthetic targets, 95% bootstrap intervals, re-runs, base-rate baseline) but tasks are small and synthetic, with only ChaosNLI as real data, and no generative-LLM or classifier baselines. Error is measured as MAE against exact probabilities and wrong-decision share at fixed thresholds, not ECE/Brier. Authors are independent researchers with no vendor affiliation; the manuscript discloses Claude Code was used for experiments and drafting, and no code release is stated."
+}

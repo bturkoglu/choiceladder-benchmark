@@ -1,0 +1,220 @@
+{
+ "key": "arxiv_2611.31012",
+ "title": "Triage Accuracy of Jev and Open-Weight System One Decision Models and Their Use for Early Emergency Recognition in Symptom-Assessment Applications",
+ "authors": [
+  "Marvin Kopka",
+  "Austen El-Osta",
+  "Christoph Kollwitz",
+  "Felix Balzer",
+  "Florian Bontrup"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "clef",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "clef-flash",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "clef-omni",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "drex-max",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "bison-1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "groundhog-1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "elephant-1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "joey-1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "kev-4b",
+   "access": "open_weights",
+   "params": "unknown (name suggests 4B; not stated per model)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "mammoth-1",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-v1.3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-flash-v1.3",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "span-02",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "tev1-4b-experimental",
+   "access": "open_weights",
+   "params": "unknown (name suggests 4B; not stated per model)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "gpt-6-luna-decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "jev-1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary"
+ ],
+ "domain": "clinical (self-triage / symptom-assessment applications)",
+ "tasks_benchmarks": [
+  "Semigran et al. vignettes (45 cases, 3 triage levels)",
+  "Two adapted Semigran-based vignette sets (48 cases each, 4 levels; Hill et al., Levine et al.)",
+  "Delshad et al. vignettes (47 of 50 cases, 4 levels)",
+  "Kopka et al. RepVig lay-language vignettes (45 cases, 4 levels)",
+  "10,000 real-world German DOCYET SAA cases (reference = SAA triage level)",
+  "Decision tree of three binary triage questions on real-world cases",
+  "Early emergency recognition from reduced input (demographics, chief complaint, risk factors, red flags) with rule-in/rule-out cutoffs, 10-fold CV"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "The best decision models triaged 72.1% of 233 synthetic vignettes correctly and agreed with the existing SAA in 56.1% of 10,000 real-world cases; for early emergency recognition from reduced input the best model reached AUROC 0.87.",
+  "page": "1",
+  "quote": "The best models triaged 72.1% of synthetic cases correctly and agreed with an existing algorithm in 56.1% of real-world cases."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The best open-weight decision models matched the best proprietary decision model with four triage levels (72% vs 71% synthetic, 56% vs 55% real-world).",
+   "page": "16",
+   "quote": "the best open-weight models matched the best proprietary model with four triage levels"
+  },
+  {
+   "claim": "Errors were mostly overtriage; emergencies were very rarely triaged as self-care in real-world cases.",
+   "page": "9",
+   "quote": "the least frequent misclassification was emergency cases triaged as self-care (0.6% of all emergency assessments; 126/20,128)"
+  },
+  {
+   "claim": "Splitting triage into a decision tree of binary questions did not consistently improve agreement; it helped 5 models and hurt 7.",
+   "page": "16",
+   "quote": "Agreement with the SAA also did not consistently improve when the triage decision was split into binary questions: it increased in five models and decreased in seven."
+  },
+  {
+   "claim": "From only demographics, chief complaint, risk factors and red flags, the best model (drex-max) recognised emergencies with AUROC 0.87.",
+   "page": "1",
+   "quote": "given only demographics, chief complaints, risk factors and red-flag answers, the best model reached an AUROC of 0.87."
+  },
+  {
+   "claim": "Using rule-in/rule-out probability cutoffs at a 5% error margin, the emergency decision could be made early for about half of users.",
+   "page": "1",
+   "quote": "At a 5% error margin, it could decide for or against emergencies for about half of users."
+  },
+  {
+   "claim": "The authors conclude decision models should not be standalone triage tools in their current form.",
+   "page": "16",
+   "quote": "decision models should not be used as standalone triage tools in their current form."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Real-world reference standard is the SAA's own triage level, so results measure agreement with the SAA, not clinical correctness.",
+   "page": "18",
+   "quote": "their reference standard is the triage level assigned by the SAA rather than a clinical decision, which limits internal validity."
+  },
+  {
+   "text": "Real-world cases were in German and synthetic cases in English, so language may explain part of the performance gap.",
+   "page": "18",
+   "quote": "Since the synthetic cases were in English, part of the difference between both datasets might also be explained by language."
+  },
+  {
+   "text": "Prompts and response options were reused from earlier LLM studies and may not be optimal for decision models.",
+   "page": "18",
+   "quote": "These may not necessarily be the prompts that lead to the highest accuracy."
+  }
+ ],
+ "failure_modes_found": [
+  "systematic overtriage (self-care cases triaged as non-emergency: 49.3% synthetic, 51.6% real-world)",
+  "extreme operating points under default decisions (joey-1 95.5% emergency sensitivity but 19.1% specificity; kev-4b 17.1% sensitivity)",
+  "question-format sensitivity (decision tree vs direct question and 3 vs 4 levels change accuracy in model-specific directions)",
+  "refusal: gpt-6-luna-decisions repeatedly declined to decide one case",
+  "much lower agreement on real-world structured German cases than on synthetic English vignettes",
+  "low self-care accuracy across models (as low as 7.4%)"
+ ],
+ "notes_for_review": "First triage-specific evaluation of decision models: 16 models (14 open-weight via OpenRouter, plus gpt-6-luna-decisions and jev-1.14) on 233 published vignettes and 10,000 real-world cases, with Wilson/Clopper-Pearson-style CIs and 10-fold cross-validated rule-in/rule-out cutoffs; the useful novelty is using returned class probabilities to set error margins in advance. No generative LLM was run in-study (LLM comparisons rely on literature ranges), and speed/cost advantages are cited from another paper, not measured; each model was run once with one prompt. Five authors include DOCYET GmbH staff, and the real-world reference standard is DOCYET's own SAA, so 'accuracy' there is agreement with the authors' employer's product rather than clinical correctness (not a vendor conflict for the evaluated models, but worth noting). Publication date not given in the text; the arXiv ID and the 22 Nov 2026 data collection imply late November 2026."
+}

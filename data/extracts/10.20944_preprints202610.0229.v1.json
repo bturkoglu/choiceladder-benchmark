@@ -1,0 +1,92 @@
+{
+ "key": "10.20944_preprints202610.0229.v1",
+ "title": "Jev-JEPA: Language-Programmable Semantic Priors for Joint-Embedding World Model Control",
+ "authors": [],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/control (language-conditioned planning with a JEPA world model)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no empirical numbers; its main result is a framework that combines a Jev language-conditioned prior over decision modes with a JEPA world model, plus theoretical characterizations and bounds.",
+  "page": "abstract",
+  "quote": "Jev-JEPA thereby separates goal specification, semantic preference, and predictive dynamics"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is used zero-shot as a language-conditioned semantic prior for planning with a JEPA world model.",
+   "page": "abstract",
+   "quote": "Jev, a typed probabilistic decision model, provides a zero-shot, language-conditioned semantic prior for planning with a JEPA world model"
+  },
+  {
+   "claim": "Jev assigns probabilities to high-level decision modes, which are turned into a multimodal prior over continuous action sequences.",
+   "page": "abstract",
+   "quote": "Jev assigns probabilities to high-level decision modes, which are lifted by state-conditioned trajectory proposals into a multimodal prior over continuous action sequences."
+  },
+  {
+   "claim": "The semantic prior and the JEPA predictive model are combined as a product of experts.",
+   "page": "abstract",
+   "quote": "This prior is combined with a JEPA predictive expert through a product-of-experts decision distribution"
+  },
+  {
+   "claim": "The paper gives a KL-regularized variational characterization, an effective-energy objective and a posterior-odds interpretation of the combination.",
+   "page": "abstract",
+   "quote": "The construction admits an exact KL-regularized variational characterization, an equivalent effective-energy objective, and a posterior-odds interpretation of the semantic--physical trade-off."
+  },
+  {
+   "claim": "The paper derives sampling and perturbation bounds and gives importance-sampling, CEM and MPPI implementations.",
+   "page": "abstract",
+   "quote": "derive finite-budget sampling and combined-expert perturbation bounds, and give importance-sampling, CEM, and MPPI realizations"
+  },
+  {
+   "claim": "New language instructions can change the decision priors without retraining the world model.",
+   "page": "abstract",
+   "quote": "allowing new language instructions to reshape decision priors without retraining or modifying the world model"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "The decision model (Jev) is used as a component that outputs probabilities over high-level decision modes, feeding a planning prior; it is not evaluated as a classifier. The abstract describes a framework and theoretical results (variational characterization, bounds, sampling realizations) but reports no experiments, benchmarks, baselines or numbers. Author list and affiliation are not given in the abstract record, so vendor affiliation cannot be judged; it is a non-peer-reviewed Preprints.org preprint. Evidence for decision-model performance is therefore nil at the abstract level.",
+ "evidence_level": "abstract_only"
+}

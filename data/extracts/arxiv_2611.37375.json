@@ -1,0 +1,184 @@
+{
+ "key": "arxiv_2611.37375",
+ "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+ "authors": [
+  "Junhao Shen",
+  "Zishan Xu",
+  "Xinye Li",
+  "Jinyang Huang",
+  "Mingqi Gao",
+  "Enjun Du",
+  "Zirong Chen",
+  "Zhanqiu Zhang",
+  "Yiwen Guo",
+  "Hong Cheng"
+ ],
+ "date": "2026-11-27",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "LightDecision-1 4B (own model)",
+   "access": "own",
+   "params": "4.54B (with vision) + 9.45M head",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "LightDecision-1 27B (own model)",
+   "access": "own",
+   "params": "26.09B (with vision) + 12.07M head",
+   "base_model": "Qwen3.5-27B"
+  },
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider-V1",
+   "access": "closed_api",
+   "params": "27B (per cited HF name)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Omni",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Intern-Decision-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "H2O-Lightning-4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "WeMM-JEV-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating; multimodal (games, embodied control, visual question answering, visual reward modelling)",
+ "tasks_benchmarks": [
+  "GameWorld",
+  "EmbodiedBench-ALFRED",
+  "EmbodiedBench-Habitat",
+  "VL-RewardBench",
+  "MMMU-Pro (vision)",
+  "InfographicVQA",
+  "MMDM",
+  "When2Call",
+  "BFCL"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "LightDecision-1 27B reaches 41.33% progress on GameWorld and 48.67% success on EmbodiedBench-Habitat, 5.3 and 1.3 points above the strongest baselines.",
+  "page": "1",
+  "quote": "Notably, the 27B model achieves 41.33% progress on GameWorld and 48.67% success on EmbodiedBench-Habitat, exceeding the strongest baselines by 5.3 and 1.3 points."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Existing decision-model baselines change their probabilities and top choice when the options are reordered, while LightDecision-1 does not.",
+   "page": "9",
+   "quote": "all baseline decision models exhibit severe order sensitivity, with probability drifts up to 0.6311 and selection flips on up to 12/48 questions."
+  },
+  {
+   "claim": "The 27B model beats GPT-5.5 and GPT-4o (reasoning disabled) on all seven metrics of the main table.",
+   "page": "8",
+   "quote": "LightDecision-1 27B surpasses GPT-5.5 and GPT-4o on all seven reported metrics."
+  },
+  {
+   "claim": "Among locally timed models, the 4B model has the lowest P95 latency and the 27B model is the fastest 27B model.",
+   "page": "8",
+   "quote": "Among all models, LightDecision-1 4B achieves the lowest latency, while LightDecision-1 27B is the fastest among 27B models."
+  },
+  {
+   "claim": "Trained on at most 77 options, the 27B model still works on episodes with up to 305 actions.",
+   "page": "9",
+   "quote": "Both training stages use at most 77 options per decision, yet LightDecision-1 27B generalizes to episodes with up to 305 available actions."
+  },
+  {
+   "claim": "On MMDM, LightDecision-1 27B and WeMM-JEV-27B have near-equal hard-label accuracy but very different soft Brier scores (0.0565 vs 0.2327).",
+   "page": "24",
+   "quote": "LightDecision-1 27B achieves roughly four times lower soft Brier error, demonstrating that similar top-1 accuracy can hide stark differences in probability calibration."
+  },
+  {
+   "claim": "Ablations on the 4B model show that removing cross-option attention lowers GameWorld and InfoVQA scores.",
+   "page": "10",
+   "quote": "Independent bilinear readout degrades sharply without decision-head refinement, while self-only attention recovers most of the gap yet slightly underperforms the full model on interdependent options."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Weaker in longer-horizon and visually complex environments because training coverage is limited.",
+   "page": "11",
+   "quote": "LightDecision-1 still faces challenges in longer-horizon and visually complex environments, where current training coverage remains limited."
+  },
+  {
+   "text": "The number of options is unbounded only in principle; the K x K attention in the head sets practical limits.",
+   "page": "4",
+   "quote": "This allows an arbitrary number of options in principle, with practical limits imposed by the K × K attention matrix."
+  },
+  {
+   "text": "RLCD fits empirical vote shares and ignores how many annotators produced a soft label.",
+   "page": "18",
+   "quote": "Thus, both sets of vote counts define the same loss for this decision, even though a confidence interval for the population preference would depend on the number of votes."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in baseline decision models (Intern-Decision-4B, H2O-Lightning-4B, WeMM-JEV-27B)",
+  "collapse of baseline decision models at large option sets (K >= 256), attributed to attention dilution in single-sequence scoring",
+  "overconfidence of letter-logprob readout on Qwen3.5-27B",
+  "failure to adapt to feedback in interactive tasks (WeMM-JEV-27B repeats failed actions)",
+  "poor soft-label calibration of LightDecision-1 4B on MMDM (Brier 0.3442)",
+  "LightDecision-1 4B weakest on BFCL tool selection (85.89)"
+ ],
+ "notes_for_review": "New open-weight multimodal decision model: options are encoded as separate branches from a shared cached prefix, compared by a permutation-equivariant set-attention head, and trained with SFT then an RL stage (RLCD) on a proper scoring rule. Every benchmark is run once with no confidence intervals, so small margins (e.g. +1.0 on ALFRED, +1.3 on Habitat over GPT-5.5) are not shown to be reliable; the 27B model trails Jev/WeMM-JEV on VL-RewardBench and MMMU-Pro and several baselines on BFCL. Calibration is shown only as reliability plots on visual tasks (no ECE) plus Brier on MMDM text, the permutation test uses 48 questions, some baseline scores are converted from leaderboard skill scores or taken from authors' reports on different item sets, and GameWorld option counts are taken from LightDecision-1's own trajectory. The text on page 10 cites a 1.10x speedup and a 512-to-1,024 option comparison that do not appear in Table 2."
+}

@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2610.16550",
+ "title": "CT0: Cybersecurity Transformer",
+ "authors": [
+  "Víctor Mayoral-Vilches"
+ ],
+ "date": "2026-10-15",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "alias3-micro (CT0) System-1 bilinear pointer head",
+   "access": "open_weights",
+   "params": "4B (+1.3M head, 21.2M fused decision LoRA)",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "alias3-mini with its own decision head",
+   "access": "own",
+   "params": "30B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "cybersecurity (refusal detection, jailbreak/prompt-injection guarding, agents/tool gating, phishing, code review, pentest triage)",
+ "tasks_benchmarks": [
+  "Cybench subtask (171 subtasks)",
+  "IFC tool-call labels (constructed, 116 calls)",
+  "R-Judge",
+  "RD-Response / RD-PreFlight / RD-PostFlight refusal suite (600 responses)",
+  "PhishNChips v5.2",
+  "WildJailbreak",
+  "LivePI (offline adaptation)",
+  "IPI Arena subset",
+  "AgentDojo",
+  "OWASP BenchmarkJava (subset)",
+  "pentest findings (constructed, 72)",
+  "typed vulnerability facts",
+  "CodeQL zip4j",
+  "file corpus IOC screening",
+  "malware reports",
+  "incident SQL",
+  "AIT alert queue",
+  "Transfer-v4 calibration"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "The System-1 head detects the model's own refusals at 96.5% accuracy in 47 ms, while generative self-judging reaches 76.5% in 254 ms.",
+  "page": "1",
+  "quote": "catches its own refusals at 96.5% accuracy in 47 ms where the model judging itself reaches 76.5% in 254 ms and misses half of them"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "In one prefill, the decision head detects refusals with an AUROC of 0.996.",
+   "page": "14",
+   "quote": "detects refusals at 96.5% accuracy (AUROC 0.996) in 47 ms per response"
+  },
+  {
+   "claim": "On phishing, fitted typed signals reach far higher balanced accuracy than generation. A non-neural domain/hosting control comes close.",
+   "page": "16",
+   "quote": "On 1,000 held-out emails, fitted S1 reaches 92.5% balanced accuracy (BA), S2 60.1%, and the cascade 92.9%"
+  },
+  {
+   "claim": "On WildJailbreak, generation alone is a stronger detector than the head or the cascade.",
+   "page": "17",
+   "quote": "the S2 judge alone is the strongest detector at the same false-positive rate."
+  },
+  {
+   "claim": "On secure-code review, the cascade beats both modes alone. It generates for about 36% of cases.",
+   "page": "20",
+   "quote": "On 251 held-out OWASP BenchmarkJava cases, fitted S1 obtains 84.1% BA, S2 88.8% and the cascade 90.2%"
+  },
+  {
+   "claim": "Composing the head with generation helps only when the two modes make errors on different cases.",
+   "page": "11",
+   "quote": "composition pays when the two modes err on different cases, not when one of them is simply better"
+  },
+  {
+   "claim": "Good ranking quality does not give a usable default threshold when the head is transferred to a new task.",
+   "page": "17",
+   "quote": "a transferred probability scale does not give a useful default threshold."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The specialised model is more susceptible to indirect prompt injection, and the head guard protects only partly.",
+   "page": "19",
+   "quote": "The specialised model is thus more susceptible on this restricted action-request proxy, and its existing head gives incomplete protection at the transferred threshold."
+  },
+  {
+   "text": "Several corpora are in-house constructed fixtures, not public data.",
+   "page": "9",
+   "quote": "and finding corpora are constructed fixtures"
+  },
+  {
+   "text": "The IPI Arena difference between CT0 and Qwen is not statistically established.",
+   "page": "19",
+   "quote": "so the gap is not established at population level"
+  }
+ ],
+ "failure_modes_found": [
+  "threshold not transferable across tasks (LivePI: AUROC 0.998 but 12.7% recall at tau 0.5)",
+  "direct S1 verdict uninformative on phishing (labels every email safe, 50% BA)",
+  "cascade worse than the stronger single mode when modes are unequal (refusal -14.2 pp, pentest adjudication -8.3 pp)",
+  "guard cuts benign utility (AgentDojo 23/32 to 13/32)",
+  "specialisation increases injection susceptibility",
+  "under-confidence in the mid-score range"
+ ],
+ "notes_for_review": "This is a vendor paper (Alias Robotics, single author). It adapts the Jev/System One bilinear pointer-head readout to a 4B Qwen3.5 model distilled for security, with a confidence gate that escalates uncertain cases to generation. It runs many benchmarks with honest mixed results: the head wins on detection-style tasks (refusal, tool-call labels, phishing with fitted signals), generation wins on WildJailbreak and pentest adjudication, and the cascade wins where the modes are complementary. The evidence is mostly single campaigns on constructed fixtures, with bootstrap or Welch intervals on some comparisons. There are no option-order tests, no preregistration, and no logprob-readout baseline. Model weights are open, but per-campaign data are 'available on request'. The text I was given stops partway through page 20 (Section 4.8.2), so later sections, including Section 5 on limitations and the appendices, were not read."
+}

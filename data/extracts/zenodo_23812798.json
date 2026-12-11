@@ -1,0 +1,83 @@
+{
+ "key": "zenodo_23812798",
+ "title": "Classificação de Alegações Recursais de Pessoas Físicas com Inteligência Artificial",
+ "authors": [],
+ "date": "2026-10-30",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "legal (administrative appeals of individuals)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No performance numbers are reported; the record describes a Streamlit application that uses Jev via the OpenRouter API to classify allegations in administrative appeals.",
+  "page": "abstract",
+  "quote": "O programa utiliza Streamlit e o modelo Jev, acessado pela API OpenRouter, com execução local."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The deposit is a Python application, built with help from generative AI, for semantic classification of allegations in administrative appeals filed by individuals.",
+   "page": "abstract",
+   "quote": "Aplicação desenvolvida em Python, com auxílio de inteligência artificial generativa, para classificação semântica de alegações apresentadas em recursos administrativos de pessoas físicas."
+  },
+  {
+   "claim": "The program uses Streamlit and the Jev model, accessed through the OpenRouter API, with local execution.",
+   "page": "abstract",
+   "quote": "O programa utiliza Streamlit e o modelo Jev, acessado pela API OpenRouter, com execução local."
+  },
+  {
+   "claim": "The deposit contains source code, documentation and a synthetic spreadsheet for tests, and no real institutional data.",
+   "page": "abstract",
+   "quote": "O depósito contém código-fonte, documentação e planilha sintética para testes, sem incluir dados institucionais reais."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Files are under restricted access and may be made available for academic evaluation only upon authorization.",
+   "page": "abstract",
+   "quote": "Os arquivos possuem acesso restrito e poderão ser disponibilizados para avaliação acadêmica mediante autorização."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A restricted-access Zenodo software record for a Portuguese-language tool that classifies allegations in individuals' administrative appeals with the Jev decision model via OpenRouter. No evaluation, metrics, baselines or classification categories are reported, so it is evidence of deployment interest in a public-administration/legal setting only, not of performance. The description says the model is accessed through an API yet speaks of local execution, which likely refers to the Streamlit app running locally. Authors were not given in the provided text.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "zenodo_23554531",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

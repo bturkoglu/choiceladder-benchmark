@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_24012854",
+ "title": "Lunas Clinical Evidence KG v0.1.0 -- JEV Evidence-Annotation Sidecar",
+ "authors": [],
+ "date": "2026-11-06",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "JEV",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "evidence annotation of Article records in the Lunas Clinical Evidence KG v0.1.0"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record describes a sidecar of about 3.1 million JEV annotation records with uncalibrated probabilities; no accuracy or other performance figure is reported.",
+  "page": "abstract",
+  "quote": "jev_manifest.json + jev_evidence_annotations.jsonl, ~3.1M Article annotation records"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The sidecar holds about 3.1 million JEV evidence-annotation records for Articles in the Lunas Clinical Evidence KG.",
+   "page": "abstract",
+   "quote": "jev_manifest.json + jev_evidence_annotations.jsonl, ~3.1M Article annotation records"
+  },
+  {
+   "claim": "The annotations are model predictions whose probabilities are uncalibrated and have not been validated by independent human experts.",
+   "page": "abstract",
+   "quote": "These are machine-learning model predictions: probabilities are UNCALIBRATED and have NOT undergone independent human-expert validation."
+  },
+  {
+   "claim": "The record forbids use of the annotations for training, fine-tuning, distillation or threshold fitting.",
+   "page": "abstract",
+   "quote": "MUST NEVER be used to train, fine-tune, distill, or fit thresholds for any model."
+  },
+  {
+   "claim": "The data are not openly licensed; rights are reserved by LunasAI LLC.",
+   "page": "abstract",
+   "quote": "NOT licensed CC BY 4.0 -- rights reserved by LunasAI LLC; terms to follow."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Probabilities are uncalibrated and lack independent human-expert validation.",
+   "page": "abstract",
+   "quote": "probabilities are UNCALIBRATED and have NOT undergone independent human-expert validation."
+  },
+  {
+   "text": "Public distribution depends on an unresolved contractual decision.",
+   "page": "abstract",
+   "quote": "Public distribution is further pending an unresolved TypeSafe Master Customer Agreement section 2.3(b) contractual decision."
+  }
+ ],
+ "failure_modes_found": [
+  "uncalibrated probabilities (stated by the authors, not measured)"
+ ],
+ "notes_for_review": "This is a dataset record of JEV model outputs, not an evaluation; it reports no accuracy, calibration or baseline numbers. The text does not say whether 'JEV' is the same model as the Jev decision model family, nor its version, size or access mode. Licensing is unresolved (rights reserved, distribution pending a contract decision), so it should be cited only as evidence of deployment at scale in clinical evidence annotation, not as performance evidence. Abstract-only record.",
+ "evidence_level": "abstract_only"
+}

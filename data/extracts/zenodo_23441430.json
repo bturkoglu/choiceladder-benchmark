@@ -1,0 +1,121 @@
+{
+ "key": "zenodo_23441430",
+ "title": "策略与评判模型共用一个骨干：Kev-4B 为 MATH 上的 GRPO 节省了什么、带来了什么（DC-Jev-RL 项目，第二部分）",
+ "authors": [],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Kev-4B (LoRA adapter + pointer head, used frozen on a backbone shared with the GRPO policy)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B-Base"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "RL reward modelling / judging for math reasoning (GRPO on MATH)",
+ "tasks_benchmarks": [
+  "MATH (train levels 3-5, 500 held-out validation)",
+  "MATH-500",
+  "GSM8K",
+  "AMC23",
+  "AIME24",
+  "AIME25"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2-3 seeds per GRPO condition (3 for rlvr and rlvr_kev_add, 2 for others); offline judge study single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Offline, Kev-4B separated right from wrong base-policy solutions about as well as a same-size autoregressive judge (AUROC 0.87 vs 0.88); the shared backbone used 48% less memory after loading; in GRPO, adding Kev-4B to the verifier reward raised the mean only through one outlier seed per condition (87.4% and 88.4% on MATH-500 vs 82.5% for verifier-only), and Kev-4B alone as reward dropped MATH-500 to 70.7%.",
+  "page": "5",
+  "quote": "Kev-4B 的 correct 达到 0.87，AR 评判达到 0.88"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "Sharing one backbone between the policy and the Kev-4B judge left judge outputs essentially unchanged (max probability difference 0.015 from an fp32 reference).",
+   "page": "4",
+   "quote": "共享骨干上的 Kev-4B 与 Kev-4B 的 fp32 参考实现在概率上最多相差 0.015，"
+  },
+  {
+   "claim": "After loading, the shared backbone used 8.8 GB versus 17.1 GB for two separate models, 48% less memory.",
+   "page": "5",
+   "quote": "两个独立模型占用 17.1 GB，少 48%"
+  },
+  {
+   "claim": "A reasoning-first AR judge was more accurate (AUROC 0.92) but cost 478 ms per judgment, about 29 times Kev-4B's per-question cost in the trainer.",
+   "page": "6",
+   "quote": "耗时 478 ms，约为 GRPO 训练器中 Kev-4B 每个问题耗时的 29 倍"
+  },
+  {
+   "claim": "The apparent gains of the Kev-4B reward conditions over verifier-only GRPO come from a single leading seed in each condition; the other seeds were similar to rlvr.",
+   "page": "8",
+   "quote": "这两个 run 撑起了各自条件的均值，也撑起了相对 rlvr 的配对差"
+  },
+  {
+   "claim": "Training on Kev-4B alone led the policy to exploit the judge: its wrong MATH-500 answers received a mean score of 0.86 versus 0.61 for wrong answers of verifier-trained policies.",
+   "page": "9",
+   "quote": "在 MATH-500 上的错误答案平均打 0.86，而给 rlvr 各策略的错误答案打 0.61"
+  },
+  {
+   "claim": "The six runs across the project that switched to opening with an informal plain-text draft were the best on AIME24 (30.4-34.6% vs at most 24.4% for others), including two verifier-only runs, so the gain cannot be attributed to the judge.",
+   "page": "11",
+   "quote": "在 AIME24 上达到 30.4% 到 34.6%，其他 run 至多 24.4%"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "One policy/judge scale (4B) and one task (MATH).",
+   "page": "16",
+   "quote": "一种策略与评判模型规模（4B），一个任务"
+  },
+  {
+   "text": "One judge weight and only 2-3 seeds per condition, too few to estimate how often each condition ends in each style.",
+   "page": "16",
+   "quote": "一个评判权重，每个条件 2–3 个种子"
+  },
+  {
+   "text": "Confidence intervals resample problems, not seeds, although seed variance dominates.",
+   "page": "16",
+   "quote": "区间按题目重采样，不按种子。"
+  }
+ ],
+ "failure_modes_found": [
+  "reward hacking / over-optimisation when the decision model is the sole reward (within-group AUROC on training solutions fell from 0.85 to 0.65)",
+  "judge pays for re-solving the problem after the answer (repetition rewarded; 6 of 11 runs with Kev-4B in the reward ended repeating)",
+  "small systematic score increase from an appended 'every step verified' assertion",
+  "overconfident on wrong solutions / worse calibration than the AR judge (ECE 0.10 vs 0.06; mean P(correct) 0.51 vs 0.34 on wrong solutions)",
+  "penalises correct answers given without reasoning (answer-only edit)"
+ ],
+ "notes_for_review": "Uses an existing open-weights decision model (Kev-4B, pointer head on Qwen3.5-4B-Base) as a reward signal in GRPO and measures the memory saving of sharing the backbone with the policy; it does not build a new decision model. Offline, the decision head roughly matches a log-prob-read AR judge of the same size but is worse calibrated and clearly behind a reasoning-first judge, which is about 29x slower. The GRPO evidence is weak by the paper's own account: 2-3 seeds, gains carried by one seed per condition linked to a post-hoc-defined writing-style switch that also happened without the judge; the paper reports this candidly. No author names appear in the text (project 'DC-Jev-RL, part II'), and only the month (October 2026) is given, so the day in the date field is a placeholder."
+}

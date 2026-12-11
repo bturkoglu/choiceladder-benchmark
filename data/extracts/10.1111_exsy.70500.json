@@ -1,0 +1,82 @@
+{
+ "key": "10.1111_exsy.70500",
+ "title": "Jev Meets World Models: Towards Grounded Decision Making for Embodied Intelligence",
+ "authors": [],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "unclear"
+ ],
+ "domain": "robotics / embodied intelligence",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No empirical result; the perspective proposes an architecture coupling Jev with world models and names three open challenges.",
+  "page": "abstract",
+  "quote": "The analysis identifies three central challenges: preserving decision‐relevant information through textual abstraction, composing uncertainty across interacting models and maintaining alignment between imagined and executed actions."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev exposes semantic decisions through a typed interface of bounded questions answered with probability distributions.",
+   "page": "abstract",
+   "quote": "TypeSafe's Jev introduces a typed interface to these semantic decisions through bounded questions and probability distributions."
+  },
+  {
+   "claim": "The proposed architecture centres on an evidence contract that passes action identity, freshness, provenance and uncertainty from world-model predictions to semantic judgements.",
+   "page": "abstract",
+   "quote": "At its centre is an evidence contract that carries action identity, observation freshness, provenance and uncertainty from predicted trajectories to semantic judgements."
+  },
+  {
+   "claim": "An execution governor combines Jev judgements with numerical planning and feedback control.",
+   "page": "abstract",
+   "quote": "An execution governor combines these judgements with numerical planning and feedback control across overlapping timescales."
+  },
+  {
+   "claim": "The paper sets out a research agenda on data alignment, calibration, comparative evaluation and deployment for robotics applications.",
+   "page": "abstract",
+   "quote": "We develop a corresponding agenda for data alignment, calibration, comparative evaluation and deployment, with applications in household manipulation, human‐aware mobility and contact‐rich recovery."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "A conceptual perspective in Expert Systems proposing how a closed decision model (Jev) could serve as the semantic-judgement layer above robot world models; there is no experiment, benchmark, baseline or number. Its value for the survey is as a position on application to embodied agents and on composing uncertainty across models, which it names as an open challenge. Jev's access type, size and readout are not stated in the abstract, and author affiliations are not given, so vendor affiliation cannot be checked.",
+ "evidence_level": "abstract_only"
+}

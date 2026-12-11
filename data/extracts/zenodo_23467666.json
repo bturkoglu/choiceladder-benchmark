@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_23467666",
+ "title": "Reproducibility package for \"Comparing JEV with large language models for intent and emotion classification across Turkish and English\"",
+ "authors": [],
+ "date": "2026-10-19",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "JEV",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "intent and emotion classification, multilingual (Turkish and English)",
+ "tasks_benchmarks": [
+  "MASSIVE",
+  "CLINC150",
+  "GoEmotions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No result numbers are given; the record only describes a package that reproduces classification metrics and paired significance tests for JEV, Gemma and Qwen on MASSIVE, CLINC150 and GoEmotions.",
+  "page": "abstract",
+  "quote": "It reproduces classification metrics, paired bootstrap confidence intervals, McNemar tests, paired F1 randomization tests with Holm correction, sensitivity analyses, and figures for JEV, Gemma, and Qwen on MASSIVE, CLINC150, and GoEmotions."
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package contains the analysis code and the archived model decisions used in the study.",
+   "page": "abstract",
+   "quote": "This package contains the Python analysis code and archived model decisions used in the study."
+  },
+  {
+   "claim": "It reproduces metrics, bootstrap confidence intervals, McNemar tests and Holm-corrected paired F1 randomization tests for JEV, Gemma and Qwen on three public datasets.",
+   "page": "abstract",
+   "quote": "It reproduces classification metrics, paired bootstrap confidence intervals, McNemar tests, paired F1 randomization tests with Holm correction, sensitivity analyses, and figures for JEV, Gemma, and Qwen on MASSIVE, CLINC150, and GoEmotions."
+  },
+  {
+   "claim": "The analyses run from stored predictions, so no new model calls are needed to reproduce them.",
+   "page": "abstract",
+   "quote": "Analyses run from archived predictions without additional model queries."
+  },
+  {
+   "claim": "The package ships pinned dependencies, verification scripts and selected request-response examples.",
+   "page": "abstract",
+   "quote": "It includes pinned dependencies, verification scripts, and selected request-response examples."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Full dataset texts and model weights are not part of the package, apart from selected text examples.",
+   "page": "abstract",
+   "quote": "Full dataset texts and model weights are not included, apart from selected text examples."
+  },
+  {
+   "text": "Dataset material and model outputs fall under separate rights, not the MIT licence of the code.",
+   "page": "abstract",
+   "quote": "Dataset material and model outputs are subject to the rights described in DATA_RIGHTS.md and are not covered by the MIT license."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software record for a JEV vs. Gemma/Qwen comparison on intent and emotion classification in Turkish and English; it reports no results, no authors, and no details on JEV access, size or readout. The planned statistics (paired bootstrap CIs, McNemar, Holm-corrected paired F1 randomization tests, sensitivity analyses) are more careful than usual, and replay from archived predictions makes the analysis checkable. outcome_vs_strongest_baseline is set to unclear because the comparison exists but its result is not stated. Link this record to the companion paper if it is in the corpus and take results from there.",
+ "evidence_level": "abstract_only"
+}

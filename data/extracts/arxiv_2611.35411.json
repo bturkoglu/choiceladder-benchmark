@@ -1,0 +1,138 @@
+{
+ "key": "arxiv_2611.35411",
+ "title": "Bayesian Language Decision: Looking Back and Planning Ahead",
+ "authors": [
+  "Haicheng Huang",
+  "Lang Lin",
+  "Xinyang Liu",
+  "Yanbo Wang",
+  "Tianyu Chen",
+  "Ruyi An",
+  "Mingyuan Zhou"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3 (vllm-sr/d3)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev (jaredpalmer/kev-27b)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/interactive environments (text games and embodied household tasks)",
+ "tasks_benchmarks": [
+  "BabyAI (125 cases)",
+  "MiniHack (40 cases)",
+  "Baba Is AI (200 cases)",
+  "ALFWorld valid_unseen (134 cases)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Adding recent history and a periodic planner goal to three frozen decision models raises average task success from 14.76% to 40.38% at w = 2 across four interactive benchmarks.",
+  "page": "7",
+  "quote": "With 𝑤 = 2, success averaged equally across actors and environments rises from 14.76% to 40.38%."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Both guidance weights beat the actor-alone baseline in all 24 actor-environment comparisons.",
+   "page": "7",
+   "quote": "Table 1 shows that both guidance weights improve success over the corresponding actor’s System I baseline across all three actors and all four environments, giving 24 positive comparisons."
+  },
+  {
+   "claim": "On ALFWorld, Kev with w = 2 repairs 76 baseline failures and damages one, a paired gain of about 56 points.",
+   "page": "7",
+   "quote": "Kev with 𝑤 = 2 repairs 76 cases and damages one, producing a paired gain of 55.97 percentage points."
+  },
+  {
+   "claim": "Separate-query composition only slightly beats putting history and goal in one joint prompt on average (37.48% vs 36.07%).",
+   "page": "8",
+   "quote": "Averaged equally across both actors and all three environments, success is 37.48%, versus 36.07% for Joint."
+  },
+  {
+   "claim": "The method uses about 2.7 to 2.8 times as many actor requests as the joint-prompt control.",
+   "page": "19",
+   "quote": "The 𝑤 = 2 condition uses 2.82 times as many Jev actor requests and 2.70 times as many d3 actor requests as Joint."
+  },
+  {
+   "claim": "On ALFWorld, extra inference time is traded for fewer environment actions: for Kev, request time rises 27% while actions fall 52.5%.",
+   "page": "9",
+   "quote": "For Kev at 𝑤 = 2, summed request duration per scheduled task increases by 27% (33.06 to 42.02 seconds), while mean executed actions per completed episode fall by 52.5% (40.25 to 19.13)"
+  },
+  {
+   "claim": "The best guidance weight depends on the environment, though w = 2 is among the best in all three tested.",
+   "page": "9",
+   "quote": "The useful range of 𝑤 depends on the environment rather than increasing uniformly, but 𝑤 = 2 is among the best-performing weights in all three environments"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Fixed guidance weight and history window; best w varies and joint conditioning is better in some pairs.",
+   "page": "9",
+   "quote": "BLaDe uses a fixed guidance weight and history window, yet the most useful 𝑤 varies across environments, and direct joint conditioning performs better in some actor–environment pairs."
+  },
+  {
+   "text": "Planner targets are set on a fixed schedule and can become irrelevant or unreachable.",
+   "page": "10",
+   "quote": "The planner proposes desired states on a fixed schedule, and a proposed state can become irrelevant or unreachable as the episode unfolds."
+  },
+  {
+   "text": "Each guided decision needs three actor queries plus periodic planner calls.",
+   "page": "10",
+   "quote": "Each guided decision queries three input views of the actor, and the planner is invoked periodically."
+  }
+ ],
+ "failure_modes_found": [
+  "actor alone loops on repeated inspection actions without history (e.g. checking inventory until budget runs out)",
+  "planner targets may become stale or unreachable within a fixed refresh interval",
+  "optimal guidance weight is environment-dependent; fixed w is suboptimal in some cases",
+  "small, non-significant gains on MiniHack (McNemar p = 0.125 and 0.5 for Kev)",
+  "11 interface failures out of 4,491 episodes (API transport error, planner HTTP 504)"
+ ],
+ "notes_for_review": "Training-free inference-time method that composes three queries to a frozen decision model (observation only, with history, with planner goal) via a tempered ratio, applied to Jev, d3 and Kev on four text-game/embodied benchmarks. The main baseline is the same decision model with no history and no planner, so much of the gain comes from simply adding history (History control alone lifts Jev on BabyAI from 10.4% to 46.4%); against the stronger Joint-prompt control the advantage is small and mixed (37.48% vs 36.07%) at roughly 2.7-2.8x the actor requests. No generative-LLM actor baseline is evaluated, results are single runs, and significance is only reported for ALFWorld McNemar tests and appendix bootstrap intervals. Several authors overlap with System1-Arena; no code release is stated."
+}

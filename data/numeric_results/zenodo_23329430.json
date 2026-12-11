@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_23329430",
+ "results": [
+  {
+   "model": "convaiinnovations/laya",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "mteb/banking77, 3 076 items, n=77",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 37.65,
+   "page": "5",
+   "quote": "convaiinnovations/ banking77 77 3 076 0.3765 0 laya"
+  },
+  {
+   "model": "convaiinnovations/laya",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "SetFit/sst5, 1 101 items, n=5",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 34.51,
+   "page": "5",
+   "quote": "convaiinnovations/ sst5 5 1 101 0.3451 0 laya"
+  },
+  {
+   "model": "convaiinnovations/laya/multilingual",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "mteb/banking77, 3 076 items, n=77",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 35.6,
+   "page": "5",
+   "quote": "convaiinnovations/ banking77 77 3 076 0.3560 0 laya/multilingual"
+  },
+  {
+   "model": "convaiinnovations/laya/multilingual",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "clinc/clinc_oos (plus), 3 100 items, n=151",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 62.74,
+   "page": "5",
+   "quote": "convaiinnovations/ clinc150 151 3 100 0.6274 0 laya/multilingual"
+  },
+  {
+   "model": "convaiinnovations/laya/multilingual",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "SetFit/sst5, 1 101 items, n=5",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 24.89,
+   "page": "5",
+   "quote": "convaiinnovations/ sst5 5 1 101 0.2489 0 laya/multilingual"
+  },
+  {
+   "model": "convaiinnovations/laya/typed-decisions",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "mteb/banking77, 3 076 items, n=77",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 37.81,
+   "page": "5",
+   "quote": "convaiinnovations/ banking77 77 3 076 0.3781 0 laya/ typed-decisions"
+  },
+  {
+   "model": "convaiinnovations/laya/typed-decisions",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "CLINC150",
+   "subset": "clinc/clinc_oos (plus), 3 100 items, n=151",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 47.32,
+   "page": "5",
+   "quote": "convaiinnovations/ clinc150 151 3 100 0.4732 0 laya/ typed-decisions"
+  },
+  {
+   "model": "convaiinnovations/laya/typed-decisions",
+   "family": "laya",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "SetFit/sst5, 1 101 items, n=5",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 45.05,
+   "page": "5",
+   "quote": "convaiinnovations/ sst5 5 1 101 0.4505 0 laya/ typed-decisions"
+  },
+  {
+   "model": "jaredpalmer/kev-0.8b",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "mteb/banking77, 3 076 items, n=77",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 81.34,
+   "page": "5",
+   "quote": "jaredpalmer/ banking77 77 3 076 0.8134 0 kev-0.8b"
+  },
+  {
+   "model": "jaredpalmer/kev-0.8b",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "SST-5",
+   "subset": "SetFit/sst5, 1 101 items, n=5",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 49.95,
+   "page": "5",
+   "quote": "jaredpalmer/ sst5 5 1 101 0.4995 0 kev-0.8b"
+  }
+ ]
+}

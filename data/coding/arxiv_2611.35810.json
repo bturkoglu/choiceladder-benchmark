@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.35810",
+ "domain_cat": "finance_business",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "Swisscom churn-intent corpus"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

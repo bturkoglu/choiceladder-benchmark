@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2610.18272",
+ "title": "JevGPT: Thinking Fast and Slow in Autonomous Research",
+ "authors": [
+  "Yasheng Sun",
+  "Yanning Dai",
+  "Yimeng Chen",
+  "Li Nanbo",
+  "Firas Laakom",
+  "Yifan Xu",
+  "Piotr Piękos",
+  "Mateusz Ostaszewski",
+  "Wenyi Wang",
+  "Cheng Luo",
+  "Yuhui Wang",
+  "Jürgen Schmidhuber"
+ ],
+ "date": "2026-11-08",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (System One; Noul/Choice/Score judgments)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "agents/tool gating (evidence selection and relevance judgment inside autonomous research / agentic search agents)",
+ "tasks_benchmarks": [
+  "BrowseComp-Plus (830 questions)",
+  "NeuCLIRBench (105 topics, English translations)",
+  "CMASS v2026.10.25 (423 questions: BCP, TRQA, DSQA, HotpotQA subsets)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "As the local judgment model on NeuCLIRBench, Jev matched GPT-5.5 on ranking quality (nDCG@20 0.5358 for both at K=60) while total elapsed time per topic was under a quarter, and its System One cost was under 1% of GPT-5.5's ($0.0093 vs $2.0550 at K=60). The full JevGPT system scored 90.48% on BrowseComp-Plus against 90.00% for the best baseline (Reason-ColBERT), and nDCG@20 0.5390 on NeuCLIRBench against 0.5240 for Pi-Serini.",
+  "page": "16",
+  "quote": "At every matched K, Jev’s mean elapsed time for the full research process per topic is less than one quarter of that with GPT-5.5."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On BrowseComp-Plus, JevGPT costs less than baselines of similar accuracy. Pi-Serini is cheaper but less accurate.",
+   "page": "5",
+   "quote": "Its API cost is also lower than that of comparably accurate methods such as Reason-ColBERT, RISE, and AtlasNav."
+  },
+  {
+   "claim": "On NeuCLIRBench, the Jev judgments add little to cost, and JevGPT has the lowest total cost of the GPT-based methods.",
+   "page": "5",
+   "quote": "Local judgments contribute little to API spending, and total cost remains the lowest among the GPT-based methods."
+  },
+  {
+   "claim": "With GPT-5.5 as the planner on NeuCLIRBench, using Jev instead of GPT-5.5 as the judge gives equal or better nDCG@20 at every inspection depth tested.",
+   "page": "16",
+   "quote": "Jev matches or exceeds GPT-5.5 in nDCG@20 at every matched K and achieves higher F1 @20 at three of the four depths."
+  },
+  {
+   "claim": "In the cumulative BrowseComp-Plus ablation, the local evidence modules raise API cost but give better accuracy with fewer searches.",
+   "page": "7",
+   "quote": "The local evidence modules thus trade higher API spending for better answers and fewer search actions."
+  },
+  {
+   "claim": "Proactive inspection beyond a certain depth adds judgment cost without a consistent gain in ranking quality.",
+   "page": "16",
+   "quote": "Deeper proactive inspection therefore incurs additional local judgment cost without a consistent gain in final ranking quality."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The evaluation covers only question answering and document ranking over fixed corpora. It does not test open-web research or long-form synthesis.",
+   "page": "9",
+   "quote": "Our evaluation focuses on question answering and document ranking over fixed corpora."
+  },
+  {
+   "text": "Fast judgment and slow planning sit in separate components. The authors propose a single jointly trained model as future work.",
+   "page": "9",
+   "quote": "A natural next step is to integrate these capabilities within a unified model"
+  },
+  {
+   "text": "The case studies are illustrative and do not isolate the causal effect of any module.",
+   "page": "23",
+   "quote": "The traces illustrate observed behavior rather than isolating a module’s causal effect."
+  }
+ ],
+ "failure_modes_found": [
+  "retriever change (Hybrid BM25) is mixed into the system gains",
+  "deeper proactive inspection raises cost without consistent quality gain",
+  "invalid document reference in the agent loop (case C.5)",
+  "does not beat RISE on CMASS overall unless a grep tool is added"
+ ],
+ "notes_for_review": "This paper uses a closed-API decision model (Jev) as a fast judge inside a GPT-5.5 research agent. The judge returns probabilities, choices and ordinal scores, and the paper never fine-tunes or inspects the judge. The cleanest decision-model evidence is the Table 8 swap on NeuCLIRBench only: Jev and GPT-5.5 as System One give about the same ranking quality, while Jev takes under a quarter of the elapsed time and under 1% of the judge cost. The headline wins over agent baselines are small (90.48 vs 90.00) and come from single runs with no CIs. They are also confounded by a retriever change: in the ablation, Hybrid BM25 alone adds 7.5 points, which is more than evidence localization adds. Answers are graded by GPT-5.5. On CMASS, JevGPT with Hybrid BM25 scores below RISE overall (93.38 vs 95.27). The affiliation shown is KAUST only, and the paper gives no stated link to the Jev vendor (TypeSafe AI)."
+}

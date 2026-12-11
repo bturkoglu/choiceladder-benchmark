@@ -1,10 +1,10 @@
 {
- "n_results": 1294,
+ "n_results": 1714,
  "dropped": {
-  "quote_unverified": 126,
-  "other_metric_or_setting": 1867
+  "quote_unverified": 187,
+  "other_metric_or_setting": 2221
  },
- "n_studies": 80,
+ "n_studies": 100,
  "A_self_vs_others": [
   {
    "cell": [
@@ -15,9 +15,9 @@
    ],
    "self_n": 1,
    "self_med": 42.5,
-   "other_n": 5,
-   "other_med": 60.3,
-   "diff": -17.8
+   "other_n": 8,
+   "other_med": 59.5,
+   "diff": -17.0
   },
   {
    "cell": [
@@ -28,7 +28,7 @@
    ],
    "self_n": 1,
    "self_med": 82.8,
-   "other_n": 6,
+   "other_n": 7,
    "other_med": 75.8,
    "diff": 7.0
   },
@@ -41,9 +41,9 @@
    ],
    "self_n": 1,
    "self_med": 37.2,
-   "other_n": 1,
-   "other_med": 33.0,
-   "diff": 4.2
+   "other_n": 3,
+   "other_med": 34.5,
+   "diff": 2.7
   },
   {
    "cell": [
@@ -63,80 +63,15 @@
   {
    "cell": [
     "jev",
-    "MASSIVE",
+    "SST-5",
     "accuracy",
     "zero_shot"
    ],
    "baseline_n": 3,
-   "baseline_med": 80.8,
+   "baseline_med": 57.5,
    "indep_n": 2,
-   "indep_med": 81.7,
-   "diff": -0.9
-  },
-  {
-   "cell": [
-    "jev",
-    "BFCL",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 1,
-   "baseline_med": 89.9,
-   "indep_n": 1,
-   "indep_med": 98.5,
-   "diff": -8.6
-  },
-  {
-   "cell": [
-    "kev",
-    "PubMedQA",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 1,
-   "baseline_med": 76.8,
-   "indep_n": 1,
-   "indep_med": 89.1,
-   "diff": -12.2
-  },
-  {
-   "cell": [
-    "kev",
-    "JevBench",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 4,
-   "baseline_med": 75.2,
-   "indep_n": 2,
-   "indep_med": 89.6,
-   "diff": -14.5
-  },
-  {
-   "cell": [
-    "jev",
-    "MedQA",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 2,
-   "baseline_med": 88.6,
-   "indep_n": 3,
-   "indep_med": 87.3,
-   "diff": 1.3
-  },
-  {
-   "cell": [
-    "kev",
-    "MMLU-Pro",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 1,
-   "baseline_med": 51.5,
-   "indep_n": 1,
-   "indep_med": 55.4,
-   "diff": -3.9
+   "indep_med": 57.1,
+   "diff": 0.4
   },
   {
    "cell": [
@@ -150,6 +85,19 @@
    "indep_n": 1,
    "indep_med": 65.5,
    "diff": 9.3
+  },
+  {
+   "cell": [
+    "jev",
+    "ARC-Challenge",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 5,
+   "baseline_med": 97.8,
+   "indep_n": 2,
+   "indep_med": 97.9,
+   "diff": -0.1
   },
   {
    "cell": [
@@ -167,54 +115,28 @@
   {
    "cell": [
     "jev",
-    "MASSIVE",
-    "macro_f1",
-    "zero_shot"
-   ],
-   "baseline_n": 1,
-   "baseline_med": 95.2,
-   "indep_n": 1,
-   "indep_med": 81.1,
-   "diff": 14.1
-  },
-  {
-   "cell": [
-    "laya",
-    "MASSIVE",
-    "macro_f1",
-    "zero_shot"
-   ],
-   "baseline_n": 1,
-   "baseline_med": 74.7,
-   "indep_n": 1,
-   "indep_med": 24.8,
-   "diff": 49.9
-  },
-  {
-   "cell": [
-    "kev",
-    "CLINC150",
+    "MMLU",
     "accuracy",
     "zero_shot"
    ],
-   "baseline_n": 1,
-   "baseline_med": 73.8,
+   "baseline_n": 4,
+   "baseline_med": 92.5,
    "indep_n": 2,
-   "indep_med": 74.4,
-   "diff": -0.7
+   "indep_med": 93.0,
+   "diff": -0.6
   },
   {
    "cell": [
-    "laya",
-    "JevBench",
+    "jev",
+    "BANKING77",
     "accuracy",
     "zero_shot"
    ],
-   "baseline_n": 2,
-   "baseline_med": 61.8,
-   "indep_n": 1,
-   "indep_med": 51.8,
-   "diff": 10.0
+   "baseline_n": 7,
+   "baseline_med": 79.8,
+   "indep_n": 12,
+   "indep_med": 81.3,
+   "diff": -1.5
   },
   {
    "cell": [
@@ -238,48 +160,35 @@
    ],
    "baseline_n": 1,
    "baseline_med": 73.7,
-   "indep_n": 3,
-   "indep_med": 74.6,
-   "diff": -0.9
+   "indep_n": 4,
+   "indep_med": 75.1,
+   "diff": -1.3
   },
   {
    "cell": [
-    "jev",
-    "BoolQ",
+    "openai",
+    "MASSIVE",
     "accuracy",
     "zero_shot"
    ],
-   "baseline_n": 6,
-   "baseline_med": 90.7,
+   "baseline_n": 1,
+   "baseline_med": 81.6,
    "indep_n": 1,
-   "indep_med": 91.3,
-   "diff": -0.6
+   "indep_med": 71.0,
+   "diff": 10.6
   },
   {
    "cell": [
-    "jev",
-    "SST-5",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 3,
-   "baseline_med": 57.5,
-   "indep_n": 2,
-   "indep_med": 57.1,
-   "diff": 0.4
-  },
-  {
-   "cell": [
-    "jev",
-    "ARC-Challenge",
+    "laya",
+    "BANKING77",
     "accuracy",
     "zero_shot"
    ],
    "baseline_n": 4,
-   "baseline_med": 97.5,
-   "indep_n": 2,
-   "indep_med": 97.9,
-   "diff": -0.4
+   "baseline_med": 81.5,
+   "indep_n": 4,
+   "indep_med": 45.3,
+   "diff": 36.2
   },
   {
    "cell": [
@@ -296,42 +205,224 @@
   },
   {
    "cell": [
-    "jev",
-    "MMLU",
+    "laya",
+    "MASSIVE",
     "accuracy",
     "zero_shot"
    ],
    "baseline_n": 3,
-   "baseline_med": 93.2,
-   "indep_n": 2,
-   "indep_med": 93.0,
-   "diff": 0.1
+   "baseline_med": 29.6,
+   "indep_n": 3,
+   "indep_med": 30.0,
+   "diff": -0.4
   },
   {
    "cell": [
-    "kev",
-    "MMLU",
+    "openai",
+    "MedQA",
     "accuracy",
     "zero_shot"
    ],
    "baseline_n": 1,
-   "baseline_med": 89.8,
+   "baseline_med": 88.2,
    "indep_n": 1,
-   "indep_med": 72.4,
-   "diff": 17.4
+   "indep_med": 90.3,
+   "diff": -2.1
   },
   {
    "cell": [
-    "laya",
-    "BANKING77",
+    "kev",
+    "CLINC150",
     "accuracy",
     "zero_shot"
    ],
    "baseline_n": 2,
-   "baseline_med": 82.0,
+   "baseline_med": 74.8,
+   "indep_n": 2,
+   "indep_med": 74.4,
+   "diff": 0.4
+  },
+  {
+   "cell": [
+    "kev",
+    "MMLU-Pro",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 2,
+   "baseline_med": 50.3,
+   "indep_n": 1,
+   "indep_med": 55.4,
+   "diff": -5.1
+  },
+  {
+   "cell": [
+    "laya",
+    "CLINC150",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 2,
+   "baseline_med": 63.2,
+   "indep_n": 2,
+   "indep_med": 52.3,
+   "diff": 11.0
+  },
+  {
+   "cell": [
+    "perplexity",
+    "CLINC150",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 83.3,
+   "indep_n": 2,
+   "indep_med": 91.8,
+   "diff": -8.5
+  },
+  {
+   "cell": [
+    "jev",
+    "CLINC150",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 3,
+   "baseline_med": 88.3,
+   "indep_n": 9,
+   "indep_med": 91.0,
+   "diff": -2.7
+  },
+  {
+   "cell": [
+    "perplexity",
+    "MMLU-Pro",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 77.6,
+   "indep_n": 1,
+   "indep_med": 65.8,
+   "diff": 11.8
+  },
+  {
+   "cell": [
+    "jev",
+    "MASSIVE",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 5,
+   "baseline_med": 80.3,
    "indep_n": 3,
-   "indep_med": 50.6,
-   "diff": 31.4
+   "indep_med": 80.0,
+   "diff": 0.3
+  },
+  {
+   "cell": [
+    "openjev",
+    "JevBench",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 3,
+   "baseline_med": 81.5,
+   "indep_n": 1,
+   "indep_med": 88.4,
+   "diff": -6.9
+  },
+  {
+   "cell": [
+    "jev",
+    "BoolQ",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 7,
+   "baseline_med": 91.3,
+   "indep_n": 3,
+   "indep_med": 92.3,
+   "diff": -1.0
+  },
+  {
+   "cell": [
+    "laya",
+    "SST-5",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 48.7,
+   "indep_n": 1,
+   "indep_med": 34.5,
+   "diff": 14.2
+  },
+  {
+   "cell": [
+    "laya",
+    "MASSIVE",
+    "macro_f1",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 74.7,
+   "indep_n": 1,
+   "indep_med": 24.8,
+   "diff": 49.9
+  },
+  {
+   "cell": [
+    "jev",
+    "BFCL",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 2,
+   "baseline_med": 86.6,
+   "indep_n": 2,
+   "indep_med": 98.5,
+   "diff": -11.9
+  },
+  {
+   "cell": [
+    "jev",
+    "MMLU-Pro",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 5,
+   "baseline_med": 82.0,
+   "indep_n": 5,
+   "indep_med": 82.5,
+   "diff": -0.5
+  },
+  {
+   "cell": [
+    "jev",
+    "MedQA",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 2,
+   "baseline_med": 88.6,
+   "indep_n": 4,
+   "indep_med": 87.9,
+   "diff": 0.7
+  },
+  {
+   "cell": [
+    "laya",
+    "AG News",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 93.8,
+   "indep_n": 1,
+   "indep_med": 90.8,
+   "diff": 3.0
   },
   {
    "cell": [
@@ -348,73 +439,73 @@
   },
   {
    "cell": [
-    "jev",
-    "MMLU-Pro",
+    "kev",
+    "MMLU",
     "accuracy",
     "zero_shot"
    ],
-   "baseline_n": 3,
-   "baseline_med": 82.0,
-   "indep_n": 4,
-   "indep_med": 83.4,
-   "diff": -1.4
+   "baseline_n": 2,
+   "baseline_med": 81.7,
+   "indep_n": 1,
+   "indep_med": 72.4,
+   "diff": 9.3
   },
   {
    "cell": [
-    "laya",
-    "CLINC150",
+    "kev",
+    "JevBench",
     "accuracy",
     "zero_shot"
    ],
-   "baseline_n": 1,
-   "baseline_med": 39.0,
-   "indep_n": 2,
-   "indep_med": 52.3,
-   "diff": -13.3
-  },
-  {
-   "cell": [
-    "jev",
-    "CLINC150",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 1,
-   "baseline_med": 86.5,
-   "indep_n": 8,
-   "indep_med": 91.7,
-   "diff": -5.2
-  },
-  {
-   "cell": [
-    "jev",
-    "BANKING77",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 5,
-   "baseline_med": 79.8,
-   "indep_n": 9,
-   "indep_med": 82.1,
-   "diff": -2.3
-  },
-  {
-   "cell": [
-    "laya",
-    "MASSIVE",
-    "accuracy",
-    "zero_shot"
-   ],
-   "baseline_n": 3,
-   "baseline_med": 29.6,
+   "baseline_n": 4,
+   "baseline_med": 75.2,
    "indep_n": 3,
-   "indep_med": 30.0,
-   "diff": -0.4
+   "indep_med": 87.9,
+   "diff": -12.8
+  },
+  {
+   "cell": [
+    "jev",
+    "MASSIVE",
+    "macro_f1",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 95.2,
+   "indep_n": 1,
+   "indep_med": 81.1,
+   "diff": 14.1
+  },
+  {
+   "cell": [
+    "kev",
+    "PubMedQA",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 1,
+   "baseline_med": 76.8,
+   "indep_n": 1,
+   "indep_med": 89.1,
+   "diff": -12.2
+  },
+  {
+   "cell": [
+    "laya",
+    "JevBench",
+    "accuracy",
+    "zero_shot"
+   ],
+   "baseline_n": 2,
+   "baseline_med": 61.8,
+   "indep_n": 2,
+   "indep_med": 61.3,
+   "diff": 0.5
   }
  ],
  "A_summary": {
   "cells": 4,
-  "median_diff": -1.3,
+  "median_diff": -2.0,
   "positive": 2,
   "negative": 2,
   "zero": 0,
@@ -428,19 +519,22 @@
   ]
  },
  "B_summary": {
-  "cells": 27,
-  "median_diff": -0.4,
-  "positive": 12,
-  "negative": 14,
+  "cells": 34,
+  "median_diff": 0.3,
+  "positive": 18,
+  "negative": 15,
   "zero": 1,
   "iqr": [
-   -2.3,
-   3.6
+   -1.5,
+   9.3
   ],
   "families": [
    "jev",
    "kev",
-   "laya"
+   "laya",
+   "openai",
+   "openjev",
+   "perplexity"
   ]
  }
 }

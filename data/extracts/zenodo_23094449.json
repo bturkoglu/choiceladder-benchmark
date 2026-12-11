@@ -1,0 +1,99 @@
+{
+ "key": "zenodo_23094449",
+ "title": "India AI Research Observatory Reproducibility Package",
+ "authors": [],
+ "date": "2026-10-02",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (version unclear)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "science (bibliometrics: institutional AI-related publication activity in India)",
+ "tasks_benchmarks": [
+  "88-record agent-adjudicated comparison set with 79 matching frozen predictions (agreement check)",
+  "25-institution cohort, 2015-2025"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The package releases an 88-record agent-adjudicated comparison set with 79 matching frozen predictions and an agreement-check implementation; no agreement value is reported in the abstract.",
+  "page": "abstract",
+  "quote": "a data-minimised 88-record agent-adjudicated comparison set with the 79 matching frozen predictions"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The deposit is a companion audit package for a model-assisted pilot measuring AI-related publication activity at 25 Indian institutions from 2015 to 2025.",
+   "page": "abstract",
+   "quote": "Public-minimal companion audit package for Version 1.1 of Measuring Institutional AI-Related Publication Activity in India: An Auditable Model-Assisted Pilot of 25 Institutions from 2015 to 2025."
+  },
+  {
+   "claim": "It includes aggregate outputs, frozen-input identities and counts, configuration, and verification and reanalysis code.",
+   "page": "abstract",
+   "quote": "It contains the seven aggregate outputs reported by the paper, frozen-input identities and counts, cohort and query/routing configuration, portable verification and authorised-input reanalysis code"
+  },
+  {
+   "claim": "Raw Jev outputs and the work-level corpus are not redistributed.",
+   "page": "abstract",
+   "quote": "It does not redistribute the full bibliographic or work-level corpus; publication titles or abstracts; author or affiliation strings; full work-level input, result, or membership rows; raw Jev outputs; credentials; or personal reviewer data."
+  },
+  {
+   "claim": "Public readers can only verify aggregates and the internal agreement calculation; full recomputation needs authorised access to hashed inputs.",
+   "page": "abstract",
+   "quote": "Public readers can verify deposited aggregates and the internal agreement calculation; full record-level recomputation requires authorised access to the exact hashed v0.2 inputs."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The release is model generated and has no independent human validation.",
+   "page": "abstract",
+   "quote": "The release is model generated and not independently human validated."
+  },
+  {
+   "text": "It is not a census, ranking, quality/capability assessment, or causal estimate.",
+   "page": "abstract",
+   "quote": "It is not a national census, ranking, quality or capability assessment, or causal estimate."
+  },
+  {
+   "text": "Full record-level recomputation is not possible for public readers.",
+   "page": "abstract",
+   "quote": "full record-level recomputation requires authorised access to the exact hashed v0.2 inputs."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo reproducibility package for a bibliometric pilot that used Jev outputs, not a study of decision models as such. The only model-quality evidence mentioned is an internal agreement check against an agent-adjudicated (not human) set of 88 records, 79 with matching predictions; no agreement figure, baselines or uncertainty are given in the abstract. The authors state the release is not independently human validated. Jev's access type, version and readout are not stated in the text.",
+ "evidence_level": "abstract_only"
+}

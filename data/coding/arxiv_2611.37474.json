@@ -1,0 +1,32 @@
+{
+ "key": "arxiv_2611.37474",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "domain_shift_transfer",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "When2Call",
+  "CLINC150",
+  "HoVer",
+  "PhishNChips",
+  "Home-Appliance",
+  "JevBench",
+  "BFCL",
+  "API-Bank",
+  "Banking77",
+  "SGD",
+  "NLI4CT",
+  "RAGTruth"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

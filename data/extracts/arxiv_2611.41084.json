@@ -1,0 +1,120 @@
+{
+ "key": "arxiv_2611.41084",
+ "title": "Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation",
+ "authors": [
+  "Jingyu Li",
+  "Chenhao He",
+  "Qiuyi Xin",
+  "Pengcheng Zhang"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "OpenJev-2B (Open-Jev, open re-implementation of Jev-style candidate scoring)",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen backbone (Qwen3.5-2B per cited model cards; not stated explicitly as the OpenJev base)"
+  },
+  {
+   "name": "Jev-GR (own model; OpenJev-initialized LoRA adapter on frozen Qwen backbone with depth-specific projections)",
+   "access": "own",
+   "params": "about 2B (hidden width 2,048)",
+   "base_model": "Qwen backbone with OpenJev-2B adapter"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Amazon Industrial and Scientific (next-item retrieval, full catalog)",
+  "Amazon Reviews 2014 Tools and Home Improvement 5-core (next-item retrieval, full catalog)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev-GR reaches Recall@20 of 0.0893 (Industrial) and 0.0453 (Tools) versus 0.0721 and 0.0349 for the strongest baseline on each dataset.",
+  "page": "1",
+  "quote": "Jev-GR achieves Recall@20 of 0.0893 and 0.0453, respectively, compared with 0.0721 and 0.0349 for the strongest baseline on each dataset."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev-GR is best on every Recall and NDCG cell at cutoffs 10 and 20 on both datasets.",
+   "page": "9",
+   "quote": "Jev-GR ranks first in all eight Recall and NDCG comparisons across the two datasets and two cutoffs."
+  },
+  {
+   "claim": "On Industrial NDCG@10 the margin over SASRec is very small.",
+   "page": "9",
+   "quote": "It also achieves the highest NDCG@10 (0.0443 versus 0.0439 for SASRec)."
+  },
+  {
+   "claim": "Freezing the OpenJev-initialized adapter during fine-tuning lowers NDCG@20 markedly on both datasets.",
+   "page": "10",
+   "quote": "NDCG@20 falls from 0.0505 to 0.0290 on Industrial and from 0.0194 to 0.0135 on Tools, showing the benefit of adapting the OpenJev weights to next-item retrieval."
+  },
+  {
+   "claim": "Normalizing the loss by full SID length instead of the number of branching positions lowers Recall and NDCG.",
+   "page": "10",
+   "quote": "On Industrial, Recall@20 falls from 0.0893 to 0.0866 and NDCG@20 from 0.0505 to 0.0347."
+  },
+  {
+   "claim": "Results depend more on the number of codebooks (depth) than on centroids per codebook (width).",
+   "page": "11",
+   "quote": "Across the tested settings, we discover that Jev-GR framework is more sensitive to depth than to width."
+  },
+  {
+   "claim": "Inference is far slower than the SID-generation baseline TIGER.",
+   "page": "11",
+   "quote": "Final testing took 2 h 32 min and 4 h 29 min, compared with 23 s and 71 s for TIGER."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Training uses local choices along the observed path while retrieval depends on the cumulative path probability; aligning these is left to future work.",
+   "page": "12",
+   "quote": "Jev-GR learns from local choices along the observed item’s SID, while retrieval depends on the cumulative probability of the complete path."
+  },
+  {
+   "text": "Conclusions about decision-training transfer are restricted to the released OpenJev weights and this recommendation objective.",
+   "page": "3",
+   "quote": "This comparison concerns the released OpenJev weights and the recommendation objective used here."
+  }
+ ],
+ "failure_modes_found": [
+  "very high inference latency (about 1 s per user vs a few ms for TIGER)",
+  "sensitivity to SID depth (Q=2 and Q=4 clearly worse than Q=3)"
+ ],
+ "notes_for_review": "The paper reuses an open Jev-style checkpoint (OpenJev-2B) as a LoRA initialization for semantic-ID next-item recommendation, replacing per-candidate scoring with a shared-state softmax over legal children at each prefix. The contributions promise a comparison of the released OpenJev adapter against a freshly initialized adapter on the same Qwen backbone, and of SID-only, text-only and paired histories, but neither is reported; only a frozen-adapter ablation is shown, so the value of the prior decision training is not isolated. Evidence is one run per setting with no confidence intervals, baselines are non-LLM sequential and SID recommenders (no LLM-based recommender or plain Qwen fine-tune), and some margins are tiny (NDCG@10 0.0443 vs 0.0439). Accuracy gains come with roughly 200 to 400 times slower test-time inference than TIGER."
+}

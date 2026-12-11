@@ -1,0 +1,197 @@
+{
+ "key": "arxiv_2611.39842",
+ "title": "Osler: Open Medical Decision Models and MedDecide-Bench",
+ "authors": [
+  "Abhinand Balachandran"
+ ],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Osler-9B",
+   "access": "own",
+   "params": "8.39B",
+   "base_model": "d3-flash (vllm-sr/d3-flash, noncausal)"
+  },
+  {
+   "name": "Osler-4B",
+   "access": "own",
+   "params": "4.55B",
+   "base_model": "pplx-decider-flash-v1.2 (perplexity-ai, noncausal)"
+  },
+  {
+   "name": "pplx-27B (pplx-decider v1.2-27b)",
+   "access": "open_weights",
+   "params": "26.09B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "elephant-1",
+   "access": "open_weights",
+   "params": "8.95B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-flash",
+   "access": "open_weights",
+   "params": "8.39B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-flash-v1.3",
+   "access": "open_weights",
+   "params": "4.54B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "pplx-decider-flash (v1.2)",
+   "access": "open_weights",
+   "params": "4.54B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef-Flash",
+   "access": "open_weights",
+   "params": "9.00B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "MedDecider-9B",
+   "access": "open_weights",
+   "params": "9.00B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "MedDecider-4B",
+   "access": "open_weights",
+   "params": "4.00B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-9B",
+   "access": "open_weights",
+   "params": "9.00B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d1-2B",
+   "access": "open_weights",
+   "params": "1.92B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "MedDecide-Bench (9 sets, 35,769 items)",
+  "External Panel: MedConceptsQA, MedExpQA, MedExQA, Medical Question Pairs, MedXpertQA, MMLU-Pro Health, Symptom-to-Diagnosis",
+  "MedMCQA val",
+  "MedQA USMLE test",
+  "confirm_general post-cutoff tier (ClinicalTrials.gov, openFDA, PubMed, dated >=2026-03-01)",
+  "mr_verdict (CodiEsp, PMC-Patients, MTSamples, Synthea, ICD notes)",
+  "mimic_suite (MIMIC-IV: MS-DRG, ED acuity/disposition, ICD, eMAR)",
+  "MedNLI test",
+  "MIMIC-IV minimal pairs",
+  "held-out clinical-doc and EHR templates",
+  "DDXPlus (two-letter option codes)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On five headline sets Osler-9B reaches 78.0% macro accuracy vs. 76.0% for the 27B pplx-27B and 72.6% for elephant-1, at 33.7 ms and 17.3 GB vs. 91.0 ms and 52.9 GB for pplx-27B.",
+  "page": "1",
+  "quote": "Across five headline sets, Osler-9B ranks first overall (78.0% macro accuracy vs. 76.0% for 27B pplx-27B and 72.6% for 9B elephant-1)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "After the full recipe, Osler-9B shows no measurable loss on external general medical QA relative to its base model.",
+   "page": "6",
+   "quote": "it holds full statistical parity with its own d3-flash base on both panel (+0.3 pts, 95% CI [−0.7, +1.3]) and knowledge (−0.1 pts [−0.9, +0.6])"
+  },
+  {
+   "claim": "Gains concentrate on clinical documentation and MIMIC-IV EHR tasks, where Osler-9B beats the 27B model by about 9-10 points and its own base by 14-17 points.",
+   "page": "6",
+   "quote": "Osler-9B leads pplx-27B by +9.2 points on mr_verdict and +10.0 points on mimic_suite, and improves over its own base by +14 to +17 points."
+  },
+  {
+   "claim": "Different decision-readout geometries performed almost the same under matched data; data balance and option coverage mattered more.",
+   "page": "4",
+   "quote": "pointer heads over option spans, joint cross-attention schema heads, and a 255-row option-code readout all landed within 0.6 accuracy points of one another."
+  },
+  {
+   "claim": "Teacher distillation from 27B-120B models alone did not stop forgetting on the external QA panel.",
+   "page": "4",
+   "quote": "Adding heavy knowledge distillation [12] from 27B or 120B-class teachers (Stages 3–5) restored or boosted medical exam scores, yet still left External Panel accuracy 1.2–3.8 points below each starting checkpoint."
+  },
+  {
+   "claim": "Dynamic option-count augmentation fixes the collapse of two-letter option codes beyond 26 options.",
+   "page": "5",
+   "quote": "This lifts DDXPlus two-letter accuracy from 0.4% to 44.5% (9B) and 48.9% (4B)"
+  },
+  {
+   "claim": "Abstaining on the least confident 20% of clinical-document items raises Osler-9B accuracy to 98.2%.",
+   "page": "7",
+   "quote": "Routing just the bottom 20% of clinical-document predictions to manual review lifts Osler-9B to 98.2% accuracy (a 6× error reduction vs. pplx-27B)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "On an excluded synthetic template both Osler models fall below chance while their bases do not, so unseen-template validation is needed.",
+   "page": "9",
+   "quote": "both Osler models drop below chance (35.6% 9B, 24.5% 4B) while their bases pass (45.9% / 59.7%), underscoring that unseen-template validation remains essential before deployment."
+  },
+  {
+   "text": "Single-pass decision models trail the 27B model on hard multi-step medical QA.",
+   "page": "9",
+   "quote": "Osler-9B ties d3-flash on panel/knowledge and trails 27B pplx-27B on hard multi-step QA (medxpertqa_text, mmlu_pro_health, medqa)."
+  },
+  {
+   "text": "EHR training and evaluation data come from one hospital; models are not cleared for unsupervised clinical use.",
+   "page": "9",
+   "quote": "MIMIC-IV reflects a single academic medical center"
+  }
+ ],
+ "failure_modes_found": [
+  "out-of-domain forgetting after clinical fine-tuning (2-4 points on external QA)",
+  "two-letter option-code collapse beyond 26 options (DDXPlus 0.4%) without augmentation",
+  "below-chance accuracy on an unseen synthetic template (READOUT_FAIL, label inversion)",
+  "under-confidence on easier post-cutoff set after dev temperature scaling (ECE 0.017 raw -> 0.090)",
+  "weaker multi-step reasoning than a larger model",
+  "10/16-option prompt caps in other decision models drop high-cardinality items",
+  "batch-16 throughput 20-40% lower than batch-1 for noncausal models due to padding"
+ ],
+ "notes_for_review": "Single-author preprint that releases two open clinical decision models (LoRA plus a 255-row option-code readout on existing noncausal decision models) and a 14-model benchmark with bootstrap CIs, ECE/Brier, selective-accuracy curves, latency and VRAM. The author built both the models and the benchmark, half the headline items are clinical-record tasks close to the training templates, and the training corpus is private; the zero-EHR general-QA sets show parity with the base rather than gains, and the 27B model still leads on panel and knowledge. Table 2 is an admitted historical progression, not a controlled ablation, and no repeated training seeds are reported. Useful for the survey: readout geometry reported as nearly irrelevant (within 0.6 points), and no generative-LLM text baseline is included."
+}

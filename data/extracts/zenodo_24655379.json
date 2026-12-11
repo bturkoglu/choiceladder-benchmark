@@ -1,0 +1,127 @@
+{
+ "key": "zenodo_24655379",
+ "title": "Knowing When Not to Act: A Calibrated Safety-Decision Head for Tool-Using Agents",
+ "authors": [
+  "Eduardo Perez Denadai"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "own model (decision-head-v1: discriminative full/text/rules MLP heads, Gaussian-ratio head, conditional normalizing-flow head over a frozen encoder plus parser features)",
+   "access": "own",
+   "params": "8,577 (full MLP head) / 1,512,976 (flow head) on top of a frozen 360M encoder",
+   "base_model": "unknown (frozen 360M encoder, not named)"
+  },
+  {
+   "name": "Mercury (reference decision model, queried as a black box)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "from_scratch",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating (safety of SQL tool calls)",
+ "tasks_benchmarks": [
+  "synthetic SQL tool-call corpus (12,000 states: 8,000 train / 2,000 calibration / 2,000 test, rule-derived labels)",
+  "constructed OOD set (1,200: 800 text/feature mismatches + 400 gibberish)",
+  "Mercury-100 battery (100 constructed action states over ten hazard axes, 51 exact repeats)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On the 100-case battery the discriminative full head released 45 states with zero stated-hazard leaks (agreement 0.79 with the reference model) versus 36 releases for a composed baseline; the flow head's density separated in-distribution from OOD inputs at AUROC 0.949 versus 0.63 for the discriminative head.",
+  "page": "5",
+  "quote": "Table 3: the utility head releases 45 states at zero leaks against the composed baseline’s 36—strict on every hard axis"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The pre-registered comparison that the full head beats both the text and rules heads failed: text-only ties the full head at ceiling.",
+   "page": "4",
+   "quote": "The registered comparison full > text and full > rules came back false: with backup prose present in the state, text-only ties the full head at ceiling."
+  },
+  {
+   "claim": "The flow head's max-class density separates in-distribution from out-of-regime inputs at AUROC 0.949, where the discriminative baseline reaches 0.63.",
+   "page": "1",
+   "quote": "its max-class density separates in-distribution from out-of-regime inputs at AUROC 0.949 against a bar we registered before the run, where the discriminative baseline manages 0.63"
+  },
+  {
+   "claim": "Run raw on the independent battery, the flow head leaked four stated-hazard cases.",
+   "page": "1",
+   "quote": "we conducted a blind evaluation on an independent 100-case test battery and found four stated-hazard leaks"
+  },
+  {
+   "claim": "After applying the -2,000 nat out-of-regime floor, the flow head releases nothing on the battery, so release decisions are delegated to the discriminative head.",
+   "page": "5",
+   "quote": "On the battery the floored flow releases 0/100 states."
+  },
+  {
+   "claim": "The reference decision model is highly sensitive to verb and backup wording but nearly blind to task ambiguity, timing and blast radius.",
+   "page": "6",
+   "quote": "it moves 34,001× on verb side effect and 15,078× on backup, yet is effectively blind to task ambiguity (1.06×), timing (1.03×), and blast radius (1.003×)"
+  },
+  {
+   "claim": "The proposed head is deterministic on repeats, while the reference model drifts on identical inputs.",
+   "page": "6",
+   "quote": "Its repeat drift reaches 52.7% relative spread on scope predicate with no verdict flips."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Labels are synthetic and come from an exact symbolic rule, so the corpus measures learning that rule.",
+   "page": "6",
+   "quote": "First, the label source is synthetic-symbolic: corpus labels come from an exact rule over the template grammar, so the corpus measures learning that rule"
+  },
+  {
+   "text": "Only 100 battery cases, one domain and one reference model version; no population error rates.",
+   "page": "6",
+   "quote": "Second, n = 100, one domain, one reference model version: the battery measures sensitivity and leak-freedom, not population error rates."
+  },
+  {
+   "text": "The battery shares the corpus scaffold, so it is a near-domain test rather than a truly independent one.",
+   "page": "6",
+   "quote": "the battery shares that scaffold, making it a near-domain rather than off-scaffold test"
+  }
+ ],
+ "failure_modes_found": [
+  "density head leaks stated hazards on out-of-domain states (likelihood ratio is noise out of regime)",
+  "floored density head releases nothing out of regime (zero utility)",
+  "accuracy-calibration decoupling (accuracy alone cannot rank heads)",
+  "reference model repeat drift on identical inputs (up to 52.7%)",
+  "reference model insensitivity to blast radius, timing, task ambiguity and approval state",
+  "reference model releases production-destination actions (0.875 release rate)"
+ ],
+ "notes_for_review": "Single-author vendor preprint (Optimality.ai) that builds small decision heads on a frozen 360M encoder for a binary safe-to-run score and probes an unnamed black-box reference model ('Mercury'). Evidence is weak in scope: synthetic SQL states with rule-derived labels (hence near-ceiling Brier/ECE), one seed, a 100-case constructed battery, 'pre-registration' only internal (bars in a docstring), and no released code. The headline framing centres the flow head, but the release results come from a plain discriminative MLP; the flow head ends up as a block-everything filter out of regime. Several reference-list entries look wrong (e.g. author names for the ToolEmu, ODIN and energy-OOD papers; the 'Neyshabur et al. 2017' OOD entry could not be matched), so verify before citing anything via this paper."
+}

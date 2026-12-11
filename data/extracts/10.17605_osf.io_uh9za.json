@@ -1,0 +1,102 @@
+{
+ "key": "10.17605_osf.io_uh9za",
+ "title": "Shadow-Mode Vial Inspection Benchmark",
+ "authors": [],
+ "date": "2026-10-19",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unnamed decision-model arm (not specified)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "pharmaceutical manufacturing / parenteral vial visual inspection (vision)",
+ "tasks_benchmarks": [
+  "ResiDual vial impurity dataset (Rosati et al., ICPR 2024; 730 spin-stop sequences, 13,880 frames, five classes)",
+  "Study 1: zero-shot accept/reject vs trained ResNet-18",
+  "Study 2: shadow second-reader false-reject recovery over an under-trained baseline"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a pre-registration whose directional hypotheses are that VLMs rank defective vials reasonably but are unsafe for zero-shot accept/reject decisions and are mis-calibrated.",
+  "page": "abstract",
+  "quote": "VLMs will rank impurity-bearing vials above clean ones reasonably well but will be unsafe to trust for a zero-shot accept/reject decision; model confidence will be materially mis-calibrated"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The project is an open evaluation template on a public dataset, not a GMP line qualification.",
+   "page": "abstract",
+   "quote": "It is explicitly not a GMP line qualification; it is an open evaluation template built on the public ResiDual dataset"
+  },
+  {
+   "claim": "Study 1 compares a trained ResNet-18 baseline with zero-shot frontier VLMs and a decision-model arm on a held-out sequence-level split.",
+   "page": "abstract",
+   "quote": "Study 1 scores a trained ResNet-18 baseline against a zero-shot panel of frontier VLMs and a decision-model arm on a held-out, sequence-level split (no frame leakage; seed 42; manifest frozen)."
+  },
+  {
+   "claim": "Study 2 tests whether a decision model acting as a shadow second reader can recover false rejects from a deliberately weak baseline.",
+   "page": "abstract",
+   "quote": "Study 2 introduces an intentionally under-trained, imperfect baseline so that a decision-model “shadow second-reader” has real false-rejects to attempt to recover"
+  },
+  {
+   "claim": "The authors hypothesise a trade-off between recovering false rejects and safety, not a free gain.",
+   "page": "abstract",
+   "quote": "a shadow decision-model layer will present a recovery-versus-safety trade-off rather than a free improvement"
+  },
+  {
+   "claim": "The analysis protocol was frozen and hashed before any results were examined.",
+   "page": "abstract",
+   "quote": "The analysis protocol was frozen before any results were examined (git commit fe4dba9, with the SHA256 of the pre-registration file recorded on 2026-10-18)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Not a GMP line qualification; results do not qualify a production line.",
+   "page": "abstract",
+   "quote": "It is explicitly not a GMP line qualification"
+  },
+  {
+   "text": "Dataset images are not redistributed; only code, predictions, metrics and audit trails are released.",
+   "page": "abstract",
+   "quote": "Dataset images are not redistributed here"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF pre-registration of a planned benchmark, with no results yet; all outcomes are stated hypotheses. It is notable for applying decision models to a vision inspection task with regulated metrics (sensitivity, specificity, silent-miss rate, ECE, false-reject recovery) and for a frozen, hashed protocol. The decision model, its access type, and its readout are not named in the abstract. Code release is promised but not yet done, and the authors and affiliations are not given in the record."
+}

@@ -1,0 +1,138 @@
+{
+ "key": "arxiv_2611.39382",
+ "title": "EpiArb: Hierarchy Residuals for Selective Cascades in Schema Decision Models",
+ "authors": [
+  "Shaojie Zhang",
+  "Yue Yu",
+  "Yu Zhang"
+ ],
+ "date": "2026-11-29",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Clef-flash 9B",
+   "access": "open_weights",
+   "params": "9.0B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux 4B",
+   "access": "open_weights",
+   "params": "4.1B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Open-Jev 0.4B",
+   "access": "open_weights",
+   "params": "0.43B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "non_autoregressive",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (S1-to-S2 cascade routing; compliance/security triage probes, RAG hallucination, phishing, clickbait, reasoning controls)",
+ "tasks_benchmarks": [
+  "Hard (synthetic multi-field probe, N=240)",
+  "Hard v2 (N=241)",
+  "Chain (N=150)",
+  "RAGTruth",
+  "PhishNChips",
+  "Clickbait",
+  "BBH (6 tasks)",
+  "GSM8K",
+  "ANLI",
+  "synthetic three-regime wash-out model"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With a 20% escalate budget to a 35B CoT model, the residual cascade reaches 98.3% on two seeded probes, within 0.5pp of full CoT, and beats logit-margin routing by +2.49pp pooled over 481 items (McNemar p=0.0018).",
+  "page": "2",
+  "quote": "pooled over N =481 it beats logit margin by +2.49pp (McNemar p=0.0018)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The non-autoregressive decision model scores all schema candidates in one pass, 66 times faster than the CoT model in the authors' setup.",
+   "page": "1",
+   "quote": "in one forward pass, 66× faster than a CoT reasoner in our"
+  },
+  {
+   "claim": "Selected evidence-routing heads rarely disagree with a correct readout (3 of 413) but often prefer the gold option when the readout is wrong.",
+   "page": "1",
+   "quote": "almost never contradict a correct readout (3/413), yet prefer"
+  },
+  {
+   "claim": "Margin predicts S1 errors better on validation, but the residual ranks escalate gain better on test, so error AUROC is the wrong yardstick for routing.",
+   "page": "7",
+   "quote": "R predicts escalate gain better on test (0.957 vs. 0.903)"
+  },
+  {
+   "claim": "On reasoning-type public suites the residual gives no advantage and only ties logit margin.",
+   "page": "2",
+   "quote": "BBH, GSM8K, and ANLI, where it ties Margin"
+  },
+  {
+   "claim": "On i.i.d. public suites, a hidden-state probe trained on gain labels beats the residual cascade.",
+   "page": "7",
+   "quote": "hidden-state probe beats the residual cascade on RAGTruth"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Gains are moderate and not significant against the binary head-disagreement variant.",
+   "page": "8",
+   "quote": "Gains are thus moderate (+2–3pp), and not significant"
+  },
+  {
+   "text": "Primary probes are programmatically generated, not organic logs.",
+   "page": "8",
+   "quote": "(3) Scope of the evidence. Hard/Hard v2/Chain are generated with exact labels (Appendix B.2), not organic logs"
+  },
+  {
+   "text": "The 4.6x latency speedup assumes single-stream serving; under batching only the 5x reduction in S2 calls is robust.",
+   "page": "8",
+   "quote": "under batching the robust claim is 5× fewer S2 calls."
+  }
+ ],
+ "failure_modes_found": [
+  "readout wash-out: option pooling and lexical prior override a short decisive span",
+  "decision model weak on multi-hop arithmetic (Chain S1 45.33%)",
+  "local repair unsafe on small model (Open-Jev-0.4B would lose 29pp on validation counting)",
+  "learned routers fit on validation gain labels fail to transfer under distribution shift",
+  "CoT model worse than fast model on PhishNChips (S2 52.5% vs S1 76.2%)"
+ ],
+ "notes_for_review": "New is a white-box routing signal read from the per-option evidence heads of a schema decision model, used to rank which inputs to escalate to a CoT LLM and sometimes to repair the answer without an LLM call. The main evidence is on author-built synthetic probes (Hard, Hard v2, Chain) with exact McNemar tests; on public suites gains are +1.6 to +2.9pp over margin, and gain-label routers beat it on i.i.d. data. Cascade accuracy is about 0.2-0.4pp below full CoT at one fifth of the calls (equal on Hard v2), so speed/accuracy is near parity rather than clearly better. Oddities: appendix section B.5 is empty, B.2 is titled 'Human Verification' but describes only author generator audits and spot-checks, and no code or data release is stated."
+}

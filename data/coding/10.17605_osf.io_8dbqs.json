@@ -1,0 +1,13 @@
+{
+ "key": "10.17605_osf.io_8dbqs",
+ "domain_cat": "review_screening_science",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

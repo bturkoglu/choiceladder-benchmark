@@ -1,0 +1,82 @@
+{
+ "key": "zenodo_23540788",
+ "title": "Conditional Calibration Contracts under Coupled Load: Trust-Calibrated Switching between Oversized and Distilled Models",
+ "authors": [],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "theory",
+ "decision_models": [
+  {
+   "name": "VX-One (perimeter triage multi-head model family, from companion paper)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "distillation",
+ "decision_type": [],
+ "domain": "perimeter triage (security)",
+ "tasks_benchmarks": [
+  "CUL-Bench v3"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result is reported in the abstract; the work presents a formal theory of conditional contracts and load-coupled distillation for switching between oversized and distilled models.",
+  "page": "abstract",
+  "quote": "This work establishes the formal theory of dynamic conditional contracts and load-coupled distillation (LCD) under elastic inference constraints."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work sets out a formal theory of dynamic conditional contracts and load-coupled distillation under elastic inference constraints.",
+   "page": "abstract",
+   "quote": "This work establishes the formal theory of dynamic conditional contracts and load-coupled distillation (LCD) under elastic inference constraints."
+  },
+  {
+   "claim": "It supplies the architecture and queue-aware routing for a multi-head perimeter triage model family described in a companion paper.",
+   "page": "abstract",
+   "quote": "It provides the architectural infrastructure and queue-aware control routing for the perimeter triage multi-head model family introduced in the complementary paper"
+  },
+  {
+   "claim": "The system switches between an oversized model and a distilled model based on trust calibration.",
+   "page": "abstract",
+   "quote": "Trust-Calibrated Switching between Oversized and Distilled Models"
+  },
+  {
+   "claim": "Reproducibility pipelines, simulation logs and a benchmark framework (CUL-Bench v3) are released with the preprint.",
+   "page": "abstract",
+   "quote": "Full reproducibility pipelines, simulation logs, and the CUL-Bench v3 framework accompany this release."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Abstract-only Zenodo preprint describing theory and routing infrastructure for switching between a large and a distilled model under load; the decision model itself (VX-One, 'typed, calibrated decision heads') is in a companion paper cited only by an arXiv submission placeholder (submit/8264753), not a published arXiv ID, so it cannot be verified. No tasks, baselines, metrics or numbers are given, and the mention of 'simulation logs' suggests results may be simulated rather than on real data. Authors are not listed in the available text. Treat as weak, unverified evidence; include only if the companion VX-One paper can be located.",
+ "evidence_level": "abstract_only"
+}

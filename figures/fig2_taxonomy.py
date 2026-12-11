@@ -8,8 +8,8 @@ cols = [
  ("Access", "how a study reaches the model",
   [("Open weights", A["open_weights"]), ("Closed API", A["closed_api"]), ("Both", A["both"])], None),
  ("Readout", "how option scores are produced",
-  [("Hidden (closed API only)", R["api_black_box"]), ("Decision head", R["decision_head"]), ("Label logits, one pass", R["label_logits_one_pass"]),
-   ("Non-autoregressive", R["non_autoregressive"]), ("Looped", R["looped"]), ("Prefill only", R["prefill_only"])],
+  [("Hidden (black box)", R["api_black_box"]), ("Decision head", R["decision_head"]), ("Label logits, one pass", R["label_logits_one_pass"]),
+   ("Non-autoregressive", R["non_autoregressive"]), ("Looped backbone", R["looped"]), ("Prefill only", R["prefill_only"])],
   f"{R['other'] + R['unclear']} other or unclear"),
  ("Construction", "how the model is obtained",
   [("Existing model, as is", C["none_uses_existing"]), ("Fine-tuning or LoRA", C["finetune_or_lora"]), ("Distillation", C["distillation"]),
@@ -27,7 +27,7 @@ CW, GAP, RH, TOP = 3.45, 0.235, 0.56, 5.72            # column width, gap, row h
 L = []
 L.append(r"\shadow{(6.45,6.92)}{(11.74,7.50)}")
 L.append(r"\draw[card,draw=cInk,fill=cInk] (6.45,6.92) rectangle (11.74,7.50);")
-L.append(rf"\node[font=\fs{{7.6}}\bfseries,text=white,inner sep=0pt] at (9.095,7.21) {{LLM decision models\enspace·\enspace {tot} studies}};")
+L.append(rf"\node[font=\fs{{7.6}}\bfseries,text=white,inner sep=0pt] at (9.095,7.21) {{Typed decision models\enspace·\enspace {tot} studies}};")
 L.append(r"\draw[cLine,line width=0.6pt] (9.095,6.92) -- (9.095,6.74);")
 NOTE_Y = min(TOP - len(c[2]) * RH - 0.10 for c in cols) - 0.27
 for i, (head, sub, rows, note) in enumerate(cols):

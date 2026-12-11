@@ -1,0 +1,155 @@
+{
+ "key": "zenodo_24631268",
+ "title": "Clinical Trial Decision Lab: Where AI Decision Models Earn Their Place in Clinical-Trial Evidence Work, and Where They Do Not",
+ "authors": [
+  "Jerzy Pietruszewski"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Perplexity Decider 1.3 (primary, confirmatory)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Bespoke Nimble 4.1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Google Gemini Decision 1 (via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Cloudflare Clef (screening pilot only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev 1.14 (screening pilot only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Decisions (pilots only)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "GPT-6 Luna behind a different endpoint (per report)"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "systematic-review screening (clinical trials, include/exclude after consideration)",
+ "tasks_benchmarks": [
+  "TrialPanorama study_screening, open-licence balanced subset: 1,210 papers from 79 intervention reviews (locked run)",
+  "Corrected-text rerun on the same 1,210 papers",
+  "SYNERGY first-sift screening pilot: 584 abstracts from 6 reviews (exploratory)",
+  "Selection-criteria pilot: 392 papers from 11 reviews, 32-33 decision models (exploratory)",
+  "Trial registry free-text vs structured-field contradiction flag filtering, 408 items (exploratory)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Perplexity Decider 1.3 reached 60.9% balanced accuracy against 62.9% for GPT-6 Luna asked for a probability (difference -2.01 points, 95% range -4.96 to +0.80), passing the pre-declared 5-point margin by 0.04 points at about 17.6% of the estimated cost, while a trained XGBoost scored 60.4%.",
+  "page": "14",
+  "quote": "Passed, narrowly. Difference −2.01 points, range −4.96 to +0.80. This was the only confirmatory test."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Decider 1.3's estimated API cost was about one sixth of GPT-6 Luna's.",
+   "page": "14",
+   "quote": "Met. $0.0134 against $0.0761 per 1,000 studies, a ratio of 0.176."
+  },
+  {
+   "claim": "Decider beat a trained logistic regression but showed no clear advantage over a trained XGBoost classifier, so the pre-declared benchmark of beating both was not met.",
+   "page": "5",
+   "quote": "Decider beat logistic regression but showed no clear advantage over XGBoost, so the benchmark was not met."
+  },
+  {
+   "claim": "Decider repeated its include/exclude answer on 99.3% of studies on a second pass; Nimble and Gemini Decision repeated all answers.",
+   "page": "14",
+   "quote": "The same yes or no on 1,202 of 1,210 studies (99.3%; range 98.8% to 99.8%), against a benchmark of 98%."
+  },
+  {
+   "claim": "A fixed rule acting only on Decider's most confident answers was still wrong about one time in four, wrongly excluding 26 included studies.",
+   "page": "15",
+   "quote": "26 of its 91 automatic exclusions were studies the review had in fact included."
+  },
+  {
+   "claim": "Stated probabilities were poorly calibrated: most hosted systems had a Brier score worse than a constant 50% answer.",
+   "page": "16",
+   "quote": "4 of the 5 hosted systems had a worse Brier score than always answering \"50%\" (Table 2)."
+  },
+  {
+   "claim": "In an exploratory pilot, giving decision models the review's selection criteria raised mean accuracy by about 6 points.",
+   "page": "20",
+   "quote": "Adding the review's objectives and selection criteria raised the mean accuracy of 32 decision models by 5.91 points; 29 of them improved."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Systems saw only titles and abstracts, while reviewers had full texts and selection criteria.",
+   "page": "3",
+   "quote": "Every system saw only the review's title and the paper's title and abstract. The reviewers had the full paper and the review's selection criteria."
+  },
+  {
+   "text": "The sample is balanced 50/50, so reliability and coverage figures do not transfer to real screening workloads.",
+   "page": "24",
+   "quote": "Half the studies were included and half excluded. Real workloads are not balanced, so reliability and coverage figures do not transfer."
+  },
+  {
+   "text": "A text-cleaning error truncated over a quarter of abstracts in the locked run; a post-hoc rerun with restored text gave unchanged outcomes.",
+   "page": "17",
+   "quote": "325 of the 1,210 abstracts (26.9%) lost passages, often much of the results section"
+  }
+ ],
+ "failure_modes_found": [
+  "over-inclusion bias at the fixed 0.5 cut-off (Gemini Decision 80% included vs 42% excluded correct)",
+  "miscalibration: Brier worse than constant 0.5 for 4 of 5 hosted systems",
+  "correlated errors across decision models (majority no better than chance where they split)",
+  "confident-answer automatic rule still wrong about 1 in 4",
+  "run-to-run answer instability of general LLMs (GPT-6 Luna 7.4%, Claude Haiku 4.5% within the hour)",
+  "prompt-wording sensitivity in registry pilot (OpenAI Decisions 43 to 28 real contradictions kept)",
+  "pilot optimism (Decider 66.8% pilot vs 60.9% locked run)",
+  "low specificity at 95% recall in first-sift screening (0-23% irrelevant rejected)"
+ ],
+ "notes_for_review": "Independent, non-peer-reviewed industry report (one author, Smart Mobile House) with unusually careful hygiene: a fingerprinted pre-declared plan, one confirmatory non-inferiority test, review-level paired bootstrap, trained XGBoost/logistic baselines and a repeat pass. The confirmatory test passed by only 0.04 points; all six non-baseline systems lie within about 3 points of each other, and decision models showed no advantage over XGBoost trained on other reviews. Weaknesses: reduced-information task on a balanced, open-licence sample; a cleaning error truncated 26.9% of abstracts (post-hoc rerun unchanged); pre-registration is self-fingerprinted with no independent timestamp; post-run checks were by an AI model, not humans; hosted-model per-paper outputs are withheld. Cost is from token counts and list prices and latency was not measured, so speed_cost is coded 'other' (cheaper, accuracy statistically indistinguishable)."
+}

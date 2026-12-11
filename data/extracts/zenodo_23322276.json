@@ -1,0 +1,90 @@
+{
+ "key": "zenodo_23322276",
+ "title": "Jev RAG Chinese Benchmark (S1): a reproducible first measurement of Jev (TypeSafe System One) as a Chinese reranker",
+ "authors": [],
+ "date": "2026-10-12",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "ranking"
+ ],
+ "domain": "retrieval reranking for RAG, multilingual (Chinese)",
+ "tasks_benchmarks": [
+  "C-MTEB/T2Reranking (T2Ranking lineage) hard negatives, 100 queries"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 100 Chinese reranking queries, Jev (Score form) reached nDCG@5 0.546 versus 0.413 for BM25, a paired gain of +0.133 whose 95% CI excludes zero.",
+  "page": "abstract",
+  "quote": "Jev Score nDCG@5 0.546 [95% CI 0.481–0.611] vs BM25 0.413 [0.353–0.477]; paired delta +0.133 [95% CI +0.051, +0.232], CI excludes zero"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev outperforms BM25 on nDCG@5, with a paired bootstrap CI that excludes zero.",
+   "page": "abstract",
+   "quote": "paired delta +0.133 [95% CI +0.051, +0.232], CI excludes zero"
+  },
+  {
+   "claim": "Jev's Recall@1 is about 2.4 times that of BM25.",
+   "page": "abstract",
+   "quote": "Recall@1 2.4× BM25"
+  },
+  {
+   "claim": "The Score and Noul question forms of Jev give nearly the same ranking quality.",
+   "page": "abstract",
+   "quote": "Score vs Noul question forms nearly tie for ranking."
+  },
+  {
+   "claim": "The full benchmark cost very little in API fees.",
+   "page": "abstract",
+   "quote": "Total API cost $0.07."
+  },
+  {
+   "claim": "The run used a pinned model version with every API call logged, on 100 queries.",
+   "page": "abstract",
+   "quote": "100 queries, pinned model typesafe/jev-1.13-20260917, every API call logged"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Community-run (stated as not affiliated with TypeSafe AI) Zenodo package measuring Jev as a Chinese reranker; the only comparator is BM25, so there is no comparison with neural rerankers, embedding models or generative LLMs, and the baseline fields above are all 'no' for that reason. Ranking metrics (nDCG@5, Recall@1) were recorded under accuracy_or_f1. Evidence is thin: n=100 queries, a single run, not peer-reviewed, abstract only, although the frozen protocol, bootstrap CIs and per-call logs make it reproducible. The Score-vs-Noul comparison is a question-form test, counted here as a wording test.",
+ "evidence_level": "abstract_only"
+}

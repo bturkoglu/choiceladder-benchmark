@@ -1,0 +1,18 @@
+{
+ "key": "10.64898_2026.10.20.26366028",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "MOVER",
+  "VitalDB"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "accuracy_lower_but_cheaper"
+}

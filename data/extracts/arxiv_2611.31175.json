@@ -1,0 +1,151 @@
+{
+ "key": "arxiv_2611.31175",
+ "title": "Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions",
+ "authors": [
+  "Sungchul Kim",
+  "Weixiao Huang",
+  "Mekala Raja Sekhar Reddy",
+  "Amrutha Srinivasan"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Clef",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen3.8-27B"
+  },
+  {
+   "name": "laya",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "julia-1",
+   "access": "open_weights",
+   "params": "144M",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "score",
+  "ranking",
+  "multi_question"
+ ],
+ "domain": "recommendation",
+ "tasks_benchmarks": [
+  "Google Local (Rhode Island food and drink, graded attributes withheld)",
+  "Yelp Open Dataset (Pennsylvania food and nightlife)",
+  "WANDS product search with injected needs",
+  "synthetic multi-turn conversations (160 per dataset, checkpoints P1-P4)",
+  "MultiWOZ 2.2 restaurant dialogue state tracking",
+  "per-need verification pairs (item-attribute)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With graded attributes withheld, Needwise-HF reaches 0.383 nDCG@10 on Google Local against 0.343 for GPT-6 Sol (significant) and is not significantly different from the strongest LLM ranker on Google Local and Yelp.",
+  "page": "1",
+  "quote": "(0.383 against 0.343 nDCG@10) and is not significantly different"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On Google Local single requests, Needwise-HF ranks significantly better than GPT-6 Sol listwise ranking.",
+   "page": "1",
+   "quote": "ranks Google Local requests significantly better than GPT-6 Sol"
+  },
+  {
+   "claim": "Needwise-HF costs $3.00 and $3.94 per 1,000 requests on GL and Yelp, against $43 and $69 for GPT-6 Sol.",
+   "page": "7",
+   "quote": "costs $3.00 on GL and $3.94 on Yelp, against $43 and $69 for GPT-6"
+  },
+  {
+   "claim": "The typed state keeps rankings across request switches and returns but recognizes only 19-27% of withdrawn needs.",
+   "page": "1",
+   "quote": "switches and returns, but it recognizes only 19–27% of withdrawn"
+  },
+  {
+   "claim": "On WANDS product search Needwise-HF (0.489) trails the strongest baseline GPT-6 Sol, because wrong hard predicates demote relevant items.",
+   "page": "12",
+   "quote": "Needwise-HF scores 0.489: it trails the strongest baseline, GPT-6"
+  },
+  {
+   "claim": "Swapping or neutralising option names barely changes Microsoft-Decision-1's per-need AUC, so it follows criteria rather than names here.",
+   "page": "14",
+   "quote": "of 0.5; instead AUC stays close to the original (0.717 against 0.726 on"
+  },
+  {
+   "claim": "Two small open decision models (laya, julia-1) ranked per-need evidence at chance.",
+   "page": "14",
+   "quote": "at chance in our integration (AUC 0.492–0.509). Needwise ranks"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Requests and conversations are generated, grades lack human audit and treat unrecorded attributes as absent; typed interpretation has lower joint goal accuracy than an LLM interpreter on MultiWOZ.",
+   "page": "7",
+   "quote": "goal accuracy 0.701 against 0.817; Appendix C). Grades lack human"
+  },
+  {
+   "text": "One hosted decision model is used without adaptation; batching and re-querying change answers and latency is composed, not measured under load.",
+   "page": "7",
+   "quote": "future work. Batching and re-querying change answers, and latency"
+  },
+  {
+   "text": "Jev and the OpenAI Decisions API were not available, and most knowledge about these models comes from vendor documentation and non-peer-reviewed preprints.",
+   "page": "11",
+   "quote": "API were not available to our account. Most of what is known"
+  }
+ ],
+ "failure_modes_found": [
+  "missed withdrawals of needs (19-27% recognized)",
+  "wrong hard predicates from mis-mapped product types",
+  "needs absorbed by loosely similar kind-of-item values",
+  "paraphrased needs treated as separate features",
+  "loss of nuance in typed state at first checkpoint",
+  "small open decision models at chance on verification",
+  "neutral option names lower AUC slightly on Yelp",
+  "service nondeterminism and batching changes answers",
+  "adversarial descriptions can elicit supported verdicts"
+ ],
+ "notes_for_review": "Builds a full conversational recommender (interpretation, state tracking, per-candidate verification, holistic ranking) from typed decision calls only, using Microsoft-Decision-1 without fine-tuning. Evidence is fairly careful: paired cluster bootstrap with Holm correction, randomization recheck, sensitivity to unrecorded attributes, option-name and order tests, development set disjoint from benchmarks. The gain over the strongest LLM ranker is not significant on GL/Yelp, Needwise loses clearly on WANDS, and benchmarks are LLM-generated with attribute-derived grades. Cost advantage partly reflects the vendor's input-only tariff, which the authors note."
+}

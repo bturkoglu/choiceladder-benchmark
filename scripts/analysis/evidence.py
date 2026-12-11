@@ -5,7 +5,7 @@ import pandas as pd, numpy as np
 import statsmodels.formula.api as smf
 
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(H, "..", "lit")
-dd = json.load(open(f"{H}/dedup.json")); drop = {k for g in dd["groups"] for k in g["others"]} | set(dd["artifacts_only"])
+dd = json.load(open(f"{H}/dedup.json")); drop = {k for g in dd["groups"] for k in g["others"]} | set(dd["artifacts_only"]) | set(dd.get("prior_syntheses", []))
 E = {json.load(open(f))["key"]: json.load(open(f)) for f in glob.glob(f"{L}/extract/*.json")}
 K = {json.load(open(f))["key"]: json.load(open(f)) for f in glob.glob(f"{H}/code2/*.json")}
 rows = []
@@ -51,7 +51,11 @@ def shares(df):
 def line(lbl, s): P(f"{lbl:44s} n={s['n']:3d}/{s['n_all']:3d}  better {s['better_pct']}% {s['better_ci']}  mixed {s['mixed_pct']}%  tied {s['tied_pct']}%  worse {s['worse_pct']}% {s['worse_ci']}")
 
 F = D[D.full]  # primary analyses: full text only
-N["corpus"] = dict(candidates=602, included=550, coded=548, studies=len(D), full_text=int(D.full.sum()), abstract_only=int((~D.full).sum()))
+_inc = json.load(open(f"{L}/included.json")); _gs = [json.load(open(f"{L}/gapcheck/{f}")) for f in ("gap_screen.json", "gap_screen_oa.json")]
+# 602 = records screened in the first search (23 Nov, protocol); the gap check screened the rest (Amendment 1)
+N["corpus"] = dict(candidates=602 + sum(len(g) for g in _gs), candidates_first=602, candidates_gap=[len(g) for g in _gs],
+    included=len(_inc), included_by_batch=dict(CC.Counter(r.get("batch", "first") for r in _inc)),
+    coded=sum(1 for r in _inc if r["key"].replace("/", "_") in E or r["key"] in E), dropped_dedup=len(drop), studies=len(D), full_text=int(D.full.sum()), abstract_only=int((~D.full).sum()))
 P(f"studies {len(D)}  full text {int(D.full.sum())}  abstract-only {int((~D.full).sum())}")
 P("\n# outcome by role (full text)")
 N["by_role"] = {}
@@ -66,6 +70,12 @@ for lbl, df in [("incl. abstract-only", D), ("no serial authors", F[~F.serial]),
         line("doc_type builder", shares(b)); line("doc_type evaluator", shares(i)); continue
     for r in ["builder", "independent"]:
         s = shares(df[df.role == r]); N["sens"][f"{lbl}|{r}"] = s; line(f"{lbl} | {r}", s)
+_qc = json.load(open(f"{H}/quotecheck2.json")); _hx = {k for k, v in _qc.items() if v.get("headline") == "exact"}
+N["quote_check"] = dict(quotes=sum(v["total"] for v in _qc.values()), exact=sum(v["exact"] for v in _qc.values()),
+    loose=sum(v["matched"] - v["exact"] for v in _qc.values()), unmatched=sum(v["total"] - v["matched"] for v in _qc.values()),
+    studies_headline_not_exact=sorted(k for k in D.key if k not in _hx))
+for r in ["builder", "independent"]:
+    s = shares(F[(F.role == r) & F.key.isin(_hx)]); N["sens"][f"headline quote exact|{r}"] = s; line(f"headline quote exact | {r}", s)
 P("\n# outcome by strongest baseline class (full text, non-attack)")
 N["by_base"] = {}
 for b, _ in CC.Counter(F.base).most_common():

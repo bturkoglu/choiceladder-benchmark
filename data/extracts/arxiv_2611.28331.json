@@ -1,0 +1,145 @@
+{
+ "key": "arxiv_2611.28331",
+ "title": "Decision models for UAVBench and the viability of edge deployment",
+ "authors": [
+  "Matthew Michelson",
+  "Goran Muric",
+  "Adrien Bibal",
+  "Steven Minton"
+ ],
+ "date": "2026-11-20",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "GLiDE 0.4B",
+   "access": "open_weights",
+   "params": "0.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GLiDE 0.8B",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "H2O Lightning 4B",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "UAV mission decisions / robotics edge deployment",
+ "tasks_benchmarks": [
+  "UAVBench validated 2,000-question seven-option multiple-choice subset",
+  "Mac vs Qualcomm RB3 Gen 2 matched transfer (accuracy, answer agreement, latency)",
+  "H2O 100-question Mac vs RB3 diagnostic panel",
+  "edge export/conversion attempts for all four decision models"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the 2,000 UAVBench questions run on a Mac, H2O Lightning 4B scored 77.65%, and three of four decision models beat the best generative configuration (Gemma 3n E4B 4-bit, 70.20%).",
+  "page": "1",
+  "quote": "A structured decision model, H2O Lightning 4B, achieved the highest accuracy we observed, scoring 77.65% on the Mac."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Three of the four open-weight decision models beat the best generative configuration with no task-specific training.",
+   "page": "8",
+   "quote": "The other three decision models all beat the best generative configuration, Gemma 3n E4B in MLX 4-bit, which scores 70.20%."
+  },
+  {
+   "claim": "Conservative unpaired 95% intervals put H2O and Liquid d1 clearly ahead of Gemma; GLiDE 0.8B is only slightly ahead.",
+   "page": "9",
+   "quote": "For H2O, the range was 4.74 to 10.16 points, and for Liquid d1 it was 1.79 to 7.31 points, so both are clearly ahead of Gemma."
+  },
+  {
+   "claim": "The authors note that comparing complete packages does not show that the decision-model design itself is better.",
+   "page": "11",
+   "quote": "it does not explicitly show that the decision-model design is better in itself."
+  },
+  {
+   "claim": "Mac accuracy preserved the ranking of two generative models on the RB3 board, supporting local screening.",
+   "page": "13",
+   "quote": "LFM2 was far ahead of Qwen2.5 1.5B on the Mac, and it stayed far ahead on the RB3."
+  },
+  {
+   "claim": "H2O's option probabilities drifted between Mac and RB3 even though accuracy matched on the 100-question panel.",
+   "page": "14",
+   "quote": "We found that the probabilities for at least one option differed by more than 0.01 between the platforms on 32 of the 100 questions."
+  },
+  {
+   "claim": "Only one of the four decision models could be run on the edge board, and only with workarounds.",
+   "page": "15",
+   "quote": "Of our four decision models, three never answered a single question on the board, and the fourth, H2O, needed several workarounds to do so."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Generative and decision models differ in prompts, precision, runtimes and timing scope, so model design is not isolated.",
+   "page": "18",
+   "quote": "So none of our comparisons isolates the effect of model design or model size."
+  },
+  {
+   "text": "Calibration of decision-model probabilities was not measured.",
+   "page": "18",
+   "quote": "Finally, we have not yet measured calibration."
+  },
+  {
+   "text": "Edge results for H2O rest on a small exploratory panel.",
+   "page": "18",
+   "quote": "Our H2O results come from an exploratory panel of only 100 questions."
+  }
+ ],
+ "failure_modes_found": [
+  "cross-platform answer changes from numerical differences (LFM2 changed 224 of 1,999 answers)",
+  "probability drift after conversion (H2O max difference 0.1718)",
+  "unsupported operator in export (GLiDE 0.8B triangular solve)",
+  "graph finalization failure on edge GPU runtime (GLiDE 0.4B)",
+  "conversion fails probability tolerance (Liquid d1, max 0.00207 vs 0.001)",
+  "single-allocation GPU memory limit of 256 MiB (H2O embeddings forced to CPU)",
+  "NaN logits from a bad 4-bit conversion (Gemma)",
+  "large quantization accuracy loss in some generative models",
+  "format non-compliance of very small generative models"
+ ],
+ "notes_for_review": "Independent (non-vendor) evaluation of four open-weight decision models on a public seven-option UAV benchmark, compared against 20 generative configurations scored with a strict single-letter rule; decision models lead, with confidence intervals for the main gaps. The comparison is package-level (different precisions, prompts, runtimes, timing scopes) and generative models were not read via label log-probabilities, so the interface advantage is not separated from model quality, which the authors say themselves. The main new evidence is on deployment: decision-model probabilities do not transfer exactly across hardware and three of four models could not be ported to the Qualcomm board. Single full runs, no calibration or option-order tests, no code release stated."
+}

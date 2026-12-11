@@ -1,0 +1,128 @@
+{
+ "key": "zenodo_23723273",
+ "title": "基于知识库锚定的异构模型调度与闲时蒸馏（TMAR-ID）：一种面向纯内网环境的高稳定自进化架构",
+ "authors": [
+  "张澄 (Cheng Zhang)"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (standalone, TypeSafe AI; described as an option, not run)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev-as-Branch (own low-rank discriminator head on the apprentice model B)",
+   "access": "own",
+   "params": "about 0.13-0.15M added parameters on the backbone; backbone size unclear",
+   "base_model": "Qwen2.5 series (size unclear)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "score"
+ ],
+ "domain": "model routing in air-gapped enterprise deployment (funeral-service administration example)",
+ "tasks_benchmarks": [
+  "simulated professional core set (500)",
+  "simulated general new-knowledge set (500)",
+  "simulated boundary set (200)",
+  "simulated gold test set (100)",
+  "simulated human arbitration set (100)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In a simulated (not measured) ablation, the two-layer router reaches 97.6% routing accuracy with a 2.1% misrouting rate, compared with 95.1% for the discriminator head alone and 96.0% for KAM retrieval alone.",
+  "page": "7",
+  "quote": "双层 Decision 路由 97.6% 2.1%"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The default router is a Jev-as-Branch head that reuses the backbone hidden states to output domain and capability probabilities.",
+   "page": "3",
+   "quote": "复用主干隐状态输出领域、 能力双路概率"
+  },
+  {
+   "claim": "The paper describes standalone Jev as a closed, complete model whose parameter count is not disclosed.",
+   "page": "3",
+   "quote": "该方案为完整独立模型，闭源，参数量未公开"
+  },
+  {
+   "claim": "The low-rank discriminator head adds about 0.13M parameters, excluding biases.",
+   "page": "3",
+   "quote": "低秩适配器总新增参数约 0.13 M（不含偏置）"
+  },
+  {
+   "claim": "When routing, model B outputs only a structured decision (route, confidence, evidence), which keeps online latency low.",
+   "page": "2",
+   "quote": "模型 B 路由时仅输出结构化决策（route、confidence、evidence）"
+  },
+  {
+   "claim": "The authors expect that RLCD calibration will not beat standard cross-entropy when annotator disagreement is high, so the system falls back to temperature scaling.",
+   "page": "5",
+   "quote": "当标注人员分歧（aleatoric 不确定性）较大时，RLCD 优化效果不会优于标准交叉熵，"
+  },
+  {
+   "claim": "To avoid model collapse, self-evolution must be anchored on the local knowledge base and human-arbitrated samples.",
+   "page": "1",
+   "quote": "自进化系统必须以本地知识库、人工仲裁样本作为锚点"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All experimental numbers are simulated estimates; a physical PoC is planned.",
+   "page": "8",
+   "quote": "全部实验指标为模拟估算；后续计划在 2027 年 Q1 前完成基于 RTX 4090×2 的 PoC 验证。"
+  },
+  {
+   "text": "Model B shares one backbone for routing and answering, so the two objectives may produce conflicting gradients.",
+   "page": "8",
+   "quote": "多任务梯度冲突：模型 B 共享 Backbone 同时优化路由与回答，梯度方向可能冲突。"
+  },
+  {
+   "text": "All thresholds are engineering guesses, and no confidence intervals are reported.",
+   "page": "9",
+   "quote": "所有阈值均为工程经验值，未报告置信区间。"
+  }
+ ],
+ "failure_modes_found": [
+  "none measured; all results are simulated",
+  "hypothesised: gradient conflict between the routing and answering objectives",
+  "hypothesised: cross-generation mismatch (Qwen3-8B teacher vs Qwen2.5 students)",
+  "simulated: diversity loss exceeds target after generation 3 under some data mixes or loss weights"
+ ],
+ "notes_for_review": "This is a design proposal for an air-gapped routing and idle-time distillation system. It uses a Jev-inspired decision head as the router; every number (accuracy, latency, memory, RTO, arbitration cost) is simulated or a design value, and Jev itself was never run. It provides no evidence on decision-model performance and should at most be cited as an example of decision-model ideas being taken up in system designs. Odd points: reference [5] gives an access date of 15 January 2027, which is later than today's date (2026-12-01). The paper also traces Jev's RLCD calibration to Yang et al. 2023, but that RLCD is a different method (Reinforcement Learning from Contrastive Distillation for alignment), which looks like a misattribution."
+}

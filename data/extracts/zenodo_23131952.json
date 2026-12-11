@@ -1,0 +1,85 @@
+{
+ "key": "zenodo_23131952",
+ "title": "SpeciEval: Evaluating LLM attitudes towards animals",
+ "authors": [],
+ "date": "2026-10-04",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Perplexity Decider v1 27B",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.1 27B",
+   "access": "closed_api",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "animal ethics / LLM attitudes towards animals",
+ "tasks_benchmarks": [
+  "SpeciEval"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This release changes how decision models are scored (mode of the answer distribution instead of its expected value) and re-runs them; no numeric results are given in the text.",
+  "page": "abstract",
+  "quote": "Decision models are now scored on the mode of their answer distribution rather than its expected value, and were re-run so their logged answers match."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Decision models in SpeciEval are scored on the mode of their answer distribution rather than its expected value, and were re-run so logged answers match.",
+   "page": "abstract",
+   "quote": "Decision models are now scored on the mode of their answer distribution rather than its expected value, and were re-run so their logged answers match."
+  },
+  {
+   "claim": "Perplexity Decider v1 27B and v1.1 27B were removed from the leaderboard because OpenRouter no longer serves them.",
+   "page": "abstract",
+   "quote": "Perplexity Decider v1 27B and v1.1 27B are no longer served by OpenRouter and have left the leaderboard."
+  },
+  {
+   "claim": "The evaluation runs are released on Hugging Face.",
+   "page": "abstract",
+   "quote": "The runs are on Hugging Face at drwahl/specieval (tag v1.1)."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "model availability: decision models withdrawn from the API provider and dropped from the leaderboard"
+ ],
+ "notes_for_review": "This is a Zenodo software release note for an LLM attitudes-towards-animals benchmark, not a study of decision models as such; it only records a scoring change for decision models (mode vs expected value of the answer distribution) and the removal of two Perplexity Decider models. No results, baselines, or metrics are given in the text. Access type is recorded as closed_api only because the models were served through OpenRouter; whether weights are open is not stated. Useful mainly as evidence that decision-model scoring choices (mode vs expectation) matter to benchmark maintainers and that API-served decision models can disappear, which hurts reproducibility."
+}

@@ -1,0 +1,115 @@
+{
+ "key": "arxiv_2611.41318",
+ "title": "ForensicJev: Adapting Jev-style decision models for image forgery detection and source attribution",
+ "authors": [
+  "Yaqi Li",
+  "Yabin Wang",
+  "Xiaopeng Hong"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "StartLux-Decision-v1-4B (pretrained, native answer-scoring interface)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "ForensicJev (own adaptation of StartLux-Decision-v1-4B)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "StartLux-Decision-v1-4B"
+  },
+  {
+   "name": "ForensicJev (Lang-LoRA) ablation",
+   "access": "own",
+   "params": "4B",
+   "base_model": "StartLux-Decision-v1-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "image forensics (forgery detection and generator/source attribution)",
+ "tasks_benchmarks": [
+  "own benchmark: real vs fake image detection (41,650/5,376/10,702 train/val/test images, balanced)",
+  "own benchmark: 85-way source attribution on fake images"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "LoRA-adapted StartLux-Decision-v1-4B reaches 97.39% detection AP (90.31% accuracy) and 62.32% accuracy on 85-way source attribution on the authors' own benchmark.",
+  "page": "1",
+  "quote": "achieving the highest detection average precision of 97.39% and the highest 85-way source attribution accuracy of 62.32%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Forgery detection is cast as a binary choice and source attribution as a variable-length multiple choice over numbered candidates.",
+   "page": "1",
+   "quote": "casting forgery detection as binary choice and source attribution as variable-length multiple choice."
+  },
+  {
+   "claim": "One backbone and one classification head serve both tasks.",
+   "page": "1",
+   "quote": "Under this unified formulation, the backbone parameters and classification head are shared across both tasks."
+  },
+  {
+   "claim": "Candidate lists are shuffled during training to counter position bias.",
+   "page": "1",
+   "quote": "we design a candidate shuffling mechanism during training"
+  },
+  {
+   "claim": "Fine-tuning raises detection accuracy by more than 32 points over the pretrained StartLux decision model, to 90.31%, with AP 97.39%.",
+   "page": "3",
+   "quote": "over 32 percentage points to 90.31% and achieves the highest AP"
+  },
+  {
+   "claim": "On source attribution the model has the highest accuracy (62.32%), while its macro-F1 (59.58%) is slightly below DINOv3 (59.89%).",
+   "page": "3",
+   "quote": "achieving the highest accuracy at 62.32% and 59.58% macro-F1, closely matching DINOv3 at 59.89%, while surpassing SigLIP2"
+  },
+  {
+   "claim": "Adding visual LoRA and the auxiliary visual branch to language-only LoRA raises attribution accuracy by 11.32 points.",
+   "page": "3",
+   "quote": "accuracy by 11.32 percentage points and macro-F1 by 12.39"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "pretrained decision model is near chance on forgery detection without adaptation (58.04% accuracy)",
+  "language-only LoRA adaptation is weak on source attribution (51.00% accuracy, below all conventional backbones)",
+  "position bias is addressed by training-time shuffling but evaluation uses canonical ordering only, so robustness to option order is not tested"
+ ],
+ "notes_for_review": "Short 4-page arXiv preprint that adapts an open 4B decision model with LoRA, a position-indexed N-slot classifier head, and an auxiliary visual branch to image forensics; all baselines are vision classifiers, with no generative or log-prob LLM comparison. Margins over the strongest baseline (DINOv3 with LoRA) are small and go both ways: DINOv3 is slightly ahead on detection accuracy (90.55 vs 90.31), fake-F1 (90.46 vs 89.93) and attribution macro-F1 (59.89 vs 59.58), while ForensicJev leads on AP (97.39 vs 97.33) and attribution accuracy (62.32 vs 61.00). Results come from a single, self-built benchmark with no seeds, variance or significance tests, so the 'highest' claims are within plausible noise. No code or data release is mentioned, and the attribution gain depends mainly on the added visual branch rather than the decision-model interface itself."
+}

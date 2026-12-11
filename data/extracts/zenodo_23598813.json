@@ -1,0 +1,91 @@
+{
+ "key": "zenodo_23598813",
+ "title": "shad0w: certified microsecond decisions compiled from the model you already run (v0.4.0)",
+ "authors": [
+  "unclear"
+ ],
+ "date": "2026-10-21",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "shad0w (own hashed-table decision layer learned from an LLM's logged answers)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Decision Bench"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The tool serves only those decisions for which a Learn-then-Test certificate bounds disagreement with the source LLM (default 5% at 90% confidence) and sends the rest to the LLM; no measured results are reported in the record.",
+  "page": "abstract",
+  "quote": "A Learn-then-Test certificate bounds disagreement with the LLM (5% by default, at 90% confidence); everything else still goes to the LLM."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The tool learns an LLM's fixed-choice decisions from its logged answers.",
+   "page": "abstract",
+   "quote": "learns the fixed-choice decisions an LLM makes (intents, routing, moderation, prompt-injection checks, image categories) from its logged answers"
+  },
+  {
+   "claim": "Certified decisions are served from a small hashed table in microseconds on a CPU.",
+   "page": "abstract",
+   "quote": "serves the ones it is certified on from a small hashed table in microseconds on a CPU"
+  },
+  {
+   "claim": "A Learn-then-Test certificate bounds disagreement with the LLM, and uncertified inputs fall back to the LLM.",
+   "page": "abstract",
+   "quote": "A Learn-then-Test certificate bounds disagreement with the LLM (5% by default, at 90% confidence); everything else still goes to the LLM."
+  },
+  {
+   "claim": "The release includes a zero-code proxy for OpenAI-compatible APIs.",
+   "page": "abstract",
+   "quote": "a zero-code proxy for OpenAI-compatible APIs (chat completions, the OpenAI Decisions API and System One)"
+  },
+  {
+   "claim": "The release ships a benchmark harness with all saved predictions and a test suite.",
+   "page": "abstract",
+   "quote": "the Decision Bench harness with every saved prediction, and the test suite"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Software release (v0.4.0) of a selective distillation layer that caches an LLM's repeated fixed-choice decisions in a hashed table and certifies agreement with the LLM via Learn-then-Test; the guarantee is about agreement with the teacher LLM, not correctness against ground truth. The record gives no measured accuracy, coverage, or latency numbers, so evidence here is descriptive only. The companion paper is cited as Chauhan, 2026 (individual record author not stated) and should be extracted separately for results. The record mentions an 'OpenAI Decisions API' and 'System One' as proxy targets.",
+ "evidence_level": "abstract_only"
+}

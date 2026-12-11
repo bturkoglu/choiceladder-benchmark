@@ -1,0 +1,148 @@
+{
+ "key": "arxiv_2611.38951",
+ "title": "Decision Models for Financial NLP: A Benchmark of Jev and OpenAI's Decisions API",
+ "authors": [
+  "Xingyuan Liu",
+  "Allen H. Huang",
+  "Yi Yang"
+ ],
+ "date": "2026-11-28",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, Choice output format)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna via OpenAI Decisions API (gpt-6-luna, POST /v1/decisions)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "FinMTEB: Financial PhraseBank",
+  "FinSent",
+  "SemEval-17 Task 5 headlines",
+  "FiQA-ABSA",
+  "FLS",
+  "ESG",
+  "FOMC hawkish/dovish",
+  "FinancialFraud",
+  "FinNSP (zh)",
+  "FinChinaSentiment (zh)",
+  "FinFE (zh)",
+  "OpenFinData (zh)",
+  "Weibo21 (zh)",
+  "HeadlineAC",
+  "HeadlinePDD",
+  "HeadlinePDU",
+  "AFQMC (zh)",
+  "FinCall-Surprise",
+  "StockNet",
+  "CIKM18",
+  "BigData22"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot Jev or GPT-6 Luna had the highest accuracy on 12 of 13 single-text financial classification tasks against few-shot embedding probes, but trailed task-specific FinBERT checkpoints by 5.2 to 14.2 accuracy points on FinSent, FLS and ESG.",
+  "page": "5",
+  "quote": "curacy on 12 of 13 single-text classification tasks,"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Task-specific fine-tuned FinBERT checkpoints beat both decision models on all three tasks they were trained for.",
+   "page": "5",
+   "quote": "with accuracy gaps ranging from 5.2 to"
+  },
+  {
+   "claim": "FinancialFraud is the one single-text task where the best embedding classifier (0.77) beats both decision models (0.65).",
+   "page": "5",
+   "quote": "achieves 0.77 accuracy, compared with 0.65 for"
+  },
+  {
+   "claim": "On text-pair matching, decision models lead on HeadlineAC and AFQMC but fall behind embedding similarity on HeadlinePDD and HeadlinePDU.",
+   "page": "5",
+   "quote": "Performance is mixed on text-pair classification."
+  },
+  {
+   "claim": "On FinCall-Surprise earnings-surprise prediction, AUROC is about 0.56 for both decision models, comparable to a FinBERT sentiment baseline (0.561).",
+   "page": "5",
+   "quote": "AUROCs of 0.563 and 0.564, respectively,"
+  },
+  {
+   "claim": "On three tweet-based stock-movement datasets both decision models are near chance.",
+   "page": "5",
+   "quote": "models achieve AUROCs between 0.49 and 0.53,"
+  },
+  {
+   "claim": "API cost is about two to five cents per 1,000 sentence-level decisions, with median latency under one second per sequential request.",
+   "page": "5",
+   "quote": "ments, this translates to $0.021–0.033 per 1,000"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Public benchmarks may have been seen in pretraining (contamination), and outcome prediction risks look-ahead bias.",
+   "page": "7",
+   "quote": "about data contamination (Sainz et al., 2023)."
+  },
+  {
+   "text": "Only one zero-shot prompt per task was used; results may be prompt-sensitive.",
+   "page": "7",
+   "quote": "single zero-shot prompt per task, and performance"
+  },
+  {
+   "text": "Both decision models are proprietary and may change with updates.",
+   "page": "7",
+   "quote": "decision models are proprietary, and their"
+  }
+ ],
+ "failure_modes_found": [
+  "weak separation of closely related categories (Non-specific FLS recall 0.65 Jev / 0.53 GPT-6 Luna vs 0.91 fine-tuned; lower Social/Governance recall)",
+  "near-chance stock-movement prediction",
+  "earnings-surprise accuracy (0.67/0.62) below the majority-class baseline (0.85)",
+  "skewed 'up' prediction share for GPT-6 Luna on stock movement (0.73-0.83)",
+  "lower accuracy on long truncated fraud filings",
+  "advantage on single-text classification does not carry over to text-pair matching"
+ ],
+ "notes_for_review": "An independent zero-shot benchmark of two closed decision-model APIs on 21 public financial tasks, with fine-tuned encoder, embedding-probe, majority, FinBERT-sentiment and reported generative-LLM baselines. Evidence is single-run, single-prompt, accuracy/AP/MCC/AUROC only, with no calibration analysis despite probabilistic outputs; embedding and generative-LLM numbers are copied from other papers under different settings, and the only significance statement is a one-line note that FinCall-Surprise AUROCs do not differ. Co-author Yi Yang built FinBERT and FinMTEB, the main baselines, though no author is affiliated with TypeSafe or OpenAI. Prompts are given in full in the appendix, but no code or prediction release is mentioned."
+}

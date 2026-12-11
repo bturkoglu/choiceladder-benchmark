@@ -25,7 +25,7 @@ bw, iw = up(pct(R["builder"], "better")), up(pct(R["independent"], "better"))
 
 def bar():
     """One stacked bar for the overall outcome of the comparisons."""
-    x0, w, y, out = 10.74, 4.06, 7.92, []; x = x0
+    x0, w, y, out = 10.74, 4.06, 7.47, []; x = x0
     for k, col, tc in [("better", "cBlue", "white"), ("mixed", "cGreyM", "cInk"), ("tied", "cGreyD", "cInk"), ("worse", "cOrange", "white")]:
         ww = w * pct(O, k) / 100
         out.append(rf"\fill[{col}] ({x:.3f},{y - 0.16:.2f}) rectangle ({x + ww - 0.025:.3f},{y + 0.16:.2f});")
@@ -34,10 +34,10 @@ def bar():
     lx = x0
     for k, col, adv in [("better", "cBlue", 1.05), ("mixed", "cGreyM", 0.98), ("tied", "cGreyD", 1.22), ("worse", "cOrange", 0)]:
         lab = k if k != "tied" else f"tied ({up(pct(O, k), 1)})"
-        out.append(rf"\fill[{col}] ({lx:.2f},7.43) rectangle ({lx + 0.16:.2f},7.57); \node[mut,anchor=west] at ({lx + 0.22:.2f},7.50) {{{lab}}};"); lx += adv
+        out.append(rf"\fill[{col}] ({lx:.2f},6.98) rectangle ({lx + 0.16:.2f},7.12); \node[mut,anchor=west] at ({lx + 0.22:.2f},7.05) {{{lab}}};"); lx += adv
     return "\n".join(out)
 
-TILES = [("cBlue", "cBlueD", "4 of 5 models", r"beat their declared comparator by \mbox{6–14} points"),
+TILES = [("cBlue", "cBlueD", "4 of 5 models", r"beat their comparator by \mbox{6–14} points"),
          ("cOrange", "cOrangeD", "no clear gain", "over a same-size chat model writing text (2B, 4B)"),
          ("cBlue", "cBlueD", "3–13× faster", "calls, and one probability per option"),
          ("cAqua", "cAquaD", rf"{up(sup, 1)}\% vs {up(best, 1)}\%", "with labelled data, a fine-tuned classifier is best"),
@@ -60,50 +60,46 @@ TEX = r"""% Fig. overview (graphical abstract): written by fig_overview.py, do n
 \newcommand{\dotc}[2]{\fill[#2] #1 circle (0.062);}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\useasboundingbox (0,0.24) rectangle (18.19,9.05);
+\useasboundingbox (0,0.24) rectangle (18.19,8.60);
 
 % ---------------- lanes ----------------
-\fill[lane,cGreyL] (2.88,6.10) rectangle (15.02,9.00);
+\fill[lane,cGreyL] (2.88,6.10) rectangle (15.02,8.55);
 \fill[lane,cBlueL] (2.88,0.29) rectangle (15.02,5.90);
-\badge{(3.26,8.67)}{cInk}{A}
-\node[plab] at (3.56,8.67) {Evidence audit};
-\node[mut,anchor=west,font=\fs{6.8}] at (5.78,8.66) {what do the published studies report?};
+\badge{(3.26,8.22)}{cInk}{A}
+\node[plab] at (3.56,8.22) {Evidence audit};
+\node[mut,anchor=west,font=\fs{6.8}] at (5.78,8.21) {what do the published studies report?};
 \badge{(3.26,5.57)}{cBlue}{B}
 \node[plab,text=cBlueD] at (3.56,5.57) {ChoiceLadder};
-\node[mut,anchor=west,text=cBlueD,font=\fs{6.8}] at (5.92,5.56) {benchmark: one protocol, fixed in advance, on the same items};
+\node[mut,anchor=west,text=cBlueD,font=\fs{6.8}] at (5.92,5.56) {benchmark: every model answers the same items};
 
 % ---------------- question ----------------
 \shadow{(0.06,3.50)}{(2.50,5.62)}
 \draw[card,draw=cInk,fill=cInk] (0.06,3.50) rectangle (2.50,5.62);
 \node[font=\fs{6.5}\bfseries,text=cGreyM,inner sep=0pt,anchor=west] at (0.24,5.31) {THE QUESTION};
 \node[font=\fs{7.2}\bfseries,text=white,inner sep=0pt,anchor=north west,align=left] at (0.24,5.05)
-  {Do LLM decision\\models beat the\\generative LLMs\\they replace?};
+  {Do typed decision\\models beat the\\generative LLMs\\they replace?};
 \draw[flow,-] (2.50,4.56) -- (2.68,4.56);
-\draw[flow,rounded corners=3pt] (2.68,4.56) |- (3.05,7.63);
+\draw[flow,rounded corners=3pt] (2.68,4.56) |- (3.05,7.18);
 \draw[flowb,rounded corners=3pt] (2.68,4.56) |- (3.05,4.06);
 \fill[cLine] (2.68,4.56) circle (0.045);
 
 % ---------------- arm A: flow ----------------
-\foreach \x/\num/\lab/\sub in {3.08/{@CAND@}/records found/{arXiv and OpenAlex,\\up to 30 Nov 2026},
-                               5.56/{@STUD@}/studies kept/{@FULL@ read in full,\\@ABS@ abstract only},
+\foreach \x/\num/\lab/\sub in {3.08/{@CAND@}/records found/{arXiv and OpenAlex\\up to 30 Nov 2026},
+                               5.56/{@STUD@}/studies included/{that build, use or\\test these models},
                                8.04/{@COMP@}/comparisons/{with each study's\\strongest baseline}}{
-  \shadow{(\x,6.84)}{(\x+2.20,8.42)}
-  \draw[card] (\x,6.84) rectangle (\x+2.20,8.42);
-  \node[font=\fs{13}\bfseries,text=cInk,inner sep=0pt,anchor=west] at (\x+0.16,8.07) {\num};
-  \node[font=\fs{7}\bfseries,text=cInk,inner sep=0pt,anchor=west] at (\x+0.16,7.67) {\lab};
-  \node[mut,anchor=north west,align=left] at (\x+0.16,7.49) {\sub};
+  \shadow{(\x,6.39)}{(\x+2.20,7.97)}
+  \draw[card] (\x,6.39) rectangle (\x+2.20,7.97);
+  \node[font=\fs{13}\bfseries,text=cInk,inner sep=0pt,anchor=west] at (\x+0.16,7.62) {\num};
+  \node[font=\fs{7}\bfseries,text=cInk,inner sep=0pt,anchor=west] at (\x+0.16,7.22) {\lab};
+  \node[mut,anchor=north west,align=left] at (\x+0.16,7.04) {\sub};
 }
-\draw[flow] (5.28,7.63) -- (5.53,7.63);
-\draw[flow] (7.76,7.63) -- (8.01,7.63);
-\draw[flow] (10.24,7.63) -- (10.62,7.63);
-\foreach \x/\t in {3.14/{labels backed by verbatim quotes},7.02/{two LLM coders},9.16/{human check (\textit{n} = 99)}}{
-  \draw[cAquaD,line width=0.85pt] (\x,6.47) -- (\x+0.055,6.415) -- (\x+0.15,6.53);
-  \node[mut,anchor=west] at (\x+0.24,6.46) {\t};
-}
+\draw[flow] (5.28,7.18) -- (5.53,7.18);
+\draw[flow] (7.76,7.18) -- (8.01,7.18);
+\draw[flow] (10.24,7.18) -- (10.62,7.18);
 % overall outcome
-\node[txt,anchor=west,font=\fs{6.8}] at (10.74,8.36) {In these comparisons the decision model was};
+\node[txt,anchor=west,font=\fs{6.8}] at (10.74,7.91) {In these comparisons the decision model was};
 @BAR@
-\node[txt,anchor=north west,font=\fs{6.8},align=left] at (10.74,7.20) {builders report wins more often than\\independent authors (\textbf{@BW@\% vs @IW@\%})};
+\node[txt,anchor=north west,font=\fs{6.8},align=left] at (10.74,6.75) {builders report wins more often than\\independent authors (\textbf{@BW@\% vs @IW@\%})};
 
 % ---------------- arm B: models x datasets -> measures ----------------
 \shadow{(3.08,2.74)}{(7.76,5.30)}
@@ -113,7 +109,7 @@ TEX = r"""% Fig. overview (graphical abstract): written by fig_overview.py, do n
 \node[txt,anchor=west,font=\fs{6.8}\bfseries] at (3.47,4.74) {5 open decision models};
 \node[mut,anchor=north west,align=left] at (3.47,4.61) {Kev-0.8B, Kev-4B, Decider-2B,\\Laya, Beveridge-Large-C};
 \dotc{(3.32,3.86)}{cGreyD}
-\node[txt,anchor=west,font=\fs{6.8}\bfseries] at (3.47,3.86) {declared comparators};
+\node[txt,anchor=west,font=\fs{6.8}\bfseries] at (3.47,3.86) {comparators};
 \node[mut,anchor=west] at (3.47,3.60) {option scoring, text generation, NLI};
 \dotc{(3.32,3.25)}{cInk}
 \node[txt,anchor=west,font=\fs{6.8}\bfseries] (hs) at (3.47,3.25) {3 hosted services};
@@ -171,7 +167,7 @@ TEX = r"""% Fig. overview (graphical abstract): written by fig_overview.py, do n
 \draw[cInk,line width=0.6pt] (15.80,3.62) ellipse (0.24 and 0.085); \draw[cInk,line width=0.6pt] (15.56,3.42) arc (180:360:0.24 and 0.085);
 \node[txt,anchor=west,font=\fs{7}\bfseries] at (16.20,3.44) {Open release};
 \node[mut,anchor=north west,align=left,text width=2.45cm] at (15.54,3.06) {\raggedright corpus, protocol, code, raw predictions};
-\draw[flow,rounded corners=3pt] (15.02,7.63) -- (15.19,7.63) |- (15.33,5.40);
+\draw[flow,rounded corners=3pt] (15.02,7.18) -- (15.19,7.18) |- (15.33,5.40);
 \draw[flowb,rounded corners=3pt] (15.02,4.06) -- (15.33,4.06);
 \end{tikzpicture}
 \end{document}

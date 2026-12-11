@@ -1,0 +1,25 @@
+{
+ "key": "arxiv_2611.15572",
+ "domain_cat": "language_nlp",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [
+  "CLINC150",
+  "SST-5",
+  "AG News",
+  "Yelp",
+  "Emotion",
+  "Banking77"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "other"
+}

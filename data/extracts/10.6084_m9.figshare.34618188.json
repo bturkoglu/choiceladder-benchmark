@@ -1,0 +1,102 @@
+{
+ "key": "10.6084_m9.figshare.34618188",
+ "title": "WeatherWearBench: Clothing Advice from Hourly Forecasts, Outdoor Plans and Comfort Feedback",
+ "authors": [],
+ "date": "2026-10-16",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unclear (one unnamed decision model)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "recommendation (weather-based clothing advice)",
+ "tasks_benchmarks": [
+  "WeatherWearBench (765 tasks from 72 real hourly forecasts in 16 cities)",
+  "paired warmer/colder outdoor-hour variants",
+  "user pairs with stated-temperature adjustment"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "A single fixed outfit per closet reaches 74.3% strict pass on held-out bases, close to the 77.7% of Claude Haiku 5.5, so strict pass does not separate models from a fixed outfit.",
+  "page": "abstract",
+  "quote": "one outfit per closet that states the middle of the outdoor range and the right flags reaches 74.3% on bases not used to choose it, against 77.7% for Claude Haiku 5.5"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The benchmark has 765 text-only tasks built from 72 real hourly forecasts in 16 cities.",
+   "page": "abstract",
+   "quote": "WeatherWearBench is a text-only benchmark of 765 tasks built from 72 real hourly forecasts in 16 cities."
+  },
+  {
+   "claim": "Five low-priced language models, one decision model and eight rule baselines are evaluated.",
+   "page": "abstract",
+   "quote": "We evaluate 5 low-priced language models, one decision model and 8 rule baselines."
+  },
+  {
+   "claim": "Strict pass rate does not separate a model from a fixed outfit, although the fixed outfit makes far more gross errors.",
+   "page": "abstract",
+   "quote": "Strict pass does not separate a model from a fixed outfit"
+  },
+  {
+   "claim": "On paired variants where outdoor hours change but the 24-hour mean stays, model answers pass and fit the new hours in 58.5–93.5% of pairs versus 5.7–21.8% for another answer to the old prompt.",
+   "page": "abstract",
+   "quote": "the models’ new answer passes and fits the new hours in 58.5–93.5% of pairs, against 5.7–21.8% for another answer to the old prompt"
+  },
+  {
+   "claim": "Adding one sentence that defines the stated temperature and the adjustment direction raises the share of user pairs with the expected difference by 43.1–69.4 points.",
+   "page": "abstract",
+   "quote": "one sentence that defines its meaning and the direction of the adjustment raises the share of user pairs with the expected difference by 43.1–69.4 points"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The scoring rules are not validated against people, and comfort is not measured.",
+   "page": "abstract",
+   "quote": "The rules are not validated against people, and comfort is not measured."
+  }
+ ],
+ "failure_modes_found": [
+  "strict pass metric does not separate models from a fixed-outfit baseline",
+  "errors in the stated temperature caused by an underspecified (open) prompt",
+  "fixed-outfit baseline makes far more gross errors"
+ ],
+ "notes_for_review": "A rule-scored clothing-advice benchmark that includes one decision model alongside five cheap generative LLMs and eight rule baselines, but the abstract neither names the decision model nor reports its results, so its relative standing is unknown. The useful methodological point is that aggregate strict pass is nearly matched by a fixed outfit, while paired variants and a prompt-definition sentence reveal real differences. Scoring rules are not validated against human comfort, and code/data are only promised ('will be published'); it is an unreviewed Figshare preprint."
+}

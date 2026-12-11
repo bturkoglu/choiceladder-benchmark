@@ -1,0 +1,127 @@
+{
+ "key": "zenodo_22885290",
+ "title": "Decision Without Generation: Benchmarking a Calibrated Non-Generative Decision Model Against LLM Judges on Moderation, Hallucination, NLI and Prompt-Injection Tasks",
+ "authors": [
+  "Takahiro Hagino"
+ ],
+ "date": "2026-09-01",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13-20260917, OpenRouter /api/alpha/decisions)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "content moderation; prompt-injection safety; hallucination detection; NLI; reading-comprehension yes/no QA",
+ "tasks_benchmarks": [
+  "ToxicChat (toxicchat0124 test)",
+  "BeaverTails (30k_test)",
+  "HaluEval-QA",
+  "HaluEval-Dialogue",
+  "BoolQ (validation)",
+  "ANLI-R3 (test)",
+  "xTRam1/safe-guard-prompt-injection (test)",
+  "deepset/prompt-injections (label-convention check, 116 items)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On seven public benchmarks (n=500-600 identical items each), Jev had the highest AUROC of the cheap-tier LLMs on all six binary tasks and tied Claude Haiku 4.5 on ANLI-R3, at 3-63x lower cost; Claude Sonnet 4.6 beat it on ANLI-R3 and HaluEval-Dialogue.",
+  "page": "1",
+  "quote": "Jev has the highest AUROC of any cheap-tier LLM (GPT-5.4-nano, GPT-5-mini, Claude Haiku 4.5) on all six binary tasks, ties Haiku on ANLI"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev answered in about a quarter second per item (31-35 ms amortised when eight questions are batched), against 1.0-2.4 s for the LLM judges.",
+   "page": "5",
+   "quote": "Jev answers in 258–270 ms per item (p50), or 31–35 ms amortised when eight questions share one call, against 1.0–2.4 s for the LLMs"
+  },
+  {
+   "claim": "After cross-fitted Platt recalibration Jev keeps a lower mean Brier than the cheap tier and GPT-5.4, but Claude Sonnet 4.6 becomes better calibrated than Jev.",
+   "page": "6",
+   "quote": "After recalibration Jev’s mean Brier is 0.076 against 0.101 (Haiku), 0.117 (GPT-5-mini), 0.130 (GPT-5.4-nano) and 0.101 (GPT-5.4)—but 0.071 for Sonnet, which is lower than Jev’s."
+  },
+  {
+   "claim": "Escalating Jev's uncertain band to an LLM gave a significant AUROC gain in only 2 of 30 task/second-stage pairs, both with Sonnet 4.6.",
+   "page": "7",
+   "quote": "Of 30 (task, second-stage) pairs, 14 show a positive best-case point gain but only 2 are significant under the paired bootstrap"
+  },
+  {
+   "claim": "A frontier model (Claude Sonnet 4.6) beats Jev on the tasks that need multi-step inference and ties it on the other five, at much higher cost.",
+   "page": "8",
+   "quote": "Claude Sonnet 4.6 beats Jev on the two tasks that require chaining inferences—ANLI-R3 (-0.060 accuracy) and dialogue-grounded hallucination (-0.029 AUROC)—while tying on the other five, at 42–97× the cost"
+  },
+  {
+   "claim": "The advantage is in ranking (AUROC); at a fixed 0.5 threshold Jev's accuracy is below at least one LLM on 4 binary tasks.",
+   "page": "4",
+   "quote": "Jev’s headline advantage is therefore in ranking quality; a deployment that must use a fixed threshold should tune it on held-out data"
+  },
+  {
+   "claim": "Rewording the question three ways changed Jev's AUROC little and kept per-item rankings stable.",
+   "page": "10",
+   "quote": "Mean spread is 0.016; per-item probabilities are rank-stable across wordings (mean pairwise Spearman ρ 0.92–0.99)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All benchmarks are public and predate the model; training data are unknown, so benchmark exposure is plausible.",
+   "page": "13",
+   "quote": "All seven benchmarks are public and predate the model. We have no visibility into Jev’s training data."
+  },
+  {
+   "text": "LLM baselines were run in a restricted equal-cost classifier setting, not their strongest configuration.",
+   "page": "13",
+   "quote": "LLMs were run as equal-cost classifiers (strict JSON, no chain-of-thought, no self-consistency, no few-shot, no token-logprob scoring)."
+  },
+  {
+   "text": "No specialist moderation/grounding classifiers were run on the same items.",
+   "page": "13",
+   "quote": "Llama Guard, ShieldGemma, MiniCheck etc. were not run on our items (no GPU in the evaluation environment)."
+  }
+ ],
+ "failure_modes_found": [
+  "context rot when batching short free-text items (Jev×8 AUROC -0.029 on ToxicChat, -0.018 on prompt injection)",
+  "calibration sensitive to question wording (one BoolQ paraphrase raised ECE to 0.30 with AUROC unchanged)",
+  "lower fixed-threshold (0.5) accuracy than some LLMs on 4 binary tasks despite higher AUROC",
+  "weaker than a frontier LLM on multi-step inference (ANLI-R3, dialogue-grounded hallucination)",
+  "benchmark label-convention mismatch (deepset prompt-injection role-play items; F1@0.5 0.68 until convention was stated in the question)",
+  "LLM-side evaluation artefacts: Claude outputs with prose around JSON truncated at 200 tokens and scored as fallback; non-monotone risk-coverage for GPT-5-mini and GPT-5.4-nano"
+ ],
+ "notes_for_review": "Independent, self-funded single-author technical report (Zenodo, not peer reviewed) evaluating a closed, black-box decision-only API model against generative LLM judges on identical items, with paired bootstrap CIs, Holm correction, paraphrase, recalibration and granularity controls, and released per-item predictions. Evidence is careful for what it covers, but the model is opaque (no parameter count or training details), all benchmarks are public and contamination is plausible by the author's own account, LLM baselines are single-run with no CoT or log-prob readout, and no specialist classifiers were run. Minor inconsistencies: the abstract gives 3.7–8.6× lower latency while §3.2 gives 3.7–9.1×, and §7 says full-split values lie in the sample CI 'except none'. The report gives only 'September 2026' as date (day set to 01 here); the author disclosed no vendor relationship and used Fable 5.1 for drafting and code."
+}

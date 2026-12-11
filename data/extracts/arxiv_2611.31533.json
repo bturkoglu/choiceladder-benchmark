@@ -1,0 +1,245 @@
+{
+ "key": "arxiv_2611.31533",
+ "title": "JevBench: Metamorphic Coherence Testing for Typed Probabilistic Decision Models",
+ "authors": [
+  "Chen Feng"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Open-Jev-9B",
+   "access": "open_weights",
+   "params": "9.7B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "OpenThai-SystemOne",
+   "access": "open_weights",
+   "params": "0.75B",
+   "base_model": "Qwen3.5-0.8B-Base (Thai continued pre-training)"
+  },
+  {
+   "name": "RSI-Jev v3.0 2B",
+   "access": "open_weights",
+   "params": "2.3B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "JevAny-Gemma-4B (pointer)",
+   "access": "open_weights",
+   "params": "E4B",
+   "base_model": "Gemma-4-E4B-it"
+  },
+  {
+   "name": "JevAny-Qwen-4B (pointer)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Kev-4B",
+   "access": "open_weights",
+   "params": "4.7B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "TinyJev-4B",
+   "access": "open_weights",
+   "params": "4.0B",
+   "base_model": "Qwen3-4B-Base"
+  },
+  {
+   "name": "Bespoke-Nimble-9B",
+   "access": "open_weights",
+   "params": "9.7B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "Jebadiah 9B v2",
+   "access": "open_weights",
+   "params": "9.65B",
+   "base_model": "Qwen3.5-9B"
+  },
+  {
+   "name": "JevAny-Qwen-4B (direct token)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "JevK5 v0.3",
+   "access": "open_weights",
+   "params": "4.2B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "OneJev-4B",
+   "access": "open_weights",
+   "params": "5.2B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "decider-2b v10",
+   "access": "open_weights",
+   "params": "1.9B",
+   "base_model": "Qwen3.5-2B-Base"
+  },
+  {
+   "name": "decider-4b v2.1",
+   "access": "open_weights",
+   "params": "4.2B",
+   "base_model": "Qwen3.5-4B-Base"
+  },
+  {
+   "name": "Laya (english)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya (typed-decisions)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Verdict 1.4",
+   "access": "open_weights",
+   "params": "151M",
+   "base_model": "ModernBERT-base"
+  },
+  {
+   "name": "Von 1.3",
+   "access": "open_weights",
+   "params": "395M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "jevhome-E",
+   "access": "open_weights",
+   "params": "48M",
+   "base_model": "granite-embedding-small-r2"
+  },
+  {
+   "name": "jevhome-ettin-1b",
+   "access": "open_weights",
+   "params": "1.0B",
+   "base_model": "Ettin-encoder-1B"
+  },
+  {
+   "name": "CLM v0.1",
+   "access": "open_weights",
+   "params": "8.2B + 20M",
+   "base_model": "Qwen3-8B (frozen)"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (12 synthetic English business domains: customer support, content moderation, finance, security operations, IT incidents, e-commerce returns, HR recruiting, healthcare administration, legal contracts, logistics, education grading, AI agent logs)",
+ "tasks_benchmarks": [
+  "JevBench-240 (12,000 metamorphic tests, 240 synthetic cases)",
+  "JevBench-mini (1,200-test frozen subset, reported suite)",
+  "accuracy and Brier score on 1,938 questions with rule-based gold answers"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 21 openly released decision models, overall coherence ranges from 56.5 to 83.9, while a uniform reference that ignores the input scores 89.4 at chance accuracy (39.8%).",
+  "page": "1",
+  "quote": "Across 21 openly released models, coherence scores range from 56.5 to 83.9."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "A uniform reference model that ignores its input scores higher on coherence than every evaluated decision model.",
+   "page": "1",
+   "quote": "A uniform reference model ignores the input and scores 89.4 at chance accuracy, exceeding every evaluated model’s coherence score."
+  },
+  {
+   "claim": "Probability-measure (additivity) coherence is the weakest dimension for every model.",
+   "page": "14",
+   "quote": "Probability-measure coherence (MEA) is the lowest dimension of every model, with a mean of 36.8 and no model above 52.5."
+  },
+  {
+   "claim": "When a templated negation fails, the model usually gives the question and its negation yes-probabilities on the same side of one half.",
+   "page": "15",
+   "quote": "In 87% of the 468 failed templated tests, the yes probabilities for the original and negated questions are both above or both below one half."
+  },
+  {
+   "claim": "Batch independence holds for most models; the two exceptions read all questions in one causal sequence or put the whole schema in every prompt.",
+   "page": "2",
+   "quote": "Batch independence holds for 19 of the 21 models."
+  },
+  {
+   "claim": "Among decoder-based models, accuracy varies little while coherence varies much more, so the two measures are not interchangeable.",
+   "page": "18",
+   "quote": "Within the 14 decoders, accuracy lies in a narrow band (82.4–89.2%) while coherence spans 64.2–83.9."
+  },
+  {
+   "claim": "The 1,200-test mini suite closely reproduces the full-suite ranking.",
+   "page": "19",
+   "quote": "the overall scores agree closely: Pearson 0.992, Spearman 0.983, Kendall 0.914."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Cases are synthetic, English, written by one model and verified by another; results may differ on real traffic.",
+   "page": "21",
+   "quote": "The dataset represents synthetic scenarios, so results may differ on real traffic."
+  },
+  {
+   "text": "General-purpose instruction-tuned LLMs were not evaluated, so there is no comparison with generative LLMs.",
+   "page": "21",
+   "quote": "General-purpose instruction-tuned language models are not among them"
+  },
+  {
+   "text": "The test set is public, so models trained on it would not be measured fairly.",
+   "page": "21",
+   "quote": "A model trained on them would no longer be measured fairly;"
+  }
+ ],
+ "failure_modes_found": [
+  "complement/negation violations (question and its negation do not sum to one)",
+  "inconsistency across answer types (yes/no vs Choice/Score marginals, cumulative Score Nouls)",
+  "option-order and option-identifier sensitivity",
+  "binding failures when option descriptions or identifiers are swapped",
+  "independence-of-irrelevant-alternatives violations when the menu changes",
+  "batch dependence (answers depend on companion questions and their order) in two models",
+  "cross-lingual and De Morgan inconsistency",
+  "coherence can be gamed by flattened/uniform outputs"
+ ],
+ "notes_for_review": "First gold-free benchmark that tests whether typed decision models' probabilities obey laws of probability and choice (50 metamorphic relations, frozen requests, one tolerance), applied to 21 open-weight Jev-interface models spanning decoder heads, letter-logit readouts, encoders and embedding heads. Evaluation hygiene is strong: deterministic serving checked, bootstrap and paired-bootstrap intervals, tolerance and weighting sensitivity, a disjoint-sample check, and accuracy plus Brier reported beside coherence. Weaknesses: synthetic English data generated and reviewed by models (gold spot check agreement 85.4%, rewrite bank not human-audited), single author, no generative-LLM or LLM logprob baselines, and some LOG bounds are nearly vacuous on the tests. The finding that a uniform model beats every real model on coherence is stated openly and is the paper's main caution against reading coherence alone."
+}

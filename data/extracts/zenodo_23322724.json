@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_23322724",
+ "title": "Beyond Generation: What a Decision-Native Model Does Well in a Long Task, and What It Needs from Its Harness",
+ "authors": [
+  "Xuanming Cao"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (pinned jev-1.13.0, TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (sequential action selection in an exactly solvable puzzle environment)",
+ "tasks_benchmarks": [
+  "Three-Phase Vault puzzle (65,375 states, 26-move optimum, exact oracle)",
+  "static benchmark of 400 fixed Vault states",
+  "twelve generated environments (plus four development environments)",
+  "two-tier Jev-to-reasoning-model cascades",
+  "latency and throughput benchmark",
+  "Judge, Find and Escalate demonstrations (small, no baselines)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "50 runs per condition (150 for the Study 1 one-hop filter); 100-state subset repeated twice for static consistency",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 400 fixed Vault states Jev chose an oracle-optimal action in 53.0% of states against 28.5-36.3% for three low-cost reasoning models, at a median latency of 0.41 s against 2.3-4.4 s, but under a minimal harness it completed only 22% of full runs against 86% for DeepSeek.",
+  "page": "1",
+  "quote": "On 400 fixed states with identical inputs, Jev chose an optimal action more often than three reasoning models (53.0% against 28.5–36.3%), at a median latency of 0.41 seconds against 2.3–4.4 seconds."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Under the minimal harness Jev completed far fewer Vault runs than DeepSeek and about as many as GLM and Qwen.",
+   "page": "8",
+   "quote": "DeepSeek completed 43 of 50 runs (86%), whereas Jev completed 11 (22%), GLM 16 (32%) and Qwen 13 (26%)."
+  },
+  {
+   "claim": "A harness with a persistent goal and a one-hop option filter raised Jev's completion on the Vault to 94%.",
+   "page": "9",
+   "quote": "Together with the 100 repeat runs, the one-hop filter completed 141 of 150 runs (94.0%; Wilson 95% interval 89.0–96.8%)."
+  },
+  {
+   "claim": "The filter did not improve single decisions; its gain appeared only across the sequence, so static accuracy did not predict end-to-end performance.",
+   "page": "9",
+   "quote": "The filter did not improve individual decisions. On the 400 static benchmark states Jev chose an optimal action in 58.0% of states without the filter and 54.0% with it (exact McNemar p = 0.13; Appendix E)."
+  },
+  {
+   "claim": "Shuffling the option order alone cut Jev's completion with the otherwise unchanged Study 1 harness from 48/50 to 18/50.",
+   "page": "10",
+   "quote": "Presenting the options in a pseudo-random order that depends on the state, as the Study 2 controller does, lowered completion to 18 of 50 with the Study 1 instructions otherwise unchanged."
+  },
+  {
+   "claim": "The drop-action rule that made the filter work on the Vault broke it on the twelve generated environments.",
+   "page": "12",
+   "quote": "When drop actions were removed, as in the Study 1 filter, Jev completed 13.3% of runs on average (16 of 120), against 72.5%, and completion fell in 9 of the 12 environments (sign-flip p = 0.0039)."
+  },
+  {
+   "claim": "Jev's confidence ranked optimal choices well on visited states but not on the hard static benchmark, so confidence thresholds may not transfer across state distributions.",
+   "page": "12",
+   "quote": "Jev’s confidence ranked optimal above non-optimal choices well on the states its runs visited (rank AUC 0.84) and not on the hard static benchmark (0.48; Appendix H)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Main findings come from a single hand-written puzzle, not a real workflow.",
+   "page": "14",
+   "quote": "The single-decision, direction and harness results come from one hand-written puzzle. It is useful because it can be solved exactly, but it is not a real workflow."
+  },
+  {
+   "text": "Harness comparisons across studies are not controlled, so no claim is made about which kind of system completes more runs or costs less.",
+   "page": "14",
+   "quote": "We therefore make no claim about which kind of system completes more runs or costs less per completed task."
+  },
+  {
+   "text": "Jev is a new proprietary model with undisclosed internals; conclusions may be specific to this model, version and API.",
+   "page": "15",
+   "quote": "Jev is recently released and its internals are not public (TypeSafe AI, 2026d,c). Our conclusions may depend on this model, version and API."
+  }
+ ],
+ "failure_modes_found": [
+  "no direction across sequential decisions (undoes own progress; 28% backward steps under minimal harness)",
+  "option-order sensitivity",
+  "instruction-wording sensitivity",
+  "option filter or cycle guard hiding every optimal action",
+  "harness rule (drop actions) not transferring across environments",
+  "confidence ranking not transferring across state distributions",
+  "Choice picks among only-unacceptable options unless an explicit escalation option is offered",
+  "baseline reasoning models: empty/invalid outputs from truncated reasoning and gateway failures"
+ ],
+ "notes_for_review": "Independent (non-vendor) evaluation of Jev 1.13 against three low-cost reasoning models (DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen3.8-Flash) on an exactly solvable puzzle, with step-level oracle scoring, preregistration for Study 2, Holm-corrected exact tests and a full released artifact. Jev wins on single-decision accuracy, latency and cost, but loses on whole-task completion under a minimal harness; a hand-tuned harness reaches 94%, yet the effect collapses under small changes (option order, goal wording, drop actions) and does not transfer to generated environments. Study 3 is largely post hoc, the Study 1 harness was never run with the reasoning models, and the static margin partly reflects a goal-assignment rule that penalized reading (task-goal subset: 75.8% vs 54.9-62.7%). Single author, preprint on Zenodo, no exact publication date in the text (studies run Sep-Oct 2026)."
+}

@@ -1,0 +1,79 @@
+{
+ "key": "10.17605_osf.io_4nrx8",
+ "title": "From BERT to System One: The Evolution of Decision Models — Systematic Review Data",
+ "authors": [],
+ "date": "2026-10-10",
+ "is_decision_model_study": false,
+ "doc_type": "data_or_tool",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The main PRISMA 2020 search identified 1,712 records, kept 1,500 after date filtering and deduplication, assessed 132 full records and included 95.",
+  "page": "abstract",
+  "quote": "1,712 records identified, 1,500 after date filtering and deduplication, 132 full-record assessments, 95 included."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The main search followed PRISMA 2020 and used OpenAlex and Semantic Scholar, searched on 2026-10-02.",
+   "page": "abstract",
+   "quote": "Main PRISMA 2020 search (OpenAlex + Semantic Scholar, searched 2026-10-02)"
+  },
+  {
+   "claim": "The main search included 95 records out of 1,712 identified.",
+   "page": "abstract",
+   "quote": "1,712 records identified, 1,500 after date filtering and deduplication, 132 full-record assessments, 95 included."
+  },
+  {
+   "claim": "A separate evolution supplement covering 2013 to October 2026 screened 382 records under a landmark-scoping rule and included 30.",
+   "page": "abstract",
+   "quote": "Evolution supplement (2013-01-01 to 2026-10-10, searched 2026-10-10): 2,757 records fetched, 2,277 after deduplication, 382 screened under a landmark-scoping rule, 30 included."
+  },
+  {
+   "claim": "The deposit contains corpus files, verbatim query strings, screening decisions, deduplication statistics and the search/screening scripts.",
+   "page": "abstract",
+   "quote": "Contents: corpus CSVs, verbatim query strings (search logs), screening decision JSONs, deduplication statistics, and the search/screening scripts."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Screening was done by a single reviewer, and full-record assessment used abstracts and metadata, not systematically retrieved PDFs.",
+   "page": "abstract",
+   "quote": "Screening was single-reviewer and full-record assessment used abstracts/metadata rather than systematically retrieved PDFs"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a replication-data deposit for another systematic review of decision models, not a study that builds or evaluates a decision model. It is relevant as directly overlapping prior work: its corpus (95 + 30 included records, search dated 2026-10-02/10) should be compared with ours for coverage and positioning. Its own stated weaknesses are single-reviewer screening and abstract/metadata-only full-record assessment. The record lists no authors, so the companion manuscript should be located to identify them.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,121 @@
+{
+ "key": "zenodo_22843212",
+ "title": "Evaluating Jev for Cost-Effective Candidate Verification: An Exploratory Study",
+ "authors": [
+  "Omar Alaaeldein"
+ ],
+ "date": "2026-09-19",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (typesafe/jev-1.13)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "reasoning verification / model-harness gating (logic and ordering puzzles)",
+ "tasks_benchmarks": [
+  "Dense ordering puzzles (generated, 60 four-choice items)",
+  "Sparse ordering puzzles (generated, 60 four-choice items)",
+  "Generated ZebraLogic-style logic grids Logic A (16), Logic B (20), Logic C (5), four-choice",
+  "Official ZebraLogic test set (grid_mode, test split), stratified 200-puzzle sample, open-ended with verification-and-revision"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On generated four-choice puzzles Jev is 5-60 points more accurate than GPT-5.6 Luna with reasoning off and matches high-effort Luna on the two moderate logic sets at about one-fifth to one-sixth of the cost, but on the official ZebraLogic sample showing Luna Jev's judgment does not beat a plain triggered second look.",
+  "page": "1",
+  "quote": "Jev is 5–60 percentage points more accurate than the baseline, and every observed disagreement identifies an incorrect Luna answer."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On sparse ordering with Luna reasoning off, Jev disagreed on 8 of Luna's 9 errors and never disagreed with a correct Luna answer.",
+   "page": "6",
+   "quote": "Jev chooses a different answer on 8 of those questions and never disagrees with a correct Luna answer"
+  },
+  {
+   "claim": "Jev beats no-reasoning Luna at lower cost and ties high-effort Luna on the moderate logic grids at roughly one-fifth to one-sixth of the cost.",
+   "page": "2",
+   "quote": "Jev is cheaper and more accurate than Luna with reasoning disabled, and matches reasoning-enabled Luna on moderate grids at approximately one-fifth to one-sixth of the cost"
+  },
+  {
+   "claim": "On the official ZebraLogic sample, high-effort reasoning raises exact-grid accuracy from 41.0% to 95.0%, accounting for most of the gain.",
+   "page": "8",
+   "quote": "Enabling high-effort reasoning raises exact-grid accuracy from 41.0% to 95.0% and cell accuracy from 67.1% to 97.8%, at 4.6 times the cost."
+  },
+  {
+   "claim": "A revision-only control shows the improvement comes from the triggered second attempt, not from passing Jev's judgment to Luna.",
+   "page": "8",
+   "quote": "The gain on this benchmark therefore comes from the triggered second attempt, not from what Jev tells Luna."
+  },
+  {
+   "claim": "Jev's error flags are precise for a weak reasoner (0.92 precision, 0.93 recall) but imprecise for a strong one (0.085 precision, 0.70 recall).",
+   "page": "9",
+   "quote": "Jev is therefore a high-precision error detector for a weak reasoner and a low-precision, lower-recall detector for a strong one."
+  },
+  {
+   "claim": "Replacing high-effort Luna's answers with Jev's on disagreement lowers sparse-ordering accuracy from 100% to 98.3%.",
+   "page": "7",
+   "quote": "Jev changes one correct answer to an incorrect one; both models are correct on all remaining items."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The perfect-precision disagreement finding rests on very few disagreements per generated dataset.",
+   "page": "13",
+   "quote": "The finding that every top-choice disagreement identifies a Luna error rests on only 3–9 disagreements per generated dataset with reasoning disabled."
+  },
+  {
+   "text": "Answer-position bias in no-reasoning Luna may inflate the accuracy gap; option order was not permuted.",
+   "page": "13",
+   "quote": "Luna with reasoning disabled repeatedly chooses the same answer position on hard items."
+  },
+  {
+   "text": "Multiple-choice items always contain a correct candidate, so behaviour when all candidates are wrong is unknown.",
+   "page": "13",
+   "quote": "The multiple-choice items always include a correct candidate, so we do not know how Jev performs when all supplied answers are wrong"
+  }
+ ],
+ "failure_modes_found": [
+  "shared errors go undetected (both models pick the same wrong option)",
+  "over-flagging of a strong reasoner (precision 0.085 at high effort)",
+  "Jev-informed revision turns correct answers into wrong ones (6 of 119 flagged items without reasoning)",
+  "harmful replacement of correct high-effort answers",
+  "answer-position bias in the generative baseline (Luna), untested for Jev"
+ ],
+ "notes_for_review": "An independent, non-peer-reviewed preprint that tests Jev as a cheap verifier and, unusually, includes a revision-only control showing that Jev's judgment adds nothing over a plain triggered second look on the official ZebraLogic sample. Sample sizes are small (5-60 generated items, 200 official puzzles, single run, no option-order permutation), and the strongest baseline (high-effort Luna) is at ceiling on the multiple-choice sets. No deterministic constraint-checker baseline was measured even though the authors note it would be exact and nearly free. The cited prior public comparison of Jev is sourced through an AI-generated Korean summary of a social-media post."
+}

@@ -1,0 +1,13 @@
+{
+ "key": "10.17605_osf.io_9akqd",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

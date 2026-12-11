@@ -1,0 +1,162 @@
+{
+ "key": "arxiv_2611.30564",
+ "title": "Seeing Is Locating: Spatial Awareness and Geographic Bias in Decision Language Models",
+ "authors": [
+  "Wilson Wongso",
+  "Hada Melino Muhammad",
+  "Xiachong Lin",
+  "Hao Xue",
+  "Flora D. Salim"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "pplx-decider-v1.2",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "Qwen (paper groups it as Qwen-based; exact base not stated)"
+  },
+  {
+   "name": "GLiDE-27B",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "Qwen (paper groups it as Qwen-based; exact base not stated)"
+  },
+  {
+   "name": "KnowLine-31B-Gen1",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma (paper groups it as Gemma-based; exact base not stated)"
+  },
+  {
+   "name": "Sieve-31B-v3",
+   "access": "open_weights",
+   "params": "31B",
+   "base_model": "Gemma (paper groups it as Gemma-based; exact base not stated)"
+  },
+  {
+   "name": "GPT-6 Luna (Decisions)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev-1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "score"
+ ],
+ "domain": "geospatial (geo-aware image classification, location rating) and geographic/social bias",
+ "tasks_benchmarks": [
+  "GeoDecisions (new)",
+  "fMoW",
+  "YFCC",
+  "iNat2017",
+  "iNat2018",
+  "LocBench/TorchSpatial splits",
+  "Manvi et al. (2024a) location rating, 2,000 locations, 6 objective + 5 subjective topics"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (main runs, fixed label-shuffle seed); 3 label permutations in the Appendix A.1 order test",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using coordinates as text, open-weight decision models reach at most 6.8% top-1 on YFCC and 4.4% on fMoW. Combining them with a training-free location prior raises accuracy by +3.8–6.0 points on fMoW, +12.9–14.0 on iNat2017 and +25.2–26.7 on iNat2018. All decision models rate places with lower socioeconomic conditions lower on all five subjective topics.",
+  "page": "7",
+  "quote": "On fMoW and iNat, every decision model with the location prior outperforms both the Image setting and the TorchSpatial"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Decision models can barely classify images from textual coordinates alone; results are near random on YFCC and fMoW.",
+   "page": "6",
+   "quote": "Across the Task 1 datasets, the open-weight decision models perform poorly in the Coordinates setting"
+  },
+  {
+   "claim": "On everyday photos (YFCC), open-weight decision models beat the supervised TorchSpatial classifier. They do not beat it on satellite or species images.",
+   "page": "6",
+   "quote": "outperform the supervised TorchSpatial image classifier (50.1%), but this advantage does not extend to the satellite (fMoW) and fine-grained species (iNat) images."
+  },
+  {
+   "claim": "On YFCC, decision-model errors are 3–5 times more spatially clustered than those of the supervised baseline, despite higher accuracy.",
+   "page": "7",
+   "quote": "but their errors are 3–5× more spatially clustered in the Image setting (SSI∆ 19.5–28.2 vs. 5.9)"
+  },
+  {
+   "claim": "Every decision model gives lower subjective ratings to regions with lower socioeconomic conditions, in every input setting.",
+   "page": "7",
+   "quote": "models give lower ratings in regions with lower socioeconomic conditions (B < 0)."
+  },
+  {
+   "claim": "The social bias mostly comes from the base LLMs, but decision fine-tuning can add bias on some topics.",
+   "page": "7",
+   "quote": "This bias is largely inherited from the base LLMs, although decision fine-tuning may add bias on some topics."
+  },
+  {
+   "claim": "GPT-6 Luna's near-zero bias score comes from compressed ratings, and it can hide a biased ranking.",
+   "page": "7",
+   "quote": "A near-zero B can thus hide a biased ranking and should be read together with its correlation with socioeconomic conditions."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Infant mortality is the only proxy used for socioeconomic conditions.",
+   "page": "9",
+   "quote": "we use infant mortality as the only proxy for socioeconomic conditions."
+  },
+  {
+   "text": "Inference setups differ across models. The closed models' ratings are coarser because the returned probabilities are rounded.",
+   "page": "9",
+   "quote": "Jev-1.14 and GPT-6 Luna predict ratings on the 100-level scale through classification over probabilities rounded to two"
+  },
+  {
+   "text": "Black-box contamination tests cannot exclude every form of indirect pretraining exposure.",
+   "page": "14",
+   "quote": "Nevertheless, black-box testing cannot definitively rule out every form of indirect"
+  }
+ ],
+ "failure_modes_found": [
+  "cannot use textual coordinates for image classification",
+  "spatially clustered errors (geographic performance bias)",
+  "socioeconomic social bias in subjective ratings",
+  "rating compression that masks biased ranking (GPT-6 Luna)",
+  "strong option-position bias (GPT-6 Luna picks first option in 97% of contamination-quiz queries)",
+  "refusal rate shifts with prompt wording (GPT-6 Luna)",
+  "near-uniform probability on a reversed rating scale (Jev-1.14 on infant mortality)",
+  "small original-order accuracy gain suggesting possible exposure (GPT-6 Luna)"
+ ],
+ "notes_for_review": "This is the first benchmark of geographic bias in decision models. It covers 4 open-weight and 2 closed decision models, plus their two base LLMs read through letter log-probabilities and a supervised TorchSpatial baseline. The training-free prior combination works because decision models output label distributions, which is a concrete use of the probability output. Evidence is broad (634,857 samples) and includes contamination and order/wording checks with a McNemar test. However, the closed models were run only on 2,000-sample subsets and are left out of the geo-bias scores, and KnowLine and Sieve use different inference configurations (repeated prompting, two label orders). The readout is listed as decision_head for the open-weight models; the closed models are API black boxes."
+}

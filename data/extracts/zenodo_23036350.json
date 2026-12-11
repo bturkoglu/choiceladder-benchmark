@@ -1,0 +1,95 @@
+{
+ "key": "zenodo_23036350",
+ "title": "ReJev: Jev-inspired decision-model experiments on MiniCPM5-2B",
+ "authors": [],
+ "date": "2026-09-29",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "own model (Jev-style reproduction on MiniCPM5-2B)",
+   "access": "own",
+   "params": "2B (per base-model name)",
+   "base_model": "MiniCPM5-2B"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "unclear",
+ "tasks_benchmarks": [
+  "stage 1: single-letter Choice classification"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical results are reported; the record describes a released code and experiment-record package for a Jev-style decision-model reproduction on MiniCPM5-2B.",
+  "page": "abstract",
+  "quote": "An independent, reproducible reproduction of the Jev-style decision-model training pipeline on MiniCPM5-2B (stage 1: single-letter Choice classification)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The record is an independent reproduction of the Jev-style decision-model training pipeline on MiniCPM5-2B, limited to stage 1 single-letter choice classification.",
+   "page": "abstract",
+   "quote": "An independent, reproducible reproduction of the Jev-style decision-model training pipeline on MiniCPM5-2B (stage 1: single-letter Choice classification)."
+  },
+  {
+   "claim": "The release contains part of the data pipeline, LoRA training code, constrained-decoding evaluation code, a sealed holdout procedure and experiment records.",
+   "page": "abstract",
+   "quote": "Includes the rendering/splitting half of the data pipeline, LoRA training and constrained-decoding evaluation code, the sealed holdout discipline, and the experiment records"
+  },
+  {
+   "claim": "A four-way comparison involving third-party weights (exp005) was run but its record is excluded from the release.",
+   "page": "abstract",
+   "quote": "the exp005 record — the four-way comparison involving third-party weights"
+  },
+  {
+   "claim": "The authors state they are not affiliated with TypeSafe or the tev1 project.",
+   "page": "abstract",
+   "quote": "Not affiliated with TypeSafe or with the tev1 project."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Three paths are excluded from the export: the exp005 comparison record, the weight-release plans, and the weight-release toolchain.",
+   "page": "abstract",
+   "quote": "three paths are excluded in full"
+  },
+  {
+   "text": "The upstream data-build pipeline is not part of the release, so only the rendering/splitting half of the data pipeline is available.",
+   "page": "abstract",
+   "quote": "The upstream data-build pipeline is not included either"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a software deposit, not a paper: it releases LoRA training and constrained-decoding evaluation code for a Jev-style single-letter choice classifier on MiniCPM5-2B with a sealed holdout, but the description reports no results or metrics. The only comparative experiment (a four-way comparison with third-party weights) is explicitly withheld, so the record gives no evidence on decision-model performance. Reproducibility is partial because the upstream data-build pipeline and weight-release material are excluded. Authors are not named in the available text; the stated non-affiliation with TypeSafe and tev1 is noted, but vendor affiliation for the base model is not stated."
+}

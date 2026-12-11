@@ -1,0 +1,132 @@
+{
+ "key": "arxiv_2611.28635",
+ "title": "LoopSeek: Decoupling System One Search from System Two Answering for Long Video Understanding",
+ "authors": [
+  "Chengzhong Wang",
+  "Lang Lin",
+  "Xinyang Liu",
+  "Yueqin Yin",
+  "Mingyuan Zhou",
+  "Shengwei An"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "OneJev-4B (base System I model)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "LoopSeek System I (three LoRA adapters: Controller, Verifier, shared Locator/Selector)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "OneJev-4B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "long video question answering (frame search / agent action gating)",
+ "tasks_benchmarks": [
+  "Video-MME (no subtitles)",
+  "MLVU dev",
+  "LongVideoBench val",
+  "LVBench",
+  "CG-Bench mini"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With a frozen Qwen3-VL-8B answerer reading 32 frames, LoopSeek raises average accuracy over five long-video benchmarks from 53.5 (uniform sampling) to 63.9.",
+  "page": "6",
+  "quote": "LoopSeek (ours) 32 68.9 77.7 54.0 67.5 51.4 63.9"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Each System I role is a typed question answered by reading the option letter logits in one forward pass, with no text generated.",
+   "page": "3",
+   "quote": "distribution over Y in a single forward pass. We label the"
+  },
+  {
+   "claim": "LoopSeek uses less GPU time per question than the agentic baselines VideoMind, VTS and Conan.",
+   "page": "7",
+   "quote": "reduces GPU time by up to 35%, 80%, and 79%"
+  },
+  {
+   "claim": "System I makes about 16.7 one-forward-pass decisions per question, and System II is called once.",
+   "page": "7",
+   "quote": "16.7 decisions per question"
+  },
+  {
+   "claim": "The search policy is trained with Qwen3-VL-8B as System II but its gains carry over to four other answerers.",
+   "page": "7",
+   "quote": "improvements transfer to four unseen answerers"
+  },
+  {
+   "claim": "The gain comes from where the searched frames are placed, not from adding more frames.",
+   "page": "8",
+   "quote": "the search thus comes from where it places the frames, not"
+  },
+  {
+   "claim": "LoopSeek with 32 frames beats uniform sampling with 128 frames on all five benchmarks.",
+   "page": "8",
+   "quote": "above uniform sampling with 128 frames on all five"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "When the evidence covers less than 1% of the video, the search rarely reaches it.",
+   "page": "8",
+   "quote": "Below 1%, however, the search itself rarely reaches"
+  },
+  {
+   "text": "Gains are smaller on Video-MME, which has holistic questions about the whole video.",
+   "page": "7",
+   "quote": "but are smaller on Video-MME (up to 5.6"
+  },
+  {
+   "text": "There is no gain over uniform sampling on video-level summarization questions.",
+   "page": "7",
+   "quote": "on video-level summarization questions"
+  }
+ ],
+ "failure_modes_found": [
+  "misses very short evidence (<1% of video)",
+  "no benefit on holistic/summarization questions",
+  "initial search can enter windows without evidence (recovered via Switch/Up in 23.5% of questions)"
+ ],
+ "notes_for_review": "This paper applies an open multimodal System One decision model (OneJev-4B with LoRA adapters) as a search controller. Four role agents make typed, logit-read decisions, and a frozen generative MLLM answers once. Evidence covers five public benchmarks, five answerers, 14 baselines, ablations and GPU-time measurements, but each result comes from a single run with no CIs or statistical tests. About 40% of the baseline cells come from the authors' own reruns. There is no direct comparison against a generative LLM doing the same per-step decisions, and no calibration metrics, even though calibration is a stated motivation. The paper is an arXiv preprint and is not peer-reviewed."
+}

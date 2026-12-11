@@ -1,0 +1,21 @@
+{
+ "key": "10.20944_preprints202611.2369.v1",
+ "domain_cat": "other",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "guardrail_filter",
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "adversarial_attack",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": "other"
+}

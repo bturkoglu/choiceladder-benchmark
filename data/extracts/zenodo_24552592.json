@@ -1,0 +1,147 @@
+{
+ "key": "zenodo_24552592",
+ "title": "Myna: Option-Set Cardinality, Not Encoder Capacity, Bounds Typed-Decision Accuracy",
+ "authors": [
+  "Aashish Kumar Mahato",
+  "Prakrist Dhakal"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Myna-v6 (own, cardinality-routed cross-encoder, accuracy arm)",
+   "access": "own",
+   "params": "446.63M",
+   "base_model": "microsoft/deberta-v3-large"
+  },
+  {
+   "name": "Myna-Stream (own, gated-linear-attention streaming engine)",
+   "access": "own",
+   "params": "14.45M",
+   "base_model": "none (own six-layer gated-linear-attention trunk)"
+  },
+  {
+   "name": "Laya 0.4.19 (third-party decision engine, 3 configurations)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "VegaML 0.15.0 (third-party decision engine)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general text classification (topic, sentiment, intent, NLI, question answering, question type)",
+ "tasks_benchmarks": [
+  "decision-v2-pilot frozen suite: 16 cells from 11 public sources, 1,176 test bundles, 1,440 questions (AG News, Amazon stars, banking77, BoolQ, contrastive/decision, DBpedia14, IMDb, MNLI, SST-5, TREC, Yelp)",
+  "held-out-source run on dbpedia14 and trec (kept-9 checkpoint)",
+  "JEVal zero-shot transfer probe (6 cells, 919 questions; exploratory, no comparator)",
+  "needle long-state test for the streaming arm (128 to 16,384 state tokens)",
+  "systems measurements on Apple M5 (PyTorch MPS, MLX, ONNX/WebAssembly in Chrome)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 16 public text-classification cells, the fine-tuned Myna-v6 reaches 0.8620 macro accuracy against 0.7950 for a converged same-backbone DeBERTa-v3-large per-cell classifier, and cardinality routing lifts the 77-way banking77 cell from 0.0345 to 0.6724.",
+  "page": "1",
+  "quote": "the fine-tuned engine reaches 0.8620 macro against 0.7950 for a converged same-backbone per-cell classifier"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Placing all options in one packed sequence breaks when the option spans exceed the 512-token window: the 77-way cell collapses to 0.0345, and a per-option set-aware readout on the same weights recovers 0.6724.",
+   "page": "1",
+   "quote": "a packed scorer that places every option in one sequence collapses to 0.0345 on a 77-way cell, while a cardinality-routed set-aware readout"
+  },
+  {
+   "claim": "The 6.7-point lead over the same-backbone control splits into 2.7 points from option-conditioned readout and 4.0 from routing, and the control wins on four cells.",
+   "page": "1",
+   "quote": "6.7-point difference that decomposes as +2.7 points from option-conditioned readout and +4.0 from routing, and that reverses on four cells."
+  },
+  {
+   "claim": "Routing changes only the one cell whose options do not fit the window; the other 15 cells are identical, so routing is a budget repair worth 0.0399 macro, paid for with about 11.4 times the median latency on that cell.",
+   "page": "7",
+   "quote": "Every cell except banking77 is identical, so the macro difference is one cell divided by sixteen."
+  },
+  {
+   "claim": "SetFit trained on the same split reaches 0.6455, and a separate checkpoint trained without two cells reaches 0.9203 on those held-out cells.",
+   "page": "1",
+   "quote": "SetFit trained on the same split reaches 0.6455; a checkpoint trained without two held-out cells reaches 0.9203 on them"
+  },
+  {
+   "claim": "The released split-conformal quantiles under-cover (83.68% at a 90% target); refitting on a larger calibration split closes most of the gap, while per-cell (Mondrian) calibration does not help.",
+   "page": "13",
+   "quote": "The released conformal quantiles under-cover; refitting on the larger calibration split closes most of the gap, and cell-conditional calibration does not."
+  },
+  {
+   "claim": "The constant-state streaming engine is only a compute result: it scores 0.4893 against the 0.7950 control, and its long-state needle accuracy stays at chance at every length.",
+   "page": "20",
+   "quote": "(b) Needle accuracy against state length for the 4k-trained arm: flat at the 0.167 uniform floor."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The DeBERTa backbone was pre-trained on web text that overlaps most source datasets, so the suite is not contamination-free.",
+   "page": "13",
+   "quote": "so the in-domain numbers may benefit from exposure"
+  },
+  {
+   "text": "The external decision engines and TF-IDF are not on the same footing (in-mixture, zero-shot, or a published point estimate), so their gaps are not model-quality claims.",
+   "page": "10",
+   "quote": "VegaML is zero-shot on all 16, and TF-IDF is a published point estimate with our 0.663 rebuild footnoted"
+  },
+  {
+   "text": "The routed headline comes from a single checkpoint; the second seed applies only to the packed-forced readout.",
+   "page": "14",
+   "quote": "remains a single checkpoint: the second seed"
+  }
+ ],
+ "failure_modes_found": [
+  "packed-readout collapse when option spans exceed the 512-token window (77-way cell: 0.0345)",
+  "routing cost: 77 encoder passes per question, about 11.4x median latency on the repaired cell",
+  "conformal undercoverage (83.68% at 90% target), not repaired by per-cell calibration",
+  "weak ordinal/score cells (about 0.61 to 0.64)",
+  "no long-state retention in the streaming arm (needle accuracy at chance up to 16,384 tokens)",
+  "success on a synthetic typed-decision task does not transfer to the real suite",
+  "int8 quantization moves probabilities and flips an argmax; ONNX int8 fails browser checks",
+  "cross-question contradictions in a few bundles (3/172 under the broader predicate); the graph head that should enforce consistency is never called",
+  "Dyad-style two-encoder baseline transplant collapsed (all trec questions predicted as one option)"
+ ],
+ "notes_for_review": "Independent-researcher Zenodo preprint in which the authors evaluate their own engine, with unusually self-limiting reporting: the only like-for-like comparison is against their own converged DeBERTa-v3-large per-cell control (+6.7 points, row-clustered bootstrap CI excludes zero), while the 15.7-point lead over the Laya and VegaML decision engines is explicitly attributed mostly to domain exposure. There is no generative-LLM or log-prob baseline, the routed headline is a single checkpoint, and contamination of the backbone is acknowledged but not corrected. Laya and VegaML are described as third-party engines with no stated parameter count or training corpus, preregistration is mentioned only in Appendix E (thresholds frozen 2026-11-12) without a registry link, and the Dyad-style baseline is reported as a failed attempt rather than a number. Its useful contribution for the survey is the cardinality/context-budget finding and the calibration, selective-prediction and bundle-consistency audit, not a general accuracy claim."
+}

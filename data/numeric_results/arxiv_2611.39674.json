@@ -1,0 +1,137 @@
+{
+ "key": "arxiv_2611.39674",
+ "results": [
+  {
+   "model": "Rank 64 (label-only LoRA adapter on LoRA-8k data, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench slices within 6,551-item audit set, original option order",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 84.0,
+   "page": "39",
+   "quote": "Rank 64 77.8 61.1 84.0 111"
+  },
+  {
+   "model": "Rank 1 (label-only LoRA adapter on LoRA-8k data, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench slices within 6,551-item audit set, original option order",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 84.0,
+   "page": "39",
+   "quote": "Rank 1 78.6 60.1 84.0 100"
+  },
+  {
+   "model": "Rank 64 (label-only LoRA adapter on LoRA-8k data, Nemotron-3-Nano-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench slices within 6,551-item audit set, original option order",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 79.7,
+   "page": "39",
+   "quote": "Rank 64 67.2 55.2 79.7 152"
+  },
+  {
+   "model": "Rank 1 (label-only LoRA adapter on LoRA-8k data, Nemotron-3-Nano-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench slices within 6,551-item audit set, original option order",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 79.9,
+   "page": "39",
+   "quote": "Rank 1 66.7 53.7 79.9 100"
+  },
+  {
+   "model": "Rank 64 (label-only LoRA adapter on LoRA-8k data, LFM3-VL-2B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench slices within 6,551-item audit set, original option order",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 78.0,
+   "page": "39",
+   "quote": "Rank 64 61.1 51.7 78.0 93"
+  },
+  {
+   "model": "Rank 1 (label-only LoRA adapter on LoRA-8k data, LFM3-VL-2B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "JevBench slices within 6,551-item audit set, original option order",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 76.7,
+   "page": "40",
+   "quote": "Rank 1 61.1 52.3 76.7 100"
+  },
+  {
+   "model": "LoRA-8k (rank-64, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full item set (7,356 evaluations); all 223 JevBench items",
+   "setting": "zero_shot",
+   "metric": "other:gain_over_base_points",
+   "value": 6.9,
+   "page": "38",
+   "quote": "LoRA-8k 8k items, 14 tasks +9.9 [+8.2, +11.6] +7.4 [+5.8, +9.0] 75 [64, 85] +6.9 +6.4"
+  },
+  {
+   "model": "LoRA-Varied (rank-64, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full item set (7,356 evaluations); all 223 JevBench items",
+   "setting": "zero_shot",
+   "metric": "other:gain_over_base_points",
+   "value": 6.1,
+   "page": "38",
+   "quote": "LoRA-Varied 32k items, 38 tasks +9.0 [+7.2, +10.8] +7.4 [+5.9, +9.0] 83 [71, 95] +6.1 +9.1"
+  },
+  {
+   "model": "LoRA-Clean (rank-64, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full item set (7,356 evaluations); all 223 JevBench items",
+   "setting": "zero_shot",
+   "metric": "other:gain_over_base_points",
+   "value": 9.2,
+   "page": "38",
+   "quote": "LoRA-Clean 32k items, 668 tasks, no +9.1 [+7.5, +10.9] +8.3 [+6.6, +10.1] 91 [78, 107] +9.2 +10.2"
+  },
+  {
+   "model": "LoRA-Exposed (rank-64, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full item set (7,356 evaluations); all 223 JevBench items",
+   "setting": "zero_shot",
+   "metric": "other:gain_over_base_points",
+   "value": 9.5,
+   "page": "38",
+   "quote": "LoRA-Exposed LoRA-Clean data with 11 +10.8 [+9.0, +12.9] +7.6 [+5.9, +9.3] 70 [60, 80] +9.5 +9.2"
+  },
+  {
+   "model": "LoRA-Distill (rank-64, Qwen3.5-4B)",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "JevBench",
+   "subset": "full item set (7,356 evaluations); all 223 JevBench items",
+   "setting": "zero_shot",
+   "metric": "other:gain_over_base_points",
+   "value": 9.8,
+   "page": "38",
+   "quote": "LoRA-Distill LoRA-Clean items, +11.3 [+9.6, +13.2] +7.8 [+6.2, +9.3] 68 [59, 79] +9.8 +9.9"
+  }
+ ]
+}

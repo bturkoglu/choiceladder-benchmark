@@ -1,0 +1,13 @@
+{
+ "key": "10.20944_preprints202610.0229.v1",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

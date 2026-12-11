@@ -1,0 +1,120 @@
+{
+ "key": "zenodo_23911637",
+ "title": "When the Rules Run Out: Can language models find what aircraft certification rules miss? Evidence from 32 years of FAA special conditions",
+ "authors": [
+  "Gabriel Gonçalves"
+ ],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Microsoft-Decision-1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ranking"
+ ],
+ "domain": "aviation certification / regulatory compliance (FAA Part 25 special conditions)",
+ "tasks_benchmarks": [
+  "CertBasis-Bench T1 trace to regulation (masked Part 25 citation)",
+  "CertBasis-Bench T2 gap detection (sections a special condition will cite)",
+  "CertBasis-Bench T5 amendment awareness and 'is this paragraph in force?' currency"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Posed as yes/no decisions over BM25 candidates, Microsoft-Decision-1 raised trace MAP by 0.09 over the BM25 order but added about 0.01 on gap detection; across all generative models, none beat the later-precedent template on first-of-kind items from 2010.",
+  "page": "10",
+  "quote": "On the common set’s trace items it moves the right paragraph up the BM25 list: mean average precision rises by 0.09 [0.04, 0.15]."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "From 2010 onwards, every evaluated generative model scored below a template copied from later special conditions for the same feature.",
+   "page": "1",
+   "quote": "From 2010 onwards, every model scored below what copying later special conditions for the same feature would give."
+  },
+  {
+   "claim": "With the official regulation text retrieved, all generative models answer the in-force question with 0.77–0.89 accuracy.",
+   "page": "10",
+   "quote": "Given the official text by retrieval, every model scores 0.77–0.89"
+  },
+  {
+   "claim": "The decision model scores 0.51 on the in-force question without the official text and 0.81 with it, the same pattern as the generative models.",
+   "page": "10",
+   "quote": "On “is this rule in force?” it scores 0.51 without the official text and 0.81 with it, the same pattern as the generative models."
+  },
+  {
+   "claim": "On gap detection the decision model adds almost nothing over BM25 ordering because most needed sections are never among the candidates.",
+   "page": "10",
+   "quote": "On T2 it adds little over the BM25 order (+0.01 [−0.01, +0.03]), because only 35% of the needed sections are ever retrieved."
+  },
+  {
+   "claim": "The entire decision-model arm cost under two US cents, versus about US$82 for the open-weight runs and about US$116 for the closed-model runs.",
+   "page": "10",
+   "quote": "the whole arm cost under US$0.02"
+  },
+  {
+   "claim": "The decision model is described (from vendor documentation) as returning calibrated probabilities over caller-supplied options without generating text; calibration is not measured in this study.",
+   "page": "26",
+   "quote": "Microsoft-Decision-1 returns calibrated probabilities over options supplied by the caller, through a separate decision endpoint, and generates no text"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The decision-model arm is bounded by the retrieval candidate set and is not directly comparable with the generative models.",
+   "page": "10",
+   "quote": "The arm is therefore bounded by retrieval (only 37% of the T2 gold sections are among the candidates) and is not comparable with the generative models."
+  },
+  {
+   "text": "Novelty labels come from a rule-based classifier calibrated against an AI coder, with no human verification.",
+   "page": "12",
+   "quote": "First-of-kind, intermediate and re-issue labels come from a rule-based classifier whose threshold was calibrated against an AI coder, and no human verified them"
+  },
+  {
+   "text": "The key first-of-kind comparison rests on very few, clustered items.",
+   "page": "12",
+   "quote": "On the common set there are 9 first-of-kind items from 5 programmes; only 4 are from 2010, each from a different programme."
+  }
+ ],
+ "failure_modes_found": [
+  "apparent novelty skill explained by precedent recall / possible memorisation",
+  "over-answering (high recall, low precision on section lists)",
+  "citations of nonexistent or superseded paragraphs when closed-book",
+  "near-chance accuracy on rule currency without the official text",
+  "decision model cannot go beyond the candidate set it is offered (retrieval ceiling)"
+ ],
+ "notes_for_review": "Mainly a benchmark of generative LLMs on FAA certification tasks; Microsoft-Decision-1 is a side arm under its own protocol (yes/no per BM25 candidate, threshold tuned on 10 dev items), so its numbers are bounded by retrieval and not directly comparable to the generative models. The decision-model evidence is a re-ranking gain on trace (+0.09 MAP), none on gap detection, and in-force accuracy (0.51/0.81) similar to generative models at negligible cost; latency and calibration of the decision model are not measured. Single author, exploratory, unregistered plan revised after the run, not peer reviewed; labels and synthetic items are AI-produced without human check, and Claude both built the benchmark and is an evaluated model."
+}

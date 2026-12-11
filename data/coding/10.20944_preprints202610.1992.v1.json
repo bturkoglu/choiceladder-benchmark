@@ -1,0 +1,15 @@
+{
+ "key": "10.20944_preprints202610.1992.v1",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

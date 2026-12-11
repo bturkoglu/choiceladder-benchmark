@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.31012",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "Semigran vignettes",
+  "RepVig"
+ ],
+ "access_main": "both",
+ "mixed_type": null
+}

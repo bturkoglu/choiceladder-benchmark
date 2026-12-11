@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2611.38857",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "judge_evaluator",
+  "router_gate_in_agent"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "R2R-CE"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

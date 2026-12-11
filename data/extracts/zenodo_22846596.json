@@ -1,0 +1,120 @@
+{
+ "key": "zenodo_22846596",
+ "title": "Nota técnica: piloto CSJN con Jev y Kev",
+ "authors": [],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "legal (Argentine Supreme Court / CSJN case metadata, Spanish)",
+ "tasks_benchmarks": [
+  "Own pilot set: 30 modern CSJN public metadata records (metadata-only)",
+  "Question 1: legal area (Laboral, Civil-Comercial, Previsional, Competencia, Salud)",
+  "Question 2: procedural vehicle (queja, recurso directo, salto de instancia, otro)",
+  "Option-order permutation stability test",
+  "30 historical OCR passages for mechanism tests (results not reported)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 30 records, a rules baseline reached 96.7% (area) and 100% (vehicle), ahead of Jev (60%, 96.7%) and Kev (20%, 80%); both models were 93.3% stable under option-order permutation.",
+  "page": "1",
+  "quote": "Reglas 96,7% 100% n/a Kev 20% 80% 93,3% estable Jev 60% 96,7% 93,3% estable"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "A rules baseline outperformed both Jev and Kev on area and vehicle classification.",
+   "page": "1",
+   "quote": "Reglas 96,7% 100% n/a Kev 20% 80% 93,3% estable Jev 60% 96,7% 93,3% estable"
+  },
+  {
+   "claim": "High Jev confidence did not guarantee correct area labels; errors occurred at confidence 0.99 and 1.00.",
+   "page": "1",
+   "quote": "Con confianza Jev ≥0,90, área fue correcta en 12/16 casos. Se observaron errores con 0,99 y 1,00."
+  },
+  {
+   "claim": "For the vehicle question, all retained high-confidence cases were correct.",
+   "page": "1",
+   "quote": "Vehículo fue correcto en 28/28 casos retenidos."
+  },
+  {
+   "claim": "The full run, including permutations, cost about USD 0.0042, and only public metadata was sent to the API.",
+   "page": "1",
+   "quote": "Costo estimado: ~USD 0,0042. Sólo se enviaron metadatos públicos."
+  },
+  {
+   "claim": "Full texts were not obtained because the server returned HTTP 403, and this was not circumvented.",
+   "page": "1",
+   "quote": "PDF moderno no descargado: el servidor respondió HTTP 403 y no se eludió."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Narrow pilot, not a general legal benchmark.",
+   "page": "1",
+   "quote": "No es un benchmark jurídico general."
+  },
+  {
+   "text": "Valid only as a technical experiment; legal conclusions need escalation.",
+   "page": "1",
+   "quote": "PASS como experimento técnico reproducible. ESCALATE para cualquier conclusión jurídica."
+  },
+  {
+   "text": "Token accounting is incomplete because one initial query was not logged.",
+   "page": "1",
+   "quote": "Tokens de entrada registrados: 16.787 en el lote principal y 82.722 en permutaciones, más una consulta inicial no registrada."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfident errors (wrong at confidence 0.99 and 1.00)",
+  "poor accuracy on 5-way area classification compared with simple rules",
+  "option-order sensitivity (about 6.7% of cases unstable under permutation)",
+  "metadata-only input (no full text)"
+ ],
+ "notes_for_review": "This is a one-page Spanish technical note that compares two decision models (Jev, Kev) with a rules baseline on 30 public metadata records of Argentina's Supreme Court. The evidence is very thin: n=30, a single run, no confidence intervals, and no author or date given. It still provides useful negative evidence, because rules clearly beat both models and Jev made errors at near-1.0 confidence. The 30 historical OCR passages appear in the data section, but no results are reported for them."
+}

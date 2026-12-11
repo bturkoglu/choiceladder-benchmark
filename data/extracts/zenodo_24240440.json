@@ -1,0 +1,73 @@
+{
+ "key": "zenodo_24240440",
+ "title": "szl-typesafe-triage (SZL Holdings governed-AI estate)",
+ "authors": [],
+ "date": "2026-11-15",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": false,
+ "doc_type": "data_or_tool",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative results are reported; the record describes a deterministic, policy-driven triage software package.",
+  "page": "abstract",
+  "quote": "deterministic, receipt-bearing typed triage engine"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package is a deterministic typed triage engine that produces receipts.",
+   "page": "abstract",
+   "quote": "TypeSafe triage pack - deterministic, receipt-bearing typed triage engine."
+  },
+  {
+   "claim": "Policies are versioned JSON files, CI is gated by fixtures, and receipts are hash-chained.",
+   "page": "abstract",
+   "quote": "Versioned JSON policies, fixture-gated CI, hash-chained receipts."
+  },
+  {
+   "claim": "The engine fails closed by routing unknown cases to human review.",
+   "page": "abstract",
+   "quote": "Fail-closed: unknown -> REVIEW."
+  },
+  {
+   "claim": "The source code is released under the Apache-2.0 licence on GitHub.",
+   "page": "abstract",
+   "quote": "Apache-2.0. Source: https://github.com/szl-holdings/szl-typesafe-triage."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a software deposit (Zenodo) for a deterministic, rule/policy-based triage engine, not a study that builds or evaluates an LLM decision model. The description does not mention any language model, task, dataset, baseline or metric. Its only relevance is the fail-closed design (unknown cases go to REVIEW) and audit receipts, which could be cited as an engineering pattern for abstention, not as evidence. Exclude from the evidence synthesis or list as an out-of-scope tool."
+}

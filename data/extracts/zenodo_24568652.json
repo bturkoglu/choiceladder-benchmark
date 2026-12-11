@@ -1,0 +1,118 @@
+{
+ "key": "zenodo_24568652",
+ "title": "ICOS Report III — Identity as Versioned State: Immutable Core, Drift, and Claim Verification",
+ "authors": [
+  "Robert Vandelinder"
+ ],
+ "date": "2026-11-22",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (claim verification and hallucination mitigation in a persistent agent)",
+ "tasks_benchmarks": [
+  "claim verification of agent assertions against a belief store (supported / contradicted / unknown)",
+  "persona drift detection on an own 21-pair labelled corpus (embedding, lexical and structural detectors; not the decision model)",
+  "live end-to-end check with one seeded contradiction"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In one live seeded case, a local Jev 2B decision model labelled a contradicted claim as contradicted with probability 0.907 in about 1.9 s, and the system logged a refusal.",
+  "page": "9",
+  "quote": "a raw call returned contradicted at probability 0.907 (supported 0.016 · contradicted 0.907 · unknown 0.077;"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Only high-stakes assertions are sent to the tiered verifier (decision model, then LLM, then deterministic checks only).",
+   "page": "8",
+   "quote": "Only high-stakes assertions (asserted confidence ≥ 0.8) are put to a verifier."
+  },
+  {
+   "claim": "The decision model needs its own backend interface because it is a typed decision model, not a chat endpoint.",
+   "page": "8",
+   "quote": "The verifier is a separate backend shape precisely because Jev is a typed decision model that cannot be reproduced by a stock OpenAI-compatible server"
+  },
+  {
+   "claim": "The verifier's verdict is an input only; disagreement with the deterministic classifier is recorded and not resolved automatically.",
+   "page": "8",
+   "quote": "Disagreement with the deterministic classification is recorded, never auto-resolved"
+  },
+  {
+   "claim": "In the live check, the decision-model tier caught a seeded contradiction and the system logged a critical refusal.",
+   "page": "9",
+   "quote": "a seeded contradiction produced a logged mitigation strategy: refuse, severity: critical, mode: contradicted_claim with the ledger recording verifier: decision"
+  },
+  {
+   "claim": "On a 21-pair drift corpus, the embedding detector reached F1 0.78, the lexical detector 0.73, and the structural detector precision 1.00.",
+   "page": "1",
+   "quote": "a 21-pair drift corpus; F1 0.78 embedding / 0.73 lexical / structural precision 1.00"
+  },
+  {
+   "claim": "Embedding distance tracks topic and tone rather than commitment change, so the semantic drift signal is kept advisory.",
+   "page": "7",
+   "quote": "distributional distance tracks topic and tone, not commitment change; semantic drift is advisory, and the structural signal (precision 1.00) is the alarm."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The drift calibration corpus is small, with one labeller and one embedding model.",
+   "page": "11",
+   "quote": "Twenty-one pairs, one labeller, one embedding model: the numbers are indicative, not definitive"
+  },
+  {
+   "text": "Only one decision model was used in the live verification.",
+   "page": "11",
+   "quote": "The live verification used one decision model."
+  },
+  {
+   "text": "Mitigation runs after the reply is produced, so it cannot block an unsupported claim from being shown once.",
+   "page": "11",
+   "quote": "Mitigation is post-turn. The audit runs after the reply has been produced, so it cannot stop an unsupported claim from being shown once."
+  }
+ ],
+ "failure_modes_found": [
+  "embedding drift signal fires on tone and synonym changes above true drifts (false positives)",
+  "low recall of structural contradiction detector (0.18)",
+  "unverifiable_high_stakes fired for claims already contradicted by the store (fixed after live case)",
+  "same-model self-verification is not independent (labelled 'self', not prevented)"
+ ],
+ "notes_for_review": "This is a single-author systems report (Zenodo preprint, not peer reviewed) on an agent identity and claim-verification layer; a decision model (Jev 2B, run locally via MLX) is used only as the first verifier tier. The evidence for the decision model is one seeded live case with one probability readout and ~1.9 s latency; there is no comparison with the LLM tier, the deterministic-only tier, or other classifiers. The F1 numbers concern the drift detectors, not the decision model. The text gives only 'November 2026' as the date; 2026-11-22 is the date of the cited v0.8 artifact tag, and open-weights access is inferred from local MLX execution rather than stated."
+}

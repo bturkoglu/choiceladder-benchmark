@@ -1,0 +1,132 @@
+{
+ "key": "zenodo_23462164",
+ "title": "A Shadow-Mode Benchmark of Frontier Vision-Language Models for Parenteral Vial Inspection, Scored in the Regulated Metric Vocabulary",
+ "authors": [
+  "Gourav Pandey"
+ ],
+ "date": "2026-10-18",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-1.14 (TypeSafe), image arm",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev text-judge (TypeSafe)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI Luna Decisions API (image and judge arms, exploratory)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "pharmaceutical quality control (parenteral vial automated visual inspection)",
+ "tasks_benchmarks": [
+  "ResiDual vial-impurity dataset (Rosati et al., ICPR 2024), binary impurity vs clean, sequence-level, held-out test set n = 151 vials",
+  "Shadow-mode second reader behind a CNN baseline (false-reject recovery vs real defects cleared), on a post-hoc under-trained baseline with degraded images",
+  "Per-class probability-of-detection proxy (Sand, Rubber, Plastic, Glass)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Zero-shot on 151 held-out vials, the Jev decision model was the most specific but silently missed 66% (image arm) and 81% (text-judge) of impurities, against 0.00 for a trained ResNet-18 and 0.07 for GPT-4o.",
+  "page": "1",
+  "quote": "Silent-miss ranged from 0.07 (GPT-4o) to 0.81 (Jev text-judge); Jev’s image arm, the most specific model, silently missed 66% of impurities (and 60% of fine sand)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Zero-shot, the best general VLM (GPT-4o) reached balanced accuracy 0.97 and the median about 0.79; Jev reached 0.67 (image) and 0.60 (text-judge) against 1.00 for the trained ResNet-18.",
+   "page": "1",
+   "quote": "under mean-probability aggregation the best model (GPT-4o) reached balanced accuracy 0.97, the median ~0.79, while the worst collapsed to 0.56 by rejecting almost every clean vial."
+  },
+  {
+   "claim": "Behind an under-trained CNN with 11 false-rejects, no decision-model layer (Jev or OpenAI Luna Decisions) recovered false-rejects without also clearing real defects; e.g. Jev image recovered 6/11 but cleared 49/119 defects.",
+   "page": "6",
+   "quote": "There, no decision-model layer recovered false-rejects without also clearing real defects:"
+  },
+  {
+   "claim": "Recovery and defect-clearance were inseparable across both decision-model vendors: layers that recover also release defects, and safe layers recover almost nothing.",
+   "page": "7",
+   "quote": "Recovery and defect-clearance are not separable: every layer that recovers meaningfully also releases real defects, and the “safe” ones recover almost nothing."
+  },
+  {
+   "claim": "No model was calibrated; the lowest ECE values came from near-constant outputs rather than trustworthy confidence.",
+   "page": "6",
+   "quote": "No model is well-calibrated; the lowest ECE values are achieved by near-constant outputs (reject-all or clean- bias), not by trustworthy confidence."
+  },
+  {
+   "claim": "The frame-aggregation rule alone changed GPT-4o from the worst to the best specificity.",
+   "page": "1",
+   "quote": "The frame-aggregation rule alone moved GPT-4o from worst (specificity 0.25, any-flag) to best"
+  },
+  {
+   "claim": "The authors conclude that the barrier is calibrated, auditable decision-making rather than perception, since VLMs rank defects well (AUROC 0.81–0.99) but do not decide well.",
+   "page": "2",
+   "quote": "The barrier is calibrated, auditable decision-making, not perception."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Public research dataset, not a validated GMP inspection line; results are not inspection qualification.",
+   "page": "8",
+   "quote": "ResiDual is a public research dataset, not a qualified production inspection line."
+  },
+  {
+   "text": "Panel includes preview/routed endpoints whose backends can change; results are a dated snapshot.",
+   "page": "8",
+   "quote": "Results are a dated snapshot bound to the per-call served-model log, and are not guaranteed to reproduce if a provider silently updates a model."
+  },
+  {
+   "text": "Pretraining contamination of zero-shot VLMs cannot be excluded.",
+   "page": "8",
+   "quote": "We cannot fully exclude that ResiDual, or images resembling it, appeared in a model’s pretraining."
+  }
+ ],
+ "failure_modes_found": [
+  "high silent-miss rate (clean bias) for the most specific decision model",
+  "missed fine, low-contrast particles (Jev image missed 60% of Sand)",
+  "miscalibration of stated confidence (ECE well above zero for all models)",
+  "reject-almost-everything behaviour in some general VLMs (Gemini-2.5-Pro, Grok-4.7)",
+  "results highly sensitive to the frame-aggregation rule",
+  "false-reject recovery inseparable from clearing real defects in shadow mode"
+ ],
+ "notes_for_review": "Single-author, non-peer-reviewed pre-registered benchmark that tests two commercial decision-model APIs (Jev, OpenAI Luna Decisions) zero-shot on a public vial-impurity set and in a shadow-mode second-reader role; the decision models were clearly worse than both a trained CNN and the best general VLMs, mainly through high silent-miss. Evidence is thin in places: one run at temperature zero on 151 vials, the decisive shadow-mode experiment was added after the frozen plan with a deliberately under-trained baseline, and several pre-registered items (ResNet-50, MIL, McNemar tests, reliability diagrams, multi-class) were not run. Oddities: the Discussion section is still a placeholder, the Table 1 caption promises Wilson CIs that are not shown, the abstract's ECE range (0.13–0.41) does not match Table 3 (0.14–0.38), and the Zenodo DOI is listed as TBD with no repository URL given."
+}

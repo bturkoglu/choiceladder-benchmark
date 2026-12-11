@@ -1,0 +1,144 @@
+{
+ "key": "arxiv_2611.33368",
+ "title": "Searching Ultra-Long Videos with Decision Models",
+ "authors": [
+  "Ce Zhang",
+  "Baiqi Li",
+  "Seongsu Ha",
+  "Gedas Bertasius"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (default)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider v1.3 (Perplexity Decisions API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenJev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "ranking"
+ ],
+ "domain": "video understanding (evidence retrieval for ultra-long and long video question answering)",
+ "tasks_benchmarks": [
+  "EgoLifeQA",
+  "EgoMemReason",
+  "MM-Lifelong",
+  "VideoMME-L",
+  "LVBench"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On EgoLifeQA with the same LLM (GPT-6 Luna), DeLoVi-S reaches 72.6% vs 68.6% for MERIT, and the evolved DeLoVi-E reaches 69.6% at 6.8 s and 0.21 cents per question vs 25.6 s and 0.70 cents for MERIT.",
+  "page": "7",
+  "quote": "it is 3.8× faster and 3.3× cheaper while achieving 1.0%"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Swapping the decision model in DeLoVi-S for BM25, embedding similarity, or a Qwen3 cross-encoder reranker lowers accuracy and Hit@K on EgoLifeQA; the decision model is best on every reported metric.",
+   "page": "8",
+   "quote": "The decision model achieves the best results on all metrics."
+  },
+  {
+   "claim": "The reranker, which also reads question and caption jointly, is the closest retriever; the decision model's margin over it is small (+5.2 Hit@100, +1.0 accuracy points).",
+   "page": "8",
+   "quote": "Hit@100 by 5.2% and the accuracy by 1.0%."
+  },
+  {
+   "claim": "With GPT-5 as the answering LLM, DeLoVi-S and DeLoVi-E beat MERIT by 1.8 and 0.9 points on average over five benchmarks.",
+   "page": "6",
+   "quote": "DeLoVi-S and DeLoVi-E outperform MERIT by 1.8% and"
+  },
+  {
+   "claim": "The advantage over MERIT on MM-Lifelong grows with video length: MERIT wins on the day split, DeLoVi-S wins on week (+4.5) and month (+11.8) splits.",
+   "page": "6",
+   "quote": "MERIT is more accurate on the shortest video, whereas DeLoVi-S"
+  },
+  {
+   "claim": "The evolved policy transfers to Decider and Drex Max with similar accuracy, but with OpenJev average accuracy drops 6.0 points, so results depend on decision-model capability.",
+   "page": "9",
+   "quote": "In contrast, OpenJev is 6.0% lower,"
+  },
+  {
+   "claim": "A pretrained decision model used without any training is presented as both more accurate and more efficient than prior retrieval for ultra-long video.",
+   "page": "2",
+   "quote": "sults show that a pretrained decision model, used without"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Exhaustive scoring in DeLoVi-S scales linearly with video length (over 1M input tokens per question on week-long video), which motivates DeLoVi-E.",
+   "page": "7",
+   "quote": "The cost of DeLoVi-S grows linearly with the video duration,"
+  },
+  {
+   "text": "MERIT remains more accurate on EgoMemReason and LVBench, where questions need evidence from several segments.",
+   "page": "9",
+   "quote": "MERIT remains higher on EgoMemReason and"
+  },
+  {
+   "text": "Reported costs exclude memory construction (captioning and summaries).",
+   "page": "6",
+   "quote": "We do not count the cost of memory construction,"
+  }
+ ],
+ "failure_modes_found": [
+  "temporal-reference errors: top-ranked clip matches question content but not the 'last time' constraint (Fig. 8)",
+  "accuracy depends on decision-model capability (OpenJev -6.0 points, -16.8 on EgoLifeQA)",
+  "weaker than LLM-search baseline on short (day-scale) videos and multi-segment questions",
+  "single occurrence of an event can yield a confident but wrong LLM answer (handled by a wording-based rule)",
+  "linear cost growth of exhaustive decision-model scoring"
+ ],
+ "notes_for_review": "Applies closed-API decision models (Jev by default) as zero-training retrievers/rankers for long-video QA, plus an agent-evolved memory and search policy (DeLoVi-E) that cuts input tokens about 34x versus exhaustive scoring. The cleanest decision-model evidence is the single-benchmark retrieval ablation (Table 5), where the margin over a cross-encoder reranker is only 1.0 accuracy point. All results are single runs with no confidence intervals; many gaps of 1-2 points on 500-question benchmarks are likely within noise, and system-level results against MERIT and SiLVR are mixed across benchmarks and LLMs. Dev/validation questions are kept disjoint from test benchmarks, but LLM pretraining contamination and option-order sensitivity are not examined."
+}

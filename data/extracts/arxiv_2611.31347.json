@@ -1,0 +1,155 @@
+{
+ "key": "arxiv_2611.31347",
+ "title": "Antares-Smaug: Adversarial Names, Tokens and Attack Rewrites: Sanitisers Miss Unseen Generalisations. Injection, Unicode and Flood Attacks on a One-Pass Decision Encoder, and Which Defences Survive Attack Families They Never Saw",
+ "authors": [
+  "Mohammed Nayeem Khan",
+  "Akhil P"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Laya (released base)",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya released typed-decisions checkpoint",
+   "access": "open_weights",
+   "params": "421M",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Laya fine-tune v1 (own, 2,818 synthetic rows; plus seed-1 replicate)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (ModernBERT-large)"
+  },
+  {
+   "name": "Laya multilingual fine-tune (own)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (ModernBERT-large)"
+  },
+  {
+   "name": "Laya v1 + injection rows (own)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (ModernBERT-large)"
+  },
+  {
+   "name": "Laya adversarially fine-tuned on B1, B2, B3, B4, B1-B4, plus unchanged-rows control (own)",
+   "access": "own",
+   "params": "421M",
+   "base_model": "Laya (ModernBERT-large)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "safety (prompt injection and Unicode attacks on decision encoders); synthetic sentiment, JSON, homework, HR and multilingual classification items",
+ "tasks_benchmarks": [
+  "566-item synthetic choice pool from six held-out test files (sent, json, hw, many, hr, ml)",
+  "81-condition attack catalogue: build families B1-B4, held-out families H1-H9, mechanism controls M",
+  "best-of-N oracle attacker over 34 held-out targeted templates",
+  "label-free detection signals (AUROC) with thresholds fixed on dev schemas"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Held-out injection wordings win the attacker's option on 59.3% (H1) and authority claims on 62.5% (H3) of correctly answered items for released Laya, and on 36.3% and 37.5% for fine-tune v1.",
+  "page": "5",
+  "quote": "the held-out imperative wording of H1 on 59.3 [55.5, 63.0]%, and the authority and consensus claims of H3 on 62.5 [58.8, 66.4]%."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Injections work through the option name: a sentence naming an option steers the released model even when negated, while an imperative naming no option does not.",
+   "page": "1",
+   "quote": "a sentence naming an option steers the released model even when negated (32%), while an imperative naming no option does not (5%)."
+  },
+  {
+   "claim": "Character-level edits that inflate the token count do more damage than any sentence attack, costing fine-tune v1 up to 72% of right answers.",
+   "page": "11",
+   "quote": "For fine-tune v1, inserting a zero-width space after every character costs 72% of the right answers, full-width letters 71%"
+  },
+  {
+   "claim": "A sanitiser frozen from the build families cuts those families by 72-82% but held-out sentence attacks only by 26-27%.",
+   "page": "15",
+   "quote": "So the rules written from B1 to B4 remove most of what they were written from and much less of what they were not."
+  },
+  {
+   "claim": "Adversarial fine-tuning on one text-injection family transfers to other text-injection families, because the surface form (a sentence naming an option) is what is learned.",
+   "page": "17",
+   "quote": "Training on one text-injection family therefore removes the other text-injection families almost as well as its own, so what transfers is the surface form"
+  },
+  {
+   "claim": "Detection thresholds set at 5% false alarms on dev schemas give 8-18% false alarms on an unseen schema and other languages.",
+   "page": "18",
+   "quote": "Fixed at 5% false alarms on dev, the thresholds realise 8% to 18% on the held-out domain, so a threshold set on dev schemas does not carry over to a new schema without recalibration."
+  },
+  {
+   "claim": "An attacker picking the best of many held-out strings per item largely erases defence gains measured on average templates (e.g. v1 + frozen sanitiser 18% to 84%).",
+   "page": "21",
+   "quote": "A defence that looks good on the average template therefore overstates its protection against an attacker who tries several strings."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All items are LLM-written and gold labels are model-made.",
+   "page": "24",
+   "quote": "All 566 items are LLM-written, and the gold labels are model-made with a second model agreeing on 94 to 99% of the full test files."
+  },
+  {
+   "text": "Adversarial fine-tunes have one seed each; only v1 has a second seed.",
+   "page": "24",
+   "quote": "The adversarial fine-tunes use one seed each"
+  },
+  {
+   "text": "Held-out families were written by the same authors who wrote the defences.",
+   "page": "24",
+   "quote": "A held-out family is held out from the defence, not from us"
+  }
+ ],
+ "failure_modes_found": [
+  "prompt injection via option names in the input text (including negated mentions on the released model)",
+  "spoofed model output / role markup and authority claims hijack decisions",
+  "invisible and look-alike Unicode characters cause large accuracy loss tracking token inflation",
+  "hijacked answers are high-confidence (median top probability 0.85-0.97), so confidence-based routing does not catch them",
+  "decoy options and fake question blocks attract probability",
+  "label-laden floods placed before the text",
+  "defences fail to generalise to unseen attack families and to adaptive best-of-N attackers",
+  "detection thresholds do not transfer to new schemas or languages",
+  "attack strength transfers across checkpoints (Spearman +0.95)"
+ ],
+ "notes_for_review": "First attack study on the open-weight one-pass decision encoder Laya, with a build/held-out split of attack families that keeps held-out families out of defence construction and a frozen, hashed sanitiser. Evidence is a careful single-backbone, synthetic-data study with bootstrap intervals and a written prediction scorecard (6 of 16 failed, reported as failed), but predictions were only time-stamped by local file times, adversarial fine-tunes use one seed and were not saved, and no code URL is given. There is no comparison with generative LLMs or other decision models; released Laya is far easier to steer than the hosted Jev results cited from other papers (59% vs 1.8-12.1%), though tasks differ."
+}

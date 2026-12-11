@@ -1,0 +1,108 @@
+{
+ "key": "arxiv_2609.35039",
+ "title": "SeeReach-VLA: Sign-Aware Edge Deployment for Vineyard Harvesting under Occlusion",
+ "authors": [
+  "Heng Zhang"
+ ],
+ "date": "2026-09-28",
+ "is_decision_model_study": false,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model (sign-aware VLA with sign-classification head)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "robotics / agricultural harvesting (vision-language-action, edge deployment)",
+ "tasks_benchmarks": [
+  "simulated quadruped + 6-DoF arm trellis harvesting with synthetic foliage (planned)",
+  "fixed-trellis hardware feasibility test on Jetson Orin NX (planned)",
+  "companion-paper multi-view vineyard dataset"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No results are reported. The paper describes the architecture and a planned evaluation only.",
+  "page": "4",
+  "quote": "[Results to be reported in the final version.]"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The model learns the sign of the approach effect as an explicit discrete classification and uses that prediction to gate action generation.",
+   "page": "4",
+   "quote": "The architecture learns the sign of the approach effect as an explicit discrete classification task, uses that prediction to gate action generation"
+  },
+  {
+   "claim": "The output of the three-way sign classifier changes the action distribution through a gating mechanism.",
+   "page": "2",
+   "quote": "output modulates the action distribution through a gating"
+  },
+  {
+   "claim": "For edge hardware, the system is split into a slow sign-and-intent branch and a fast action branch.",
+   "page": "4",
+   "quote": "The system is designed for Jetson-class hardware with an asynchronous low-frequency sign-and-intent branch and a high-frequency action branch."
+  },
+  {
+   "claim": "Existing active-vision and instruction-aware VLAs do not model the direction of the occlusion effect.",
+   "page": "1",
+   "quote": "rather than its directional effect. Neither family learns the"
+  },
+  {
+   "claim": "The planned evaluation is a Pareto front of success rate against edge latency, compared with other VLA baselines.",
+   "page": "4",
+   "quote": "We evaluate on a Pareto front over harvesting success rate and edge inference latency against standard, active-vision, and instruction-aware VLA baselines."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The hardware test uses a fixed trellis with marker-based ground truth. Full field deployment is not claimed.",
+   "page": "3",
+   "quote": "with marker-based ground truth; full field deployment is not"
+  },
+  {
+   "text": "The results come from a single robot platform and a single crop.",
+   "page": "3",
+   "quote": "Single platform and single crop. Results are obtained on"
+  },
+  {
+   "text": "Dynamic whole-body control is out of scope.",
+   "page": "4",
+   "quote": "Dynamic whole-body control is out of scope."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a robotics VLA with a small three-way classification head that gates actions. It is not an LLM decision model in the survey's sense, so it is at most a loose analogy for 'decision head gates downstream generation'. The paper is a design and protocol only: the conclusion says results will come in a final version, so there is no evidence to extract. The paper calls its hypotheses (H1–H6) 'pre-registered', but they are only written in the paper itself and no external registry is cited, so preregistered is coded 'no'. Most references are anonymous arXiv preprints with no identifiers, so they could not be verified."
+}

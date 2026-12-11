@@ -1,0 +1,41 @@
+{
+ "key": "arxiv_2611.39842",
+ "results": [
+  {
+   "model": "Osler-9B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU-Pro",
+   "subset": "mmlu_pro_health (n = 781)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 69.78,
+   "page": "13",
+   "quote": "mmlu_pro_health 781 0.6978 0.6312 0.7081 0.7362 0.6953 0.7759"
+  },
+  {
+   "model": "Osler-4B",
+   "family": "own",
+   "authors_built_it": true,
+   "benchmark": "MMLU-Pro",
+   "subset": "mmlu_pro_health (n = 781)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 63.12,
+   "page": "13",
+   "quote": "mmlu_pro_health 781 0.6978 0.6312 0.7081 0.7362 0.6953 0.7759"
+  },
+  {
+   "model": "pplx-27B",
+   "family": "perplexity",
+   "authors_built_it": false,
+   "benchmark": "MMLU-Pro",
+   "subset": "mmlu_pro_health (n = 781)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 77.59,
+   "page": "13",
+   "quote": "mmlu_pro_health 781 0.6978 0.6312 0.7081 0.7362 0.6953 0.7759"
+  }
+ ]
+}

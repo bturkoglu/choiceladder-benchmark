@@ -1,0 +1,155 @@
+{
+ "key": "arxiv_2611.30096",
+ "title": "When “A or B” Is Less Likely than A: Coherent Probabilities for Vision Decision Models",
+ "authors": [
+  "Seongrae Noh",
+  "SeongEun Hong",
+  "HyeongYeop Kang"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "d3-lite",
+   "access": "open_weights",
+   "params": "0.85B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-nano",
+   "access": "open_weights",
+   "params": "2.2B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-mini",
+   "access": "open_weights",
+   "params": "4.5B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-flash",
+   "access": "open_weights",
+   "params": "8.4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3",
+   "access": "open_weights",
+   "params": "26B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "CORE-fine-tuned d3 models (LoRA, own)",
+   "access": "own",
+   "params": "0.85B to 26B",
+   "base_model": "d3 family"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (vision multiple-choice question answering, incl. web-agent and chart/infographic items)",
+ "tasks_benchmarks": [
+  "CV-Bench",
+  "BLINK",
+  "RealWorldQA",
+  "CharXiv",
+  "InfographicVQA",
+  "Mind2Web",
+  "R-Bench",
+  "Jev Decision Index vision suite",
+  "A-OKVQA (cross-dataset training)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3 seeds per baseline; 5 (d3-lite) or 3 (other sizes) for CORE; 2 for some ablations",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On d3-lite, CORE lowers the partition violation from 14.8 to 5.8 points (hard items 25.7 to 8.5; best trained baseline LLM-as-Jev† 9.4) and ECE from 5.6 to 1.7, with accuracy 67.1 vs 60.8 for the base model.",
+  "page": "5",
+  "quote": "14.8 to 5.8 and on the hard items from 25.7 to 8.5, and it"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Vision decision models give a merged option less probability than one of the options it contains.",
+   "page": "1",
+   "quote": "Figure 1. A vision decision model assigns a merged option less probability than one of the options it contains."
+  },
+  {
+   "claim": "Under-additivity appears at every d3 model size (mean additivity error −11.5 at 0.85B to −5.4 at 26B) and supervised fine-tuning on labels does not remove it.",
+   "page": "2",
+   "quote": "Figure 2. Merged options receive less than the sum of their members, and fine-tuning on labels does not remove it."
+  },
+  {
+   "claim": "Temperature scaling, option sorting and order averaging barely change the violation; one yes/no query per option (OBS) reduces it to 11.6 at k times the inference cost, while CORE adds no inference cost.",
+   "page": "6",
+   "quote": "OBS reduces it at k times the inference cost, and C ORE at"
+  },
+  {
+   "claim": "CORE has the lowest partition violation of all trained methods, but cross-entropy baselines trained on the regrouped questions are more accurate.",
+   "page": "14",
+   "quote": "Among trained methods, C ORE has the lowest partition violation at both sizes; all baselines more accurate than C ORE use cross-entropy."
+  },
+  {
+   "claim": "Coherence does not imply correctness: a model can be coherent across regroupings and still wrong.",
+   "page": "25",
+   "quote": "Coherence constrains how a model’s probabilities relate across regroupings of the op- tions; it does not make the answer to the original question correct."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only merged options that list their members are tested; broader events (e.g. 'left half') are future work.",
+   "page": "8",
+   "quote": "Limitations. We test only merged options that list their"
+  },
+  {
+   "text": "Hyperparameters were chosen on the evaluation items without a separate validation split.",
+   "page": "12",
+   "quote": "items, without a separate validation split, and kept fixed for"
+  },
+  {
+   "text": "Hard items are selected by the base model's own violations, so part of improvement over the base model on them is regression to the mean.",
+   "page": "3",
+   "quote": "ment over the base model on it is regression to the mean;"
+  }
+ ],
+ "failure_modes_found": [
+  "under-additivity of merged options (subadditivity) at all model sizes",
+  "option-order sensitivity",
+  "independence-of-irrelevant-alternatives violations when options are dropped or added",
+  "SFT raises incoherence and miscalibration (overconfidence)",
+  "CORE over-corrects some merges (over-additivity)",
+  "coherent but wrong answers",
+  "weaker transfer to merge wording without a connective ('X / Y')",
+  "generative VLMs scored by letter probability are less coherent than decision models"
+ ],
+ "notes_for_review": "New diagnostic (partition violation under option merges/splits/drops/adds) and a LoRA training method (CORE) that pulls all regroupings of a question toward one mixed frozen-model/label target; ablations show the target, not the sampled reward, does the work. Evidence is fairly careful: 1,050 held-out items from seven public benchmarks, multiple seeds, paired item-bootstrap intervals, confidence-matched controls and unseen-wording tests. Caveats: hyperparameters and the ACRE/PA-GRPO learning rates were tuned on the evaluation items, accuracy is below SFT†/LLM-as-Jev† trained on the same regrouped questions, and on generative VLMs CORE is less accurate than SFT. Arxiv preprint, not peer reviewed; authors state Claude Code assisted the experiments and writing."
+}

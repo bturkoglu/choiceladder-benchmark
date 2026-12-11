@@ -1,0 +1,96 @@
+{
+ "key": "zenodo_24400722",
+ "title": "Agentic DOOM: System One in play (demo video)",
+ "authors": [],
+ "date": "2026-11-20",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "System One (own model inside the Agentic DOOM engine)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (game agents: monster action selection under contracts)",
+ "tasks_benchmarks": [
+  "Agentic DOOM demo run on map E1M1 at Ultra-Violence (build 90 of agentarena.ca)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In the 30-second demo, the page's stats line shows System One made 248 of 290 choices; the rest fell back to the script.",
+  "page": "abstract",
+  "quote": "At 22 s the page's own stats line reads 248 of 290 choices picked by System One."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "System One is a small trained decision model in the engine that scores a monster's allowed choices and picks one only when confident enough.",
+   "page": "abstract",
+   "quote": "J turns on System One (experimental), a small trained decision model inside the engine: where a monster's contract leaves more than one choice, it scores the choices and picks one when it is confident enough."
+  },
+  {
+   "claim": "When System One is not confident, a script picks, and a contract still grants or refuses every action.",
+   "page": "abstract",
+   "quote": "Otherwise the script picks, and the contract still grants or refuses every action."
+  },
+  {
+   "claim": "Each monster is a declared state machine whose proposed actions are checked against a contract.",
+   "page": "abstract",
+   "quote": "Every monster is a declared state machine, and each action one proposes is checked against its contract and granted or refused."
+  },
+  {
+   "claim": "System One's picks for monsters that lost sight of the player are based on each monster's memory.",
+   "page": "abstract",
+   "quote": "monsters that lost sight of the player show System One's picks, made from what each monster remembers."
+  },
+  {
+   "claim": "The recording was made in real time with a scripted player.",
+   "page": "abstract",
+   "quote": "The player was driven by a script through key presses and the page's own facing hook, in real time; nothing is sped up."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "System One is labelled experimental.",
+   "page": "abstract",
+   "quote": "J turns on System One (experimental)"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This record is a 30-second demo video, not an evaluation: it shows a small own decision model with a confidence threshold and a script fallback, all gated by per-action contracts. The only number is a coverage count (248 of 290 choices picked by System One) from a single scripted run; no accuracy, baseline, or calibration is reported here. Held-out results are said to be on a separate engine page archived in a linked record, which should be extracted on its own if it is in scope. Authors, model size, architecture and training method are not stated."
+}

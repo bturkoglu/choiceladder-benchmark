@@ -1,0 +1,131 @@
+{
+ "key": "arxiv_2611.15572",
+ "title": "Learning a calibrated decision head from logged bandit feedback",
+ "authors": [
+  "Ye Yuan"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "own model (jevmark decision head, independent re-implementation of the Jev concept), 0.6B",
+   "access": "own",
+   "params": "0.6B",
+   "base_model": "Qwen3-0.6B-Base"
+  },
+  {
+   "name": "own model (jevmark decision head), 1.7B",
+   "access": "own",
+   "params": "1.7B",
+   "base_model": "Qwen3-1.7B-Base"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general (intent classification, sentiment, emotion; adaptation from logged deployment feedback)",
+ "tasks_benchmarks": [
+  "CLINC150",
+  "SST-5",
+  "AG News",
+  "Yelp",
+  "emotion (dair-ai/emotion)",
+  "Banking77 (10-option construction)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "From logged bandit feedback alone, CAPS beats positive-only fine-tuning on Banking77 by 2.6 accuracy points with .053 lower ECE and lower selective risk (three seeds against one baseline seed), but stays 1.5 points below full-label training at 0.6B.",
+  "page": "1",
+  "quote": "beats fine-tuning on confirmed answers only, which discards negatives: on Banking77 by 2.6 accuracy points, .053 lower ECE and lower selective risk (three seeds against one baseline seed)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Using the Brier or log score of the sampled action's own probability as a detached REINFORCE reward collapsed accuracy on ordered-scale questions.",
+   "page": "1",
+   "quote": "in one run it cut accuracy on ordered-scale questions from .636 to .111"
+  },
+  {
+   "claim": "With full labels, no bandit arm beat cross-entropy plus a single temperature on mean ECE over four unseen label schemas.",
+   "page": "1",
+   "quote": "with full labels, none of four tested bandit arms beat cross-entropy plus one temperature on mean expected calibration error (ECE) over four unseen label schemas"
+  },
+  {
+   "claim": "On emotion data, where the logging policy is often wrong, CAPS leads positive-only fine-tuning by 21.7 accuracy points on a single seed.",
+   "page": "11",
+   "quote": "CAPS leads positive-only SFT by 21.7 points on one seed"
+  },
+  {
+   "claim": "Propensity (IPS) weighting added nothing over the unweighted direct method on this log.",
+   "page": "9",
+   "quote": "On this log, the unweighted direct method is enough: no propensity-weighted arm beats it on accuracy with an interval excluding 0."
+  },
+  {
+   "claim": "Under flipped feedback, early stopping on the held-out log score of logged outcomes avoided memorising the noisy draw.",
+   "page": "10",
+   "quote": "Early stopping on the held-out log score of logged outcomes (7) picked steps before the collapse in all three runs."
+  },
+  {
+   "claim": "Against gpt-4.1-mini on a 500-record Banking77 subset, the CAPS-Brier head is not distinguishable from the API model.",
+   "page": "11",
+   "quote": "Paired over the same records, CAPS-Brier’s seed mean is +.014 [−.010, +.037] above it, within noise"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Feedback is simulated from gold labels; real feedback is delayed, biased and has an unknown noise rate.",
+   "page": "12",
+   "quote": "Real feedback is delayed and biased towards some errors, and its noise rate, which backward correction needs, is unknown."
+  },
+  {
+   "text": "Label audits by two LLM judges found label problems, so calibration is measured against noisy labels.",
+   "page": "13",
+   "quote": "The clean feedback inherits these labels, so every calibration number here is measured against labels that are themselves noisy."
+  },
+  {
+   "text": "The gap to full-label training does not shrink with N; logged feedback does not replace labels.",
+   "page": "13",
+   "quote": "The gap to full labels does not shrink with N, so the claim is that using failures beats discarding them, not that it replaces labels."
+  }
+ ],
+ "failure_modes_found": [
+  "collapse under detached proper-score reward on the sampled action's probability (wrong actions rewarded, zero signal at K=2)",
+  "overconfidence on unseen label schemas (ECE up to .22)",
+  "overconfidence of positive-only fine-tuning that discards negatives",
+  "memorisation of noisy feedback without early stopping",
+  "in-domain forgetting after adaptation (2.7 to 4.3 points for CAPS-Brier)",
+  "option-letter position bias (mitigated by randomised option order)"
+ ],
+ "notes_for_review": "Independent, single-author re-implementation of a Jev-style decision head (option-letter logits in one forward pass, LoRA on Qwen3 0.6B/1.7B) that adapts from logged bandit feedback via a proper score on the chosen action (CAPS). Evidence is careful about uncertainty (paired record-bootstrap intervals, seed ranges, full provenance and public code/adapters/run files), but feedback is simulated, baselines such as positive-only SFT have one seed, and Banking77 is a 10-option construction not comparable with published 77-way results. Main CAPS arms have three seeds; positive-only SFT and some full-label baselines have one, and the noise sweep has one seed per rate. Code and the paper draft were written with Claude Code, and label audits were done by LLM judges with no human pass."
+}

@@ -1,0 +1,234 @@
+{
+ "key": "arxiv_2611.35121",
+ "title": "Decision Models as Rerankers: Matching Commercial Rerank APIs at a Fraction of the Cost",
+ "authors": [
+  "Jakob Gruber"
+ ],
+ "date": "2026-11-25",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Perplexity Decider v1.3",
+   "access": "open_weights",
+   "params": "26.1B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider Flash v1.3",
+   "access": "open_weights",
+   "params": "4.54B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider v1.2",
+   "access": "open_weights",
+   "params": "26.1B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Perplexity Decider Flash v1.2",
+   "access": "open_weights",
+   "params": "4.54B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "OpenAI GPT-6 Luna (Decisions)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1.1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1-ultra",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Liquid d1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "TypeSafe Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Inception Mercury Decide",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Morph Reflex",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Baseten elephant-1",
+   "access": "open_weights",
+   "params": "9.41B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Baseten joey-1",
+   "access": "open_weights",
+   "params": "2.72B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nace Drex v2.0",
+   "access": "open_weights",
+   "params": "35.1B (MoE)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Nace Drex Max v1.1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Google Gemini Decision 1",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Upstage Solar Decide Flash",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux-Decision v1.1 9B Instant",
+   "access": "open_weights",
+   "params": "9.65B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "information retrieval / RAG reranking",
+ "tasks_benchmarks": [
+  "TREC Deep Learning 2019 and 2020 (BM25 top 100)",
+  "BEIR: TREC-COVID, NFCorpus, Touché-2020, DBPedia, SciFact, Signal-1M, TREC-News, Robust04",
+  "BRIGHT (all 12 sets)",
+  "TREC-News and Robust04 full documents",
+  "MLDR German long documents (BM25, mistral-embed, Qwen3 Embedding 8B first stages; 1,024 and 8,192 token cuts)",
+  "2,000-token chunks from MLDR German, TREC-News, Robust04"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Averaged over six benchmark families, Perplexity Decider v1.2 (one yes/no question per passage) reaches nDCG@10 0.540, equal to Voyage Rerank 3 and Cohere Rerank 4 Pro, at $1.27 vs $2.84 and $5.05 per 1,000 queries.",
+  "page": "12",
+  "quote": "Perplexity v1.2 per passage is equal to Voyage Rerank 3 and Cohere Rerank 4 Pro. It costs $1.27 per 1,000 queries, against $2.84 for Voyage Rerank 3 and $5.05 for Cohere Rerank 4 Pro."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "On reasoning-heavy BRIGHT, 17 of 22 decision-model setups beat the best dedicated rerankers.",
+   "page": "15",
+   "quote": "Seventeen of the 22 decision-model setups score above the best dedicated rerankers, Voyage Rerank 2.5 and Cohere Rerank 4 Pro (both 0.235)."
+  },
+  {
+   "claim": "On BEIR, dedicated rerankers lead the best decision models, mostly significantly.",
+   "page": "15",
+   "quote": "On BEIR, the dedicated rerankers lead. Six of them score above the best decision models, five of them significantly."
+  },
+  {
+   "claim": "In the multiple-choice variant, some models depend on the first-stage candidate order; shuffling drops Perplexity v1.2 below BM25 on SciFact.",
+   "page": "21",
+   "quote": "On SciFact, where BM25 alone is strong (0.679), Perplexity v1.2 loses 0.130 when the order is shuffled and ends below BM25."
+  },
+  {
+   "claim": "The top model on the Artificial Analysis Decision Index is the weakest reranker of the 14 indexed models when asked with multiple choice.",
+   "page": "25",
+   "quote": "The top decision model of the index on that day, Drex Max v1.1, is the weakest of the fourteen as a reranker."
+  },
+  {
+   "claim": "Google's content filter blocked 6.8% of queries to Gemini Decision 1 on public benchmark data.",
+   "page": "25",
+   "quote": "For Gemini Decision 1, Google blocked the request of 409 of the 6,003 queries (6.8%) before the model saw it."
+  },
+  {
+   "claim": "GPT-6 Luna refused 2.4% of queries, concentrated on a few sets.",
+   "page": "24",
+   "quote": "GPT-6 Luna refused 142 of the 6,003 queries (2.4%, Table 12)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single run per system and set; provider-side model changes between runs are not covered by the significance test.",
+   "page": "30",
+   "quote": "The main tables use one run of each system on each set. The significance test covers the choice of queries, but not changes the provider makes to a model between runs."
+  },
+  {
+   "text": "All benchmarks are public, so training-data contamination is possible for any system.",
+   "page": "31",
+   "quote": "All benchmarks are public, so their documents or judgements may have been part of the training data of any system."
+  },
+  {
+   "text": "Shared queries across sets make the bootstrap intervals of both overall means too narrow.",
+   "page": "31",
+   "quote": "The intervals of both means are therefore too narrow."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in multiple-choice ranking (Drex Max v1.1 drops 0.525 to 0.180 on SciFact when shuffled)",
+  "quality collapse on large multi-option requests (Drex Max v1.1 below BM25 on requests above ~30k tokens)",
+  "refusals on harmless public benchmark queries (GPT-6 Luna 2.4%)",
+  "provider content-filter blocks (Gemini Decision 1 6.8%, up to 39% of a set)",
+  "rounded or coarse probabilities causing ties that fall back on first-stage order (GPT-6 Luna, Jev 1.14)",
+  "request rejections forcing fallback to per-passage questions",
+  "general decision leaderboard rank not predictive of reranking quality"
+ ],
+ "notes_for_review": "Independent single-author arXiv preprint comparing 22 setups from 19 decision models (12 vendors) against nine dedicated rerankers on 35 public IR test sets, with paired bootstrap intervals, list-price cost accounting and a shuffle control; the quality metric is nDCG@10, not accuracy or F1. Evidence is broad but each system ran once, the variant choice and screening used sets that are also in the evaluation, and the per-passage Drex Max v1.1 run was added after its weak multiple-choice result. Multiple-choice results partly benefit from first-stage candidate order and first-stage tie-breaking. The arXiv stamp says 25 Nov 2026 while the paper header says 30 November 2026; no code or data release is stated in the text read, and the author reports using Claude Code to write experiment scripts and help with the text."
+}

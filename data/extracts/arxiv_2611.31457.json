@@ -1,0 +1,112 @@
+{
+ "key": "arxiv_2611.31457",
+ "title": "Taxi: Analyzing Agents at (Real) Scale",
+ "authors": [
+  "Guy Dar"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "configured Jev-style decision model (interface from TypeSafe AI Jev; specific model not named)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score"
+ ],
+ "domain": "agents/tool gating (agent trajectory observability, taxonomy routing, evaluators; security triage agents on SastBench)",
+ "tasks_benchmarks": [
+  "SastBench (2,737 static-analysis findings, 4 agents, 10,515 runs, 87,140 steps)",
+  "internal production agent trajectories (anecdotal case studies)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Used as an analysis tool on SastBench, the Jev-style decision model found that agent 'vulnerable' verdicts showing an attacker path were right 18% of the time versus 9% without; the decision model's own accuracy is not measured.",
+  "page": "29",
+  "quote": "verdicts that show a path are right 18% of the time (95% interval 15–22%, resampling commits), and those that do not, 9% (7–12%)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev-style decision models take a state and bounded questions and return typed, probabilistic decisions instead of generated text.",
+   "page": "2",
+   "quote": "These models accept a state and bounded questions and return typed decisions with probabilities rather than generated text"
+  },
+  {
+   "claim": "The author argues the decision model's cost profile allows semantic judgments far more broadly than generative-model calls.",
+   "page": "3",
+   "quote": "Its cost profile permits semantic decisions to be applied far more broadly than generative-model calls"
+  },
+  {
+   "claim": "Taxonomy routing uses a Choice question with a 'None of these' option and a confidence threshold; low-confidence answers leave the step at its parent.",
+   "page": "13",
+   "quote": "A low-confidence or none-of-these answer leaves the step at its parent."
+  },
+  {
+   "claim": "In Jev-based taxonomy construction, the decision model makes all decisions and an LLM only writes category text.",
+   "page": "18",
+   "quote": "an LLM is called only to write a category once a change has been decided."
+  },
+  {
+   "claim": "Keyword rules cannot capture semantic, polar questions, which motivates using a decision model.",
+   "page": "29",
+   "quote": "Some questions are semantic and polar, which keyword rules cannot capture"
+  },
+  {
+   "claim": "Scoring 11,760 steps with the decision model took under 5 minutes, and construction about 8 minutes.",
+   "page": "30",
+   "quote": "Scoring took 11,760 decision-model calls (under 5 minutes) and construction about 8 minutes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Jev-style routing and evaluator criteria are recent and not tested end to end; marked experimental.",
+   "page": "6",
+   "quote": "Jev-style routing and evaluator criteria have only recently been integrated into Taxi and have not yet been tested end to end across the full system"
+  },
+  {
+   "text": "The decision-model-built mistake taxonomy covers only the top-scoring 5% of steps, so rates are lower bounds.",
+   "page": "30",
+   "quote": "Lower bounds: only the highest-scoring 5% of steps was categorized."
+  }
+ ],
+ "failure_modes_found": [
+  "none measured for the decision model itself",
+  "keyword rules misfire on negated phrasing (motivation, not a measured decision-model result)"
+ ],
+ "notes_for_review": "A technical report from a security company describing an agent-trajectory analysis system that adds an experimental Jev-style decision-model path for taxonomy routing, taxonomy construction and yes/no evaluators. The decision model is used as an instrument, not evaluated: there is no accuracy, calibration or comparison against a generative LLM, embeddings or rules, and the cost advantage is asserted only in a qualitative table. The useful evidence for the survey is the deployment pattern (choice with 'none of these' plus a threshold, cheap SQL pre-filtering before model calls) and throughput figures such as 11,760 calls in under 5 minutes. The specific model behind the interface is not named, and the code is not released."
+}

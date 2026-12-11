@@ -1,0 +1,77 @@
+{
+ "key": "10.17605_osf.io_kfs5j",
+ "title": "Can decision models code patient testimonials as well as generative large language models? A preregistered comparison against human coders",
+ "authors": [],
+ "date": "2026-11-27",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unclear",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "clinical (coding of patient testimonials)",
+ "tasks_benchmarks": [
+  "coding of patient testimonials, judged against two human coders"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a preregistration only; no results are reported.",
+  "page": "abstract",
+  "quote": "Preregistration of a methods study: can decision models match or exceed generative LLMs at coding patient testimonials, judged against two human coders?"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study is a preregistered comparison of decision models with generative LLMs at coding patient testimonials, with two human coders as the reference.",
+   "page": "abstract",
+   "quote": "Can decision models code patient testimonials as well as generative large language models? A preregistered comparison against human coders"
+  },
+  {
+   "claim": "The registration includes a protocol and a 22-file package with labels, questions and stories data.",
+   "page": "abstract",
+   "quote": "the 22 files of registration_package.zip, uploaded unzipped (the data/labels, data/questions, and data/stories subfolders are flattened into data/; file contents unchanged, see SHA256SUMS.txt)"
+  },
+  {
+   "claim": "The authors hold a SHA-256 hash of the registration package so its contents can be checked later.",
+   "page": "abstract",
+   "quote": "SHA-256 of registration_package.zip, held by the authors: a63711e6c9b2288f1fcd2b95b6909928a67b90f4e656a6df026fb11dc0ff068d"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "OSF preregistration posted 2026-11-27, three days before the corpus cut-off; it reports no results. The record does not name the decision models, the generative LLMs, the readout, or the metrics, so it can only be cited as a planned preregistered comparison against human coders. Hash-locking the package before results is good hygiene and fits a hygiene/open-challenges discussion; re-check for a results record before final submission."
+}

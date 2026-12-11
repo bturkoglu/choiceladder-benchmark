@@ -1,0 +1,123 @@
+{
+ "key": "arxiv_2611.32365",
+ "title": "The Control-Flow Tax: Specialized Decision Routing for LLM Agent Workflows",
+ "authors": [
+  "Zhikai Cheng",
+  "Shuanghu Wang",
+  "Li Jiang"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "agents/tool gating (software documentation workflow routing) and customer service (retail tool-vs-reply selection)",
+ "tasks_benchmarks": [
+  "D01 queue-normalization documentation workflow (authored, not held out)",
+  "D02 JSON Merge Patch documentation workflow",
+  "D03 Retry-After application profile documentation workflow",
+  "D04 Semantic Version precedence documentation workflow",
+  "100 counterfactual retail decision states authored from tau2-bench v1.0.1 test accounts (17 candidate actions)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "10 matched B/C pairs per condition (workflow, generation seeds not controlled); single run per case (retail)",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With Jev handling both next-step choice and existence checks while Sol generates, mean workflow cost on D01 falls by 49.6% (95% CI 42.9-56.3) and elapsed time by 33.2% (19.6-46.7) versus matched Sol controls; Sol and Jev both pick accepted actions on 100/100 retail states, Jev at 97.88% lower cost.",
+  "page": "1",
+  "quote": "On the initial task, mean cost falls by 49.6% (95% paired-bootstrap interval: 42.9% to 56.3%) and elapsed time by 33.2% (19.6% to 46.7%)."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Control-flow routing makes up 42.5% of the Sol-only baseline reference cost on D01.",
+   "page": "1",
+   "quote": "control-flow routing accounts for 42.5% of baseline reference cost on the initial task"
+  },
+  {
+   "claim": "Replacing only the Boolean existence gate with Jev cuts gate cost by 97.6% but full-run cost by only 1.8%.",
+   "page": "9",
+   "quote": "Jev reduces existence-check cost by 97.6%, yet full-run cost falls by only 1.8% (Table 3)."
+  },
+  {
+   "claim": "Cheap general-purpose routers can lose their savings through longer trajectories; Haiku hit the 80-request cap in every D01 full-routing run.",
+   "page": "9",
+   "quote": "Haiku reaches the 80-request cap in all ten C runs."
+  },
+  {
+   "claim": "Jev followed the minimum-length trajectory in all 40 full-routing runs across the four tasks.",
+   "page": "10",
+   "quote": "Jev follows this trajectory in all 40 E2 runs across D01–D04, with 10.0 requests per run and no repeated document generation."
+  },
+  {
+   "claim": "Cost reductions of about 40-43% recur on the three additional tasks.",
+   "page": "12",
+   "quote": "Jev E2 reduces full-run cost on D02 by 41.6% [40.4, 42.8], D03 by 42.9% [38.6, 47.8], and D04 by 40.5% [37.2, 45.0]."
+  },
+  {
+   "claim": "On 100 reviewed retail states both Sol and Jev choose an accepted action every time, with Jev much cheaper and faster per request.",
+   "page": "11",
+   "quote": "Jev uses 97.88% less reference cost and 72.30% less mean request time."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The main workflow task was inspected during development and is not held out.",
+   "page": "6",
+   "quote": "We inspected this task during system development; it is not a held-out benchmark."
+  },
+  {
+   "text": "Artifact quality of the generated documents is not independently assessed.",
+   "page": "3",
+   "quote": "We measure full sessions and retain request-limit outcomes, but do not independently establish artifact-quality equivalence."
+  },
+  {
+   "text": "Retail acceptable-action labels were reviewed by a single project-side reviewer.",
+   "page": "8",
+   "quote": "This is single-reviewer project-side assessment, not independent blinded adjudication."
+  }
+ ],
+ "failure_modes_found": [
+  "low-tariff general-purpose routers (Haiku, Luna) trigger extra expensive generation calls and longer trajectories",
+  "Haiku looped to the request cap in all D01 full-routing runs (734% cost increase)",
+  "gate-only specialization yields negligible session-level savings (Amdahl-style ceiling)",
+  "Sonnet as router raised cost on all three expansion tasks"
+ ],
+ "notes_for_review": "Independent (Talkdesk, not TypeSafe) application study using Jev as a closed-API finite-choice controller inside an agent loop, measuring whole-session cost and time rather than per-decision accuracy. Evidence is modest in scope: four authored documentation tasks, ten pairs per condition, unseeded generation, post hoc pointwise bootstrap CIs, and costs from reference tariffs rather than invoices. The retail accuracy comparison hits a ceiling (both 100/100 on single-reviewer labels), so it shows parity rather than discriminating between models; Jev calibration is not measured and the authors state the savings cannot be attributed causally to Jev's architecture. Code repository is announced but private until publication."
+}

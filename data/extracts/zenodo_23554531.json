@@ -1,0 +1,103 @@
+{
+ "key": "zenodo_23554531",
+ "title": "ptbr-writer: português técnico controlado para pessoas e agentes",
+ "authors": [],
+ "date": "2026-10-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "unnamed local decision model served by Ollaya",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "technical-writing review in Brazilian Portuguese (controlled language), multilingual",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No accuracy, latency or other measured result is reported; the regression cases were written but not run.",
+  "page": "abstract",
+  "quote": "No measure of accuracy is reported: the regression cases are written and were not run, and the latency and accuracy of the local models on pt-BR were not measured."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The tool uses 13 controlled-language rules, adapted from the 8 rules of PTC plus 5 new ones.",
+   "page": "abstract",
+   "quote": "ptbr-writer adapts the 8 rules of PTC and adds 5, for 13 rules in total, PTW-1 to PTW-13."
+  },
+  {
+   "claim": "The browser extension frames text review as a decision task.",
+   "page": "abstract",
+   "quote": "The extension treats a review as a decision"
+  },
+  {
+   "claim": "A local decision model served by Ollaya can label which rule each sentence breaks, with a probability, without generating text.",
+   "page": "abstract",
+   "quote": "it accepts a local decision model, served by Ollaya, which says which rule each sentence breaks, with a probability, and generates no text."
+  },
+  {
+   "claim": "The rules are delivered through a Claude Code plugin, an OpenCode installer and a Chrome/Firefox extension.",
+   "page": "abstract",
+   "quote": "The same rules reach the writer by three paths: a Claude Code plugin, an installer for OpenCode and a browser extension for Chrome and Firefox."
+  },
+  {
+   "claim": "Runtime tools are sha256-pinned static Rust binaries and unchecked claims carry a warning mark.",
+   "page": "abstract",
+   "quote": "The runtime tools are static Rust binaries pinned by sha256, and each claim that was not checked carries a warning mark."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Regression cases were written but not run.",
+   "page": "abstract",
+   "quote": "the regression cases are written and were not run"
+  },
+  {
+   "text": "Latency and accuracy of the local models on pt-BR were not measured.",
+   "page": "abstract",
+   "quote": "the latency and accuracy of the local models on pt-BR were not measured"
+  },
+  {
+   "text": "The OpenCodeReview integration is not finished.",
+   "page": "abstract",
+   "quote": "the OpenCodeReview integration is not done yet"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A tool description (Zenodo preprint) for a pt-BR controlled-language writing assistant in which a local decision model, served by Ollaya, is one optional backend that flags rule violations per sentence with a probability. The decision model is not named and its size, base model and training are not given. The record states plainly that no accuracy or latency was measured, so it carries no evaluative weight; it is useful only as an example of decision models being wired into writing/review tools. Authors are not listed in the abstract text."
+}

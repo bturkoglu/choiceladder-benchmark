@@ -1,0 +1,112 @@
+{
+ "key": "zenodo_24544095",
+ "title": "Sindhi-Jev: a small dot-aware checker for Sindhi OCR",
+ "authors": [],
+ "date": "2026-11-25",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Sindhi-Jev",
+   "access": "own",
+   "params": "7M",
+   "base_model": "unknown"
+  },
+  {
+   "name": "MiniCPM-OCR Jev (baseline)",
+   "access": "unclear",
+   "params": "2B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "OCR verification (Sindhi script), multilingual",
+ "tasks_benchmarks": [
+  "Ranking wrong vs correct Sindhi OCR outputs on word crops",
+  "Frozen hand-labelled real-scan set: 336 word crops, 14 printed Sindhi sources, 5 Tesseract models",
+  "Dot-error subset",
+  "Full-line inputs (out of scope)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 336 real Sindhi word crops the 7M checker reaches AUROC 0.884 (0.935 on dot errors), level with a 2B general verifier (0.885 / 0.879).",
+  "page": "abstract",
+  "quote": "it ranks wrong OCR outputs above correct ones with AUROC 0.884 (0.935 on dot errors), level with a 2B general verifier (MiniCPM-OCR Jev, 0.885 / 0.879)"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Sindhi-Jev is a 7M-parameter render-and-verify model that runs on CPU via ONNX.",
+   "page": "abstract",
+   "quote": "It is a 7M-parameter render-and-verify model that runs on CPU (ONNX)."
+  },
+  {
+   "claim": "It checks OCR text against a scanned word crop and flags letters with wrong dots.",
+   "page": "abstract",
+   "quote": "Sindhi-Jev checks whether Sindhi OCR text matches a scanned word crop and flags the letters whose dots look wrong."
+  },
+  {
+   "claim": "It matches a 2B general verifier overall and is higher on dot errors (0.935 vs 0.879).",
+   "page": "abstract",
+   "quote": "AUROC 0.884 (0.935 on dot errors), level with a 2B general verifier (MiniCPM-OCR Jev, 0.885 / 0.879)"
+  },
+  {
+   "claim": "It outperforms OCR confidence, engine agreement and a text-only checker.",
+   "page": "abstract",
+   "quote": "above OCR confidence (0.835), engine agreement (0.819) and a text-only checker (0.714)"
+  },
+  {
+   "claim": "The evaluation set is frozen and hand-labelled from real scans.",
+   "page": "abstract",
+   "quote": "On a frozen, hand-labelled set of real scans (336 word crops from 14 printed Sindhi sources, 5 Tesseract models)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The model only works on word crops and fails on full lines (AUROC 0.458).",
+   "page": "abstract",
+   "quote": "It is built for word crops; on full lines it fails (0.458)."
+  },
+  {
+   "text": "Real scan images of the benchmark are not released, only labels.",
+   "page": "abstract",
+   "quote": "the labels of the real benchmark (real scan images are not included)"
+  }
+ ],
+ "failure_modes_found": [
+  "fails on full-line inputs (AUROC 0.458, below chance)"
+ ],
+ "notes_for_review": "A very small (7M) task-specific verifier for Sindhi OCR that matches a 2B general verifier on a frozen real-scan set and does better on dot errors. The only metric reported is AUROC (recorded as 'no' under accuracy_or_f1); no CIs, seeds or latency/cost numbers are given, so the size advantage is not quantified as speed or cost. The test set is small (336 crops), the work is a non-peer-reviewed Zenodo software record, and authors are not named in the abstract text. The clearly stated failure on full lines (0.458) is a useful scope boundary for small decision models."
+}

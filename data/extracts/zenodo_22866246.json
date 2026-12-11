@@ -1,0 +1,117 @@
+{
+ "key": "zenodo_22866246",
+ "title": "ExoNotes: do ExoFOP observer notes carry disposition signal beyond the numeric TOI catalogue?",
+ "authors": [],
+ "date": "2026-09-21",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (TypeSafe AI, System One model; pinned version jev-1.13.0)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "science (astronomy: exoplanet candidate disposition from observer notes)",
+ "tasks_benchmarks": [
+  "TFOPWG disposition prediction for 1,482 labelled TESS Objects of Interest (1,388 host stars) from ExoFOP-TESS observer notes",
+  "Pre-registered transfer test on 4,720 Kepler Objects of Interest using Kepler CFOP observer notes"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On TESS, adding Jev-derived semantic features from observer notes to a gradient-boosting model raised held-out AUC from 0.9044 to 0.9476 (ΔAUC +0.0432, 95% CI +0.0324 to +0.0547).",
+  "page": "abstract",
+  "quote": "semantic features improve held-out prediction of TFOPWG disposition by ΔAUC +0.0432 (95% CI +0.0324 to +0.0547; AUC 0.9044 → 0.9476)"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The decision model is used only to turn free text into numeric features; gradient boosting makes the prediction and the model's probabilities are not thresholded into decisions.",
+   "page": "abstract",
+   "quote": "Free text is converted to numeric semantic features with a System One model (Jev, TypeSafe AI) used strictly as a featurizer; gradient boosting is the predictor"
+  },
+  {
+   "claim": "All six pre-registered gates passed on TESS, including paraphrase stability, a temporal split, a leakage-stripped arm and a missingness ablation.",
+   "page": "abstract",
+   "quote": "All six pre-registered gates pass, including stability under paraphrase, a temporal split, a leakage-stripped arm and a missingness ablation."
+  },
+  {
+   "claim": "On TESS the gain remains after controlling for note count, note length and author identity.",
+   "page": "abstract",
+   "quote": "The gain survives a metadata control capturing note count, note length and author identity (+0.0220, CI +0.0126 to +0.0321)"
+  },
+  {
+   "claim": "A TF-IDF baseline on the same notes scored below the numeric-only baseline.",
+   "page": "abstract",
+   "quote": "A TF-IDF baseline on the same text scores 0.8766 — below the numeric baseline's 0.9044."
+  },
+  {
+   "claim": "On Kepler, a metadata-only control with no model call beat the semantic features, so the content claim did not transfer.",
+   "page": "abstract",
+   "quote": "a control that makes no model call and only counts note volume and authorship beat the features (D − B+meta = −0.0023, CI −0.0041 to −0.0004)"
+  },
+  {
+   "claim": "The ExoFOP Comments field leaks the label, letting a TF-IDF classifier reach 0.969 AUC mostly from label echo.",
+   "page": "abstract",
+   "quote": "The ExoFOP Comments field restates the disposition in 47.9% of 2,725 labelled rows, where a TF-IDF classifier reaches 0.969 AUC almost entirely from label echo"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single corpus, single snapshot date, single pinned model version; no transfer to Kepler; no external replication.",
+   "page": "abstract",
+   "quote": "The TESS result rests on one corpus, one snapshot date and one pinned model version (jev-1.13.0), did not transfer to Kepler (above), and has not been externally replicated."
+  },
+  {
+   "text": "The target is expert consensus, not planet detection.",
+   "page": "abstract",
+   "quote": "This study therefore measures whether a model can anticipate expert consensus from follow-up prose — not whether it can detect planets."
+  },
+  {
+   "text": "A concurrency defect had overstated paraphrase stability and run-to-run stability of the model; corrected in v1.1.0.",
+   "page": "abstract",
+   "quote": "which had overstated the paraphrase-to-noise ratio (reported 412×, actually 4.4×) and the model's run-to-run stability; no gate verdict changed."
+  }
+ ],
+ "failure_modes_found": [
+  "paraphrase instability (three of six features failed the paraphrase-stability gate on Kepler)",
+  "no cross-catalogue transfer (metadata-only control beat semantic features on Kepler)",
+  "label leakage via the ExoFOP Comments field",
+  "label leakage via missingness (NASA Exoplanet Archive pscomppars membership)",
+  "pipeline concurrency defects that inflated reported stability and shifted the headline by 0.0008"
+ ],
+ "notes_for_review": "Uses a closed decision model (Jev) only as a featurizer inside a gradient-boosting pipeline, not as a decision maker, so it is indirect evidence about decision models. Evaluation hygiene is unusually strong for the corpus (pre-registration, CIs, paraphrase and temporal-split gates, leakage and metadata controls, self-reported corrections), but there is no comparison against a generative LLM, log-prob readout or another decision model, and the work is a non-peer-reviewed Zenodo software record read from the abstract only. The positive TESS result did not transfer to Kepler, where a no-model metadata control won.",
+ "evidence_level": "abstract_only"
+}

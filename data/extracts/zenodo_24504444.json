@@ -1,0 +1,110 @@
+{
+ "key": "zenodo_24504444",
+ "title": "Agentium DB: Agent Scope demo video (datasets that ask Brain API before they act)",
+ "authors": [],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "System One (via Brain API)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "Agentic Datasets corpus (eight generated datasets, e.g. bog-wildlife)",
+  "six held-out requests in corpus order",
+  "planted wire failures (selection moved, one byte changed)",
+  "fixed-form SQL dialect requests",
+  "ledger replay of 8 decisions"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In the recorded demo, policy admitted 4 of 12 capabilities, System One scored get_site in scope at 0.9997 (next 0.0004), and Agentium DB passed all 14 checks before running it.",
+  "page": "abstract",
+  "quote": "policy admitted 4 of 12 capabilities, System One judged get_site in scope at 0.9997 (the next 0.0004), and the route rule selected it; Agentium DB passed all 14 checks, wrote ledger line 0, and only then ran it."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Of six held-out requests from different principals, four ran and two were refused by Brain API's policy, and all were logged.",
+   "page": "abstract",
+   "quote": "Six held-out requests follow, in the corpus's order, from different people: 4 ran and 2 were refused by Brain API's policy, every one a line on the ledger."
+  },
+  {
+   "claim": "A decision tampered on the wire to select an ungranted capability, with the digest recomputed, was refused at Agentium DB's grant check.",
+   "page": "abstract",
+   "quote": "the digest holds, 11 checks pass, and Agentium DB refuses at its own grant check, selection_not_granted; nothing runs."
+  },
+  {
+   "claim": "A one-byte change without a recomputed digest was refused at the first (integrity) check.",
+   "page": "abstract",
+   "quote": "One byte changed with the digest left alone is refused at the first check, integrity; it is recorded, and nothing runs."
+  },
+  {
+   "claim": "A SQL statement not matching any capability form was refused before the decision service was consulted.",
+   "page": "abstract",
+   "quote": "DROP TABLE site_record, the form of no capability, is refused before Brain API is asked, not_in_dialect; it is recorded as line 10, and nothing runs."
+  },
+  {
+   "claim": "Replaying the ledger reproduced all 8 decisions byte for byte without calling the model.",
+   "page": "abstract",
+   "quote": "From the ledger alone, 8 of 8 decisions come out byte for byte the same, decided again by Brain API's own decision path with System One replaced by a stand-in that fails if it is asked."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single model, single machine, single recorded session; shows behaviour, not frequency.",
+   "page": "abstract",
+   "quote": "One model, one machine, one request at a time, one recorded session: it shows what happens, not how often."
+  },
+  {
+   "text": "Datasets, descriptors, tables and principals are synthetic, not supplied by data owners.",
+   "page": "abstract",
+   "quote": "The datasets, their descriptors, their tables and the people are generated, not supplied by dataset owners; a statement's rows are not anyone's records."
+  },
+  {
+   "text": "For SQL requests the model's judgment is near a formality; policy and checks do the governing.",
+   "page": "abstract",
+   "quote": "For a statement, System One reads words the dialect wrote, so its judgment is close to a formality; what governs a statement is Brain API's policy and Agentium DB's checks."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A demo video record of a tool-gating system in which a trained scoring model (System One) judges whether each policy-admitted capability is in scope before a dataset executes it. The evidence is one recorded session on generated data with no baselines, no accuracy metrics and no repeated runs; the reported refusals come from deterministic policy and integrity checks rather than from the model itself. Authors, model size, base model and training method are not stated, and the code is private. This is a replaced version whose only stated changes are branding and an 'Independent research' caption.",
+ "evidence_level": "abstract_only"
+}

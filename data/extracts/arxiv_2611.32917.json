@@ -1,0 +1,109 @@
+{
+ "key": "arxiv_2611.32917",
+ "title": "SOARS: System One Assisted Reranking for Agentic Search",
+ "authors": [
+  "Amin Bigdeli",
+  "Liye Fu",
+  "Fattane Zarrinkalam",
+  "Joel Stremmel",
+  "Elizabeth Lingg"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "ranking"
+ ],
+ "domain": "agents/tool gating; information retrieval (in-loop reranking for deep search agents)",
+ "tasks_benchmarks": [
+  "BrowseComp-Plus (830 questions, ~100K documents)",
+  "WebShaper (200 sampled questions, ~1M-document corpus)",
+  "reranker recall on 50 BrowseComp-Plus questions / 1,044 GPT-5.4 Mini sub-queries (Recall@5, Recall@10)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev as an in-loop reranker raised GPT-5.4 Mini's BrowseComp-Plus accuracy from 73.9% to 84.7% and cut search calls from 23 to 14; as a standalone reranker it matched RankGPT recall (47.2 vs 46.6 gold Recall@10) at 254 ms vs 8,706 ms.",
+  "page": "2",
+  "quote": "Notably, GPT-5.4 Mini’s accuracy rises from 73.9% to 84.7% while"
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With the original question plus sub-query and overlap passages, the Jev reranker had the highest Recall@5/@10 among rerankers tested.",
+   "page": "4",
+   "quote": "the highest recall across all four metrics, reaching 47.2% gold and"
+  },
+  {
+   "claim": "The Jev reranker needed about 254 ms per query against about 8.7 s for RankGPT with GPT-4.1.",
+   "page": "4",
+   "quote": "while requiring only 254 ms per query compared"
+  },
+  {
+   "claim": "Adding SOARS significantly improved answer accuracy and previewed/behavior recall for deep search agents on both benchmarks.",
+   "page": "3",
+   "quote": "Table 2: Deep search agent performance across LLMs on BrowseComp-Plus and WebShaper. SOARS significantly improves"
+  },
+  {
+   "claim": "Gains come from promoting already-retrieved evidence: for GPT-5.5 previewed gold recall rose from 72.9 to 88.7.",
+   "page": "4",
+   "quote": "gold recall increases from 72.9 to 88.7, while behavior gold recall"
+  },
+  {
+   "claim": "Per-query agent latency fell for most backbones despite the extra reranking call.",
+   "page": "4",
+   "quote": "from 113 to 84 seconds for GPT-5.4 Mini and 100 to 73 seconds for"
+  },
+  {
+   "claim": "Total agent cost fell for five of six backbones; GPT-5.5 cost rose.",
+   "page": "4",
+   "quote": "Total cost decreases for five of six backbones (Figure 2b),"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "reranker advantage depends on query/document representation (RankGPT and gpt-oss-120b beat it with sub-query-only queries)",
+  "cost increase for GPT-5.5",
+  "latency slightly higher for Gemini 2.5 Flash (52s to 53s mean in Fig. 2a)",
+  "calibration and accuracy gains not significant for several backbones on WebShaper",
+  "surfaced recall unchanged or slightly lower on WebShaper"
+ ],
+ "notes_for_review": "Short application paper that uses Jev (closed API, size unknown) as a training-free, single-call ordinal reranker inside a ReAct deep search agent, scoring documents by expected relevance from Jev's four-level distribution. Agent-level comparisons are only against no reranking, not against RankGPT or other rerankers inside the loop, and the vanilla runs for GPT-5.5, Opus 4.7 and Haiku 4.5 are reused Pi-Serini trajectories rather than fresh runs; accuracy is judged by GPT-4.1 and no seeds or repeated runs are reported. Standalone reranker recall versus RankGPT differs by under one point on 50 questions with no significance test, so effectiveness is roughly tied while the latency gap is large. Calibration reported is the agent's answer calibration, not Jev's own calibration, which is asserted but not measured; Haiku 4.5's surfaced evidence recall jump (60.1 to 94.7) stands out against other rows."
+}

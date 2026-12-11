@@ -1,0 +1,87 @@
+{
+ "key": "10.17605_osf.io_xb7rf",
+ "title": "Information titration of diagnostic probability calibration in large language models: a governing relation and prompt-free corrections",
+ "authors": [],
+ "date": "2026-11-02",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": false,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "DDXPlus"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; the record is a study registration that sets out three questions about how diagnostic probability miscalibration changes with information and whether combining models can correct it.",
+  "page": "abstract",
+  "quote": "We ask three questions: 1. How does miscalibration change as information increases?"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Diagnostic probabilities from language models can only be checked against a true posterior when one exists.",
+   "page": "abstract",
+   "quote": "Those probabilities can only be checked against a true posterior when one exists."
+  },
+  {
+   "claim": "DDXPlus is a synthetic dataset of 1.3 million patients generated from a known knowledge base, so exact posteriors can be computed.",
+   "page": "abstract",
+   "quote": "DDXPlus (Fansi Tchango et al., 2022) is a synthetic set of 1.3 million patients generated from a known medical knowledge base"
+  },
+  {
+   "claim": "Held-out DDXPlus patients are given to four systems at nine information levels.",
+   "page": "abstract",
+   "quote": "We present held-out DDXPlus patients to four systems at nine information levels, from demographics alone to the full interview"
+  },
+  {
+   "claim": "Each system's distribution over 49 pathologies is compared with the true posterior at each information level.",
+   "page": "abstract",
+   "quote": "compare each system's probability distribution over the 49 possible pathologies with the true posterior at that level"
+  },
+  {
+   "claim": "The study tests whether prompt-free model combination (pooling or projection) moves probabilities closer to the truth, especially when information is scarce.",
+   "page": "abstract",
+   "quote": "Without changing the prompt, can combining models (pooling, or projecting the truth onto the space the models span) bring probabilities closer to the truth, especially when information is scarce?"
+  },
+  {
+   "claim": "The study follows an earlier pre-registered comparison of Jev with Claude.",
+   "page": "abstract",
+   "quote": "The study follows our earlier pre-registered comparison of Jev with Claude (OSF osf.io/fpmg3)."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF study registration with no results. The four systems are not named; it builds on an earlier Jev-vs-Claude pre-registration, but the abstract does not say a decision model is among the four, so it is marked as not a decision-model study pending the full record. The design is unusual in having an exact ground-truth posterior (synthetic DDXPlus), which allows calibration to be measured against truth rather than labels. The 'projecting the truth onto the space the models span' correction appears to use the true posterior, so it may be an oracle bound rather than a deployable method; check how it is fitted."
+}

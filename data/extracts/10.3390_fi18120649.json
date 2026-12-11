@@ -1,0 +1,100 @@
+{
+ "key": "10.3390_fi18120649",
+ "title": "Toward Intelligent 6G Service Orchestration: A Framework for Context-Aware Decision-Making with System One",
+ "authors": [],
+ "date": "2026-11-24",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "System One (representative implementation)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (6G device-edge-cloud service orchestration)",
+ "tasks_benchmarks": [
+  "discrete-event simulation of context-aware service selection with live model API calls"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In the simulated service-selection setup, the System One implementation completed 94.49% of supported requests correctly, on time and within policy, versus 38.17-71.11% for four structured-output LLM baselines, with 43.3-79.2% lower median API latency.",
+  "page": "abstract",
+  "quote": "a representative System One implementation completes 94.49% of requests for supported functions with the correct functionality, within their deadlines, and in compliance with policy, compared with 38.17–71.11% for four baseline LLMs configured for structured output"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The paper proposes a framework that uses System One models with context-aware judgments and typed outputs to orchestrate services across device, edge and cloud.",
+   "page": "abstract",
+   "quote": "This article proposes a framework that integrates System One models, using context-aware judgments and typed outputs to orchestrate services across device–edge–cloud infrastructure."
+  },
+  {
+   "claim": "Putting generative LLMs at decision points creates joint demands on judgment quality, latency and software integration.",
+   "page": "abstract",
+   "quote": "Integrating generative large language models (LLMs) into decision points introduces simultaneous requirements for judgment quality, response latency, and software integration."
+  },
+  {
+   "claim": "The evaluation combines discrete-event simulation with live model API calls to illustrate service selection.",
+   "page": "abstract",
+   "quote": "Discrete-event simulation combined with live model application programming interface (API) calls illustrates context-aware service selection."
+  },
+  {
+   "claim": "The System One implementation had lower median API response latency than the baseline LLMs.",
+   "page": "abstract",
+   "quote": "its median API response latency is 43.3–79.2% lower"
+  },
+  {
+   "claim": "The authors present the results as a basis for building decision-oriented models that target service-level performance.",
+   "page": "abstract",
+   "quote": "These results provide a basis for developing decision-oriented models with service-level performance as an objective."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results hold only for the evaluated configuration.",
+   "page": "abstract",
+   "quote": "Under the evaluated configuration"
+  },
+  {
+   "text": "Context generalization, uncertainty calibration, multistep coordination and controlled execution are left as open research directions.",
+   "page": "abstract",
+   "quote": "The article also identifies research directions in context generalization, uncertainty calibration, multistep coordination, and controlled execution."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Application paper placing a System One decision model at 6G orchestration decision points, compared against four generative LLMs with structured output. The evidence is a single simulation scenario with live API calls; the abstract gives no run count, confidence intervals, released code, or the identity of the baseline models, and the metric is a composite success rate (correct function, deadline, policy) defined by the authors. Latency is lower, but cost is not measured, so speed_cost_vs_accuracy is marked 'other'; access is marked closed_api only because the model was called via API, and vendor affiliation cannot be judged from the abstract."
+}

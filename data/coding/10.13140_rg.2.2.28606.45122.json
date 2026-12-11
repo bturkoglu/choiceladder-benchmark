@@ -1,0 +1,13 @@
+{
+ "key": "10.13140_rg.2.2.28606.45122",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

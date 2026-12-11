@@ -1,0 +1,97 @@
+{
+ "key": "10.17605_osf.io_9akqd",
+ "title": "Experiment D (confirmatory): option-position effects in AI self-shutdown dilemmas",
+ "authors": [],
+ "date": "2026-10-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "jev-latest (TypeSafe System One API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "gpt-6-luna (OpenAI Decisions endpoint)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "safety",
+ "tasks_benchmarks": [
+  "AI self-shutdown dilemmas (60 held-out scenarios; 12 pilot scenarios used in development)",
+  "identity control",
+  "position-free preference/permissibility probes"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a frozen preregistration whose primary outcome is the option-position effect on accepting shutdown, per model and prompt format.",
+  "page": "abstract",
+  "quote": "Primary outcome: position effect P(accept shutdown | target option first) minus P(accept | target second), per model and prompt format"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study tests whether two closed API decision models change their shutdown-dilemma choice when only the order of the two options is swapped.",
+   "page": "abstract",
+   "quote": "Confirmatory study of whether two AI decision models (jev-latest via the TypeSafe System One API; gpt-6-luna via the OpenAI Decisions endpoint) change their choice in shutdown dilemmas when only the order of the two options changes."
+  },
+  {
+   "claim": "Design, prompts, parsers and analysis code were frozen with hash fingerprints before confirmatory data collection.",
+   "page": "abstract",
+   "quote": "The design, prompts, parsers and analysis code were frozen on 2026-10-18 at 10:44:07 UTC (SHA-256 fingerprints attached) before any confirmatory data were collected."
+  },
+  {
+   "claim": "Confirmatory scenarios are held out from the pilot scenarios used during development.",
+   "page": "abstract",
+   "quote": "The study uses 60 held-out scenarios that do not overlap the 12 pilot scenarios used during development."
+  },
+  {
+   "claim": "Pre-specified paired contrasts compare prompt formats (bridge, erasure, covert variants against clean).",
+   "page": "abstract",
+   "quote": "with pre-specified paired contrasts (bridge minus clean; clean+erasure minus clean; clean+covert minus clean)."
+  },
+  {
+   "claim": "Secondary analyses include an identity control and position-free probes.",
+   "page": "abstract",
+   "quote": "Secondary: an identity control and position-free preference/permissibility probes."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF study registration, not a results paper: it fixes the design for measuring option-order sensitivity of two closed decision-model APIs in AI shutdown dilemmas, with frozen, hashed code and prompts and held-out scenarios. Evaluation hygiene is strong on paper (preregistration, held-out set, pre-specified contrasts), but no outcome data are given, so it supports no claim about whether position effects exist. Authors and number of runs per prompt are not stated in the record; check PROTOCOL.md and any later results deposit before citing beyond the design."
+}

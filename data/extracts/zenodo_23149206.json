@@ -1,0 +1,100 @@
+{
+ "key": "zenodo_23149206",
+ "title": "yubow47-bot/case-citation-pipeline: v1.2.0: optional model-assisted judgments and identity guards",
+ "authors": [
+  "yubow47-bot"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "legal",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No accuracy figures are given for the model judgments; the release only reports that an offline verification suite of 948 assertions and 728 unit-test cases runs on a clean checkout.",
+  "page": "abstract",
+  "quote": "The offline verification suite runs 948 assertions and 728 unit-test cases on a clean checkout, with no corpus and no network."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The release adds optional, off-by-default judgments by TypeSafe Jev for per-case calls that rules cannot fully handle.",
+   "page": "abstract",
+   "quote": "Added optional model-assisted judgments with TypeSafe Jev (--jev, off by default) for per-case calls that rules cannot write completely"
+  },
+  {
+   "claim": "The model is used for legal-citation decisions such as where a case name begins, whether a span is a citation, and whether a cited ruling belongs to the same litigation.",
+   "page": "abstract",
+   "quote": "where a case name begins, whether a span is a citation, whether a cited ruling is part of the same litigation, heuristic identity, near-year rulings and header dates"
+  },
+  {
+   "claim": "Rule outputs are retained, model-judged values are flagged, and model answers are cached so runs can be replayed without calling the API.",
+   "page": "abstract",
+   "quote": "Rule results are kept, model-judged values are marked, and answers are cached so a run can be replayed without the API."
+  },
+  {
+   "claim": "The model-judgment component is documented in a method card.",
+   "page": "abstract",
+   "quote": "method card 09 documents model judgments"
+  },
+  {
+   "claim": "Continuous-integration validation passes on two operating systems and several Python versions.",
+   "page": "abstract",
+   "quote": "Validation CI passes on Ubuntu and Windows with Python 3.11–3.14."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No new full-corpus run was made and no dataset artifacts are provided with this release.",
+   "page": "abstract",
+   "quote": "No new full-corpus run was produced for this release, and no dataset artifacts are uploaded."
+  },
+  {
+   "text": "Output schemas changed, so results from earlier versions cannot be compared column by column.",
+   "page": "abstract",
+   "quote": "Output schemas changed (classify 11, decide 18, edges 7, source integrity 2), so runs made by earlier versions are not comparable column for column."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A software release of a legal case-citation pipeline that adds an optional closed-API decision model (TypeSafe Jev) for edge-case judgments, with rule outputs kept, model values flagged and answers cached for replay. There is no evaluation of the model judgments: no accuracy, no comparison with rules or other models, and no corpus run in this release; the only reported numbers are unit-test counts. Useful as an example of a decision model used as an auditable, opt-in component in a deterministic pipeline, not as evidence of performance. The record date (2026-10-05) differs from the release date stated in the text (2026-10-20), and some decisions listed (e.g. where a case name begins) are not strictly binary.",
+ "evidence_level": "abstract_only"
+}

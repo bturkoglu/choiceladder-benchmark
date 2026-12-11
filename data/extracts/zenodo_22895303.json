@@ -1,0 +1,84 @@
+{
+ "key": "zenodo_22895303",
+ "title": "Generation is Classification: a conversational agent built from a model that can only choose",
+ "authors": [],
+ "date": "2026-09-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev-1.13",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (conversational text generation)",
+ "tasks_benchmarks": [
+  "unnamed bench suite (runs included in the repository)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result is given; the record describes an agent whose only model is a classifier (Jev-1.13) that picks one option from a list and never writes tokens.",
+  "page": "abstract",
+  "quote": "The only model is a classifier (Jev-1.13) that picks one option from a list — it cannot write a single token."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work presents a conversational agent that produces all its output by choosing among options.",
+   "page": "abstract",
+   "quote": "a conversational agent that speaks entirely by choosing"
+  },
+  {
+   "claim": "The only model in the system is the Jev-1.13 classifier, which selects one option from a list and cannot generate tokens.",
+   "page": "abstract",
+   "quote": "The only model is a classifier (Jev-1.13) that picks one option from a list — it cannot write a single token."
+  },
+  {
+   "claim": "Words, sentences and higher-level decisions all come from one repeated loop of offering options to the classifier and writing back the chosen answer.",
+   "page": "abstract",
+   "quote": "Words, sentences, and higher-level decisions are all produced by the same primitive: put options to the classifier, write the answer back, repeat."
+  },
+  {
+   "claim": "The deposit releases the vocabulary tree, benchmark suite runs and the LaTeX paper source, and a public demo is available.",
+   "page": "abstract",
+   "quote": "Includes the vocabulary tree, bench suite runs, and the LaTeX paper source."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "The record shows a decision model used as the sole generator: text is built through repeated choices over a vocabulary tree instead of token generation. The abstract reports no numbers, no baselines and no description of the bench suite, so the evidence here is only a description of the design. The demo domain (talktojev.com) may indicate a link to the Jev vendor, but the abstract does not state authorship or affiliation, so vendor_affiliated stays unclear and should be checked against the full deposit."
+}

@@ -1,0 +1,17 @@
+{
+ "key": "zenodo_22846575",
+ "domain_cat": "legal_public_sector",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "option_order_or_wording",
+  "ordinal_or_score_collapse"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": null
+}

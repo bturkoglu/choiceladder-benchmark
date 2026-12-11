@@ -1,0 +1,85 @@
+{
+ "key": "zenodo_23874577",
+ "title": "Decision Wall: ask 200 small yes/no questions at once",
+ "authors": [],
+ "date": "2026-11-02",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "multi_question"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "Seven question sets of 200 yes/no questions (live heatmap demo)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the record describes an open-source demo in which seven sets of 200 yes/no questions are sent to a fast classifier model and shown as a live heatmap.",
+  "page": "abstract",
+  "quote": "Seven question sets of 200 questions render as a live heatmap, with Explain, share links and a no-key replay mode."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work proposes splitting one judgment into many small yes/no questions, sending them all in one parallel call, and letting code aggregate the answers.",
+   "page": "abstract",
+   "quote": "break a judgment into many small yes/no questions, ask them all in one parallel call, and let code decide what counts"
+  },
+  {
+   "claim": "It is presented as an independent, open-source experiment using fast classifier models such as TypeSafe's Jev.",
+   "page": "abstract",
+   "quote": "An independent, open-source experiment in a way of using fast classifier models such as TypeSafe's Jev"
+  },
+  {
+   "claim": "The release contains seven question sets of 200 questions shown as a live heatmap with an explain view, share links and a replay mode that needs no API key.",
+   "page": "abstract",
+   "quote": "Seven question sets of 200 questions render as a live heatmap, with Explain, share links and a no-key replay mode."
+  },
+  {
+   "claim": "The authors state they are not affiliated with the model vendor.",
+   "page": "abstract",
+   "quote": "Not affiliated with or endorsed by TypeSafe."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a software/demo record, not an evaluation: it illustrates a usage pattern (many parallel binary questions to a decision model, aggregated by code) with no accuracy, calibration, latency or cost numbers and no baselines. It is useful only as an example of the multi-question decomposition pattern around Jev. Evidence is from the repository description alone; authors are not given in the text.",
+ "evidence_level": "abstract_only"
+}

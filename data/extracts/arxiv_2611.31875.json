@@ -1,0 +1,130 @@
+{
+ "key": "arxiv_2611.31875",
+ "title": "EEG-Jev: A Unified Single-Pass Decision Model for EEG",
+ "authors": [
+  "Zhifei Zhu",
+  "Hongtao Zhang",
+  "Yu Ren",
+  "Wei Zhou",
+  "Zeping Xie",
+  "Yi He"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "EEG-Jev (own model; follows the public Jev Choice/Noul/Score interface, not affiliated with TypeSafe)",
+   "access": "own",
+   "params": "about 1.9B frozen LLM base plus frozen REVE-L encoder; 27.7M trainable",
+   "base_model": "Qwen3.5-2B (LoRA) with frozen REVE-L EEG encoder"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal",
+  "score"
+ ],
+ "domain": "clinical / neuroscience (EEG: motor imagery BCI, sleep staging, seizure detection, pain rating)",
+ "tasks_benchmarks": [
+  "NeuralBench-EEG (Stieger2021, Sleep-EDF-SC, CHB-MIT core tasks and full benchmark sources)",
+  "17 motor-imagery sources",
+  "7 sleep-staging sources",
+  "CHB-MIT and Siena seizure detection",
+  "9 OpenNeuro laser-pain rating sources (ds005292 core)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "One shared checkpoint reaches 54.08% BA on Stieger2021 motor imagery (below per-source baselines at 61.95% and 65.19%), 70.45% BA on Sleep-EDF-SC (matching the fine-tuned baseline at 70.48%), 0.825 seizure AUROC (below 0.891 and 0.929), and 1.700 pain MAE, with batch-1 latency 63.11 ms vs 122.43 ms for a matched generative comparator.",
+  "page": "2",
+  "quote": "Core raw outputs reach 54.08% balanced accuracy on Stieger2021 motor imagery, 70.45% on Sleep-EDF-SC sleep staging"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Across 35 sources, point estimates beat the frozen-feature baseline on 26 sources and the partially fine-tuned baseline on 19.",
+   "page": "5",
+   "quote": "Across the 35 sources, point estimates exceed the frozen-feature baseline on 26 sources and the fine-tuned baseline on 19"
+  },
+  {
+   "claim": "Direct typed readout roughly halves single-request latency against an autoregressive comparator on the same backbone.",
+   "page": "20",
+   "quote": "EEG-Jev has a mean request latency of 63.11 ms at batch 1, compared with 122.43 ms for the adapted AR comparator, a latency ratio of 1.94."
+  },
+  {
+   "claim": "Post-hoc prior correction and temperature scaling improve probability quality on sleep staging.",
+   "page": "18",
+   "quote": "On Sleep-EDF-SC, NLL decreases from 0.766 to 0.606 and ECE from 0.088 to 0.044."
+  },
+  {
+   "claim": "The motor-imagery deficit is not due to the frozen encoder, since a small head on the same frozen features does better.",
+   "page": "18",
+   "quote": "B1 reads the same frozen REVE-L features as EEG-Jev, so the 7.87-point gap to B1 cannot be attributed to the frozen encoder"
+  },
+  {
+   "claim": "Seizure ranking is worse than both per-source baselines.",
+   "page": "17",
+   "quote": "Threshold-free AUROC is 0.825, compared with 0.891 and 0.929, indicating room to improve seizure ranking."
+  },
+  {
+   "claim": "The model is an independent reimplementation of the Jev interface, not a TypeSafe product.",
+   "page": "6",
+   "quote": "EEG-Jev is an independent research implementation and is not affiliated with TypeSafe."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single training run and seed; intervals reflect only test-subject sampling.",
+   "page": "23",
+   "quote": "The results come from one training run with one seed, and the intervals describe subject sampling only."
+  },
+  {
+   "text": "No evidence that the language model improves decoding; its contribution is the shared interface.",
+   "page": "23",
+   "quote": "the present results do not show that the language model improves decoding; what it provides here is one interface for three answer types."
+  },
+  {
+   "text": "Test questions reuse a training phrasing and candidate order, so wording robustness is untested.",
+   "page": "23",
+   "quote": "Test questions use a phrasing and a candidate order that also occurred in training, so robustness to new wording and transfer to new questions are untested."
+  }
+ ],
+ "failure_modes_found": [
+  "raw probabilities miscalibrated by class-balanced training draws",
+  "calibration shifts threshold-0.5 decisions (seizure sensitivity 49.5% to 13.8%)",
+  "very low window-level seizure precision (3.5%) at natural prevalence",
+  "weak cross-subject motor-imagery generalization",
+  "lower seizure AUROC than per-source baselines",
+  "displayed seizure metric switched from AUROC to BA after seeing results"
+ ],
+ "notes_for_review": "An independent, open-description EEG implementation of the Jev typed-readout interface (Choice/Noul/Score) as a decision head on a LoRA-adapted Qwen3.5-2B with a frozen EEG encoder; useful as the only paper here that describes such an architecture in detail. The evaluation is careful and candid (held-out splits of 35 sources, paired bootstrap intervals, core sources fixed in advance), but rests on one seed, no ablations, and a post-hoc change of the displayed seizure metric that flatters BA while AUROC is clearly worse. Against the strongest per-source baseline the result is mixed, with clear losses on motor imagery. The latency gain is only against a matched autoregressive comparator; no single-pass label-logit readout or non-LLM head timing is compared, and only aggregate result files are released (code promised later, no weights). Publication date not stated in the text (arXiv 2611 ID suggests November 2026)."
+}

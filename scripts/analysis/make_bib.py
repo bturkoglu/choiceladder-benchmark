@@ -1,5 +1,6 @@
 """Verified BibTeX for every corpus study: arXiv API for arXiv ids, doi.org CSL-JSON (Crossref/DataCite) for DOIs.
-Writes tex/corpus.bib and analysis/bib_report.json. Records that cannot be verified are listed, never invented."""
+Writes tex/corpus.bib and analysis/bib_report.json. Records that cannot be verified are listed, never invented.
+Afterwards run analysis/escape_bib_names.py on tex/*.bib and tex_tr/*.bib (LaTeX accents in author names for pdfLaTeX/BibTeX)."""
 import json, os, re, glob, time, subprocess, xml.etree.ElementTree as ET, unicodedata
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(H, "..", "lit"); T = os.path.join(H, "..", "tex"); os.makedirs(T, exist_ok=True)
 import csv

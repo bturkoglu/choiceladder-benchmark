@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_ahxn9",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [
+  "MIMIC-III"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

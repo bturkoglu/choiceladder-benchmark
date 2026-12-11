@@ -1,0 +1,140 @@
+{
+ "key": "zenodo_24547766",
+ "title": "Zero-Token System-1 Decision Models for Coding-Agent Memory Guardrails: An Empirical Evaluation of Deterministic Pre-Filtering, Quantization, and Live Telemetry",
+ "authors": [
+  "Adam Murphy"
+ ],
+ "date": "2026-11-25",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "tev1:0.8b (Together AI tev1 family, Jev specification)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "tev1:4b (Q8_0, Together AI tev1 family, Jev specification)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "tev1:4b-q4 (Q4_K_M quantized)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "gemini-decision-1 (Google)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "agents/tool gating (coding-agent memory guardrails)",
+ "tasks_benchmarks": [
+  "Own 34-case adversarial suite: 24 primary cases (12 Lesson Curation/Deduplication, 12 Live Trap Radar) plus 10 unseen held-out cases created after architecture lock",
+  "Live production telemetry: about 60 hours, 436 real developer prompts in a pre-invocation coding-agent hook"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Layer 0 rules plus local tev1:4b reached 97.1% pooled accuracy (234 ms neural median) and Layer 0 plus gemini-decision-1 reached 100.0% (404 ms) on the 34-case suite over 3 runs.",
+  "page": "1",
+  "quote": "pairing a 3.6 ms deterministic Python pre-filter (Layer 0) with a local 4B decision model (tev1:4b) achieves 97.1% pooled accuracy at 234 ms neural median latency, while Layer 0 plus gemini-decision-1 achieves 100.0% pooled accuracy at 404 ms."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The 0.0% false-positive rate of the combined stacks comes from the deterministic Layer 0 filter, not from the decision models.",
+   "page": "1",
+   "quote": "Layer 0 deterministic filtering, not the neural models, accounts for the 0.0% false-positive rate across the locked runs (intercepting 14 of 34 cases in 3.6 ms)"
+  },
+  {
+   "claim": "Without Layer 0, gemini-decision-1 matched the 26B generative control at 95.8% on 24 primary cases with no radar false positives, while tev1:4b reached 83.3%.",
+   "page": "4",
+   "quote": "gemini-decision-1 alone: 95.8% (23/24) overall, 0.0% (0/6) false-positive rate."
+  },
+  {
+   "claim": "The 26B generative control solved paraphrases but was too slow for interactive hooks.",
+   "page": "2",
+   "quote": "token-by-token JSON generation required 2.0 s at the median and spiked past 10.4 s at p95, violating interactive hook timeouts (6 s)"
+  },
+  {
+   "claim": "A multiple-choice head with an explicit NONE option carried true-positive recall better than the standalone yes/no head.",
+   "page": "5",
+   "quote": "Including an explicit NONE option inside a choice head is substantially more informative than relying on bare binary noul confidence."
+  },
+  {
+   "claim": "4-bit quantization of tev1:4b saved disk/VRAM but did not reduce latency, and compressed confidence below the locked threshold on two cases.",
+   "page": "5",
+   "quote": "Quantizing tev1:4b from Q8_0 (4.6 GB) to Q4_K_M (2.8 GB) did not reduce latency on an RTX 3080 Ti (254 ms vs. 234 ms)"
+  },
+  {
+   "claim": "In 60 hours of live use, 15 of 436 prompts raised alerts, and 7 of these were false alarms from one over-broad ledger entry.",
+   "page": "6",
+   "quote": "7 false alarms originated from a single cross-repo warehouse entry ( W-SDCS-REJ-012 ) whose scope tags were overly broad"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small labelled sample; the 3 replays show run-to-run stability, not statistical power.",
+   "page": "6",
+   "quote": "Replaying 34 deterministic cases 3 times verifies run-to-run stability (zero variance on every 4B and cloud arm; tev1:0.8b varied by 1 case across runs), not statistical power over thousands of labelled developer prompts."
+  },
+  {
+   "text": "Table 1 reports combined Layer 0 + Layer 1 precision, not standalone neural false-positive rates.",
+   "page": "6",
+   "quote": "Because Layer 0 filtered all 14 negative cases in the locked suite, Table 1 reports combined Layer 0 + Layer 1 precision rather than standalone neural false-positive rates."
+  },
+  {
+   "text": "Regex pre-filtering can silence mixed-intent prompts before the neural model runs.",
+   "page": "5",
+   "quote": "aggressive regex pre-filtering carries a real recall hazard"
+  }
+ ],
+ "failure_modes_found": [
+  "local decision models false-alarm on documentation/meta prompts that repeat trap keywords",
+  "schema wiring bugs (trap entries only in choice criteria, descriptions truncated at 140 characters) caused misses for both local and cloud models",
+  "weak binary (noul) head confidence on true positives",
+  "4-bit quantization compresses confidence below the threshold despite the correct trap pick",
+  "local 4B model misses a hard semantic paraphrase (HO-09)",
+  "deterministic pre-filter silences mixed-intent prompts (recall hazard)",
+  "over-broad ledger scope tags cause live false alarms"
+ ],
+ "notes_for_review": "Single-author Zenodo technical report applying tev1 and gemini-decision-1 decision heads as a guardrail layer for coding agents, with a small own suite (34 cases, 10 held out) replayed 3 times; replays of deterministic cases are not independent samples and no confidence intervals are given. The 26B generative control was only run without Layer 0 and the schema fix, so the combined-stack comparison is not like-for-like; on the raw 24-case comparison gemini-decision-1 tied the control in accuracy with fewer false positives and about 5x lower median latency, while tev1:4b was less accurate (83.3% vs 95.8%), hence 'mixed' and 'other'. Probabilities are called calibrated but calibration is never measured; the live telemetry has no ground truth for silent turns. Released material is the raw locked JSON logs, not code; author affiliation is not stated."
+}

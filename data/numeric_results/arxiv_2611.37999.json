@@ -1,0 +1,101 @@
+{
+ "key": "arxiv_2611.37999",
+ "results": [
+  {
+   "model": "Qwen2.5-VL-7B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, raw",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 79.3,
+   "page": "19",
+   "quote": "Qwen2.5-VL-7B-Instruct 0.793 0.817 0.170 0.087"
+  },
+  {
+   "model": "Qwen2.5-VL-7B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, L0 (cyclic-rotation average)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 81.7,
+   "page": "19",
+   "quote": "Qwen2.5-VL-7B-Instruct 0.793 0.817 0.170 0.087"
+  },
+  {
+   "model": "Qwen3-VL-2B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, raw",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 75.7,
+   "page": "19",
+   "quote": "Qwen3-VL-2B-Instruct 0.757 0.760 0.217 0.110"
+  },
+  {
+   "model": "Qwen3-VL-2B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, L0 (cyclic-rotation average)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 76.0,
+   "page": "19",
+   "quote": "Qwen3-VL-2B-Instruct 0.757 0.760 0.217 0.110"
+  },
+  {
+   "model": "Qwen3-VL-4B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, raw",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 72.7,
+   "page": "19",
+   "quote": "Qwen3-VL-4B-Instruct 0.727 0.780 0.183 0.087"
+  },
+  {
+   "model": "Qwen3-VL-4B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, L0 (cyclic-rotation average)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 78.0,
+   "page": "19",
+   "quote": "Qwen3-VL-4B-Instruct 0.727 0.780 0.183 0.087"
+  },
+  {
+   "model": "Qwen3-VL-8B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, raw",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 81.7,
+   "page": "19",
+   "quote": "Qwen3-VL-8B-Instruct 0.817 0.810 0.140 0.073"
+  },
+  {
+   "model": "Qwen3-VL-8B-Instruct",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "BANKING77",
+   "subset": "300 items, 20 intents, text-only; Jev-style letter readout, L0 (cyclic-rotation average)",
+   "setting": "zero_shot",
+   "metric": "accuracy",
+   "value": 81.0,
+   "page": "19",
+   "quote": "Qwen3-VL-8B-Instruct 0.817 0.810 0.140 0.073"
+  }
+ ]
+}

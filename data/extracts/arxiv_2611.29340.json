@@ -1,0 +1,158 @@
+{
+ "key": "arxiv_2611.29340",
+ "title": "DeciForm: Incorporating Task Structure into Decision Models",
+ "authors": [
+  "Qiuyu Tian",
+  "Haojie Yin",
+  "Yingce Xia",
+  "Youyong Kong",
+  "Zequn Liu"
+ ],
+ "date": "2026-11-22",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "DeciForm (Qwen backbone, own model)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "DeciForm (ModernBERT backbone, own model)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  },
+  {
+   "name": "Kev (retrained by authors as baseline)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B-Base"
+  },
+  {
+   "name": "Laya 0.4.26 sequential and parallel layouts (retrained by authors as baseline)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "ranking"
+ ],
+ "domain": "general (text classification, NLI, paraphrase, essay and response scoring, semantic similarity) plus news recommendation",
+ "tasks_benchmarks": [
+  "AG News",
+  "Amazon Reviews",
+  "MNLI",
+  "CFPB",
+  "BoolQ",
+  "PAWS",
+  "QQP",
+  "HelpSteer3",
+  "CommonsenseQA 2.0",
+  "HelpSteer",
+  "HelpSteer2",
+  "Prometheus feedback",
+  "SST-5",
+  "ASAP prompts 1-8",
+  "STS-B",
+  "Banking77",
+  "CLINC150",
+  "WMT 2020 English-Chinese QE",
+  "MIND-small"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On a 15,000-request test set, DeciForm beats Kev on Qwen (Choice 77.38 vs 76.04%, Noul 88.92 vs 87.86%, Score MAE 0.4474 vs 0.4860) and Laya parallel on ModernBERT (76.18 vs 73.52%, 86.42 vs 80.84%, MAE 0.4814 vs 0.6134).",
+  "page": "9",
+  "quote": "DeciForm improves all three tasks within each backbone (Table 3)."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Isolated candidate encoding and canonicalized joint encoding both give zero prediction flips under the tested candidate reorderings.",
+   "page": "9",
+   "quote": "DeciForm and canonicalized joint encoding both have zero classification flips under tested reorderings."
+  },
+  {
+   "claim": "Score improvement holds on most individual sources, with one exception on Qwen.",
+   "page": "9",
+   "quote": "Score improves on 11/12 and 12/12 sources, respectively; Qwen’s exception is ASAP prompt 3."
+  },
+  {
+   "claim": "In the separate Choice study, the log-spherical loss beats plain cross-entropy by about 3 points of macro accuracy.",
+   "page": "11",
+   "quote": "Log–spherical training improves three-source macro accuracy over CE by 3.01 percentage points on Qwen and 2.96 on ModernBERT."
+  },
+  {
+   "claim": "Adding cumulative (CDF) supervision to the prefix numerical readout lowers macro NMAE on both backbones.",
+   "page": "12",
+   "quote": "Adding CDF supervision to the prefix model reduces macro NMAE from 0.0868 to 0.0794 on Qwen and from 0.0936 to 0.0858 on ModernBERT."
+  },
+  {
+   "claim": "After one epoch of MIND-small adaptation, DeciForm on Qwen improves ranking over Kev.",
+   "page": "11",
+   "quote": "Qwen gains 5.53 MRR and 6.93 nDCG@5 percentage points over Kev."
+  },
+  {
+   "claim": "DeciForm has fewer trainable parameters than the decision-model baselines but trains and runs slower.",
+   "page": "13",
+   "quote": "DeciForm has 30.5% fewer trainable parameters than Kev and 4.0% fewer than Laya parallel, but its epoch time is 2.7% and 16.7% higher, respectively."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only two backbone families and one training seed per configuration; bootstrap intervals do not capture training-run variation.",
+   "page": "14",
+   "quote": "The results cover two backbone families and one training seed per configuration."
+  },
+  {
+   "text": "The Qwen Noul improvement is not statistically clear.",
+   "page": "9",
+   "quote": "For Qwen, the Noul point estimate improves, but its interval includes zero."
+  },
+  {
+   "text": "Fewer trainable parameters do not translate into faster execution.",
+   "page": "13",
+   "quote": "Fewer trainable parameters therefore do not imply faster execution for this implementation."
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity in joint-encoding and zero-shot readouts (up to about 42% any-reordering flips for zero-shot Choice)",
+  "higher latency and epoch time for isolated candidate branches",
+  "Score regression on one source (ASAP prompt 3) for Qwen"
+ ],
+ "notes_for_review": "New architecture and losses for typed decision models: isolated candidate branches for order consistency, a log-spherical classification loss, and a decimal-prefix numerical readout with cumulative supervision, tested against retrained Kev and Laya plus generative and log-prob readouts of Qwen3.5-9B. The paper usefully separates order stability from accuracy with a canonical-sort joint control, which shows sorting alone already removes flips. Evidence uses one training seed per model and cluster-bootstrap CIs conditional on fitted models; model weights are not yet released. Odd details: the appendix source-level MAEs are unusually round (mostly multiples of 0.005), and the zero-shot likelihood and local-normalization rows are identical on most sources, which is worth checking against the released code."
+}

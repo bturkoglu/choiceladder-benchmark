@@ -1,0 +1,21 @@
+{
+ "key": "arxiv_2611.02096",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "BigEarthNet",
+  "RSVQAxBEN",
+  "BigEarthNet.txt",
+  "EuroSAT"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

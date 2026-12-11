@@ -1,0 +1,120 @@
+{
+ "key": "zenodo_23897864",
+ "title": "YÖNETİM BİLİŞİM SİSTEMLERİNDE JEV (SYSTEM ONE) VE LLM İLE TAMAMLAYICI KARAR DESTEĞİ",
+ "authors": [
+  "Mehmethan Erduran",
+  "Kadir Demir"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev (System One, TypeSafe AI; versions 1.12 and 1.13 referenced)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "management information systems / CRM and enterprise customer-support decision support",
+ "tasks_benchmarks": [
+  "none (illustrative fictional customer-support ticket scenario only)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No empirical result: the chapter is conceptual and explicitly runs no API experiment, no accuracy measurement on business data and no cost comparison.",
+  "page": "5",
+  "quote": "Bölümde API deneyi, gerçek işletme verisine dayalı başarı ölçümü veya maliyet karşılaştırması yapılmamıştır."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The proposed division of labour is that the LLM drafts text, Jev evaluates defined questions, and the information-system application applies the results through business rules.",
+   "page": "2",
+   "quote": "Önerilen görev paylaşımında LLM taslak hazırlar, JEV belirli soruları değerlendirir, YBS uygulaması ise sonuçları iş kurallarıyla birlikte kullanır."
+  },
+  {
+   "claim": "According to the vendor documentation, Jev answers three question types: Choice, Score and Noul.",
+   "page": "4",
+   "quote": "Resmî belgelerde bunun için üç soru türü yer alır: Choice, Score ve Noul."
+  },
+  {
+   "claim": "Jev's confidence value for Choice and Score is computed from the output distribution and therefore does not directly indicate how often the model decides correctly; calibration must be checked.",
+   "page": "4",
+   "quote": "Choice ve Score çıktılarında bulunan bu değer, modelin çıktı dağılımından hesaplanır. Dolayısıyla doğrudan modelin doğru karar verme oranını göstermez."
+  },
+  {
+   "claim": "Citing the Deußer et al. (2026) preprint on jev-1.13.0 over 37 datasets, the authors state that Jev's performance varies by task.",
+   "page": "4",
+   "quote": "Ön baskı olarak yayımlanan çalışmada, modelin başarısının göreve göre değiştiği görülmektedir."
+  },
+  {
+   "claim": "Deterministic rule-bound tasks such as amount calculation, date comparison and access checks should be done in application code, not by a model.",
+   "page": "7",
+   "quote": "İşlem tutarı hesaplama, tarih karşılaştırma ve erişim yetkisini kontrol etme gibi kesin kurallara bağlı görevler uygulama koduyla yürütülmelidir."
+  },
+  {
+   "claim": "Using two separate models (LLM and Jev) does not make their errors independent; the same error can be repeated by both.",
+   "page": "14",
+   "quote": "Aynı hatanın iki model tarafından tekrar edilmesi mümkündür. Bileşenlerin ayrı olması, hatalarının bağımsız olduğunu göstermez."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No comprehensive systematic search was done, so the chapter is not a systematic review.",
+   "page": "5",
+   "quote": "Kapsamlı bir sistematik tarama yapılmadığından, çalışma sistematik derleme olarak sunulmamaktadır."
+  },
+  {
+   "text": "The benefit of the joint LLM + Jev use still needs to be measured in practice.",
+   "page": "16",
+   "quote": "Ortak kullanımın sağlayacağı faydanın uygulamada ölçülmesi gerekir."
+  },
+  {
+   "text": "Vendor examples used Jev 1.12 while the cited preprint evaluated jev-1.13.0, so results across versions are not interchangeable.",
+   "page": "15",
+   "quote": "Bölümde yararlanılan üretici örnekleri JEV 1.12 sürümünü kullanırken Deußer vd. (2026), jev-1.13.0 sürümünü değerlendirmiştir."
+  }
+ ],
+ "failure_modes_found": [
+  "none found empirically (no experiments)",
+  "cited from vendor documentation (Jev 1.13), not tested here: double negation, indirect phrasing, irrelevant context, numerical operations",
+  "confidence value not equivalent to accuracy (calibration not guaranteed)",
+  "possible correlated errors between LLM and decision model (argued, not measured)"
+ ],
+ "notes_for_review": "Turkish book chapter (edited volume 'Yönetim Bilişim Sistemleri Alanında Uluslararası Araştırmalar-V') by two university authors with no vendor affiliation; publication date is not printed (vendor URLs accessed 08.10.2026). It is a conceptual position piece proposing eight functions (choice, attribute judgement, categorization, moderation, context filtering, unsupported-claim detection, omission, negation) where Jev complements an LLM in CRM support workflows, plus a table of metrics for future evaluation (macro-F1, calibration, automation coverage, expert workload, total cost). Evidence about Jev itself comes only from TypeSafe AI documentation and one preprint (Deußer et al. 2026); no data, no runs, no baselines, so it contributes framing and practitioner-side caveats, not performance evidence."
+}

@@ -1,0 +1,93 @@
+{
+ "key": "10.20944_preprints202611.2369.v1",
+ "title": "Toward Decision-Native Language Models: A Review of Architectures, Reliability and Challenges",
+ "authors": [],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (routing, guardrails, automated judging, agents/tool gating)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Open models read out at label tokens recover most of the accuracy credited to dedicated decision models; no numbers are given in the abstract.",
+  "page": "abstract",
+  "quote": "we show that open models read out at label tokens already recover most of the accuracy credited to dedicated decision models"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Label-token readouts from open models recover most of the accuracy attributed to dedicated decision models.",
+   "page": "abstract",
+   "quote": "open models read out at label tokens already recover most of the accuracy credited to dedicated decision models"
+  },
+  {
+   "claim": "The main gains of decision-native designs are lower latency and cost, plus structural order invariance in option-isolated variants.",
+   "page": "abstract",
+   "quote": "Decision-native designs primarily deliver substantial latency and cost reductions alongside structural order invariance in option-isolated variants"
+  },
+  {
+   "claim": "Calibration, probabilistic coherence and adversarial robustness of decision models vary strongly by domain.",
+   "page": "abstract",
+   "quote": "calibration, probabilistic coherence and adversarial robustness vary sharply across domains"
+  },
+  {
+   "claim": "Evidence on decision models after Jev is spread across several separate literatures.",
+   "page": "abstract",
+   "quote": "empirical findings remain scattered across separate literatures on prompt calibration, option-order bias, uncertainty estimation, routing, guardrails and automated judging"
+  },
+  {
+   "claim": "The review uses five falsifiable criteria for decision-native architectures and six comparison axes.",
+   "page": "abstract",
+   "quote": "Using five falsifiable criteria for decision-native architectures and six comparison axes"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "miscalibration varying by domain",
+  "probabilistic incoherence",
+  "limited adversarial robustness",
+  "option-order bias (outside option-isolated variants)"
+ ],
+ "notes_for_review": "A review preprint (Preprints.org, not peer reviewed) that directly overlaps our survey's scope and our label-readout-vs-decision-model comparison. The abstract gives no numbers, no authors, no named benchmarks, and does not say whether 'we show' rests on new experiments or on synthesis of published results. The claim that label-token readouts recover most decision-model accuracy matches our own question and should be checked against the full text before citing. Evidence level is abstract only.",
+ "evidence_level": "abstract_only"
+}

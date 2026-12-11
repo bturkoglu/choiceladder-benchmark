@@ -1,0 +1,108 @@
+{
+ "key": "10.2196_preprints.114747",
+ "title": "Validating Large Language Model Judges for Surgical Patient Education: Multi-Expert Study of Reference Standard Reliability and Directional Error (Preprint)",
+ "authors": [],
+ "date": "2026-10-18",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev-1.13.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "binary"
+ ],
+ "domain": "clinical (LLM-as-judge evaluation of surgical patient-education content)",
+ "tasks_benchmarks": [
+  "100 craniosynostosis patient-education responses (20 questions x 5 generator LLMs) rated by three neurosurgeons on Accuracy, Safety, Empathy and Completeness",
+  "Safety-inadequate and overall-inadequate response classification against expert reference"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Against the expert reference, Jev-1.13.0 reached ICC(A,1)=0.141 (ICC(C,1)=0.440, MAE 0.702, signed error -0.690); its Safety decisions caught 4/5 Safety-inadequate responses but falsely flagged 40-42 of 95 Safety-adequate ones per run, while a five-judge generative ensemble reached ICC(A,1)=0.454 but caught 0/5.",
+  "page": "abstract",
+  "quote": "Its modal Safety decisions detected 4/5 Safety-inadequate responses but falsely flagged 40–42/95 Safety-adequate responses per run."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The human reference standard itself was of limited reliability.",
+   "page": "abstract",
+   "quote": "Individual expert interrater reliability was limited (ICC[A,1]=0.322; three-expert mean ICC[A,3]=0.587)."
+  },
+  {
+   "claim": "Individual generative LLM judges agreed only weakly with experts in absolute terms.",
+   "page": "abstract",
+   "quote": "Generative judge–expert absolute-agreement ICCs ranged from 0.182 to 0.370."
+  },
+  {
+   "claim": "A five-judge generative ensemble improved agreement but detected none of the Safety-inadequate responses.",
+   "page": "abstract",
+   "quote": "A five-judge dimension-median ensemble yielded ICC(A,1)=0.454 but detected 0/5 expert-defined Safety-inadequate responses"
+  },
+  {
+   "claim": "Jev scores tracked expert ordering moderately but were systematically too low, giving poor absolute agreement.",
+   "page": "abstract",
+   "quote": "Jev matched scores yielded ICC(C,1)=0.440, ICC(A,1)=0.141, MAE=0.702 and mean signed error −0.690 against the corrected reference."
+  },
+  {
+   "claim": "Changing the Jev configuration changed its risk profile, raising false acceptance sharply.",
+   "page": "abstract",
+   "quote": "An exploratory minimal-state Jev configuration increased false acceptance from 0/10 to 7/10 in the archived comparison."
+  },
+  {
+   "claim": "Agreement with human ratings alone is not enough to validate automated medical evaluators.",
+   "page": "abstract",
+   "quote": "Agreement alone does not establish the validity of automated medical evaluators."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Screening analyses were internal and exploratory, rest on only five safety-inadequate cases, and need independent safety-enriched validation.",
+   "page": "abstract",
+   "quote": "All screening analyses were internal and exploratory, with only five safety-inadequate cases; independent safety-enriched validation is required."
+  }
+ ],
+ "failure_modes_found": [
+  "systematic negative signed bias (under-scoring) of the decision model",
+  "high false-positive rate on Safety flags (40-42/95 per run)",
+  "configuration sensitivity: minimal-state configuration raised false acceptance from 0/10 to 7/10",
+  "signed biases in generative judges (negative for Opus-4.6 and GPT-5.4, positive for Llama-4 Maverick and DeepSeek Reasoner)",
+  "ensemble agreement gains without safety detection (0/5) and automatic acceptance of 6/10 overall-inadequate responses"
+ ],
+ "notes_for_review": "One of few clinical studies that runs a decision model (Jev-1.13.0) side by side with generative LLM judges on the same expert-rated benchmark and reports signed error, false acceptance and false flags, not only agreement. The decision model traded missed safety problems for heavy over-flagging and showed poor absolute agreement, so the result is mixed rather than a win. Evidence is weak in size: one topic (craniosynostosis), 100 responses, five safety-inadequate cases, a low-reliability human reference, and Jev was evaluated seven months after the generative judges. Abstract only; authors, number of Jev runs, access route and vendor affiliation are not stated."
+}

@@ -1,0 +1,17 @@
+{
+ "key": "arxiv_2611.35688",
+ "domain_cat": "control_networks_timeseries",
+ "use_pattern": [
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "RoboMME"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

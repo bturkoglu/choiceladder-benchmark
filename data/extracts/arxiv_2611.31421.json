@@ -1,0 +1,142 @@
+{
+ "key": "arxiv_2611.31421",
+ "title": "Decision Models for Definition-Driven GitHub Actions Workflow Smell Detection",
+ "authors": [
+  "Rohit Gheyi",
+  "Anderson Uchôa",
+  "Wesley Assunção",
+  "Francisco Sousa",
+  "Baldoino Fonseca",
+  "Márcio Ribeiro"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (TypeSafe System One API)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT Decisions (OpenAI Decisions API, model id gpt-6-luna)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "gpt-6-luna"
+  },
+  {
+   "name": "Tev1 4B (tev1-16k:4b via Ollama)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score",
+  "multi_question"
+ ],
+ "domain": "software engineering (CI/CD, GitHub Actions workflow smell detection)",
+ "tasks_benchmarks": [
+  "GHA-SmellFix workflow-smell benchmark: 1,710 annotated workflow-smell pairs, 19 smells, 903 workflows, 559 repositories (balanced 855/855)",
+  "Reconstructed Khatami et al. historical evaluation set: 46 workflows, 874 pairs, 23 repositories (comparison with static analyzer)",
+  "Metamorphic variant of the main benchmark (five label-preserving YAML transformations T1-T5)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "At threshold 0.5 Jev 1.13 reaches 79.69% micro-F1 (85.43% with repository-grouped cross-validated thresholds), comparable to generative GPT-6 Luna on its classified pairs, but a rule-based static analyzer beats it on 46 reconstructed workflows (87.8% vs 76.4% micro-F1).",
+  "page": "9",
+  "quote": "At the default threshold, Jev 1.13 is the most effective full-coverage configuration (79.69% micro-F1); GPT-6 Luna’s comparable conditional"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Measured effectiveness depends heavily on the decision policy: cross-validated thresholds raise micro-F1 by 5.74 (Jev 1.13), 11.00 (GPT Decisions) and 23.85 (Tev1 4B) points.",
+   "page": "11",
+   "quote": "Decision policies substantially affect measured effectiveness"
+  },
+  {
+   "claim": "Jev 1.13 had the lowest hosted API charge (US$0.224 for the benchmark) and lowest median latency (0.675 s per workflow request).",
+   "page": "12",
+   "quote": "In our setup, Jev 1.13 had the lowest API charges and the shortest"
+  },
+  {
+   "claim": "Decision models agree with themselves across three identical-input runs (97-100% label agreement), and majority voting gives no F1 gain.",
+   "page": "12",
+   "quote": "Decision models are highly repeatable (97–100% label agreement), but"
+  },
+  {
+   "claim": "Label-preserving workflow edits barely change aggregate micro-F1 (<0.6 points) but flip 2.8-3.6% of individual predictions, including for models with perfect repeatability.",
+   "page": "13",
+   "quote": "Repeatability does not imply robustness: label-preserving edits change"
+  },
+  {
+   "claim": "For GPT Decisions, flips are not confined to borderline scores; adding a neutral comment moved one UnpinnedActionVersion score from 0.03 to 0.76.",
+   "page": "13",
+   "quote": "UnpinnedActionVersion score from 0.03 to 0.76 without"
+  },
+  {
+   "claim": "On the reconstructed historical set the static analyzer outperforms all decision models, and thresholds selected on the main benchmark lower external micro-F1.",
+   "page": "14",
+   "quote": "The static analyzer outperforms the decision models on the reconstructed"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Authoring effort and generalization to new or evolving smell definitions are not measured.",
+   "page": "3",
+   "quote": "We do not measure authoring effort or adaptation to"
+  },
+  {
+   "text": "Public workflows may be in model training data; metamorphic testing does not rule out contamination.",
+   "page": "16",
+   "quote": "Public workflows may have appeared in training data [50]."
+  },
+  {
+   "text": "Original and transformed GPT Decisions runs were ~26 hours apart, so a provider-side update may confound the robustness result.",
+   "page": "16",
+   "quote": "about 26 hours apart, leaving provider-side changes as a possible"
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to label-preserving input edits (comments, reformatting, key reordering) flipping 2.8-3.6% of labels",
+  "large score reversals far from the threshold (GPT Decisions)",
+  "default 0.5 threshold mismatched to score scale; F1-optimal thresholds as low as 0.02-0.06 for GPT Decisions",
+  "miscalibration (ECE 0.118-0.203)",
+  "inverted score rankings (AUROC below 0.5 on four smells for Tev1 4B)",
+  "failure to apply criterion-specific exceptions (reusable-workflow timeout case defeats all five models)",
+  "poor transfer of benchmark-selected thresholds to an external set",
+  "context-length/request-size failure for local open-weight model on long workflows",
+  "generative explanation contradicting its own verdict (GPT-6 Luna baseline)"
+ ],
+ "notes_for_review": "A careful independent SE evaluation of three decision models (two closed APIs, one open-weight 4B fine-tune) against generative LLMs and a rule-based static analyzer, with repository-cluster bootstrap CIs, Holm-corrected permutation tests, cross-validated thresholds, three repeated runs, and metamorphic robustness tests. The main benchmark labels were generated by the same static detector and only confirmed cases kept, so the static comparison is done on a separate, small (46-workflow) reconstructed set that may favor the detector. Useful for the survey as clear evidence that repeatability is not robustness and that decision-policy choice (threshold, abstention) drives reported F1 as much as model choice; authors are not vendor-affiliated and the paper is an arXiv preprint."
+}

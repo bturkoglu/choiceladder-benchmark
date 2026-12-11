@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.30157",
+ "domain_cat": "multimodal_vision_speech",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "none",
+ "failure_cats": [],
+ "benchmarks": [
+  "UUBench",
+  "TalkVerse",
+  "TalkCuts",
+  "TalkVid",
+  "SpeakerVid-5M"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

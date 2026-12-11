@@ -1,0 +1,115 @@
+{
+ "key": "zenodo_23088659",
+ "title": "Confidence-gated reranking with Jev raises domain-name segmentation accuracy",
+ "authors": [],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "text processing: domain-name word segmentation (reranking candidate splits)",
+ "tasks_benchmarks": [
+  "5,000 domain names with reference splits (601 with an accepted alternative); first 1,000 for prompt drafting and threshold setting, 4,000 held out; candidates from dksplit 1.0.2 top three"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 4,000 held-out names, dksplit plus confidence-gated Jev reranking gets 3,712 right (92.8%) versus 3,599 (90.0%) for dksplit's first reading alone, cutting errors from 401 to 288.",
+  "page": "6",
+  "quote": "3,712 of 4,000 names match the accepted split"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "dksplit's top three readings contain the right split for 97.7% of names, which caps what reranking can reach.",
+   "page": "4",
+   "quote": "97.7% of names have the right reading in dksplit's top three"
+  },
+  {
+   "claim": "Jev changed the answer on 362 names; among discordant pairs 178 became right and 65 became wrong (exact McNemar p = 2.5e-13).",
+   "page": "6",
+   "quote": "Jev changed dksplit's answer on 362 names. On 243 of them right and wrong flipped: 178 became right, 65 became wrong"
+  },
+  {
+   "claim": "The gain over dksplit alone holds for every gate threshold between 0.30 and 0.98, by at least 19 names.",
+   "page": "7",
+   "quote": "Across 0.30–0.98, every threshold beats dksplit alone by at least 19"
+  },
+  {
+   "claim": "At Jev probability >= 0.90, 53.1% of names are covered with 99.2% accuracy (16 errors in 2,122).",
+   "page": "8",
+   "quote": "2,122 of 4,000 names reach a probability of 0.90 or more; 2,106 of them (99.2%) are right"
+  },
+  {
+   "claim": "Jev's probability was conservative on this test set: every probability band was right at least as often as the stated probability.",
+   "page": "9",
+   "quote": "On this test set, every band was right at least as often as Jev's probability says"
+  },
+  {
+   "claim": "Jev costs $0.021 per 1,000 names with a median of 0.67 s per call (95th percentile 0.76 s).",
+   "page": "11",
+   "quote": "$0.021 per 1,000 names and 0.67 s per call"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All results come from one run on a single date.",
+   "page": "12",
+   "quote": "All results come from a single run on 19 September 2026."
+  },
+  {
+   "text": "Calibration was only checked on this test set; on new data it should be checked again before relying on a threshold.",
+   "page": "9",
+   "quote": "data, check it the same way first."
+  },
+  {
+   "text": "For 2.3% of names the right reading is not among dksplit's three candidates, so reranking cannot fix them.",
+   "page": "4",
+   "quote": "Right reading not in the top three"
+  }
+ ],
+ "failure_modes_found": [
+  "reranking turns some right answers wrong (65 of 243 discordant names)",
+  "candidate-generation ceiling: 2.3% of names unrecoverable",
+  "low-probability bands are weak (<0.50 band: 44.5–61.6% right)",
+  "option-order sensitivity not tested (readings always given in dksplit's order)"
+ ],
+ "notes_for_review": "A short slide deck with no named authors, showing Jev 1.13.0 used off the shelf as a reranker over three candidates from an open-source segmenter; the gain (90.0% to 92.8%, McNemar-tested) is real but modest and measured against dksplit only, with no generative-LLM, log-prob or fine-tuned baseline. Hygiene is fair for a deck (held-out 4,000, threshold set on a separate 1,000, Wilson-style band intervals, threshold sweep), but it is a single run, the dev split is the first 1,000 in file order rather than random, and no code or data are released. Calibration is shown as a reliability-band chart rather than ECE/Brier; cost and latency are reported but Jev adds cost and latency on top of a CPU-only tool, so the trade-off is accuracy for a small API cost. The deck is dated October 2026 only (day set to 01), and its framing and use of the vendor's published price suggest a vendor or partner case study, though affiliation is not stated."
+}

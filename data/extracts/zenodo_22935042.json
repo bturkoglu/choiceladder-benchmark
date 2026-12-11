@@ -1,0 +1,91 @@
+{
+ "key": "zenodo_22935042",
+ "title": "Code and data for: How far can a commercial decision model's probabilities be trusted? A calibration audit of TypeSafe Jev against open and general-purpose classifiers",
+ "authors": [],
+ "date": "2026-09-24",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (sentiment and news-topic classification)",
+ "tasks_benchmarks": [
+  "SST-2",
+  "AG News"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record reports no numerical results; it is the code and data archive for a calibration and accuracy audit of Jev against two DeBERTa zero-shot NLI classifiers and two small OpenAI models on SST-2 and AG News.",
+  "page": "abstract",
+  "quote": "Code and data accompanying an audit of TypeSafe Jev (jev-1.13.0), a commercial AI decision model, for calibration and accuracy against open zero-shot NLI classifiers"
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is compared with two open zero-shot NLI classifiers and two small OpenAI models on SST-2 and AG News.",
+   "page": "abstract",
+   "quote": "open zero-shot NLI classifiers (DeBERTa-v3-large zeroshot v2.0 and v2.0-c) and two small OpenAI models (gpt-4.1-nano, gpt-5.4-nano) on SST-2 and AG News"
+  },
+  {
+   "claim": "The archive holds per-item outputs of all five systems, cached API responses, analysis scripts and hashed pre-run analysis protocols.",
+   "page": "abstract",
+   "quote": "The archive contains the per-item outputs of all five systems, the cached Jev and OpenAI API responses, the analysis scripts, the analysis protocols with their pre-run hashes"
+  },
+  {
+   "claim": "A script checks the paper's quantitative claims against the analysis output.",
+   "page": "abstract",
+   "quote": "a script that checks the paper's quantitative claims against the analysis output"
+  },
+  {
+   "claim": "Source sentences are stored as SHA-256 hashes and can be restored from the public datasets with a provided script.",
+   "page": "abstract",
+   "quote": "Source sentences are replaced by SHA-256 hashes and the datasets are not redistributed; scripts/rejoin_text.py restores them from the public datasets."
+  },
+  {
+   "claim": "Code is MIT-licensed; results, cached responses and figures are CC BY 4.0.",
+   "page": "abstract",
+   "quote": "Code is under the MIT licence, and the result files, cached responses and figures under CC BY 4.0."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software/data deposit for a calibration audit of a closed commercial decision model (Jev 1.13.0) against open DeBERTa zero-shot NLI classifiers and two nano-size OpenAI models on two public benchmarks; the description gives no results, so the direction of the comparison is unknown. 'preregistered' is set to yes only because the record states analysis protocols with pre-run hashes; no formal registry is mentioned. Authors, affiliations and calibration metric names are not given, and the companion paper should be located for any numbers. Reproducibility provisions (cached API responses, claim-checking script) are unusually thorough for this literature.",
+ "evidence_level": "abstract_only"
+}

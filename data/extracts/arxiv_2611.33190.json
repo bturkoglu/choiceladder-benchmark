@@ -1,0 +1,110 @@
+{
+ "key": "arxiv_2611.33190",
+ "title": "General-Purpose Decision Models for AI Configuration Tuning",
+ "authors": [
+  "Jingzhi Gong",
+  "Jie M. Zhang"
+ ],
+ "date": "2026-11-15",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "score"
+ ],
+ "domain": "AI configuration tuning (hyperparameter and architecture search)",
+ "tasks_benchmarks": [
+  "LCBench (ADULT, COVERTYPE; training time, validation error)",
+  "HW-GPT-Bench (A100, RTX2080; inference latency, perplexity)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "30",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "As an optimizer Jev never reaches rank 1 at 100 evaluations while FLASH does on six of eight tasks; as a predictor conventional methods beat Jev on seven of eight; only as a PromiseTune region guider does Jev lower perplexity (22.392 to 22.266 on A100, 22.267 on RTX2080).",
+  "page": "1",
+  "quote": "Conventional optimizers attain rank 1 in six of eight"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev is 54-83% cheaper than DeepSeek-V4-Flash as an optimizer but has worse mean tuning performance on seven of eight tasks.",
+   "page": "4",
+   "quote": "DS-v4-F but has worse mean performance on seven tasks."
+  },
+  {
+   "claim": "As a region guider inside PromiseTune, Jev lowers final perplexity relative to the native tuner on both GPUs.",
+   "page": "6",
+   "quote": "22.392 to 22.266 on A100 and 22.267 on RTX2080."
+  },
+  {
+   "claim": "As a region guider, Jev's API fees are 62-72% lower than those of DeepSeek-V4-Flash.",
+   "page": "6",
+   "quote": "Among the API guiders, Jev costs 62–72% less than"
+  },
+  {
+   "claim": "As a predictor, Jev picks the true best candidate for GPT perplexity in only 7-8% of prediction-guided steps versus about 42% for DaL.",
+   "page": "6",
+   "quote": "candidate in 7–8% of prediction-guided steps, compared with"
+  },
+  {
+   "claim": "As an optimizer, Jev repeatedly re-proposes earlier configurations, which make up more than half of its proposals.",
+   "page": "6",
+   "quote": "more than half of its proposals on average in every task."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only fixed recorded workloads, one decision model and one LLM are studied.",
+   "page": "8",
+   "quote": "recorded workloads and one decision model and one LLM;"
+  },
+  {
+   "text": "The two GPU perplexity comparisons share one quality landscape, so they are not independent.",
+   "page": "8",
+   "quote": "the GPT perplexity comparisons share one quality landscape."
+  }
+ ],
+ "failure_modes_found": [
+  "repetition of earlier proposals (mode collapse in optimizer role)",
+  "misordering of the best candidates when used as a predictor",
+  "high numerical prediction error (MAPE 1.7-9.0x the best conventional predictor)",
+  "coarse predefined interval choices cannot express narrow parameter ranges",
+  "region advice neglects the features that drive speed (depth, single-layer networks)"
+ ],
+ "notes_for_review": "An independent academic study of Jev in three roles of configuration tuning (optimizer, performance predictor, region guider) on eight tasks drawn from two tabular benchmarks, with 30 paired seeds, Scott-Knott ranks, Wilcoxon/Holm tests, decision time and API fees. Jev loses to conventional tuners and predictors in two of three roles and helps only as a region guider for perplexity, at extra time and fees. It is cheaper than the LLM baseline but usually less accurate, and the ranking between Jev and the LLM flips by role. Only one decision model and one LLM were tested, and the GPU perplexity tasks share one landscape, so the evidence is narrow but carefully controlled."
+}

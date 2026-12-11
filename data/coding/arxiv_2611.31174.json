@@ -1,0 +1,28 @@
+{
+ "key": "arxiv_2611.31174",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "router_gate_in_agent"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "option_order_or_wording",
+  "input_length_or_context",
+  "version_drift_reproducibility",
+  "other"
+ ],
+ "benchmarks": [
+  "ARC-Challenge",
+  "MMLU",
+  "MMLU-Pro",
+  "BANKING77",
+  "CLINC150",
+  "MASSIVE",
+  "Mind2Web",
+  "QuALITY"
+ ],
+ "access_main": "both",
+ "mixed_type": "other"
+}

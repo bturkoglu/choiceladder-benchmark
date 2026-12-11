@@ -1,0 +1,107 @@
+{
+ "key": "10.3390_app162010049",
+ "title": "Integrating the Jev AI Decision Model with Projection Guidance in Manufacturing: A Human-Supervised Proof of Concept for Bin Preparation",
+ "authors": [],
+ "date": "2026-10-10",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "manufacturing (part returns, bin preparation with projection guidance)",
+ "tasks_benchmarks": [
+  "own proof-of-concept workflow: deciding whether an empty bin should be prepared from depth-derived bin states, reported workload and preparation time"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Four diagnostic calls to Jev across three software versions all returned confidence below the fixed 0.80 threshold; in the final attempt an operator approved a 0.75-confidence proposal, completing one Bin1 lifecycle.",
+  "page": "abstract",
+  "quote": "Four diagnostic calls to Jev were recorded across three software versions, all below a fixed confidence threshold of 0.80."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study links projection guidance technology with Jev, which returns structured choices and uncertainty information, in a human-supervised proof of concept.",
+   "page": "abstract",
+   "quote": "This study presents a human-supervised proof of concept linking projection guidance technology with Jev, a TypeSafe AI model that returns structured choices and uncertainty information."
+  },
+  {
+   "claim": "An extension converts depth measurements into bin states, combines them with workload and preparation time, and asks Jev whether to prepare an empty bin.",
+   "page": "abstract",
+   "quote": "A separate extension converts depth-tool measurements into bin states, combines them with reported workload and preparation time, and asks Jev whether an empty bin should be prepared."
+  },
+  {
+   "claim": "A companion component checks the model response, records human approval and projects request status.",
+   "page": "abstract",
+   "quote": "A companion checks the response, records approval and projects request status."
+  },
+  {
+   "claim": "Operator approval of a 0.75-confidence proposal created a preparation request, and one Bin1 lifecycle was completed.",
+   "page": "abstract",
+   "quote": "In the final attempt, operator approval of a 0.75-confidence proposal created a preparation request; a later full reference triggered deterministic exchange handling."
+  },
+  {
+   "claim": "The authors claim the result shows technical integration and decision traceability.",
+   "page": "abstract",
+   "quote": "The result demonstrates technical integration and decision traceability."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Readiness was simulated; physical spare-bin exchange and external dispatch were not shown.",
+   "page": "abstract",
+   "quote": "Readiness was simulated; physical spare-bin exchange and external dispatch were not demonstrated."
+  },
+  {
+   "text": "Zone events and mask readings do not verify part identity, quantity, removal or fill volume.",
+   "page": "abstract",
+   "quote": "Zone events do not verify part identity, quantity or removal, and mask readings do not measure fill volume."
+  },
+  {
+   "text": "Detection reliability and operational benefit were not measured.",
+   "page": "abstract",
+   "quote": "Detection reliability and operational benefit remain unmeasured."
+  }
+ ],
+ "failure_modes_found": [
+  "all four recorded model calls fell below the fixed 0.80 confidence threshold, so the decision relied on operator approval"
+ ],
+ "notes_for_review": "A single-site, human-supervised integration demo in which Jev answers one binary bin-preparation question; evidence is four diagnostic calls and one completed bin lifecycle. There are no baselines, no accuracy or calibration measures, and the authors state that readiness was simulated and benefit is unmeasured. Useful only as an example of decision-model output (choice plus confidence) gated by a threshold and human approval in an industrial workflow; authors and vendor affiliation are not visible in the abstract."
+}

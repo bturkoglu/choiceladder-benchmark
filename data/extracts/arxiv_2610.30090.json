@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2610.30090",
+ "title": "VX-One: Typed, Calibrated Decision Heads for Real-Time Perimeter Triage — An empirical study of unknown-attack honesty, cascade gray zones, and calibration under drift",
+ "authors": [
+  "Juan S. Santillana"
+ ],
+ "date": "2026-10-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "VX-One (own model; Nano/Small/Base)",
+   "access": "own",
+   "params": "97K / 914K / 5.9M (100K–10M budget)",
+   "base_model": "none (small pre-norm MLP trunk trained from scratch)"
+  },
+  {
+   "name": "TypeSafe Jev (SKU jev-1.13-free)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Microsoft-Decision-1 (preview, Azure AI Foundry)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "from_scratch",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "security (network intrusion detection, malware classification, perimeter triage)",
+ "tasks_benchmarks": [
+  "UNSW-NB15",
+  "CIC-IDS2017 (stratified and by-day temporal split, MLCVE-corrected)",
+  "EMBER2024",
+  "leave-one-attack-family-out (LOAO) on UNSW-NB15 and CIC-IDS2017",
+  "two-phase cascade with Suricata 7 + Emerging-Threats Open rules over five days of CIC-IDS2017",
+  "zero-shot vendor API comparison on 2,021 stratified UNSW test rows"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Under temporal drift on CIC-IDS2017 the VX-One gate reaches AUROC 0.734±0.022 against 0.639±0.027 for calibrated XGBoost over three seeds. In-distribution on UNSW-NB15 it ties the MLP, and calibrated XGBoost wins multi-class attribution on all three benchmarks.",
+  "page": "4",
+  "quote": "seed means 0.734±0.022 vs XGBoost 0.639±0.027 (paired per-seed"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On UNSW-NB15 in-distribution, the VX-One gate ties the best tabular baseline (MLP) by the seed-level criterion.",
+   "page": "4",
+   "quote": "seed-level criterion: VX 0.9837±0.0002 vs MLP 0.9835±0.0013"
+  },
+  {
+   "claim": "Calibrated XGBoost beats VX-One on multi-class attribution (macro-F1) on all three benchmarks, by 4–6 points.",
+   "page": "4",
+   "quote": "XGBoost wins on UNSW, stratified CIC, and EMBER2024—by 4–6"
+  },
+  {
+   "claim": "Used zero-shot on network flows, two commercial decision models (Jev and Microsoft-Decision-1) have gates at chance level and degenerate choice heads.",
+   "page": "9",
+   "quote": "vendors’ gates sit at chance on this distribution (Jev AUROC"
+  },
+  {
+   "claim": "Probability calibration collapses under temporal drift for every method, while ranking partly survives.",
+   "page": "1",
+   "quote": "calibration collapses under temporal drift (ECE 0.04→0.40)"
+  },
+  {
+   "claim": "The small Small-scale model makes a single-event decision in about 1 ms (p50) on one CPU thread.",
+   "page": "6",
+   "quote": "Interpretation: VX-One’s typed decisions carry a p50 inference"
+  },
+  {
+   "claim": "Removing the trained 'unknown' option from EMBER's choice head raises macro-F1 by 11.2 points, so honest abstention has a measurable accuracy cost.",
+   "page": "9",
+   "quote": "trained-unknown option from EMBER’s 11-way choice improves"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Severity labels come from a family-to-level rubric, not from human labelling.",
+   "page": "10",
+   "quote": "Severity scores are rubric-derived, not human-labeled;"
+  },
+  {
+   "text": "The vendor baseline covers two vendors on one distribution (UNSW flows) only, zero-shot.",
+   "page": "11",
+   "quote": "Vendor-API baseline is a two-vendor replication on one"
+  },
+  {
+   "text": "Cost per million decisions was not measured from real billing data. Only latency is claimed.",
+   "page": "11",
+   "quote": "Cost-per-million is not yet measured from real billing data;"
+  }
+ ],
+ "failure_modes_found": [
+  "calibration collapse under temporal drift (ECE 0.04 to 0.40)",
+  "softmax saturation: unseen families absorbed into 'normal' at confidence ~1.0 on stratified CIC",
+  "fixed abstention threshold not portable across benchmarks",
+  "below-chance gate on CIC recon family under LOAO (AUROC 0.426)",
+  "vendor decision models at chance zero-shot on network flows; Decision-1 stochastic (13.1% argmax flips across repeated calls)",
+  "Jev rarely used an added explicit unknown option (0.35% of rows), and adding it lowered gate AUROC",
+  "class-weight tilt hurts attribution on saturated benchmarks",
+  "text-field prompt-injection surface with no sanitization layer"
+ ],
+ "notes_for_review": "This paper builds a small typed decision-head network from scratch (gate, closed-set choice with unknown, ordinal score) and benchmarks it against strong calibrated tabular baselines. It also gives one of the few independent zero-shot measurements of two commercial decision models (Jev 1.13, Microsoft-Decision-1), and both land at chance on network flows. Vendor latency is reported as Jev 208 ms p50 vs Decision-1 757 ms p50 (VX-One ~1 ms). The Jev run cost about US$0.09 and the Decision-1 price was not published. The evidence is careful and reports its own weaknesses openly: three seeds on the main tables, paired bootstrap, Holm-corrected Wilcoxon tests, a statistical protocol that was fixed after the fact and not preregistered, and many negative results. Odd points: the work is single-author and not peer-reviewed. The vendor comparison covers one domain only, and the security features are not a natural input for general text-oriented decision models, so it says more about domain transfer than about decision models in general."
+}

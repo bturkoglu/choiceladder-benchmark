@@ -1,0 +1,104 @@
+{
+ "key": "zenodo_24452361",
+ "title": "Replication Package and Empirical Dataset: Five Viral Myths of AI Code Review Fatigue - Tested Against 130,000+ Production Pull Requests",
+ "authors": [
+  "Shashi Nath Kumar"
+ ],
+ "date": "2026-11-22",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "software engineering / code review",
+ "tasks_benchmarks": [
+  "CodeRabbit OSS pull-request corpus (99,454 PRs, 481 repositories)",
+  "Coding-agent and human baseline PR benchmark (33,596 agent PRs, 6,618 human PRs)",
+  "TypeSafe Jev adopter repositories (6,055 PRs, 26 repos; 553 Jev-evaluated; N = 312 hydrated)",
+  "CodeReviewBench (150 human-audited critiques)",
+  "CodeReviewer pre-LLM human reviews (11,013)",
+  "GHArchive event telemetry",
+  "Bare-git SZZ ground truth (10,410 merged PRs, 300 clones)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "In repositories that adopted TypeSafe Jev, merges fell by 24.14 percentage points through author self-closure (5.04x), but there was no detectable cold-file post-merge bug protection (OR_MH = 0.9537) and coding agents overrode its advice 89.14% of the time.",
+  "page": "abstract",
+  "quote": "TypeSafe Jev reduces merges -24.14 pp via upstream author self-triage (5.04x self-closure) but shows null cold-file SZZ immunity (OR_MH = 0.9537) and 89.14% advisory override by coding agents."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Repositories using TypeSafe Jev show fewer merges, attributed to authors closing their own PRs after the check.",
+   "page": "abstract",
+   "quote": "TypeSafe Jev reduces merges -24.14 pp via upstream author self-triage (5.04x self-closure)"
+  },
+  {
+   "claim": "Jev showed no measurable protection against post-merge bugs in cold files, and coding agents overrode its advisory output in most cases.",
+   "page": "abstract",
+   "quote": "but shows null cold-file SZZ immunity (OR_MH = 0.9537) and 89.14% advisory override by coding agents"
+  },
+  {
+   "claim": "When an AI review bot comments before a human reviewer, human change-request vetoes drop about sevenfold.",
+   "page": "abstract",
+   "quote": "Letting an AI review bot comment before a human collapses human vetoes 7.1x (26.74% -> 3.76%, p = 2.29e-13, Power 100%)"
+  },
+  {
+   "claim": "The decision-model subset is small relative to the full corpus: 553 Jev-evaluated PRs, of which 312 were hydrated.",
+   "page": "abstract",
+   "quote": "6,055 mined PRs across 26 TypeSafe Jev adopter repositories (553 Jev-evaluated; N = 312 hydrated)"
+  },
+  {
+   "claim": "All findings come from public open-source repository data, with no synthetic data or paid APIs.",
+   "page": "abstract",
+   "quote": "All findings are computed exclusively from public open-source repository telemetry with zero fabricated fixtures or paid API requirements"
+  },
+  {
+   "claim": "The package includes an offline verification harness that reports passing all its checks.",
+   "page": "abstract",
+   "quote": "passing 61/61 checks offline immediately after unzipping and 81/81 checks (plus --recompute) with raw public Zenodo/Hugging Face corpora attached"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "advisory decisions overridden by coding agents in 89.14% of cases",
+  "no detectable reduction in post-merge bugs in cold files (OR_MH = 0.9537)",
+  "human reviewers anchor on a preceding AI review bot (veto rate collapse)"
+ ],
+ "notes_for_review": "This is a single-author Zenodo replication package for an observational mining study of AI code review. Only a small part concerns a decision model: TypeSafe Jev, observed as a deployed advisory checker in 26 repositories (553 Jev-evaluated PRs, 312 hydrated). Jev is not benchmarked for accuracy, and no other model is used as a baseline. The data are observational and not peer reviewed, and the causal wording ('law', 'collapses') goes beyond the design. Only the abstract or repository description was available."
+}

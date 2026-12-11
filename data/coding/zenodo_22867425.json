@@ -1,0 +1,21 @@
+{
+ "key": "zenodo_22867425",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench",
+  "WindTunnel WebMCP",
+  "Jevenator 2"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

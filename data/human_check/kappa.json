@@ -1,0 +1,302 @@
+{
+ "is_dm (S1)": {
+  "kappa": 0.0,
+  "n": 99,
+  "agreement_pct": 99.0
+ },
+ "own model (S2)": {
+  "kappa": 0.733,
+  "n": 99,
+  "agreement_pct": 87.9
+ },
+ "role builder vs not (S2)": {
+  "kappa": 0.809,
+  "n": 99,
+  "agreement_pct": 91.9
+ },
+ "strongest baseline (S3)": {
+  "kappa": 0.488,
+  "n": 97,
+  "agreement_pct": 62.9
+ },
+ "outcome (S4)": {
+  "kappa": 0.495,
+  "n": 99,
+  "agreement_pct": 59.6
+ },
+ "outcome 3-way better/other/worse": {
+  "kappa": 0.518,
+  "n": 99,
+  "agreement_pct": 70.7
+ },
+ "speed/cost (S5)": {
+  "kappa": 0.18,
+  "n": 98,
+  "agreement_pct": 37.8
+ },
+ "outcome_disagreements": [
+  [
+   "P003",
+   "arxiv_2610.20634",
+   "decision_model_better",
+   "tied"
+  ],
+  [
+   "P005",
+   "arxiv_2611.13843",
+   "no_comparison",
+   "tied"
+  ],
+  [
+   "P006",
+   "arxiv_2610.10615",
+   "decision_model_worse",
+   "no_comparison"
+  ],
+  [
+   "P008",
+   "arxiv_2610.21614",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P009",
+   "zenodo_24159726",
+   "decision_model_better",
+   "tied"
+  ],
+  [
+   "P011",
+   "zenodo_23175659",
+   "no_comparison",
+   "mixed"
+  ],
+  [
+   "P013",
+   "arxiv_2611.26998",
+   "decision_model_better",
+   "tied"
+  ],
+  [
+   "P015",
+   "arxiv_2611.04510",
+   "decision_model_better",
+   "tied"
+  ],
+  [
+   "P020",
+   "arxiv_2609.25498",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P021",
+   "arxiv_2610.38620",
+   "decision_model_better",
+   "tied"
+  ],
+  [
+   "P025",
+   "arxiv_2611.21995",
+   "decision_model_better",
+   "tied"
+  ],
+  [
+   "P027",
+   "zenodo_24138942",
+   "no_comparison",
+   "mixed"
+  ],
+  [
+   "P031",
+   "arxiv_2611.16321",
+   "mixed",
+   "tied"
+  ],
+  [
+   "P038",
+   "arxiv_2610.22066",
+   "mixed",
+   "tied"
+  ],
+  [
+   "P040",
+   "arxiv_2610.10321",
+   "tied",
+   "mixed"
+  ],
+  [
+   "P041",
+   "arxiv_2609.28919",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P042",
+   "arxiv_2611.23832",
+   "decision_model_worse",
+   "mixed"
+  ],
+  [
+   "P045",
+   "arxiv_2610.21412",
+   "mixed",
+   "tied"
+  ],
+  [
+   "P047",
+   "arxiv_2611.27550",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P049",
+   "arxiv_2610.18497",
+   "mixed",
+   "decision_model_worse"
+  ],
+  [
+   "P052",
+   "arxiv_2611.22432",
+   "mixed",
+   "decision_model_worse"
+  ],
+  [
+   "P053",
+   "arxiv_2611.22991",
+   "tied",
+   "mixed"
+  ],
+  [
+   "P055",
+   "arxiv_2611.25363",
+   "mixed",
+   "decision_model_worse"
+  ],
+  [
+   "P058",
+   "10.21203_rs.3.rs-11460117_v1",
+   "mixed",
+   "tied"
+  ],
+  [
+   "P062",
+   "zenodo_23094627",
+   "decision_model_worse",
+   "mixed"
+  ],
+  [
+   "P063",
+   "arxiv_2611.20955",
+   "decision_model_better",
+   "mixed"
+  ],
+  [
+   "P064",
+   "arxiv_2610.18780",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P065",
+   "arxiv_2611.08229",
+   "mixed",
+   "decision_model_better"
+  ],
+  [
+   "P067",
+   "10.21203_rs.3.rs-11596861_v1",
+   "decision_model_worse",
+   "mixed"
+  ],
+  [
+   "P069",
+   "arxiv_2610.42148",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P070",
+   "arxiv_2610.07716",
+   "decision_model_better",
+   "no_comparison"
+  ],
+  [
+   "P072",
+   "arxiv_2610.02046",
+   "decision_model_better",
+   "mixed"
+  ],
+  [
+   "P073",
+   "arxiv_2611.12521",
+   "mixed",
+   "decision_model_better"
+  ],
+  [
+   "P079",
+   "arxiv_2610.18326",
+   "decision_model_worse",
+   "tied"
+  ],
+  [
+   "P083",
+   "arxiv_2611.02155",
+   "mixed",
+   "decision_model_better"
+  ],
+  [
+   "P084",
+   "arxiv_2611.14115",
+   "mixed",
+   "decision_model_worse"
+  ],
+  [
+   "P087",
+   "zenodo_23448302",
+   "decision_model_worse",
+   "tied"
+  ],
+  [
+   "P089",
+   "arxiv_2611.03755",
+   "mixed",
+   "tied"
+  ],
+  [
+   "P095",
+   "arxiv_2609.27535",
+   "mixed",
+   "decision_model_worse"
+  ],
+  [
+   "P100",
+   "arxiv_2610.29217",
+   "mixed",
+   "no_comparison"
+  ]
+ ],
+ "collapsed": {
+  "four_class": [
+   0.545,
+   99,
+   66.7
+  ],
+  "three_ordered_unweighted": [
+   0.572,
+   76,
+   72.4
+  ],
+  "three_ordered_linear_weighted": [
+   0.652,
+   76,
+   72.4
+  ],
+  "has_comparison": [
+   0.577,
+   99,
+   87.9
+  ],
+  "opposite": 0
+ }
+}

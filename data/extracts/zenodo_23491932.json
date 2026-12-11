@@ -1,0 +1,92 @@
+{
+ "key": "zenodo_23491932",
+ "title": "Code and model outputs for \"Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI\"",
+ "authors": [
+  "Rotem Gershon"
+ ],
+ "date": "2026-10-20",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (jev-1.13.0)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "clinical (LLM-as-judge grading of clinical generative AI outputs)",
+ "tasks_benchmarks": [
+  "PANDA pediatric decision-support answers",
+  "HealthBench meta-evaluation",
+  "MedHELM",
+  "HealthBench Professional"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numeric result is given; the record releases scripts and saved outputs that compare Jev with LLM judges on agreement with physicians, clinicians or a reference grader, and on cost and time.",
+  "page": "abstract",
+  "quote": "the scripts compute agreement with physicians, clinicians or a reference grader, and cost and time."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev (version jev-1.13.0), described as a decision language model, and LLM judges both grade clinical AI outputs.",
+   "page": "abstract",
+   "quote": "Jev (jev-1.13.0), a decision language model, and LLM judges grade clinical AI outputs in four use cases"
+  },
+  {
+   "claim": "The four use cases are PANDA pediatric decision-support answers, the HealthBench meta-evaluation, MedHELM and HealthBench Professional.",
+   "page": "abstract",
+   "quote": "PANDA pediatric decision-support answers, the HealthBench meta-evaluation, MedHELM, HealthBench Professional"
+  },
+  {
+   "claim": "The released scripts measure agreement with human or reference graders as well as cost and time.",
+   "page": "abstract",
+   "quote": "the scripts compute agreement with physicians, clinicians or a reference grader, and cost and time."
+  },
+  {
+   "claim": "The associated paper frames decision language models as cheaper and faster alternatives to LLM judges for clinical generative AI.",
+   "page": "abstract",
+   "quote": "Decision language models as affordable and rapid alternatives to LLM judges of clinical generative AI"
+  },
+  {
+   "claim": "The datasets are not redistributed; they are obtained from their original sources listed in the README.",
+   "page": "abstract",
+   "quote": "Datasets are available from their sources, listed in README.md."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software deposit (scripts and saved model outputs) for a companion paper comparing the Jev decision model with LLM judges on four clinical grading tasks; it reports no numbers. The 'affordable and rapid' framing comes only from the paper title and cannot be checked from this record, so outcome and speed/cost fields are left as not reported. Authors are not listed; only the contact person (Rotem Gershon) is named and is recorded here as a provisional author. The companion paper should be located and extracted separately; this record is useful mainly as evidence that code and outputs are released."
+}

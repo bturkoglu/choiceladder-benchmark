@@ -1,0 +1,104 @@
+{
+ "key": "zenodo_23178216",
+ "title": "Same-Number Citation Swaps: Stress-Testing Jev as a Financial Evidence Judge — Reproducibility Artifact",
+ "authors": [],
+ "date": "2026-10-05",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "unclear"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "frozen 96-question financial bank with 192 generated calculation traces (source verification)",
+  "same-number citation-swap readings",
+  "explicit-column intervention readings",
+  "36-question fresh-source follow-up",
+  "FinQA (third-party material included in the package)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record reports only the size of the artifact (96 questions, 590 unique source-verifier readings); no accuracy or comparison numbers are given.",
+  "page": "abstract",
+  "quote": "the 36-question fresh-source follow-up with 288 readings: 590 unique source-verifier evaluation readings in total"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The package holds a frozen 96-question financial bank with generated calculation traces, natural-record verifier readings, citation-swap readings and explicit-column intervention readings.",
+   "page": "abstract",
+   "quote": "The package contains the frozen 96-question financial bank with 192 generated calculation traces, 192 natural-record source-verifier readings, 54 initial citation-swap readings, 56 explicit-column intervention readings"
+  },
+  {
+   "claim": "The artifact keeps labels, non-author judgments, equivalent-fact controls, both-unsupported cases, disagreements, thresholds and sensitivity analyses.",
+   "page": "abstract",
+   "quote": "It preserves original labels, returned non-author judgments, equivalent-fact controls, both-unsupported cases, disagreements, thresholds and sensitivity analyses."
+  },
+  {
+   "claim": "A standard-library Python verifier checks file hashes and reproduces the main saved analyses offline without credentials or paid model calls.",
+   "page": "abstract",
+   "quote": "The standard-library Python verifier checks the complete file inventory and hashes and reproduces the main saved analyses offline. No credentials, paid model calls or source-repository checkout are required."
+  },
+  {
+   "claim": "Metadata redaction did not alter any probability, numerical result or label.",
+   "page": "abstract",
+   "quote": "no probability, numerical result or label is changed."
+  },
+  {
+   "claim": "The accompanying article was accepted for presentation at a non-archival NeurIPS 2026 workshop.",
+   "page": "abstract",
+   "quote": "accepted for presentation at the Agenthon workshop at NeurIPS 2026 (non-archival)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Natural-record labels are unblinded assistant judgments; non-author review covers only the constructed follow-up.",
+   "page": "abstract",
+   "quote": "Natural-record labels remain unblinded assistant judgments; the later non-author review covers only the constructed follow-up."
+  },
+  {
+   "text": "The record identifies the experimental artifact, not the article, and the archive excludes the manuscript.",
+   "page": "abstract",
+   "quote": "This record and DOI identify the experimental artifact, not the article. The archive excludes the manuscript"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Abstract-only Zenodo dataset record for a non-archival NeurIPS 2026 Agenthon workshop paper that stress-tests Jev as a source verifier for financial calculation traces using same-number citation swaps and explicit-column interventions. The record gives sample sizes (96 questions, 590 readings) but no accuracy, calibration or baseline results, so the outcome of the stress test cannot be extracted; the article itself should be retrieved before citing any finding. Labels on the natural records are unblinded assistant judgments, with non-author review only for the 36-question follow-up. Authors, Jev version and access mode are not stated in the given text."
+}

@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.05396",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "reranker_retrieval",
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "other"
+ ],
+ "benchmarks": [
+  "GB1"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

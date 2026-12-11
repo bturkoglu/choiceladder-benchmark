@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_22973679",
+ "title": "Toward Certifiable System-1 Decision Models for Real-Time Critical Control: A Survey of TypeSafe's Jev and a Proposed On-Device Architecture",
+ "authors": [
+  "Janarthanan S"
+ ],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev 1.13 (jev-1.13.0, alias jev-latest)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "score",
+  "multi_question"
+ ],
+ "domain": "safety-critical real-time control (manufacturing, automotive ADAS, satellite attitude control); general",
+ "tasks_benchmarks": [
+  "none run by the author; vendor 'workflow evals' benchmark cited as vendor-reported only"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "No new measurements: the paper surveys Jev from vendor documentation, argues it is unsuitable as-is for hard real-time safety-critical control, and proposes an unbuilt on-device System-0 decision core.",
+  "page": "1",
+  "quote": "This is a position/survey paper; the proposed architecture in Section 5 is a research direction, not a validated result."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev offers three typed question primitives (binary, choice, score) that are evaluated independently and in parallel against the same state in one request.",
+   "page": "3",
+   "quote": "Jev exposes exactly three question types, each evaluated independently and in parallel against the same state within a single request"
+  },
+  {
+   "claim": "The vendor has released no architecture, weights, or technical paper for Jev.",
+   "page": "3",
+   "quote": "TypeSafe has published no architecture, no weights, and no technical paper for Jev."
+  },
+  {
+   "claim": "By the vendor's own documentation, Jev's probabilities are not coherent across equivalent or complementary questions (examples: 0.22 vs 0.01 for the same fact; complementary questions summing to 1.19).",
+   "page": "5",
+   "quote": "A Noul and a semantically equivalent binary Choice on the same underlying fact can disagree substantially."
+  },
+  {
+   "claim": "The vendor's speed, cost and quality figures are unaudited and not reproduced.",
+   "page": "4",
+   "quote": "None of these gures have been independently reproduced or peer-reviewed as of this writing."
+  },
+  {
+   "claim": "There is no published way to set confidence thresholds with a formal guarantee, which matters for safety-critical gating.",
+   "page": "4",
+   "quote": "is no published methodology for deriving a threshold with a formal guarantee, such as a bound on false-negative rate under distribution shift"
+  },
+  {
+   "claim": "The zero-type-error guarantee only covers output schema, not correctness; Jev fits recoverable soft automation, not control loops.",
+   "page": "5",
+   "quote": "It is not, and does not claim to be, a control-loop component."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The proposed architecture is a proposal only, not built or validated.",
+   "page": "6",
+   "quote": "This section is a research proposal describing the intended shape of follow-on work, not a validated result."
+  },
+  {
+   "text": "All information about Jev comes from vendor material and secondary reporting, not independent testing.",
+   "page": "8",
+   "quote": "This paper's technical description of Jev and TypeSafe AI is based entirely on the vendor's public blog post, product documentation, and public secondary reporting"
+  },
+  {
+   "text": "The safety-standard gap analysis is informal, not a compliance analysis.",
+   "page": "5",
+   "quote": "without claiming formal compliance analysis against any of these standards"
+  }
+ ],
+ "failure_modes_found": [
+  "probabilistic incoherence across equivalent and complementary questions (vendor-documented)",
+  "inverted-polarity / contradictory question wording degrades output (vendor-documented)",
+  "unreliable arithmetic, counting and numeric comparison (vendor-documented)",
+  "unreliable date/time reasoning (vendor-documented)",
+  "multi-hop indirection sensitivity (vendor-documented)",
+  "context-length distractor sensitivity (vendor-documented)",
+  "prompt injection via state; no default adversarial robustness (vendor-documented)",
+  "literal reading of instructions (vendor-documented)",
+  "no published worst-case latency bound, no OOD detector, network dependency (author's gap analysis)"
+ ],
+ "notes_for_review": "Desk-based position paper on Jev written 11 days after release; the author ran no experiments and every number is vendor-reported, partly sourced via Wikipedia. Its main use for the review is as an organised summary of the vendor's own limitations page, especially the documented incoherence between equivalent and complementary questions. Not peer-reviewed, single independent author, no code. PDF extraction dropped dashes in the latency and speedup figures (e.g. '70500 ms', '3329 s'), so those ranges should be checked against the original before citing any number."
+}

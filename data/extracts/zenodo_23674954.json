@@ -1,0 +1,99 @@
+{
+ "key": "zenodo_23674954",
+ "title": "Can saved code-review rules catch a bug when it returns?",
+ "authors": [
+  "Perch / Verglas LLC"
+ ],
+ "date": "2026-10-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score",
+  "binary"
+ ],
+ "domain": "code review",
+ "tasks_benchmarks": [
+  "214 before/after fix pairs (428 saved Jev 1.13.0 public predictions)",
+  "pinned public benchmark predictions"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "On 214 before/after fix pairs, Jev 1.13.0 flags 107 broken methods and one repaired method at score > 0.7, and 113 broken methods and one repaired method at score >= 0.7.",
+  "page": "abstract",
+  "quote": "At score > 0.7, 107 broken methods and one repaired method are flagged. At score >= 0.7, 113 broken methods and one repaired method are flagged."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The note analyzes 428 saved Jev 1.13.0 public predictions covering 214 before/after fix pairs.",
+   "page": "abstract",
+   "quote": "First-party technical note analyzing 428 saved Jev 1.13.0 public predictions for 214 before/after fix pairs."
+  },
+  {
+   "claim": "At a strict threshold of score above 0.7, 107 broken methods and one repaired method are flagged.",
+   "page": "abstract",
+   "quote": "At score > 0.7, 107 broken methods and one repaired method are flagged."
+  },
+  {
+   "claim": "Using score at or above 0.7 instead raises flagged broken methods to 113 with still one repaired method flagged.",
+   "page": "abstract",
+   "quote": "At score >= 0.7, 113 broken methods and one repaired method are flagged."
+  },
+  {
+   "claim": "The calculations can be reproduced from saved predictions without new model requests, using a pinned revision, notebook, code and CSV.",
+   "page": "abstract",
+   "quote": "Includes a pinned source revision and SHA-256, a runnable notebook, Python reproduction code, and CSV. No model requests are required to reproduce the calculations."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The review requirements were written with knowledge of the fixes, and the note is not a study of live agents or a same-protocol ranking of PR review products.",
+   "page": "abstract",
+   "quote": "Requirements were written with knowledge of the fixes; this is not a study of live agents or an identical-protocol ranking of PR review products."
+  },
+  {
+   "text": "The note is a first-party vendor document and has not been peer reviewed.",
+   "page": "abstract",
+   "quote": "This is a first-party technical note by Perch / Verglas LLC. It is not a peer-reviewed paper."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Vendor-authored, non-peer-reviewed note reporting how often a code-review decision model (Jev 1.13.0) flags broken versus repaired methods across 214 fix pairs. There is no baseline comparison, no accuracy/F1 or calibration metric, and no statistical uncertainty; results are raw flag counts. The rules were written with hindsight knowledge of the fixes, which likely favors detection, and the flagged count shifts from 107 to 113 depending on whether the 0.7 threshold is strict or inclusive. Reproducibility materials (pinned revision, notebook, CSV) are released.",
+ "evidence_level": "abstract_only"
+}

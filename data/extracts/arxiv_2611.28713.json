@@ -1,0 +1,126 @@
+{
+ "key": "arxiv_2611.28713",
+ "title": "Legal Is Not Good: A Pre-Registered Benchmark of Low-Cost Language and Decision Models on a New Strategy Game",
+ "authors": [
+  "Federico Lucca"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Gemini Decision 1 (google/gemini-decision-1 via OpenRouter)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Bespoke Nimble v4-max",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents (move selection in a turn-based strategy game)",
+ "tasks_benchmarks": [
+  "hexfolk (new two-player 4X hex strategy game, rules v1.0.0), held-out test seeds 100001-100100; paid pairings on seeds 100001-100025"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "nimble-decision won 40.0% [27.6, 53.8] of 50 games against a few-line rule player (not distinguishable), while gemini-decision lost all 50; both decision models beat random, and the small typed LMs lost to random (llama8b-typed 10.0% [4.3, 21.4]).",
+  "page": "5",
+  "quote": "nimble-decision rule 50 40.0 [27.6, 53.8] 54.0 [40.4, 67.0] 3 n.d."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Small open language models that may only pick legal moves (typed) still lost to the uniformly random player, which refutes the pre-registered expectation.",
+   "page": "5",
+   "quote": "llama8b-typed random 50 10.0 [4.3, 21.4] 74.0 [60.4, 84.1] 8 random better"
+  },
+  {
+   "claim": "When the small language models answered in free text, about 98% of their decisions were malformed or illegal.",
+   "page": "11",
+   "quote": "llama8b-free 150 4,565 97.8 [97.4, 98.2] 0 0 1,433.8 30.4 38k"
+  },
+  {
+   "claim": "The Gemini decision model lost every game to the rule-based player.",
+   "page": "5",
+   "quote": "gemini-decision lost every game to rule"
+  },
+  {
+   "claim": "The Nimble decision model beat the one-step lookahead search player.",
+   "page": "5",
+   "quote": "nimble-decision lookahead 50 64.0 [50.1, 75.9] 36.0 [24.1, 49.9] 0 nimble-decision better"
+  },
+  {
+   "claim": "A free rollout search that makes no model calls beats the rule player in 95% of games, far above any paid model.",
+   "page": "5",
+   "quote": "search rule 200 95.0 [91.0, 97.3] 4.5 [2.4, 8.3] 1 search better"
+  },
+  {
+   "claim": "The typed Llama agent shows a primacy bias that remains when the option order is shuffled.",
+   "page": "13",
+   "quote": "Llama takes the first option in 72.5% of its local decisions against 29.5% for a uniform choice, and keeps it when the order is shuffled"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "No frontier models were tested because of a limited budget for paid API calls.",
+   "page": "7",
+   "quote": "No frontier model, by budget. The study works with a limited budget of paid API calls."
+  },
+  {
+   "text": "Only two decision models were tested, and they disagree with each other, so the results say little about decision models as a class.",
+   "page": "7",
+   "quote": "each other, say little about either class."
+  },
+  {
+   "text": "The study uses one game, and a different game or larger maps might rank the agents differently.",
+   "page": "7",
+   "quote": "game or larger maps may rank agents differently."
+  }
+ ],
+ "failure_modes_found": [
+  "decision model lost every game to a few-line rule player (gemini-decision 0-50)",
+  "two decision models behind similar interfaces differ widely in strength",
+  "low probability on the chosen action, and it is not higher in games the agent won (exploratory, possibly confounded)",
+  "provider rejects a question with only one option (forced moves)",
+  "hosted and local models are not deterministic (a game must be replayed from its log, not its seed)",
+  "provider credit ran out mid-run, so batch 4 run 1 was invalidated",
+  "small LMs: free-text output is invalid on about 98% of decisions",
+  "small LMs: primacy bias in option position; legal-only play is worse than random"
+ ],
+ "notes_for_review": "This is a pre-registered game benchmark on a new game that no model can have seen in training. It uses held-out seeds, mirrored seats, Wilson intervals, and amendments with timestamped commits. It compares two decision models (Gemini Decision 1 and Bespoke Nimble) against small generative LLMs and against non-learned players that make no model calls. Each paid pairing has only 50 games, so the 'not distinguishable' verdicts are weak. The option-order control covers only the local typed LLMs, not the decision models. I coded win rate as the main metric under accuracy_or_f1 = no. Cost is reported as model calls and input tokens, not money. The author is independent, and the per-game data are available on request rather than in the repository."
+}

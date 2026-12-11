@@ -1,0 +1,188 @@
+{
+ "key": "arxiv_2611.28924",
+ "title": "OmniDecisionBench: Evaluating and Benchmarking the Multimodal Jev-Style System One Decision Models",
+ "authors": [
+  "Tianxiang Gao",
+  "Jinzhe Li",
+  "Yue Zhou",
+  "Dandan Guo",
+  "Qi Wang",
+  "Diana Inkpen",
+  "Yuan Wu",
+  "Yi Chang"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Jev 1.14",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV-27B-VL (AutoTrust-Decider-Pro-Vision-27B)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "d3-27B (vllm-sr/d3)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal"
+ ],
+ "domain": "general multimodal vision (perception, document/OCR, charts, visual reasoning, ordinal grading, grounding, social bias, safety)",
+ "tasks_benchmarks": [
+  "Flowers102",
+  "Food101",
+  "ImageNet-A",
+  "ImageNet-R",
+  "VizWiz",
+  "MMBench",
+  "MME",
+  "SEED-Bench",
+  "RealWorldQA",
+  "GQA",
+  "DocVQA",
+  "OCRBench",
+  "TextVQA",
+  "OCR-VQA",
+  "InfographicVQA",
+  "DVQA",
+  "ChartQA",
+  "PlotQA",
+  "AI2D",
+  "ScienceQA",
+  "A-OKVQA",
+  "MMStar",
+  "MMMU-Pro",
+  "Kaleidoscope",
+  "CLEVR",
+  "NLVR2",
+  "VSR",
+  "TallyQA",
+  "MVH-Bench",
+  "MMSI-Bench",
+  "MathVista",
+  "VisReason",
+  "VisRes-Bench",
+  "VisuLogic",
+  "WIDER FACE occlusion",
+  "Crisis damage",
+  "BRACOL severity",
+  "RefCOCO",
+  "RefCOCO+",
+  "RefCOCOg",
+  "MultiBBQ",
+  "FairLens",
+  "M-QUEST",
+  "MMSafeAware",
+  "MTMCS-Bench",
+  "CrossRender 2x2 presentation panel",
+  "MultiBBQ evidence pairs",
+  "source-disjoint LODO risk transfer"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Over 42 non-Box datasets Jev 1.14 reaches 80.14% macro accuracy with 4.50% macro ECE15 and leads Choice and Noul, while general VLMs lead direct Box grounding (Qwen3.8-27B 87.34%, Gemma 4 31B IT 82.94% vs Jev 1.14 73.90%) and ordinal grading.",
+  "page": "5",
+  "quote": "Jev 1.14 reaches 80.14% macro accuracy."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On discrete selection and verification the System One models lead overall and general VLMs trail by several points.",
+   "page": "5",
+   "quote": "VL follow closely, and both general VLMs trail"
+  },
+  {
+   "claim": "On direct bounding-box grounding both general VLMs beat Jev 1.14 at IoU >= 0.5 (87.34% and 82.94% vs 73.90%), mostly due to Jev near-miss boxes.",
+   "page": "6",
+   "quote": "82.94% versus 73.90% at IoU ≥ 0.5."
+  },
+  {
+   "claim": "Gemma 4 31B IT is overconfident almost everywhere, with 20.98% macro ECE15.",
+   "page": "6",
+   "quote": "almost everywhere at 20.98% ECE15 , placing most"
+  },
+  {
+   "claim": "Dev-set temperature scaling improves NLL but raises Jev 1.14's ECE, so proper scoring rules and calibration diverge.",
+   "page": "6",
+   "quote": "yet it raises Jev 1.14’s ECE even as its"
+  },
+  {
+   "claim": "Rendering only the options as images leaves Jev 1.14's mean signed bias nearly flat while its 50%-coverage selective risk nearly triples.",
+   "page": "7",
+   "quote": "nearly triples from 3.23% to 8.82%. Since mean"
+  },
+  {
+   "claim": "Donor-tuned 5% risk cutoffs often exceed target risk on unseen datasets under source-disjoint leave-one-dataset-out transfer.",
+   "page": "8",
+   "quote": "often exceed target risk on unseen datasets,"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only single-turn typed decisions over static images; no video, audio or multi-turn interaction.",
+   "page": "9",
+   "quote": "typed decisions over static images."
+  },
+  {
+   "text": "Most datasets are English, so conclusions mainly describe English-language decisions.",
+   "page": "9",
+   "quote": "English-language decision-making, and whether"
+  },
+  {
+   "text": "Inference latency, throughput and per-decision cost are not measured.",
+   "page": "9",
+   "quote": "but do not measure inference latency,"
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to visual presentation (options rendered as images raise selective risk and unsupported answers)",
+  "overconfidence and near-chance accuracy on multi-image and abstract visual reasoning",
+  "mean signed bias hiding degraded error ranking",
+  "temperature scaling worsening ECE while improving NLL",
+  "selective-prediction risk thresholds not transferring across datasets and task families",
+  "unsupported commitments vs over-abstention trade-off on bias QA",
+  "class-imbalance skew in safety classification (Jev 1.14 safe recall 30.61%)",
+  "near-miss localization in direct box grounding"
+ ],
+ "notes_for_review": "First holistic multimodal benchmark comparing three decision models (hosted Jev 1.14, open JEV-27B-VL and d3-27B) with two general VLMs on 45 public datasets, scoring accuracy, calibration, selective risk and controlled reliability diagnostics, with bootstrap CIs and Holm correction. Readouts are not identical: decision models return native interface probabilities whose mechanism is not described, while VLMs use renormalized option likelihoods (thinking disabled), which the authors note may affect comparisons; Box outputs are not covered by the decision_type list and only Jev 1.14 among decision models supports them. Single deterministic run (seed 42), no contamination analysis, code and data announced but not yet released, arXiv preprint; no author appears affiliated with the evaluated vendors."
+}

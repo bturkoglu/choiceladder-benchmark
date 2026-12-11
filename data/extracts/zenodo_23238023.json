@@ -1,0 +1,107 @@
+{
+ "key": "zenodo_23238023",
+ "title": "The Argument and the Letterhead — empirical data",
+ "authors": [
+  "Michele Loi"
+ ],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev (version unclear)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "AI evaluation (source-position coherence of model ratings)",
+ "tasks_benchmarks": [
+  "Source-position coherence rating study (US; US/Germany/Switzerland extension; European Jev supplement)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "no",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The deposit holds 2,976 selected ratings from 3,054 attempts across 154 cells, including a 288-rating European Jev supplement; no effect sizes are given in the description.",
+  "page": "abstract",
+  "quote": "Total: 2,976 selected ratings, 3,054 attempts and 154 cells."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The deposit contains three registered data collections, starting with a US study of 1,024 usable ratings.",
+   "page": "abstract",
+   "quote": "The deposit contains three registered collections: the initial US study (1,024 usable ratings; 1,038 client attempts)"
+  },
+  {
+   "claim": "One collection is a European supplement using Jev, with 288 ratings from 347 attempts.",
+   "page": "abstract",
+   "quote": "the European Jev supplement (288 ratings; 347 attempts)"
+  },
+  {
+   "claim": "The tables report 41 full-sample source-pair comparisons, planned chronological halves, and 52 post hoc comparisons with 104 nominal p-values.",
+   "page": "abstract",
+   "quote": "The tables include 41 full-sample source-pair comparisons and both planned chronological halves (123 rows), plus 52 post hoc comparisons and 104 nominal p-values."
+  },
+  {
+   "claim": "The deposit is a verification release of existing data; no new experiment or inference was run for it.",
+   "page": "abstract",
+   "quote": "no new experiment or inferential analysis was conducted for this deposit."
+  },
+  {
+   "claim": "Integrity materials include SHA-256 hashes and an offline verifier, with code and preregistrations on GitHub.",
+   "page": "abstract",
+   "quote": "SHA-256 hashes and an offline verifier"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Three technical-failure attempts have no saved responses.",
+   "page": "abstract",
+   "quote": "Three technical-failure attempts lack saved responses; this missingness is explicit."
+  },
+  {
+   "text": "The post hoc tests were not preregistered.",
+   "page": "abstract",
+   "quote": "The post hoc tests were not preregistered."
+  },
+  {
+   "text": "An earlier exploratory audit is not part of this deposit.",
+   "page": "abstract",
+   "quote": "The earlier 26-log exploratory audit is separate and not included."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a dataset deposit for Loi's arXiv paper on source-position coherence in AI evaluation, not the paper itself; it reports counts and verification materials but no findings. Jev appears only as the rater in a 288-rating European supplement; the readout, version, and comparison models are not stated. Preregistration and open code/data are strong hygiene points, but post hoc tests are flagged as not preregistered. For results, the linked arXiv paper (2609.35286) should be read instead.",
+ "evidence_level": "abstract_only"
+}

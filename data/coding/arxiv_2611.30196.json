@@ -1,0 +1,24 @@
+{
+ "key": "arxiv_2611.30196",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "domain_shift_transfer",
+  "multilingual_drop",
+  "miscalibration_overconfidence",
+  "other"
+ ],
+ "benchmarks": [
+  "MIMIC-IV",
+  "CodiEsp",
+  "ElCardioCC",
+  "CHIP-CDN"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

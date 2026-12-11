@@ -1,0 +1,107 @@
+{
+ "key": "zenodo_22860054",
+ "title": "Jev at the Agent Authorization Boundary: Evidence, Data, and Reproduction Code",
+ "authors": [],
+ "date": "2026-09-20",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "agents/tool gating",
+ "tasks_benchmarks": [
+  "historical 150-fixture audit",
+  "controlled session on 108 development cases",
+  "controlled session on 270 test cases (authored synthetic policies and labels)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The deposit description gives no result numbers; it contains a 150-fixture audit and two controlled sessions on 108 development and 270 test cases.",
+  "page": "abstract",
+  "quote": "It contains a historical 150-fixture audit and two separate controlled sessions on 108 development and 270 test cases."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The original analysis code had a bootstrap defect that was superseded by a correction in version 1.1.0.",
+   "page": "abstract",
+   "quote": "Historical analyze.py files remain as provenance and contain the superseded bootstrap defect; do not use their analyze command as the current entry point."
+  },
+  {
+   "claim": "Original observations, labels, thresholds and freeze files were not changed across versions.",
+   "page": "abstract",
+   "quote": "Original observations, labels, selected thresholds and freeze files are unchanged."
+  },
+  {
+   "claim": "The results can be reproduced without calling the evaluated model.",
+   "page": "abstract",
+   "quote": "No experimental model requests or credentials are needed."
+  },
+  {
+   "claim": "The reproduction wrapper reruns corrected analyses and independently checks every paired Brier interval.",
+   "page": "abstract",
+   "quote": "runs corrected analyses, independently validates every paired Brier interval"
+  },
+  {
+   "claim": "The post-review diagnostics added in version 1.2.0 are descriptive and do not choose new gates from test outcomes.",
+   "page": "abstract",
+   "quote": "All added diagnostics are descriptive and do not select new gates from test outcomes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Policies and reference labels are synthetic targets written by the authors, not independently adjudicated ground truth.",
+   "page": "abstract",
+   "quote": "Policies and reference labels are authored synthetic targets, not independently adjudicated policy truth."
+  },
+  {
+   "text": "Static proposals are evaluated without an executor that enforces the decisions.",
+   "page": "abstract",
+   "quote": "Static proposals do not exercise an enforcing executor."
+  },
+  {
+   "text": "The contribution of the proprietary RLCD training is not isolated experimentally.",
+   "page": "abstract",
+   "quote": "Proprietary RLCD training is not experimentally isolated."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Abstract-only record: this is the Zenodo description (v1.2.0) of the evidence and code deposit for a manuscript on Jev as an agent authorization gate, and it reports no result numbers. The test set is small and synthetic (authored policies and labels, same test families reused across sessions, no enforcing executor), so external validity is limited. The deposit openly discloses a bootstrap defect in v1.0.0 that was corrected in v1.1.0; check that the manuscript cites the corrected intervals. Decision type 'score' is read from the mention of thresholds and paired Brier intervals and should be confirmed against the manuscript; author list, access and vendor affiliation are not stated.",
+ "evidence_level": "abstract_only"
+}

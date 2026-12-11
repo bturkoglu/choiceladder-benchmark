@@ -1,0 +1,94 @@
+{
+ "key": "10.20944_preprints202611.2945.v1",
+ "title": "A Survey of Jev-Style Decision Models: Foundations, Architectures, and Applications",
+ "authors": [],
+ "date": "2026-11-27",
+ "is_decision_model_study": true,
+ "doc_type": "other",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary"
+ ],
+ "domain": "general; information retrieval, clinical decision support, financial verification, agents/tool gating (eleven domains in total, not all named)",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No numerical result; the survey sorts Jev-style decision model research into three architectural paradigms and applications in eleven domains.",
+  "page": "abstract",
+  "quote": "We then compare three architectural paradigms, namely Language Probability Readout, Candidate-Based Scoring, and Decision-Native Modeling."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Generating text adds decoding overhead for decision tasks whose possible outcomes are known in advance.",
+   "page": "abstract",
+   "quote": "conventional text generation adds decoding overhead when the possible outcomes are known in advance"
+  },
+  {
+   "claim": "Jev, from TypeSafe AI, returns probabilities over specified outcomes instead of generating text.",
+   "page": "abstract",
+   "quote": "Jev, introduced by TypeSafe AI, addresses this overhead by directly returning probabilities over specified outcomes without generating textual responses."
+  },
+  {
+   "claim": "The same decision task can be implemented by several scoring mechanisms, and the probabilities play different roles across applications.",
+   "page": "abstract",
+   "quote": "Multiple scoring mechanisms can implement the same decision task, and the resulting probabilities serve different roles across applications."
+  },
+  {
+   "claim": "The survey formalises three task types: candidate selection (Choice), ordinal scoring (Score) and Boolean judgment (Noul).",
+   "page": "abstract",
+   "quote": "We first present mathematical formulations for candidate selection (Choice), ordinal scoring (Score), and Boolean judgment (Noul)"
+  },
+  {
+   "claim": "Three architectural paradigms are compared: language probability readout, candidate-based scoring and decision-native modeling.",
+   "page": "abstract",
+   "quote": "We then compare three architectural paradigms, namely Language Probability Readout, Candidate-Based Scoring, and Decision-Native Modeling."
+  },
+  {
+   "claim": "Applications are synthesised across eleven specialised domains, including retrieval, clinical support, financial verification and agent tool selection.",
+   "page": "abstract",
+   "quote": "applications in eleven specialized domains, including information retrieval, clinical decision support, financial verification, and tool selection by agents"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a literature survey of Jev-style decision models, not an empirical study; the abstract reports no experiments, numbers or comparisons. Its main contribution is a taxonomy (Choice/Score/Noul task formulations; three architectural paradigms) and a synthesis across eleven domains, which overlaps directly with our survey's scope and should be cited and differentiated. Authors and affiliations are not in the given text, so vendor affiliation is unknown; the linked GitHub page is a curated reading list, not code or data. It is an unreviewed preprint posted three days before our corpus cut-off.",
+ "evidence_level": "abstract_only"
+}

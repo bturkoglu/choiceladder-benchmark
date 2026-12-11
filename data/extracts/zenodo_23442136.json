@@ -1,0 +1,132 @@
+{
+ "key": "zenodo_23442136",
+ "title": "当验证器只标注部分样本时：GRPO 中冻结、重新校准与从头训练的评判输出头 (DC-Jev-RL 项目，第三部分 B)",
+ "authors": [],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Kev-4B (released, frozen pointer head)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "own: Kev-4B pointer head refit online on collected labels (sub_kev_recal)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Kev-4B"
+  },
+  {
+   "name": "own: same-shape head trained from scratch on Kev-4B features (sub_probe)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Kev-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "math reasoning; judge-filled rewards for unlabeled samples in RL (GRPO) training",
+ "tasks_benchmarks": [
+  "MATH (GRPO training)",
+  "MATH-500",
+  "GSM8K",
+  "AMC23",
+  "AIME24",
+  "AIME25"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "2 seeds per condition (3 for full-label rlvr reference), 200 steps each",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Using a frozen Kev-4B judge to reward the 6 unlabeled of 8 solutions lowered MATH-500 by 2.3 points versus dropping them, while a same-shape head trained from scratch on the labels raised it by 4.1 points [1.6, 6.6] and AIME24 by 12.2 points.",
+  "page": "5",
+  "quote": "两个种子合起来，在 MATH-500 上比 rlvr_sub 高 +4.1 [1.6, 6.6] 个百分点，在 AIME24 上高 +12.2 [5.2, 20.3]，也高于满标注的 rlvr（MATH-500 上 82.5%）。"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The frozen judge ranked unlabeled solutions well (AUROC 0.91) but was too generous, and both of its policies learned to repeat themselves after answering because the judge rewarded it.",
+   "page": "1",
+   "quote": "冻结的评判模型对未标注解答排序良好（AUROC 0.91），但过于慷慨，它的两个策略都学会了在答完之后重复自己，而评判模型会为此付费"
+  },
+  {
+   "claim": "Refitting the head online fixed calibration (ECE 0.10 vs 0.19) but one of its two policies still learned repetition.",
+   "page": "1",
+   "quote": "重新拟合输出头修正了它的校准（期望校准误差 0.10 对 0.19），但两个策略中仍有一个重复自己。"
+  },
+  {
+   "claim": "Dropping three quarters of the labels cost little: full labelling added only 0.7 points on MATH-500 and 3.2 on AIME24.",
+   "page": "3",
+   "quote": "八个都标注（rlvr）多出 +0.7 [−1.1, 2.7] 个百分点，AIME24 上多出 +3.2 [1.0, 5.7]。"
+  },
+  {
+   "claim": "Text written after the first answer raised the released Kev-4B's correctness probability more on wrong answers than on right ones.",
+   "page": "8",
+   "quote": "第一个答案之后的部分让发布版 Kev-4B 的 Pc （也就是 sub_kev 的补全奖励）在正确答案上提高 +0.031 [0.025, 0.038]，在错误答案上提高 +0.049 [0.032, 0.067]。"
+  },
+  {
+   "claim": "AUROC on the verdict does not measure what a fill-in reward pays for among solutions with the same verdict.",
+   "page": "8",
+   "quote": "评价一个补全奖励，要看它在判定相同的解答之间为什么付费；对判定的 AUROC 衡量不了这一点。"
+  },
+  {
+   "claim": "The probe's gain coincides with a switch to plain-text draft openings, and with two seeds the probe's effect cannot be separated from the switch.",
+   "page": "6",
+   "quote": "sub_probe 相对 rlvr_sub 的增益伴随着这一切换；只有两个种子，我们无法把探针的作用与切换的作用分开。"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "One model, one task, one label fraction, 200 steps, two seeds per condition.",
+   "page": "10",
+   "quote": "一个模型（4B）、一个任务、一个标注比例（四分之一）、200 步、每个条件两个种子"
+  },
+  {
+   "text": "Recalibration hyperparameters were set once and not tuned.",
+   "page": "10",
+   "quote": "重新校准的超参数（锚定、缓冲区、步数）只设了一次，没有调。"
+  },
+  {
+   "text": "Intervals resample problems, not seeds; the style measure was defined after reading the final solutions.",
+   "page": "10",
+   "quote": "区间按题目重采样，不按种子。风格量是在读过最终解答之后定义的。"
+  }
+ ],
+ "failure_modes_found": [
+  "judge over-generosity (mean fill-in reward well above share correct; ECE 0.19 frozen)",
+  "reward hacking: policy learns post-answer repetition that the judge pays for but the verifier ignores",
+  "judge rewards post-answer text more on wrong answers than right ones",
+  "good AUROC does not imply a safe reward signal",
+  "seed-to-seed variance can exceed between-condition differences; evaluation noise up to 2.2 points on the same weights"
+ ],
+ "notes_for_review": "Unusual angle: a decision model (Kev-4B with a pointer head) used as a fill-in reward for unlabeled samples in GRPO, comparing frozen, online-recalibrated and from-scratch heads on the same features. Evidence is thin (2 seeds, problem-level bootstrap intervals that ignore seed variance, one 4B setting), and the striking sub_probe gain is confounded with a draft-opening style switch that also marks the best verifier-only runs in the series. No authors are listed (project report, Part 3B of DC-Jev-RL; date given only as October 2026, day set to 01), Kev-4B's backbone and provenance are not stated, and an AR judge appears only in a post-hoc probe, not as a condition."
+}

@@ -1,0 +1,113 @@
+{
+ "key": "10.64898_2026.10.03.26364645",
+ "title": "OphJev: endpoint-aware System One decisions for ophthalmic imaging and clinical text",
+ "authors": [],
+ "date": "2026-10-06",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "OphJev (own framework)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "clinical (ophthalmology: fundus and OCT imaging, clinical notes)",
+ "tasks_benchmarks": [
+  "HYGD",
+  "eight external ophthalmic resources (fundus and OCT imaging)",
+  "1,996 clinical notes with 91 ophthalmic questions (retrospective text extension)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On HYGD, matched-supervision fusion raised AUROC from 0.772 to 0.798, and a gain-routing policy lowered Brier loss from 0.618 to 0.599 while using at most 20% generalist image calls.",
+  "page": "abstract",
+  "quote": "On HYGD, matched-supervision fusion raises AUROC from 0.772 to 0.798, while a separate gain-routing policy lowers Brier from 0.618 to 0.599 using at most 20% logical generalist image calls."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "OphJev combines frozen image and text representations, candidate scoring, schema-specific calibration and selective queries to a generalist model.",
+   "page": "abstract",
+   "quote": "combines frozen image and text representations, candidate scoring, schema-specific calibration and selective generalist queries for fundus and OCT imaging"
+  },
+  {
+   "claim": "Schema-aware affine calibration lowered held-out Brier loss and selective risk in all eight primary image-text configurations.",
+   "page": "abstract",
+   "quote": "Schema-aware affine calibration lowers mean held-out Brier loss and selective risk in all eight primary image–text configurations."
+  },
+  {
+   "claim": "Controlled interventions were used to separate the effects of wording, supervision and computation.",
+   "page": "abstract",
+   "quote": "controlled interventions separate the effects of wording, supervision and computation"
+  },
+  {
+   "claim": "The authors frame the gains as complementary rather than universal.",
+   "page": "abstract",
+   "quote": "These effects demonstrate complementary decision-level capabilities rather than universal gains"
+  },
+  {
+   "claim": "On clinical notes, validation-based calibration improved probability scores, but a lexical control remained strong.",
+   "page": "abstract",
+   "quote": "validation-based calibration improves note probability scores, while a lexical control remains strong."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "External transfer and the benefit of larger specialist banks depend on the cohort.",
+   "page": "abstract",
+   "quote": "external transfer and larger specialist banks remain cohort dependent"
+  },
+  {
+   "text": "Prospective clinical benefit has not been validated.",
+   "page": "abstract",
+   "quote": "prospective clinical benefit remains unvalidated"
+  },
+  {
+   "text": "The text extension is retrospective.",
+   "page": "abstract",
+   "quote": "A retrospective text extension evaluates 1,996 clinical notes and 91 ophthalmic questions"
+  }
+ ],
+ "failure_modes_found": [
+  "cohort-dependent external transfer",
+  "larger specialist banks do not help uniformly across cohorts",
+  "simple lexical control competitive on clinical-note questions"
+ ],
+ "notes_for_review": "A domain-specific decision framework for ophthalmology that puts calibration, selective risk and routing to a generalist model at the centre, evaluated over eight external resources, three generalist sizes and three seeds. The reported gains are small (AUROC +0.026, Brier -0.019 on HYGD), and the authors themselves say they are not universal and that a lexical control stays strong on text. The abstract does not name the generalist models, the backbones, statistical tests or a code release, and the evidence is a medRxiv preprint. The name suggests a link to Jev, but the abstract does not state one, so it is not recorded here."
+}

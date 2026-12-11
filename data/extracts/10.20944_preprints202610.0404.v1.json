@@ -1,0 +1,90 @@
+{
+ "key": "10.20944_preprints202610.0404.v1",
+ "title": "Toward Composable Intelligence: A Research Roadmap for Jev",
+ "authors": [],
+ "date": "2026-10-07",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary",
+  "ranking"
+ ],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "CLINC150",
+  "SciFact"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Component experiments on BANKING77, CLINC150 and SciFact show that better in-domain calibration can come with more out-of-scope false acceptance, and higher candidate recall can come with lower ranking quality; no numbers are given in the abstract.",
+  "page": "abstract",
+  "quote": "improved in-domain calibration can accompany higher out-of-scope false acceptance, while greater candidate recall can coexist with lower observed ranking quality"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev is described as a system that maps textual state to categorical choices, ordinal scores and Boolean probabilities.",
+   "page": "abstract",
+   "quote": "Jev maps textual state to categorical choices, ordinal scores, and Boolean probabilities."
+  },
+  {
+   "claim": "The paper groups current methods and systems into four functional families.",
+   "page": "abstract",
+   "quote": "We organize current methods and systems into four functional families."
+  },
+  {
+   "claim": "Experiments use classical retrieval and encoder components (TF-IDF, MiniLM, BM25, a cross-encoder) on three public datasets to illustrate how components interact.",
+   "page": "abstract",
+   "quote": "Experiments with TF–IDF, MiniLM, BM25, and a cross-encoder on BANKING77, CLINC150, and SciFact illustrate component interactions"
+  },
+  {
+   "claim": "Improving one component metric can worsen another: in-domain calibration versus out-of-scope false acceptance, and candidate recall versus ranking quality.",
+   "page": "abstract",
+   "quote": "improved in-domain calibration can accompany higher out-of-scope false acceptance, while greater candidate recall can coexist with lower observed ranking quality"
+  },
+  {
+   "claim": "The paper proposes a roadmap for reusable decision programs that keep the meaning of criteria, evidence, uncertainty and action conditions stable as components and tasks change.",
+   "page": "abstract",
+   "quote": "We develop a roadmap for reusable decision programs that preserve the meaning of criteria, evidence, uncertainty, and action conditions as their components and tasks change."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "out-of-scope false acceptance rising alongside improved in-domain calibration",
+  "higher candidate recall coexisting with lower ranking quality"
+ ],
+ "notes_for_review": "A roadmap/position preprint framed around Jev; the abstract does not state that Jev itself was run or evaluated, and the experiments use only classical components (TF-IDF, MiniLM, BM25, a cross-encoder) on BANKING77, CLINC150 and SciFact. The reported findings are qualitative trade-offs with no numbers, run counts or statistical tests in the abstract. Authors, affiliations and any vendor link are not given in the available text. Useful mainly as a conceptual framing (four functional families, composable decision programs), not as evidence on decision-model performance.",
+ "evidence_level": "abstract_only"
+}

@@ -1,0 +1,128 @@
+{
+ "key": "arxiv_2611.35688",
+ "title": "MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory",
+ "authors": [
+  "Jangho Park",
+  "Beomsu Kim",
+  "Gihyun Kwon",
+  "Jong Chul Ye"
+ ],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "MemJev 9B (own LoRA fine-tune of Vev, an open-source vision-language variant of Jev)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Vev 9B (Jev-like decision VLM); underlying backbone unknown"
+  },
+  {
+   "name": "MemJev 4B (own LoRA fine-tune of the public Vev 4B checkpoint)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Vev 4B (Jev-like decision VLM); underlying backbone unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "binary"
+ ],
+ "domain": "robotics / embodied agents (high-level subgoal and target-object selection for a frozen low-level policy)",
+ "tasks_benchmarks": [
+  "RoboMME (16 manipulation tasks: Counting, Permanence, Reference, Imitation suites)",
+  "Real-robot shell game",
+  "Real-robot pick-and-drop",
+  "Real-robot tap count"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On RoboMME with the same frozen low-level policy, MemJev reaches 57.3% mean success over three seeds versus 33.8% for Qwen-VL subgoals and 42.5% for MemER, with a median decision time of 158 ms against more than 1 s for both baselines.",
+  "page": "7",
+  "quote": "Table 1 reports 57.3% mean success for MemJev over three"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The decision model returns a probability for each option from the logits of the option letters at the last token, in one forward pass, instead of generating text.",
+   "page": "4",
+   "quote": "in one forward pass, as a softmax over the logits of the op-"
+  },
+  {
+   "claim": "MemJev takes a median of 158 ms per decision, against more than 1 s for the generative high-level baselines.",
+   "page": "1",
+   "quote": "test episodes, while taking a median of 158 ms per decision,"
+  },
+  {
+   "claim": "Clearing the recurrent state and rebuilding it from the last eight frames at each decision lowers success from 57.3% to 26.8%.",
+   "page": "8",
+   "quote": "cess from 57.3% to 26.8%, with lower scores in every suite."
+  },
+  {
+   "claim": "Training without the recurrent memory lowers test success from 57.3% to 38.2%.",
+   "page": "8",
+   "quote": "rent memory lowers test success from 57.3% to 38.2%, with"
+  },
+  {
+   "claim": "Rewording questions at evaluation barely changes results: 90.2% validation accuracy versus 90.3% with training wording, and 56.8% mean success.",
+   "page": "14",
+   "quote": "against 90.3% with the training wording, and mean success"
+  },
+  {
+   "claim": "On real-robot tasks MemJev selects the correct cup in 80.0%, 94.0% and 100.0% of shell-game, pick-and-drop and tap-count decisions, above both baselines.",
+   "page": "17",
+   "quote": "MemJev (ours)          80.0          94.0        100.0"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The intervention, ablation and training-duration results are single evaluation runs, not multi-seed.",
+   "page": "12",
+   "quote": "training-duration results of Fig. 5 are single evaluation runs."
+  },
+  {
+   "text": "Several policy-trained baselines are copied from original papers because no public checkpoint exists.",
+   "page": "6",
+   "quote": "‡ Numbers from the original papers [8, 24], as no public checkpoint is available."
+  },
+  {
+   "text": "Policy-training baselines differ in architecture, supervision and adapted parameters, so they are reported only as context.",
+   "page": "7",
+   "quote": "policy-training results are reported as context because their"
+  }
+ ],
+ "failure_modes_found": [
+  "low success on some tasks (e.g., InsertPeg 8.0%, ButtonUnmaskSwap 15.3%, VideoRepick 16.0%, StopCube 22.0%)",
+  "tracking a hidden object through swaps is weaker (65.0% question accuracy in real-robot shell game)",
+  "untrained public checkpoint does not use the recurrent state as memory (35.7% vs 31.2% on memory questions)"
+ ],
+ "notes_for_review": "Uses an open-weights Jev-like vision decision model (Vev) read via option-letter logits in one pass, LoRA-fine-tuned with rule-generated decision and memory questions to add fixed-size recurrent visual memory for robot subgoal selection. Against generative VLM subgoal baselines on the same frozen policy it is clearly better and about 7-11x faster per decision; a policy-trained method (T2 Mem, 56.8%, numbers from its paper) is roughly tied overall. Main results use three seeds but no confidence intervals, ablations are single runs, and real-robot comparisons are small (30-50 decisions per task). Latency/memory footprint is reported but no monetary cost; no option-order test, though an unseen-wording test is included."
+}

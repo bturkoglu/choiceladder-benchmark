@@ -1,0 +1,119 @@
+{
+ "key": "arxiv_2611.05396",
+ "title": "A System One Approach to General Protein Evolution",
+ "authors": [
+  "Yibo Wen",
+  "Han Liu"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Pev",
+   "access": "own",
+   "params": "about 1.6M trained (1,560,643) on a frozen ESM-2 650M backbone",
+   "base_model": "ESM-2 650M"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "science (protein engineering, mutation selection)",
+ "tasks_benchmarks": [
+  "Ten-well discovery screen on 45 panels from 39 held-out protein families",
+  "Edit-or-stop transfer test on sparse measured neighborhoods",
+  "Closed-loop campaign on the GB1 four-site landscape",
+  "Calibration (ECE) on held-out test families",
+  "Throughput at 1,000 candidates per request",
+  "Ablations: per-mutant, regression, choice-only"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In ten-well screens on held-out families, Pev found 3.3 times as many beneficial mutations as random selection and 1.8 times as many as zero-shot ESM-2 (hit rate 0.424 versus 0.128 and 0.231).",
+  "page": "1",
+  "quote": "In ten-well screens on held-out families, Pev finds 3.3× as many beneficial mutations as random selection and 1.8× as many as zero-shot ESM-2."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Pev's hit rate at ten wells is higher than that of zero-shot ESM-2, ESM-1v and random selection.",
+   "page": "6",
+   "quote": "Its hit rate at ten wells is 0.424, against 0.231 for zero-shot ESM-2, 0.167 for ESM-1v and 0.128 for random selection"
+  },
+  {
+   "claim": "In the closed-loop GB1 campaign, Pev reaches higher best fitness at 64 assays than a ridge surrogate and a Gaussian process refitted on target data.",
+   "page": "8",
+   "quote": "At 64 assays, Pev reaches 5.33 against 4.86 for the surrogate and 5.00 for the Gaussian process."
+  },
+  {
+   "claim": "Post-hoc calibration lowers the expected calibration error of the improvement probability from 0.182 to 0.096.",
+   "page": "8",
+   "quote": "The ECE of the improvement probability falls from 0.182 to 0.096, a fall of 47%."
+  },
+  {
+   "claim": "Sharing one parent encoding gives far higher throughput than per-mutant encoding, with a higher composite quality score.",
+   "page": "9",
+   "quote": "It scores 17,344 candidates per second versus 21, while achieving P = 0.814 on held-out parents versus 0.766."
+  },
+  {
+   "claim": "Each ablated variant scores below the full model on composite quality, Success@1 and best fitness.",
+   "page": "9",
+   "quote": "Each variant scores below Pev on P , Success@1, and best observed fitness at 64 assays."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "All experiments are retrospective and do not show performance on unmeasured candidates or new landscapes.",
+   "page": "9",
+   "quote": "These settings do not establish performance on unmeasured candidates or across new landscapes."
+  },
+  {
+   "text": "Multi-site edits and conditioning on experimental history are not covered.",
+   "page": "9",
+   "quote": "Multi-site edits and explicit conditioning on experimental history remain outside the scope of the current policy."
+  },
+  {
+   "text": "Coverage differs across sequence classes, with only five antibody panels.",
+   "page": "9",
+   "quote": "Coverage also varies by sequence class, with antibodies represented by 5 panels."
+  }
+ ],
+ "failure_modes_found": [
+  "miscalibration of raw probabilities (ECE about 0.18 to 0.20 before calibration, about 0.10 to 0.11 after)",
+  "weaker transfer on some sequence classes: zero-shot ESM-2 has higher enrichment and AUROC on antibody panels",
+  "small margins on sparse neighborhoods (AUROC 0.575 versus 0.549 for zero-shot ESM-2)",
+  "regression ablation falls below random on Success@1 (0.357 versus 0.386)"
+ ],
+ "notes_for_review": "A small trained head on a frozen protein language model chooses a substitution or STOP and gives per-edit improvement probabilities in one pass; Jev is cited as inspiration but not evaluated. The discovery screen has family-clustered bootstrap intervals, but all data are retrospective, the closed loop uses a single landscape, and the number of training seeds is not reported. The llm_logprob_readout entry refers to zero-shot protein language model log-odds, and the trained-encoder comparators are mainly the authors' own ablations. Success@1 credits correct stopping, which the zero-shot and random baselines cannot do; coding agents helped implement and edit the work."
+}

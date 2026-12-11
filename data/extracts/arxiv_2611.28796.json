@@ -1,0 +1,118 @@
+{
+ "key": "arxiv_2611.28796",
+ "title": "NavDecision: Parallel Multi-Step Action Prediction with Persistent Self-Referential Learning for Vision-and-Language Navigation",
+ "authors": [
+  "Kai Wu",
+  "Yufan Hu",
+  "Quan Fang",
+  "Boning Zhang",
+  "Junyu Gao"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "NavDecision (own model, built on OmniJev)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B (via OmniJev)"
+  },
+  {
+   "name": "OmniJev",
+   "access": "unclear",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "embodied agents / vision-and-language navigation (robotics)",
+ "tasks_benchmarks": [
+  "R2R-CE val unseen",
+  "RxR-CE val unseen",
+  "real-world indoor navigation on Unitree GO2 robot (qualitative, 2 examples)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With a 4B backbone, NavDecision reaches 64.60% SR on R2R-CE and 64.57% SR on RxR-CE. At E=2 it needs 55.10 / 62.17 ms per executed action, about 3.3x faster than the fastest timed autoregressive baseline.",
+  "page": "1",
+  "quote": "achieves success rates of 64.60% on R2R-CE and 64.57% on RxR-CE with a 4B backbone."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "With E=2, NavDecision's amortized inference time per action is about 3.3x lower than the fastest timed autoregressive baseline on each benchmark.",
+   "page": "6",
+   "quote": "3.3× speedups even over the fastest timed baseline"
+  },
+  {
+   "claim": "Against FutureNav-4B, SR is 0.80 points lower on R2R-CE and 3.67 points higher on RxR-CE.",
+   "page": "6",
+   "quote": "baseline FutureNav-4B [50], with only a 0.80% lower"
+  },
+  {
+   "claim": "Trajectory-level RL (PMAP+M-SRPO) beats the single-step SFT baseline by 18.05 SR points on R2R and 13.17 on RxR.",
+   "page": "7",
+   "quote": "the full method outperforms the SFT Baseline by 18.05 and"
+  },
+  {
+   "claim": "The parallel multi-step head (PMAP) is 3.17x faster than the single-step candidate-specific (OmniJev-style) design.",
+   "page": "7",
+   "quote": "PMAP achieves a 3.17× speedup over the single-step"
+  },
+  {
+   "claim": "Using bidirectional instead of causal interaction among prediction positions lowers SR by 5.11 points and SPL by 4.75 points.",
+   "page": "7",
+   "quote": "bidirectional interaction (S5) reduces SR and SPL by 5.11"
+  },
+  {
+   "claim": "With PMAP, SRPO beats GRPO by 6.03 SR points, and M-SRPO raises the gain to 8.37 points.",
+   "page": "8",
+   "quote": "multi-step SRPO improves SR by 6.03 points and SPL"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Executing all four predicted actions (E=4) cuts latency to about 30 ms per action but lowers SR by about 3.8 points compared with E=2.",
+   "page": "7",
+   "quote": "approximately 3.8 percentage points in SR compared with"
+  }
+ ],
+ "failure_modes_found": [
+  "accuracy drops when more predicted actions run before replanning (E=4)",
+  "off-the-shelf decision model (OmniJev) nearly fails at VLN (1.47% SR on R2R-CE)",
+  "bidirectional temporal interaction and candidate-specific multi-step heads reduce SR",
+  "multi-step SFT alone lowers SPL on R2R-CE (39.79 vs 41.95)"
+ ],
+ "notes_for_review": "This adds a 4B decision model with a causal multi-step action head for continuous VLN, trained with SFT (LoRA + head) and then RL. The RL reward is SRPO-style and uses a cross-iteration success memory. On SR it is below the strongest autoregressive baselines: Qwen-RobotNav-4B scores 66.90/71.30 and AwareVLN 65.40/67.60, against its 64.60/64.57. Its gain is mainly latency, and Qwen-RobotNav is not in the timing table. The abstract's 'up to 22.28x/18.96x' speedups are against FutureNav-4B at E=4, where SR falls to about 60.8. The results come from single runs with no CIs and no code release, and the only decision-model baseline (OmniJev) is essentially untrained for this task."
+}

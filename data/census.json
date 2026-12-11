@@ -3,96 +3,104 @@
   {
    "family": "Jev (TypeSafe)",
    "access": "closed API",
-   "studies": 391,
-   "independent": 260,
-   "first": "2026-09-01",
-   "first_cite": "c_zen23066521"
+   "studies": 505,
+   "independent": 344,
+   "first": "2026-09",
+   "first_cite": "c_zen22898752"
   },
   {
    "family": "Laya",
    "access": "open weights",
-   "studies": 134,
-   "independent": 79,
+   "studies": 148,
+   "independent": 82,
    "first": "2026",
    "first_cite": "c_zen23187205"
   },
   {
-   "family": "Perplexity Decider",
-   "access": "closed API / open",
-   "studies": 82,
-   "independent": 54,
-   "first": "2026-09-01",
-   "first_cite": "c_zen23066521"
-  },
-  {
    "family": "Kev",
    "access": "open weights",
-   "studies": 82,
-   "independent": 42,
-   "first": "2026-09-22",
-   "first_cite": "c_ax261118629"
+   "studies": 104,
+   "independent": 54,
+   "first": "2026-09-19",
+   "first_cite": "c_zen22846575"
   },
   {
    "family": "Clef",
    "access": "open weights",
-   "studies": 68,
-   "independent": 52,
+   "studies": 86,
+   "independent": 64,
+   "first": "2026-10",
+   "first_cite": "c_ax261025474"
+  },
+  {
+   "family": "Perplexity Decider",
+   "access": "closed API / open",
+   "studies": 67,
+   "independent": 48,
    "first": "2026-10",
    "first_cite": "c_ax261025474"
   },
   {
    "family": "OpenAI Decisions",
    "access": "closed API",
-   "studies": 41,
-   "independent": 31,
-   "first": "2026-10-12",
-   "first_cite": "c_1021203rs3rs11311906v1"
+   "studies": 56,
+   "independent": 42,
+   "first": "2026-10-01",
+   "first_cite": "c_zen23413906"
   },
   {
    "family": "Cloudflare decision models",
    "access": "open weights",
-   "studies": 36,
-   "independent": 29,
+   "studies": 46,
+   "independent": 36,
    "first": "2026-10",
    "first_cite": "c_ax261025474"
   },
   {
-   "family": "OpenJev",
+   "family": "Decider (Mapika)",
    "access": "open weights",
-   "studies": 29,
-   "independent": 16,
-   "first": "2026-09-23",
-   "first_cite": "c_ax260924574"
+   "studies": 35,
+   "independent": 20,
+   "first": "2026-09-22",
+   "first_cite": "c_ax261118629"
   },
   {
    "family": "Liquid AI",
    "access": "closed API",
-   "studies": 28,
-   "independent": 21,
+   "studies": 34,
+   "independent": 27,
    "first": "2026-10",
    "first_cite": "c_ax261038448"
   },
   {
    "family": "Microsoft Decision-1",
    "access": "closed API",
-   "studies": 24,
-   "independent": 18,
+   "studies": 33,
+   "independent": 24,
    "first": "2026-10",
    "first_cite": "c_ax261038448"
   },
   {
+   "family": "OpenJev",
+   "access": "open weights",
+   "studies": 31,
+   "independent": 17,
+   "first": "2026-09-23",
+   "first_cite": "c_ax260924574"
+  },
+  {
    "family": "Gemini Decision 1",
    "access": "closed API",
-   "studies": 9,
-   "independent": 8,
+   "studies": 18,
+   "independent": 14,
    "first": "2026-11-15",
    "first_cite": "c_zen24242576"
   },
   {
    "family": "Elephant-1 / Mammoth-1",
    "access": "closed API",
-   "studies": 5,
-   "independent": 4,
+   "studies": 13,
+   "independent": 7,
    "first": "2026-10-27",
    "first_cite": "c_ax261036915"
   }

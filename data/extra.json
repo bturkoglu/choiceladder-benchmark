@@ -1,67 +1,84 @@
 {
- "dated": 492,
- "before_14sep": 4,
- "undated_or_month_only": 34,
+ "dated": 649,
+ "before_14sep": 5,
+ "undated_or_month_only": 55,
  "miscal_given_calib": {
-  "tested": 228,
-  "found": 197,
-  "found_untested": 61
+  "tested": 271,
+  "found": 233,
+  "found_untested": 79
  },
  "order_given_ordertest": {
-  "tested": 244,
-  "found": 186,
-  "found_untested": 24
+  "tested": 292,
+  "found": 220,
+  "found_untested": 26
  },
  "role_x_access": {
   "open_weights|builder": {
-   "n": 142,
-   "better": 28.9,
-   "worse": 4.2
+   "n": 185,
+   "better": 29.7,
+   "worse": 5.4
   },
   "open_weights|independent": {
-   "n": 39,
-   "better": 15.4,
-   "worse": 12.8
+   "n": 56,
+   "better": 16.1,
+   "worse": 10.7
   },
   "closed_api|builder": {
-   "n": 0,
-   "better": null,
-   "worse": null
+   "n": 2,
+   "better": 0.0,
+   "worse": 0.0
   },
   "closed_api|independent": {
-   "n": 110,
-   "better": 17.3,
-   "worse": 24.5
+   "n": 137,
+   "better": 17.5,
+   "worse": 21.9
   },
   "both|builder": {
-   "n": 31,
-   "better": 12.9,
-   "worse": 12.9
+   "n": 39,
+   "better": 12.8,
+   "worse": 10.3
   },
   "both|independent": {
-   "n": 88,
-   "better": 11.4,
+   "n": 99,
+   "better": 10.1,
    "worse": 27.3
   }
  },
  "logprob_baseline": {
-  "n": 32,
-  "better": 28.1,
-  "worse": 6.2
+  "n": 43,
+  "better": 25.6,
+  "worse": 4.7
  },
  "role_counts_all": {
-  "independent": 309,
-  "builder": 193,
-  "attack": 24
+  "independent": 418,
+  "builder": 259,
+  "attack": 27
  },
- "own_mixed": 31,
- "full_no_comparison": 68,
- "full_attack": 24,
+ "own_mixed": 42,
+ "full_no_comparison": 92,
+ "full_attack": 27,
  "speed_other_examples": {
-  "mixed": 113,
-  "decision_model_better": 28,
-  "decision_model_worse": 20,
-  "no_comparison": 19,
-  "tied": 7
+  "mixed": 141,
+  "decision_model_better": 36,
+  "no_comparison": 26,
+  "decision_model_worse": 25,
+  "tied": 10
+ },
+ "logprob_baseline_run": {
+  "all": {
+   "n": 206,
+   "of": 619,
+   "pct": 33
+  },
+  "builder": {
+   "n": 106,
+   "of": 240,
+   "pct": 44
+  },
+  "independent": {
+   "n": 97,
+   "of": 352,
+   "pct": 28
+  }
  }
 }

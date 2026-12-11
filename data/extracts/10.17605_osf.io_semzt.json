@@ -1,0 +1,100 @@
+{
+ "key": "10.17605_osf.io_semzt",
+ "title": "Validation plan for author-home classification",
+ "authors": [],
+ "date": "2026-09-26",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0 (System One, jev-1.13.0)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "bibliometrics / surgical scholarship (author-affiliation department classification)",
+ "tasks_benchmarks": [
+  "author-home classification of first-author and senior-author affiliations (trauma/ACS, MIS/bariatric and other categories) for included articles"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a pre-registered plan to validate Jev 1.13.0 labels by agreement with an independent local open-weight model, with human adjudication of discordant and low-confidence rows.",
+  "page": "abstract",
+  "quote": "Primary validation is agreement between those two machine labels. Human review is limited to discordant rows and pre-specified low-confidence rows."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Labels from the primary classifier, Jev 1.13.0, are to be checked against an independent local open-weight model.",
+   "page": "abstract",
+   "quote": "Author-home labels from the primary classifier (System One, jev-1.13.0) could be checked against an independent local open-weight model."
+  },
+  {
+   "claim": "The comparison model's prompt and schema are frozen beforehand and not tuned to the Jev labels.",
+   "page": "abstract",
+   "quote": "The prompt and typed schema are frozen before comparison and are not tuned against System One labels."
+  },
+  {
+   "claim": "Agreement will be reported as Cohen kappa, per-class agreement and a confusion matrix.",
+   "page": "abstract",
+   "quote": "Agreement is reported as Cohen kappa, per-class agreement, and a confusion matrix across all includes."
+  },
+  {
+   "claim": "Pre-set agreement thresholds trigger a worst-case estimate becoming co-primary.",
+   "page": "abstract",
+   "quote": "If kappa is below 0.80, or trauma-specific or MIS-specific agreement is below 0.85, or worst-case S is more than 5 percentage points below adjudicated S, then worst-case S becomes co-primary."
+  },
+  {
+   "claim": "A shared Llama-family base between Jev and the comparison model would be disclosed as an independence concern.",
+   "page": "abstract",
+   "quote": "If System One uses a Llama-family base model, that fact is disclosed as an independence note."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Without the optional concordant spot-check, shared model errors are not measured and concordance may overestimate accuracy.",
+   "page": "abstract",
+   "quote": "Limitations state that shared errors were not measured directly and that concordance-based accuracy could overestimate true accuracy."
+  },
+  {
+   "text": "The title/journal fallback criterion may be dropped if it cannot be recovered from the run log.",
+   "page": "abstract",
+   "quote": "(if not recoverable, this criterion is dropped and disclosed)"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "A study registration, not a results paper: Jev 1.13.0 is used as the primary classifier for author-affiliation categories in a surgical scholarship study, and the plan validates it by machine-machine agreement plus human adjudication of discordant/low-confidence rows. Validation is agreement (kappa) with another model, not accuracy against human gold labels, and the plan itself notes concordance can overestimate accuracy. Hygiene is unusually explicit (frozen prompt, blinded randomized human interface, worst-case sensitivity, pre-set triggers), but no outcomes or released materials exist yet; the single adjudicator is the PI."
+}

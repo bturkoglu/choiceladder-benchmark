@@ -1,0 +1,121 @@
+{
+ "key": "arxiv_2610.32635",
+ "title": "EditJev: System One Routing for Image Editing Models",
+ "authors": [
+  "Zhile Guan",
+  "Xu Jiang",
+  "Yule Duan",
+  "Gongbo Zhang",
+  "Shuyu Wang",
+  "Xiao Chen",
+  "Jian Zhang"
+ ],
+ "date": "2026-10-23",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "EditJev (own model)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-VL-4B-Instruct"
+  },
+  {
+   "name": "Jev (baseline)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "score",
+  "ranking",
+  "categorical"
+ ],
+ "domain": "model routing (choosing which instruction-based image editing model to run)",
+ "tasks_benchmarks": [
+  "ImgEdit (737 requests)",
+  "GEdit-En (606 requests)",
+  "human preference user study (20 cases, 20 participants, 400 judgments)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "EditJev raised aggregate quality over the best fixed editor (Qwen-Image-Edit) from 4.540 to 4.592 on ImgEdit and from 8.194 to 8.255 on GEdit-En, and cut estimated end-to-end latency by 60.8% and 31.7%.",
+  "page": "1",
+  "quote": "EditJev improves aggregate quality over the strongest fixed editor, from 4.540 to 4.592 and from 8.194 to 8.255, respectively, while reducing estimated end-to-end latency by 60.8% and 31.7%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "A linear preference head on a vision-language backbone gives a score for every candidate editor in one forward pass, and routing takes 94 ms.",
+   "page": "2",
+   "quote": "produce a fixed-dimensional score vector in a single forward pass, requiring only 94 ms for routing inference."
+  },
+  {
+   "claim": "EditJev scores higher than routing with the generative model GPT-5.5 on both benchmarks.",
+   "page": "6",
+   "quote": "EditJev achieves higher aggregate scores on both benchmarks, improving from 4.380 to 4.592 on"
+  },
+  {
+   "claim": "Routing overhead is 0.87 s per request for the Jev API and 0.094 s for EditJev running locally.",
+   "page": "7",
+   "quote": "While Jev requires 0.87s per request, EditJev further reduces the routing latency to 0.094s per request through a lightweight preference prediction head."
+  },
+  {
+   "claim": "Training with a pairwise ranking loss works better than regressing absolute scores or generating a multiple-choice answer.",
+   "page": "8",
+   "quote": "MSE regression reduces the overall score on ImgEdit from 4.6002 to 4.5545, while MCQ generation further decreases it to 4.5491."
+  },
+  {
+   "claim": "In the user study, EditJev's choice matched the participant's choice far more often than GPT-5.5 routing did.",
+   "page": "9",
+   "quote": "in 327 out of 400 individual judgments (81.75%), compared with 138 (34.50%) for GPT-5.5 routing"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The training supervision comes from an automatic multimodal judge, and the authors say it needs to be more reliable and to scale better.",
+   "page": "9",
+   "quote": "Future work will explore more reliable and scalable routing supervision."
+  },
+  {
+   "text": "The router is trained for a fixed pool of five editors. Adding or removing editors without heavy retraining is left for future work.",
+   "page": "9",
+   "quote": "We also aim to extend routing to larger and dynamically evolving pools of editing models, developing more robust routers that support the addition and removal of editors without extensive retraining."
+  }
+ ],
+ "failure_modes_found": [
+  "dependence on a judge: training labels come from Qwen3-VL-32B VIEScore and evaluation uses GPT-5.1 as the judge, so both rest on MLLM judges",
+  "every general-purpose MLLM router (GPT-5.5, Gemini-3.7-Flash, GLM-5.3-Flash, Kimi-K3) scores below the best single fixed editor",
+  "removing the source image from the input lowers routing quality (4.6002 to 4.5717)"
+ ],
+ "notes_for_review": "This paper applies a decision-head model (a LoRA-tuned Qwen3-VL-4B with a linear score head trained with a pairwise ranking loss) to choosing an image-editing model. It compares the head against generative MLLM routers and the Jev API. The quality gains over the best fixed editor are small (about 0.05 on ImgEdit and 0.06 on GEdit-En). The paper reports a single run with no confidence intervals or significance tests, and most of the latency saving comes from the hand-set speed weight β (0.7 on ImgEdit, 0.02 on GEdit-En) rather than from the learned scores. MLLM routing latency is averaged over only 5 requests, the train/test split is described only in an appendix that is not in this text, no code is released, and the user study is small (20 cases); the GPT-5.5 comparison in the study is agreement only."
+}

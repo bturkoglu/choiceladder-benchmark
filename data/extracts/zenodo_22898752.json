@@ -1,0 +1,122 @@
+{
+ "key": "zenodo_22898752",
+ "title": "CROW: Classifier-Routed Organization of LLM Wikis",
+ "authors": [
+  "Federico Cesarini",
+  "Marco Sassarini"
+ ],
+ "date": "2026-09",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.13",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ranking"
+ ],
+ "domain": "knowledge-base organization and retrieval (LLM wikis); zero-shot incremental clustering",
+ "tasks_benchmarks": [
+  "Ingestion of 525 personal markdown documents (69.9% Italian, 28.0% English) into an Open Knowledge Format wiki",
+  "Retrieval: 20 LLM-written factual questions asked at 20 wiki sizes (26 to 525 documents), 400 asks per pipeline",
+  "Threshold-setting runs on a 278-document snapshot with 14 questions"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Against DeepSeek V4.1 Flash making the same decisions in the same pipeline, Jev-based CROW ingested 525 documents at 0.47x the cost ($2.62 vs $5.62) and 0.48x the latency, and found the right note in 89.2% vs 61.8% of 400 retrieval asks.",
+  "page": "1",
+  "quote": "CROW ingested the documents at 0.47 times the cost and 0.48 times the latency, with an LLM cost per document that stayed ﬂat as the wiki grew, and at retrieval found the right note in 89.2% of asks against 61.8%"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Most of the LLM baseline's ingestion spend went to decisions rather than writing (71.8% of LLM tokens, 60.2% of cost).",
+   "page": "8",
+   "quote": "The baseline spent 71.8% of its LLM tokens, and 60.2% of its cost, on decisions: routing, ﬁnding a matching note, consolidation and linking."
+  },
+  {
+   "claim": "Moving these decisions to the classifier cut total ingestion cost for 525 documents from $5.62 to $2.62 at list price.",
+   "page": "8",
+   "quote": "CROW ingested the 525 documents for $2.62 at list price, classiﬁer included, against $5.62 for the baseline"
+  },
+  {
+   "claim": "With the package's default thresholds CROW retrieved worse than the LLM baseline (60.0% vs 78.2%) and fell back to the LLM in most questions.",
+   "page": "10",
+   "quote": "With the package’s defaults, CROW fell back to LLM navigation in most questions and found the right note less often than the baseline."
+  },
+  {
+   "claim": "The classifier usually ranked the right note first, but its absolute probabilities were low, so a 0.5 threshold discarded correct notes; thresholds were then lowered to 0.08/0.1.",
+   "page": "10",
+   "quote": "but its probability was low in absolute terms (median 0.17), so a threshold of 0.5 discarded it before the ranking could act."
+  },
+  {
+   "claim": "After recalibration, CROW's retrieval hit rate stayed near 90% as the wiki grew from 26 to 525 documents while the baseline fell from 75% to 55%.",
+   "page": "10",
+   "quote": "Its accuracy held as the wiki grew twentyfold, from 26 to 525 documents: 90% at both the ﬁrst and the last size, while the baseline fell from 75% to 55%."
+  },
+  {
+   "claim": "On the 9 questions from documents not used for calibration the lead shrank to 77.8% vs 69.4%, which the authors say is not statistically established.",
+   "page": "11",
+   "quote": "on the 9 questions from documents never used for calibration, CROW found the right note in 77.8% of asks against 69.4%, a smaller lead that nine questions cannot establish statistically."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Single small personal corpus, one ingestion order, one LLM and one classifier version.",
+   "page": "13",
+   "quote": "Our evaluation covers one corpus of 525 short personal documents, mostly in Italian, one ingestion order, one LLM and one classiﬁer version"
+  },
+  {
+   "text": "Retrieval thresholds were tuned after a first run on questions from documents later evaluated, and a hit only means the right note was read, not that the answer was correct.",
+   "page": "13",
+   "quote": "The retrieval thresholds were set after a ﬁrst run, on questions from some of the documents later evaluated, and a hit means that the right note was read, not that the answer was correct."
+  },
+  {
+   "text": "No comparison with a small constrained-token LLM, embeddings, or cross-encoders.",
+   "page": "13",
+   "quote": "The other comparisons remain to be made: the same pipeline with a small LLM that returns a single constrained token, embeddings with a cross-encoder"
+  }
+ ],
+ "failure_modes_found": [
+  "low absolute probabilities: default thresholds discarded correct notes (hit 60.0% vs 78.2% baseline, 79.1% LLM fallback) until thresholds were lowered",
+  "over-fragmented folder tree with uncalibrated ingestion thresholds (53.4% of folders hold a single note vs 36.0%)",
+  "confidently wrong decisions pass confidence gates silently (stated, not measured)",
+  "routing/relevance/consolidation errors compound and misfiled notes stay misfiled (stated, not measured)",
+  "vulnerability to adversarial source content (vendor-listed, not tested)"
+ ],
+ "notes_for_review": "An independent (no declared vendor ties) application of Jev 1.13 as a typed decision layer replacing LLM decisions for routing, relevance, consolidation and linking in an LLM wiki, compared only against DeepSeek V4.1 Flash making the same decisions in the same pipeline. Cost and latency gains are clearly measured, but the retrieval accuracy gain depends on thresholds tuned post hoc on overlapping questions; on 9 clean questions the lead is 77.8% vs 69.4% and not significant. Evidence is a single run on a private 525-document mostly-Italian corpus with no embedding, cross-encoder or small-LLM baselines; baseline latency is inflated by a local gateway, and the million-document cost figures are model projections. Code is public but the corpus and analysis scripts are not yet released."
+}

@@ -1,0 +1,139 @@
+{
+ "key": "arxiv_2611.32100",
+ "title": "EEGJev: A System One Decision Model and Benchmark for Multi-Task EEG Question Answering",
+ "authors": [
+  "Dengzhe Hou",
+  "Kazunori D. Yamada"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "EEGJev (own model)",
+   "access": "own",
+   "params": "806.8M trainable (decision-head stage); 811.7M with frozen CBraMod, plus frozen MPNet 109.5M",
+   "base_model": "CBraMod EEG encoder (fine-tuned then frozen) + frozen MPNet all-mpnet-base-v2; decision head follows Laya design, no Laya weights"
+  },
+  {
+   "name": "Laya (text-only checkpoint, zero-shot control)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "categorical",
+  "ordinal",
+  "binary",
+  "multi_question"
+ ],
+ "domain": "science (EEG decoding / neuroscience, partly clinical)",
+ "tasks_benchmarks": [
+  "EEGJev-Bench D1 (single attribute)",
+  "D1h (held-out phrasings)",
+  "D2 (paired attributes)",
+  "D3 (ordered bins)",
+  "D4 (refusal and control)",
+  "T1 (two-window comparison)",
+  "T2 (event timing in long window)",
+  "fixed-option question switching",
+  "held-out tasks (vrnf eye state, asym face gender)",
+  "Weibo2014 and Dreyer2023A motor imagery (unseen datasets)",
+  "PhysioNet-MI and Mumtaz2016 (external comparison with CBraMod)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Across 13 sources EEGJev picked a label of the requested attribute 99.70% of the time (49.20% under uniform choice), but balanced accuracy for the specific answer was 62.04%; on D1 it scored 63.8% versus 64.5% for task-specific EEGNet.",
+  "page": "1",
+  "quote": "EEGJev selected a label for the requested attribute with 99.70% accuracy (49.20% under uniform choice). Balanced accuracy for the specific answer was 62.04%."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "On single-attribute questions EEGJev is slightly below task-specific EEGNet.",
+   "page": "4",
+   "quote": "On the D1 test tasks, balanced accuracy averaged across sources was 63.8% for EEGJev and 64.5% for task-specific EEGNet (Table 1)."
+  },
+  {
+   "claim": "Replacing candidate names with letter codes drops EEGJev to the level of no-EEG controls.",
+   "page": "4",
+   "quote": "With letter codes in place of candidate names, test balanced accuracy is 43.5% with or without the mapping in the question, close to the controls without matching EEG."
+  },
+  {
+   "claim": "A simple full-label check beats the trained refusal head (59.2%) and EEGNet is highest under that rule.",
+   "page": "7",
+   "quote": "On the same 31 D4 test tasks, this rule gives 65.4% for EEGJev and 66.7% for EEGNet (Supplementary Note 11)."
+  },
+  {
+   "claim": "On two-window questions a fixed rule over EEGNet outputs beats EEGJev, while on long-window timing EEGJev beats trained EEGNet readouts.",
+   "page": "8",
+   "quote": "The composition from EEGNet reaches 80.8% and is 3.1 points above EEGJev (interval 1.8 to 4.4)"
+  },
+  {
+   "claim": "EEGJev has much lower 95th-percentile latency than the generative NeuroLM-B on single questions.",
+   "page": "10",
+   "quote": "On one CPU core, the 95th-percentile response times were 394.97 ms for EEGJev and 3,677.34 ms for NeuroLM-B. On one GPU they were 9.60 and 24.99 ms, respectively."
+  },
+  {
+   "claim": "On two motor-imagery datasets no model had seen, EEGJev is at chance and below the ordinary classifier.",
+   "page": "10",
+   "quote": "EEGJev stays at chance (49.6% to 52.4%)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Few test participants in most UniEQA-derived sources; task bootstrap intervals condition on them.",
+   "page": "10",
+   "quote": "Most sources taken from UniEQA have one to three test participants. Bootstrap intervals over tasks condition on these participants."
+  },
+  {
+   "text": "Performance depends on candidate wording.",
+   "page": "11",
+   "quote": "Letter codes in place of the candidate names bring EEGJev down to the level of the controls without EEG, so it depends on the wording of the candidates."
+  },
+  {
+   "text": "Held-out-task transfer evidence is limited to two tasks.",
+   "page": "11",
+   "quote": "The held-out task results cover one concept seen in other sources and one attribute that no other source asks, and they show that transfer is possible, not how often it occurs."
+  }
+ ],
+ "failure_modes_found": [
+  "dependence on candidate label wording (letter codes reduce accuracy to no-EEG control level)",
+  "accuracy drop under held-out question phrasings (larger for per-source variant)",
+  "no transfer to unseen datasets (motor imagery at chance)",
+  "no transfer for held-out face-gender task",
+  "lower joint accuracy than task-specific EEGNet on paired questions",
+  "trained refusal head below a simple full-label check",
+  "large parameter count (806.8M trainable) despite 'fast decision model' framing"
+ ],
+ "notes_for_review": "Applies a Laya-style decision head (joint scoring of offered candidates at marker positions, one pass, separate Act/refusal head) to EEG, plus a benchmark that holds EEG and options fixed while changing the question. Evidence is careful (3 seeds, paired bootstrap CIs, task list and rules fixed before test, no-EEG controls) and the results are honest: question following is near-perfect but answer accuracy roughly matches or trails task-specific EEGNet, with clear wins only on long-window timing, refusal versus confidence thresholds, and latency versus generative NeuroLM. Benchmark questions, labels and window index are private and code is only in a private reviewer package; authors also wrote S1CogBench, cited for the System One framing."
+}

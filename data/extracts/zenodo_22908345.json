@@ -1,0 +1,73 @@
+{
+ "key": "zenodo_22908345",
+ "title": "Atomic Semantic Firewall for System One Models: Exhaustive Atomic Rule-State Verification for High-Recall Semantic Quality Control",
+ "authors": [],
+ "date": "2026-09-23",
+ "is_decision_model_study": false,
+ "doc_type": "method",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "semantic quality control",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative result is reported; the note describes an architecture that compiles natural-language knowledge into atomic constraints, verifies rule states over bounded local windows, and escalates anomalies to System Two reasoning.",
+  "page": "abstract",
+  "quote": "ASF compiles large natural-language knowledge assets into atomic semantic constraints and performs exhaustive or near-exhaustive rule-state verification over bounded local state windows, escalating anomalies to System Two reasoning."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The note proposes the Atomic Semantic Firewall (ASF), an architecture designed for System One Models.",
+   "page": "abstract",
+   "quote": "Technical note proposing Atomic Semantic Firewall (ASF), an architecture designed for System One Models."
+  },
+  {
+   "claim": "ASF compiles large natural-language knowledge assets into atomic semantic constraints.",
+   "page": "abstract",
+   "quote": "ASF compiles large natural-language knowledge assets into atomic semantic constraints"
+  },
+  {
+   "claim": "ASF performs exhaustive or near-exhaustive rule-state verification over bounded local state windows.",
+   "page": "abstract",
+   "quote": "performs exhaustive or near-exhaustive rule-state verification over bounded local state windows"
+  },
+  {
+   "claim": "Anomalies found by ASF are escalated to System Two reasoning.",
+   "page": "abstract",
+   "quote": "escalating anomalies to System Two reasoning"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "A Zenodo technical note describing a verification architecture for 'System One Models'; the abstract does not say whether a System One Model is the same thing as a decision model in this survey's sense, nor does it name any model, dataset, baseline or metric. The 'high-recall' aim appears only in the title, with no supporting numbers in the text given. Not peer reviewed; evidence is abstract-only, so it is at most a conceptual pointer and should not be counted as an empirical decision-model study.",
+ "evidence_level": "abstract_only"
+}

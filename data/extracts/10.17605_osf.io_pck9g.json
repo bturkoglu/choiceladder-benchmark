@@ -1,0 +1,115 @@
+{
+ "key": "10.17605_osf.io_pck9g",
+ "title": "Jev earnings-call pre-registration",
+ "authors": [],
+ "date": "2026-09-27",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "Association of LLM score of U.S. earnings-call prepared remarks with next-trading-day market-adjusted CRSP return",
+  "Discovery sample of about 105,000 previously scored calls",
+  "Held-out about 24,000 never-scored calls 2011-2024",
+  "Held-out about 8,600 calls from 2025"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a pre-registration with no confirmatory results yet; the discovery sample gives about 15 bps of next-day abnormal return per standard deviation of the Jev score, with minimum detectable effects of about 8 bps (H1) and 12.5 bps (H2).",
+  "page": "abstract",
+  "quote": "Calibration on the discovery sample gives about 15 bps per standard deviation of the score."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The reader is the Jev decision model pinned to version jev-1.13.0, which returns a typed favourability score relative to market expectations.",
+   "page": "abstract",
+   "quote": "The reader is TypeSafe Jev (model pinned to jev-1.13.0). It returns a typed score of how favourable the news is relative to what the market already expected."
+  },
+  {
+   "claim": "Calls are dated by when the first transcript version exists, and trading entry is at the first market close the transcript can reach.",
+   "page": "abstract",
+   "quote": "Each call is dated by the creation time of its first transcript version, and entry is at the first market close that the transcript can reach."
+  },
+  {
+   "claim": "The frozen specification is tested once on two samples no model had seen at registration.",
+   "page": "abstract",
+   "quote": "It will be tested once on two samples no model had seen at registration: about 24,000 never-scored calls from 2011-2024 and about 8,600 calls from 2025."
+  },
+  {
+   "claim": "The study is powered to detect effects of about 8 bps (H1) and 12.5 bps (H2).",
+   "page": "abstract",
+   "quote": "The minimum detectable effect is about 8 bps for H1 and 12.5 bps for H2."
+  },
+  {
+   "claim": "Contamination is probed by removing identifying names, tickers and dates from the text.",
+   "page": "abstract",
+   "quote": "H7: the association is unchanged when firm and executive names, tickers and dates are removed from the text."
+  },
+  {
+   "claim": "On the discovery sample the latency hypothesis already fails, and this is stated in advance.",
+   "page": "abstract",
+   "quote": "On the discovery sample, the latency hypothesis H4 is not supported, and its failure is anticipated in the registration."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The data are licensed and not shared; frozen files are only identified by hashes.",
+   "page": "abstract",
+   "quote": "They are licensed and are not shared here; all frozen files are identified by their SHA-256 hashes in MANIFEST.sha256."
+  },
+  {
+   "text": "Jev's knowledge cutoff is not documented and must be estimated with a probe.",
+   "page": "abstract",
+   "quote": "H6: a revenue-recall probe to date Jev's knowledge cutoff."
+  },
+  {
+   "text": "Transcript latency is expected to limit implementability (H4 not supported on the discovery sample).",
+   "page": "abstract",
+   "quote": "On the discovery sample, the latency hypothesis H4 is not supported, and its failure is anticipated in the registration."
+  }
+ ],
+ "failure_modes_found": [
+  "latency hypothesis H4 not supported on the discovery sample (implementability limited by transcript availability)"
+ ],
+ "notes_for_review": "A pre-registration, not a results paper: it uses the closed Jev model as a typed scorer of earnings-call text and freezes a return-prediction specification before testing on never-scored 2011-2024 calls and 2025 calls. Its evaluation design is strong on timing (transcript availability dating), contamination (open-weight Llama-3.1-8B-Instruct reader after its cutoff, knowledge-cutoff probe, name/ticker removal) and multiplicity (Holm). There is no comparison of Jev against other readers or classifiers on accuracy, the only numbers are discovery-sample calibration and power, and authors and affiliations are not given in the record.",
+ "evidence_level": "abstract_only"
+}

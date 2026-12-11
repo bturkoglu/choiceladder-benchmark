@@ -1,0 +1,155 @@
+{
+ "key": "arxiv_2611.32368",
+ "title": "Decision Models: An Introduction and Capability Evaluation",
+ "authors": [
+  "Rongtao Zhang",
+  "Mingjing Qi"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "StartLux Instant (StartLux-Decision-v1.1-27B-Instant)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "StartLux AutoThink (StartLux-Decision-v1.1-27B-AutoThink), gated and never modes",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef 27B (Cloudflare)",
+   "access": "open_weights",
+   "params": "27B",
+   "base_model": "unknown"
+  },
+  {
+   "name": "JEV 1.14.0",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "binary",
+  "ordinal",
+  "score"
+ ],
+ "domain": "general (routing, evidence assessment, product relevance, agents/tool gating, rule scoring; English and Chinese; multimodal)",
+ "tasks_benchmarks": [
+  "BANKING77",
+  "TNEWS",
+  "OCNLI",
+  "PAWS-X",
+  "BoolQ",
+  "C3 dialogue",
+  "C3 long",
+  "ContractNLI",
+  "ESCI",
+  "When2Call (multiple-choice subset)",
+  "AQuA",
+  "DecisionRobust (clean-attack pairs)",
+  "AI2D",
+  "ScienceQA",
+  "MMMU",
+  "synthetic incident-severity rule scoring (25 minimal pairs)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On 1,000 English and Chinese cases, StartLux Instant reaches 95.3% overall accuracy with no invalid outputs and a 0.084 s median latency, while the highest accuracy (97.1%) comes from GPT medium, a generative service with about 4.4 s median latency.",
+  "page": "1",
+  "quote": "StartLux Instant achieves 95.3% overall accuracy, returns valid outputs on all 1,000 cases, and has a median request latency of 0.084 s."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "A generative service (GPT medium) has the highest overall accuracy; the best decision models rank third and fourth.",
+   "page": "6",
+   "quote": "GPT medium achieves the highest overall accuracy, 97.1%, followed by Qwen3.8 medium at 96.5%, StartLux AutoThink at 95.9%, and StartLux Instant at 95.3% (Table 3)."
+  },
+  {
+   "claim": "Gated deliberation on the same AutoThink checkpoint gives a small but resolved accuracy gain.",
+   "page": "8",
+   "quote": "On the same AutoThink checkpoint, enabling the gated thought policy raises overall accuracy from 94.4% to 95.9%: 21 cases improve and six regress, a net 1.5 pp with interval [0.6, 2.5]."
+  },
+  {
+   "claim": "Direct-readout decision models have median latencies near 0.1 s, far below generative reasoning configurations.",
+   "page": "11",
+   "quote": "StartLux AutoThink with thinking disabled has the lowest median, 0.070 s, followed by StartLux Instant at 0.084 s and Clef at 0.102 s."
+  },
+  {
+   "claim": "StartLux Instant loses accuracy on perturbed and injected inputs, while both GPT configurations answer all attacked items correctly.",
+   "page": "8",
+   "quote": "StartLux Instant answers all 35 original items and 30 of 35 perturbed items correctly."
+  },
+  {
+   "claim": "Fast generative modes without thinking drop sharply on numerical reasoning and image questions.",
+   "page": "8",
+   "quote": "Qwen3.8 fast scores 92.5%, 26.0%, and 61.0% on classification and routing, numerical reasoning, and single-image questions."
+  },
+  {
+   "claim": "Long reasoning can produce invalid typed outputs through truncation.",
+   "page": "6",
+   "quote": "Qwen3.5 thinking produces eleven invalid responses due to output-budget exhaustion or truncation."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "370 of the 1,000 cases come from test splits of datasets whose training splits were used to train StartLux preview models; item-level overlap is unverified.",
+   "page": "12",
+   "quote": "Item-level overlap between these test cases and the training data for the final StartLux checkpoints evaluated here remains unverified."
+  },
+  {
+   "text": "Single response per case; intervals cover case sampling only, not generation or service variation.",
+   "page": "12",
+   "quote": "Each case has one response per configuration. Grouped intervals describe sample variation in those responses; repeated inference would measure additional generation and service variation."
+  },
+  {
+   "text": "Comparisons confound model, output head, adapter, and generation settings.",
+   "page": "12",
+   "quote": "Each accuracy comparison reflects the complete configuration, including its output head, adapter, and generation settings."
+  }
+ ],
+ "failure_modes_found": [
+  "instruction-injection and character-perturbation errors for decision models (StartLux Instant 30/35, Clef and JEV 26/35 attacked items)",
+  "weaker numerical reasoning for direct readout without deliberation (StartLux never 78%, Clef 66%)",
+  "weaker single-image reasoning for direct readout",
+  "output-budget truncation producing invalid outputs in generative thinking mode",
+  "large accuracy drop of generative models with thinking disabled",
+  "heavy latency tail for gated deliberation (P95 8.6 s, max 118 s)"
+ ],
+ "notes_for_review": "Independent-looking (Beihang) benchmark of 11 configurations on a curated 1,000-case, nine-suite set with typed outputs, accuracy, validity, rule-score MAE and latency; uses stratified grouped bootstrap and paired discordance counts, which is better hygiene than most. Decision models are not the most accurate: GPT medium beats StartLux Instant by 1.8 pp with an interval excluding zero, while StartLux AutoThink vs GPT medium and Qwen3.8 medium are unresolved; the trade-off is roughly 50x lower median latency. Contamination risk for StartLux on 370 cases is acknowledged but not checked, there is one run per case, no calibration or abstention measures, labels were checked with AI assistance, and no conflict-of-interest statement is given despite the abstract and conclusion centring StartLux. Readout varies across decision models (StartLux option-token logits, Clef joint schema head, JEV black-box API)."
+}

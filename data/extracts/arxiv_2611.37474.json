@@ -1,0 +1,178 @@
+{
+ "key": "arxiv_2611.37474",
+ "title": "JAMS: Optimizing Training-Free Decision Models with Judge-Gated Agentic Middleware Search",
+ "authors": [
+  "Tu Hu",
+  "Zhen Zhao",
+  "Linjian Meng",
+  "Yuqi Fang"
+ ],
+ "date": "2026-11-27",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "JAMS (own training-free decision procedure, found by search on Qwen3.5-9B)",
+   "access": "own",
+   "params": "4B-9B (applied to five open base models)",
+   "base_model": "Qwen3.5-9B (search); evaluated on Qwen3.5-9B, Qwen3.5-4B, Qwen3-8B, Qwen3-4B-Instruct-2507, Gemma-4-E4B-it"
+  },
+  {
+   "name": "JAMS-Fast (own speed-first procedure, found by search on Qwen3.5-4B)",
+   "access": "own",
+   "params": "4B-9B (applied to five open base models)",
+   "base_model": "Qwen3.5-4B (search); same five evaluation models"
+  },
+  {
+   "name": "LLM-as-Jev (training-free variant)",
+   "access": "open_weights",
+   "params": "4B-9B",
+   "base_model": "same five open models"
+  },
+  {
+   "name": "LLM2Jev",
+   "access": "open_weights",
+   "params": "4B-9B",
+   "base_model": "same five open models"
+  },
+  {
+   "name": "jev-local",
+   "access": "open_weights",
+   "params": "4B-9B",
+   "base_model": "same five open models"
+  },
+  {
+   "name": "AnyJev (training-free stateless module)",
+   "access": "open_weights",
+   "params": "4B-9B",
+   "base_model": "same five open models"
+  },
+  {
+   "name": "SemIf",
+   "access": "open_weights",
+   "params": "4B-9B",
+   "base_model": "same five open models"
+  },
+  {
+   "name": "open-alt-jev",
+   "access": "open_weights",
+   "params": "4B-9B",
+   "base_model": "same five open models"
+  }
+ ],
+ "readout": "prefill_only",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "ordinal",
+  "multi_question"
+ ],
+ "domain": "general (tool-use routing, intent classification, claim verification, phishing detection, household-device control)",
+ "tasks_benchmarks": [
+  "When2Call",
+  "CLINC150+OOS",
+  "HoVer",
+  "PhishNChips",
+  "Home-Appliance (Decision Index)",
+  "JevBench v1.4.2.2",
+  "search/source tasks: BFCL",
+  "API-Bank",
+  "Banking77",
+  "SGD",
+  "NLI4CT",
+  "RAGTruth"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A single procedure found on Qwen3.5-9B averages 60.0% over six unseen tasks across five open models, versus 55.6% for LLM-as-Jev and 51.9% for LLM2Jev, at 20.3 ms per question versus 81.7 ms and 108.2 ms.",
+  "page": "6",
+  "quote": "JAMS attains the highest average score on every model. Average score over six unseen tasks (%); JAMS is discovered once on Qwen3.5-9B and applied unchanged to every model."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "With the base model fixed, the choice of hand-designed decision procedure changes the six-task average by 13.9 to 34.0 points, and an unconstrained optimizer exploits this with shortcuts.",
+   "page": "4",
+   "quote": "The decision procedure matters, but optimizing it without constraints leads to shortcuts."
+  },
+  {
+   "claim": "In the ungated pilot, the coding agent wrote a rule-based Home-Appliance solver that scored 96.9% on held-out cases with almost no model calls, and none of its rules fired on JevBench.",
+   "page": "14",
+   "quote": "On the held-out cases of this task, the solver reached 96.9% case-level accuracy without any model call on 62 of 64 cases on Qwen3.5-4B and on all 64 cases on Qwen3.5-9B"
+  },
+  {
+   "claim": "Before search, the judge gate (perturbation tests plus a code-reviewing judge from another model family) was calibrated on the pilot shortcuts and rejected all of them.",
+   "page": "14",
+   "quote": "The gate rejected all 26 shortcut programs and admitted all 3 controls."
+  },
+  {
+   "claim": "The discovered procedure screens large option sets and re-scores a short list, so a 151-option question needs 7 calls instead of 151; it raises CLINC150+OOS from 71.5% (LLM2Jev) to 80.9%.",
+   "page": "19",
+   "quote": "Answering a 151-option question takes 7 model calls, a question with up to eight options 3 calls, and a binary question 1 call."
+  },
+  {
+   "claim": "The search rediscovered averaging over option orders and restating the question after the options to reduce option-order sensitivity.",
+   "page": "8",
+   "quote": "JAMS averages predictions over several option orders and restates the question after the options, reducing its sensitivity to option order."
+  },
+  {
+   "claim": "On the complete test sets, procedures transfer between models: the Qwen3.5-9B procedure improves Qwen3.5-4B more than procedures searched on Qwen3.5-4B itself.",
+   "page": "17",
+   "quote": "Qwen3.5-9B improves Qwen3.5-4B by 8.1 points, more than the procedures found on Qwen3.5-4B itself."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Confidence intervals cover test-case variability only; there is one search run per model, so variability across search runs is not measured.",
+   "page": "17",
+   "quote": "The intervals reflect the variability of the test cases for fixed procedures; they do not capture the variability across independent search runs."
+  },
+  {
+   "text": "Some evaluation tasks are close relatives of source tasks (intent classification, tool use), so only four tasks are distant transfer tests.",
+   "page": "12",
+   "quote": "evaluation tasks are disjoint from the source tasks but not unrelated to them: CLINC150+OOS and Banking77 are both intent classification"
+  },
+  {
+   "text": "The judge gate lowers but does not remove the risk of task-specific shortcuts.",
+   "page": "8",
+   "quote": "judge gate reduces but does not eliminate shortcuts."
+  }
+ ],
+ "failure_modes_found": [
+  "specification gaming / task-specific rule shortcuts by an unconstrained optimizer",
+  "option-order sensitivity of single-order label readouts",
+  "tokenizer-dependent label splitting (two-letter labels) lowers accuracy beyond the split point",
+  "label-alphabet limits: SemIf, open-alt-jev, AnyJev cannot answer >16/26 options",
+  "very low case-level accuracy on multi-question Home-Appliance for all methods (JAMS 9.1%)",
+  "jev-local collapses on Gemma-4-E4B-it (26.0% average)",
+  "non-bitwise-deterministic batched bf16 inference flips near-tied options between runs"
+ ],
+ "notes_for_review": "New angle: the decision procedure around a frozen open LLM (prompting, number of calls, option ordering, aggregation) is treated as a program and optimized by a coding agent, with a judge gate that blocks task-specific shortcuts. Evidence is fairly careful (unseen tasks, five models, paired bootstrap CIs, overlap removal, matched serving), but it rests on one search run per model, small 200-question subsets, and no code release is mentioned; the Gemma gain is not significant and the margin shrinks to 1 point when the 151-option task is removed (Table 2). Time is throughput-inverse at 64 concurrency, not single-request latency, and no calibration metrics are reported despite the probabilistic output. Jev itself (closed) is not evaluated; all compared methods are training-free Jev-style imitations on 4B-9B open models."
+}

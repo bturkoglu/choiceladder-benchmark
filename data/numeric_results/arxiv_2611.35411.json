@@ -1,0 +1,77 @@
+{
+ "key": "arxiv_2611.35411",
+ "results": [
+  {
+   "model": "Jev (jev-1.13.0), System I",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, N = 134 cases",
+   "setting": "zero_shot",
+   "metric": "other:task_success_rate",
+   "value": 4.5,
+   "page": "7",
+   "quote": "System I 10.4 (13) 7.5 (3) 12.0 (24) 4.5 (6)"
+  },
+  {
+   "model": "Jev (jev-1.13.0) + BLaDe, 𝑤 = 0.5",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, N = 134 cases",
+   "setting": "other",
+   "metric": "other:task_success_rate",
+   "value": 47.0,
+   "page": "7",
+   "quote": "Jev BLaDe, 𝑤 = 0.5 56.0 (70) 17.5 (7) 24.0 (48) 47.0 (63)"
+  },
+  {
+   "model": "Jev (jev-1.13.0) + BLaDe, 𝑤 = 2",
+   "family": "jev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, N = 134 cases",
+   "setting": "other",
+   "metric": "other:task_success_rate",
+   "value": 38.1,
+   "page": "7",
+   "quote": "BLaDe, 𝑤 = 2 64.8 (81) 10.0 (4) 34.0 (68) 38.1 (51)"
+  },
+  {
+   "model": "Kev (jaredpalmer/kev-27b), System I",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, N = 134 cases",
+   "setting": "zero_shot",
+   "metric": "other:task_success_rate",
+   "value": 24.6,
+   "page": "7",
+   "quote": "System I 6.4 (8) 7.5 (3) 28.5 (57) 24.6 (33)"
+  },
+  {
+   "model": "Kev (jaredpalmer/kev-27b) + BLaDe, 𝑤 = 0.5",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, N = 134 cases",
+   "setting": "other",
+   "metric": "other:task_success_rate",
+   "value": 79.9,
+   "page": "7",
+   "quote": "Kev BLaDe, 𝑤 = 0.5 23.2 (29) 17.5 (7) 33.5 (67) 79.9 (107)"
+  },
+  {
+   "model": "Kev (jaredpalmer/kev-27b) + BLaDe, 𝑤 = 2",
+   "family": "kev",
+   "authors_built_it": false,
+   "benchmark": "ALFWorld",
+   "subset": "valid_unseen, N = 134 cases",
+   "setting": "other",
+   "metric": "other:task_success_rate",
+   "value": 80.6,
+   "page": "7",
+   "quote": "BLaDe, 𝑤 = 2 24.8 (31) 12.5 (5) 33.5 (67) 80.6 (108)"
+  }
+ ]
+}

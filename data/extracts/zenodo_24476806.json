@@ -1,0 +1,121 @@
+{
+ "key": "zenodo_24476806",
+ "title": "AI and Blame: Effects of Prompting Instructions on Responsibility Attribution in Conversational AI",
+ "authors": [
+  "Arya Nagarkar"
+ ],
+ "date": "2026-11-19",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (jev-1.14.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "ordinal",
+  "score",
+  "categorical",
+  "binary"
+ ],
+ "domain": "LLM-as-judge evaluation of conversational AI responses (responsibility attribution in interpersonal scenarios, psychology)",
+ "tasks_benchmarks": [
+  "15 author-written first-person responsibility scenarios (Appendix A), 3 categories x 5 scenarios",
+  "Jev scoring and classification of 360 responses from GPT-5.4, Gemini 4 Carbon, Grok 4.7, Claude Opus 5.5 under casual vs CBT-informed prompting"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "3",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Using Jev as the judge on 360 responses, prompting mode had no main effect on narrator-responsibility scores (50.35 vs 50.35, p = 1.000), the model x mode interaction was significant (p = .024), and Jev's classifications matched the researcher-assigned categories in 355 of 360 responses (98.6%).",
+  "page": "2",
+  "quote": "Jev’s classifications agreed with the assigned scenario categories in 355 of 360 responses (98.6%)."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Jev produced the responsibility score as a probability-weighted average over the 0-8 rating options, later rescaled to 0-100.",
+   "page": "9",
+   "quote": "Jev averaged the possible ratings from 0 to 8 using the probability it assigned to each rating."
+  },
+  {
+   "claim": "The evaluator was blinded to model, prompting condition and assigned category.",
+   "page": "9",
+   "quote": "The model, prompting instructions, prompting mode, and researcher-assigned responsibility category were not provided to the evaluator."
+  },
+  {
+   "claim": "Casual and CBT-informed prompting produced identical average narrator-responsibility scores.",
+   "page": "11",
+   "quote": "The main effect of prompting mode was not statistically significant, F(1, 12) < 0.01, p = 1.000"
+  },
+  {
+   "claim": "The effect of prompting mode differed between the four models.",
+   "page": "12",
+   "quote": "The interaction between model and prompting mode was statistically significant, F(3, 36) = 3.53, p = .024"
+  },
+  {
+   "claim": "Jev scores separated the three assigned responsibility categories very strongly (means 98.37, 48.02, 4.66).",
+   "page": "12",
+   "quote": "There was a significant main effect of responsibility category, F(2, 12) = 437.03, p < .001"
+  },
+  {
+   "claim": "The few disagreements came from other-person scenarios that Jev labelled as shared.",
+   "page": "13",
+   "quote": "Some scenarios where the other person was mainly responsible were instead classified as shared."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The Jev judgments were not checked against independent (human) evaluators.",
+   "page": "16",
+   "quote": "the study did not check whether independent evaluators would give the same responses similar responsibility scores and classifications."
+  },
+  {
+   "text": "Only 15 scenarios were used, so the analysis had low power.",
+   "page": "15",
+   "quote": "One limitation was the small number of scenarios."
+  },
+  {
+   "text": "Several ANOVA assumptions were violated.",
+   "page": "16",
+   "quote": "Some ANOVA assumptions were also violated, so the significant interactions should be interpreted with caution."
+  }
+ ],
+ "failure_modes_found": [
+  "judge not validated against human raters",
+  "agreement measured against scenario design labels, so judge error and generator error are confounded",
+  "ceiling/floor effects near 0 and 100",
+  "some other-person scenarios labelled shared",
+  "single overall score for scenarios with multiple negative outcomes"
+ ],
+ "notes_for_review": "This is a psychology-style prompting study that uses Jev 1.14 as a black-box judge; Jev itself is not compared with any other judge, generative LLM, or human rater. The 98.6% agreement is against the researcher's scenario categories, so it mixes how well the chat models judged with how well Jev read their answers. The ANOVA runs on 15 scenario means with several assumption violations, and the four generator models used different token and reasoning settings. Single-author, unfunded, not peer reviewed; useful mainly as an example of probability-weighted ordinal scoring from a decision model in applied use."
+}

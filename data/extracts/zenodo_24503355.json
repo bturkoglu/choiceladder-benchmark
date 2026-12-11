@@ -1,0 +1,98 @@
+{
+ "key": "zenodo_24503355",
+ "title": "Local LLM vs Jev-style decisions (classroom demo)",
+ "authors": [],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev-style one-token readout on Qwen3-8B (own demo, imitates TypeSafe Jev interface)",
+   "access": "open_weights",
+   "params": "8B",
+   "base_model": "Qwen3-8B"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "prompting_only",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "score",
+  "multi_question"
+ ],
+ "domain": "education",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No quantitative results are reported; the demo runs Qwen3-8B side by side as normal chat completion and as a one-token readout of allowed-answer probabilities for parallel decision questions.",
+  "page": "abstract",
+  "quote": "All questions run in parallel, each generates exactly 1 token, and the app reads the probabilities of the allowed answers."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The demo uses one local model (Qwen3-8B) in two ways, shown side by side.",
+   "page": "abstract",
+   "quote": "Same local model (Qwen3-8B), two ways to use it, run side by side"
+  },
+  {
+   "claim": "In the normal LLM way the model writes its answer token by token and confidence is expressed only as text.",
+   "page": "abstract",
+   "quote": "Normal LLM way: chat completion, the model writes its answer token by token (optionally with Qwen3 thinking). Confidence is only text."
+  },
+  {
+   "claim": "In the Jev-style way each Choice, Score or Yes-No question is posed so that the next token is the answer.",
+   "page": "abstract",
+   "quote": "each decision question (Choice / Score / Yes-No) is a prompt whose next token is the answer."
+  },
+  {
+   "claim": "The demo imitates only the interface of TypeSafe's Jev and is not the Jev model itself.",
+   "page": "abstract",
+   "quote": "This imitates the interface of TypeSafe's Jev; it is not their model"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Qwen3 label probabilities are not calibrated in the way Jev is claimed to be.",
+   "page": "abstract",
+   "quote": "Qwen3's probabilities are not calibrated the way Jev claims to be."
+  },
+  {
+   "text": "It is an imitation of the Jev interface, not the vendor model.",
+   "page": "abstract",
+   "quote": "it is not their model"
+  }
+ ],
+ "failure_modes_found": [
+  "uncalibrated label probabilities (stated, not measured)"
+ ],
+ "notes_for_review": "Teaching software that contrasts free-text chat answers with a one-token label-probability readout on the same open-weights model (Qwen3-8B). It reports no evaluation, metrics or comparison numbers, so it is evidence only that the readout pattern is easy to reproduce locally, not about accuracy or calibration. Authors are not listed in the record, and its claims about Jev's calibration are second-hand.",
+ "evidence_level": "abstract_only"
+}

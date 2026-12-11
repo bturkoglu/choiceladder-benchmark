@@ -1,0 +1,33 @@
+{
+ "key": "arxiv_2611.28965",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "FS-Mol",
+  "BACE",
+  "BBBP",
+  "HIV",
+  "SIDER",
+  "Tox21",
+  "ToxCast",
+  "ClinTox",
+  "CYP450",
+  "BioSNAP",
+  "BindingDB",
+  "AVIDa-hIL6",
+  "AVIDa-SARS-CoV-2",
+  "AVIDa-hTNFα",
+  "DrugBank DDI",
+  "USPTO-50k"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

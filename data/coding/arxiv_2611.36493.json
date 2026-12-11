@@ -1,0 +1,26 @@
+{
+ "key": "arxiv_2611.36493",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "other"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "MultiRC",
+  "ERASER",
+  "SciFact",
+  "ContractNLI",
+  "HotpotQA",
+  "FinQA",
+  "Evidence Inference",
+  "ConditionalQA"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

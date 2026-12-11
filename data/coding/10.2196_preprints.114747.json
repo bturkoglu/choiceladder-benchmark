@@ -1,0 +1,16 @@
+{
+ "key": "10.2196_preprints.114747",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

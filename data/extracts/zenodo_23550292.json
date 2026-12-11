@@ -1,0 +1,120 @@
+{
+ "key": "zenodo_23550292",
+ "title": "System 1 at the Grid Edge: A Controlled Comparison of Per-Inverter JEPA and Frozen LLM-Backbone World Models for Energy Telemetry Anomaly Detection",
+ "authors": [
+  "Shingai Samudzi"
+ ],
+ "date": "2026-10-01",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Laya (convaiinnovations/laya)",
+   "access": "open_weights",
+   "params": "394.8M (frozen) + 7.0M trainable head",
+   "base_model": "ModernBERT-large"
+  }
+ ],
+ "readout": "other",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "energy / industrial telemetry anomaly detection (solar inverter SCADA)",
+ "tasks_benchmarks": [
+  "Sibaya site SCADA, 7 Huawei SUN2000 inverters, 18 months of 5-minute telemetry (1,108,284 records), held-out temporal test Jul-Sep 2026",
+  "Hardware fault detection (AUROC, AP)",
+  "Operational anomaly detection (AUROC, AP)",
+  "Curtailment detection (AUROC, AP)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "A per-inverter JEPA model (181K parameters) beat the frozen Laya backbone with a trained head on plant-mean hardware-fault AUROC, 0.8851 vs 0.7316 (Wilcoxon p = 0.031, n = 7 inverters), and won 41 of 42 per-asset metric comparisons.",
+  "page": "1",
+  "quote": "plant-mean Hardware Fault AUROC 0.8851 ± 0.041 vs 0.7316 ± 0.142 (paired Wilcoxon, n = 7 assets, exact two-sided p = 0.031)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The compact per-inverter JEPA beat frozen Laya on 41 of 42 asset-by-metric comparisons.",
+   "page": "6",
+   "quote": "JEPA outscored frozen Laya on 41 of 42 individual asset/metric comparisons across the fleet."
+  },
+  {
+   "claim": "The frozen Laya system needed about four times the per-asset training time of JEPA and was 0.15-0.25 AUROC worse.",
+   "page": "6",
+   "quote": "The frozen run is servable but costs ≈4× the per-asset training time of JEPA to deliver 0.15–0.25 AUROC less."
+  },
+  {
+   "claim": "Default LoRA adaptation of Laya lowered hardware-fault AUROC by 0.235 relative to the frozen backbone and trained 144 times slower per batch.",
+   "page": "1",
+   "quote": "Default LoRA adaptation (r = 8) collapsed Hardware Fault AUROC by −0.235 relative to frozen, while training 144× slower per batch."
+  },
+  {
+   "claim": "Laya's average precision collapsed to about 0.07 against 0.18-0.32 for JEPA, which the author treats as a calibration failure.",
+   "page": "6",
+   "quote": "JEPA's AP range (0.18–0.32 across fault classes) produces clean separation between normal operation and physical faults; frozen Laya's collapses to ~0.07"
+  },
+  {
+   "claim": "The released Laya checkpoint triggers an SDK warning about invalid temperature values, which the author links to the AP collapse.",
+   "page": "1",
+   "quote": "The Laya SDK ships a warning that the checkpoint's temperature values fall outside the valid range; this is consistent with the observed collapse of Average Precision across all fault classes."
+  },
+  {
+   "claim": "A single fleet-conditioned Laya model trained on seven times more data still lost every plant-mean metric to the per-asset JEPA models.",
+   "page": "7",
+   "quote": "It still lost every metric by 0.15–0.25 AUROC to seven 181K-parameter models that each saw only their own asset."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results come from one inverter make at one site, using one seed family, with significance testing across assets instead of across seeds.",
+   "page": "7",
+   "quote": "(1) Single OEM scope — Huawei SUN2000 inverters at one subtropical site; (2) single seed family (seed 42) with statistical treatment via cross-asset pairing rather than cross-seed replication"
+  },
+  {
+   "text": "The design does not separate the effects of parameter count, pretraining objective and per-asset versus fleet training.",
+   "page": "7",
+   "quote": "It does not isolate the individual ingredients of the difference — parameter count, pretraining objective, and per-asset vs. fleet training regime co-vary across the two systems."
+  },
+  {
+   "text": "LoRA was tested only at the SDK default settings.",
+   "page": "7",
+   "quote": "(3) LoRA evaluated only at SDK-default settings (r = 8)"
+  }
+ ],
+ "failure_modes_found": [
+  "score miscalibration / low average precision (attributed to the checkpoint temperature defect)",
+  "high performance variance across assets (sigma 0.142 vs 0.041)",
+  "LoRA overfitting that lowered fault-detection AUROC on all seven assets",
+  "fine-tuning compute too high for edge hardware",
+  "mismatch between text-pretrained priors and physical sensor telemetry (claimed, not ablated)"
+ ],
+ "notes_for_review": "Laya is used only as a frozen ModernBERT encoder feeding a trained temporal head. The paper does not use the typed-decision readout, and Jev itself is mentioned but not evaluated; the abstract calls Laya 'the open-source release of Jev', but Section 1.2 attributes the two to different companies (ConvAI Innovations vs TypeSafe AI). The evidence is a single-seed, single-site comparison with n = 7 and a disclosed per-asset vs fleet training asymmetry, and the link between the SDK's choice-temperature warning and the encoder-embedding AP collapse is asserted, not tested. There are internal oddities: the LoRA run was 'aborted at epoch 34' despite a projected ~70 h/epoch, the Laya sub-40 ms latency is a design target rather than a measurement, the date is given only as 'October 2026', and the code URL is misspelled (gitub.com)."
+}

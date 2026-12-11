@@ -1,0 +1,17 @@
+{
+ "key": "zenodo_23200781",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "SWE-bench Verified"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

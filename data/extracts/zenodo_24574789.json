@@ -1,0 +1,78 @@
+{
+ "key": "zenodo_24574789",
+ "title": "Protocol for a preregistered systematic review of decision models in intelligent decision support",
+ "authors": [],
+ "date": "2026-11-27",
+ "is_decision_model_study": false,
+ "doc_type": "other",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "intelligent decision support",
+ "tasks_benchmarks": [],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "This is a review protocol with no results; it fixes research questions, hypotheses, eligibility criteria, search strings, recall test sets and the analysis plan before screening.",
+  "page": "abstract",
+  "quote": "all fixed before any record was screened"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The protocol defines typed decision models as AI models that return probability distributions over caller-defined options rather than generated text.",
+   "page": "abstract",
+   "quote": "typed decision models, a class of AI models that return probability distributions over caller-defined options instead of generated text"
+  },
+  {
+   "claim": "Research questions, hypotheses with decision thresholds, eligibility criteria, sources, frozen search strings, recall test sets, screening and coding procedures and the analysis plan were fixed before screening.",
+   "page": "abstract",
+   "quote": "The protocol states the research questions, hypotheses with decision thresholds, eligibility criteria, information sources, frozen search strings, recall test sets, screening and coding procedures, and the analysis plan, all fixed before any record was screened."
+  },
+  {
+   "claim": "Version 2 adds an amendment with three extra coding variables and sensitivity analyses, a deviations register, and screening clarifications.",
+   "page": "abstract",
+   "quote": "Version 2 (29 November 2026) adds Amendment 1 (three additional coding variables and sensitivity analyses), the register of deviations to date, and the screening clarifications."
+  },
+  {
+   "claim": "Version 2 was deposited after title/abstract screening but before any full text was judged or coded.",
+   "page": "abstract",
+   "quote": "It was deposited after title/abstract screening and before any full text was judged or coded."
+  },
+  {
+   "claim": "The version 1 files were left unchanged and are listed with SHA-256 checksums.",
+   "page": "abstract",
+   "quote": "The files of version 1 are unchanged."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistered systematic-review protocol, not a primary study; it neither builds nor evaluates a decision model and reports no results. Its value is methodological: frozen search strings, recall test sets and SHA-256 checksums make the plan auditable. Amendment 1 (three coding variables and sensitivity analyses) was added after title/abstract screening, so it should be reported as a post-screening, pre-coding change. Authors are anonymized, so affiliation and any overlap with this survey cannot be judged from the record; check before treating it as an included source.",
+ "evidence_level": "abstract_only"
+}

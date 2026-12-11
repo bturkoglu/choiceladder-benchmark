@@ -1,0 +1,142 @@
+{
+ "key": "arxiv_2611.30235",
+ "title": "PixelOne: From Options to Pixels in a Single Forward for GUI Grounding",
+ "authors": [
+  "Kanghui Tian",
+  "Shuai Dong",
+  "Yuhan Zhu",
+  "Congcong Wang",
+  "Ji Zhao",
+  "Tianxiang Jiang",
+  "Zhixiong Zhang",
+  "Shengyuan Ding",
+  "Yi Wang",
+  "Jiaqi Wang",
+  "Yu Qiao"
+ ],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "PixelOne-4B / PixelOne-Pro-4B (own, built on VideoJEV-4B decision head)",
+   "access": "own",
+   "params": "4B",
+   "base_model": "VideoJEV-4B"
+  },
+  {
+   "name": "PixelOne-35B-A3B / PixelOne-Pro-35B-A3B (own, built on VideoJEV-35B-A3B decision head)",
+   "access": "own",
+   "params": "35B (about 3B active)",
+   "base_model": "VideoJEV-35B-A3B"
+  },
+  {
+   "name": "VideoJEV (released weights, used as search teacher T3 after adaptation)",
+   "access": "open_weights",
+   "params": "4B and 35B-A3B",
+   "base_model": "Qwen (Qwen3.5-4B / Qwen3.6-35B-A3B family; exact base not stated)"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "distillation",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (GUI grounding for computer-use agents)",
+ "tasks_benchmarks": [
+  "ScreenSpot (1,272 targets)",
+  "ScreenSpot V2 (1,272 targets)",
+  "ScreenSpot Pro (1,581 targets)",
+  "OSWorld-G (510 rectangular targets)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "yes"
+ },
+ "headline_result": {
+  "text": "PixelOne-Pro-35B-A3B reaches 83.8% mean accuracy over four GUI grounding benchmarks at 0.43 s per target, best among single-forward grounders but below the autoregressive UI-Venus-2-9B (84.96%), which is 26% slower.",
+  "page": "2",
+  "quote": "Across four benchmarks, PixelOne-Pro-35B-A3B achieves 83.8% mean accuracy at an average latency of 0.43 s per click"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "The 35B-A3B Pro model beats the autoregressive GUI-Owl-1.5-8B in mean accuracy while being about 2.5 times faster.",
+   "page": "8",
+   "quote": "Pro-35B-A3B similarly outperforms GUI-Owl-1.5-8B by 2.43 points with a 2.53× speedup."
+  },
+  {
+   "claim": "Against the fixed-slot decision-model baseline GUI-Swift-4B, PixelOne-Pro-4B is far more accurate but slower.",
+   "page": "9",
+   "quote": "with a higher mean latency of 0.323 s per target compared with 0.120 s for GUI-Swift-4B."
+  },
+  {
+   "claim": "Teacher initialization plus spatial distillation raise mean accuracy over a base-initialized student, much more at 4B than at 35B-A3B.",
+   "page": "9",
+   "quote": "Together, they improve mean accuracy over the base-initialized reference by 12.2 percentage points at 4B and 3.6 points at 35B-A3B."
+  },
+  {
+   "claim": "Distilling the teacher's distribution beats distilling only the teacher's point click, significantly on ScreenSpot Pro.",
+   "page": "10",
+   "quote": "distribution supervision performs better on every benchmark at both scales, with significant gains on ScreenSpot Pro (p < 0.01, paired sign test)."
+  },
+  {
+   "claim": "The click-aligned winner loss beats a set-likelihood pixel loss with token selection held fixed.",
+   "page": "10",
+   "quote": "With token selection fixed, the winner loss improves accuracy on all four benchmarks in Table 4, gaining 4.1 percentage points on ScreenSpot Pro."
+  },
+  {
+   "claim": "The single-forward student exceeds its own three-round search teacher in accuracy while being much faster.",
+   "page": "20",
+   "quote": "Pro-35B-A3B improves on T3 across all four benchmarks, increasing mean accuracy by 3.72 percentage points with a 6.73× speedup."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Ablation results come from single training runs.",
+   "page": "9",
+   "quote": "Results are from single training runs."
+  },
+  {
+   "text": "Training data totals for some external baselines could not be verified, so data-efficiency comparisons are incomplete.",
+   "page": "20",
+   "quote": "Full training totals for GUI-Owl and UI-Venus-2 remain unverified."
+  },
+  {
+   "text": "Adding a local autoregressive refinement stage does not always help and always costs latency.",
+   "page": "25",
+   "quote": "both windows improve mean accuracy for the 200K models and Pro-35B-A3B, but lower it for Pro-4B. All cascades increase latency."
+  }
+ ],
+ "failure_modes_found": [
+  "high tail latency on high-resolution screenshots (ScreenSpot Pro P95 1.87 s at 4B, 2.56 s at 35B-A3B)",
+  "within-token pixel errors after a correct token is selected",
+  "set-likelihood pixel loss puts most mass inside the target yet the argmax click falls outside",
+  "fixed-bin decision-model baselines (GUI-Decisions, GUI-Swift) collapse on high-resolution ScreenSpot Pro (12-29%)",
+  "malformed coordinate outputs from autoregressive base models counted as misses"
+ ],
+ "notes_for_review": "The paper reuses VideoJEV's native query/key decision head, first to score textual row/column options in a search teacher, then to score visual tokens in a single-forward student with an added pixel head; this extends decision-model option scoring from text to spatial selection. Evidence is a solid set of locally re-run baselines on four public benchmarks with near-duplicate screening and paired sign tests for some ablations, but ablations are single training runs, latency is timed on 128 targets per benchmark, and qualitative figures are hand-picked successes. The best accuracy is still held by an autoregressive model (UI-Venus-2-9B, 84.96% vs 83.77%), so the claim is accuracy-latency frontier, not outright best. Two authors (Yuhan Zhu, Jiaqi Wang) also co-authored VideoJEV, the base model; code/model links are indicated on page 1 but URLs are not in the extracted text."
+}

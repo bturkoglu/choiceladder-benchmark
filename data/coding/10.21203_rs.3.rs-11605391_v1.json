@@ -1,0 +1,22 @@
+{
+ "key": "10.21203_rs.3.rs-11605391_v1",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "other_decision_model",
+ "failure_cats": [
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "MIMIC-IV",
+  "UCI Diabetes 130-US",
+  "PhysioNet/CinC 2012",
+  "MedCalc-Bench",
+  "ODIR-5K",
+  "GeneTuring"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

@@ -1,0 +1,18 @@
+{
+ "key": "10.64898_2026.10.03.26364645",
+ "domain_cat": "clinical_biomed",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [
+  "domain_shift_transfer"
+ ],
+ "benchmarks": [
+  "HYGD"
+ ],
+ "access_main": "both",
+ "mixed_type": "wins_some_tasks_loses_others"
+}

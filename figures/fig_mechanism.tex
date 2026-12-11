@@ -1,0 +1,102 @@
+% Section II figure: how an LLM decision model works (one request -> backbone -> readout -> one probability per option).
+% Single-column width (8.89 cm). v0.15: tokens above layers, readouts marked as alternatives, caller steps outside the model.
+% v0.16: caller in its own grey card outside the model's blue card; 'returns no text'; one answer position per question. Build: python figs/build_tikz.py fig_mechanism
+\documentclass[tikz,border=0pt]{standalone}
+\input{figstyle}
+\newcommand{\icondoc}[2]{% position, colour
+  \begin{scope}[shift={#1}]
+    \draw[#2,line width=0.6pt,fill=white] (-0.11,-0.14) -- (-0.11,0.14) -- (0.04,0.14) -- (0.11,0.07) -- (0.11,-0.14) -- cycle;
+    \draw[#2,line width=0.45pt] (0.04,0.14) -- (0.04,0.07) -- (0.11,0.07);
+    \draw[#2,line width=0.45pt] (-0.06,0.01) -- (0.06,0.01) (-0.06,-0.05) -- (0.06,-0.05);
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\useasboundingbox (0,0) rectangle (8.89,9.71);
+
+% ---------------- request ----------------
+\shadow{(0.03,7.55)}{(8.82,9.65)}
+\draw[card] (0.03,7.55) rectangle (8.82,9.65);
+\fill[cGreyL,rounded corners=2.5pt] (0.045,9.17) rectangle (8.805,9.635);
+\fill[cGreyL] (0.045,9.17) rectangle (8.805,9.35);
+\draw[cLine,line width=0.4pt] (0.03,9.17) -- (8.82,9.17);
+\icondoc{(0.30,9.41)}{cInk}
+\node[font=\fs{7.5}\bfseries,text=cInk,anchor=west,inner sep=0pt] at (0.52,9.41) {Request};
+\node[mut,anchor=east] at (8.62,9.41) {written by the caller};
+\node[tagc,anchor=west] at (0.25,8.93) {INPUT};
+\node[txt,anchor=north west,font=\fs{7}\itshape,text width=4.2cm] at (0.25,8.80) {``I was charged twice for my order last week.''};
+\node[tagc,anchor=west] at (0.25,8.01) {QUESTION};
+\node[txt,anchor=west] at (0.25,7.76) {Which team should handle it?};
+\node[tagc,anchor=west] at (4.72,8.93) {OPTIONS};
+\node[pill,anchor=west] (o1) at (4.72,8.51) {\textcolor{cBlueD}{\bfseries A}\enspace Billing};
+\node[pill,anchor=west] (o2) at ($(o1.east)+(0.12,0)$) {\textcolor{cBlueD}{\bfseries B}\enspace Shipping};
+\node[pill,anchor=west] (o3) at (4.72,7.97) {\textcolor{cBlueD}{\bfseries C}\enspace Technical};
+\node[pill,anchor=west] (o4) at ($(o3.east)+(0.12,0)$) {\textcolor{cBlueD}{\bfseries D}\enspace Other};
+\draw[flowb] (4.43,7.55) -- (4.43,7.30);
+
+% ---------------- backbone: tokens on top, layers below ----------------
+\shadow{(0.03,4.95)}{(8.82,7.26)}
+\draw[cardb] (0.03,4.95) rectangle (8.82,7.26);
+\node[font=\fs{7.5}\bfseries,text=cBlueD,anchor=west,inner sep=0pt] at (0.25,6.98) {Backbone LLM};
+\node[mut,anchor=west] at (2.32,6.98) {reads the whole request, usually in one pass; returns no text};
+% token strip: input (7), question (4), options A-D, answer position
+\foreach \i in {0,...,6}{\fill[cGreyM,rounded corners=1pt] (0.25+\i*0.34,6.38) rectangle ++(0.28,0.28);}
+\foreach \i in {0,...,3}{\fill[cGreyD!70!white,rounded corners=1pt] (2.75+\i*0.34,6.38) rectangle ++(0.28,0.28);}
+\foreach \i/\l in {0/A,1/B,2/C,3/D}{\fill[cBlueL,draw=cBlueM,line width=0.4pt,rounded corners=1pt] (4.25+\i*0.34,6.38) rectangle ++(0.28,0.28);
+  \node[font=\fs{6}\bfseries,text=cBlueD,inner sep=0pt] at (4.39+\i*0.34,6.52) {\l};}
+\fill[cBlue,rounded corners=1pt] (6.69,6.38) rectangle ++(0.28,0.28);
+\node[font=\fs{6}\bfseries,text=white,inner sep=0pt] at (6.83,6.52) {?};
+\node[mut,font=\fs{6}] at (1.42,6.20) {input};
+\node[mut,font=\fs{6}] at (3.26,6.20) {question};
+\node[mut,font=\fs{6}] at (4.90,6.20) {options};
+\node[mut,font=\fs{6},text=cBlueD,anchor=west] at (7.10,6.52) {answer position};
+% layers, read from top to bottom
+\foreach \y/\o in {5.92/40,5.74/65,5.56/90}{\fill[cBlue!\o!white,rounded corners=1pt] (0.25,\y-0.06) rectangle (6.97,\y+0.06);}
+% the column of hidden states at the answer position
+\draw[cBlueD,line width=0.5pt,dashed,rounded corners=1.5pt] (6.63,5.40) rectangle (7.03,6.72);
+% looped models
+\draw[->,cBlue,line width=0.6pt,dashed,>={Stealth[length=1.3mm,width=1.2mm]}] (7.12,5.56) .. controls (7.55,5.62) and (7.55,5.86) .. (7.12,5.92);
+\node[mut,anchor=west,font=\fs{6},text width=1.25cm] at (7.52,5.74) {looped models: same layers again};
+
+% ---------------- readouts (alternatives) ----------------
+\draw[cBlue,line width=0.7pt] (6.83,5.40) -- (6.83,4.52);
+\draw[cBlue,line width=0.7pt] (1.45,4.52) -- (7.42,4.52);
+\fill[cBlue] (6.83,4.52) circle (0.045);
+\foreach \x in {1.45,4.43,7.42}{\draw[flowb] (\x,4.52) -- (\x,4.30);}
+\node[mut,anchor=west,font=\fs{6}] at (0.25,4.74) {one readout per model};
+\node[mut,anchor=east,font=\fs{6}] at (6.72,4.74) {hidden state at each answer position};
+\foreach \x/\h/\t in {0.03/Label logits/The usual output layer scores the option labels A--D.,
+                       3.01/Decision head/A small trained layer gives one score per option.,
+                       5.99/Answer slots/{Non-autoregressive: one masked slot per question; one pass fills all.}}{
+  \shadow{(\x,2.64)}{(\x+2.83,4.26)}
+  \draw[card] (\x,2.64) rectangle (\x+2.83,4.26);
+  \node[font=\fs{7}\bfseries,text=cBlueD,anchor=north west,inner sep=0pt] at (\x+0.16,4.10) {\h};
+  \node[txt,anchor=north west,font=\fs{6.5},text width=2.52cm] at (\x+0.16,3.76) {\t};}
+% the three alternatives all end in one softmax
+\foreach \x in {1.45,4.43,7.42}{\draw[cBlue,line width=0.7pt] (\x,2.64) -- (\x,2.50);}
+\draw[cBlue,line width=0.7pt] (1.45,2.50) -- (7.42,2.50);
+\draw[flowb] (2.70,2.50) -- (2.70,2.30);
+
+% ---------------- output of the model (blue card) and the caller outside it (grey card) ----------------
+\shadow{(0.03,0.40)}{(4.98,2.30)}
+\draw[cardb] (0.03,0.40) rectangle (4.98,2.30);
+\node[font=\fs{7.5}\bfseries,text=cBlueD,anchor=west,inner sep=0pt] at (0.25,2.03) {Softmax};
+\node[mut,anchor=west,font=\fs{6}] at (1.38,2.03) {one probability per option};
+\foreach \n/\p/\y in {Billing/0.86/1.70,Shipping/0.07/1.38,Technical/0.05/1.06,Other/0.02/0.74}{
+  \node[txt,anchor=west,font=\fs{6.5}] at (0.25,\y) {\n};
+  \fill[cGreyL] (1.38,\y-0.08) rectangle (4.18,\y+0.08);
+  \fill[cBlue] (1.38,\y-0.08) rectangle (1.38+2.8*\p,\y+0.08);
+  \node[txt,anchor=west,font=\fs{6.5}] at (4.26,\y) {\p};}
+\draw[flow,>={Stealth[length=1.3mm,width=1.2mm]}] (4.98,1.36) -- (5.34,1.36);
+\shadow{(5.34,0.40)}{(8.82,2.30)}
+\draw[card] (5.34,0.40) rectangle (8.82,2.30);
+\node[font=\fs{7.5}\bfseries,text=cInk,anchor=west,inner sep=0pt] at (5.52,2.03) {Caller};
+\node[mut,anchor=west,font=\fs{6}] at (6.36,2.03) {outside the model};
+\node[pill,anchor=west,font=\fs{6.5}] (c1) at (5.52,1.62) {calibrate};
+\node[pill,anchor=west,font=\fs{6.5}] (c2) at (5.52,1.10) {compare with a threshold};
+\node[pill,anchor=west,font=\fs{6.5},text=cBlueD] (c3) at (5.52,0.62) {act, abstain or escalate};
+\draw[flow,>={Stealth[length=1.3mm,width=1.2mm]}] (5.82,1.47) -- (5.82,1.26);
+\draw[flow,>={Stealth[length=1.3mm,width=1.2mm]}] (5.82,0.95) -- (5.82,0.78);
+
+\node[mut,anchor=west,font=\fs{6}] at (0.03,0.14) {Hosted services return the probabilities but do not show which readout they use.};
+\end{tikzpicture}
+\end{document}

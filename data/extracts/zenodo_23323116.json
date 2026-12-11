@@ -1,0 +1,105 @@
+{
+ "key": "zenodo_23323116",
+ "title": "Data and code for \"Beyond Generation: What a Decision-Native Model Does Well in a Long Task, and What It Needs from Its Harness\"",
+ "authors": [
+  "Xuanming Cao"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "unclear (decision-native model; archive file is named jev-study-v1.0.zip)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "agents (long task with a harness, per title)",
+ "tasks_benchmarks": [
+  "unclear (three studies in a long task; engine and environment generator included)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record is a data and code archive for a preprint; the abstract reports no results or numbers.",
+  "page": "abstract",
+  "quote": "It contains every recorded run, request and response behind the paper (hidden reasoning redacted), the engine, controllers and analysis code, the protocols with dated amendments of three studies, and the manuscript source."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The archive holds every recorded run, request and response, the engine, controllers, analysis code, protocols with dated amendments for three studies, and the manuscript source.",
+   "page": "abstract",
+   "quote": "It contains every recorded run, request and response behind the paper (hidden reasoning redacted), the engine, controllers and analysis code, the protocols with dated amendments of three studies, and the manuscript source."
+  },
+  {
+   "claim": "Three studies are included, each with protocols, raw runs and calls, derived tables and schedules.",
+   "page": "abstract",
+   "quote": "artifact/study/, study-v3/, study-v4/: Studies 1-3 (protocols, raw runs and calls, derived tables, schedules)"
+  },
+  {
+   "claim": "Each claim in the paper is listed with its source in a CLAIMS.md file.",
+   "page": "abstract",
+   "quote": "CLAIMS.md (each claim with its source)"
+  },
+  {
+   "claim": "The paper's numbers can be reproduced without network access.",
+   "page": "abstract",
+   "quote": "Reproduce the numbers of the paper without network access: see README.md inside the archive."
+  },
+  {
+   "claim": "Code is released under MIT and data under CC BY 4.0.",
+   "page": "abstract",
+   "quote": "Code: MIT; data: CC BY 4.0."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Hidden reasoning in the recorded responses is redacted.",
+   "page": "abstract",
+   "quote": "(hidden reasoning redacted)"
+  },
+  {
+   "text": "No API credentials are included.",
+   "page": "abstract",
+   "quote": "No API credentials are included."
+  },
+  {
+   "text": "The archive is split into 47 pieces because large uploads failed, so users must reassemble and checksum it.",
+   "page": "abstract",
+   "quote": "Because uploads of large files kept failing, jev-study-v1.0.zip (147 MB) is stored as 47 pieces of 3 MiB"
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "Abstract-only record of a Zenodo data and code archive for a single-author preprint (Cao, 2026) on a decision-native model in a long task; the title implies findings about what the model needs from its harness, but the description gives no results. The archive file name suggests the model is Jev, but the description does not name the model, so this is not recorded as fact. Reproducibility material looks unusually complete (dated protocol amendments, raw calls, checksums, claim-to-source file), but all substantive evidence must come from the preprint itself, which should be extracted separately and linked to this record.",
+ "evidence_level": "abstract_only"
+}

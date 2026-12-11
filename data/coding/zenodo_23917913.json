@@ -1,0 +1,13 @@
+{
+ "key": "zenodo_23917913",
+ "domain_cat": "review_screening_science",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

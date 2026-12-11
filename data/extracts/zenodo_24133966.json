@@ -1,0 +1,89 @@
+{
+ "key": "zenodo_24133966",
+ "title": "Replication package and pipeline for \"Grading by Chance? Decision Models Versus Large Language Models in Open-Ended Questions to Support Learning Assessment\"",
+ "authors": [
+  "Umberto Barbieri",
+  "Caterina Sapone",
+  "Stefano Triberti",
+  "Raffaele Di Fuccio"
+ ],
+ "date": "2026-11-11",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "unclear (unnamed decision model)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "score"
+ ],
+ "domain": "education",
+ "tasks_benchmarks": [
+  "grading of short answers to open-ended questions (learning assessment)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The deposit reports no numerical results; it is the replication package for an article comparing decision models with large language models for grading open-ended answers.",
+  "page": "abstract",
+  "quote": "Grading by Chance? Decision Models Versus Large Language Models in Open-Ended Questions to Support Learning Assessment"
+ },
+ "outcome_vs_strongest_baseline": "unclear",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The deposit contains grader outputs for each answer and each run, together with thresholds and prompts.",
+   "page": "abstract",
+   "quote": "data.zip: the outputs of the graders for each answer and run, the thresholds and the prompts."
+  },
+  {
+   "claim": "The analyses of the article can be rerun with standard-library Python scripts and without an API key.",
+   "page": "abstract",
+   "quote": "code.zip: Python scripts that run all the analyses of the article again, with the standard library only and no API key."
+  },
+  {
+   "claim": "A pipeline grades short answers with a decision model, defers uncertain answers to the teacher, and checks whether repeated runs defer the same answers.",
+   "page": "abstract",
+   "quote": "pipeline.zip: a tool that grades short answers with a decision model, defers the uncertain answers to the teacher and checks whether repeated runs defer the same answers."
+  },
+  {
+   "claim": "The accompanying article compares decision models with large language models for grading open-ended questions in learning assessment.",
+   "page": "abstract",
+   "quote": "Decision Models Versus Large Language Models in Open-Ended Questions to Support Learning Assessment"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo replication package, not the article itself; the abstract gives no models, data sizes, or results. What is notable is the design: threshold-based deferral of uncertain answers to the teacher and an explicit check of whether repeated runs defer the same answers (run-to-run stability), plus offline reanalysis code needing no API key. The decision_type 'score' reflects only the stated word 'grades'; the actual grading scale is not stated. The linked article should be located and extracted from full text before any result is cited.",
+ "evidence_level": "abstract_only"
+}

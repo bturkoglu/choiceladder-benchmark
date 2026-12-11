@@ -1,0 +1,140 @@
+{
+ "key": "10.21203_rs.3.rs-11605391_v1",
+ "title": "A Self-Evolving Agent for Longitudinal Personal Health Management",
+ "authors": [
+  "Haoran Li",
+  "Jiebi Deng",
+  "Tong Jin",
+  "Jinghong Han",
+  "Yuxin Wang",
+  "Zexin Wang",
+  "Jinyu Sun",
+  "Qingyi Si",
+  "Weikang Gong",
+  "Xiahai Zhuang",
+  "Jia You",
+  "Wei Cheng",
+  "Jianfeng Feng",
+  "Hongcheng Guo"
+ ],
+ "date": "2026-11-05",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "JevGate (fine-tuned from Kev-9B)",
+   "access": "own",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B (frozen) + rank-16 LoRA + pointer head, initialised from Kev-9B checkpoint"
+  },
+  {
+   "name": "Kev-9B (zero-shot)",
+   "access": "open_weights",
+   "params": "9B",
+   "base_model": "Qwen3.5-9B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "agents/tool gating (memory admission of candidate lessons) in a clinical / personal-health agent",
+ "tasks_benchmarks": [
+  "Balanced held-out admission set (600 cases, 100 per task)",
+  "Longitudinal personal-health benchmark from 20 MIMIC-IV patients x 90 simulated days (1,800 days, 4,680 goals)",
+  "UCI Diabetes 130-US readmission",
+  "PhysioNet/CinC 2012 ICU SOFA estimation",
+  "MIMIC-IV ICD-10 discharge-summary coding",
+  "MedCalc-Bench",
+  "ODIR-5K fundus classification",
+  "GeneTuring"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Fine-tuning Kev-9B into JevGate raised pooled admission agreement from 0.532 (near chance) to 0.735 and pooled AUC from 0.733 to 0.810 on 600 balanced held-out cases, with a median decision latency of 86 ms.",
+  "page": "9",
+  "quote": "After fine-tuning on labelled admission data, pooled agreement increased to 0.735, with task-level values of 0.710–0.760, and the AUC pooled across all 600 cases increased from 0.733 to 0.810"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "The zero-shot Kev-9B decision model was near chance on the admission task before fine-tuning.",
+   "page": "9",
+   "quote": "zero-shot Kev-9B performed near chance, with a pooled agreement of 0.532."
+  },
+  {
+   "claim": "JevGate reads its decision from a pointer head that scores the two options instead of generating text.",
+   "page": "17",
+   "quote": "The pointer head directly scores rejection and admission options rather than generating a verdict as text."
+  },
+  {
+   "claim": "Admission decisions had a median latency of 86 ms and a 90th-percentile latency of 184 ms over 2,983 decisions.",
+   "page": "9",
+   "quote": "Across the 2,983 admission decisions in the six-task evaluation, median decision latency was 86 ms, and the 90th-percentile latency was 184 ms (Fig. 3e)."
+  },
+  {
+   "claim": "Each gate decision used about 1,000 input and 22 output tokens, and most candidate lessons were admitted.",
+   "page": "9",
+   "quote": "Each decision consumed on average about 1,000 input and 22 output tokens (Fig. 3f), and 81.8% of candidate lessons were admitted."
+  },
+  {
+   "claim": "On the 90-day longitudinal benchmark the full agent scored highest under the LLM judge, ahead of MemoryBank, Mem0, ReAct and Memp.",
+   "page": "7",
+   "quote": "HealthJev achieved the highest mean judge score, 0.668, compared with 0.634 for MemoryBank, 0.593 for Mem0, 0.510 for ReAct and 0.502 for Memp (Fig. 2e)."
+  },
+  {
+   "claim": "The frozen experience library improved the six-task macro-average on six other backbones.",
+   "page": "9",
+   "quote": "The macro-average metric improved on all six backbones, with gains of 6.8 to 15.1 percentage points (Fig. 3b)"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Evidence is from offline benchmarks only; the longitudinal interactions were simulated and scored by an LLM judge without human ratings.",
+   "page": "13",
+   "quote": "The evidence remains limited to offline benchmarks. The 90-day longitudinal interactions were simulated and graded by the automated judge GLM-5.2, without human ratings."
+  },
+  {
+   "text": "The ICU SOFA gain was not statistically significant.",
+   "page": "13",
+   "quote": "The gain on ICU SOFA was 6.0 percentage points but did not reach statistical significance."
+  },
+  {
+   "text": "Privacy in deployment depends on controls outside the agent loop.",
+   "page": "13",
+   "quote": "These mechanisms help reduce unnecessary exposure within the agent loop, but deployment-level privacy still depends on access control, security testing and data governance."
+  }
+ ],
+ "failure_modes_found": [
+  "zero-shot decision model near chance on a new binary gating task (pooled agreement 0.532)",
+  "fine-tuned gate still moderate (agreement 0.710-0.760 per task) while admitting 81.8% of candidates in use"
+ ],
+ "notes_for_review": "The decision model here is a component: a binary admission gate (Qwen3.5-9B + LoRA + pointer head, initialised from Kev-9B) inside a larger memory-agent paper, and the downstream gains mostly measure the whole agent, not the gate. The gate is compared only with its own zero-shot checkpoint; there is no generative-LLM gate, rule gate or no-gate ablation, so the paper's motivating claim that an LLM judge would be slower or costlier at similar accuracy is not tested. Gate labels come from external-judge records, not human annotation, and reported agreement is at a 0.5 threshold whereas deployment uses per-task fitted thresholds. Preprint on Research Square (not peer reviewed); one author is at JD.com; the Kev-9B maker is not stated, though the agent cites Jev-mem (Jiang, Li, Li) for the non-generative-controller idea."
+}

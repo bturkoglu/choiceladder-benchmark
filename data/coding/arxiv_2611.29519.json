@@ -1,0 +1,18 @@
+{
+ "key": "arxiv_2611.29519",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "router_gate_in_agent",
+  "other"
+ ],
+ "own_model": "yes",
+ "strongest_baseline_class": "llm_logprob_readout",
+ "failure_cats": [
+  "other"
+ ],
+ "benchmarks": [
+  "JevBench"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

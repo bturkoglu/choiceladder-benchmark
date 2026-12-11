@@ -1,0 +1,84 @@
+{
+ "key": "10.17605_osf.io_dv82r",
+ "title": "Partial training, an oracle-assisted check and code-reading judges for ranking one-shot LLM-written reward functions on Meta-World",
+ "authors": [],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unnamed decision-model judge (code reader)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "ranking"
+ ],
+ "domain": "reinforcement learning reward design (code evaluation)",
+ "tasks_benchmarks": [
+  "Meta-World"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "4",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a study registration that asks which cheap signals (each at most about 30% of one 1M-step SAC run) rank LLM-written Meta-World reward functions by mean success over four held-out policy seeds.",
+  "page": "abstract",
+  "quote": "Which signals, each costing at most about 30% of one 1M-step SAC run, rank one-shot LLM-written Meta-World reward functions by their mean success over four held-out policy seeds?"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study compares a short training run, decision-model judges, generative judges that read the reward code, and oracle-assisted checks on scripted trajectories as ranking signals.",
+   "page": "abstract",
+   "quote": "The signals are a short training run, decision-model and generative judges that read the code, and oracle-assisted checks on scripted trajectories."
+  },
+  {
+   "claim": "Each signal is capped at roughly 30% of the compute of one 1M-step SAC run.",
+   "page": "abstract",
+   "quote": "each costing at most about 30% of one 1M-step SAC run"
+  },
+  {
+   "claim": "The ground truth for ranking is mean success over four held-out policy seeds.",
+   "page": "abstract",
+   "quote": "rank one-shot LLM-written Meta-World reward functions by their mean success over four held-out policy seeds?"
+  },
+  {
+   "claim": "The study also measures how much RL compute a short-run screen saves when picking one reward from 10 candidates.",
+   "page": "abstract",
+   "quote": "The study also asks how much RL compute a short-run screen saves when one reward is picked from a pool of 10 candidates."
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF study registration with research questions only; no results, models, authors or sample sizes beyond the 10-candidate pool and four held-out seeds are given in the text. It is relevant because it puts a decision-model judge that reads reward code next to generative judges and a cheap partial-training signal under a fixed compute budget. The decision model is not named, and its readout and construction are not stated. Evidence for the survey is limited to design intent until results appear.",
+ "evidence_level": "abstract_only"
+}

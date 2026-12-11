@@ -1,0 +1,162 @@
+{
+ "key": "arxiv_2611.40633",
+ "title": "Tractus: Fast Dual-Mode Decision Foundation Models with Temperature-Guided Deliberation",
+ "authors": [
+  "Shaocong Xie",
+  "Zhiming Fang"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "Tractus-decision / Tractus 0.8B (own)",
+   "access": "own",
+   "params": "0.82B",
+   "base_model": "Qwen3.5-Base"
+  },
+  {
+   "name": "Tractus-decision / Tractus 2B (own)",
+   "access": "own",
+   "params": "1.88B",
+   "base_model": "Qwen3.5-Base"
+  },
+  {
+   "name": "Tractus-decision / Tractus 4B (own)",
+   "access": "own",
+   "params": "4.21B",
+   "base_model": "Qwen3.5-Base"
+  },
+  {
+   "name": "Tractus-decision / Tractus 9B (own)",
+   "access": "own",
+   "params": "9.24B",
+   "base_model": "Qwen3.5-Base"
+  },
+  {
+   "name": "Gemini Decision 1 (external reference scores from DataCamp)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14 (external reference scores from DataCamp)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "label_logits_one_pass",
+ "construction": "distillation",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (multi-domain: agents/tool gating, retrieval relevance, web agents, multilingual QA, biomedical QA, humor, audio/video)",
+ "tasks_benchmarks": [
+  "JevBench-231",
+  "Global-MMLU EN/Lite/Non-EN",
+  "When2Call",
+  "Amazon ESCI",
+  "Mind2Web",
+  "PubMedQA",
+  "New Yorker Caption",
+  "Decision Index 0.3",
+  "Five-Domain Suite (550 items)",
+  "A/V Subset (MMAU + Video-MME)",
+  "831-task Commercial Suite",
+  "General NLU suite",
+  "Web-Trajectory suite"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 8K JevBench-231, dual-mode Tractus raises 4B accuracy from 76.19% (single pass) to 88.31%, matching unconstrained CoT with 12.7% fewer tokens; at 9B it reaches 90.91% vs. 94.37% for unconstrained CoT with 38.1% fewer tokens.",
+  "page": "6",
+  "quote": "JevBench 4B (8K) 76.19% 87.88% (8.16%) 88.31% (7.67%) 56.3% 1,275/1,460 −12.7% 88.31% +12.12"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "One checkpoint per scale serves both a single-pass candidate-logit readout and continued chain-of-thought over the same KV prefix.",
+   "page": "3",
+   "quote": "Tractus shares one checkpoint and prompt prefix across both modes."
+  },
+  {
+   "claim": "Out of distribution, tanh softcapping at T=1 gives the lowest single-pass weighted ECE (8.28% at 4B, 6.85% at 9B vs. 10.62% and 13.77% for raw logits).",
+   "page": "6",
+   "quote": "Softcap & Center (T =1)     62.66% 8.28% 68.09%                6.85%"
+  },
+  {
+   "claim": "On 0.8B Stage-1 in-distribution validation the unfitted e-thermostat lowers ECE from 2.79% to 1.16%.",
+   "page": "6",
+   "quote": "e-Thermostat (Ours)            0       1.16%       0.4034         0.7164"
+  },
+  {
+   "claim": "Below 4B the System 2 branch mostly fails (looping or hitting the token cap), so dual-mode gains appear only at 4B and 9B.",
+   "page": "13",
+   "quote": "batched vLLM frequently hits the 4,096-token cap below 4B, whereas single-stream decoding halts repetitive loops early."
+  },
+  {
+   "claim": "Tractus-decision-9B ranks first on Decision Index 0.3 Balanced Skill (46.03 vs. 45.97 for the next model) but not on Balanced Raw.",
+   "page": "12",
+   "quote": "Tractus-decision-9B (Ours)                  9.24B                  46.03               59.32%                     44.71"
+  },
+  {
+   "claim": "On an n=70 latency probe, single-pass Tractus-decision-9B has 0.14 s median latency and dual-mode Tractus-9B 0.69 s, vs. 26.00 s for Qwen3.5-9B Thinking.",
+   "page": "14",
+   "quote": "Seq. Med. Lat (n=70 Probe) ↓        0.14 s    0.69 s     7.22 s  26.00 s      14.36 s"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The 4B threshold is confounded with Stage-3 RLVR (4B/9B only), 32-layer depth and greedy decoding loops.",
+   "page": "7",
+   "quote": "Limitations. The 4B threshold co-occurs with Stage-3"
+  },
+  {
+   "text": "The safety ratchet is mostly inactive at 4B-9B, is not stratified by number of options, and restores System 1 rather than abstaining.",
+   "page": "7",
+   "quote": "inert at 4B–9B, unstratified in K, restoring System 1 with-"
+  },
+  {
+   "text": "External API numbers are taken from DataCamp full-split scores, not from the authors' matched runs.",
+   "page": "14",
+   "quote": "External APIs use DataCamp full-split scores (§4.1) rather than 6×100 subsets;"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity (cyclic flip rate 22.3%-42.4%, unchanged by calibration)",
+  "System 2 looping and parse failures below 4B (99.6% at 0.8B, 66.4% at 2B)",
+  "CoT escalation lowers accuracy on PubMedQA and the A/V subset",
+  "2D thermostat and dual-mode escalation raise OOD calibration error",
+  "overthinking: negative answer flips under CoT",
+  "binary prior bias on skewed tasks (phishing); static priors are base-rate sensitive"
+ ],
+ "notes_for_review": "New open-weight family on Qwen3.5 that reads candidate logits in one prefill pass and escalates uncertain items to CoT on the same KV cache, with hand-set routing constants rather than fitted temperatures. All runs are single greedy runs with no confidence intervals; the comparison with Qwen3.5 Thinking gives Tractus best-of-3 prompts against one prompt, and the Gemini Decision 1 / Jev 1.14 / GPT-6 Luna numbers come from a DataCamp blog, not matched runs. Within the authors' own ablations, a simple uncalibrated router Pareto-dominates Tractus on the Five-Domain suite, and the Decision Index lead is +0.06 Balanced Skill using two dev-tuned 9B priors without a z0=0 ablation. Training is multi-stage (distillation for all scales, then CoT fine-tuning with replay, plus RLVR at 4B/9B); training schedules and corpus counts are withheld, checkpoints are said to be released."
+}

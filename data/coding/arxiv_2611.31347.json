@@ -1,0 +1,20 @@
+{
+ "key": "arxiv_2611.31347",
+ "domain_cat": "safety_security",
+ "use_pattern": [
+  "standalone_classifier"
+ ],
+ "own_model": "mixed",
+ "strongest_baseline_class": "none",
+ "failure_cats": [
+  "prompt_injection_hijack",
+  "adversarial_attack",
+  "miscalibration_overconfidence",
+  "domain_shift_transfer",
+  "multilingual_drop",
+  "input_length_or_context"
+ ],
+ "benchmarks": [],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

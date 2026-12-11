@@ -1,0 +1,141 @@
+{
+ "key": "arxiv_2611.28965",
+ "title": "MolReJev: Decision Models Are In-Context Molecular Predictors",
+ "authors": [
+  "Kaiyuan Lu",
+  "Jiatong Li",
+  "Yatao Bian"
+ ],
+ "date": "2026-11-21",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "MolReJev (Trained), own model with Kev-style pointer head",
+   "access": "own",
+   "params": "4B",
+   "base_model": "Qwen3-4B"
+  },
+  {
+   "name": "Kev (released checkpoint), used as MolReJev (Untrained)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "finetune_or_lora",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "science (molecular property, compound-protein, antibody binding, drug-drug interaction, reaction classification)",
+ "tasks_benchmarks": [
+  "FS-Mol (train assays and 157 held-out assays)",
+  "BACE",
+  "BBBP",
+  "HIV",
+  "SIDER",
+  "Tox21",
+  "ToxCast",
+  "ClinTox",
+  "CYP450",
+  "BioSNAP",
+  "BindingDB",
+  "AVIDa-hIL6 (seen and held-out)",
+  "AVIDa-SARS-CoV-2",
+  "AVIDa-hTNFα",
+  "DrugBank DDI (86 classes, TDC)",
+  "USPTO reactions (50 classes, SynRXN schneider_b)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "With four retrieved examples, trained MolReJev reaches mean ROC-AUC 0.799 over 16 groups versus 0.699 for base Qwen3-4B, but only +0.004 (95% CI [−0.005, 0.013]) over a LoRA-trained text baseline (0.795), with 2.7–3.8 times its throughput.",
+  "page": "6",
+  "quote": "With four examples each, MolReJev reaches 0.799 versus 0.699 for Qwen3-4B."
+ },
+ "outcome_vs_strongest_baseline": "tied",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "Four retrieved examples raise mean ROC-AUC by 0.220 for the frozen Kev checkpoint and by 0.213 for trained MolReJev.",
+   "page": "6",
+   "quote": "Four examples raise mean ROC-AUC by 0.220 for Kev and by 0.213 for trained MolReJev."
+  },
+  {
+   "claim": "On eight task groups held out from training, MolReJev reaches mean ROC-AUC 0.814 with fixed weights.",
+   "page": "7",
+   "quote": "Across eight groups held out from molecular training, MolReJev reaches a mean ROC-AUC of 0.814 using task descriptions and four retrieved examples at fixed weights (Table 1)."
+  },
+  {
+   "claim": "On compounds absent from training, four examples raise ROC-AUC from 0.544 to 0.739 across 30 FS-Mol assays.",
+   "page": "8",
+   "quote": "On compounds absent from training, four examples raise MolReJev’s ROC-AUC from 0.544 to 0.739 across 30 qualifying FS-Mol assays."
+  },
+  {
+   "claim": "MolReJev beats MolecularGPT on most matched groups, but random forests fitted to the full labeled pool lead in most ROC-AUC groups.",
+   "page": "9",
+   "quote": "MolReJev generally leads forests fitted to 16 or 64 labels per task, while full-pool forests lead in 11 of 16 ROC-AUC groups (Table 14)."
+  },
+  {
+   "claim": "The decision model processes 2.7–3.8 times as many records per second as the trained text baseline, excluding retrieval.",
+   "page": "9",
+   "quote": "Excluding retrieval, MolReJev processes 2.7–3.8 times as many records per second"
+  },
+  {
+   "claim": "Pointer-head outputs always stay within the supplied label set, whereas the text baseline produced two out-of-set answers on USPTO.",
+   "page": "9",
+   "quote": "MolReJev’s predictions stay within the supplied label set. On USPTO, two generated answers fell outside that set"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The untrained Kev setting does not keep improving with more examples; it peaks at two.",
+   "page": "6",
+   "quote": "untrained setting’s mean peaks at two examples, and eight of nine ROC-AUC groups score lower at four."
+  },
+  {
+   "text": "Performance depends heavily on retrieving the most similar examples; random examples collapse DrugBank DDI accuracy.",
+   "page": "7",
+   "quote": "On DrugBank DDI, accuracy falls from 0.829 with the nearest examples to 0.312 with random examples."
+  },
+  {
+   "text": "Shared vs unshared query comparison cannot isolate prior exposure because subsets differ.",
+   "page": "19",
+   "quote": "The subsets differ in compounds and labels, so their scores reflect more than prior exposure."
+  }
+ ],
+ "failure_modes_found": [
+  "sensitivity to example selection (random/least-similar retrieval)",
+  "untrained checkpoint degrades with more than two examples",
+  "individual groups decline as examples are added",
+  "high query overlap with training records of other tasks (77.4% in FS-Mol held-out)",
+  "full-pool random forests outperform in 11 of 16 ROC-AUC groups"
+ ],
+ "notes_for_review": "Applies a Kev-style pointer head (LoRA on Qwen3-4B) with retrieved in-context examples to molecular classification across 18 groups. The fairest comparison, a text-generation model trained on the same records with the same settings, is statistically tied in ROC-AUC (paired bootstrap CI spans zero); the real advantage is throughput (2.7–3.8x on one H200, single timing run) and guaranteed in-set outputs. One training run per system, no calibration metrics, no option-order test, and no code release stated; a full-pool random forest matches it on mean ROC-AUC (0.796 vs 0.799)."
+}

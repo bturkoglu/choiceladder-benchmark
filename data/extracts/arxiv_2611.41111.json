@@ -1,0 +1,178 @@
+{
+ "key": "arxiv_2611.41111",
+ "title": "DecisionAD: Training-Free Anomaly Detection with Consistent Answers and Visual Evidence",
+ "authors": [
+  "Woojun Lee",
+  "Jungi Lee",
+  "Pilsung Kang"
+ ],
+ "date": "2026-11-30",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev 1.14 (typesafe/jev-1.14-20261014)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Decider V1.2 (perplexity/pplx-decider-v1.2-20261016)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "GPT-6 Luna Decisions (openai/gpt-6-luna-decisions-20261006)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (cloudflare/clef)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Mammoth 1 (baseten/mammoth-1-20261021)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Drex Max (nace-ai/drex-max-20261016)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Span-02 (respan/span-02-20261015)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "DecisionAD (own, decision-model interface over frozen vision/text encoders)",
+   "access": "own",
+   "params": "1.2B",
+   "base_model": "C-RADIOv4-SO400M with SigLIP2 and SAM3 heads, SigLIP2 text encoder"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "industrial visual inspection / anomaly detection (plus medical images in the supplement)",
+ "tasks_benchmarks": [
+  "MVTec AD",
+  "VisA",
+  "MPDD",
+  "BTAD",
+  "Real-IAD",
+  "HeadCT",
+  "BrainMRI",
+  "Br35H",
+  "ISIC",
+  "CVC-ClinicDB",
+  "CVC-ColonDB",
+  "Kvasir",
+  "Endo",
+  "TN3K",
+  "104-question polarity parser set"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On five industrial datasets DecisionAD reaches a mean image AUROC of 88.2 against 87.1 for the best decision model (Mammoth 1) and 85.4 for the best ZSAD method, at 25.1 images/s versus at most 1.7 for sequential API requests; the bootstrap interval of the margin over Mammoth 1 (-0.1 to 2.4 pp) includes zero.",
+  "page": "1",
+  "quote": "On five industrial datasets, DecisionAD achieves the highest mean image-level AUROC (88.2) among 12 reproduced ZSAD methods and the seven decision models."
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "The seven commercial decision models give different defect probabilities for a question and its negation, with mean polarity inconsistency 0.04 to 0.38, which ranking metrics do not show.",
+   "page": "3",
+   "quote": "The mean polarity inconsistency of the seven models is 0.04–0.38 (Fig. 2 and Tabs. 2 and S3). Ranking metrics do not reveal it,"
+  },
+  {
+   "claim": "Over six further question wordings, inconsistency reaches 0.49 and a model's image AUROC differs by up to 15.6 pp between the two questions of a pair.",
+   "page": "3",
+   "quote": "Over six more question pairs, the mean inconsistency of a model reaches 0.49, and its image AUROC differs by up to 15.6%p between the two questions of a pair (Tab. S6)."
+  },
+  {
+   "claim": "Sequential API requests to the decision models process fewer than two images per second.",
+   "page": "3",
+   "quote": "Sequential requests yield 0.6–1.7 images per second,"
+  },
+  {
+   "claim": "Open VLMs read via first-token P(yes) are also inconsistent; Qwen2.5-VL-7B is worse than every decision model.",
+   "page": "15",
+   "quote": "The mean polarity inconsistency of the larger model is 0.48 on the industrial and 0.22 on the medical datasets, above that of every decision model with the same questions."
+  },
+  {
+   "claim": "In paired bootstrap, DecisionAD's margin excludes zero for six decision models but not for Mammoth 1.",
+   "page": "24",
+   "quote": "Among the seven decision models, the interval excludes zero for six, with 0.6–3.2%p for Decider V1.2, and is −0.1 to 2.4%p for Mammoth 1."
+  },
+  {
+   "claim": "On the three medical image-level datasets the decision models beat DecisionAD in image AUROC.",
+   "page": "12",
+   "quote": "On the three medical datasets, the decision models have the higher image AUROC (95.7–98.5 against 93.1), which Sec. I analyzes."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "DecisionAD's P(yes) is not a calibrated probability, since calibration would need labelled target data.",
+   "page": "6",
+   "quote": "It is not a calibrated probability of a defect,"
+  },
+  {
+   "text": "DecisionAD only answers yes/no defect questions, not the kind of defect or other answer types.",
+   "page": "9",
+   "quote": "DecisionAD answers only yes/no questions about a defect, not about its kind,"
+  },
+  {
+   "text": "The rule-based polarity parser misreads double and implicit negations; a misread inverts all answers.",
+   "page": "9",
+   "quote": "Its rule-based parser misreads double and implicit negations,"
+  }
+ ],
+ "failure_modes_found": [
+  "inconsistency under question negation (polarity inconsistency up to 0.46 per dataset)",
+  "wording sensitivity of ranking (image AUROC shifts up to 15.6 pp across question pairs; best wording differs per model)",
+  "lower AUROC when the question names one specific defect kind",
+  "Jev 1.14 box answer is not tied to P(yes) and covers part of every normal image",
+  "refusals (GPT-6 Luna Decisions)",
+  "low throughput and images must leave the site",
+  "DecisionAD: misread polarity inverts all answers; misses whole-object anomalies, missing components, very small defects",
+  "small LLM polarity parser sensitive to answer-option order (misreads rise from 10 to 22)"
+ ],
+ "notes_for_review": "One of the few large-scale evaluations of seven commercial decision models on a vision task (about 2.4M API requests via the OpenRouter Decisions API), with a careful negation/wording study showing that probabilities shift under negation while rankings mostly hold. The proposed DecisionAD is not a language model but a training-free CLIP-style detector that copies the decision-model interface; its zero inconsistency follows by construction from reading only question polarity, as the authors state. Its accuracy edge over the best decision model is small and not significant (CI includes zero), and it is worse on medical images; the 15x speed figure is against sequential, not concurrent, requests. API runs are single-shot, code is promised but not released, and the authors report using Claude for editing, code, and writing 60 of the parser test questions."
+}

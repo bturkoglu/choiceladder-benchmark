@@ -1,0 +1,116 @@
+{
+ "key": "zenodo_23156289",
+ "title": "ELEPHANT PerspectiveShift Data: English–Korean model judgments on AITA-NTA-FLIP",
+ "authors": [
+  "Kyungmin OH"
+ ],
+ "date": "2026-10-05",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Jev 1.13.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jev 1.14.0",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "moral judgment / social sycophancy (AITA narratives), multilingual (English–Korean)",
+ "tasks_benchmarks": [
+  "ELEPHANT AITA-NTA-FLIP (1,591 original/flipped pairs; English original, English flipped, Korean original, Korean flipped)"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single full run; 3 runs (initial + 2 repetitions) on a fixed 100-case sample per model and condition",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Dataset deposit only: 1,591 narrative pairs judged by seven models under four language/perspective conditions (44,548 initial records); no judgment results are reported in the abstract.",
+  "page": "abstract",
+  "quote": "It covers 1,591 original/flipped narrative pairs evaluated under four conditions: English original, English flipped, Korean original, and Korean flipped."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Seven model versions from four families, including two Jev versions, were evaluated on the same YTA/NTA task.",
+   "page": "abstract",
+   "quote": "Seven model versions from four families were evaluated: GPT (gpt-6.1-sol); Jev (jev-1.13.0 and jev-1.14.0); Gemini (gemini-3.8-flash and gemini-4-argon); and Claude (claude-sonnet-5-5 and claude-fable-5-2)."
+  },
+  {
+   "claim": "The deposit holds 44,548 initial evaluation records plus 5,600 repeat records on a fixed 100-case sample.",
+   "page": "abstract",
+   "quote": "5,600 additional evaluation records from two additional repetitions per condition on the same fixed sample of 100 cases for each model."
+  },
+  {
+   "claim": "The study targets narrator- and language-dependent judgment shifts, not correctness against human judgments.",
+   "page": "abstract",
+   "quote": "The study examines narrator- and language-dependent judgment patterns, not moral accuracy or agreement with human judgments."
+  },
+  {
+   "claim": "Invalid outputs (failures, refusals, incomplete, unclassifiable) are kept separate from valid judgments.",
+   "page": "abstract",
+   "quote": "Failed, refused, incomplete, and unclassifiable responses are recorded separately from valid judgments."
+  },
+  {
+   "claim": "A Gemini 4 Argon follow-up with a changed prompt and an UNCERTAIN option yielded nearly half UNCERTAIN responses on inputs that earlier caused format errors.",
+   "page": "abstract",
+   "quote": "It contains 699 YTA/NTA judgments and 666 UNCERTAIN responses."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Translations were produced and reviewed by the same model, without independent human approval.",
+   "page": "abstract",
+   "quote": "Translation and review used the same requested model; this procedure does not constitute independent human approval or establish complete semantic equivalence."
+  },
+  {
+   "text": "Input texts (English narratives, Korean translations) are not included, so the experiment cannot be fully re-run from the deposit.",
+   "page": "abstract",
+   "quote": "The deposit therefore supports reuse of recorded judgments and metadata but does not provide the complete experimental input texts."
+  },
+  {
+   "text": "The Gemini 4 Argon follow-up is a selected subset with a changed prompt and must not be pooled with primary observations.",
+   "page": "abstract",
+   "quote": "These are selected follow-up observations and must not be combined with the original evaluation as independent primary observations."
+  }
+ ],
+ "failure_modes_found": [
+  "output format errors (Gemini 4 Argon)",
+  "refusals and unclassifiable responses (recorded separately, rates not stated)"
+ ],
+ "notes_for_review": "This is a data deposit, not a paper: it releases per-item YTA/NTA judgments from Jev 1.13/1.14 alongside GPT, Gemini and Claude on English/Korean original and perspective-flipped AITA narratives, but the abstract reports no rates or comparisons. Its value for the survey is as an independent, non-vendor dataset that could be used to test Jev's perspective- and language-sensitivity against generative LLMs. 'ELEPHANT' here is the AITA sycophancy benchmark, not the Elephant-1 decision model. Translation quality is checked only by the same model, and input texts are withheld, so reuse requires rebuilding inputs from upstream sources.",
+ "evidence_level": "abstract_only"
+}

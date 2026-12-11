@@ -1,0 +1,122 @@
+{
+ "key": "arxiv_2611.17705",
+ "title": "S1Pert: Scalable Target-Specific Gene Response Prediction with System-One Intelligence",
+ "authors": [
+  "Xiaoqi Sheng",
+  "Hou Wang",
+  "Yan Liang",
+  "Yutong Li",
+  "Wenhao Du",
+  "Tinghe Zhang",
+  "Jiawen Liu",
+  "Hongmin Cai"
+ ],
+ "date": "2026-11-13",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev-style System-One encoder instantiated as DECIDER-4B (Mapika)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "other",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical",
+  "ranking"
+ ],
+ "domain": "science (single-cell genetic perturbation response prediction)",
+ "tasks_benchmarks": [
+  "Replogle/Nadig CRISPRi Perturb-seq HepG2",
+  "Jurkat",
+  "RPE1",
+  "K562 (three-class up/unchanged/down, target-held-out splits)",
+  "K562 disjoint cell-pool label-fidelity validation"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "5",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "S1Pert reaches Macro-F1 of 0.850, 0.698, 0.785 and 0.769 on HepG2, Jurkat, RPE1 and K562, 5.8–6.4 points above the strongest baseline (ALIGNED).",
+  "page": "9",
+  "quote": "of 0.850, 0.698, 0.785, and 0.769 and balanced accuracies"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_better",
+ "speed_cost_vs_accuracy": "faster_cheaper_same_or_better",
+ "key_claims": [
+  {
+   "claim": "S1Pert beats the strongest baseline by 5.8–6.4 Macro-F1 points across the four cell lines.",
+   "page": "9",
+   "quote": "line in Table II by 5.8–6.4 percentage points in Macro-"
+  },
+  {
+   "claim": "Removing the frozen Jev (decision-model) representations lowers K562 Macro-F1 from 0.769 to 0.739, the largest ablation drop.",
+   "page": "10",
+   "quote": "NO_Jev reduces Macro-F1 from 0.769 to 0.739 and minority"
+  },
+  {
+   "claim": "Shuffling the perturbation target at test time drops Macro-F1 to 0.703, so the model uses target identity.",
+   "page": "10",
+   "quote": "Macro-F1 falls by 6.630 percentage points to 0.703,"
+  },
+  {
+   "claim": "A historical-propensity baseline and ALIGNED reach high pooled Macro-F1 but near-chance within-gene polarity AUC, i.e. they recite gene-level tendencies.",
+   "page": "10",
+   "quote": "Macro-F1) and ALIGNED (0.715 Macro-F1) collapse onto"
+  },
+  {
+   "claim": "The equivalence-test labelling gives over 99.99% cross-pool concordance on mutually resolved pairs, versus 79.8% for naive DE labelling.",
+   "page": "11",
+   "quote": "S1Pert TOST achieves > 99.99% cross-pool concordance"
+  },
+  {
+   "claim": "Online inference takes 0.44 s and 0.35 s per 10,000 pairs, 2.6–5.2x faster than ALIGNED and 1,330–1,720x faster than the LLM-prompting baseline SUMMER.",
+   "page": "12",
+   "quote": "This online latency is 2.6 × –5.2× faster than ALIGNED"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Ground-truth transcriptional states are unobservable, so label fidelity is checked only indirectly via disjoint cell pools.",
+   "page": "10",
+   "quote": "truth transcriptional states are unobservable in real screens,"
+  },
+  {
+   "text": "Relative performance of baselines varies by dataset and method under the evaluated protocol.",
+   "page": "9",
+   "quote": "sification under the evaluated protocol, although the relative"
+  }
+ ],
+ "failure_modes_found": [
+  "baselines exploit gene-level historical response frequency (shortcut) instead of target-specific effects",
+  "naive DE labelling mislabels underpowered pairs as unchanged",
+  "weak minority (downregulated) class performance, high variance on Jurkat"
+ ],
+ "notes_for_review": "The decision model (DECIDER-4B, called Jev-style System-One encoder) is used only as a frozen feature extractor; hidden states are cached and a separately trained cross-attention decoder with two logit heads produces the decision, so this is not a direct test of the decision model's own readout. Evidence is five target-held-out splits per cell line with mean ± SD and no significance tests; several ablation differences (0.005–0.009 Macro-F1) lie within one SD. The decision model is compared against a generative-LLM prompting baseline (SUMMER, Qwen3-8B rationales) and a Qwen3-4B LoRA classifier, both of which it beats in accuracy and latency. Authors are academic, not affiliated with the model vendor; the paper is an arXiv preprint with code released."
+}

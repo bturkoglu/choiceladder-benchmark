@@ -1,0 +1,94 @@
+{
+ "key": "zenodo_24641063",
+ "title": "Reviewing After the Bot: How AI-First Pull-Request Feedback Suppresses Human Scrutiny Without Reducing Escaped Defects",
+ "authors": [],
+ "date": "2026-11-29",
+ "is_decision_model_study": false,
+ "doc_type": "audit_or_critique",
+ "decision_models": [],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [],
+ "domain": "software engineering / code review (AI pull-request review bots)",
+ "tasks_benchmarks": [
+  "AIDev",
+  "TypeSafe Jev (November 28, 2026 refresh)",
+  "CodeReviewBench",
+  "SZZ escaped-bug analysis",
+  "line-level git blame audits",
+  "static-security-analysis repository clones"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Among 6,004 human-reviewed AIDev pull requests, an AI bot reviewing first was associated with fewer first-human CHANGES_REQUESTED vetoes (4.67% vs. 14.03%, within-repo OR_MH = 0.24).",
+  "page": "abstract",
+  "quote": "AI-first bot arrival reduces first-human CHANGES_REQUESTED vetoes 3.00x (4.67% vs. 14.03%; within-repo OR_MH = 0.24, q = 1.34e-3; logistic OR = 0.41, q = 6.86e-4)"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Pull requests reviewed first by an AI bot did not show lower 30-day escaped-bug rates.",
+   "page": "abstract",
+   "quote": "PR-level 30-day escaped-bug rates show zero protective reduction (cold-file OR_MH = 1.03, p = 0.926)"
+  },
+  {
+   "claim": "A temporal placebo comparing human-first and bot-free pull requests found no suppression effect.",
+   "page": "abstract",
+   "quote": "a two-way temporal placebo (Human-First vs. Bot-Free across 100 shared repositories) confirms zero suppression (OR_MH = 1.31, p = 0.337)"
+  },
+  {
+   "claim": "Fewer human vetoes persisted even when the bot left only a summary and no fixes were made, which the author reads as evidence against benign defect absorption.",
+   "page": "abstract",
+   "quote": "summary-only bot reviews with zero inline comments and zero interim fix commits (N = 462) still show 4.33% human vetoes (OR_MH = 0.33, q = 4.22e-3)"
+  },
+  {
+   "claim": "A raw self-merge SZZ gap disappeared after accounting for a Simpson's paradox.",
+   "page": "abstract",
+   "quote": "a Double Simpson's paradox collapses raw +12.38 pp self-merge SZZ gaps to null (OR = 1.02, p = 0.779)"
+  },
+  {
+   "claim": "In the TypeSafe Jev deployment data, cost per pull request was reported and non-blocking advisory risk banners did not deter merges.",
+   "page": "abstract",
+   "quote": "wild TypeSafe Jev deployment (N = 10,147 PRs) shows 4.20x-10.09x compression at USD 0.0262/PR alongside 100%-powered non-deterrence of non-blocking advisory risk banners (98.47% vs. 97.73%, N = 263)"
+  },
+  {
+   "claim": "Five-fold cross-validation was used to compare risk models against heuristic composite risk indices.",
+   "page": "abstract",
+   "quote": "five-fold CV retires heuristic composite risk indices (AUC = 0.7957 vs. 0.7595, p = 0.0011)"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "reduced human reviewer scrutiny (fewer CHANGES_REQUESTED vetoes) after AI-first bot review",
+  "no reduction in escaped defects despite AI-first review",
+  "non-blocking advisory risk banners do not deter merges"
+ ],
+ "notes_for_review": "This is an observational single-author Zenodo dataset record on how AI code-review bots affect human review. It does not state that it builds, uses or evaluates a decision model; 'TypeSafe Jev' appears as a pull-request data source and a deployment, but the abstract does not say whether this is the Jev decision model or how it reads out decisions, so it is coded as not a decision-model study. The abstract is dense with statistics (Mantel-Haenszel ORs, q-values, TOST, SZZ), but 'compression' is undefined and no model-vs-model comparison is reported. It is not peer reviewed; evidence comes from the abstract only.",
+ "evidence_level": "abstract_only"
+}

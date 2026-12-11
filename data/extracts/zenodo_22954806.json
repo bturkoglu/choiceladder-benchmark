@@ -1,0 +1,123 @@
+{
+ "key": "zenodo_22954806",
+ "title": "Conflict or uncertainty? Reading the partial paraconsistency hierarchy of interval (T, I, N, U₁, …, Uₙ, F) tuples from language-model outputs",
+ "authors": [
+  "Florentin Smarandache",
+  "Maikel Leyva-Vázquez"
+ ],
+ "date": "unclear",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI, typesafe-ai/jev)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical"
+ ],
+ "domain": "general (uncertainty elicitation for neutrosophic / paraconsistent logic)",
+ "tasks_benchmarks": [
+  "10 constructed items: unambiguous truth, unambiguous falsehood, liar sentence, one item per uncertainty channel (aleatory, epistemic, ambiguity, vagueness, measurement), two items designed to stack two and three channels",
+  "Independent yes/no probes for T, F, I, N and one forced-choice probe for five uncertainty channels",
+  "Declared paraconsistency order (Order-0 to order d / ⊤) and cross-model agreement of declared order"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "8 repeats per probe for gpt-4o-mini and deepseek-chat (temperature 0.7); 5 calls per probe for Jev",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "yes",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "All three systems declared the liar sentence Order-0 (sup T + sup F = 2.00 for gpt-4o-mini, 1.12 for deepseek-chat, 1.01–1.04 for Jev), while sup T alone called it true for one system and false for the other two; declared order agreed across the two general-purpose models on 7 of 10 items, and on 5 of 10 when wording also varied.",
+  "page": "1",
+  "quote": "All three systems declared the liar paradox Order-0, while a scalar reading called it true for one system and false for the other two."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Read as a single probability of truth, the liar sentence was judged true by gpt-4o-mini and false by deepseek-chat and Jev, with no signal that the item is unusual.",
+   "page": "3",
+   "quote": "Taken as a probability of truth, sup T alone reports the liar sentence as true for gpt-4o-mini (1.00) and as false for deepseek-chat (0.12) and Jev (0.15)"
+  },
+  {
+   "claim": "Jev's Order-0 reading of the liar sentence is the weakest of the three, exceeding the threshold by at most 0.04.",
+   "page": "3",
+   "quote": "The Jev reading is the weakest of the three, since its margin over the threshold is at most 0.04"
+  },
+  {
+   "claim": "The 7-of-10 cross-model agreement under the final protocol is an upper bound, because the paraphrase control was not run on the final design.",
+   "page": "3",
+   "quote": "Because the paraphrase crossover was not repeated for the final design, 7 of 10 is an upper bound on its stability, not an estimate."
+  },
+  {
+   "claim": "Items built to reach order 2 or 3 did not reliably land there with any system; the order-3 item reached it with none.",
+   "page": "4",
+   "quote": "Landing an item on a chosen intermediate order is therefore not something these instruments do reliably"
+  },
+  {
+   "claim": "For the two general-purpose models the indeterminacy probe partly measured truth rather than answerability (correlation 0.69 with sup T); Jev, whose I question was worded about the claim, did not show this on the two unambiguous items.",
+   "page": "4",
+   "quote": "the share of “Yes” answers to the answerability question correlates 0.69 with sup T"
+  },
+  {
+   "claim": "Jev's calibrated outputs varied from call to call, so a single call per letter was replaced by the mean of five calls.",
+   "page": "2",
+   "quote": "A single Jev call per letter (pilot 4) was superseded after a repeat check showed that its calibrated outputs vary from call to call."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Ten constructed items and three systems; the final design lacked the paraphrase crossover and Jev had no second auditor, so no frequency estimates are supported.",
+   "page": "4",
+   "quote": "The sample is ten constructed items and three systems, the final design was not run with the paraphrase crossover, and Jev was not audited by a second system"
+  },
+  {
+   "text": "Declared order describes system output under one protocol, not model beliefs.",
+   "page": "1",
+   "quote": "The declared order reported here is therefore a property of a system’s output under one disclosed protocol, not of the claim and not of the model’s beliefs."
+  },
+  {
+   "text": "Order 1 on near-determinate items can come from noise in a single middle probe; a threshold margin or noise model is needed.",
+   "page": "4",
+   "quote": "a threshold margin or a noise model for the middle probes is needed before order 1 is read as a finding"
+  }
+ ],
+ "failure_modes_found": [
+  "wording sensitivity (cross-model order agreement 7/10 without paraphrase, 5/10 with paraphrase in earlier design)",
+  "probe answered as the embedded question (indeterminacy probe tracks truth, r = 0.69 with sup T for general-purpose models)",
+  "near-threshold noise: unambiguous facts pushed to order 1 by a small reading on one probe",
+  "call-to-call variability of Jev's calibrated probabilities",
+  "small margin for Jev on the liar-sentence Order-0 reading (at most 0.04)",
+  "designed intermediate orders not reached by any system",
+  "scoring-direction error in analysis scripts (sup I), found and corrected by the authors"
+ ],
+ "notes_for_review": "Jev is used off the shelf as one of three systems in a small feasibility check (10 constructed items) that elicits neutrosophic T/I/N/F components; there is no ground truth and no accuracy, calibration or latency comparison, so it says little about decision-model performance. Jev was queried with differently worded I questions than the general-purpose models, so its apparent immunity to the I-probe confound is not a like-for-like comparison, and its 'calibrated' outputs varied between calls. The journal issue is Vol. 2, No. 1 (2027) with no exact date given; co-author Leyva-Vázquez is the journal's Editor-in-Chief (recused) and also authored the cited Jev case study [11]. Raw responses and scripts are released; total API cost US$0.061 for the general-purpose models only."
+}

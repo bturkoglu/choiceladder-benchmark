@@ -1,0 +1,125 @@
+{
+ "key": "zenodo_22846575",
+ "title": "De la IA oráculo a la IA instrumentada: Proposiciones auditables, incertidumbre y decisión institucional: un piloto reproducible con Jev, Kev y metadatos de la Corte Suprema argentina",
+ "authors": [
+  "Ignacio Adrián Lerer"
+ ],
+ "date": "2026-09-19",
+ "is_decision_model_study": true,
+ "doc_type": "audit_or_critique",
+ "decision_models": [
+  {
+   "name": "Jev (TypeSafe AI)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev 0.5B (open reconstruction inspired by Jev, Palmer 2026)",
+   "access": "open_weights",
+   "params": "0.5B",
+   "base_model": "Qwen2.5-0.5B"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "legal",
+ "tasks_benchmarks": [
+  "Legal-area classification of 30 Argentine Supreme Court (CSJN) public metadata records (5 options: Laboral, Civil-Comercial, Previsional, Competencia, Salud)",
+  "Literal identification of procedural vehicle on the same 30 records (queja, recurso directo, salto de instancia, otro)",
+  "Option-order sensitivity of the area question under six deterministic permutations"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On 30 CSJN records, deterministic rules scored 96.7% (area) and 100% (procedural vehicle), Kev 0.5B 20% and 80%, and Jev 60% and 96.7%.",
+  "page": "1",
+  "quote": "Las reglas obtuvieron 96,7% y 100%; Kev, 20% y 80%; Jev, 60% y 96,7%."
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Jev's high confidence did not guarantee correctness on the area task: at confidence >= 0.90 it was right in 12 of 16 cases, with errors at confidence 0.99 and 1.00.",
+   "page": "3",
+   "quote": "Con confianza Jev igual o superior a 0,90, el área tuvo 12 aciertos sobre 16 casos. Hubo errores con confianza 0,99 y 1,00."
+  },
+  {
+   "claim": "The same confidence threshold behaved differently across questions: all 28 procedural-vehicle cases retained at 0.90 were correct.",
+   "page": "3",
+   "quote": "En vehículo procesal, los 28 casos retenidos por ese umbral fueron correctos. El mismo umbral produjo, por tanto, significados prácticos distintos según la pregunta."
+  },
+  {
+   "claim": "Kev collapsed mostly to a single class on the area task.",
+   "page": "3",
+   "quote": "Kev colapsó principalmente hacia Civil-Comercial."
+  },
+  {
+   "claim": "A typed output space does not make the model correct or calibrated; it can respect the type, pick the wrong option and assign it high probability.",
+   "page": "2",
+   "quote": "Un modelo puede respetar perfectamente el tipo y elegir la opción equivocada. También puede asignar alta probabilidad a un error."
+  },
+  {
+   "claim": "Jev API cost for the pilot was about USD 0.0042, excluding human design, labelling, review and audit work.",
+   "page": "3",
+   "quote": "el costo estimado total fue aproximadamente USD 0,0042. Este costo no incluye el trabajo humano de diseño, etiquetado, revisión y auditoría."
+  },
+  {
+   "claim": "Simple rules can outperform specialised decision models when the task already admits a deterministic description.",
+   "page": "4",
+   "quote": "Muestra también que reglas simples pueden superar a modelos especializados cuando la tarea ya admite una descripción determinística."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Small, non-random sample; area labels come from the official interface rather than independent adjudication.",
+   "page": "4",
+   "quote": "La muestra es pequeña y no aleatoria. Las etiquetas de área provienen de la interfaz oficial, no de una adjudicación independiente."
+  },
+  {
+   "text": "The pilot compares whole systems and does not causally isolate architecture, training or prompt.",
+   "page": "4",
+   "quote": "El piloto compara sistemas completos, no aísla causalmente arquitectura, entrenamiento o prompt."
+  },
+  {
+   "text": "Official PDFs returned HTTP 403 and were not circumvented, so the modern sample is metadata-only.",
+   "page": "2",
+   "quote": "La descarga automatizada de los PDF oficiales respondió HTTP 403. El control no fue eludido y la muestra moderna quedó limitada a metadatos."
+  }
+ ],
+ "failure_modes_found": [
+  "overconfident errors (wrong answers at confidence 0.99 and 1.00)",
+  "class collapse (Kev predicts mostly Civil-Comercial)",
+  "option-order sensitivity (area argmax changed in 2 of 30 cases under six permutations for both models)",
+  "confidence threshold meaning varies by question (miscalibration is task-dependent)",
+  "underperforms a simple deterministic regex/pattern baseline on literal-metadata tasks"
+ ],
+ "notes_for_review": "Small independent pilot (n=30, Spanish legal metadata, single run) comparing Jev via API and the open Kev 0.5B reconstruction against hand-written rules; rules win on both tasks and Jev is far behind on legal-area classification. The evidence is weak in size and has no statistics or ECE, but it is one of the few non-vendor tests with a permutation check and a confidence-threshold analysis, and it shows confident errors. Tasks are close to string matching on case titles, which favours rules; one initial Jev query was not logged. A section linking the work to the author's own EPT/EGT theories is speculative and outside the decision-model evidence."
+}

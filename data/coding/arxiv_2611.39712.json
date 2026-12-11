@@ -1,0 +1,37 @@
+{
+ "key": "arxiv_2611.39712",
+ "domain_cat": "general_benchmark",
+ "use_pattern": [
+  "standalone_classifier",
+  "cascade_escalation"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "finetuned_encoder_or_classifier",
+ "failure_cats": [
+  "label_or_definition_sensitivity",
+  "prompt_injection_hijack",
+  "version_drift_reproducibility",
+  "input_length_or_context",
+  "option_order_or_wording",
+  "other"
+ ],
+ "benchmarks": [
+  "Banking77",
+  "CLINC150",
+  "MASSIVE",
+  "CFPB Consumer Complaints",
+  "LEDGAR",
+  "ToxicChat",
+  "MetaTool",
+  "When2Call",
+  "BFCL v3",
+  "FOMC",
+  "UNFAIR-ToS",
+  "Financial PhraseBank",
+  "PubMedQA",
+  "BoolQ",
+  "Enron"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": "other"
+}

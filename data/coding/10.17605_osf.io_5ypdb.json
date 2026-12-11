@@ -1,0 +1,15 @@
+{
+ "key": "10.17605_osf.io_5ypdb",
+ "domain_cat": "other",
+ "use_pattern": [
+  "judge_evaluator"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "rules_or_majority",
+ "failure_cats": [],
+ "benchmarks": [
+  "Meta-World"
+ ],
+ "access_main": "open_weights",
+ "mixed_type": null
+}

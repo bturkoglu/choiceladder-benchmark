@@ -1,0 +1,92 @@
+{
+ "key": "zenodo_23118991",
+ "title": "DriveJev: Real-Time Driving Behaviour Selection with a Vision-Language Decision Model",
+ "authors": [],
+ "date": "2026-10-03",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "new_model",
+ "decision_models": [
+  {
+   "name": "DriveJev 1.0",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "autonomous driving (vision-language behaviour selection)",
+ "tasks_benchmarks": [
+  "JevPilot closed-loop driving (town, city, interstate)",
+  "held-out interaction episodes (35)",
+  "held-out base episodes (28)",
+  "scripted hazard scenarios (242)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On held-out closed-loop tests DriveJev 1.0 reaches the destination without collision or violation in 28 of 35 interaction episodes and 25 of 28 base episodes.",
+  "page": "abstract",
+  "quote": "On held-out closed-loop tests DriveJev 1.0 reaches the destination with no collision and no violation in 28 of 35 interaction episodes and 25 of 28 base episodes"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "DriveJev scores a fixed set of driving behaviours and returns a probability for each in one forward pass.",
+   "page": "abstract",
+   "quote": "scores the behaviours the car can carry out at that instant (cruise, stop at the line, hold, start, turn, yield, brake) and returns a probability for each in one forward pass"
+  },
+  {
+   "claim": "Each decision uses three camera frames plus a short text description of the situation.",
+   "page": "abstract",
+   "quote": "At every decision it looks at three camera frames and a short description of the situation"
+  },
+  {
+   "claim": "The model only selects a behaviour; a separate local executor produces steering and speed.",
+   "page": "abstract",
+   "quote": "A local executor turns the chosen behaviour into steering and speed."
+  },
+  {
+   "claim": "The model is evaluated closed loop in the JevPilot simulator across town, city and interstate settings with traffic and scripted interactions.",
+   "page": "abstract",
+   "quote": "DriveJev drives closed loop in the JevPilot town, city and interstate with traffic, pedestrians, traffic lights, stop signs and scripted multi-agent interactions."
+  },
+  {
+   "claim": "DriveJev meets 241 of 242 scripted hazards without contact and decides in 111 ms on one GPU.",
+   "page": "abstract",
+   "quote": "meets 241 of 242 scripted hazards without contact and makes a decision in 111 ms on one GPU"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "Software archive (Zenodo) for a vision-language decision model that picks one of seven driving behaviours via a decision head, with a separate executor for control; weights are on Hugging Face (benmagnifico/DriveJev-4B, tag v1.0). Evidence is simulation-only (JevPilot) and the abstract reports no baselines, no repeated runs and no confidence intervals, so the 28/35, 25/28 and 241/242 figures cannot be judged against alternatives. Latency (111 ms on one GPU) is reported but without a comparison point. Authors, parameter count and base model are not stated in the abstract; the repository name contains '4B' but this is not confirmed as the parameter count."
+}

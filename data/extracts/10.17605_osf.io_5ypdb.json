@@ -1,0 +1,79 @@
+{
+ "key": "10.17605_osf.io_5ypdb",
+ "title": "A calibrated decision model as a zero-shot selector of LLM-written reward functions",
+ "authors": [],
+ "date": "2026-10-08",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Cloudflare Clef",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "reinforcement learning reward design (LLM-written reward functions, robotics simulation)",
+ "tasks_benchmarks": [
+  "Meta-World (SAC policy success as outcome)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is an OSF study registration that asks whether Cloudflare Clef can predict, before RL training, which LLM-written reward functions will train a successful SAC policy on Meta-World.",
+  "page": "abstract",
+  "quote": "can a calibrated decision model (Cloudflare Clef) predict which reward functions will train a successful SAC policy on Meta-World, before any RL training?"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The decision model receives only the task description and a comment-stripped LLM-written reward function as input.",
+   "page": "abstract",
+   "quote": "Given only the task description and a comment-stripped LLM-written reward function"
+  },
+  {
+   "claim": "The planned outcome is whether the reward function trains a successful SAC policy on Meta-World, predicted before any RL training.",
+   "page": "abstract",
+   "quote": "predict which reward functions will train a successful SAC policy on Meta-World, before any RL training?"
+  },
+  {
+   "claim": "The study plans to compare the decision model against existing training-free checks.",
+   "page": "abstract",
+   "quote": "Does it do better than existing training-free checks?"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a preregistration (OSF study registration) with research questions only; no results, sample sizes, metrics or baselines beyond 'existing training-free checks' are stated. The new element is using a decision model as a zero-shot, pre-training filter for LLM-generated reward code. Access type, size and readout of Cloudflare Clef are not given in the text. Check later for a results paper before citing any outcome."
+}

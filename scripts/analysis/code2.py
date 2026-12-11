@@ -1,7 +1,7 @@
 """Second-pass categorical coding of extracts in batches with a tool-less Opus worker. Output: analysis/code2/<key>.json"""
 import json,glob,os,re,subprocess,sys,concurrent.futures as cf
 H=os.path.dirname(os.path.abspath(__file__)); L=os.path.join(H,"..","lit"); O=os.path.join(H,"code2"); os.makedirs(O,exist_ok=True)
-dd=json.load(open(f"{H}/dedup.json")); drop={k for g in dd["groups"] for k in g["others"]}|set(dd["artifacts_only"])
+dd=json.load(open(f"{H}/dedup.json")); drop={k for g in dd["groups"] for k in g["others"]}|set(dd["artifacts_only"])|set(dd.get("prior_syntheses",[]))
 R=[json.load(open(f)) for f in sorted(glob.glob(f"{L}/extract/*.json"))]
 R=[r for r in R if r.get("is_decision_model_study") is True and r["key"] not in drop and not os.path.exists(f"{O}/{r['key']}.json")]
 F=["key","title","authors","doc_type","decision_models","readout","construction","domain","tasks_benchmarks","baselines","headline_result","outcome_vs_strongest_baseline","speed_cost_vs_accuracy","failure_modes_found","notes_for_review"]

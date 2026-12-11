@@ -1,0 +1,97 @@
+{
+ "key": "zenodo_23328988",
+ "title": "Metrología y transferencia del campo confidence en modelos de decisión de pesos abiertos tipo Jev",
+ "authors": [],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "Laya",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Kev",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "other open-weight Jev-type models (\"pares\")",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [],
+ "domain": "general",
+ "tasks_benchmarks": [
+  "dataset of 65,185 raw confidence-field measurements (per-row hash)",
+  "threshold transfer matrix between confidence definitions"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The deposit provides a measurement instrument, the jev-conf-metrics library, and a dataset of 65,185 raw measurements of the confidence field with a per-row hash; no performance numbers are reported.",
+  "page": "abstract",
+  "quote": "el dataset de 65.185 mediciones crudas con hash por fila"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The work offers a measurement instrument and a threshold transfer matrix between incompatible definitions of the confidence field.",
+   "page": "abstract",
+   "quote": "Instrumento de medición y matriz de transferencia de umbrales entre las definiciones incompatibles del campo confidence"
+  },
+  {
+   "claim": "The scope is the open-source ecosystem of Jev-type decision models, including Laya and Kev.",
+   "page": "abstract",
+   "quote": "el ecosistema open-source de modelos de decisión tipo Jev (Laya, Kev y pares)"
+  },
+  {
+   "claim": "The deposit includes a formal specification of the confidence definitions and a library called jev-conf-metrics.",
+   "page": "abstract",
+   "quote": "Incluye la especificación formal de las definiciones, la librería jev-conf-metrics"
+  },
+  {
+   "claim": "The transfer matrix can be regenerated with a single command.",
+   "page": "abstract",
+   "quote": "la matriz de transferencia regenerable con un comando"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [
+  "incompatible definitions of the confidence field across open-weight Jev-type decision models"
+ ],
+ "notes_for_review": "Zenodo software/data deposit, read from the abstract only; authors are not listed in the record. It addresses a practical problem for the survey: Jev-type open-weight models (Laya, Kev and others) define their confidence output differently, so thresholds do not transfer directly between them. No accuracy, calibration or comparison results are given in the abstract, and the work is not peer reviewed; the 65,185-measurement dataset and library are released.",
+ "evidence_level": "abstract_only"
+}

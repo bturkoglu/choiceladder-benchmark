@@ -1,0 +1,106 @@
+{
+ "key": "10.64898_2026.09.24.26363906",
+ "title": "Extracting smoking history from clinical notes for lung cancer screening decision support: comparing a structured-judgment model with general-purpose large language models",
+ "authors": [],
+ "date": "2026-09-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev 1.13",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "categorical",
+  "multi_question"
+ ],
+ "domain": "clinical",
+ "tasks_benchmarks": [
+  "own synthetic benchmark of 3,000 outpatient notes (template, LLM-written messy, messy with complex arithmetic)",
+  "smoking status, pack-years and quit date extraction",
+  "USPSTF 2021 and ACS 2023 lung cancer screening eligibility derived in code"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "Jev reached 99.1%, 99.9% and 94.4% correct eligibility decisions across the three note conditions, against 97.8-100.0% for the four general-purpose LLMs, with its weakest result on the complex-arithmetic notes.",
+  "page": "abstract",
+  "quote": "Jev made the correct eligibility decision for 99.1%, 99.9%, and 94.4% of notes in the three conditions, compared with 97.8%, 98.4%, and 98.1% for Haiku, 100.0%, 99.6%, and 99.8% for Sonnet,"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "faster_cheaper_but_less_accurate",
+ "key_claims": [
+  {
+   "claim": "On the complex-arithmetic notes Jev produced the most false positive and false negative screening flags of any system.",
+   "page": "abstract",
+   "quote": "In the complex condition, Jev produced 27 false positive and 14 false negative screening flags per 1,000 notes, the most of any system."
+  },
+  {
+   "claim": "Jev was cheaper than Sol, Haiku and Sonnet, but GPT-6 Luna was cheaper than Jev.",
+   "page": "abstract",
+   "quote": "Luna cost $0.12 to $0.21 per 1,000 notes and Jev $0.61 to $0.64, compared with $2.44 to $4.22 for Sol, $3.37 to $4.43 for Haiku, and $3.76 to $6.61 for Sonnet."
+  },
+  {
+   "claim": "Jev had the lowest per-note latency of all systems.",
+   "page": "abstract",
+   "quote": "Jev was the fastest system (median 0.45 to 1.21 seconds per note, compared with 1.71 to 3.50 seconds for the others)."
+  },
+  {
+   "claim": "Luna was both cheaper than Jev and more accurate on the complex notes, at higher latency.",
+   "page": "abstract",
+   "quote": "the newest cost-efficient LLM, Luna, was less expensive and more accurate on the complex notes, though its latency was higher."
+  },
+  {
+   "claim": "The authors built a synthetic benchmark with programmatically generated ground truth in three conditions.",
+   "page": "abstract",
+   "quote": "Ground truth reference labels were programmatically generated before each note was created."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Results may date quickly because model accuracy, latency and cost change with new releases.",
+   "page": "abstract",
+   "quote": "Accuracy, latency, and cost are all moving quickly as new models are released."
+  },
+  {
+   "text": "Continuous re-benchmarking is needed because prices and capabilities change.",
+   "page": "abstract",
+   "quote": "Prices and capabilities are changing rapidly, so continuous benchmarking and system updates are essential."
+  }
+ ],
+ "failure_modes_found": [
+  "more false positive and false negative eligibility flags on notes requiring complex arithmetic for pack-years and quit dates"
+ ],
+ "notes_for_review": "Head-to-head comparison of one decision model (Jev 1.13) against four generative LLMs on a fresh synthetic clinical-extraction benchmark, with eligibility computed in code from a shared schema. Jev was fastest and cheaper than three of four LLMs, but the cheapest system was a generative LLM (Luna), and Jev was least accurate on the hardest condition (94.4% vs 98.1-99.8%). Evidence is abstract-only, single preprint, synthetic notes only, no reported runs, confidence intervals or statistical tests; author affiliations are not given.",
+ "evidence_level": "abstract_only"
+}

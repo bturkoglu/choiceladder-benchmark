@@ -1,0 +1,83 @@
+{
+ "key": "zenodo_24517231",
+ "title": "Evidence for Checking Power-System Interconnection Requests Before Power Flow: Deterministic Parsing With and Without Language Model Review",
+ "authors": [],
+ "date": "2026-11-24",
+ "is_decision_model_study": true,
+ "doc_type": "data_or_tool",
+ "decision_models": [
+  {
+   "name": "own model (language model with trained adapter weights)",
+   "access": "own",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "finetune_or_lora",
+ "decision_type": [],
+ "domain": "power-system engineering (interconnection request checking before power-flow analysis)",
+ "tasks_benchmarks": [
+  "48-project comparison on synthetic power-system interconnection requests (own data)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "yes",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The record reports no result numbers; it states that a 48-project comparison was run against AI-generated reference decisions without independent human engineering adjudication.",
+  "page": "abstract",
+  "quote": "The 48-project comparison used AI reference decisions without independent human engineering adjudication."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The study compares deterministic parsing of power-system interconnection requests with and without language model review, as a check before power-flow analysis.",
+   "page": "abstract",
+   "quote": "Supplementary evidence for the study of deterministic parsing and language model review of power-system interconnection requests before power-flow analysis."
+  },
+  {
+   "claim": "The archive releases synthetic requests, reference decisions, model settings, retained model responses, scoring code and trained adapter weights.",
+   "page": "abstract",
+   "quote": "The archive contains synthetic requests, reference decisions, model settings, retained responses, scoring code, and trained adapter weights."
+  },
+  {
+   "claim": "The comparison covered 48 projects and was scored against AI-generated reference decisions.",
+   "page": "abstract",
+   "quote": "The 48-project comparison used AI reference decisions without independent human engineering adjudication."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Reference decisions were produced by AI and were not adjudicated independently by human engineers.",
+   "page": "abstract",
+   "quote": "The 48-project comparison used AI reference decisions without independent human engineering adjudication."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo dataset record supporting a separate study; the description gives no results, no model names, no authors and no metrics. It does state that adapter weights were trained and released, so a fine-tuned language model was used as a reviewer on top of a deterministic parser, but whether it outputs a structured decision or free text is not stated. The ground truth is AI-generated rather than human-adjudicated, and the requests are synthetic (48 projects), so any accuracy claim from the linked study would rest on weak labels. Classification as a decision-model study is tentative and should be checked against the main paper if it can be found.",
+ "evidence_level": "abstract_only"
+}

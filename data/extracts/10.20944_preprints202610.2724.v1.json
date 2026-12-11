@@ -1,0 +1,98 @@
+{
+ "key": "10.20944_preprints202610.2724.v1",
+ "title": "StanceJEV: Typed Probabilistic Stance Detection with Consistency-Verified Decisions",
+ "authors": [],
+ "date": "2026-10-28",
+ "evidence_level": "abstract_only",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "Jev (via Jev/DecisionSOP contract)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "stance detection (social monitoring, agent tooling)",
+ "tasks_benchmarks": [
+  "SemEval-2016 Task A (n=1,249)",
+  "VAST zero-shot (n=1,460)"
+ ],
+ "baselines": {
+  "generative_llm": "unclear",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "unclear",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "StanceJEV reaches F_AVG=0.785 at Q_AVG=2.0 with 100% schema-valid labels on SemEval-2016 Task A, and F_macro3=0.833 on VAST zero-shot.",
+  "page": "abstract",
+  "quote": "On SemEval-2016 Task A (n=1,249) it reaches F_AVG=0.785 at Q_AVG=2.0 with 100% schema-valid typed labels"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Existing LLM and small-large collaborative stance pipelines leave the final decision interface free-form although stance labels form a closed set.",
+   "page": "abstract",
+   "quote": "leave the terminal decision interface free-form even though stance labels already form a closed action set"
+  },
+  {
+   "claim": "The system produces schema-valid labels by construction.",
+   "page": "abstract",
+   "quote": "The resulting system, StanceJEV, yields schema-valid labels by construction."
+  },
+  {
+   "claim": "On VAST zero-shot the same configuration reaches a three-class macro F of 0.833.",
+   "page": "abstract",
+   "quote": "on VAST zero-shot (n=1,460) it reaches F_macro3=0.833 under the same configuration"
+  },
+  {
+   "claim": "Accuracy increases monotonically with the typed peak probability.",
+   "page": "abstract",
+   "quote": "accuracy rises monotonically across max-p bins"
+  },
+  {
+   "claim": "The authors argue that stance monitoring needs a typed terminal decision contract, not only free-form accuracy.",
+   "page": "abstract",
+   "quote": "evaluating only free-form accuracy leaves the decision interface unsolved: stance monitoring needs a typed terminal contract"
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The consistency score kappa is not a calibrated correctness proxy under a single-round budget.",
+   "page": "abstract",
+   "quote": "the consistency score κ characterizes agreement between batch likelihoods and the verifier rather than serving as a calibrated correctness proxy under a single-round budget"
+  }
+ ],
+ "failure_modes_found": [
+  "consistency score kappa not usable as a calibrated correctness proxy under a single-round budget"
+ ],
+ "notes_for_review": "Wraps a zero-shot stance pipeline (CoVer-style context reconstruction, batch reasoning, consistency gate) around a Jev/DecisionSOP typed output contract returning p(y). The abstract reports absolute scores on two public benchmarks but no baseline numbers, run counts, or calibration metrics, so the gain over existing methods cannot be judged from the abstract. The '100% schema-valid' result follows from the typed interface by design and is not by itself an accuracy result. Authors and any vendor affiliation are not given in the record; preprint, not peer-reviewed."
+}

@@ -1,0 +1,117 @@
+{
+ "key": "zenodo_24058964",
+ "title": "BMMS White Paper v0.4. Scientific and Technical Review Edition: An evidence-first research and engineering framework for semantic NLP, hybrid retrieval and maritime decision support",
+ "authors": [],
+ "date": "2026-11-08",
+ "is_decision_model_study": false,
+ "doc_type": "position",
+ "decision_models": [
+  {
+   "name": "Jev/JEV (Jeval evaluator; proposed only, not implemented)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "ranking"
+ ],
+ "domain": "maritime engineering decision support / evidence retrieval",
+ "tasks_benchmarks": [
+  "TASK-010 historical retrieval benchmark (private; 8 source versions, 83 passages, 20 paired questions; LEXICAL vs SEMANTIC vs HYBRID)",
+  "Pilot-12 / BENCH-100 v0.2.1 synthetic calibration (repository-reported)",
+  "SEM-RET-002 planned preregistration (96 question slots, 64 dev / 32 holdout; draft, not sealed)"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "In the only reported experiment (retrieval, not a decision model), HYBRID retrieval gained 0.018 nDCG@10 over LEXICAL (0.490 vs 0.472) but was not promoted because of two catastrophic regressions; Jev is only proposed for future evaluation.",
+  "page": "4",
+  "quote": "HYBRID gained 0.018432 absolute nDCG@10 while Hit@3 stayed unchanged. Two catastrophic retrieval regressions failed the sealed zero-catastrophe rule, so HYBRID remained experimental."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "No Jev/JEV module exists in the system; Jev is named only as a candidate for a bounded decision-model/evaluation role in future research.",
+   "page": "2",
+   "quote": "the current repository does not define a JEV module. This paper uses Jev/JEV for the bounded decision-model/evaluation role in the research direction"
+  },
+  {
+   "claim": "Vendor documentation is used only to justify the candidate role; no vendor benchmark is accepted as performance evidence.",
+   "page": "2",
+   "quote": "Product documentation [7,8] supports the candidate role only; no vendor benchmark is used as BMMS performance evidence."
+  },
+  {
+   "claim": "The proposed Jev role is a bounded binary/rerank judgment over a fixed retrieved candidate pool, compared against independent human labels.",
+   "page": "5",
+   "quote": "Evaluate Jev/JEV on a fixed candidate pool produced by the retriever. It may answer bounded questions such as whether a passage is sufficient for a requirement or whether a candidate should remain in the evidence set."
+  },
+  {
+   "claim": "The planned R3 evaluation compares Jev against no reranking and a conventional reranker, with human-label disagreement, false rejection, Brier score and calibration.",
+   "page": "5",
+   "quote": "R3 should compare the same recorded candidate pool with no reranking, an approved conventional reranker and the bounded Jev/JEV candidate. Evaluate disagreement with human labels, false rejection of required evidence, Brier score and calibration if probabilities are returned."
+  },
+  {
+   "claim": "In the historical retrieval run, semantic-only retrieval with all-MiniLM-L6-v2 scored well below the lexical baseline on all three metrics.",
+   "page": "4",
+   "quote": "LEXICAL 0.471844 0.600000 0.382222 SEMANTIC 0.308531 0.300000 0.215000"
+  },
+  {
+   "claim": "The earlier Pilot-12 synthetic assurance benchmark was too easy for frontier models, so harder multi-node cases are planned.",
+   "page": "5",
+   "quote": "Pilot-12 is useful as architecture calibration but the repository records that it was too easy for frontier models."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The historical retrieval run is small, private, uses one fixed model, and was not re-executed for this review.",
+   "page": "6",
+   "quote": "Its small private question set, fixed model and truncation exposure limit generalization; private raw inputs were not independently re-executed for this review."
+  },
+  {
+   "text": "61% of passages were exposed to input truncation; the causal role in regressions is not established.",
+   "page": "4",
+   "quote": "The candidate limit exposed 51 of 83 passages (61.45%) to truncation. This is a measured limitation, not proof that truncation caused the observed regressions."
+  },
+  {
+   "text": "Jev/JEV is not implemented; it remains a research candidate pending product, legal, privacy and reproducibility review.",
+   "page": "6",
+   "quote": "Jev/JEV and Nimble are not current BMMS modules; they are bounded research candidates requiring product, legal, privacy and reproducibility review."
+  }
+ ],
+ "failure_modes_found": [
+  "catastrophic retrieval regressions under hybrid fusion (2 of 20 questions; 6 regressed overall)",
+  "semantic-only retrieval underperformed lexical baseline",
+  "input truncation exposure (51 of 83 passages)",
+  "benchmark ceiling: Pilot-12 too easy for frontier models"
+ ],
+ "notes_for_review": "A self-published maritime engineering white paper (no named authors, not peer reviewed) that names Jev/JEV as a proposed bounded decision/reranking component but neither implements nor evaluates it. The only empirical content is a private 20-question retrieval comparison of lexical, embedding and hybrid search, with descriptive scores, no CI and no released data. Its value for the survey is as a practitioner position on how a decision model should be bounded (fixed candidate pool, human gold labels, Brier/calibration, no vendor self-evaluation), not as evidence of decision-model performance. The historical run used a sealed promotion rule, but the formal preregistration for the next study is still an unsealed draft."
+}

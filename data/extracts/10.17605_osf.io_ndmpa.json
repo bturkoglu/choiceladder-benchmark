@@ -1,0 +1,85 @@
+{
+ "key": "10.17605_osf.io_ndmpa",
+ "title": "Decision models as zero-shot rewards for robot reinforcement learning (offline gate and RL stage)",
+ "authors": [],
+ "date": "2026-10-08",
+ "is_decision_model_study": true,
+ "doc_type": "application",
+ "decision_models": [
+  {
+   "name": "unnamed calibrated single-pass decision model (not identified)",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "unclear",
+ "decision_type": [
+  "unclear"
+ ],
+ "domain": "robotics / reinforcement-learning reward modelling",
+ "tasks_benchmarks": [
+  "Meta-World (rendered frames)",
+  "SAC (Soft Actor-Critic) training with the decision model as zero-shot reward"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "unclear",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "yes",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "No results are reported; this is a study registration that asks whether a calibrated single-pass decision model can serve as a zero-shot reward for SAC on Meta-World.",
+  "page": "abstract",
+  "quote": "Can a calibrated, single-pass decision model, asked typed questions about rendered Meta-World frames, act as a zero-shot reward for SAC?"
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The registered study tests a calibrated single-pass decision model, queried with typed questions about rendered Meta-World frames, as a zero-shot reward for SAC.",
+   "page": "abstract",
+   "quote": "Can a calibrated, single-pass decision model, asked typed questions about rendered Meta-World frames, act as a zero-shot reward for SAC?"
+  },
+  {
+   "claim": "One planned comparison is RL training with the decision-model reward against the expert reward.",
+   "page": "abstract",
+   "quote": "Does it train about as well as the expert reward?"
+  },
+  {
+   "claim": "A second planned comparison is the calibrated decision head against a generative P(\"yes\") readout from the same backbone.",
+   "page": "abstract",
+   "quote": "Does its calibrated decision head beat a generative P(\"yes\") from the same backbone?"
+  },
+  {
+   "claim": "A third planned comparison is variability of the decision-model reward across instances against variability of LLM-written reward code across campaigns.",
+   "page": "abstract",
+   "quote": "Is it less variable across instances than LLM-written reward code is across campaigns?"
+  }
+ ],
+ "limitations_stated": [],
+ "failure_modes_found": [],
+ "notes_for_review": "This is an OSF study registration (offline gate and RL stage) with research questions only and no results, so it cannot support any performance claim. Its design is relevant because it isolates the readout effect (decision head vs generative P(\"yes\") on the same backbone) and compares against an expert reward and LLM-written reward code. The decision model, backbone, authors, number of seeds and evaluation metrics are not stated in the abstract. Treat as a preregistered protocol to cite as ongoing work; check later for a results report.",
+ "evidence_level": "abstract_only"
+}

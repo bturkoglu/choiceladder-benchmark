@@ -1,0 +1,184 @@
+{
+ "key": "zenodo_23411129",
+ "title": "Local Jev-like Decision Checkpoints and Hosted Jev: Retrieval accuracy, context acceptance, latency, throughput, and memory on a frozen synthetic corpus",
+ "authors": [
+  "Kristiyan Stoyanov"
+ ],
+ "date": "2026-10-16",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "Laya (convaiinnovations/laya)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya Typed (convaiinnovations/laya-typed-decisions)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Laya Multilingual (convaiinnovations/laya-multilingual)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Jeff 0.8B (jeff-legacy/Jeff-Qwen3.5-0.8B)",
+   "access": "open_weights",
+   "params": "0.8B (checkpoint label)",
+   "base_model": "Qwen3.5-0.8B (per repository name)"
+  },
+  {
+   "name": "Jeff 2B (jeff-legacy/Jeff-Qwen3.5-2B)",
+   "access": "open_weights",
+   "params": "2B (checkpoint label)",
+   "base_model": "Qwen3.5-2B (per repository name)"
+  },
+  {
+   "name": "NeoHorse 4B (TokenRhythm/NeoHorse-Jev-4B)",
+   "access": "open_weights",
+   "params": "4B (checkpoint label)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Flash (Cloudflare/clef-flash)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "PPLX 27B (perplexity-ai/pplx-decider-v1.1-27b)",
+   "access": "open_weights",
+   "params": "27B (checkpoint label)",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef (Cloudflare/clef)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Clef Omni (Cloudflare/clef-omni)",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  },
+  {
+   "name": "Hosted Jev (typesafe-ai/jev via Vercel AI Gateway, unversioned alias)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "general (synthetic exact-key evidence retrieval with missing-evidence controls)",
+ "tasks_benchmarks": [
+  "Frozen synthetic English one-hop exact-key lookup, 288 cases at 256-131,072 state characters, incl. absent-key NO MATCH controls",
+  "Two-hop linked lookup, 48 cases at 1,024/16,384/65,536 characters",
+  "Shared short subset of 112 cases accepted by all systems",
+  "Context-capacity boundary probes",
+  "Repeated-input latency/throughput microbenchmark",
+  "Local memory and load-time measurements"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "On the 224 cases accepted by both, PPLX 27B and hosted Jev each scored 224/224; hosted Jev answered 301 of 304 accepted cases correctly overall.",
+  "page": "1",
+  "quote": "On the 224 requests accepted by both PPLX 27B and hosted Jev, both scored 224/224."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Hosted Jev accepted 80 longer cases that PPLX rejected and answered 77 of them correctly.",
+   "page": "1",
+   "quote": "Hosted Jev also accepted 80 additional cases and answered 77 correctly."
+  },
+  {
+   "claim": "Clef Omni accepted the whole corpus but its one-hop accuracy dropped sharply at the longest inputs.",
+   "page": "6",
+   "quote": "Its one-hop score fell from 32/32 at 1,024 characters to 24/32 at 65,536 and 13/32 at 131,072."
+  },
+  {
+   "claim": "Clef Flash retrieved every present needle at 32,768 characters but failed every absent-key control, so aggregate accuracy hid an evidence-handling failure.",
+   "page": "6",
+   "quote": "At 32,768 characters, Clef Flash correctly selected the code in all 24 present-needle cases but missed all eight absent-key controls."
+  },
+  {
+   "claim": "Hosted Jev's three errors were long two-hop cases returned with substantial probabilities, so a high reported probability did not guarantee correctness.",
+   "page": "7",
+   "quote": "The selected wrong answers had returned probabilities 0.90, 0.78, and 0.52."
+  },
+  {
+   "claim": "Small checkpoints trade accuracy for much smaller memory and lower latency.",
+   "page": "11",
+   "quote": "Jeff 2B traded lower observed short accuracy (94/112) for a 4.12 GiB loaded allocation and 54.1 ms short median."
+  },
+  {
+   "claim": "The longest accepted input length is not the same as a reliable evidence-handling window.",
+   "page": "13",
+   "quote": "The accepted longest input was not the same as a reliable evidence-handling window."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Only one scored response per case; no independent replications, so stochastic stability is not measured.",
+   "page": "11",
+   "quote": "A single quality response per case does not measure stochastic stability."
+  },
+  {
+   "text": "No contamination analysis and no human annotation study; synthetic English exact-key tasks have limited external validity.",
+   "page": "11",
+   "quote": "No training-contamination analysis or independent human annotation study was conducted."
+  },
+  {
+   "text": "The hosted service is opaque and its model identifier was unversioned.",
+   "page": "11",
+   "quote": "Hosted encoding and truncation are opaque, and the recorded identifier was an unversioned alias."
+  }
+ ],
+ "failure_modes_found": [
+  "missed absent-evidence (NO MATCH) controls while retrieving present needles",
+  "accuracy degradation at long context, worst for needles near the beginning",
+  "high-probability wrong answers on long two-hop cases",
+  "two-hop composition failures at longer lengths",
+  "context rejections limiting coverage; advertised token budgets do not map to a fixed character window",
+  "near-chance accuracy for Laya Multilingual on the English corpus",
+  "host memory pressure crash in one Clef Omni attempt"
+ ],
+ "notes_for_review": "Single-author descriptive deployment benchmark comparing ten open-weight decision checkpoints run locally on one DGX Spark with hosted Jev on a frozen 336-case synthetic retrieval corpus. It separates accepted-case accuracy from context coverage, includes absent-evidence controls, reports Wilson intervals, latency, memory, and reported API cost, and documents amendments and an excluded run in detail. Only decision models are compared; there is no generative-LLM, log-prob, or classifier baseline (only an analytical 25% chance level), one response per case, and the task is narrow synthetic exact-key lookup, so it says little about real decision tasks. Not peer reviewed; corpus, outcome CSV and recipe repository are released."
+}

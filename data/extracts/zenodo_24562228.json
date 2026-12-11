@@ -1,0 +1,86 @@
+{
+ "key": "zenodo_24562228",
+ "title": "Clinical Trial Decision Lab: a reproducible benchmark of AI decision models for clinical-trial evidence work",
+ "authors": [],
+ "date": "2026-11-26",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "unspecified AI decision models",
+   "access": "unclear",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "unclear",
+ "construction": "unclear",
+ "decision_type": [
+  "binary"
+ ],
+ "domain": "clinical; systematic-review screening",
+ "tasks_benchmarks": [
+  "systematic-review inclusion/exclusion screening from review title and paper title/abstract",
+  "synthetic triage benchmark for enrollment-eligibility and informed-consent issues"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "unclear",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "unclear",
+  "rules_or_majority": "unclear",
+  "other_decision_models": "unclear"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "no",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "unclear",
+  "option_order_or_wording_test": "unclear",
+  "contamination_considered": "unclear",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "yes",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "unclear"
+ },
+ "headline_result": {
+  "text": "The abstract reports no results; it describes a benchmark that compares AI decision models, general-purpose LLMs and trained classifiers on clinical-trial evidence tasks.",
+  "page": "abstract",
+  "quote": "A reproducible benchmark of AI decision models, general-purpose LLMs and trained classifiers for clinical-trial evidence work."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "The benchmark compares AI decision models with general-purpose LLMs and trained classifiers on clinical-trial evidence work.",
+   "page": "abstract",
+   "quote": "A reproducible benchmark of AI decision models, general-purpose LLMs and trained classifiers for clinical-trial evidence work."
+  },
+  {
+   "claim": "The screening study predicts the include/exclude decision of a systematic review from the review title and the paper's title and abstract.",
+   "page": "abstract",
+   "quote": "The screening study predicts whether a systematic review included or excluded a paper from the review title and the paper's title and abstract."
+  },
+  {
+   "claim": "The repository also contains a synthetic benchmark for triaging enrollment-eligibility and informed-consent issues.",
+   "page": "abstract",
+   "quote": "The repository also holds a synthetic benchmark for triage of enrollment-eligibility and informed-consent issues."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The work is for research only and has not been validated by clinical experts.",
+   "page": "abstract",
+   "quote": "Research only; not validated by clinical experts."
+  }
+ ],
+ "failure_modes_found": [],
+ "notes_for_review": "This is a Zenodo software record with a public screening dataset on Hugging Face and an external report on a company website; it is not peer reviewed. The abstract names no decision models, gives no numbers, and does not say which model wins, so the outcome is coded as no_comparison. The triage benchmark is synthetic, and the authors state that clinical experts have not validated it. The linked report would need to be read before any results are cited.",
+ "evidence_level": "abstract_only"
+}

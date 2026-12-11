@@ -1,0 +1,179 @@
+{
+ "key": "arxiv_2611.30162",
+ "title": "AdaptRouter: Adaptive Routing across Evolving Tasks and Models",
+ "authors": [
+  "Jingpu Yang",
+  "Fengxian Ji",
+  "Tianhao Li",
+  "Juanfan Wu",
+  "Yufeng Wang",
+  "Shuxin Zheng",
+  "Xiaoqing Zhang"
+ ],
+ "date": "2026-11-23",
+ "is_decision_model_study": true,
+ "doc_type": "method",
+ "decision_models": [
+  {
+   "name": "StartLux-0.8B (StartLux-Decision v1.1 Instant), finetuned as AdaptRouter (StartLux)",
+   "access": "open_weights",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "JevAny-style 0.8B pointer router, built by the authors from the published JevAny architecture (AdaptRouter (JevAny))",
+   "access": "own",
+   "params": "0.8B",
+   "base_model": "Qwen3.5-0.8B"
+  },
+  {
+   "name": "JevAny-4B (Original, SimpleJev)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen3.5-4B"
+  },
+  {
+   "name": "Strands decider 2B",
+   "access": "open_weights",
+   "params": "2B",
+   "base_model": "Qwen3.5-2B"
+  },
+  {
+   "name": "Arch-Router",
+   "access": "open_weights",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "rl",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "agents/tool gating (LLM model routing, multimodal)",
+ "tasks_benchmarks": [
+  "MATH-500",
+  "ChartQA",
+  "MMLU-Pro",
+  "HumanEval+",
+  "IFEval",
+  "MathBench",
+  "KOR-Bench",
+  "OCRBench",
+  "FollowBench-zh",
+  "LLMRouterBench",
+  "MMR-Bench V2",
+  "RobustRouteBench",
+  "SimpleQA",
+  "FinQA",
+  "MELD",
+  "RealWorldQA",
+  "CharXiv",
+  "MathVerse",
+  "BLINK",
+  "HallusionBench",
+  "HellaSwag",
+  "C-Eval",
+  "AI2D",
+  "Omni-MATH",
+  "BBEH Mini",
+  "HLE (text)",
+  "IFBench",
+  "AA-LCR v1.1",
+  "LongBench v2",
+  "MMMU-Pro",
+  "ChartQAPro",
+  "Design2Code-Hard",
+  "LiveCodeBench-Pro"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "yes",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "yes",
+  "rules_or_majority": "no",
+  "other_decision_models": "yes"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "yes"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single (seed 37) for main tables; 3 seeds x 5 orders in the add-one-expert appendix",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "On the API pool (10,363 test questions), AdaptRouter (StartLux) reaches a 71.31% weighted average at $120.46, versus 47.23% at $429.79 for GPT-6.1 Sol (low), 47.57% at $2157.90 for GPT-6 Astra (low), and 70.53% at $283.26 for Router-R1 (PPO).",
+  "page": "7",
+  "quote": "AdaptRouter (StartLux) 86.68 49.02 48.66 66.80 82.00 62.83 87.44 53.42 83.43 74.47 71.31 120.46 0.283"
+ },
+ "outcome_vs_strongest_baseline": "mixed",
+ "speed_cost_vs_accuracy": "other",
+ "key_claims": [
+  {
+   "claim": "Across four task-adaptation stages without replay, AdaptRouter loses at most 0.4 points on earlier tasks, while feedback-trained routers lose up to 7.0.",
+   "page": "1",
+   "quote": "stages, AdaptRouter loses at most 0.4 points on"
+  },
+  {
+   "claim": "As the expert pool grows from three to ten experts, entering only as cards, router accuracy rises from 67.2% to 72.1%.",
+   "page": "1",
+   "quote": "to ten experts, its accuracy rises from 67.2% to"
+  },
+  {
+   "claim": "On the 15-benchmark main suite, AdaptRouter reaches about 97% of the 9B reasoning expert's accuracy at 12.6% of its cost.",
+   "page": "3",
+   "quote": "9B reasoning expert’s accuracy at 12.6% of its"
+  },
+  {
+   "claim": "Exploring only 5% of questions gives 77.2% held-out accuracy, and larger budgets up to 90% stay within 77.2-79.1%.",
+   "page": "8",
+   "quote": "5% exploration and stays within 77.2–79.1% up to"
+  },
+  {
+   "claim": "Removing the quality-first advantage lets cost outweigh quality, raising the share of small experts and lowering all four benchmarks.",
+   "page": "9",
+   "quote": "the small-expert share rises from 32.80% to 57.35%"
+  },
+  {
+   "claim": "Larger routers (4B, 9B) bring no reliable gain over the 0.8B router, which is also the fastest.",
+   "page": "9",
+   "quote": "gain, and the 0.8B router is the fastest."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Routes each question to a single frozen expert; multi-model collaboration and cascades are not covered.",
+   "page": "9",
+   "quote": "AdaptRouter routes each question to one frozen"
+  },
+  {
+   "text": "Adaptation needs native feedback, so each new task needs an automatic scorer or judge and each new pool an exploration budget or paid API calls.",
+   "page": "9",
+   "quote": "native feedback, so each new task requires an"
+  },
+  {
+   "text": "Four-benchmark studies reuse questions analyzed during development, and costs omit batching and end-to-end latency.",
+   "page": "10",
+   "quote": "analyzed during development, and our costs omit"
+  }
+ ],
+ "failure_modes_found": [
+  "option-order sensitivity: pairwise agreement of selected experts across five cyclic candidate orders is only 17-56% (Table 6)",
+  "catastrophic forgetting in feedback-trained baseline routers (up to 7.0 points on MATH-500)",
+  "cost term overriding correctness when the composite advantage is used (ablation a)",
+  "accuracy drop right after adding an expert with very small feedback budgets (10 answers)",
+  "released/prompted routers far below fixed experts without task-specific training"
+ ],
+ "notes_for_review": "Uses small (0.8B) decision models, a letter-logit model (StartLux) and a pointer-head model (JevAny-style), as card-conditioned routers trained with REINFORCE on native feedback for open-weight experts and with soft labels from cached feedback for API experts; selection uses one router prefill. Against routing baselines the evidence is fairly broad (33 benchmarks, many router baselines, Router-R1 from the same initialization), but main results are single-seed with no confidence intervals, and on the open-weight main suite the router stays below the fixed Qwen3.5-9B experts in accuracy (65.08 vs 67.30) while being much cheaper. The low order-consistency numbers in Table 6 are a notable instability that the paper reports but does not discuss. In the add-one-expert appendix, a zero-feedback prompted Qwen3.5-0.8B selector (72.7% All) comes within about 1.5 points of AdaptRouter at 400 answers (74.2-74.3%), which narrows the practical gain."
+}

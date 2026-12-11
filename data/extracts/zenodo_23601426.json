@@ -1,0 +1,129 @@
+{
+ "key": "zenodo_23601426",
+ "title": "Decoupling Calibration, Cross-Sectional Ranking, and Execution in Financial News Models",
+ "authors": [
+  "Haomin Luo",
+  "Ersha Li"
+ ],
+ "date": "2026-10-13",
+ "is_decision_model_study": true,
+ "doc_type": "evaluation_benchmark",
+ "decision_models": [
+  {
+   "name": "TypeSafe Jev (jev-1.13.0)",
+   "access": "closed_api",
+   "params": "unknown",
+   "base_model": "unknown"
+  }
+ ],
+ "readout": "api_black_box",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "binary",
+  "score"
+ ],
+ "domain": "finance",
+ "tasks_benchmarks": [
+  "next-session stock return direction from news: 150,623 articles, 103,279 ticker-days, 361 equities, 2019-2023",
+  "daily cross-sectional Rank IC and long-short Fama-French five-factor plus momentum alpha (1,228 trading days)",
+  "1,200 matched-title calibration/AUC audit",
+  "499-title 2020H1 stress-window panel",
+  "599-title longitudinal prompt panel and prompt suite (P0, P1, P2a, P2b, P3) on 1,200 titles and 800 bodies",
+  "16,555-pair Jev text-length study",
+  "selective prediction on 2022-2023 temporal evaluation slice (90,966 items)",
+  "overnight vs intraday return-window decomposition and delayed-entry test",
+  "latency simulation, 400-case memorization probe, 400-item entity anonymization probe"
+ ],
+ "baselines": {
+  "generative_llm": "yes",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "yes",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "yes",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "yes",
+  "calibration_ece_brier": "yes",
+  "selective_or_abstention": "yes",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "yes",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "yes",
+  "contamination_considered": "yes",
+  "statistical_test_or_ci": "yes",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Jev ranked stocks worse than verbalized GPT-5.6-sol and DeepSeek-V4.1-flash: daily Rank IC 0.0095 vs 0.0204 and 0.0241, net factor alpha 5.34 bps/day (t = 1.731) vs 11.43 and 10.92 bps/day, and body-panel ECE 0.0768 vs 0.0113 and 0.0151.",
+  "page": "8",
+  "quote": "GPT achieves a daily Rank IC of 0.0204 (𝑡 = 4.940), and DeepSeek reaches 0.0241 (𝑡 = 5.810). Jev and Qwen achieve Rank ICs of 0.0095 (𝑡 = 2.183) and 0.0130 (𝑡 = 3.046)"
+ },
+ "outcome_vs_strongest_baseline": "decision_model_worse",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "On the full body panel, Jev's calibration error was several times higher than that of the verbalized GPT and DeepSeek outputs, though lower than Qwen's.",
+   "page": "5",
+   "quote": "GPT and DeepSeek achieve near-zero ECE values of 0.0113 and 0.0151, compared with 0.0768 for Jev and 0.1398 for Qwen (Table 1)."
+  },
+  {
+   "claim": "Low ECE with probabilities clustered near 0.5 does not show that the model is useful; the authors call this the calibration mirage.",
+   "page": "5",
+   "quote": "While model predictions are not strictly constant, their concentration around 0.5 demonstrates that low calibration error alone cannot serve as proof of economic utility."
+  },
+  {
+   "claim": "On 1,200 shared headlines, no model, including Jev (AUC 0.4824), discriminated next-session direction better than chance.",
+   "page": "5",
+   "quote": "Point AUC estimates range from 0.4803 to 0.5026, with all cluster-bootstrap intervals containing 0.5 (Figure 3)."
+  },
+  {
+   "claim": "Jev's probabilities for a positive return and a non-positive return do not sum to one; they fall short by about 0.075 on both titles and bodies.",
+   "page": "7",
+   "quote": "In practice, mean 𝛿 is −0.0755 ([−0.0768, −0.0741]) on titles and −0.0736 ([−0.0752, −0.0718]) on bodies."
+  },
+  {
+   "claim": "Jev's long-short portfolio net alpha after a fixed 10 bps/day cost was not statistically significant, unlike GPT and DeepSeek.",
+   "page": "9",
+   "quote": "Jev delivers a positive gross alpha of 15.34 bps/day and a net alpha of 5.34 bps/day (𝑡 = 1.731)."
+  },
+  {
+   "claim": "The ranking signal sits mostly in the close-to-open window, which makes signal timing and entry price central to whether it can be captured.",
+   "page": "10",
+   "quote": "GPT achieves an overnight Rank IC of 0.0329 (𝑡 = 8.60), compared with an intraday IC of 0.0032 (𝑡 = 0.80)."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "Model training cutoffs are unknown, so the calendar split does not rule out contamination.",
+   "page": "4",
+   "quote": "The models’ training cutoffs and historical exposure are undocumented; the calendar split does not by itself establish contamination-free model evaluation."
+  },
+  {
+   "text": "News lacks reliable intraday timestamps, so signals are aligned only at daily session level and real-time capture is not shown.",
+   "page": "13",
+   "quote": "Moreover, because the news records retained here generally lack reliable intraday arrival times, our baseline aligns signals at the daily session level."
+  },
+  {
+   "text": "No correction for multiple comparisons, and the consensus gate was designed after seeing single-model results.",
+   "page": "14",
+   "quote": "the reported tests are not jointly adjusted for multiple comparisons."
+  }
+ ],
+ "failure_modes_found": [
+  "complement incoherence: Jev P(up) + P(not up) about 0.925 rather than 1",
+  "systematic downward probability bias (sector means 0.438-0.449, below positive frequency in all sectors)",
+  "confidence compression on longer texts",
+  "prompt-wording sensitivity (ECE ranges from 0.03 to 0.21 across prompt variants)",
+  "worse calibration than a base-rate forecast in most years and in the stress window",
+  "headline discrimination at chance level",
+  "ranking signal vanishes under one-session delayed entry"
+ ],
+ "notes_for_review": "This is an independent finance evaluation in which Jev 1.13.0 is one of four systems. The authors declare no tie to TypeSafe. On calibration, headline AUC, Rank IC, net alpha and selective AUC, Jev trails verbalized GPT-5.6-sol and DeepSeek-V4.1-flash, and its complement-query probabilities are incoherent by about 0.075. The panel is large, but each analysis uses a single run, no code or model outputs are released, the paper is not peer-reviewed, and the 60.5 bps/day consensus result comes from a post-hoc gate that excludes Jev. Temperature scaling for Jev hit the search ceiling (T = 20), so its raw probabilities carry almost no usable spread."
+}

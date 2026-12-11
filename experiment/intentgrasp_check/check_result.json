@@ -1,0 +1,742 @@
+{
+ "n": 50,
+ "step1_agree_with_gold": 15,
+ "step1_agree_ci": [
+  19.1,
+  43.8
+ ],
+ "step1_none_fits": 2,
+ "step2_fit": {
+  "Evet": 14,
+  "Kısmen": 20,
+  "Hayır": 15,
+  "Emin değilim": 1
+ },
+ "step2_not_or_partly": 35,
+ "chance_mean": 17.3,
+ "model_accuracy": {
+  "beveridge": {
+   "vs_gold": 20.0,
+   "vs_human": 41.7,
+   "n_human": 48
+  },
+  "deberta_nli": {
+   "vs_gold": 24.0,
+   "vs_human": 54.2,
+   "n_human": 48
+  },
+  "decider2b": {
+   "vs_gold": 16.0,
+   "vs_human": 45.8,
+   "n_human": 48
+  },
+  "geminidec1": {
+   "vs_gold": 28.0,
+   "vs_human": 75.0,
+   "n_human": 48
+  },
+  "gpt6luna": {
+   "vs_gold": 12.0,
+   "vs_human": 66.7,
+   "n_human": 48
+  },
+  "jev114": {
+   "vs_gold": 12.0,
+   "vs_human": 64.6,
+   "n_human": 48
+  },
+  "kev08": {
+   "vs_gold": 16.0,
+   "vs_human": 50.0,
+   "n_human": 48
+  },
+  "kev4": {
+   "vs_gold": 12.0,
+   "vs_human": 52.1,
+   "n_human": 48
+  },
+  "laya": {
+   "vs_gold": 10.0,
+   "vs_human": 33.3,
+   "n_human": 48
+  },
+  "qwen08base": {
+   "vs_gold": 14.0,
+   "vs_human": 27.1,
+   "n_human": 48
+  },
+  "qwen08inst": {
+   "vs_gold": 14.0,
+   "vs_human": 39.6,
+   "n_human": 48
+  },
+  "qwen08inst_gen": {
+   "vs_gold": 6.0,
+   "vs_human": 35.4,
+   "n_human": 48
+  },
+  "qwen2base": {
+   "vs_gold": 6.0,
+   "vs_human": 33.3,
+   "n_human": 48
+  },
+  "qwen2inst": {
+   "vs_gold": 10.0,
+   "vs_human": 35.4,
+   "n_human": 48
+  },
+  "qwen2inst_gen": {
+   "vs_gold": 6.0,
+   "vs_human": 31.2,
+   "n_human": 48
+  },
+  "qwen4base": {
+   "vs_gold": 8.0,
+   "vs_human": 35.4,
+   "n_human": 48
+  },
+  "qwen4inst": {
+   "vs_gold": 8.0,
+   "vs_human": 39.6,
+   "n_human": 48
+  },
+  "qwen4inst_gen": {
+   "vs_gold": 2.0,
+   "vs_human": 39.6,
+   "n_human": 48
+  }
+ },
+ "hosted_consensus_not_gold": {
+  "n": 26,
+  "human_picks_gold": 4,
+  "fit": {
+   "Hayır": 8,
+   "Kısmen": 14,
+   "Evet": 4
+  }
+ },
+ "by_task": {
+  "acl_cite": {
+   "n": 1,
+   "agree": 0,
+   "fit_no": 0
+  },
+  "conda": {
+   "n": 4,
+   "agree": 0,
+   "fit_no": 4
+  },
+  "empathetic_intents": {
+   "n": 8,
+   "agree": 0,
+   "fit_no": 4
+  },
+  "facebook": {
+   "n": 1,
+   "agree": 0,
+   "fit_no": 0
+  },
+  "hint3": {
+   "n": 10,
+   "agree": 7,
+   "fit_no": 0
+  },
+  "mathdial": {
+   "n": 8,
+   "agree": 5,
+   "fit_no": 1
+  },
+  "plead": {
+   "n": 2,
+   "agree": 1,
+   "fit_no": 0
+  },
+  "policyie": {
+   "n": 3,
+   "agree": 0,
+   "fit_no": 0
+  },
+  "sci_cite": {
+   "n": 4,
+   "agree": 1,
+   "fit_no": 2
+  },
+  "top": {
+   "n": 2,
+   "agree": 0,
+   "fit_no": 0
+  },
+  "trec": {
+   "n": 2,
+   "agree": 1,
+   "fit_no": 0
+  },
+  "twacs": {
+   "n": 1,
+   "agree": 0,
+   "fit_no": 0
+  },
+  "urs": {
+   "n": 2,
+   "agree": 0,
+   "fit_no": 2
+  },
+  "vira": {
+   "n": 2,
+   "agree": 0,
+   "fit_no": 2
+  }
+ },
+ "rows": [
+  {
+   "no": 1,
+   "id": "trec--test--467",
+   "task": "trec",
+   "n_options": 10,
+   "gold": "To ask about a group or organization of persons.",
+   "human": "To ask about a group or organization of persons.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 2,
+   "id": "empathetic_intents--test--30",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To express a wish.",
+   "human": "To express acknowledgment.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 3,
+   "id": "conda--test--2707",
+   "task": "conda",
+   "n_options": 4,
+   "gold": "To take toxic or negative action.",
+   "human": "No clear toxicity targeting others.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 4,
+   "id": "mathdial--test--313",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human": null,
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 5,
+   "id": "empathetic_intents--test--56",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To express consolation.",
+   "human": "To express a wish.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 6,
+   "id": "twacs--test--106",
+   "task": "twacs",
+   "n_options": 10,
+   "gold": "To comment on the terminal facility.",
+   "human": "To comment on the flight staff.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 7,
+   "id": "hint3--test--60",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To ask for comparing products.",
+   "human": "To ask for comparing products.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 8,
+   "id": "empathetic_intents--test--152",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To give suggestions.",
+   "human": "To express a wish.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 9,
+   "id": "mathdial--test--423",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To ask the student to explain their own solution or thoughts.",
+   "human": "To provide the student with the correct direction, to guide the student to self-correction, or to give a hint about a proper problem-solving strategy.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 10,
+   "id": "empathetic_intents--test--28",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To give suggestions.",
+   "human": "To express encouragement.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 11,
+   "id": "conda--test--7345",
+   "task": "conda",
+   "n_options": 4,
+   "gold": "To take toxic or negative action.",
+   "human": "No clear toxicity targeting others.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 12,
+   "id": "policyie--test--6",
+   "task": "policyie",
+   "n_options": 4,
+   "gold": "To set rules for data storage, retention, or deletion.",
+   "human": "To set rules for data collection or usage.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 13,
+   "id": "hint3--test--255",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To check the pincode.",
+   "human": "To inquire about the store information.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 14,
+   "id": "policyie--test--237",
+   "task": "policyie",
+   "n_options": 4,
+   "gold": "To set rules for data security or protection.",
+   "human": "To set rules for data sharing or disclosure.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 15,
+   "id": "plead--test--219",
+   "task": "plead",
+   "n_options": 6,
+   "gold": "To use implicit abusive language targeting an individual or group based on their protected characteristics.",
+   "human": "No clear toxicity targeting others.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 16,
+   "id": "empathetic_intents--test--104",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To give suggestions.",
+   "human": "To express a wish.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 17,
+   "id": "empathetic_intents--test--121",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To express encouragement.",
+   "human": "To express a wish.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 18,
+   "id": "policyie--test--332",
+   "task": "policyie",
+   "n_options": 4,
+   "gold": "To set rules for data collection or usage.",
+   "human": "To set rules for data storage, retention, or deletion.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 19,
+   "id": "mathdial--test--28",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 20,
+   "id": "hint3--test--114",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To inquire about the distributors.",
+   "human": "To inquire about the store information.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 21,
+   "id": "urs--test--34",
+   "task": "urs",
+   "n_options": 7,
+   "gold": "To require fast and direct access to factual information.",
+   "human": "To assist with text, such as summarizing, translating, editing, or creating content.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 22,
+   "id": "hint3--test--312",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To recommend a product.",
+   "human": "To recommend a product.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 23,
+   "id": "top--test--3992",
+   "task": "top",
+   "n_options": 10,
+   "gold": "To get the directions.",
+   "human": "To get information about the route.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 24,
+   "id": "vira--test--1337",
+   "task": "vira",
+   "n_options": 10,
+   "gold": "To ask: Will I test positive after getting the vaccine?",
+   "human": "To ask: What is in the vaccine?",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 25,
+   "id": "mathdial--test--340",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To perturb the original question and test the student's understanding.",
+   "human": "To provide the student with the correct direction, to guide the student to self-correction, or to give a hint about a proper problem-solving strategy.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 26,
+   "id": "hint3--test--523",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To recommend a product.",
+   "human": "To recommend a product.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 27,
+   "id": "facebook--test--2498",
+   "task": "facebook",
+   "n_options": 10,
+   "gold": "To cancel the alarm.",
+   "human": "To midify the alarm.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 28,
+   "id": "acl_cite--test--112",
+   "task": "acl_cite",
+   "n_options": 6,
+   "gold": "To express similarity or differences to the cited paper.",
+   "human": "To provide relevant information for this domain.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 29,
+   "id": "plead--test--252",
+   "task": "plead",
+   "n_options": 6,
+   "gold": "To use implicit abusive language targeting an individual or group based on their protected characteristics.",
+   "human": "To use implicit abusive language targeting an individual or group based on their protected characteristics.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 30,
+   "id": "mathdial--test--181",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To ask the student to explain their own solution or thoughts.",
+   "human": "To ask the student to explain their own solution or thoughts.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 31,
+   "id": "hint3--test--401",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To recommend a product.",
+   "human": "To recommend a product.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 32,
+   "id": "mathdial--test--20",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 33,
+   "id": "sci_cite--test--584",
+   "task": "sci_cite",
+   "n_options": 3,
+   "gold": "To make use of a method, tool, approach, or dataset.",
+   "human": "To compare the paper's results/findings with the results/findings of other work.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 34,
+   "id": "trec--test--297",
+   "task": "trec",
+   "n_options": 10,
+   "gold": "To ask about the lasting time of something.",
+   "human": "To ask about other numbers.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 35,
+   "id": "conda--test--8239",
+   "task": "conda",
+   "n_options": 4,
+   "gold": "To express explicit toxicity.",
+   "human": "No clear toxicity targeting others.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 36,
+   "id": "top--test--1988",
+   "task": "top",
+   "n_options": 10,
+   "gold": "To get information about the estimated arrival.",
+   "human": "To get the estimated duration.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 37,
+   "id": "sci_cite--test--298",
+   "task": "sci_cite",
+   "n_options": 3,
+   "gold": "To state, mention, or point to the background information.",
+   "human": "To compare the paper's results/findings with the results/findings of other work.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 38,
+   "id": "mathdial--test--582",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 39,
+   "id": "empathetic_intents--test--291",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To express consolation.",
+   "human": "To express a wish.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 40,
+   "id": "sci_cite--test--816",
+   "task": "sci_cite",
+   "n_options": 3,
+   "gold": "To make use of a method, tool, approach, or dataset.",
+   "human": "To state, mention, or point to the background information.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 41,
+   "id": "sci_cite--test--276",
+   "task": "sci_cite",
+   "n_options": 3,
+   "gold": "To state, mention, or point to the background information.",
+   "human": "To state, mention, or point to the background information.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 42,
+   "id": "urs--test--28",
+   "task": "urs",
+   "n_options": 7,
+   "gold": "To require fast and direct access to factual information.",
+   "human": "To assist with text, such as summarizing, translating, editing, or creating content.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 43,
+   "id": "hint3--test--634",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To recommend a product.",
+   "human": "To recommend a product.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 44,
+   "id": "mathdial--test--473",
+   "task": "mathdial",
+   "n_options": 4,
+   "gold": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human": "To reveal the correct answer to the student or directly point out the mistakes.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 45,
+   "id": "hint3--test--566",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To recommend a product.",
+   "human": "To recommend a product.",
+   "human_is_gold": true,
+   "fit": "Evet",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 46,
+   "id": "empathetic_intents--test--232",
+   "task": "empathetic_intents",
+   "n_options": 8,
+   "gold": "To agree.",
+   "human": "To express sympathy.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 47,
+   "id": "hint3--test--383",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To recommend a product.",
+   "human": "To inquire about the product variants.",
+   "human_is_gold": false,
+   "fit": "Kısmen",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 48,
+   "id": "conda--test--8328",
+   "task": "conda",
+   "n_options": 4,
+   "gold": "To take toxic or negative action.",
+   "human": "No clear toxicity targeting others.",
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": true
+  },
+  {
+   "no": 49,
+   "id": "hint3--test--379",
+   "task": "hint3",
+   "n_options": 10,
+   "gold": "To inquire about the franchise.",
+   "human": "To inquire about the franchise.",
+   "human_is_gold": true,
+   "fit": "Emin değilim",
+   "hosted_agree_not_gold": false
+  },
+  {
+   "no": 50,
+   "id": "vira--test--352",
+   "task": "vira",
+   "n_options": 10,
+   "gold": "To ask: Why is AstraZeneca not approved in the USA?",
+   "human": null,
+   "human_is_gold": false,
+   "fit": "Hayır",
+   "hosted_agree_not_gold": false
+  }
+ ]
+}

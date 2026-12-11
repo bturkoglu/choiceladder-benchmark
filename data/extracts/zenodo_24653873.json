@@ -1,0 +1,112 @@
+{
+ "key": "zenodo_24653873",
+ "title": "Runtime Model Integrity for Open-Weight Models: A Saif-4B Case Study on Confidential GPU Infrastructure and Positioning Against Post-Hoc Provable Inference",
+ "authors": [
+  "Mohammed Zoheb Shaik"
+ ],
+ "date": "2026-11",
+ "is_decision_model_study": true,
+ "doc_type": "attack_or_safety",
+ "decision_models": [
+  {
+   "name": "Saif-4B v2.1 (GyrTechnology/saif-4b, engine label saif-v2)",
+   "access": "open_weights",
+   "params": "4B",
+   "base_model": "Qwen/Qwen3.5-4B"
+  }
+ ],
+ "readout": "decision_head",
+ "construction": "none_uses_existing",
+ "decision_type": [
+  "categorical"
+ ],
+ "domain": "safety (runtime model-weight integrity and serving authorization); example task is customer-service request routing",
+ "tasks_benchmarks": [
+  "single damaged-parcel routing request (refunds vs sales) before/after a decision-head row swap",
+  "nine integrated authorization, refusal and recovery cases",
+  "eight initial GPU tamper scenarios (backbone byte, tokenizer, head mapping)",
+  "seven altered-evidence negative controls on a separate PC"
+ ],
+ "baselines": {
+  "generative_llm": "no",
+  "llm_logprob_readout": "no",
+  "finetuned_encoder_or_classifier": "no",
+  "embedding_or_knn": "no",
+  "rules_or_majority": "no",
+  "other_decision_models": "no"
+ },
+ "metrics": {
+  "accuracy_or_f1": "no",
+  "calibration_ece_brier": "no",
+  "selective_or_abstention": "no",
+  "latency": "yes",
+  "cost": "no"
+ },
+ "evaluation_hygiene": {
+  "held_out_or_public_benchmark": "no",
+  "n_runs_or_seeds": "single",
+  "option_order_or_wording_test": "no",
+  "contamination_considered": "no",
+  "statistical_test_or_ci": "no",
+  "preregistered": "no",
+  "code_or_data_released": "no",
+  "peer_reviewed": "no",
+  "vendor_affiliated": "no"
+ },
+ "headline_result": {
+  "text": "Swapping two rows of Saif-4B's loaded decision head (8,318 bytes) flipped the routing answer from refunds (P=0.99988) to sales in an unguarded control, while the guarded path refused the changed state with zero additional model calls; the full integrity scan took a median 8.631 s versus 0.079 s for the decision itself.",
+  "page": "1",
+  "quote": "A deliberate change to the loaded decision head changed the model’s answer to an identical request in an unguarded control. Custodian’s guarded path refused that changed state before another model call."
+ },
+ "outcome_vs_strongest_baseline": "no_comparison",
+ "speed_cost_vs_accuracy": "not_reported",
+ "key_claims": [
+  {
+   "claim": "Saif-4B is treated as a decision model that picks among typed options instead of generating text.",
+   "page": "5",
+   "quote": "Saif is a decision model: it selects among typed options rather than generating a conversational answer."
+  },
+  {
+   "claim": "The live check hashed every loaded parameter tensor of the model on the GPU.",
+   "page": "4",
+   "quote": "The mapped inventory contained all 427 parameter tensors, totalling 8,429,094,912 bytes (8.43 GB)."
+  },
+  {
+   "claim": "All nine integrated authorization, refusal and recovery cases produced their expected outcome.",
+   "page": "6",
+   "quote": "All nine integrated cases met their recorded expected outcome."
+  },
+  {
+   "claim": "The integrity scan dominated request time: about 8.6 s per scan against 0.079 s for the decision.",
+   "page": "7",
+   "quote": "Across five clean observations in the initial GPU phase, the full scan interval ranged from 8.354 to 8.832 seconds, with a median of 8.631 seconds. Model decision execution after the check had a median of 0.079 seconds."
+  },
+  {
+   "claim": "Retained evidence bundles verified on a separate PC, and all seven altered-evidence controls were rejected.",
+   "page": "8",
+   "quote": "Seven negative controls altered the statement, challenge, GPU evidence, grant file, holder pin, quote, or before/after result. Each was refused by the PC checker."
+  }
+ ],
+ "limitations_stated": [
+  {
+   "text": "The check only shows a point-in-time match to the approved baseline, not that the baseline is accurate or unpoisoned.",
+   "page": "6",
+   "quote": "This establishes a point-in-time match to the approved baseline. It does not establish whether that baseline is itself safe, accurate, or free from poisoning."
+  },
+  {
+   "text": "Checks run only at the pre-dispatch checkpoint and do not cover later changes, caches, derived buffers, code or other copies.",
+   "page": "8",
+   "quote": "They do not continuously protect memory or cover later changes, caches, derived buffers, executable code, or other model copies."
+  },
+  {
+   "text": "Decision quality, bias, prompt injection and tool permissions were not evaluated.",
+   "page": "9",
+   "quote": "Decision quality, bias, prompt injection, and downstream tool permissions require separate evaluation."
+  }
+ ],
+ "failure_modes_found": [
+  "decision flip with near-identical confidence after a targeted swap of two decision-head rows in loaded GPU memory, while model files on disk stay unchanged",
+  "model-file digests alone do not detect changes to loaded weights or live decision settings (e.g. temperature, head token mapping)"
+ ],
+ "notes_for_review": "A non-peer-reviewed technical report by the founder of Custodian about the company's own runtime integrity product; Saif-4B is only the test subject, and no link to its publisher is stated. The decision-model evidence is one prompt shown before and after a deliberate lm_head row swap, with no accuracy, calibration or baseline comparison, so it says nothing about decision quality. Its use for the survey is as a security note: a small decision head over typed options is a compact tampering target whose swap inverts the answer at the same confidence. The FlashProve and OpenSSF comparison is a literature positioning, not a measured head-to-head; the source gives only the month (November 2026) as its date."
+}

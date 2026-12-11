@@ -1,0 +1,19 @@
+{
+ "key": "arxiv_2611.32917",
+ "domain_cat": "recsys_search",
+ "use_pattern": [
+  "reranker_retrieval"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [
+  "BrowseComp-Plus",
+  "WebShaper"
+ ],
+ "access_main": "closed_api",
+ "mixed_type": null
+}

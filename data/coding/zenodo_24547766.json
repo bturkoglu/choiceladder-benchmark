@@ -1,0 +1,18 @@
+{
+ "key": "zenodo_24547766",
+ "domain_cat": "agents_tools",
+ "use_pattern": [
+  "guardrail_filter"
+ ],
+ "own_model": "no",
+ "strongest_baseline_class": "generative_llm",
+ "failure_cats": [
+  "miscalibration_overconfidence",
+  "label_or_definition_sensitivity",
+  "input_length_or_context",
+  "other"
+ ],
+ "benchmarks": [],
+ "access_main": "both",
+ "mixed_type": "other"
+}
