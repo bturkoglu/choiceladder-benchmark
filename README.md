@@ -1,7 +1,10 @@
 # ChoiceLadder: When Do Typed Decision Models Outperform Generative LLMs? An Empirical Benchmark
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25307030.svg)](https://doi.org/10.5281/zenodo.25307030)
+
 Data, code and predictions for the paper of the same title by Bahaeddin Türkoğlu, İbrahim Kök, Ahmed Berat Özer,
-Tunç Aşuroğlu and Suat Özdemir (2026). arXiv link: to be added on posting.
+Tunç Aşuroğlu and Suat Özdemir (2026). arXiv link: to be added on posting. Archived on Zenodo: version v1.0.0,
+https://doi.org/10.5281/zenodo.25307031 (all versions: https://doi.org/10.5281/zenodo.25307030).
 
 A **typed decision model** (also called a System One model or LLM decision model) takes an input and a list of
 options chosen by the caller and returns one probability per option, with no text. Examples are Jev (TypeSafe AI),

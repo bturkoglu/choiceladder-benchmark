@@ -23,6 +23,7 @@ authors:
     given-names: "Suat"
     orcid: "https://orcid.org/0000-0002-4588-4538"
     affiliation: "Hacettepe University"
+doi: "10.5281/zenodo.25307030"
 repository-code: "https://github.com/bturkoglu/choiceladder-benchmark"
 date-released: 2026-12-17
 version: "1.0.0"
