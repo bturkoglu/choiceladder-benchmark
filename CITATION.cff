@@ -1,11 +1,8 @@
 cff-version: 1.2.0
 message: "If you use the corpus, the ChoiceLadder benchmark, the predictions or the DM-10 checklist, please cite the paper."
-title: "ChoiceLadder: Do Typed Decision Models Beat Generative LLMs? An Empirical Benchmark"
+title: "ChoiceLadder: When Do Typed Decision Models Outperform Generative LLMs? An Empirical Benchmark"
+abstract: "Coded corpus of 704 studies on typed decision models (System One models), the ChoiceLadder benchmark code, raw predictions and the DM-10 reporting checklist."
 authors:
-  - family-names: "Özer"
-    given-names: "Ahmed Berat"
-    orcid: "https://orcid.org/0009-0008-2614-3575"
-    affiliation: "Ankara University"
   - family-names: "Türkoğlu"
     given-names: "Bahaeddin"
     orcid: "https://orcid.org/0000-0003-0255-8422"
@@ -13,12 +10,21 @@ authors:
   - family-names: "Kök"
     given-names: "İbrahim"
     orcid: "https://orcid.org/0000-0001-9787-8079"
-    affiliation: "İstiklal Science and Technology University"
+    affiliation: "İstiklal University of Science and Technology"
+  - family-names: "Özer"
+    given-names: "Ahmed Berat"
+    orcid: "https://orcid.org/0009-0008-2614-3575"
+    affiliation: "Ankara University"
+  - family-names: "Aşuroğlu"
+    given-names: "Tunç"
+    orcid: "https://orcid.org/0000-0003-4153-0764"
+    affiliation: "Tampere University"
   - family-names: "Özdemir"
     given-names: "Suat"
     orcid: "https://orcid.org/0000-0002-4588-4538"
     affiliation: "Hacettepe University"
-date-released: 2026-12-11
+repository-code: "https://github.com/bturkoglu/choiceladder-benchmark"
+date-released: 2026-12-17
 version: "1.0.0"
 license: MIT
-keywords: [typed decision models, System One models, ChoiceLadder, benchmark, large language models, calibration, Jev, DM-10]
+keywords: [typed decision models, System One models, ChoiceLadder, benchmark, large language models, calibration, data contamination, Jev, DM-10]
