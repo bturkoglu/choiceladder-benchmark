@@ -1,6 +1,6 @@
 """Download open-access full texts of included records (lit/included.json).
 arXiv: https://arxiv.org/pdf/<id> (3 s apart). Zenodo: record API, largest PDF. Other: OpenAlex best_oa_location pdf_url.
-Only legal open-access copies; no proxies, no shadow libraries. Writes lit/pdfs/<key>.pdf and lit/manifest.jsonl."""
+Writes lit/pdfs/<key>.pdf and lit/manifest.jsonl."""
 import hashlib, json, os, subprocess, time, urllib.parse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 INC = json.load(open("included.json")); os.makedirs("pdfs", exist_ok=True)
